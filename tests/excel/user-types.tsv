@@ -1,0 +1,201 @@
+# Excel's saved results for the user-types VBA test workbook. Generated; don't edit.
+sheet	user-types	38	25
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	defaults
+cell	B2	s	UdtDefaults
+cell	C2	s	0|0|[]|False|0|0|0|Empty|True|1..3=0|Double Currency
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	x
+cell	X2	n	6.0
+cell	Y2	b	TRUE
+cell	A3	s	udt_fields
+cell	B3	s	UdtDo
+cell	C3	s	fields
+cell	D3	s	3,4 5
+cell	A4	s	udt_copy
+cell	B4	s	UdtDo
+cell	C4	s	copy
+cell	D4	s	1 2
+cell	A5	s	udt_nested
+cell	B5	s	UdtDo
+cell	C5	s	nested
+cell	D5	s	diagonal 5 5
+cell	A6	s	udt_nested_copy
+cell	B6	s	UdtDo
+cell	C6	s	nested_copy
+cell	D6	s	1 9
+cell	A7	s	udt_function_result
+cell	B7	s	UdtDo
+cell	C7	s	function_result
+cell	D7	n	8.0
+cell	A8	s	udt_byref_variable
+cell	B8	s	UdtDo
+cell	C8	s	byref_variable
+cell	D8	s	3,4
+cell	A9	s	udt_byref_field
+cell	B9	s	UdtDo
+cell	C9	s	byref_field
+cell	D9	s	10 0
+cell	A10	s	udt_byref_element
+cell	B10	s	UdtDo
+cell	C10	s	byref_element
+cell	D10	s	11 0
+cell	A11	s	udt_array_elements
+cell	B11	s	UdtDo
+cell	C11	s	array_elements
+cell	D11	s	60 -3 1..3
+cell	A12	s	udt_array_element_copy
+cell	B12	s	UdtDo
+cell	C12	s	array_element_copy
+cell	D12	s	5 6 5
+cell	A13	s	udt_redim_preserve
+cell	B13	s	UdtDo
+cell	C13	s	redim_preserve
+cell	D13	s	4 22 0 44
+cell	A14	s	udt_redim
+cell	B14	s	UdtDo
+cell	C14	s	redim
+cell	D14	s	0 0
+cell	A15	s	udt_erase_fixed
+cell	B15	s	UdtDo
+cell	C15	s	erase_fixed
+cell	D15	s	0 3
+cell	A16	s	udt_with
+cell	B16	s	UdtDo
+cell	C16	s	with
+cell	D16	s	3,6
+cell	A17	s	udt_with_element
+cell	B17	s	UdtDo
+cell	C17	s	with_element
+cell	D17	s	101 103
+cell	A18	s	udt_with_nested
+cell	B18	s	UdtDo
+cell	C18	s	with_nested
+cell	D18	n	6.0
+cell	A19	s	udt_array_field
+cell	B19	s	UdtDo
+cell	C19	s	array_field
+cell	D19	s	11 10 30
+cell	A20	s	udt_dynamic_array_field
+cell	B20	s	UdtDo
+cell	C20	s	dynamic_array_field
+cell	D20	s	2 one two
+cell	A21	s	udt_variant_field_array
+cell	B21	s	UdtDo
+cell	C21	s	variant_field_array
+cell	D21	s	2 2
+cell	A22	s	udt_object_field
+cell	B22	s	UdtDo
+cell	C22	s	object_field
+cell	D22	s	2 True
+cell	A23	s	udt_conversion
+cell	B23	s	UdtDo
+cell	C23	s	conversion
+cell	D23	s	12 2 True 3.5 45306 1.2346 String
+cell	A24	s	udt_module_variable
+cell	B24	s	UdtDo
+cell	C24	s	module_variable
+cell	D24	s	1.5,5
+cell	A25	s	udt_module_array
+cell	B25	s	UdtDo
+cell	C25	s	module_array
+cell	D25	s	7 0
+cell	A26	s	udt_loop_counter_field
+cell	B26	s	UdtDo
+cell	C26	s	loop_counter_field
+cell	D26	s	15 7.5
+cell	A27	s	udt_not_a_case
+cell	B27	s	UdtDo
+cell	C27	s	not_a_case
+cell	D27	s	case not covered
+cell	A28	s	udt_err_text_to_long
+cell	B28	s	UdtErr
+cell	C28	s	text_to_long
+cell	D28	s	error 13
+cell	A29	s	udt_err_overflow_integer
+cell	B29	s	UdtErr
+cell	C29	s	overflow_integer
+cell	D29	s	error 6
+cell	A30	s	udt_err_null_to_double
+cell	B30	s	UdtErr
+cell	C30	s	null_to_double
+cell	D30	s	error 94
+cell	A31	s	udt_err_element_outside
+cell	B31	s	UdtErr
+cell	C31	s	element_outside
+cell	D31	s	error 9
+cell	A32	s	udt_err_array_field_outside
+cell	B32	s	UdtErr
+cell	C32	s	array_field_outside
+cell	D32	s	error 9
+cell	A33	s	udt_err_dynamic_field_unallocated
+cell	B33	s	UdtErr
+cell	C33	s	dynamic_field_unallocated
+cell	D33	s	error 9
+cell	A34	s	distance
+cell	B34	s	UdtDistance
+cell	C34	n	1.0
+cell	D34	n	1.0
+cell	E34	n	4.0
+cell	F34	n	5.0
+cell	G34	n	5.0
+cell	A35	s	distance_text
+cell	B35	s	UdtDistance
+cell	C35	s	0
+cell	D35	n	0.0
+cell	E35	s	3
+cell	F35	n	4.0
+cell	G35	n	5.0
+cell	A36	s	distance_blank
+cell	B36	s	UdtDistance
+cell	E36	n	0.0
+cell	F36	n	2.0
+cell	G36	n	2.0
+cell	A37	s	stats
+cell	B37	s	UdtStats
+cell	C37	s	range T2:Y2
+cell	D37	s	4 2
+cell	A38	s	stats_none
+cell	B38	s	UdtStats
+cell	C38	s	range V2:W2
+cell	D38	s	none
+case	defaults	C2	UdtDefaults()	s	0|0|[]|False|0|0|0|Empty|True|1..3=0|Double Currency
+case	udt_fields	D3	UdtDo(C3)	s	3,4 5
+case	udt_copy	D4	UdtDo(C4)	s	1 2
+case	udt_nested	D5	UdtDo(C5)	s	diagonal 5 5
+case	udt_nested_copy	D6	UdtDo(C6)	s	1 9
+case	udt_function_result	D7	UdtDo(C7)	n	8.0
+case	udt_byref_variable	D8	UdtDo(C8)	s	3,4
+case	udt_byref_field	D9	UdtDo(C9)	s	10 0
+case	udt_byref_element	D10	UdtDo(C10)	s	11 0
+case	udt_array_elements	D11	UdtDo(C11)	s	60 -3 1..3
+case	udt_array_element_copy	D12	UdtDo(C12)	s	5 6 5
+case	udt_redim_preserve	D13	UdtDo(C13)	s	4 22 0 44
+case	udt_redim	D14	UdtDo(C14)	s	0 0
+case	udt_erase_fixed	D15	UdtDo(C15)	s	0 3
+case	udt_with	D16	UdtDo(C16)	s	3,6
+case	udt_with_element	D17	UdtDo(C17)	s	101 103
+case	udt_with_nested	D18	UdtDo(C18)	n	6.0
+case	udt_array_field	D19	UdtDo(C19)	s	11 10 30
+case	udt_dynamic_array_field	D20	UdtDo(C20)	s	2 one two
+case	udt_variant_field_array	D21	UdtDo(C21)	s	2 2
+case	udt_object_field	D22	UdtDo(C22)	s	2 True
+case	udt_conversion	D23	UdtDo(C23)	s	12 2 True 3.5 45306 1.2346 String
+case	udt_module_variable	D24	UdtDo(C24)	s	1.5,5
+case	udt_module_array	D25	UdtDo(C25)	s	7 0
+case	udt_loop_counter_field	D26	UdtDo(C26)	s	15 7.5
+case	udt_not_a_case	D27	UdtDo(C27)	s	case not covered
+case	udt_err_text_to_long	D28	UdtErr(C28)	s	error 13
+case	udt_err_overflow_integer	D29	UdtErr(C29)	s	error 6
+case	udt_err_null_to_double	D30	UdtErr(C30)	s	error 94
+case	udt_err_element_outside	D31	UdtErr(C31)	s	error 9
+case	udt_err_array_field_outside	D32	UdtErr(C32)	s	error 9
+case	udt_err_dynamic_field_unallocated	D33	UdtErr(C33)	s	error 9
+case	distance	G34	UdtDistance(C34,D34,E34,F34)	n	5.0
+case	distance_text	G35	UdtDistance(C35,D35,E35,F35)	n	5.0
+case	distance_blank	G36	UdtDistance(C36,D36,E36,F36)	n	2.0
+case	stats	D37	UdtStats(T2:Y2)	s	4 2
+case	stats_none	D38	UdtStats(V2:W2)	s	none

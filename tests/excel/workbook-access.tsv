@@ -1,0 +1,152 @@
+# Excel's saved results for the workbook-access VBA test workbook. Generated; don't edit.
+sheet	workbook-access	30	22
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	caller_address
+cell	B2	s	WbCallerAddress
+cell	C2	s	C2
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	n	3.0
+cell	A3	s	caller_row_column
+cell	B3	s	WbCallerRowColumn
+cell	C3	s	3,3,1
+cell	T3	n	4.0
+cell	U3	n	5.0
+cell	V3	n	6.0
+cell	A4	s	caller_left
+cell	B4	s	WbCallerLeft
+cell	C4	n	7.0
+cell	D4	n	7.0
+cell	A5	s	caller_left_text
+cell	B5	s	WbCallerLeft
+cell	C5	s	left
+cell	D5	s	left
+cell	A6	s	caller_sheet
+cell	B6	s	WbCallerSheet
+cell	C6	s	workbook-access|workbook-access
+cell	A7	s	volatile
+cell	B7	s	WbVolatile
+cell	C7	n	41.0
+cell	D7	n	42.0
+cell	A8	s	volatile_false
+cell	B8	s	WbVolatileFalse
+cell	C8	n	21.0
+cell	D8	n	42.0
+cell	A9	s	doevents_value
+cell	B9	s	WbDoEventsValue
+cell	C9	n	0.0
+cell	A10	s	doevents_sum
+cell	B10	s	WbDoEventsSum
+cell	C10	n	1000.0
+cell	D10	n	500500.0
+cell	A11	s	doevents_sum_zero
+cell	B11	s	WbDoEventsSum
+cell	C11	n	0.0
+cell	D11	n	0.0
+cell	A12	s	rates_b2
+cell	B12	s	WbRatesB2
+cell	C12	n	10.0
+cell	A13	s	sheets_cells
+cell	B13	s	WbSheetsCells
+cell	C13	n	3.0
+cell	D13	n	2.0
+cell	E13	n	30.0
+cell	A14	s	sheets_cells_empty
+cell	B14	s	WbSheetsCells
+cell	C14	n	9.0
+cell	D14	n	9.0
+cell	E14	n	0.0
+cell	A15	s	this_workbook
+cell	B15	s	WbThisWorkbook
+cell	C15	n	20.0
+cell	A16	s	block_sum
+cell	B16	s	WbBlockSum
+cell	C16	n	210.0
+cell	A17	s	block_address
+cell	B17	s	WbBlockAddress
+cell	C17	s	$B$2:$C$3 $C$3
+cell	A18	s	block_count
+cell	B18	s	WbBlockCount
+cell	C18	s	6 $B$2:$C$4
+cell	A19	s	name_1
+cell	B19	s	WbNameByNumber
+cell	C19	n	1.0
+cell	D19	s	workbook-access
+cell	A20	s	name_2
+cell	B20	s	WbNameByNumber
+cell	C20	n	2.0
+cell	D20	s	Rates
+cell	A21	s	name_3
+cell	B21	s	WbNameByNumber
+cell	C21	n	3.0
+cell	D21	s	Data
+cell	A22	s	name_4
+cell	B22	s	WbNameByNumber
+cell	C22	n	4.0
+cell	D22	e	#VALUE!
+cell	A23	s	computed_name
+cell	B23	s	WbComputedName
+cell	C23	s	Ra
+cell	D23	n	30.0
+cell	A24	s	missing_sheet
+cell	B24	s	WbMissingSheet
+cell	C24	e	#VALUE!
+cell	A25	s	types
+cell	B25	s	WbTypes
+cell	C25	s	Worksheet True alpha
+cell	A26	s	active_sheet
+cell	B26	s	WbActiveSheet
+cell	C26	s	workbook-access 1
+cell	A27	s	unqualified
+cell	B27	s	WbUnqualified
+cell	C27	n	12.0
+cell	A28	s	range_sheet
+cell	B28	s	WbRangeSheet
+cell	C28	s	range T2
+cell	D28	s	workbook-access workbook-access
+cell	A29	s	with_sheet
+cell	B29	s	WbWith
+cell	C29	n	90.0
+cell	A30	s	same_sheet
+cell	B30	s	WbSameSheet
+cell	C30	b	TRUE
+sheet	Rates	4	3
+cell	B2	n	10.0
+cell	C2	n	20.0
+cell	B3	n	30.0
+cell	C3	n	40.0
+cell	B4	n	50.0
+cell	C4	n	60.0
+sheet	Data	1	1
+cell	A1	s	alpha
+case	caller_address	C2	WbCallerAddress()	s	C2
+case	caller_row_column	C3	WbCallerRowColumn()	s	3,3,1
+case	caller_left	D4	WbCallerLeft(C4)	n	7.0
+case	caller_left_text	D5	WbCallerLeft(C5)	s	left
+case	caller_sheet	C6	WbCallerSheet()	s	workbook-access|workbook-access
+case	volatile	D7	WbVolatile(C7)	n	42.0
+case	volatile_false	D8	WbVolatileFalse(C8)	n	42.0
+case	doevents_value	C9	WbDoEventsValue()	n	0.0
+case	doevents_sum	D10	WbDoEventsSum(C10)	n	500500.0
+case	doevents_sum_zero	D11	WbDoEventsSum(C11)	n	0.0
+case	rates_b2	C12	WbRatesB2()	n	10.0
+case	sheets_cells	E13	WbSheetsCells(C13,D13)	n	30.0
+case	sheets_cells_empty	E14	WbSheetsCells(C14,D14)	n	0.0
+case	this_workbook	C15	WbThisWorkbook()	n	20.0
+case	block_sum	C16	WbBlockSum()	n	210.0
+case	block_address	C17	WbBlockAddress()	s	$B$2:$C$3 $C$3
+case	block_count	C18	WbBlockCount()	s	6 $B$2:$C$4
+case	name_1	D19	WbNameByNumber(C19)	s	workbook-access
+case	name_2	D20	WbNameByNumber(C20)	s	Rates
+case	name_3	D21	WbNameByNumber(C21)	s	Data
+case	name_4	D22	WbNameByNumber(C22)	e	#VALUE!
+case	computed_name	D23	WbComputedName(C23)	n	30.0
+case	missing_sheet	C24	WbMissingSheet()	e	#VALUE!
+case	types	C25	WbTypes()	s	Worksheet True alpha
+case	active_sheet	C26	WbActiveSheet()	s	workbook-access 1
+case	unqualified	C27	WbUnqualified()	n	12.0
+case	range_sheet	D28	WbRangeSheet(T2)	s	workbook-access workbook-access
+case	with_sheet	C29	WbWith()	n	90.0
+case	same_sheet	C30	WbSameSheet()	b	TRUE

@@ -1,0 +1,599 @@
+# Excel's saved results for the hex-oct-switch-choose VBA test workbook. Generated; don't edit.
+sheet	hex-oct-switch-choose	100	9
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	hex_zero
+cell	B2	s	HexV
+cell	C2	n	0.0
+cell	D2	s	0
+cell	A3	s	hex_255
+cell	B3	s	HexV
+cell	C3	n	255.0
+cell	D3	s	FF
+cell	A4	s	hex_big
+cell	B4	s	HexV
+cell	C4	n	2147483647.0
+cell	D4	s	7FFFFFFF
+cell	A5	s	hex_neg_one
+cell	B5	s	HexV
+cell	C5	n	-1.0
+cell	D5	s	FFFFFFFFFFFFFFFF
+cell	A6	s	hex_neg_long_min
+cell	B6	s	HexV
+cell	C6	n	-2147483648.0
+cell	D6	s	FFFFFFFF80000000
+cell	A7	s	hex_round_half_even
+cell	B7	s	HexV
+cell	C7	n	2.5
+cell	D7	s	2
+cell	A8	s	hex_round_half_odd
+cell	B8	s	HexV
+cell	C8	n	3.5
+cell	D8	s	4
+cell	A9	s	hex_round_neg_half
+cell	B9	s	HexV
+cell	C9	n	-2.5
+cell	D9	s	FFFFFFFFFFFFFFFE
+cell	A10	s	hex_round_down
+cell	B10	s	HexV
+cell	C10	n	10.4
+cell	D10	s	A
+cell	A11	s	hex_round_up
+cell	B11	s	HexV
+cell	C11	n	10.6
+cell	D11	s	B
+cell	A12	s	hex_past_long
+cell	B12	s	HexV
+cell	C12	n	2147483648.0
+cell	D12	s	80000000
+cell	A13	s	hex_2_32
+cell	B13	s	HexV
+cell	C13	n	4294967296.0
+cell	D13	s	100000000
+cell	A14	s	hex_neg_past_long
+cell	B14	s	HexV
+cell	C14	n	-2147483649.0
+cell	D14	s	FFFFFFFF7FFFFFFF
+cell	A15	s	hex_huge
+cell	B15	s	HexV
+cell	C15	n	1000000000000000.0
+cell	D15	s	38D7EA4C68000
+cell	A16	s	hex_past_longlong
+cell	B16	s	HexV
+cell	C16	n	1e19
+cell	D16	e	#VALUE!
+cell	A17	s	hex_text
+cell	B17	s	HexV
+cell	C17	s	255
+cell	D17	s	FF
+cell	A18	s	hex_text_hex
+cell	B18	s	HexV
+cell	C18	s	&HFF
+cell	D18	s	FF
+cell	A19	s	hex_text_bad
+cell	B19	s	HexV
+cell	C19	s	abc
+cell	D19	e	#VALUE!
+cell	A20	s	hex_text_empty
+cell	B20	s	HexV
+cell	C20	s	
+cell	D20	e	#VALUE!
+cell	A21	s	hex_empty
+cell	B21	s	HexV
+cell	D21	s	0
+cell	A22	s	hex_true
+cell	B22	s	HexV
+cell	C22	b	TRUE
+cell	D22	s	FFFF
+cell	A23	s	hex_false
+cell	B23	s	HexV
+cell	C23	b	FALSE
+cell	D23	s	0
+cell	A24	s	hex_date_cell
+cell	B24	s	HexV
+cell	C24	d	45306.0
+cell	D24	s	B0FA
+cell	A25	s	hex_error
+cell	B25	s	HexV
+cell	C25	e	#N/A
+cell	D25	e	#VALUE!
+cell	A26	s	hex_int_neg
+cell	B26	s	HexInt
+cell	C26	n	-1.0
+cell	D26	s	FFFF
+cell	A27	s	hex_int_min
+cell	B27	s	HexInt
+cell	C27	n	-32768.0
+cell	D27	s	8000
+cell	A28	s	hex_int_pos
+cell	B28	s	HexInt
+cell	C28	n	32767.0
+cell	D28	s	7FFF
+cell	A29	s	hex_lng_neg
+cell	B29	s	HexLng
+cell	C29	n	-1.0
+cell	D29	s	FFFFFFFF
+cell	A30	s	hex_lng_neg_small
+cell	B30	s	HexLng
+cell	C30	n	-32769.0
+cell	D30	s	FFFF7FFF
+cell	A31	s	hex_byte
+cell	B31	s	HexByte
+cell	C31	n	255.0
+cell	D31	s	FF
+cell	A32	s	hex_cur
+cell	B32	s	HexCur
+cell	C32	n	2.5
+cell	D32	s	2
+cell	A33	s	hex_cur_neg
+cell	B33	s	HexCur
+cell	C33	n	-1.0
+cell	D33	s	FFFFFFFFFFFFFFFF
+cell	A34	s	hex_dollar
+cell	B34	s	HexDollar
+cell	C34	n	255.0
+cell	D34	s	FF
+cell	A35	s	hex_dollar_text
+cell	B35	s	HexDollar
+cell	C35	s	16
+cell	D35	s	10
+cell	A36	s	oct_zero
+cell	B36	s	OctV
+cell	C36	n	0.0
+cell	D36	s	0
+cell	A37	s	oct_8
+cell	B37	s	OctV
+cell	C37	n	8.0
+cell	D37	s	10
+cell	A38	s	oct_511
+cell	B38	s	OctV
+cell	C38	n	511.0
+cell	D38	s	777
+cell	A39	s	oct_neg
+cell	B39	s	OctV
+cell	C39	n	-1.0
+cell	D39	s	1777777777777777777777
+cell	A40	s	oct_past_long
+cell	B40	s	OctV
+cell	C40	n	4294967296.0
+cell	D40	s	40000000000
+cell	A41	s	oct_neg_past_long
+cell	B41	s	OctV
+cell	C41	n	-2147483649.0
+cell	D41	s	1777777777757777777777
+cell	A42	s	oct_round
+cell	B42	s	OctV
+cell	C42	n	7.5
+cell	D42	s	10
+cell	A43	s	oct_text_bad
+cell	B43	s	OctV
+cell	C43	s	x
+cell	D43	e	#VALUE!
+cell	A44	s	oct_int_neg
+cell	B44	s	OctInt
+cell	C44	n	-1.0
+cell	D44	s	177777
+cell	A45	s	oct_lng_neg
+cell	B45	s	OctLng
+cell	C45	n	-1.0
+cell	D45	s	37777777777
+cell	A46	s	hex_literals
+cell	B46	s	HexLiterals
+cell	C46	s	FFFF|FFFF8000|FFFF7FFF|FFFF|FFFF|177777|777|FFFF|0|FF|FFFFFFFFFFFFFFFF|BEEF
+cell	A47	s	hex_null
+cell	B47	s	HexNull
+cell	C47	n	1.0
+cell	D47	s	Null
+cell	A48	s	oct_null
+cell	B48	s	HexNull
+cell	C48	n	2.0
+cell	D48	s	Null
+cell	A49	s	hex_empty_text
+cell	B49	s	HexNull
+cell	C49	n	3.0
+cell	D49	s	[0]
+cell	A50	s	hex_empty_type
+cell	B50	s	HexNull
+cell	C50	n	4.0
+cell	D50	s	String
+cell	A51	s	oct_empty_text
+cell	B51	s	HexNull
+cell	C51	n	5.0
+cell	D51	s	[0]
+cell	A52	s	sw_first
+cell	B52	s	SwTwo
+cell	C52	b	TRUE
+cell	D52	s	a
+cell	E52	b	TRUE
+cell	F52	s	b
+cell	G52	s	a
+cell	A53	s	sw_second
+cell	B53	s	SwTwo
+cell	C53	b	FALSE
+cell	D53	s	a
+cell	E53	b	TRUE
+cell	F53	s	b
+cell	G53	s	b
+cell	A54	s	sw_none
+cell	B54	s	SwTwo
+cell	C54	b	FALSE
+cell	D54	s	a
+cell	E54	b	FALSE
+cell	F54	s	b
+cell	G54	n	0.0
+cell	A55	s	sw_number_test
+cell	B55	s	SwTwo
+cell	C55	n	0.0
+cell	D55	s	a
+cell	E55	n	5.0
+cell	F55	s	b
+cell	G55	s	b
+cell	A56	s	sw_text_true
+cell	B56	s	SwTwo
+cell	C56	s	True
+cell	D56	s	a
+cell	E56	b	TRUE
+cell	F56	s	b
+cell	G56	s	a
+cell	A57	s	sw_text_number
+cell	B57	s	SwTwo
+cell	C57	s	0
+cell	D57	s	a
+cell	E57	s	1
+cell	F57	s	b
+cell	G57	s	b
+cell	A58	s	sw_text_bad
+cell	B58	s	SwTwo
+cell	C58	s	x
+cell	D58	s	a
+cell	E58	b	TRUE
+cell	F58	s	b
+cell	G58	e	#VALUE!
+cell	A59	s	sw_empty_test
+cell	B59	s	SwTwo
+cell	D59	s	a
+cell	E59	b	TRUE
+cell	F59	s	b
+cell	G59	s	b
+cell	A60	s	sw_error_test
+cell	B60	s	SwTwo
+cell	C60	e	#N/A
+cell	D60	s	a
+cell	E60	b	TRUE
+cell	F60	s	b
+cell	G60	e	#VALUE!
+cell	A61	s	sw_error_value
+cell	B61	s	SwTwo
+cell	C61	b	TRUE
+cell	D61	e	#N/A
+cell	E61	b	FALSE
+cell	F61	s	b
+cell	G61	e	#N/A
+cell	A62	s	sw_number_value
+cell	B62	s	SwOne
+cell	C62	b	TRUE
+cell	D62	n	42.0
+cell	E62	n	42.0
+cell	A63	s	sw_one_none
+cell	B63	s	SwOne
+cell	C63	b	FALSE
+cell	D63	n	42.0
+cell	E63	n	0.0
+cell	A64	s	sw_three
+cell	B64	s	SwThree
+cell	C64	b	FALSE
+cell	D64	n	1.0
+cell	E64	b	FALSE
+cell	F64	n	2.0
+cell	G64	b	TRUE
+cell	H64	n	3.0
+cell	I64	n	3.0
+cell	A65	s	sw_three_none
+cell	B65	s	SwThree
+cell	C65	b	FALSE
+cell	D65	n	1.0
+cell	E65	b	FALSE
+cell	F65	n	2.0
+cell	G65	b	FALSE
+cell	H65	n	3.0
+cell	I65	n	0.0
+cell	A66	s	sw_none_type
+cell	B66	s	SwNone
+cell	C66	s	Null
+cell	A67	s	sw_odd
+cell	B67	s	SwOdd
+cell	C67	b	TRUE
+cell	D67	e	#VALUE!
+cell	A68	s	sw_odd_false
+cell	B68	s	SwOdd
+cell	C68	b	FALSE
+cell	D68	e	#VALUE!
+cell	A69	s	sw_grade_a
+cell	B69	s	SwGrade
+cell	C69	n	95.0
+cell	D69	s	A
+cell	A70	s	sw_grade_c
+cell	B70	s	SwGrade
+cell	C70	n	72.5
+cell	D70	s	C
+cell	A71	s	sw_grade_f
+cell	B71	s	SwGrade
+cell	C71	n	10.0
+cell	D71	s	F
+cell	A72	s	sw_grade_text
+cell	B72	s	SwGrade
+cell	C72	s	85
+cell	D72	s	B
+cell	A73	s	sw_evaluates_all
+cell	B73	s	SwEvaluatesAll
+cell	C73	s	a|TrueaTrueb
+cell	A74	s	ch_1
+cell	B74	s	Ch
+cell	C74	n	1.0
+cell	D74	s	a
+cell	E74	s	b
+cell	F74	s	c
+cell	G74	s	a
+cell	A75	s	ch_3
+cell	B75	s	Ch
+cell	C75	n	3.0
+cell	D75	s	a
+cell	E75	s	b
+cell	F75	s	c
+cell	G75	s	c
+cell	A76	s	ch_0
+cell	B76	s	Ch
+cell	C76	n	0.0
+cell	D76	s	a
+cell	E76	s	b
+cell	F76	s	c
+cell	G76	n	0.0
+cell	A77	s	ch_4
+cell	B77	s	Ch
+cell	C77	n	4.0
+cell	D77	s	a
+cell	E77	s	b
+cell	F77	s	c
+cell	G77	n	0.0
+cell	A78	s	ch_neg
+cell	B78	s	Ch
+cell	C78	n	-1.0
+cell	D78	s	a
+cell	E78	s	b
+cell	F78	s	c
+cell	G78	n	0.0
+cell	A79	s	ch_1_4
+cell	B79	s	Ch
+cell	C79	n	1.4
+cell	D79	s	a
+cell	E79	s	b
+cell	F79	s	c
+cell	G79	s	a
+cell	A80	s	ch_1_5
+cell	B80	s	Ch
+cell	C80	n	1.5
+cell	D80	s	a
+cell	E80	s	b
+cell	F80	s	c
+cell	G80	s	a
+cell	A81	s	ch_1_6
+cell	B81	s	Ch
+cell	C81	n	1.6
+cell	D81	s	a
+cell	E81	s	b
+cell	F81	s	c
+cell	G81	s	a
+cell	A82	s	ch_2_5
+cell	B82	s	Ch
+cell	C82	n	2.5
+cell	D82	s	a
+cell	E82	s	b
+cell	F82	s	c
+cell	G82	s	b
+cell	A83	s	ch_0_5
+cell	B83	s	Ch
+cell	C83	n	0.5
+cell	D83	s	a
+cell	E83	s	b
+cell	F83	s	c
+cell	G83	n	0.0
+cell	A84	s	ch_0_6
+cell	B84	s	Ch
+cell	C84	n	0.6
+cell	D84	s	a
+cell	E84	s	b
+cell	F84	s	c
+cell	G84	n	0.0
+cell	A85	s	ch_3_5
+cell	B85	s	Ch
+cell	C85	n	3.5
+cell	D85	s	a
+cell	E85	s	b
+cell	F85	s	c
+cell	G85	s	c
+cell	A86	s	ch_3_4
+cell	B86	s	Ch
+cell	C86	n	3.4
+cell	D86	s	a
+cell	E86	s	b
+cell	F86	s	c
+cell	G86	s	c
+cell	A87	s	ch_huge
+cell	B87	s	Ch
+cell	C87	n	1e20
+cell	D87	s	a
+cell	E87	s	b
+cell	F87	s	c
+cell	G87	n	0.0
+cell	A88	s	ch_text
+cell	B88	s	Ch
+cell	C88	s	2
+cell	D88	s	a
+cell	E88	s	b
+cell	F88	s	c
+cell	G88	s	b
+cell	A89	s	ch_text_bad
+cell	B89	s	Ch
+cell	C89	s	x
+cell	D89	s	a
+cell	E89	s	b
+cell	F89	s	c
+cell	G89	e	#VALUE!
+cell	A90	s	ch_empty
+cell	B90	s	Ch
+cell	D90	s	a
+cell	E90	s	b
+cell	F90	s	c
+cell	G90	n	0.0
+cell	A91	s	ch_true
+cell	B91	s	Ch
+cell	C91	b	TRUE
+cell	D91	s	a
+cell	E91	s	b
+cell	F91	s	c
+cell	G91	n	0.0
+cell	A92	s	ch_error
+cell	B92	s	Ch
+cell	C92	e	#N/A
+cell	D92	s	a
+cell	E92	s	b
+cell	F92	s	c
+cell	G92	e	#VALUE!
+cell	A93	s	ch_number_choice
+cell	B93	s	Ch
+cell	C93	n	2.0
+cell	D93	n	1.0
+cell	E93	n	2.5
+cell	F93	n	3.0
+cell	G93	n	2.5
+cell	A94	s	ch_error_choice
+cell	B94	s	Ch
+cell	C94	n	1.0
+cell	D94	e	#N/A
+cell	E94	s	b
+cell	F94	s	c
+cell	G94	e	#N/A
+cell	A95	s	ch_one
+cell	B95	s	ChOne
+cell	C95	n	1.0
+cell	D95	s	only
+cell	E95	s	only
+cell	A96	s	ch_one_past
+cell	B96	s	ChOne
+cell	C96	n	2.0
+cell	D96	s	only
+cell	E96	n	0.0
+cell	A97	s	ch_type_0
+cell	B97	s	ChType
+cell	C97	n	0.0
+cell	D97	s	Null
+cell	A98	s	ch_type_3
+cell	B98	s	ChType
+cell	C98	n	3.0
+cell	D98	s	Null
+cell	A99	s	ch_evaluates_all
+cell	B99	s	ChEvaluatesAll
+cell	C99	s	b|abc
+cell	A100	s	ch_keeps_type
+cell	B100	s	ChKeepsType
+cell	C100	s	Integer Currency Date
+case	hex_zero	D2	HexV(C2)	s	0
+case	hex_255	D3	HexV(C3)	s	FF
+case	hex_big	D4	HexV(C4)	s	7FFFFFFF
+case	hex_neg_one	D5	HexV(C5)	s	FFFFFFFFFFFFFFFF
+case	hex_neg_long_min	D6	HexV(C6)	s	FFFFFFFF80000000
+case	hex_round_half_even	D7	HexV(C7)	s	2
+case	hex_round_half_odd	D8	HexV(C8)	s	4
+case	hex_round_neg_half	D9	HexV(C9)	s	FFFFFFFFFFFFFFFE
+case	hex_round_down	D10	HexV(C10)	s	A
+case	hex_round_up	D11	HexV(C11)	s	B
+case	hex_past_long	D12	HexV(C12)	s	80000000
+case	hex_2_32	D13	HexV(C13)	s	100000000
+case	hex_neg_past_long	D14	HexV(C14)	s	FFFFFFFF7FFFFFFF
+case	hex_huge	D15	HexV(C15)	s	38D7EA4C68000
+case	hex_past_longlong	D16	HexV(C16)	e	#VALUE!
+case	hex_text	D17	HexV(C17)	s	FF
+case	hex_text_hex	D18	HexV(C18)	s	FF
+case	hex_text_bad	D19	HexV(C19)	e	#VALUE!
+case	hex_text_empty	D20	HexV(C20)	e	#VALUE!
+case	hex_empty	D21	HexV(C21)	s	0
+case	hex_true	D22	HexV(C22)	s	FFFF
+case	hex_false	D23	HexV(C23)	s	0
+case	hex_date_cell	D24	HexV(C24)	s	B0FA
+case	hex_error	D25	HexV(C25)	e	#VALUE!
+case	hex_int_neg	D26	HexInt(C26)	s	FFFF
+case	hex_int_min	D27	HexInt(C27)	s	8000
+case	hex_int_pos	D28	HexInt(C28)	s	7FFF
+case	hex_lng_neg	D29	HexLng(C29)	s	FFFFFFFF
+case	hex_lng_neg_small	D30	HexLng(C30)	s	FFFF7FFF
+case	hex_byte	D31	HexByte(C31)	s	FF
+case	hex_cur	D32	HexCur(C32)	s	2
+case	hex_cur_neg	D33	HexCur(C33)	s	FFFFFFFFFFFFFFFF
+case	hex_dollar	D34	HexDollar(C34)	s	FF
+case	hex_dollar_text	D35	HexDollar(C35)	s	10
+case	oct_zero	D36	OctV(C36)	s	0
+case	oct_8	D37	OctV(C37)	s	10
+case	oct_511	D38	OctV(C38)	s	777
+case	oct_neg	D39	OctV(C39)	s	1777777777777777777777
+case	oct_past_long	D40	OctV(C40)	s	40000000000
+case	oct_neg_past_long	D41	OctV(C41)	s	1777777777757777777777
+case	oct_round	D42	OctV(C42)	s	10
+case	oct_text_bad	D43	OctV(C43)	e	#VALUE!
+case	oct_int_neg	D44	OctInt(C44)	s	177777
+case	oct_lng_neg	D45	OctLng(C45)	s	37777777777
+case	hex_literals	C46	HexLiterals()	s	FFFF|FFFF8000|FFFF7FFF|FFFF|FFFF|177777|777|FFFF|0|FF|FFFFFFFFFFFFFFFF|BEEF
+case	hex_null	D47	HexNull(C47)	s	Null
+case	oct_null	D48	HexNull(C48)	s	Null
+case	hex_empty_text	D49	HexNull(C49)	s	[0]
+case	hex_empty_type	D50	HexNull(C50)	s	String
+case	oct_empty_text	D51	HexNull(C51)	s	[0]
+case	sw_first	G52	SwTwo(C52,D52,E52,F52)	s	a
+case	sw_second	G53	SwTwo(C53,D53,E53,F53)	s	b
+case	sw_none	G54	SwTwo(C54,D54,E54,F54)	n	0.0
+case	sw_number_test	G55	SwTwo(C55,D55,E55,F55)	s	b
+case	sw_text_true	G56	SwTwo(C56,D56,E56,F56)	s	a
+case	sw_text_number	G57	SwTwo(C57,D57,E57,F57)	s	b
+case	sw_text_bad	G58	SwTwo(C58,D58,E58,F58)	e	#VALUE!
+case	sw_empty_test	G59	SwTwo(C59,D59,E59,F59)	s	b
+case	sw_error_test	G60	SwTwo(C60,D60,E60,F60)	e	#VALUE!
+case	sw_error_value	G61	SwTwo(C61,D61,E61,F61)	e	#N/A
+case	sw_number_value	E62	SwOne(C62,D62)	n	42.0
+case	sw_one_none	E63	SwOne(C63,D63)	n	0.0
+case	sw_three	I64	SwThree(C64,D64,E64,F64,G64,H64)	n	3.0
+case	sw_three_none	I65	SwThree(C65,D65,E65,F65,G65,H65)	n	0.0
+case	sw_none_type	C66	SwNone()	s	Null
+case	sw_odd	D67	SwOdd(C67)	e	#VALUE!
+case	sw_odd_false	D68	SwOdd(C68)	e	#VALUE!
+case	sw_grade_a	D69	SwGrade(C69)	s	A
+case	sw_grade_c	D70	SwGrade(C70)	s	C
+case	sw_grade_f	D71	SwGrade(C71)	s	F
+case	sw_grade_text	D72	SwGrade(C72)	s	B
+case	sw_evaluates_all	C73	SwEvaluatesAll()	s	a|TrueaTrueb
+case	ch_1	G74	Ch(C74,D74,E74,F74)	s	a
+case	ch_3	G75	Ch(C75,D75,E75,F75)	s	c
+case	ch_0	G76	Ch(C76,D76,E76,F76)	n	0.0
+case	ch_4	G77	Ch(C77,D77,E77,F77)	n	0.0
+case	ch_neg	G78	Ch(C78,D78,E78,F78)	n	0.0
+case	ch_1_4	G79	Ch(C79,D79,E79,F79)	s	a
+case	ch_1_5	G80	Ch(C80,D80,E80,F80)	s	a
+case	ch_1_6	G81	Ch(C81,D81,E81,F81)	s	a
+case	ch_2_5	G82	Ch(C82,D82,E82,F82)	s	b
+case	ch_0_5	G83	Ch(C83,D83,E83,F83)	n	0.0
+case	ch_0_6	G84	Ch(C84,D84,E84,F84)	n	0.0
+case	ch_3_5	G85	Ch(C85,D85,E85,F85)	s	c
+case	ch_3_4	G86	Ch(C86,D86,E86,F86)	s	c
+case	ch_huge	G87	Ch(C87,D87,E87,F87)	n	0.0
+case	ch_text	G88	Ch(C88,D88,E88,F88)	s	b
+case	ch_text_bad	G89	Ch(C89,D89,E89,F89)	e	#VALUE!
+case	ch_empty	G90	Ch(C90,D90,E90,F90)	n	0.0
+case	ch_true	G91	Ch(C91,D91,E91,F91)	n	0.0
+case	ch_error	G92	Ch(C92,D92,E92,F92)	e	#VALUE!
+case	ch_number_choice	G93	Ch(C93,D93,E93,F93)	n	2.5
+case	ch_error_choice	G94	Ch(C94,D94,E94,F94)	e	#N/A
+case	ch_one	E95	ChOne(C95,D95)	s	only
+case	ch_one_past	E96	ChOne(C96,D96)	n	0.0
+case	ch_type_0	D97	ChType(C97)	s	Null
+case	ch_type_3	D98	ChType(C98)	s	Null
+case	ch_evaluates_all	C99	ChEvaluatesAll()	s	b|abc
+case	ch_keeps_type	C100	ChKeepsType()	s	Integer Currency Date

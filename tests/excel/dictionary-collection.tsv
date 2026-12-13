@@ -1,0 +1,720 @@
+# Excel's saved results for the dictionary-collection VBA test workbook. Generated; don't edit.
+sheet	dictionary-collection	127	27
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	same_int_dbl
+cell	B2	s	DictSameKey
+cell	C2	s	int
+cell	D2	n	1.0
+cell	E2	s	dbl
+cell	F2	n	1.0
+cell	G2	b	TRUE
+cell	T2	s	a
+cell	U2	n	1.0
+cell	V2	s	1
+cell	W2	s	A
+cell	X2	n	1.0
+cell	Y2	s	a
+cell	AA2	n	2.0
+cell	A3	s	same_lng_dbl
+cell	B3	s	DictSameKey
+cell	C3	s	lng
+cell	D3	n	1.0
+cell	E3	s	dbl
+cell	F3	n	1.0
+cell	G3	b	TRUE
+cell	T3	s	x y
+cell	U3	s	x
+cell	V3	s	y
+cell	A4	s	same_byte_int
+cell	B4	s	DictSameKey
+cell	C4	s	byte
+cell	D4	n	1.0
+cell	E4	s	int
+cell	F4	n	1.0
+cell	G4	b	TRUE
+cell	A5	s	same_cur_lng
+cell	B5	s	DictSameKey
+cell	C5	s	cur
+cell	D5	n	1.0
+cell	E5	s	lng
+cell	F5	n	1.0
+cell	G5	b	TRUE
+cell	A6	s	same_date_dbl
+cell	B6	s	DictSameKey
+cell	C6	s	date
+cell	D6	n	1.0
+cell	E6	s	dbl
+cell	F6	n	1.0
+cell	G6	b	TRUE
+cell	A7	s	same_sng_dbl_exact
+cell	B7	s	DictSameKey
+cell	C7	s	sng
+cell	D7	n	1.5
+cell	E7	s	dbl
+cell	F7	n	1.5
+cell	G7	b	TRUE
+cell	A8	s	same_sng_dbl_inexact
+cell	B8	s	DictSameKey
+cell	C8	s	sng
+cell	D8	n	0.1
+cell	E8	s	dbl
+cell	F8	n	0.1
+cell	G8	b	TRUE
+cell	A9	s	same_bool_true
+cell	B9	s	DictSameKey
+cell	C9	s	bool
+cell	D9	b	TRUE
+cell	E9	s	lng
+cell	F9	n	-1.0
+cell	G9	b	TRUE
+cell	A10	s	same_bool_false
+cell	B10	s	DictSameKey
+cell	C10	s	bool
+cell	D10	b	FALSE
+cell	E10	s	lng
+cell	F10	n	0.0
+cell	G10	b	TRUE
+cell	A11	s	same_dbl_str
+cell	B11	s	DictSameKey
+cell	C11	s	dbl
+cell	D11	n	1.0
+cell	E11	s	str
+cell	F11	n	1.0
+cell	G11	b	FALSE
+cell	A12	s	same_str_dbl
+cell	B12	s	DictSameKey
+cell	C12	s	str
+cell	D12	n	1.0
+cell	E12	s	dbl
+cell	F12	n	1.0
+cell	G12	b	FALSE
+cell	A13	s	same_empty_zero
+cell	B13	s	DictSameKey
+cell	C13	s	empty
+cell	D13	n	0.0
+cell	E13	s	dbl
+cell	F13	n	0.0
+cell	G13	b	TRUE
+cell	A14	s	same_empty_text
+cell	B14	s	DictSameKey
+cell	C14	s	empty
+cell	D14	n	0.0
+cell	E14	s	str
+cell	F14	s	
+cell	G14	b	TRUE
+cell	A15	s	same_empty_empty
+cell	B15	s	DictSameKey
+cell	C15	s	empty
+cell	D15	n	0.0
+cell	E15	s	empty
+cell	F15	n	0.0
+cell	G15	b	TRUE
+cell	A16	s	same_null_null
+cell	B16	s	DictSameKey
+cell	C16	s	null
+cell	D16	n	0.0
+cell	E16	s	null
+cell	F16	n	0.0
+cell	G16	b	TRUE
+cell	A17	s	same_null_empty
+cell	B17	s	DictSameKey
+cell	C17	s	null
+cell	D17	n	0.0
+cell	E17	s	empty
+cell	F17	n	0.0
+cell	G17	b	FALSE
+cell	A18	s	same_case_binary
+cell	B18	s	DictSameKey
+cell	C18	s	str
+cell	D18	s	a
+cell	E18	s	str
+cell	F18	s	A
+cell	G18	b	FALSE
+cell	A19	s	same_case_text
+cell	B19	s	DictSameKey
+cell	C19	s	str
+cell	D19	s	a
+cell	E19	s	str
+cell	F19	s	A
+cell	G19	n	1.0
+cell	H19	b	TRUE
+cell	A20	s	same_case_database
+cell	B20	s	DictSameKey
+cell	C20	s	str
+cell	D20	s	a
+cell	E20	s	str
+cell	F20	s	A
+cell	G20	n	2.0
+cell	H20	b	TRUE
+cell	A21	s	same_space
+cell	B21	s	DictSameKey
+cell	C21	s	str
+cell	D21	s	abc 
+cell	E21	s	str
+cell	F21	s	abc
+cell	G21	n	1.0
+cell	H21	b	FALSE
+cell	A22	s	same_text_number_text_mode
+cell	B22	s	DictSameKey
+cell	C22	s	str
+cell	D22	s	1
+cell	E22	s	dbl
+cell	F22	n	1.0
+cell	G22	n	1.0
+cell	H22	b	FALSE
+cell	A23	s	kept_lng_dbl
+cell	B23	s	DictKeptKey
+cell	C23	s	lng
+cell	D23	n	1.0
+cell	E23	s	dbl
+cell	F23	n	1.0
+cell	G23	s	1 Long 2
+cell	A24	s	kept_dbl_cur
+cell	B24	s	DictKeptKey
+cell	C24	s	dbl
+cell	D24	n	2.0
+cell	E24	s	cur
+cell	F24	n	2.0
+cell	G24	s	1 Double 2
+cell	A25	s	kept_str_dbl
+cell	B25	s	DictKeptKey
+cell	C25	s	str
+cell	D25	n	3.0
+cell	E25	s	dbl
+cell	F25	n	3.0
+cell	G25	s	2 String 1
+cell	A26	s	dict_count
+cell	B26	s	DictDo
+cell	C26	s	count
+cell	D26	s	3 Long
+cell	A27	s	dict_exists
+cell	B27	s	DictDo
+cell	C27	s	exists
+cell	D27	s	True False False 3
+cell	A28	s	dict_read_missing
+cell	B28	s	DictDo
+cell	C28	s	read_missing
+cell	D28	s	4 Empty a=1,b=2,c=3,z=
+cell	A29	s	dict_isempty_missing
+cell	B29	s	DictDo
+cell	C29	s	isempty_missing
+cell	D29	s	True 4
+cell	A30	s	dict_set_new
+cell	B30	s	DictDo
+cell	C30	s	set_new
+cell	D30	s	a=1,b=2,c=3,z=26
+cell	A31	s	dict_set_existing
+cell	B31	s	DictDo
+cell	C31	s	set_existing
+cell	D31	s	a=1,b=two,c=3
+cell	A32	s	dict_item_explicit
+cell	B32	s	DictDo
+cell	C32	s	item_explicit
+cell	D32	n	12.0
+cell	A33	s	dict_keys
+cell	B33	s	DictDo
+cell	C33	s	keys
+cell	D33	s	a,b,c 0 2
+cell	A34	s	dict_items
+cell	B34	s	DictDo
+cell	C34	s	items
+cell	D34	s	1,2,3 Variant()
+cell	A35	s	dict_keys_index
+cell	B35	s	DictDo
+cell	C35	s	keys_index
+cell	D35	s	b3
+cell	A36	s	dict_keys_late_index
+cell	B36	s	DictDo
+cell	C36	s	keys_late_index
+cell	D36	e	#VALUE!
+cell	A37	s	dict_remove_readd
+cell	B37	s	DictDo
+cell	C37	s	remove_readd
+cell	D37	s	b=2,c=3,a=4
+cell	A38	s	dict_remove_count
+cell	B38	s	DictDo
+cell	C38	s	remove_count
+cell	D38	s	2 False a=1,c=3
+cell	A39	s	dict_removeall
+cell	B39	s	DictDo
+cell	C39	s	removeall
+cell	D39	s	0 -1
+cell	A40	s	dict_empty_keys
+cell	B40	s	DictDo
+cell	C40	s	empty_keys
+cell	D40	s	0 -1 -1
+cell	A41	s	dict_key_rename
+cell	B41	s	DictDo
+cell	C41	s	key_rename
+cell	D41	s	a=1,z=2,c=3
+cell	A42	s	dict_comparemode
+cell	B42	s	DictDo
+cell	C42	s	comparemode
+cell	D42	n	0.0
+cell	A43	s	dict_comparemode_text
+cell	B43	s	DictDo
+cell	C43	s	comparemode_text
+cell	D43	s	1 Ab=2
+cell	A44	s	dict_comparemode_after_removeall
+cell	B44	s	DictDo
+cell	C44	s	comparemode_after_removeall
+cell	D44	b	TRUE
+cell	A45	s	dict_for_each_items
+cell	B45	s	DictDo
+cell	C45	s	for_each_items
+cell	D45	s	123
+cell	A46	s	dict_numbers
+cell	B46	s	DictDo
+cell	C46	s	numbers
+cell	D46	s	9 16 False 5
+cell	A47	s	dict_many
+cell	B47	s	DictDo
+cell	C47	s	many
+cell	D47	s	101 1 3 199 2 two
+cell	A48	s	dict_named_args
+cell	B48	s	DictDo
+cell	C48	s	named_args
+cell	D48	n	11.0
+cell	A49	s	dict_alias
+cell	B49	s	DictDo
+cell	C49	s	alias
+cell	D49	s	4 True
+cell	A50	s	dict_two_dicts
+cell	B50	s	DictDo
+cell	C50	s	two_dicts
+cell	D50	b	FALSE
+cell	A51	s	dict_byval_param
+cell	B51	s	DictDo
+cell	C51	s	byval_param
+cell	D51	s	a=1,b=2,c=3,q=Q
+cell	A52	s	dict_nested
+cell	B52	s	DictDo
+cell	C52	s	nested
+cell	D52	s	11 Dictionary 4
+cell	A53	s	dict_array_item
+cell	B53	s	DictDo
+cell	C53	s	array_item
+cell	D53	s	2 20
+cell	A54	s	dict_typename
+cell	B54	s	DictDo
+cell	C54	s	typename
+cell	D54	s	Dictionary True True
+cell	A55	s	dict_with_block
+cell	B55	s	DictDo
+cell	C55	s	with_block
+cell	D55	s	4 9
+cell	A56	s	dict_null_key
+cell	B56	s	DictDo
+cell	C56	s	null_key
+cell	D56	s	True n
+cell	A57	s	dict_error_key
+cell	B57	s	DictDo
+cell	C57	s	error_key
+cell	D57	s	True False
+cell	A58	s	dict_nothing_is
+cell	B58	s	DictDo
+cell	C58	s	nothing_is
+cell	D58	s	False True
+cell	A59	s	dict_module_variable
+cell	B59	s	DictDo
+cell	C59	s	module_variable
+cell	D59	s	x=2,y=1
+cell	A60	s	dict_not_a_case
+cell	B60	s	DictDo
+cell	C60	s	not_a_case
+cell	D60	s	case not covered
+cell	A61	s	dict_err_add_existing
+cell	B61	s	DictErr
+cell	C61	s	add_existing
+cell	D61	s	error 457
+cell	A62	s	dict_err_add_existing_number
+cell	B62	s	DictErr
+cell	C62	s	add_existing_number
+cell	D62	s	error 457
+cell	A63	s	dict_err_remove_missing
+cell	B63	s	DictErr
+cell	C63	s	remove_missing
+cell	D63	s	error 32811
+cell	A64	s	dict_err_key_rename_missing
+cell	B64	s	DictErr
+cell	C64	s	key_rename_missing
+cell	D64	s	error 32811
+cell	A65	s	dict_err_key_rename_existing
+cell	B65	s	DictErr
+cell	C65	s	key_rename_existing
+cell	D65	s	error 457
+cell	A66	s	dict_err_comparemode_with_items
+cell	B66	s	DictErr
+cell	C66	s	comparemode_with_items
+cell	D66	s	error 5
+cell	A67	s	dict_err_comparemode_negative
+cell	B67	s	DictErr
+cell	C67	s	comparemode_negative
+cell	D67	s	error 5
+cell	A68	s	dict_err_text_mode_duplicate
+cell	B68	s	DictErr
+cell	C68	s	text_mode_duplicate
+cell	D68	s	error 457
+cell	A69	s	dict_err_array_key
+cell	B69	s	DictErr
+cell	C69	s	array_key
+cell	D69	s	error 5
+cell	A70	s	dict_err_add_missing_item
+cell	B70	s	DictErr
+cell	C70	s	add_missing_item
+cell	D70	s	error 450
+cell	A71	s	dict_err_let_object
+cell	B71	s	DictErr
+cell	C71	s	let_object
+cell	D71	s	error 450
+cell	A72	s	dict_err_nothing_count
+cell	B72	s	DictErr
+cell	C72	s	nothing_count
+cell	D72	s	error 91
+cell	A73	s	dict_err_vartype
+cell	B73	s	DictErr
+cell	C73	s	vartype
+cell	D73	s	no error
+cell	A74	s	distinct
+cell	B74	s	DictDistinct
+cell	C74	s	range T2:AA2
+cell	D74	s	6|String:a:2|Double:1:2|String:1:1|String:A:1|Empty::1|Double:2:1
+cell	A75	s	range_keys
+cell	B75	s	DictRangeKeys
+cell	C75	s	range T2:AA2
+cell	D75	s	8 Range False
+cell	A76	s	range_item
+cell	B76	s	DictRangeItem
+cell	C76	s	range T3
+cell	D76	s	Range x y
+cell	A77	s	keys_out
+cell	B77	s	DictKeysOut
+cell	C77	s	first
+cell	A78	s	object_out
+cell	B78	s	DictObjectOut
+cell	C78	e	#VALUE!
+cell	A79	s	distinct_words
+cell	B79	s	DictDistinctWords
+cell	C79	s	a b a c b
+cell	D79	n	3.0
+cell	A80	s	distinct_words_spaces
+cell	B80	s	DictDistinctWords
+cell	C80	s	  a  A a 
+cell	D80	n	2.0
+cell	A81	s	coll_count
+cell	B81	s	CollDo
+cell	C81	s	count
+cell	D81	s	3 Long
+cell	A82	s	coll_item_index
+cell	B82	s	CollDo
+cell	C82	s	item_index
+cell	D82	s	ac
+cell	A83	s	coll_item_key
+cell	B83	s	CollDo
+cell	C83	s	item_key
+cell	D83	s	bab
+cell	A84	s	coll_item_fraction
+cell	B84	s	CollDo
+cell	C84	s	item_fraction
+cell	D84	s	bb
+cell	A85	s	coll_for_each
+cell	B85	s	CollDo
+cell	C85	s	for_each
+cell	D85	s	a,b,c
+cell	A86	s	coll_before_index
+cell	B86	s	CollDo
+cell	C86	s	before_index
+cell	D86	s	x,a,b,c
+cell	A87	s	coll_after_index
+cell	B87	s	CollDo
+cell	C87	s	after_index
+cell	D87	s	a,x,b,c
+cell	A88	s	coll_before_key
+cell	B88	s	CollDo
+cell	C88	s	before_key
+cell	D88	s	a,x,b,c
+cell	A89	s	coll_after_last
+cell	B89	s	CollDo
+cell	C89	s	after_last
+cell	D89	s	a,b,c,x
+cell	A90	s	coll_remove_index
+cell	B90	s	CollDo
+cell	C90	s	remove_index
+cell	D90	s	b,c 2
+cell	A91	s	coll_remove_key
+cell	B91	s	CollDo
+cell	C91	s	remove_key
+cell	D91	s	a,c a
+cell	A92	s	coll_remove_readd_key
+cell	B92	s	CollDo
+cell	C92	s	remove_readd_key
+cell	D92	s	b,c,z z
+cell	A93	s	coll_named_args
+cell	B93	s	CollDo
+cell	C93	s	named_args
+cell	D93	s	n4
+cell	A94	s	coll_empty_key
+cell	B94	s	CollDo
+cell	C94	s	empty_key
+cell	D94	s	e4
+cell	A95	s	coll_typename
+cell	B95	s	CollDo
+cell	C95	s	typename
+cell	D95	s	Collection True True True
+cell	A96	s	coll_alias
+cell	B96	s	CollDo
+cell	C96	s	alias
+cell	D96	s	4 True
+cell	A97	s	coll_nested
+cell	B97	s	CollDo
+cell	C97	s	nested
+cell	D97	s	inner 1 Collection
+cell	A98	s	coll_array_item
+cell	B98	s	CollDo
+cell	C98	s	array_item
+cell	D98	s	9 2
+cell	A99	s	coll_late_bound
+cell	B99	s	CollDo
+cell	C99	s	late_bound
+cell	D99	s	4 d a
+cell	A100	s	coll_empty_collection
+cell	B100	s	CollDo
+cell	C100	s	empty_collection
+cell	D100	s	0
+cell	A101	s	coll_with_block
+cell	B101	s	CollDo
+cell	C101	s	with_block
+cell	D101	s	4w
+cell	A102	s	coll_err_item_zero
+cell	B102	s	CollErr
+cell	C102	s	item_zero
+cell	D102	s	error 9
+cell	A103	s	coll_err_item_past_end
+cell	B103	s	CollErr
+cell	C103	s	item_past_end
+cell	D103	s	error 9
+cell	A104	s	coll_err_item_negative
+cell	B104	s	CollErr
+cell	C104	s	item_negative
+cell	D104	s	error 9
+cell	A105	s	coll_err_item_missing_key
+cell	B105	s	CollErr
+cell	C105	s	item_missing_key
+cell	D105	s	error 5
+cell	A106	s	coll_err_item_text_number
+cell	B106	s	CollErr
+cell	C106	s	item_text_number
+cell	D106	s	error 5
+cell	A107	s	coll_err_item_null
+cell	B107	s	CollErr
+cell	C107	s	item_null
+cell	D107	s	error 13
+cell	A108	s	coll_err_duplicate_key
+cell	B108	s	CollErr
+cell	C108	s	duplicate_key
+cell	D108	s	error 457
+cell	A109	s	coll_err_number_key
+cell	B109	s	CollErr
+cell	C109	s	number_key
+cell	D109	s	error 13
+cell	A110	s	coll_err_empty_key
+cell	B110	s	CollErr
+cell	C110	s	empty_key
+cell	D110	s	error 13
+cell	A111	s	coll_err_before_and_after
+cell	B111	s	CollErr
+cell	C111	s	before_and_after
+cell	D111	s	error 5
+cell	A112	s	coll_err_before_zero
+cell	B112	s	CollErr
+cell	C112	s	before_zero
+cell	D112	s	error 9
+cell	A113	s	coll_err_before_past_end
+cell	B113	s	CollErr
+cell	C113	s	before_past_end
+cell	D113	s	error 9
+cell	A114	s	coll_err_after_past_end
+cell	B114	s	CollErr
+cell	C114	s	after_past_end
+cell	D114	s	error 9
+cell	A115	s	coll_err_before_missing_key
+cell	B115	s	CollErr
+cell	C115	s	before_missing_key
+cell	D115	s	error 5
+cell	A116	s	coll_err_remove_past_end
+cell	B116	s	CollErr
+cell	C116	s	remove_past_end
+cell	D116	s	error 9
+cell	A117	s	coll_err_remove_missing_key
+cell	B117	s	CollErr
+cell	C117	s	remove_missing_key
+cell	D117	s	error 5
+cell	A118	s	coll_err_assign_item
+cell	B118	s	CollErr
+cell	C118	s	assign_item
+cell	D118	s	error 451
+cell	A119	s	coll_err_let_object
+cell	B119	s	CollErr
+cell	C119	s	let_object
+cell	D119	s	error 450
+cell	A120	s	coll_err_nothing_count
+cell	B120	s	CollErr
+cell	C120	s	nothing_count
+cell	D120	s	error 91
+cell	A121	s	coll_err_exists
+cell	B121	s	CollErr
+cell	C121	s	exists
+cell	D121	s	error 438
+cell	A122	s	as_new
+cell	B122	s	CollAsNew
+cell	C122	s	2 0 False
+cell	A123	s	returned
+cell	B123	s	CollReturned
+cell	C123	s	one two  three
+cell	D123	s	3 one,two,three
+cell	A124	s	coll_distinct
+cell	B124	s	CollDistinct
+cell	C124	s	range T2:AA2
+cell	D124	n	3.0
+cell	A125	s	word_2
+cell	B125	s	CollWord
+cell	C125	s	one two three
+cell	D125	n	2.0
+cell	E125	s	two
+cell	A126	s	word_past_end
+cell	B126	s	CollWord
+cell	C126	s	one two
+cell	D126	n	5.0
+cell	E126	e	#VALUE!
+cell	A127	s	qualified
+cell	B127	s	CollQualified
+cell	C127	s	a-bc-d
+cell	D127	s	2|a\tbc\td|-bc|6
+case	same_int_dbl	G2	DictSameKey(C2,D2,E2,F2)	b	TRUE
+case	same_lng_dbl	G3	DictSameKey(C3,D3,E3,F3)	b	TRUE
+case	same_byte_int	G4	DictSameKey(C4,D4,E4,F4)	b	TRUE
+case	same_cur_lng	G5	DictSameKey(C5,D5,E5,F5)	b	TRUE
+case	same_date_dbl	G6	DictSameKey(C6,D6,E6,F6)	b	TRUE
+case	same_sng_dbl_exact	G7	DictSameKey(C7,D7,E7,F7)	b	TRUE
+case	same_sng_dbl_inexact	G8	DictSameKey(C8,D8,E8,F8)	b	TRUE
+case	same_bool_true	G9	DictSameKey(C9,D9,E9,F9)	b	TRUE
+case	same_bool_false	G10	DictSameKey(C10,D10,E10,F10)	b	TRUE
+case	same_dbl_str	G11	DictSameKey(C11,D11,E11,F11)	b	FALSE
+case	same_str_dbl	G12	DictSameKey(C12,D12,E12,F12)	b	FALSE
+case	same_empty_zero	G13	DictSameKey(C13,D13,E13,F13)	b	TRUE
+case	same_empty_text	G14	DictSameKey(C14,D14,E14,F14)	b	TRUE
+case	same_empty_empty	G15	DictSameKey(C15,D15,E15,F15)	b	TRUE
+case	same_null_null	G16	DictSameKey(C16,D16,E16,F16)	b	TRUE
+case	same_null_empty	G17	DictSameKey(C17,D17,E17,F17)	b	FALSE
+case	same_case_binary	G18	DictSameKey(C18,D18,E18,F18)	b	FALSE
+case	same_case_text	H19	DictSameKey(C19,D19,E19,F19,G19)	b	TRUE
+case	same_case_database	H20	DictSameKey(C20,D20,E20,F20,G20)	b	TRUE
+case	same_space	H21	DictSameKey(C21,D21,E21,F21,G21)	b	FALSE
+case	same_text_number_text_mode	H22	DictSameKey(C22,D22,E22,F22,G22)	b	FALSE
+case	kept_lng_dbl	G23	DictKeptKey(C23,D23,E23,F23)	s	1 Long 2
+case	kept_dbl_cur	G24	DictKeptKey(C24,D24,E24,F24)	s	1 Double 2
+case	kept_str_dbl	G25	DictKeptKey(C25,D25,E25,F25)	s	2 String 1
+case	dict_count	D26	DictDo(C26)	s	3 Long
+case	dict_exists	D27	DictDo(C27)	s	True False False 3
+case	dict_read_missing	D28	DictDo(C28)	s	4 Empty a=1,b=2,c=3,z=
+case	dict_isempty_missing	D29	DictDo(C29)	s	True 4
+case	dict_set_new	D30	DictDo(C30)	s	a=1,b=2,c=3,z=26
+case	dict_set_existing	D31	DictDo(C31)	s	a=1,b=two,c=3
+case	dict_item_explicit	D32	DictDo(C32)	n	12.0
+case	dict_keys	D33	DictDo(C33)	s	a,b,c 0 2
+case	dict_items	D34	DictDo(C34)	s	1,2,3 Variant()
+case	dict_keys_index	D35	DictDo(C35)	s	b3
+case	dict_keys_late_index	D36	DictDo(C36)	e	#VALUE!
+case	dict_remove_readd	D37	DictDo(C37)	s	b=2,c=3,a=4
+case	dict_remove_count	D38	DictDo(C38)	s	2 False a=1,c=3
+case	dict_removeall	D39	DictDo(C39)	s	0 -1
+case	dict_empty_keys	D40	DictDo(C40)	s	0 -1 -1
+case	dict_key_rename	D41	DictDo(C41)	s	a=1,z=2,c=3
+case	dict_comparemode	D42	DictDo(C42)	n	0.0
+case	dict_comparemode_text	D43	DictDo(C43)	s	1 Ab=2
+case	dict_comparemode_after_removeall	D44	DictDo(C44)	b	TRUE
+case	dict_for_each_items	D45	DictDo(C45)	s	123
+case	dict_numbers	D46	DictDo(C46)	s	9 16 False 5
+case	dict_many	D47	DictDo(C47)	s	101 1 3 199 2 two
+case	dict_named_args	D48	DictDo(C48)	n	11.0
+case	dict_alias	D49	DictDo(C49)	s	4 True
+case	dict_two_dicts	D50	DictDo(C50)	b	FALSE
+case	dict_byval_param	D51	DictDo(C51)	s	a=1,b=2,c=3,q=Q
+case	dict_nested	D52	DictDo(C52)	s	11 Dictionary 4
+case	dict_array_item	D53	DictDo(C53)	s	2 20
+case	dict_typename	D54	DictDo(C54)	s	Dictionary True True
+case	dict_with_block	D55	DictDo(C55)	s	4 9
+case	dict_null_key	D56	DictDo(C56)	s	True n
+case	dict_error_key	D57	DictDo(C57)	s	True False
+case	dict_nothing_is	D58	DictDo(C58)	s	False True
+case	dict_module_variable	D59	DictDo(C59)	s	x=2,y=1
+case	dict_not_a_case	D60	DictDo(C60)	s	case not covered
+case	dict_err_add_existing	D61	DictErr(C61)	s	error 457
+case	dict_err_add_existing_number	D62	DictErr(C62)	s	error 457
+case	dict_err_remove_missing	D63	DictErr(C63)	s	error 32811
+case	dict_err_key_rename_missing	D64	DictErr(C64)	s	error 32811
+case	dict_err_key_rename_existing	D65	DictErr(C65)	s	error 457
+case	dict_err_comparemode_with_items	D66	DictErr(C66)	s	error 5
+case	dict_err_comparemode_negative	D67	DictErr(C67)	s	error 5
+case	dict_err_text_mode_duplicate	D68	DictErr(C68)	s	error 457
+case	dict_err_array_key	D69	DictErr(C69)	s	error 5
+case	dict_err_add_missing_item	D70	DictErr(C70)	s	error 450
+case	dict_err_let_object	D71	DictErr(C71)	s	error 450
+case	dict_err_nothing_count	D72	DictErr(C72)	s	error 91
+case	dict_err_vartype	D73	DictErr(C73)	s	no error
+case	distinct	D74	DictDistinct(T2:AA2)	s	6|String:a:2|Double:1:2|String:1:1|String:A:1|Empty::1|Double:2:1
+case	range_keys	D75	DictRangeKeys(T2:AA2)	s	8 Range False
+case	range_item	D76	DictRangeItem(T3)	s	Range x y
+case	keys_out	C77	DictKeysOut()	s	first
+case	object_out	C78	DictObjectOut()	e	#VALUE!
+case	distinct_words	D79	DictDistinctWords(C79)	n	3.0
+case	distinct_words_spaces	D80	DictDistinctWords(C80)	n	2.0
+case	coll_count	D81	CollDo(C81)	s	3 Long
+case	coll_item_index	D82	CollDo(C82)	s	ac
+case	coll_item_key	D83	CollDo(C83)	s	bab
+case	coll_item_fraction	D84	CollDo(C84)	s	bb
+case	coll_for_each	D85	CollDo(C85)	s	a,b,c
+case	coll_before_index	D86	CollDo(C86)	s	x,a,b,c
+case	coll_after_index	D87	CollDo(C87)	s	a,x,b,c
+case	coll_before_key	D88	CollDo(C88)	s	a,x,b,c
+case	coll_after_last	D89	CollDo(C89)	s	a,b,c,x
+case	coll_remove_index	D90	CollDo(C90)	s	b,c 2
+case	coll_remove_key	D91	CollDo(C91)	s	a,c a
+case	coll_remove_readd_key	D92	CollDo(C92)	s	b,c,z z
+case	coll_named_args	D93	CollDo(C93)	s	n4
+case	coll_empty_key	D94	CollDo(C94)	s	e4
+case	coll_typename	D95	CollDo(C95)	s	Collection True True True
+case	coll_alias	D96	CollDo(C96)	s	4 True
+case	coll_nested	D97	CollDo(C97)	s	inner 1 Collection
+case	coll_array_item	D98	CollDo(C98)	s	9 2
+case	coll_late_bound	D99	CollDo(C99)	s	4 d a
+case	coll_empty_collection	D100	CollDo(C100)	s	0
+case	coll_with_block	D101	CollDo(C101)	s	4w
+case	coll_err_item_zero	D102	CollErr(C102)	s	error 9
+case	coll_err_item_past_end	D103	CollErr(C103)	s	error 9
+case	coll_err_item_negative	D104	CollErr(C104)	s	error 9
+case	coll_err_item_missing_key	D105	CollErr(C105)	s	error 5
+case	coll_err_item_text_number	D106	CollErr(C106)	s	error 5
+case	coll_err_item_null	D107	CollErr(C107)	s	error 13
+case	coll_err_duplicate_key	D108	CollErr(C108)	s	error 457
+case	coll_err_number_key	D109	CollErr(C109)	s	error 13
+case	coll_err_empty_key	D110	CollErr(C110)	s	error 13
+case	coll_err_before_and_after	D111	CollErr(C111)	s	error 5
+case	coll_err_before_zero	D112	CollErr(C112)	s	error 9
+case	coll_err_before_past_end	D113	CollErr(C113)	s	error 9
+case	coll_err_after_past_end	D114	CollErr(C114)	s	error 9
+case	coll_err_before_missing_key	D115	CollErr(C115)	s	error 5
+case	coll_err_remove_past_end	D116	CollErr(C116)	s	error 9
+case	coll_err_remove_missing_key	D117	CollErr(C117)	s	error 5
+case	coll_err_assign_item	D118	CollErr(C118)	s	error 451
+case	coll_err_let_object	D119	CollErr(C119)	s	error 450
+case	coll_err_nothing_count	D120	CollErr(C120)	s	error 91
+case	coll_err_exists	D121	CollErr(C121)	s	error 438
+case	as_new	C122	CollAsNew()	s	2 0 False
+case	returned	D123	CollReturned(C123)	s	3 one,two,three
+case	coll_distinct	D124	CollDistinct(T2:AA2)	n	3.0
+case	word_2	E125	CollWord(C125,D125)	s	two
+case	word_past_end	E126	CollWord(C126,D126)	e	#VALUE!
+case	qualified	D127	CollQualified(C127)	s	2|a\tbc\td|-bc|6

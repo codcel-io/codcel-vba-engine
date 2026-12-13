@@ -1,0 +1,16 @@
+# Default owner
+* @codcel-io
+
+# Legal and governance
+/LICENSE-APACHE @codcel-io
+/LICENSE-MIT @codcel-io
+/CONTRIBUTING.md @codcel-io
+/README.md @codcel-io
+
+# GitHub configuration
+/.github/ @codcel-io
+
+# Rust source and cargo files
+/Cargo.toml @codcel-io
+/Cargo.lock @codcel-io
+/src/ @codcel-io

@@ -1,0 +1,238 @@
+# Excel's saved results for the compare-text VBA test workbook. Generated; don't edit.
+sheet	compare-text	41	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	eq_case
+cell	B2	s	CmpTextEq
+cell	C2	s	abc
+cell	D2	s	ABC
+cell	E2	b	TRUE
+cell	A3	s	eq_diff
+cell	B3	s	CmpTextEq
+cell	C3	s	a
+cell	D3	s	b
+cell	E3	b	FALSE
+cell	A4	s	eq_blank
+cell	B4	s	CmpTextEq
+cell	C4	s	
+cell	D4	s	
+cell	E4	b	TRUE
+cell	A5	s	eq_accent_case
+cell	B5	s	CmpTextEq
+cell	C5	s	ä
+cell	D5	s	Ä
+cell	E5	b	TRUE
+cell	A6	s	eq_accent_plain
+cell	B6	s	CmpTextEq
+cell	C6	s	ä
+cell	D6	s	a
+cell	E6	b	FALSE
+cell	A7	s	eq_trailing_space
+cell	B7	s	CmpTextEq
+cell	C7	s	a
+cell	D7	s	a 
+cell	E7	b	FALSE
+cell	A8	s	eq_numbers
+cell	B8	s	CmpTextEq
+cell	C8	n	1.0
+cell	D8	s	1
+cell	E8	b	TRUE
+cell	A9	s	less_a_B
+cell	B9	s	CmpTextLess
+cell	C9	s	a
+cell	D9	s	B
+cell	E9	b	TRUE
+cell	A10	s	less_B_a
+cell	B10	s	CmpTextLess
+cell	C10	s	B
+cell	D10	s	a
+cell	E10	b	FALSE
+cell	A11	s	less_digits
+cell	B11	s	CmpTextLess
+cell	C11	s	10
+cell	D11	s	9
+cell	E11	b	TRUE
+cell	A12	s	less_prefix
+cell	B12	s	CmpTextLess
+cell	C12	s	ABC
+cell	D12	s	abcd
+cell	E12	b	TRUE
+cell	A13	s	less_underscore
+cell	B13	s	CmpTextLess
+cell	C13	s	_
+cell	D13	s	a
+cell	E13	b	TRUE
+cell	A14	s	vareq_case
+cell	B14	s	CmpTextVariantEq
+cell	C14	s	abc
+cell	D14	s	ABC
+cell	E14	b	TRUE
+cell	A15	s	vareq_num_text
+cell	B15	s	CmpTextVariantEq
+cell	C15	n	1.0
+cell	D15	s	1
+cell	E15	b	FALSE
+cell	A16	s	vareq_empty_text
+cell	B16	s	CmpTextVariantEq
+cell	D16	s	
+cell	E16	b	TRUE
+cell	A17	s	instr_case
+cell	B17	s	CmpTextInStr
+cell	C17	s	Hello
+cell	D17	s	L
+cell	E17	n	3.0
+cell	A18	s	instr_none
+cell	B18	s	CmpTextInStr
+cell	C18	s	Hello
+cell	D18	s	z
+cell	E18	n	0.0
+cell	A19	s	instr_binary_case
+cell	B19	s	CmpTextInStrBinary
+cell	C19	s	Hello
+cell	D19	s	L
+cell	E19	n	0.0
+cell	A20	s	instr_binary_same
+cell	B20	s	CmpTextInStrBinary
+cell	C20	s	HeLlo
+cell	D20	s	L
+cell	E20	n	3.0
+cell	A21	s	instrrev_case
+cell	B21	s	CmpTextInStrRev
+cell	C21	s	aXbx
+cell	D21	s	X
+cell	E21	n	4.0
+cell	A22	s	strcomp_case
+cell	B22	s	CmpTextStrComp
+cell	C22	s	abc
+cell	D22	s	ABC
+cell	E22	n	0.0
+cell	A23	s	strcomp_less
+cell	B23	s	CmpTextStrComp
+cell	C23	s	a
+cell	D23	s	B
+cell	E23	n	-1.0
+cell	A24	s	strcomp_greater
+cell	B24	s	CmpTextStrComp
+cell	C24	s	b
+cell	D24	s	A
+cell	E24	n	1.0
+cell	A25	s	like_star
+cell	B25	s	CmpTextLike
+cell	C25	s	ABC
+cell	D25	s	a*
+cell	E25	b	TRUE
+cell	A26	s	like_range
+cell	B26	s	CmpTextLike
+cell	C26	s	B
+cell	D26	s	[a-c]
+cell	E26	b	TRUE
+cell	A27	s	like_neg_range
+cell	B27	s	CmpTextLike
+cell	C27	s	B
+cell	D27	s	[!a-c]
+cell	E27	b	FALSE
+cell	A28	s	like_question
+cell	B28	s	CmpTextLike
+cell	C28	s	Ab
+cell	D28	s	a?
+cell	E28	b	TRUE
+cell	A29	s	like_no
+cell	B29	s	CmpTextLike
+cell	C29	s	ABC
+cell	D29	s	b*
+cell	E29	b	FALSE
+cell	A30	s	replace_case
+cell	B30	s	CmpTextReplace
+cell	C30	s	aAa
+cell	D30	s	a
+cell	E30	s	x
+cell	F30	s	xxx
+cell	A31	s	replace_word
+cell	B31	s	CmpTextReplace
+cell	C31	s	Cat cat CAT
+cell	D31	s	cat
+cell	E31	s	dog
+cell	F31	s	dog dog dog
+cell	A32	s	split_case
+cell	B32	s	CmpTextSplitCount
+cell	C32	s	1x2X3
+cell	D32	s	x
+cell	E32	n	3.0
+cell	A33	s	split_none
+cell	B33	s	CmpTextSplitCount
+cell	C33	s	123
+cell	D33	s	x
+cell	E33	n	1.0
+cell	A34	s	select_upper_yes
+cell	B34	s	CmpTextSelect
+cell	C34	s	YES
+cell	D34	s	yes
+cell	A35	s	select_y
+cell	B35	s	CmpTextSelect
+cell	C35	s	Y
+cell	D35	s	yes
+cell	A36	s	select_range_upper
+cell	B36	s	CmpTextSelect
+cell	C36	s	Kiwi
+cell	D36	s	a-m
+cell	A37	s	select_range_edge
+cell	B37	s	CmpTextSelect
+cell	C37	s	M
+cell	D37	s	a-m
+cell	A38	s	select_range_after
+cell	B38	s	CmpTextSelect
+cell	C38	s	Mango
+cell	D38	s	other
+cell	A39	s	select_is_upper
+cell	B39	s	CmpTextSelect
+cell	C39	s	Zebra
+cell	D39	s	after x
+cell	A40	s	select_other
+cell	B40	s	CmpTextSelect
+cell	C40	s	orange
+cell	D40	s	other
+cell	A41	s	select_blank
+cell	B41	s	CmpTextSelect
+cell	C41	s	
+cell	D41	s	other
+case	eq_case	E2	CmpTextEq(C2,D2)	b	TRUE
+case	eq_diff	E3	CmpTextEq(C3,D3)	b	FALSE
+case	eq_blank	E4	CmpTextEq(C4,D4)	b	TRUE
+case	eq_accent_case	E5	CmpTextEq(C5,D5)	b	TRUE
+case	eq_accent_plain	E6	CmpTextEq(C6,D6)	b	FALSE
+case	eq_trailing_space	E7	CmpTextEq(C7,D7)	b	FALSE
+case	eq_numbers	E8	CmpTextEq(C8,D8)	b	TRUE
+case	less_a_B	E9	CmpTextLess(C9,D9)	b	TRUE
+case	less_B_a	E10	CmpTextLess(C10,D10)	b	FALSE
+case	less_digits	E11	CmpTextLess(C11,D11)	b	TRUE
+case	less_prefix	E12	CmpTextLess(C12,D12)	b	TRUE
+case	less_underscore	E13	CmpTextLess(C13,D13)	b	TRUE
+case	vareq_case	E14	CmpTextVariantEq(C14,D14)	b	TRUE
+case	vareq_num_text	E15	CmpTextVariantEq(C15,D15)	b	FALSE
+case	vareq_empty_text	E16	CmpTextVariantEq(C16,D16)	b	TRUE
+case	instr_case	E17	CmpTextInStr(C17,D17)	n	3.0
+case	instr_none	E18	CmpTextInStr(C18,D18)	n	0.0
+case	instr_binary_case	E19	CmpTextInStrBinary(C19,D19)	n	0.0
+case	instr_binary_same	E20	CmpTextInStrBinary(C20,D20)	n	3.0
+case	instrrev_case	E21	CmpTextInStrRev(C21,D21)	n	4.0
+case	strcomp_case	E22	CmpTextStrComp(C22,D22)	n	0.0
+case	strcomp_less	E23	CmpTextStrComp(C23,D23)	n	-1.0
+case	strcomp_greater	E24	CmpTextStrComp(C24,D24)	n	1.0
+case	like_star	E25	CmpTextLike(C25,D25)	b	TRUE
+case	like_range	E26	CmpTextLike(C26,D26)	b	TRUE
+case	like_neg_range	E27	CmpTextLike(C27,D27)	b	FALSE
+case	like_question	E28	CmpTextLike(C28,D28)	b	TRUE
+case	like_no	E29	CmpTextLike(C29,D29)	b	FALSE
+case	replace_case	F30	CmpTextReplace(C30,D30,E30)	s	xxx
+case	replace_word	F31	CmpTextReplace(C31,D31,E31)	s	dog dog dog
+case	split_case	E32	CmpTextSplitCount(C32,D32)	n	3.0
+case	split_none	E33	CmpTextSplitCount(C33,D33)	n	1.0
+case	select_upper_yes	D34	CmpTextSelect(C34)	s	yes
+case	select_y	D35	CmpTextSelect(C35)	s	yes
+case	select_range_upper	D36	CmpTextSelect(C36)	s	a-m
+case	select_range_edge	D37	CmpTextSelect(C37)	s	a-m
+case	select_range_after	D38	CmpTextSelect(C38)	s	other
+case	select_is_upper	D39	CmpTextSelect(C39)	s	after x
+case	select_other	D40	CmpTextSelect(C40)	s	other
+case	select_blank	D41	CmpTextSelect(C41)	s	other

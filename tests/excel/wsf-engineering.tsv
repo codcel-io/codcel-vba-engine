@@ -1,0 +1,545 @@
+# Excel's saved results for the wsf-engineering VBA test workbook. Generated; don't edit.
+sheet	wsf-engineering	92	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	besseli
+cell	B2	s	Wf_BesselI
+cell	C2	n	2.5
+cell	D2	n	3.0
+cell	E2	n	0.4743704128646217
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	besseli_edge
+cell	B3	s	Wf_BesselI
+cell	C3	n	0.0
+cell	D3	n	0.0
+cell	E3	n	1.0
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	besseli_text
+cell	B4	s	Wf_BesselI
+cell	C4	s	x
+cell	D4	n	3.0
+cell	E4	e	#VALUE!
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	besselj
+cell	B5	s	Wf_BesselJ
+cell	C5	n	2.5
+cell	D5	n	3.0
+cell	E5	n	0.21660040280734166
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	besselj_edge
+cell	B6	s	Wf_BesselJ
+cell	C6	n	0.0
+cell	D6	n	0.0
+cell	E6	n	1.00000000283141
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	besselj_text
+cell	B7	s	Wf_BesselJ
+cell	C7	s	x
+cell	D7	n	3.0
+cell	E7	e	#VALUE!
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	besselk
+cell	B8	s	Wf_BesselK
+cell	C8	n	2.5
+cell	D8	n	3.0
+cell	E8	n	0.2682271463882393
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	besselk_edge
+cell	B9	s	Wf_BesselK
+cell	C9	n	0.0
+cell	D9	n	0.0
+cell	E9	e	#NUM!
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	besselk_text
+cell	B10	s	Wf_BesselK
+cell	C10	s	x
+cell	D10	n	3.0
+cell	E10	e	#VALUE!
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	bessely
+cell	B11	s	Wf_BesselY
+cell	C11	n	2.5
+cell	D11	n	3.0
+cell	E11	n	-0.7560554950123742
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	bessely_edge
+cell	B12	s	Wf_BesselY
+cell	C12	n	0.0
+cell	D12	n	0.0
+cell	E12	e	#NUM!
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	bessely_text
+cell	B13	s	Wf_BesselY
+cell	C13	s	x
+cell	D13	n	3.0
+cell	E13	e	#VALUE!
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	A14	s	bin2dec
+cell	B14	s	Wf_Bin2Dec
+cell	C14	s	1010
+cell	D14	n	10.0
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	A15	s	bin2hex
+cell	B15	s	Wf_Bin2Hex
+cell	C15	s	1010
+cell	D15	s	A
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+cell	A16	s	bin2oct
+cell	B16	s	Wf_Bin2Oct
+cell	C16	s	1010
+cell	D16	s	12
+cell	A17	s	bitand
+cell	B17	s	Wf_Bitand
+cell	C17	s	range T2:T6
+cell	D17	s	range U2:U6
+cell	E17	n	0.0
+cell	A18	s	bitand_edge
+cell	B18	s	Wf_Bitand
+cell	C18	s	range W2:W6
+cell	D18	s	range W2:W6
+cell	E18	n	1.0
+cell	A19	s	bitlshift
+cell	B19	s	Wf_Bitlshift
+cell	C19	s	range T2:T6
+cell	D19	s	range U2:U6
+cell	E19	n	4.0
+cell	A20	s	bitlshift_edge
+cell	B20	s	Wf_Bitlshift
+cell	C20	s	range W2:W6
+cell	D20	s	range W2:W6
+cell	E20	n	2.0
+cell	A21	s	bitor
+cell	B21	s	Wf_Bitor
+cell	C21	s	range T2:T6
+cell	D21	s	range U2:U6
+cell	E21	n	3.0
+cell	A22	s	bitor_edge
+cell	B22	s	Wf_Bitor
+cell	C22	s	range W2:W6
+cell	D22	s	range W2:W6
+cell	E22	n	1.0
+cell	A23	s	bitrshift
+cell	B23	s	Wf_Bitrshift
+cell	C23	s	range T2:T6
+cell	D23	s	range U2:U6
+cell	E23	n	0.0
+cell	A24	s	bitrshift_edge
+cell	B24	s	Wf_Bitrshift
+cell	C24	s	range W2:W6
+cell	D24	s	range W2:W6
+cell	E24	n	0.0
+cell	A25	s	bitxor
+cell	B25	s	Wf_Bitxor
+cell	C25	s	range T2:T6
+cell	D25	s	range U2:U6
+cell	E25	n	3.0
+cell	A26	s	bitxor_edge
+cell	B26	s	Wf_Bitxor
+cell	C26	s	range W2:W6
+cell	D26	s	range W2:W6
+cell	E26	n	0.0
+cell	A27	s	complex
+cell	B27	s	Wf_Complex
+cell	C27	n	3.0
+cell	D27	n	4.0
+cell	E27	s	3+4i
+cell	A28	s	complex_edge
+cell	B28	s	Wf_Complex
+cell	C28	n	0.0
+cell	D28	n	0.0
+cell	E28	s	0
+cell	A29	s	complex_text
+cell	B29	s	Wf_Complex
+cell	C29	s	x
+cell	D29	n	4.0
+cell	E29	e	#VALUE!
+cell	A30	s	convert
+cell	B30	s	Wf_Convert
+cell	C30	n	10.0
+cell	D30	s	km
+cell	E30	s	mi
+cell	F30	n	6.2137119223733395
+cell	A31	s	convert_edge
+cell	B31	s	Wf_Convert
+cell	C31	n	0.0
+cell	D31	s	km
+cell	E31	s	mi
+cell	F31	n	0.0
+cell	A32	s	convert_text
+cell	B32	s	Wf_Convert
+cell	C32	s	x
+cell	D32	s	km
+cell	E32	s	mi
+cell	F32	e	#VALUE!
+cell	A33	s	dec2bin
+cell	B33	s	Wf_Dec2Bin
+cell	C33	n	10.0
+cell	D33	s	1010
+cell	A34	s	dec2bin_edge
+cell	B34	s	Wf_Dec2Bin
+cell	C34	n	0.0
+cell	D34	s	0
+cell	A35	s	dec2bin_text
+cell	B35	s	Wf_Dec2Bin
+cell	C35	s	x
+cell	D35	e	#VALUE!
+cell	A36	s	dec2hex
+cell	B36	s	Wf_Dec2Hex
+cell	C36	n	255.0
+cell	D36	s	FF
+cell	A37	s	dec2hex_edge
+cell	B37	s	Wf_Dec2Hex
+cell	C37	n	0.0
+cell	D37	s	0
+cell	A38	s	dec2hex_text
+cell	B38	s	Wf_Dec2Hex
+cell	C38	s	x
+cell	D38	e	#VALUE!
+cell	A39	s	dec2oct
+cell	B39	s	Wf_Dec2Oct
+cell	C39	n	8.0
+cell	D39	s	10
+cell	A40	s	dec2oct_edge
+cell	B40	s	Wf_Dec2Oct
+cell	C40	n	0.0
+cell	D40	s	0
+cell	A41	s	dec2oct_text
+cell	B41	s	Wf_Dec2Oct
+cell	C41	s	x
+cell	D41	e	#VALUE!
+cell	A42	s	delta
+cell	B42	s	Wf_Delta
+cell	C42	n	2.0
+cell	D42	n	2.0
+cell	E42	n	1.0
+cell	A43	s	delta_edge
+cell	B43	s	Wf_Delta
+cell	C43	n	0.0
+cell	D43	n	0.0
+cell	E43	n	1.0
+cell	A44	s	delta_text
+cell	B44	s	Wf_Delta
+cell	C44	s	x
+cell	D44	n	2.0
+cell	E44	e	#VALUE!
+cell	A45	s	erf
+cell	B45	s	Wf_Erf
+cell	C45	n	2.5
+cell	D45	n	0.999593047982555
+cell	A46	s	erf_edge
+cell	B46	s	Wf_Erf
+cell	C46	n	0.0
+cell	D46	n	0.0
+cell	A47	s	erf_text
+cell	B47	s	Wf_Erf
+cell	C47	s	x
+cell	D47	e	#VALUE!
+cell	A48	s	erf_precise
+cell	B48	s	Wf_Erf_Precise
+cell	C48	n	2.5
+cell	D48	n	0.999593047982555
+cell	A49	s	erf_precise_edge
+cell	B49	s	Wf_Erf_Precise
+cell	C49	n	0.0
+cell	D49	n	0.0
+cell	A50	s	erf_precise_text
+cell	B50	s	Wf_Erf_Precise
+cell	C50	s	x
+cell	D50	e	#VALUE!
+cell	A51	s	erfc
+cell	B51	s	Wf_ErfC
+cell	C51	n	2.5
+cell	D51	n	0.00040695201744495886
+cell	A52	s	erfc_edge
+cell	B52	s	Wf_ErfC
+cell	C52	n	0.0
+cell	D52	n	1.0
+cell	A53	s	erfc_text
+cell	B53	s	Wf_ErfC
+cell	C53	s	x
+cell	D53	e	#VALUE!
+cell	A54	s	erfc_precise
+cell	B54	s	Wf_ErfC_Precise
+cell	C54	n	2.5
+cell	D54	n	0.00040695201744495886
+cell	A55	s	erfc_precise_edge
+cell	B55	s	Wf_ErfC_Precise
+cell	C55	n	0.0
+cell	D55	n	1.0
+cell	A56	s	erfc_precise_text
+cell	B56	s	Wf_ErfC_Precise
+cell	C56	s	x
+cell	D56	e	#VALUE!
+cell	A57	s	gestep
+cell	B57	s	Wf_GeStep
+cell	C57	n	3.0
+cell	D57	n	2.0
+cell	E57	n	1.0
+cell	A58	s	gestep_edge
+cell	B58	s	Wf_GeStep
+cell	C58	n	0.0
+cell	D58	n	0.0
+cell	E58	n	1.0
+cell	A59	s	gestep_text
+cell	B59	s	Wf_GeStep
+cell	C59	s	x
+cell	D59	n	2.0
+cell	E59	e	#VALUE!
+cell	A60	s	hex2bin
+cell	B60	s	Wf_Hex2Bin
+cell	C60	s	1F
+cell	D60	s	11111
+cell	A61	s	hex2dec
+cell	B61	s	Wf_Hex2Dec
+cell	C61	s	FF
+cell	D61	n	255.0
+cell	A62	s	hex2oct
+cell	B62	s	Wf_Hex2Oct
+cell	C62	s	FF
+cell	D62	s	377
+cell	A63	s	imabs
+cell	B63	s	Wf_ImAbs
+cell	C63	s	3+4i
+cell	D63	n	5.0
+cell	A64	s	imaginary
+cell	B64	s	Wf_Imaginary
+cell	C64	s	3+4i
+cell	D64	n	4.0
+cell	A65	s	imargument
+cell	B65	s	Wf_ImArgument
+cell	C65	s	3+4i
+cell	D65	n	0.9272952180016122
+cell	A66	s	imconjugate
+cell	B66	s	Wf_ImConjugate
+cell	C66	s	3+4i
+cell	D66	s	3-4i
+cell	A67	s	imcos
+cell	B67	s	Wf_ImCos
+cell	C67	s	1+i
+cell	D67	s	0.833730025131149-0.988897705762865i
+cell	A68	s	imcosh
+cell	B68	s	Wf_ImCosh
+cell	C68	s	1+i
+cell	D68	s	0.833730025131149+0.988897705762865i
+cell	A69	s	imcot
+cell	B69	s	Wf_ImCot
+cell	C69	s	1+i
+cell	D69	s	0.217621561854403-0.868014142895925i
+cell	A70	s	imcsc
+cell	B70	s	Wf_ImCsc
+cell	C70	s	1+i
+cell	D70	s	0.621518017170428-0.303931001628427i
+cell	A71	s	imcsch
+cell	B71	s	Wf_ImCsch
+cell	C71	s	1+i
+cell	D71	s	0.303931001628426-0.621518017170429i
+cell	A72	s	imdiv
+cell	B72	s	Wf_ImDiv
+cell	C72	s	3+4i
+cell	D72	s	1-i
+cell	E72	s	-0.5+3.5i
+cell	A73	s	imexp
+cell	B73	s	Wf_ImExp
+cell	C73	s	1+i
+cell	D73	s	1.46869393991589+2.28735528717884i
+cell	A74	s	imln
+cell	B74	s	Wf_ImLn
+cell	C74	s	3+4i
+cell	D74	s	1.6094379124341+0.927295218001612i
+cell	A75	s	imlog10
+cell	B75	s	Wf_ImLog10
+cell	C75	s	3+4i
+cell	D75	s	0.698970004336019+0.402719196273373i
+cell	A76	s	imlog2
+cell	B76	s	Wf_ImLog2
+cell	C76	s	3+4i
+cell	D76	s	2.32192809488736+1.33780421245098i
+cell	A77	s	impower
+cell	B77	s	Wf_ImPower
+cell	C77	s	1+i
+cell	D77	n	3.0
+cell	E77	s	-2+2i
+cell	A78	s	impower_edge
+cell	B78	s	Wf_ImPower
+cell	C78	s	1+i
+cell	D78	n	0.0
+cell	E78	s	1
+cell	A79	s	impower_text
+cell	B79	s	Wf_ImPower
+cell	C79	s	1+i
+cell	D79	s	x
+cell	E79	e	#VALUE!
+cell	A80	s	improduct
+cell	B80	s	Wf_ImProduct
+cell	C80	s	3+4i
+cell	D80	s	1-i
+cell	E80	s	7+i
+cell	A81	s	imreal
+cell	B81	s	Wf_ImReal
+cell	C81	s	3+4i
+cell	D81	n	3.0
+cell	A82	s	imsec
+cell	B82	s	Wf_ImSec
+cell	C82	s	1+i
+cell	D82	s	0.498337030555187+0.591083841721045i
+cell	A83	s	imsech
+cell	B83	s	Wf_ImSech
+cell	C83	s	1+i
+cell	D83	s	0.498337030555187-0.591083841721045i
+cell	A84	s	imsin
+cell	B84	s	Wf_ImSin
+cell	C84	s	1+i
+cell	D84	s	1.29845758141598+0.634963914784736i
+cell	A85	s	imsinh
+cell	B85	s	Wf_ImSinh
+cell	C85	s	1+i
+cell	D85	s	0.634963914784736+1.29845758141598i
+cell	A86	s	imsqrt
+cell	B86	s	Wf_ImSqrt
+cell	C86	s	3+4i
+cell	D86	s	2+i
+cell	A87	s	imsub
+cell	B87	s	Wf_ImSub
+cell	C87	s	3+4i
+cell	D87	s	1-i
+cell	E87	s	2+5i
+cell	A88	s	imsum
+cell	B88	s	Wf_ImSum
+cell	C88	s	3+4i
+cell	D88	s	1-i
+cell	E88	s	4+3i
+cell	A89	s	imtan
+cell	B89	s	Wf_ImTan
+cell	C89	s	1+i
+cell	D89	s	0.271752585319512+1.08392332733869i
+cell	A90	s	oct2bin
+cell	B90	s	Wf_Oct2Bin
+cell	C90	s	17
+cell	D90	s	1111
+cell	A91	s	oct2dec
+cell	B91	s	Wf_Oct2Dec
+cell	C91	s	17
+cell	D91	n	15.0
+cell	A92	s	oct2hex
+cell	B92	s	Wf_Oct2Hex
+cell	C92	s	17
+cell	D92	s	F
+case	besseli	E2	Wf_BesselI(C2,D2)	n	0.4743704128646217
+case	besseli_edge	E3	Wf_BesselI(C3,D3)	n	1.0
+case	besseli_text	E4	Wf_BesselI(C4,D4)	e	#VALUE!
+case	besselj	E5	Wf_BesselJ(C5,D5)	n	0.21660040280734166
+case	besselj_edge	E6	Wf_BesselJ(C6,D6)	n	1.00000000283141
+case	besselj_text	E7	Wf_BesselJ(C7,D7)	e	#VALUE!
+case	besselk	E8	Wf_BesselK(C8,D8)	n	0.2682271463882393
+case	besselk_edge	E9	Wf_BesselK(C9,D9)	e	#NUM!
+case	besselk_text	E10	Wf_BesselK(C10,D10)	e	#VALUE!
+case	bessely	E11	Wf_BesselY(C11,D11)	n	-0.7560554950123742
+case	bessely_edge	E12	Wf_BesselY(C12,D12)	e	#NUM!
+case	bessely_text	E13	Wf_BesselY(C13,D13)	e	#VALUE!
+case	bin2dec	D14	Wf_Bin2Dec(C14)	n	10.0
+case	bin2hex	D15	Wf_Bin2Hex(C15)	s	A
+case	bin2oct	D16	Wf_Bin2Oct(C16)	s	12
+case	bitand	E17	Wf_Bitand(T2:T6,U2:U6)	n	0.0
+case	bitand_edge	E18	Wf_Bitand(W2:W6,W2:W6)	n	1.0
+case	bitlshift	E19	Wf_Bitlshift(T2:T6,U2:U6)	n	4.0
+case	bitlshift_edge	E20	Wf_Bitlshift(W2:W6,W2:W6)	n	2.0
+case	bitor	E21	Wf_Bitor(T2:T6,U2:U6)	n	3.0
+case	bitor_edge	E22	Wf_Bitor(W2:W6,W2:W6)	n	1.0
+case	bitrshift	E23	Wf_Bitrshift(T2:T6,U2:U6)	n	0.0
+case	bitrshift_edge	E24	Wf_Bitrshift(W2:W6,W2:W6)	n	0.0
+case	bitxor	E25	Wf_Bitxor(T2:T6,U2:U6)	n	3.0
+case	bitxor_edge	E26	Wf_Bitxor(W2:W6,W2:W6)	n	0.0
+case	complex	E27	Wf_Complex(C27,D27)	s	3+4i
+case	complex_edge	E28	Wf_Complex(C28,D28)	s	0
+case	complex_text	E29	Wf_Complex(C29,D29)	e	#VALUE!
+case	convert	F30	Wf_Convert(C30,D30,E30)	n	6.2137119223733395
+case	convert_edge	F31	Wf_Convert(C31,D31,E31)	n	0.0
+case	convert_text	F32	Wf_Convert(C32,D32,E32)	e	#VALUE!
+case	dec2bin	D33	Wf_Dec2Bin(C33)	s	1010
+case	dec2bin_edge	D34	Wf_Dec2Bin(C34)	s	0
+case	dec2bin_text	D35	Wf_Dec2Bin(C35)	e	#VALUE!
+case	dec2hex	D36	Wf_Dec2Hex(C36)	s	FF
+case	dec2hex_edge	D37	Wf_Dec2Hex(C37)	s	0
+case	dec2hex_text	D38	Wf_Dec2Hex(C38)	e	#VALUE!
+case	dec2oct	D39	Wf_Dec2Oct(C39)	s	10
+case	dec2oct_edge	D40	Wf_Dec2Oct(C40)	s	0
+case	dec2oct_text	D41	Wf_Dec2Oct(C41)	e	#VALUE!
+case	delta	E42	Wf_Delta(C42,D42)	n	1.0
+case	delta_edge	E43	Wf_Delta(C43,D43)	n	1.0
+case	delta_text	E44	Wf_Delta(C44,D44)	e	#VALUE!
+case	erf	D45	Wf_Erf(C45)	n	0.999593047982555
+case	erf_edge	D46	Wf_Erf(C46)	n	0.0
+case	erf_text	D47	Wf_Erf(C47)	e	#VALUE!
+case	erf_precise	D48	Wf_Erf_Precise(C48)	n	0.999593047982555
+case	erf_precise_edge	D49	Wf_Erf_Precise(C49)	n	0.0
+case	erf_precise_text	D50	Wf_Erf_Precise(C50)	e	#VALUE!
+case	erfc	D51	Wf_ErfC(C51)	n	0.00040695201744495886
+case	erfc_edge	D52	Wf_ErfC(C52)	n	1.0
+case	erfc_text	D53	Wf_ErfC(C53)	e	#VALUE!
+case	erfc_precise	D54	Wf_ErfC_Precise(C54)	n	0.00040695201744495886
+case	erfc_precise_edge	D55	Wf_ErfC_Precise(C55)	n	1.0
+case	erfc_precise_text	D56	Wf_ErfC_Precise(C56)	e	#VALUE!
+case	gestep	E57	Wf_GeStep(C57,D57)	n	1.0
+case	gestep_edge	E58	Wf_GeStep(C58,D58)	n	1.0
+case	gestep_text	E59	Wf_GeStep(C59,D59)	e	#VALUE!
+case	hex2bin	D60	Wf_Hex2Bin(C60)	s	11111
+case	hex2dec	D61	Wf_Hex2Dec(C61)	n	255.0
+case	hex2oct	D62	Wf_Hex2Oct(C62)	s	377
+case	imabs	D63	Wf_ImAbs(C63)	n	5.0
+case	imaginary	D64	Wf_Imaginary(C64)	n	4.0
+case	imargument	D65	Wf_ImArgument(C65)	n	0.9272952180016122
+case	imconjugate	D66	Wf_ImConjugate(C66)	s	3-4i
+case	imcos	D67	Wf_ImCos(C67)	s	0.833730025131149-0.988897705762865i
+case	imcosh	D68	Wf_ImCosh(C68)	s	0.833730025131149+0.988897705762865i
+case	imcot	D69	Wf_ImCot(C69)	s	0.217621561854403-0.868014142895925i
+case	imcsc	D70	Wf_ImCsc(C70)	s	0.621518017170428-0.303931001628427i
+case	imcsch	D71	Wf_ImCsch(C71)	s	0.303931001628426-0.621518017170429i
+case	imdiv	E72	Wf_ImDiv(C72,D72)	s	-0.5+3.5i
+case	imexp	D73	Wf_ImExp(C73)	s	1.46869393991589+2.28735528717884i
+case	imln	D74	Wf_ImLn(C74)	s	1.6094379124341+0.927295218001612i
+case	imlog10	D75	Wf_ImLog10(C75)	s	0.698970004336019+0.402719196273373i
+case	imlog2	D76	Wf_ImLog2(C76)	s	2.32192809488736+1.33780421245098i
+case	impower	E77	Wf_ImPower(C77,D77)	s	-2+2i
+case	impower_edge	E78	Wf_ImPower(C78,D78)	s	1
+case	impower_text	E79	Wf_ImPower(C79,D79)	e	#VALUE!
+case	improduct	E80	Wf_ImProduct(C80,D80)	s	7+i
+case	imreal	D81	Wf_ImReal(C81)	n	3.0
+case	imsec	D82	Wf_ImSec(C82)	s	0.498337030555187+0.591083841721045i
+case	imsech	D83	Wf_ImSech(C83)	s	0.498337030555187-0.591083841721045i
+case	imsin	D84	Wf_ImSin(C84)	s	1.29845758141598+0.634963914784736i
+case	imsinh	D85	Wf_ImSinh(C85)	s	0.634963914784736+1.29845758141598i
+case	imsqrt	D86	Wf_ImSqrt(C86)	s	2+i
+case	imsub	E87	Wf_ImSub(C87,D87)	s	2+5i
+case	imsum	E88	Wf_ImSum(C88,D88)	s	4+3i
+case	imtan	D89	Wf_ImTan(C89)	s	0.271752585319512+1.08392332733869i
+case	oct2bin	D90	Wf_Oct2Bin(C90)	s	1111
+case	oct2dec	D91	Wf_Oct2Dec(C91)	n	15.0
+case	oct2hex	D92	Wf_Oct2Hex(C92)	s	F

@@ -1,0 +1,742 @@
+# Excel's saved results for the wsf-compatibility VBA test workbook. Generated; don't edit.
+sheet	wsf-compatibility	105	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	betadist
+cell	B2	s	Wf_BetaDist
+cell	C2	n	0.5
+cell	D2	n	2.0
+cell	E2	n	3.0
+cell	F2	n	0.6875
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	betadist_edge
+cell	B3	s	Wf_BetaDist
+cell	C3	n	0.0
+cell	D3	n	0.0
+cell	E3	n	0.0
+cell	F3	e	#NUM!
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	betadist_text
+cell	B4	s	Wf_BetaDist
+cell	C4	s	x
+cell	D4	n	2.0
+cell	E4	n	3.0
+cell	F4	e	#VALUE!
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	betainv
+cell	B5	s	Wf_BetaInv
+cell	C5	n	0.5
+cell	D5	n	2.0
+cell	E5	n	3.0
+cell	F5	n	0.3857275681323895
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	betainv_edge
+cell	B6	s	Wf_BetaInv
+cell	C6	n	0.0
+cell	D6	n	0.0
+cell	E6	n	0.0
+cell	F6	e	#NUM!
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	betainv_text
+cell	B7	s	Wf_BetaInv
+cell	C7	s	x
+cell	D7	n	2.0
+cell	E7	n	3.0
+cell	F7	e	#VALUE!
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	binomdist
+cell	B8	s	Wf_BinomDist
+cell	C8	n	3.0
+cell	D8	n	10.0
+cell	E8	n	0.5
+cell	F8	b	FALSE
+cell	G8	n	0.11718750000000003
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	binomdist_edge
+cell	B9	s	Wf_BinomDist
+cell	C9	n	0.0
+cell	D9	n	0.0
+cell	E9	n	0.0
+cell	F9	b	FALSE
+cell	G9	n	1.0
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	binomdist_text
+cell	B10	s	Wf_BinomDist
+cell	C10	s	x
+cell	D10	n	10.0
+cell	E10	n	0.5
+cell	F10	b	FALSE
+cell	G10	e	#VALUE!
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	chidist
+cell	B11	s	Wf_ChiDist
+cell	C11	n	2.0
+cell	D11	n	3.0
+cell	E11	n	0.5724067044708798
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	chidist_edge
+cell	B12	s	Wf_ChiDist
+cell	C12	n	0.0
+cell	D12	n	0.0
+cell	E12	e	#NUM!
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	chidist_text
+cell	B13	s	Wf_ChiDist
+cell	C13	s	x
+cell	D13	n	3.0
+cell	E13	e	#VALUE!
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	A14	s	chiinv
+cell	B14	s	Wf_ChiInv
+cell	C14	n	0.5
+cell	D14	n	3.0
+cell	E14	n	2.3659738843753373
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	A15	s	chiinv_edge
+cell	B15	s	Wf_ChiInv
+cell	C15	n	0.0
+cell	D15	n	0.0
+cell	E15	e	#NUM!
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+cell	A16	s	chiinv_text
+cell	B16	s	Wf_ChiInv
+cell	C16	s	x
+cell	D16	n	3.0
+cell	E16	e	#VALUE!
+cell	A17	s	chitest
+cell	B17	s	Wf_ChiTest
+cell	C17	s	range T2:T6
+cell	D17	s	range U2:U6
+cell	E17	n	0.11170929281604326
+cell	A18	s	chitest_edge
+cell	B18	s	Wf_ChiTest
+cell	C18	s	range W2:W6
+cell	D18	s	range W2:W6
+cell	E18	n	1.0
+cell	A19	s	confidence
+cell	B19	s	Wf_Confidence
+cell	C19	n	0.05
+cell	D19	n	2.0
+cell	E19	n	50.0
+cell	F19	n	0.554361529739871
+cell	A20	s	confidence_edge
+cell	B20	s	Wf_Confidence
+cell	C20	n	0.0
+cell	D20	n	0.0
+cell	E20	n	0.0
+cell	F20	e	#NUM!
+cell	A21	s	confidence_text
+cell	B21	s	Wf_Confidence
+cell	C21	s	x
+cell	D21	n	2.0
+cell	E21	n	50.0
+cell	F21	e	#VALUE!
+cell	A22	s	covar
+cell	B22	s	Wf_Covar
+cell	C22	s	range T2:T6
+cell	D22	s	range U2:U6
+cell	E22	n	4.0
+cell	A23	s	covar_edge
+cell	B23	s	Wf_Covar
+cell	C23	s	range W2:W6
+cell	D23	s	range W2:W6
+cell	E23	n	1.0
+cell	A24	s	critbinom
+cell	B24	s	Wf_CritBinom
+cell	C24	n	10.0
+cell	D24	n	0.5
+cell	E24	n	0.75
+cell	F24	n	6.0
+cell	A25	s	critbinom_edge
+cell	B25	s	Wf_CritBinom
+cell	C25	n	0.0
+cell	D25	n	0.0
+cell	E25	n	0.0
+cell	F25	e	#NUM!
+cell	A26	s	critbinom_text
+cell	B26	s	Wf_CritBinom
+cell	C26	s	x
+cell	D26	n	0.5
+cell	E26	n	0.75
+cell	F26	e	#VALUE!
+cell	A27	s	expondist
+cell	B27	s	Wf_ExponDist
+cell	C27	n	1.0
+cell	D27	n	2.0
+cell	E27	b	TRUE
+cell	F27	n	0.8646647167633873
+cell	A28	s	expondist_edge
+cell	B28	s	Wf_ExponDist
+cell	C28	n	0.0
+cell	D28	n	0.0
+cell	E28	b	TRUE
+cell	F28	e	#NUM!
+cell	A29	s	expondist_text
+cell	B29	s	Wf_ExponDist
+cell	C29	s	x
+cell	D29	n	2.0
+cell	E29	b	TRUE
+cell	F29	e	#VALUE!
+cell	A30	s	fdist
+cell	B30	s	Wf_FDist
+cell	C30	n	2.0
+cell	D30	n	3.0
+cell	E30	n	4.0
+cell	F30	n	0.2563871975281761
+cell	A31	s	fdist_edge
+cell	B31	s	Wf_FDist
+cell	C31	n	0.0
+cell	D31	n	0.0
+cell	E31	n	0.0
+cell	F31	e	#NUM!
+cell	A32	s	fdist_text
+cell	B32	s	Wf_FDist
+cell	C32	s	x
+cell	D32	n	3.0
+cell	E32	n	4.0
+cell	F32	e	#VALUE!
+cell	A33	s	finv
+cell	B33	s	Wf_FInv
+cell	C33	n	0.5
+cell	D33	n	3.0
+cell	E33	n	4.0
+cell	F33	n	0.9405340763677548
+cell	A34	s	finv_edge
+cell	B34	s	Wf_FInv
+cell	C34	n	0.0
+cell	D34	n	0.0
+cell	E34	n	0.0
+cell	F34	e	#NUM!
+cell	A35	s	finv_text
+cell	B35	s	Wf_FInv
+cell	C35	s	x
+cell	D35	n	3.0
+cell	E35	n	4.0
+cell	F35	e	#VALUE!
+cell	A36	s	ftest
+cell	B36	s	Wf_FTest
+cell	C36	s	range T2:T6
+cell	D36	s	range U2:U6
+cell	E36	n	0.20800000000000005
+cell	A37	s	ftest_edge
+cell	B37	s	Wf_FTest
+cell	C37	s	range W2:W6
+cell	D37	s	range W2:W6
+cell	E37	n	0.9999999999999998
+cell	A38	s	gammadist
+cell	B38	s	Wf_GammaDist
+cell	C38	n	2.0
+cell	D38	n	3.0
+cell	E38	n	2.0
+cell	F38	b	TRUE
+cell	G38	n	0.08030139707139419
+cell	A39	s	gammadist_edge
+cell	B39	s	Wf_GammaDist
+cell	C39	n	0.0
+cell	D39	n	0.0
+cell	E39	n	0.0
+cell	F39	b	TRUE
+cell	G39	e	#NUM!
+cell	A40	s	gammadist_text
+cell	B40	s	Wf_GammaDist
+cell	C40	s	x
+cell	D40	n	3.0
+cell	E40	n	2.0
+cell	F40	b	TRUE
+cell	G40	e	#VALUE!
+cell	A41	s	gammainv
+cell	B41	s	Wf_GammaInv
+cell	C41	n	0.5
+cell	D41	n	3.0
+cell	E41	n	2.0
+cell	F41	n	5.348120627447122
+cell	A42	s	gammainv_edge
+cell	B42	s	Wf_GammaInv
+cell	C42	n	0.0
+cell	D42	n	0.0
+cell	E42	n	0.0
+cell	F42	e	#NUM!
+cell	A43	s	gammainv_text
+cell	B43	s	Wf_GammaInv
+cell	C43	s	x
+cell	D43	n	3.0
+cell	E43	n	2.0
+cell	F43	e	#VALUE!
+cell	A44	s	hypgeomdist
+cell	B44	s	Wf_HypGeomDist
+cell	C44	n	1.0
+cell	D44	n	4.0
+cell	E44	n	8.0
+cell	F44	n	20.0
+cell	G44	n	0.3632610939112486
+cell	A45	s	hypgeomdist_edge
+cell	B45	s	Wf_HypGeomDist
+cell	C45	n	0.0
+cell	D45	n	0.0
+cell	E45	n	0.0
+cell	F45	n	0.0
+cell	G45	n	1.0
+cell	A46	s	hypgeomdist_text
+cell	B46	s	Wf_HypGeomDist
+cell	C46	s	x
+cell	D46	n	4.0
+cell	E46	n	8.0
+cell	F46	n	20.0
+cell	G46	e	#VALUE!
+cell	A47	s	loginv
+cell	B47	s	Wf_LogInv
+cell	C47	n	0.5
+cell	D47	n	3.5
+cell	E47	n	1.2
+cell	F47	n	33.11545195869231
+cell	A48	s	loginv_edge
+cell	B48	s	Wf_LogInv
+cell	C48	n	0.0
+cell	D48	n	0.0
+cell	E48	n	0.0
+cell	F48	e	#NUM!
+cell	A49	s	loginv_text
+cell	B49	s	Wf_LogInv
+cell	C49	s	x
+cell	D49	n	3.5
+cell	E49	n	1.2
+cell	F49	e	#VALUE!
+cell	A50	s	lognormdist
+cell	B50	s	Wf_LogNormDist
+cell	C50	n	4.0
+cell	D50	n	3.5
+cell	E50	n	1.2
+cell	F50	n	0.03908355570680048
+cell	A51	s	lognormdist_edge
+cell	B51	s	Wf_LogNormDist
+cell	C51	n	0.0
+cell	D51	n	0.0
+cell	E51	n	0.0
+cell	F51	e	#NUM!
+cell	A52	s	lognormdist_text
+cell	B52	s	Wf_LogNormDist
+cell	C52	s	x
+cell	D52	n	3.5
+cell	E52	n	1.2
+cell	F52	e	#VALUE!
+cell	A53	s	mode
+cell	B53	s	Wf_Mode
+cell	C53	s	range T2:T6
+cell	D53	s	range U2:U6
+cell	E53	n	2.0
+cell	A54	s	mode_edge
+cell	B54	s	Wf_Mode
+cell	C54	s	range W2:W6
+cell	D54	s	range W2:W6
+cell	E54	n	1.0
+cell	A55	s	negbinomdist
+cell	B55	s	Wf_NegBinomDist
+cell	C55	n	10.0
+cell	D55	n	5.0
+cell	E55	n	0.25
+cell	F55	n	0.05504866037517785
+cell	A56	s	negbinomdist_edge
+cell	B56	s	Wf_NegBinomDist
+cell	C56	n	0.0
+cell	D56	n	0.0
+cell	E56	n	0.0
+cell	F56	e	#NUM!
+cell	A57	s	negbinomdist_text
+cell	B57	s	Wf_NegBinomDist
+cell	C57	s	x
+cell	D57	n	5.0
+cell	E57	n	0.25
+cell	F57	e	#VALUE!
+cell	A58	s	normdist
+cell	B58	s	Wf_NormDist
+cell	C58	n	42.0
+cell	D58	n	40.0
+cell	E58	n	1.5
+cell	F58	b	TRUE
+cell	G58	n	0.9087887802741321
+cell	A59	s	normdist_edge
+cell	B59	s	Wf_NormDist
+cell	C59	n	0.0
+cell	D59	n	0.0
+cell	E59	n	0.0
+cell	F59	b	TRUE
+cell	G59	e	#NUM!
+cell	A60	s	normdist_text
+cell	B60	s	Wf_NormDist
+cell	C60	s	x
+cell	D60	n	40.0
+cell	E60	n	1.5
+cell	F60	b	TRUE
+cell	G60	e	#VALUE!
+cell	A61	s	norminv
+cell	B61	s	Wf_NormInv
+cell	C61	n	0.9
+cell	D61	n	40.0
+cell	E61	n	1.5
+cell	F61	n	41.9223273483169
+cell	A62	s	norminv_edge
+cell	B62	s	Wf_NormInv
+cell	C62	n	0.0
+cell	D62	n	0.0
+cell	E62	n	0.0
+cell	F62	e	#NUM!
+cell	A63	s	norminv_text
+cell	B63	s	Wf_NormInv
+cell	C63	s	x
+cell	D63	n	40.0
+cell	E63	n	1.5
+cell	F63	e	#VALUE!
+cell	A64	s	normsdist
+cell	B64	s	Wf_NormSDist
+cell	C64	n	1.5
+cell	D64	n	0.9331927987311419
+cell	A65	s	normsdist_edge
+cell	B65	s	Wf_NormSDist
+cell	C65	n	0.0
+cell	D65	n	0.5
+cell	A66	s	normsdist_text
+cell	B66	s	Wf_NormSDist
+cell	C66	s	x
+cell	D66	e	#VALUE!
+cell	A67	s	normsinv
+cell	B67	s	Wf_NormSInv
+cell	C67	n	0.975
+cell	D67	n	1.9599639845400536
+cell	A68	s	normsinv_edge
+cell	B68	s	Wf_NormSInv
+cell	C68	n	0.0
+cell	D68	e	#NUM!
+cell	A69	s	normsinv_text
+cell	B69	s	Wf_NormSInv
+cell	C69	s	x
+cell	D69	e	#VALUE!
+cell	A70	s	percentile
+cell	B70	s	Wf_Percentile
+cell	C70	s	range T2:T6
+cell	D70	n	0.3
+cell	E70	n	2.2
+cell	A71	s	percentile_edge
+cell	B71	s	Wf_Percentile
+cell	C71	s	range W2:W6
+cell	D71	n	0.0
+cell	E71	n	1.0
+cell	A72	s	percentile_text
+cell	B72	s	Wf_Percentile
+cell	C72	s	range T2:T6
+cell	D72	s	x
+cell	E72	e	#VALUE!
+cell	A73	s	percentrank
+cell	B73	s	Wf_PercentRank
+cell	C73	s	range T2:T6
+cell	D73	n	3.0
+cell	E73	n	0.5
+cell	A74	s	percentrank_edge
+cell	B74	s	Wf_PercentRank
+cell	C74	s	range W2:W6
+cell	D74	n	0.0
+cell	E74	e	#N/A
+cell	A75	s	percentrank_text
+cell	B75	s	Wf_PercentRank
+cell	C75	s	range T2:T6
+cell	D75	s	x
+cell	E75	e	#VALUE!
+cell	A76	s	poisson
+cell	B76	s	Wf_Poisson
+cell	C76	n	2.0
+cell	D76	n	5.0
+cell	E76	b	TRUE
+cell	F76	n	0.12465201948308113
+cell	A77	s	poisson_edge
+cell	B77	s	Wf_Poisson
+cell	C77	n	0.0
+cell	D77	n	0.0
+cell	E77	b	TRUE
+cell	F77	n	1.0
+cell	A78	s	poisson_text
+cell	B78	s	Wf_Poisson
+cell	C78	s	x
+cell	D78	n	5.0
+cell	E78	b	TRUE
+cell	F78	e	#VALUE!
+cell	A79	s	quartile
+cell	B79	s	Wf_Quartile
+cell	C79	s	range T2:T6
+cell	D79	n	1.0
+cell	E79	n	2.0
+cell	A80	s	quartile_edge
+cell	B80	s	Wf_Quartile
+cell	C80	s	range W2:W6
+cell	D80	n	0.0
+cell	E80	n	1.0
+cell	A81	s	quartile_text
+cell	B81	s	Wf_Quartile
+cell	C81	s	range T2:T6
+cell	D81	s	x
+cell	E81	e	#VALUE!
+cell	A82	s	rank
+cell	B82	s	Wf_Rank
+cell	C82	n	3.0
+cell	D82	s	range T2:T6
+cell	E82	n	3.0
+cell	A83	s	rank_edge
+cell	B83	s	Wf_Rank
+cell	C83	n	0.0
+cell	D83	s	range W2:W6
+cell	E83	e	#N/A
+cell	A84	s	rank_text
+cell	B84	s	Wf_Rank
+cell	C84	s	x
+cell	D84	s	range T2:T6
+cell	E84	e	#VALUE!
+cell	A85	s	stdev
+cell	B85	s	Wf_StDev
+cell	C85	s	range T2:T6
+cell	D85	s	range U2:U6
+cell	E85	n	2.8382310609877335
+cell	A86	s	stdev_edge
+cell	B86	s	Wf_StDev
+cell	C86	s	range W2:W6
+cell	D86	s	range W2:W6
+cell	E86	n	1.1547005383792515
+cell	A87	s	stdevp
+cell	B87	s	Wf_StDevP
+cell	C87	s	range T2:T6
+cell	D87	s	range U2:U6
+cell	E87	n	2.692582403567252
+cell	A88	s	stdevp_edge
+cell	B88	s	Wf_StDevP
+cell	C88	s	range W2:W6
+cell	D88	s	range W2:W6
+cell	E88	n	1.0
+cell	A89	s	tdist
+cell	B89	s	Wf_TDist
+cell	C89	n	1.5
+cell	D89	n	10.0
+cell	E89	n	2.0
+cell	F89	n	0.16450732644544028
+cell	A90	s	tdist_edge
+cell	B90	s	Wf_TDist
+cell	C90	n	0.0
+cell	D90	n	0.0
+cell	E90	n	0.0
+cell	F90	e	#NUM!
+cell	A91	s	tdist_text
+cell	B91	s	Wf_TDist
+cell	C91	s	x
+cell	D91	n	10.0
+cell	E91	n	2.0
+cell	F91	e	#VALUE!
+cell	A92	s	tinv
+cell	B92	s	Wf_TInv
+cell	C92	n	0.05
+cell	D92	n	10.0
+cell	E92	n	2.2281388519862744
+cell	A93	s	tinv_edge
+cell	B93	s	Wf_TInv
+cell	C93	n	0.0
+cell	D93	n	0.0
+cell	E93	e	#NUM!
+cell	A94	s	tinv_text
+cell	B94	s	Wf_TInv
+cell	C94	s	x
+cell	D94	n	10.0
+cell	E94	e	#VALUE!
+cell	A95	s	ttest
+cell	B95	s	Wf_TTest
+cell	C95	s	range T2:T6
+cell	D95	s	range U2:U6
+cell	E95	n	2.0
+cell	F95	n	1.0
+cell	G95	n	0.01323559956368269
+cell	A96	s	ttest_edge
+cell	B96	s	Wf_TTest
+cell	C96	s	range W2:W6
+cell	D96	s	range W2:W6
+cell	E96	n	0.0
+cell	F96	n	0.0
+cell	G96	e	#NUM!
+cell	A97	s	ttest_text
+cell	B97	s	Wf_TTest
+cell	C97	s	range T2:T6
+cell	D97	s	range U2:U6
+cell	E97	s	x
+cell	F97	n	1.0
+cell	G97	e	#VALUE!
+cell	A98	s	var
+cell	B98	s	Wf_Var
+cell	C98	s	range T2:T6
+cell	D98	s	range U2:U6
+cell	E98	n	8.055555555555555
+cell	A99	s	var_edge
+cell	B99	s	Wf_Var
+cell	C99	s	range W2:W6
+cell	D99	s	range W2:W6
+cell	E99	n	1.3333333333333333
+cell	A100	s	weibull
+cell	B100	s	Wf_Weibull
+cell	C100	n	2.0
+cell	D100	n	3.0
+cell	E100	n	4.0
+cell	F100	b	TRUE
+cell	G100	n	0.11750309741540463
+cell	A101	s	weibull_edge
+cell	B101	s	Wf_Weibull
+cell	C101	n	0.0
+cell	D101	n	0.0
+cell	E101	n	0.0
+cell	F101	b	TRUE
+cell	G101	e	#NUM!
+cell	A102	s	weibull_text
+cell	B102	s	Wf_Weibull
+cell	C102	s	x
+cell	D102	n	3.0
+cell	E102	n	4.0
+cell	F102	b	TRUE
+cell	G102	e	#VALUE!
+cell	A103	s	ztest
+cell	B103	s	Wf_ZTest
+cell	C103	s	range T2:T6
+cell	D103	n	2.0
+cell	E103	n	0.07864960352514257
+cell	A104	s	ztest_edge
+cell	B104	s	Wf_ZTest
+cell	C104	s	range W2:W6
+cell	D104	n	0.0
+cell	E104	n	0.02275013194817919
+cell	A105	s	ztest_text
+cell	B105	s	Wf_ZTest
+cell	C105	s	range T2:T6
+cell	D105	s	x
+cell	E105	e	#VALUE!
+case	betadist	F2	Wf_BetaDist(C2,D2,E2)	n	0.6875
+case	betadist_edge	F3	Wf_BetaDist(C3,D3,E3)	e	#NUM!
+case	betadist_text	F4	Wf_BetaDist(C4,D4,E4)	e	#VALUE!
+case	betainv	F5	Wf_BetaInv(C5,D5,E5)	n	0.3857275681323895
+case	betainv_edge	F6	Wf_BetaInv(C6,D6,E6)	e	#NUM!
+case	betainv_text	F7	Wf_BetaInv(C7,D7,E7)	e	#VALUE!
+case	binomdist	G8	Wf_BinomDist(C8,D8,E8,F8)	n	0.11718750000000003
+case	binomdist_edge	G9	Wf_BinomDist(C9,D9,E9,F9)	n	1.0
+case	binomdist_text	G10	Wf_BinomDist(C10,D10,E10,F10)	e	#VALUE!
+case	chidist	E11	Wf_ChiDist(C11,D11)	n	0.5724067044708798
+case	chidist_edge	E12	Wf_ChiDist(C12,D12)	e	#NUM!
+case	chidist_text	E13	Wf_ChiDist(C13,D13)	e	#VALUE!
+case	chiinv	E14	Wf_ChiInv(C14,D14)	n	2.3659738843753373
+case	chiinv_edge	E15	Wf_ChiInv(C15,D15)	e	#NUM!
+case	chiinv_text	E16	Wf_ChiInv(C16,D16)	e	#VALUE!
+case	chitest	E17	Wf_ChiTest(T2:T6,U2:U6)	n	0.11170929281604326
+case	chitest_edge	E18	Wf_ChiTest(W2:W6,W2:W6)	n	1.0
+case	confidence	F19	Wf_Confidence(C19,D19,E19)	n	0.554361529739871
+case	confidence_edge	F20	Wf_Confidence(C20,D20,E20)	e	#NUM!
+case	confidence_text	F21	Wf_Confidence(C21,D21,E21)	e	#VALUE!
+case	covar	E22	Wf_Covar(T2:T6,U2:U6)	n	4.0
+case	covar_edge	E23	Wf_Covar(W2:W6,W2:W6)	n	1.0
+case	critbinom	F24	Wf_CritBinom(C24,D24,E24)	n	6.0
+case	critbinom_edge	F25	Wf_CritBinom(C25,D25,E25)	e	#NUM!
+case	critbinom_text	F26	Wf_CritBinom(C26,D26,E26)	e	#VALUE!
+case	expondist	F27	Wf_ExponDist(C27,D27,E27)	n	0.8646647167633873
+case	expondist_edge	F28	Wf_ExponDist(C28,D28,E28)	e	#NUM!
+case	expondist_text	F29	Wf_ExponDist(C29,D29,E29)	e	#VALUE!
+case	fdist	F30	Wf_FDist(C30,D30,E30)	n	0.2563871975281761
+case	fdist_edge	F31	Wf_FDist(C31,D31,E31)	e	#NUM!
+case	fdist_text	F32	Wf_FDist(C32,D32,E32)	e	#VALUE!
+case	finv	F33	Wf_FInv(C33,D33,E33)	n	0.9405340763677548
+case	finv_edge	F34	Wf_FInv(C34,D34,E34)	e	#NUM!
+case	finv_text	F35	Wf_FInv(C35,D35,E35)	e	#VALUE!
+case	ftest	E36	Wf_FTest(T2:T6,U2:U6)	n	0.20800000000000005
+case	ftest_edge	E37	Wf_FTest(W2:W6,W2:W6)	n	0.9999999999999998
+case	gammadist	G38	Wf_GammaDist(C38,D38,E38,F38)	n	0.08030139707139419
+case	gammadist_edge	G39	Wf_GammaDist(C39,D39,E39,F39)	e	#NUM!
+case	gammadist_text	G40	Wf_GammaDist(C40,D40,E40,F40)	e	#VALUE!
+case	gammainv	F41	Wf_GammaInv(C41,D41,E41)	n	5.348120627447122
+case	gammainv_edge	F42	Wf_GammaInv(C42,D42,E42)	e	#NUM!
+case	gammainv_text	F43	Wf_GammaInv(C43,D43,E43)	e	#VALUE!
+case	hypgeomdist	G44	Wf_HypGeomDist(C44,D44,E44,F44)	n	0.3632610939112486
+case	hypgeomdist_edge	G45	Wf_HypGeomDist(C45,D45,E45,F45)	n	1.0
+case	hypgeomdist_text	G46	Wf_HypGeomDist(C46,D46,E46,F46)	e	#VALUE!
+case	loginv	F47	Wf_LogInv(C47,D47,E47)	n	33.11545195869231
+case	loginv_edge	F48	Wf_LogInv(C48,D48,E48)	e	#NUM!
+case	loginv_text	F49	Wf_LogInv(C49,D49,E49)	e	#VALUE!
+case	lognormdist	F50	Wf_LogNormDist(C50,D50,E50)	n	0.03908355570680048
+case	lognormdist_edge	F51	Wf_LogNormDist(C51,D51,E51)	e	#NUM!
+case	lognormdist_text	F52	Wf_LogNormDist(C52,D52,E52)	e	#VALUE!
+case	mode	E53	Wf_Mode(T2:T6,U2:U6)	n	2.0
+case	mode_edge	E54	Wf_Mode(W2:W6,W2:W6)	n	1.0
+case	negbinomdist	F55	Wf_NegBinomDist(C55,D55,E55)	n	0.05504866037517785
+case	negbinomdist_edge	F56	Wf_NegBinomDist(C56,D56,E56)	e	#NUM!
+case	negbinomdist_text	F57	Wf_NegBinomDist(C57,D57,E57)	e	#VALUE!
+case	normdist	G58	Wf_NormDist(C58,D58,E58,F58)	n	0.9087887802741321
+case	normdist_edge	G59	Wf_NormDist(C59,D59,E59,F59)	e	#NUM!
+case	normdist_text	G60	Wf_NormDist(C60,D60,E60,F60)	e	#VALUE!
+case	norminv	F61	Wf_NormInv(C61,D61,E61)	n	41.9223273483169
+case	norminv_edge	F62	Wf_NormInv(C62,D62,E62)	e	#NUM!
+case	norminv_text	F63	Wf_NormInv(C63,D63,E63)	e	#VALUE!
+case	normsdist	D64	Wf_NormSDist(C64)	n	0.9331927987311419
+case	normsdist_edge	D65	Wf_NormSDist(C65)	n	0.5
+case	normsdist_text	D66	Wf_NormSDist(C66)	e	#VALUE!
+case	normsinv	D67	Wf_NormSInv(C67)	n	1.9599639845400536
+case	normsinv_edge	D68	Wf_NormSInv(C68)	e	#NUM!
+case	normsinv_text	D69	Wf_NormSInv(C69)	e	#VALUE!
+case	percentile	E70	Wf_Percentile(T2:T6,D70)	n	2.2
+case	percentile_edge	E71	Wf_Percentile(W2:W6,D71)	n	1.0
+case	percentile_text	E72	Wf_Percentile(T2:T6,D72)	e	#VALUE!
+case	percentrank	E73	Wf_PercentRank(T2:T6,D73)	n	0.5
+case	percentrank_edge	E74	Wf_PercentRank(W2:W6,D74)	e	#N/A
+case	percentrank_text	E75	Wf_PercentRank(T2:T6,D75)	e	#VALUE!
+case	poisson	F76	Wf_Poisson(C76,D76,E76)	n	0.12465201948308113
+case	poisson_edge	F77	Wf_Poisson(C77,D77,E77)	n	1.0
+case	poisson_text	F78	Wf_Poisson(C78,D78,E78)	e	#VALUE!
+case	quartile	E79	Wf_Quartile(T2:T6,D79)	n	2.0
+case	quartile_edge	E80	Wf_Quartile(W2:W6,D80)	n	1.0
+case	quartile_text	E81	Wf_Quartile(T2:T6,D81)	e	#VALUE!
+case	rank	E82	Wf_Rank(C82,T2:T6)	n	3.0
+case	rank_edge	E83	Wf_Rank(C83,W2:W6)	e	#N/A
+case	rank_text	E84	Wf_Rank(C84,T2:T6)	e	#VALUE!
+case	stdev	E85	Wf_StDev(T2:T6,U2:U6)	n	2.8382310609877335
+case	stdev_edge	E86	Wf_StDev(W2:W6,W2:W6)	n	1.1547005383792515
+case	stdevp	E87	Wf_StDevP(T2:T6,U2:U6)	n	2.692582403567252
+case	stdevp_edge	E88	Wf_StDevP(W2:W6,W2:W6)	n	1.0
+case	tdist	F89	Wf_TDist(C89,D89,E89)	n	0.16450732644544028
+case	tdist_edge	F90	Wf_TDist(C90,D90,E90)	e	#NUM!
+case	tdist_text	F91	Wf_TDist(C91,D91,E91)	e	#VALUE!
+case	tinv	E92	Wf_TInv(C92,D92)	n	2.2281388519862744
+case	tinv_edge	E93	Wf_TInv(C93,D93)	e	#NUM!
+case	tinv_text	E94	Wf_TInv(C94,D94)	e	#VALUE!
+case	ttest	G95	Wf_TTest(T2:T6,U2:U6,E95,F95)	n	0.01323559956368269
+case	ttest_edge	G96	Wf_TTest(W2:W6,W2:W6,E96,F96)	e	#NUM!
+case	ttest_text	G97	Wf_TTest(T2:T6,U2:U6,E97,F97)	e	#VALUE!
+case	var	E98	Wf_Var(T2:T6,U2:U6)	n	8.055555555555555
+case	var_edge	E99	Wf_Var(W2:W6,W2:W6)	n	1.3333333333333333
+case	weibull	G100	Wf_Weibull(C100,D100,E100,F100)	n	0.11750309741540463
+case	weibull_edge	G101	Wf_Weibull(C101,D101,E101,F101)	e	#NUM!
+case	weibull_text	G102	Wf_Weibull(C102,D102,E102,F102)	e	#VALUE!
+case	ztest	E103	Wf_ZTest(T2:T6,D103)	n	0.07864960352514257
+case	ztest_edge	E104	Wf_ZTest(W2:W6,D104)	n	0.02275013194817919
+case	ztest_text	E105	Wf_ZTest(T2:T6,D105)	e	#VALUE!

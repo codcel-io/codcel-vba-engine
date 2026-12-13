@@ -1,0 +1,122 @@
+# Excel's saved results for the wsf-condition VBA test workbook. Generated; don't edit.
+sheet	wsf-condition	15	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	and
+cell	B2	s	Wf_And
+cell	C2	s	range T2:T6
+cell	D2	s	range U2:U6
+cell	E2	b	TRUE
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	and_edge
+cell	B3	s	Wf_And
+cell	C3	s	range W2:W6
+cell	D3	s	range W2:W6
+cell	E3	b	TRUE
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	averageif
+cell	B4	s	Wf_AverageIf
+cell	C4	s	range T2:T6
+cell	D4	s	>2
+cell	E4	s	range U2:U6
+cell	F4	n	8.0
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	averageif_edge
+cell	B5	s	Wf_AverageIf
+cell	C5	s	range W2:W6
+cell	D5	s	>2
+cell	E5	s	range W2:W6
+cell	F5	n	3.0
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	countif
+cell	B6	s	Wf_CountIf
+cell	C6	s	range T2:T6
+cell	D6	s	>2
+cell	E6	n	3.0
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	countif_edge
+cell	B7	s	Wf_CountIf
+cell	C7	s	range W2:W6
+cell	D7	s	>2
+cell	E7	n	1.0
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	or
+cell	B8	s	Wf_Or
+cell	C8	s	range T2:T6
+cell	D8	s	range U2:U6
+cell	E8	b	TRUE
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	or_edge
+cell	B9	s	Wf_Or
+cell	C9	s	range W2:W6
+cell	D9	s	range W2:W6
+cell	E9	b	TRUE
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	sumif
+cell	B10	s	Wf_SumIf
+cell	C10	s	range T2:T6
+cell	D10	s	>2
+cell	E10	s	range U2:U6
+cell	F10	n	24.0
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	sumif_edge
+cell	B11	s	Wf_SumIf
+cell	C11	s	range W2:W6
+cell	D11	s	>2
+cell	E11	s	range W2:W6
+cell	F11	n	3.0
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	xor
+cell	B12	s	Wf_Xor
+cell	C12	s	range T2:T6
+cell	D12	s	range U2:U6
+cell	E12	b	FALSE
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	xor_edge
+cell	B13	s	Wf_Xor
+cell	C13	s	range W2:W6
+cell	D13	s	range W2:W6
+cell	E13	b	FALSE
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+case	and	E2	Wf_And(T2:T6,U2:U6)	b	TRUE
+case	and_edge	E3	Wf_And(W2:W6,W2:W6)	b	TRUE
+case	averageif	F4	Wf_AverageIf(T2:T6,D4,U2:U6)	n	8.0
+case	averageif_edge	F5	Wf_AverageIf(W2:W6,D5,W2:W6)	n	3.0
+case	countif	E6	Wf_CountIf(T2:T6,D6)	n	3.0
+case	countif_edge	E7	Wf_CountIf(W2:W6,D7)	n	1.0
+case	or	E8	Wf_Or(T2:T6,U2:U6)	b	TRUE
+case	or_edge	E9	Wf_Or(W2:W6,W2:W6)	b	TRUE
+case	sumif	F10	Wf_SumIf(T2:T6,D10,U2:U6)	n	24.0
+case	sumif_edge	F11	Wf_SumIf(W2:W6,D11,W2:W6)	n	3.0
+case	xor	E12	Wf_Xor(T2:T6,U2:U6)	b	FALSE
+case	xor_edge	E13	Wf_Xor(W2:W6,W2:W6)	b	FALSE

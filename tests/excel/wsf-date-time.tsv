@@ -1,0 +1,222 @@
+# Excel's saved results for the wsf-date-time VBA test workbook. Generated; don't edit.
+sheet	wsf-date-time	29	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	days
+cell	B2	s	Wf_Days
+cell	C2	d	45473.0
+cell	D2	d	45366.0
+cell	E2	n	107.0
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	days360
+cell	B3	s	Wf_Days360
+cell	C3	d	45321.0
+cell	D3	d	45382.0
+cell	E3	n	60.0
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	edate
+cell	B4	s	Wf_EDate
+cell	C4	d	45322.0
+cell	D4	n	1.0
+cell	E4	n	45351.0
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	edate_edge
+cell	B5	s	Wf_EDate
+cell	C5	d	45322.0
+cell	D5	n	0.0
+cell	E5	n	45322.0
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	edate_text
+cell	B6	s	Wf_EDate
+cell	C6	d	45322.0
+cell	D6	s	x
+cell	E6	e	#VALUE!
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	eomonth
+cell	B7	s	Wf_EoMonth
+cell	C7	d	45306.0
+cell	D7	n	1.0
+cell	E7	n	45351.0
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	eomonth_edge
+cell	B8	s	Wf_EoMonth
+cell	C8	d	45306.0
+cell	D8	n	0.0
+cell	E8	n	45322.0
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	eomonth_text
+cell	B9	s	Wf_EoMonth
+cell	C9	d	45306.0
+cell	D9	s	x
+cell	E9	e	#VALUE!
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	isoweeknum
+cell	B10	s	Wf_IsoWeekNum
+cell	C10	d	45366.0
+cell	D10	n	11.0
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	networkdays
+cell	B11	s	Wf_NetworkDays
+cell	C11	d	45352.0
+cell	D11	d	45382.0
+cell	E11	n	21.0
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	networkdays_intl
+cell	B12	s	Wf_NetworkDays_Intl
+cell	C12	d	45352.0
+cell	D12	d	45382.0
+cell	E12	n	11.0
+cell	F12	n	26.0
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	networkdays_intl_edge
+cell	B13	s	Wf_NetworkDays_Intl
+cell	C13	d	45352.0
+cell	D13	d	45382.0
+cell	E13	n	0.0
+cell	F13	e	#NUM!
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	A14	s	networkdays_intl_text
+cell	B14	s	Wf_NetworkDays_Intl
+cell	C14	d	45352.0
+cell	D14	d	45382.0
+cell	E14	s	x
+cell	F14	e	#VALUE!
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	A15	s	weekday
+cell	B15	s	Wf_Weekday
+cell	C15	d	45366.0
+cell	D15	n	2.0
+cell	E15	n	5.0
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+cell	A16	s	weekday_edge
+cell	B16	s	Wf_Weekday
+cell	C16	d	45366.0
+cell	D16	n	0.0
+cell	E16	e	#NUM!
+cell	A17	s	weekday_text
+cell	B17	s	Wf_Weekday
+cell	C17	d	45366.0
+cell	D17	s	x
+cell	E17	e	#VALUE!
+cell	A18	s	weeknum
+cell	B18	s	Wf_WeekNum
+cell	C18	d	45366.0
+cell	D18	n	2.0
+cell	E18	n	11.0
+cell	A19	s	weeknum_edge
+cell	B19	s	Wf_WeekNum
+cell	C19	d	45366.0
+cell	D19	n	0.0
+cell	E19	e	#NUM!
+cell	A20	s	weeknum_text
+cell	B20	s	Wf_WeekNum
+cell	C20	d	45366.0
+cell	D20	s	x
+cell	E20	e	#VALUE!
+cell	A21	s	workday
+cell	B21	s	Wf_WorkDay
+cell	C21	d	45352.0
+cell	D21	n	10.0
+cell	E21	n	45366.0
+cell	A22	s	workday_edge
+cell	B22	s	Wf_WorkDay
+cell	C22	d	45352.0
+cell	D22	n	0.0
+cell	E22	n	45352.0
+cell	A23	s	workday_text
+cell	B23	s	Wf_WorkDay
+cell	C23	d	45352.0
+cell	D23	s	x
+cell	E23	e	#VALUE!
+cell	A24	s	workday_intl
+cell	B24	s	Wf_WorkDay_Intl
+cell	C24	d	45352.0
+cell	D24	n	10.0
+cell	E24	n	11.0
+cell	F24	n	45364.0
+cell	A25	s	workday_intl_edge
+cell	B25	s	Wf_WorkDay_Intl
+cell	C25	d	45352.0
+cell	D25	n	0.0
+cell	E25	n	0.0
+cell	F25	n	45352.0
+cell	A26	s	workday_intl_text
+cell	B26	s	Wf_WorkDay_Intl
+cell	C26	d	45352.0
+cell	D26	s	x
+cell	E26	n	11.0
+cell	F26	e	#VALUE!
+cell	A27	s	yearfrac
+cell	B27	s	Wf_YearFrac
+cell	C27	d	45292.0
+cell	D27	d	45474.0
+cell	E27	n	1.0
+cell	F27	n	0.4972677595628415
+cell	A28	s	yearfrac_edge
+cell	B28	s	Wf_YearFrac
+cell	C28	d	45292.0
+cell	D28	d	45474.0
+cell	E28	n	0.0
+cell	F28	n	0.5
+cell	A29	s	yearfrac_text
+cell	B29	s	Wf_YearFrac
+cell	C29	d	45292.0
+cell	D29	d	45474.0
+cell	E29	s	x
+cell	F29	e	#VALUE!
+case	days	E2	Wf_Days(C2,D2)	n	107.0
+case	days360	E3	Wf_Days360(C3,D3)	n	60.0
+case	edate	E4	Wf_EDate(C4,D4)	n	45351.0
+case	edate_edge	E5	Wf_EDate(C5,D5)	n	45322.0
+case	edate_text	E6	Wf_EDate(C6,D6)	e	#VALUE!
+case	eomonth	E7	Wf_EoMonth(C7,D7)	n	45351.0
+case	eomonth_edge	E8	Wf_EoMonth(C8,D8)	n	45322.0
+case	eomonth_text	E9	Wf_EoMonth(C9,D9)	e	#VALUE!
+case	isoweeknum	D10	Wf_IsoWeekNum(C10)	n	11.0
+case	networkdays	E11	Wf_NetworkDays(C11,D11)	n	21.0
+case	networkdays_intl	F12	Wf_NetworkDays_Intl(C12,D12,E12)	n	26.0
+case	networkdays_intl_edge	F13	Wf_NetworkDays_Intl(C13,D13,E13)	e	#NUM!
+case	networkdays_intl_text	F14	Wf_NetworkDays_Intl(C14,D14,E14)	e	#VALUE!
+case	weekday	E15	Wf_Weekday(C15,D15)	n	5.0
+case	weekday_edge	E16	Wf_Weekday(C16,D16)	e	#NUM!
+case	weekday_text	E17	Wf_Weekday(C17,D17)	e	#VALUE!
+case	weeknum	E18	Wf_WeekNum(C18,D18)	n	11.0
+case	weeknum_edge	E19	Wf_WeekNum(C19,D19)	e	#NUM!
+case	weeknum_text	E20	Wf_WeekNum(C20,D20)	e	#VALUE!
+case	workday	E21	Wf_WorkDay(C21,D21)	n	45366.0
+case	workday_edge	E22	Wf_WorkDay(C22,D22)	n	45352.0
+case	workday_text	E23	Wf_WorkDay(C23,D23)	e	#VALUE!
+case	workday_intl	F24	Wf_WorkDay_Intl(C24,D24,E24)	n	45364.0
+case	workday_intl_edge	F25	Wf_WorkDay_Intl(C25,D25,E25)	n	45352.0
+case	workday_intl_text	F26	Wf_WorkDay_Intl(C26,D26,E26)	e	#VALUE!
+case	yearfrac	F27	Wf_YearFrac(C27,D27,E27)	n	0.4972677595628415
+case	yearfrac_edge	F28	Wf_YearFrac(C28,D28,E28)	n	0.5
+case	yearfrac_text	F29	Wf_YearFrac(C29,D29,E29)	e	#VALUE!

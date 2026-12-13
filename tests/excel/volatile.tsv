@@ -1,0 +1,76 @@
+# Excel's saved results for the volatile VBA test workbook. Generated; don't edit.
+sheet	volatile	16	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	rnd_neg_one
+cell	B2	s	RndNegative
+cell	C2	n	-1.0
+cell	D2	n	0.2240070104598999
+cell	A3	s	rnd_neg_half
+cell	B3	s	RndNegative
+cell	C3	n	-0.5
+cell	D3	n	0.7240070104598999
+cell	A4	s	rnd_neg_big
+cell	B4	s	RndNegative
+cell	C4	n	-12345.678
+cell	D4	n	0.038456857204437256
+cell	A5	s	rnd_zero_repeats
+cell	B5	s	RndZeroRepeats
+cell	C5	n	-3.0
+cell	D5	s	True 0.9633257
+cell	A6	s	rnd_sequence
+cell	B6	s	RndSequence
+cell	C6	n	5.0
+cell	D6	s	0.0358458 0.0863524 0.1642639 0.1797358 0.5732005
+cell	A7	s	randomize_1
+cell	B7	s	RandomizeSeed
+cell	C7	n	1.0
+cell	D7	s	0.3335753
+cell	A8	s	randomize_5
+cell	B8	s	RandomizeSeed
+cell	C8	n	5.0
+cell	D8	s	0.8944274
+cell	A9	s	randomize_big
+cell	B9	s	RandomizeSeed
+cell	C9	n	123456.789
+cell	D9	s	0.4311400
+cell	A10	s	randomize_neg
+cell	B10	s	RandomizeSeed
+cell	C10	n	-7.0
+cell	D10	s	0.5190611
+cell	A11	s	randomize_zero
+cell	B11	s	RandomizeSeed
+cell	C11	n	0.0
+cell	D11	s	0.3328429
+cell	A12	s	types
+cell	B12	s	VolatileTypes
+cell	C12	s	Date Date Date Single Single
+cell	A13	s	now_date_time
+cell	B13	s	NowIsDatePlusTime
+cell	C13	b	TRUE
+cell	A14	s	date_time_parts
+cell	B14	s	DateAndTimeParts
+cell	C14	s	True True True
+cell	A15	s	timer_range
+cell	B15	s	TimerInRange
+cell	C15	b	TRUE
+cell	A16	s	rnd_range
+cell	B16	s	RndInRange
+cell	C16	n	1000.0
+cell	D16	b	TRUE
+case	rnd_neg_one	D2	RndNegative(C2)	n	0.2240070104598999
+case	rnd_neg_half	D3	RndNegative(C3)	n	0.7240070104598999
+case	rnd_neg_big	D4	RndNegative(C4)	n	0.038456857204437256
+case	rnd_zero_repeats	D5	RndZeroRepeats(C5)	s	True 0.9633257
+case	rnd_sequence	D6	RndSequence(C6)	s	0.0358458 0.0863524 0.1642639 0.1797358 0.5732005
+case	randomize_1	D7	RandomizeSeed(C7)	s	0.3335753
+case	randomize_5	D8	RandomizeSeed(C8)	s	0.8944274
+case	randomize_big	D9	RandomizeSeed(C9)	s	0.4311400
+case	randomize_neg	D10	RandomizeSeed(C10)	s	0.5190611
+case	randomize_zero	D11	RandomizeSeed(C11)	s	0.3328429
+case	types	C12	VolatileTypes()	s	Date Date Date Single Single
+case	now_date_time	C13	NowIsDatePlusTime()	b	TRUE
+case	date_time_parts	C14	DateAndTimeParts()	s	True True True
+case	timer_range	C15	TimerInRange()	b	TRUE
+case	rnd_range	D16	RndInRange(C16)	b	TRUE

@@ -1,0 +1,590 @@
+# Excel's saved results for the control-flow VBA test workbook. Generated; don't edit.
+sheet	control-flow	106	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	for_1_10
+cell	B2	s	CtrlForCount
+cell	C2	n	1.0
+cell	D2	n	10.0
+cell	E2	n	1.0
+cell	F2	n	10.0
+cell	A3	s	for_reversed
+cell	B3	s	CtrlForCount
+cell	C3	n	10.0
+cell	D3	n	1.0
+cell	E3	n	1.0
+cell	F3	n	0.0
+cell	A4	s	for_down
+cell	B4	s	CtrlForCount
+cell	C4	n	10.0
+cell	D4	n	1.0
+cell	E4	n	-1.0
+cell	F4	n	10.0
+cell	A5	s	for_single
+cell	B5	s	CtrlForCount
+cell	C5	n	5.0
+cell	D5	n	5.0
+cell	E5	n	1.0
+cell	F5	n	1.0
+cell	A6	s	for_step_tenth
+cell	B6	s	CtrlForCount
+cell	C6	n	0.0
+cell	D6	n	1.0
+cell	E6	n	0.1
+cell	F6	n	11.0
+cell	A7	s	for_step_tenth_short
+cell	B7	s	CtrlForCount
+cell	C7	n	0.0
+cell	D7	n	0.3
+cell	E7	n	0.1
+cell	F7	n	3.0
+cell	A8	s	for_step_neg_tenth
+cell	B8	s	CtrlForCount
+cell	C8	n	1.0
+cell	D8	n	0.0
+cell	E8	n	-0.1
+cell	F8	n	11.0
+cell	A9	s	for_step_half
+cell	B9	s	CtrlForCount
+cell	C9	n	0.5
+cell	D9	n	2.5
+cell	E9	n	0.5
+cell	F9	n	5.0
+cell	A10	s	for_step_neg_half
+cell	B10	s	CtrlForCount
+cell	C10	n	2.0
+cell	D10	n	-2.0
+cell	E10	n	-0.5
+cell	F10	n	9.0
+cell	A11	s	for_step_big
+cell	B11	s	CtrlForCount
+cell	C11	n	1.0
+cell	D11	n	10.0
+cell	E11	n	100.0
+cell	F11	n	1.0
+cell	A12	s	for_step_zero
+cell	B12	s	CtrlForCount
+cell	C12	n	1.0
+cell	D12	n	2.0
+cell	E12	n	0.0
+cell	F12	e	#VALUE!
+cell	A13	s	for_text_bounds
+cell	B13	s	CtrlForCount
+cell	C13	s	1
+cell	D13	s	3
+cell	E13	n	1.0
+cell	F13	n	3.0
+cell	A14	s	for_empty_bounds
+cell	B14	s	CtrlForCount
+cell	E14	n	1.0
+cell	F14	n	1.0
+cell	A15	s	final_normal
+cell	B15	s	CtrlForFinal
+cell	C15	n	1.0
+cell	D15	n	3.0
+cell	E15	n	1.0
+cell	F15	n	4.0
+cell	A16	s	final_down
+cell	B16	s	CtrlForFinal
+cell	C16	n	3.0
+cell	D16	n	1.0
+cell	E16	n	-1.0
+cell	F16	n	0.0
+cell	A17	s	final_none
+cell	B17	s	CtrlForFinal
+cell	C17	n	5.0
+cell	D17	n	1.0
+cell	E17	n	1.0
+cell	F17	n	5.0
+cell	A18	s	final_tenth
+cell	B18	s	CtrlForFinal
+cell	C18	n	0.0
+cell	D18	n	1.0
+cell	E18	n	0.1
+cell	F18	n	1.0999999999999999
+cell	A19	s	final_step_2
+cell	B19	s	CtrlForFinal
+cell	C19	n	1.0
+cell	D19	n	10.0
+cell	E19	n	2.0
+cell	F19	n	11.0
+cell	A20	s	long_frac_bounds
+cell	B20	s	CtrlForLongCount
+cell	C20	n	0.5
+cell	D20	n	2.5
+cell	E20	n	1.0
+cell	F20	s	3: 0 1 2
+cell	A21	s	long_frac_bounds_odd
+cell	B21	s	CtrlForLongCount
+cell	C21	n	1.5
+cell	D21	n	3.5
+cell	E21	n	1.0
+cell	F21	s	3: 2 3 4
+cell	A22	s	long_frac_step
+cell	B22	s	CtrlForLongCount
+cell	C22	n	1.0
+cell	D22	n	10.0
+cell	E22	n	1.5
+cell	F22	s	5: 1 3 5 7 9
+cell	A23	s	long_frac_step_even
+cell	B23	s	CtrlForLongCount
+cell	C23	n	1.0
+cell	D23	n	10.0
+cell	E23	n	2.5
+cell	F23	s	5: 1 3 5 7 9
+cell	A24	s	long_step_half
+cell	B24	s	CtrlForLongCount
+cell	C24	n	1.0
+cell	D24	n	3.0
+cell	E24	n	0.5
+cell	F24	e	#VALUE!
+cell	A25	s	long_neg_step
+cell	B25	s	CtrlForLongCount
+cell	C25	n	3.0
+cell	D25	n	1.0
+cell	E25	n	-1.0
+cell	F25	s	3: 3 2 1
+cell	A26	s	int_counter_ok
+cell	B26	s	CtrlForIntCount
+cell	C26	n	1.0
+cell	D26	n	100.0
+cell	E26	n	100.0
+cell	A27	s	int_counter_to_max
+cell	B27	s	CtrlForIntCount
+cell	C27	n	32760.0
+cell	D27	n	32767.0
+cell	E27	e	#VALUE!
+cell	A28	s	int_counter_to_max_minus
+cell	B28	s	CtrlForIntCount
+cell	C28	n	32760.0
+cell	D28	n	32766.0
+cell	E28	n	7.0
+cell	A29	s	int_counter_start_overflow
+cell	B29	s	CtrlForIntCount
+cell	C29	n	40000.0
+cell	D29	n	40001.0
+cell	E29	e	#VALUE!
+cell	A30	s	end_once_3
+cell	B30	s	CtrlForEndOnce
+cell	C30	n	3.0
+cell	D30	s	3 6
+cell	A31	s	end_once_0
+cell	B31	s	CtrlForEndOnce
+cell	C31	n	0.0
+cell	D31	s	0 0
+cell	A32	s	change_counter_5
+cell	B32	s	CtrlForChangeCounter
+cell	C32	n	5.0
+cell	D32	s	135 7
+cell	A33	s	change_counter_6
+cell	B33	s	CtrlForChangeCounter
+cell	C33	n	6.0
+cell	D33	s	135 7
+cell	A34	s	exit_for_mid
+cell	B34	s	CtrlExitFor
+cell	C34	n	10.0
+cell	D34	n	4.0
+cell	E34	n	4.0
+cell	A35	s	exit_for_never
+cell	B35	s	CtrlExitFor
+cell	C35	n	10.0
+cell	D35	n	20.0
+cell	E35	n	11.0
+cell	A36	s	exit_for_first
+cell	B36	s	CtrlExitFor
+cell	C36	n	10.0
+cell	D36	n	1.0
+cell	E36	n	1.0
+cell	A37	s	nested_full
+cell	B37	s	CtrlNested
+cell	C37	n	3.0
+cell	D37	n	3.0
+cell	E37	n	0.0
+cell	F37	s	9:36
+cell	A38	s	nested_exit_inner
+cell	B38	s	CtrlNested
+cell	C38	n	3.0
+cell	D38	n	4.0
+cell	E38	n	3.0
+cell	F38	s	6:18
+cell	A39	s	nested_exit_first
+cell	B39	s	CtrlNested
+cell	C39	n	3.0
+cell	D39	n	4.0
+cell	E39	n	1.0
+cell	F39	s	0:0
+cell	A40	s	dowhile_3
+cell	B40	s	CtrlDoWhile
+cell	C40	n	3.0
+cell	D40	n	3.0
+cell	A41	s	dowhile_0
+cell	B41	s	CtrlDoWhile
+cell	C41	n	0.0
+cell	D41	n	0.0
+cell	A42	s	dowhile_neg
+cell	B42	s	CtrlDoWhile
+cell	C42	n	-2.0
+cell	D42	n	0.0
+cell	A43	s	dountil_3
+cell	B43	s	CtrlDoUntil
+cell	C43	n	3.0
+cell	D43	n	3.0
+cell	A44	s	dountil_0
+cell	B44	s	CtrlDoUntil
+cell	C44	n	0.0
+cell	D44	n	0.0
+cell	A45	s	doloopwhile_3
+cell	B45	s	CtrlDoLoopWhile
+cell	C45	n	3.0
+cell	D45	n	3.0
+cell	A46	s	doloopwhile_0
+cell	B46	s	CtrlDoLoopWhile
+cell	C46	n	0.0
+cell	D46	n	1.0
+cell	A47	s	doloopuntil_3
+cell	B47	s	CtrlDoLoopUntil
+cell	C47	n	3.0
+cell	D47	n	3.0
+cell	A48	s	doloopuntil_0
+cell	B48	s	CtrlDoLoopUntil
+cell	C48	n	0.0
+cell	D48	n	1.0
+cell	A49	s	doexit_5
+cell	B49	s	CtrlDoExit
+cell	C49	n	5.0
+cell	D49	n	8.0
+cell	A50	s	doexit_1
+cell	B50	s	CtrlDoExit
+cell	C50	n	1.0
+cell	D50	n	1.0
+cell	A51	s	doexit_neg
+cell	B51	s	CtrlDoExit
+cell	C51	n	-3.0
+cell	D51	n	1.0
+cell	A52	s	doexit_huge
+cell	B52	s	CtrlDoExit
+cell	C52	n	1e300
+cell	D52	n	1.3393857589828342e300
+cell	A53	s	whilewend_4
+cell	B53	s	CtrlWhileWend
+cell	C53	n	4.0
+cell	D53	n	10.0
+cell	A54	s	whilewend_0
+cell	B54	s	CtrlWhileWend
+cell	C54	n	0.0
+cell	D54	n	0.0
+cell	A55	s	selnum_zero
+cell	B55	s	CtrlSelectNum
+cell	C55	n	0.0
+cell	D55	s	zero
+cell	A56	s	selnum_list
+cell	B56	s	CtrlSelectNum
+cell	C56	n	3.0
+cell	D56	s	odd small
+cell	A57	s	selnum_list_range
+cell	B57	s	CtrlSelectNum
+cell	C57	n	4.5
+cell	D57	s	even small
+cell	A58	s	selnum_range_edge
+cell	B58	s	CtrlSelectNum
+cell	C58	n	10.0
+cell	D58	s	six to ten
+cell	A59	s	selnum_range_past
+cell	B59	s	CtrlSelectNum
+cell	C59	n	10.5
+cell	D59	s	other
+cell	A60	s	selnum_shadowed
+cell	B60	s	CtrlSelectNum
+cell	C60	n	8.0
+cell	D60	s	six to ten
+cell	A61	s	selnum_between
+cell	B61	s	CtrlSelectNum
+cell	C61	n	5.5
+cell	D61	s	other
+cell	A62	s	selnum_big
+cell	B62	s	CtrlSelectNum
+cell	C62	n	101.0
+cell	D62	s	big
+cell	A63	s	selnum_100
+cell	B63	s	CtrlSelectNum
+cell	C63	n	100.0
+cell	D63	s	other
+cell	A64	s	selnum_neg
+cell	B64	s	CtrlSelectNum
+cell	C64	n	-0.5
+cell	D64	s	negative
+cell	A65	s	selnum_text_num
+cell	B65	s	CtrlSelectNum
+cell	C65	s	3
+cell	D65	s	odd small
+cell	A66	s	selnum_text
+cell	B66	s	CtrlSelectNum
+cell	C66	s	abc
+cell	D66	s	big
+cell	A67	s	selnum_empty
+cell	B67	s	CtrlSelectNum
+cell	D67	s	zero
+cell	A68	s	selnum_true
+cell	B68	s	CtrlSelectNum
+cell	C68	b	TRUE
+cell	D68	s	negative
+cell	A69	s	selnum_err
+cell	B69	s	CtrlSelectNum
+cell	C69	e	#N/A
+cell	D69	e	#VALUE!
+cell	A70	s	selstr_list
+cell	B70	s	CtrlSelectStr
+cell	C70	s	pear
+cell	D70	s	fruit
+cell	A71	s	selstr_case
+cell	B71	s	CtrlSelectStr
+cell	C71	s	Apple
+cell	D71	s	other
+cell	A72	s	selstr_range
+cell	B72	s	CtrlSelectStr
+cell	C72	s	banana
+cell	D72	s	b-d
+cell	A73	s	selstr_range_edge
+cell	B73	s	CtrlSelectStr
+cell	C73	s	d
+cell	D73	s	b-d
+cell	A74	s	selstr_range_past
+cell	B74	s	CtrlSelectStr
+cell	C74	s	da
+cell	D74	s	other
+cell	A75	s	selstr_is
+cell	B75	s	CtrlSelectStr
+cell	C75	s	xylophone
+cell	D75	s	x or later
+cell	A76	s	selstr_upper_is
+cell	B76	s	CtrlSelectStr
+cell	C76	s	X
+cell	D76	s	other
+cell	A77	s	selstr_blank
+cell	B77	s	CtrlSelectStr
+cell	C77	s	
+cell	D77	s	blank
+cell	A78	s	selstr_number
+cell	B78	s	CtrlSelectStr
+cell	C78	n	12.0
+cell	D78	s	other
+cell	A79	s	seltrue_neg
+cell	B79	s	CtrlSelectTrue
+cell	C79	n	-1.0
+cell	D79	s	neg
+cell	A80	s	seltrue_small
+cell	B80	s	CtrlSelectTrue
+cell	C80	n	0.0
+cell	D80	s	small
+cell	A81	s	seltrue_large
+cell	B81	s	CtrlSelectTrue
+cell	C81	n	10.0
+cell	D81	s	large
+cell	A82	s	ifelseif_big
+cell	B82	s	CtrlIfElseIf
+cell	C82	n	11.0
+cell	D82	s	gt10
+cell	A83	s	ifelseif_pos
+cell	B83	s	CtrlIfElseIf
+cell	C83	n	0.5
+cell	D83	s	gt0
+cell	A84	s	ifelseif_zero
+cell	B84	s	CtrlIfElseIf
+cell	C84	n	0.0
+cell	D84	s	zero
+cell	A85	s	ifelseif_neg
+cell	B85	s	CtrlIfElseIf
+cell	C85	n	-1.0
+cell	D85	s	neg
+cell	A86	s	ifelseif_empty
+cell	B86	s	CtrlIfElseIf
+cell	D86	s	zero
+cell	A87	s	singleif_big
+cell	B87	s	CtrlSingleIf
+cell	C87	n	6.0
+cell	D87	s	pos+big1
+cell	A88	s	singleif_small
+cell	B88	s	CtrlSingleIf
+cell	C88	n	1.0
+cell	D88	s	pos+small2
+cell	A89	s	singleif_neg
+cell	B89	s	CtrlSingleIf
+cell	C89	n	-1.0
+cell	D89	s	nonpos+small2
+cell	A90	s	truthy_one
+cell	B90	s	CtrlTruthy
+cell	C90	n	1.0
+cell	D90	s	true
+cell	A91	s	truthy_zero
+cell	B91	s	CtrlTruthy
+cell	C91	n	0.0
+cell	D91	s	false
+cell	A92	s	truthy_half
+cell	B92	s	CtrlTruthy
+cell	C92	n	0.5
+cell	D92	s	true
+cell	A93	s	truthy_text_true
+cell	B93	s	CtrlTruthy
+cell	C93	s	True
+cell	D93	s	true
+cell	A94	s	truthy_text_num
+cell	B94	s	CtrlTruthy
+cell	C94	s	0
+cell	D94	s	false
+cell	A95	s	truthy_text
+cell	B95	s	CtrlTruthy
+cell	C95	s	abc
+cell	D95	e	#VALUE!
+cell	A96	s	truthy_empty
+cell	B96	s	CtrlTruthy
+cell	D96	s	false
+cell	A97	s	truthy_bool
+cell	B97	s	CtrlTruthy
+cell	C97	b	FALSE
+cell	D97	s	false
+cell	A98	s	truthy_err
+cell	B98	s	CtrlTruthy
+cell	C98	e	#N/A
+cell	D98	e	#VALUE!
+cell	A99	s	noshort_ok
+cell	B99	s	CtrlNoShortCircuit
+cell	C99	n	10.0
+cell	D99	n	2.0
+cell	E99	s	big ratio
+cell	A100	s	noshort_zero
+cell	B100	s	CtrlNoShortCircuit
+cell	C100	n	10.0
+cell	D100	n	0.0
+cell	E100	e	#VALUE!
+cell	A101	s	iif_ok
+cell	B101	s	CtrlIIf
+cell	C101	n	10.0
+cell	D101	n	4.0
+cell	E101	n	2.5
+cell	A102	s	iif_zero
+cell	B102	s	CtrlIIf
+cell	C102	n	10.0
+cell	D102	n	0.0
+cell	E102	e	#VALUE!
+cell	A103	s	exitfn_early
+cell	B103	s	CtrlExitFunction
+cell	C103	n	-1.0
+cell	D103	s	early
+cell	A104	s	exitfn_late
+cell	B104	s	CtrlExitFunction
+cell	C104	n	1.0
+cell	D104	s	late
+cell	A105	s	noresult_set
+cell	B105	s	CtrlNoResult
+cell	C105	n	1.0
+cell	D105	s	set
+cell	A106	s	noresult_unset
+cell	B106	s	CtrlNoResult
+cell	C106	n	-1.0
+cell	D106	n	0.0
+case	for_1_10	F2	CtrlForCount(C2,D2,E2)	n	10.0
+case	for_reversed	F3	CtrlForCount(C3,D3,E3)	n	0.0
+case	for_down	F4	CtrlForCount(C4,D4,E4)	n	10.0
+case	for_single	F5	CtrlForCount(C5,D5,E5)	n	1.0
+case	for_step_tenth	F6	CtrlForCount(C6,D6,E6)	n	11.0
+case	for_step_tenth_short	F7	CtrlForCount(C7,D7,E7)	n	3.0
+case	for_step_neg_tenth	F8	CtrlForCount(C8,D8,E8)	n	11.0
+case	for_step_half	F9	CtrlForCount(C9,D9,E9)	n	5.0
+case	for_step_neg_half	F10	CtrlForCount(C10,D10,E10)	n	9.0
+case	for_step_big	F11	CtrlForCount(C11,D11,E11)	n	1.0
+case	for_step_zero	F12	CtrlForCount(C12,D12,E12)	e	#VALUE!
+case	for_text_bounds	F13	CtrlForCount(C13,D13,E13)	n	3.0
+case	for_empty_bounds	F14	CtrlForCount(C14,D14,E14)	n	1.0
+case	final_normal	F15	CtrlForFinal(C15,D15,E15)	n	4.0
+case	final_down	F16	CtrlForFinal(C16,D16,E16)	n	0.0
+case	final_none	F17	CtrlForFinal(C17,D17,E17)	n	5.0
+case	final_tenth	F18	CtrlForFinal(C18,D18,E18)	n	1.0999999999999999
+case	final_step_2	F19	CtrlForFinal(C19,D19,E19)	n	11.0
+case	long_frac_bounds	F20	CtrlForLongCount(C20,D20,E20)	s	3: 0 1 2
+case	long_frac_bounds_odd	F21	CtrlForLongCount(C21,D21,E21)	s	3: 2 3 4
+case	long_frac_step	F22	CtrlForLongCount(C22,D22,E22)	s	5: 1 3 5 7 9
+case	long_frac_step_even	F23	CtrlForLongCount(C23,D23,E23)	s	5: 1 3 5 7 9
+case	long_step_half	F24	CtrlForLongCount(C24,D24,E24)	e	#VALUE!
+case	long_neg_step	F25	CtrlForLongCount(C25,D25,E25)	s	3: 3 2 1
+case	int_counter_ok	E26	CtrlForIntCount(C26,D26)	n	100.0
+case	int_counter_to_max	E27	CtrlForIntCount(C27,D27)	e	#VALUE!
+case	int_counter_to_max_minus	E28	CtrlForIntCount(C28,D28)	n	7.0
+case	int_counter_start_overflow	E29	CtrlForIntCount(C29,D29)	e	#VALUE!
+case	end_once_3	D30	CtrlForEndOnce(C30)	s	3 6
+case	end_once_0	D31	CtrlForEndOnce(C31)	s	0 0
+case	change_counter_5	D32	CtrlForChangeCounter(C32)	s	135 7
+case	change_counter_6	D33	CtrlForChangeCounter(C33)	s	135 7
+case	exit_for_mid	E34	CtrlExitFor(C34,D34)	n	4.0
+case	exit_for_never	E35	CtrlExitFor(C35,D35)	n	11.0
+case	exit_for_first	E36	CtrlExitFor(C36,D36)	n	1.0
+case	nested_full	F37	CtrlNested(C37,D37,E37)	s	9:36
+case	nested_exit_inner	F38	CtrlNested(C38,D38,E38)	s	6:18
+case	nested_exit_first	F39	CtrlNested(C39,D39,E39)	s	0:0
+case	dowhile_3	D40	CtrlDoWhile(C40)	n	3.0
+case	dowhile_0	D41	CtrlDoWhile(C41)	n	0.0
+case	dowhile_neg	D42	CtrlDoWhile(C42)	n	0.0
+case	dountil_3	D43	CtrlDoUntil(C43)	n	3.0
+case	dountil_0	D44	CtrlDoUntil(C44)	n	0.0
+case	doloopwhile_3	D45	CtrlDoLoopWhile(C45)	n	3.0
+case	doloopwhile_0	D46	CtrlDoLoopWhile(C46)	n	1.0
+case	doloopuntil_3	D47	CtrlDoLoopUntil(C47)	n	3.0
+case	doloopuntil_0	D48	CtrlDoLoopUntil(C48)	n	1.0
+case	doexit_5	D49	CtrlDoExit(C49)	n	8.0
+case	doexit_1	D50	CtrlDoExit(C50)	n	1.0
+case	doexit_neg	D51	CtrlDoExit(C51)	n	1.0
+case	doexit_huge	D52	CtrlDoExit(C52)	n	1.3393857589828342e300
+case	whilewend_4	D53	CtrlWhileWend(C53)	n	10.0
+case	whilewend_0	D54	CtrlWhileWend(C54)	n	0.0
+case	selnum_zero	D55	CtrlSelectNum(C55)	s	zero
+case	selnum_list	D56	CtrlSelectNum(C56)	s	odd small
+case	selnum_list_range	D57	CtrlSelectNum(C57)	s	even small
+case	selnum_range_edge	D58	CtrlSelectNum(C58)	s	six to ten
+case	selnum_range_past	D59	CtrlSelectNum(C59)	s	other
+case	selnum_shadowed	D60	CtrlSelectNum(C60)	s	six to ten
+case	selnum_between	D61	CtrlSelectNum(C61)	s	other
+case	selnum_big	D62	CtrlSelectNum(C62)	s	big
+case	selnum_100	D63	CtrlSelectNum(C63)	s	other
+case	selnum_neg	D64	CtrlSelectNum(C64)	s	negative
+case	selnum_text_num	D65	CtrlSelectNum(C65)	s	odd small
+case	selnum_text	D66	CtrlSelectNum(C66)	s	big
+case	selnum_empty	D67	CtrlSelectNum(C67)	s	zero
+case	selnum_true	D68	CtrlSelectNum(C68)	s	negative
+case	selnum_err	D69	CtrlSelectNum(C69)	e	#VALUE!
+case	selstr_list	D70	CtrlSelectStr(C70)	s	fruit
+case	selstr_case	D71	CtrlSelectStr(C71)	s	other
+case	selstr_range	D72	CtrlSelectStr(C72)	s	b-d
+case	selstr_range_edge	D73	CtrlSelectStr(C73)	s	b-d
+case	selstr_range_past	D74	CtrlSelectStr(C74)	s	other
+case	selstr_is	D75	CtrlSelectStr(C75)	s	x or later
+case	selstr_upper_is	D76	CtrlSelectStr(C76)	s	other
+case	selstr_blank	D77	CtrlSelectStr(C77)	s	blank
+case	selstr_number	D78	CtrlSelectStr(C78)	s	other
+case	seltrue_neg	D79	CtrlSelectTrue(C79)	s	neg
+case	seltrue_small	D80	CtrlSelectTrue(C80)	s	small
+case	seltrue_large	D81	CtrlSelectTrue(C81)	s	large
+case	ifelseif_big	D82	CtrlIfElseIf(C82)	s	gt10
+case	ifelseif_pos	D83	CtrlIfElseIf(C83)	s	gt0
+case	ifelseif_zero	D84	CtrlIfElseIf(C84)	s	zero
+case	ifelseif_neg	D85	CtrlIfElseIf(C85)	s	neg
+case	ifelseif_empty	D86	CtrlIfElseIf(C86)	s	zero
+case	singleif_big	D87	CtrlSingleIf(C87)	s	pos+big1
+case	singleif_small	D88	CtrlSingleIf(C88)	s	pos+small2
+case	singleif_neg	D89	CtrlSingleIf(C89)	s	nonpos+small2
+case	truthy_one	D90	CtrlTruthy(C90)	s	true
+case	truthy_zero	D91	CtrlTruthy(C91)	s	false
+case	truthy_half	D92	CtrlTruthy(C92)	s	true
+case	truthy_text_true	D93	CtrlTruthy(C93)	s	true
+case	truthy_text_num	D94	CtrlTruthy(C94)	s	false
+case	truthy_text	D95	CtrlTruthy(C95)	e	#VALUE!
+case	truthy_empty	D96	CtrlTruthy(C96)	s	false
+case	truthy_bool	D97	CtrlTruthy(C97)	s	false
+case	truthy_err	D98	CtrlTruthy(C98)	e	#VALUE!
+case	noshort_ok	E99	CtrlNoShortCircuit(C99,D99)	s	big ratio
+case	noshort_zero	E100	CtrlNoShortCircuit(C100,D100)	e	#VALUE!
+case	iif_ok	E101	CtrlIIf(C101,D101)	n	2.5
+case	iif_zero	E102	CtrlIIf(C102,D102)	e	#VALUE!
+case	exitfn_early	D103	CtrlExitFunction(C103)	s	early
+case	exitfn_late	D104	CtrlExitFunction(C104)	s	late
+case	noresult_set	D105	CtrlNoResult(C105)	s	set
+case	noresult_unset	D106	CtrlNoResult(C106)	n	0.0

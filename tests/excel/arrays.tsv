@@ -1,0 +1,331 @@
+# Excel's saved results for the arrays VBA test workbook. Generated; don't edit.
+sheet	arrays	65	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	fixed_bounds
+cell	B2	s	ArrFixedBounds
+cell	C2	s	0..5 1..3 -2..2
+cell	A3	s	bounds2d_dim1
+cell	B3	s	ArrBounds2D
+cell	C3	n	1.0
+cell	D3	s	1..3
+cell	A4	s	bounds2d_dim2
+cell	B4	s	ArrBounds2D
+cell	C4	n	2.0
+cell	D4	s	0..4
+cell	A5	s	bounds2d_dim3
+cell	B5	s	ArrBounds2D
+cell	C5	n	3.0
+cell	D5	e	#VALUE!
+cell	A6	s	bounds2d_dim0
+cell	B6	s	ArrBounds2D
+cell	C6	n	0.0
+cell	D6	e	#VALUE!
+cell	A7	s	defaults
+cell	B7	s	ArrDefaults
+cell	C7	s	0|0|[]|False|Empty
+cell	A8	s	item_first
+cell	B8	s	ArrItem
+cell	C8	n	1.0
+cell	D8	s	one
+cell	A9	s	item_last
+cell	B9	s	ArrItem
+cell	C9	n	3.0
+cell	D9	s	three
+cell	A10	s	item_zero
+cell	B10	s	ArrItem
+cell	C10	n	0.0
+cell	D10	e	#VALUE!
+cell	A11	s	item_past_end
+cell	B11	s	ArrItem
+cell	C11	n	4.0
+cell	D11	e	#VALUE!
+cell	A12	s	item_frac_even
+cell	B12	s	ArrItem
+cell	C12	n	2.5
+cell	D12	s	two
+cell	A13	s	item_frac_odd
+cell	B13	s	ArrItem
+cell	C13	n	1.5
+cell	D13	s	two
+cell	A14	s	item_text
+cell	B14	s	ArrItem
+cell	C14	s	2
+cell	D14	s	two
+cell	A15	s	item_text_bad
+cell	B15	s	ArrItem
+cell	C15	s	x
+cell	D15	e	#VALUE!
+cell	A16	s	item_empty
+cell	B16	s	ArrItem
+cell	D16	e	#VALUE!
+cell	A17	s	item_true
+cell	B17	s	ArrItem
+cell	C17	b	TRUE
+cell	D17	e	#VALUE!
+cell	A18	s	preserve_grow
+cell	B18	s	ArrReDimPreserve
+cell	C18	n	5.0
+cell	D18	s	1..5: 10 20 30 0 0
+cell	A19	s	preserve_same
+cell	B19	s	ArrReDimPreserve
+cell	C19	n	3.0
+cell	D19	s	1..3: 10 20 30
+cell	A20	s	preserve_shrink
+cell	B20	s	ArrReDimPreserve
+cell	C20	n	2.0
+cell	D20	s	1..2: 10 20
+cell	A21	s	preserve_to_lower
+cell	B21	s	ArrReDimPreserve
+cell	C21	n	1.0
+cell	D21	s	1..1: 10
+cell	A22	s	preserve_empty
+cell	B22	s	ArrReDimPreserve
+cell	C22	n	0.0
+cell	D22	e	#VALUE!
+cell	A23	s	preserve_lower_same
+cell	B23	s	ArrReDimPreserveLower
+cell	C23	n	1.0
+cell	D23	s	1..3:0
+cell	A24	s	preserve_lower_changed
+cell	B24	s	ArrReDimPreserveLower
+cell	C24	n	0.0
+cell	D24	e	#VALUE!
+cell	A25	s	preserve_lower_up
+cell	B25	s	ArrReDimPreserveLower
+cell	C25	n	2.0
+cell	D25	e	#VALUE!
+cell	A26	s	preserve2d_last_grow
+cell	B26	s	ArrReDimPreserve2D
+cell	C26	n	2.0
+cell	D26	n	4.0
+cell	E26	s	2x4:22
+cell	A27	s	preserve2d_last_shrink
+cell	B27	s	ArrReDimPreserve2D
+cell	C27	n	2.0
+cell	D27	n	1.0
+cell	E27	e	#VALUE!
+cell	A28	s	preserve2d_first_grow
+cell	B28	s	ArrReDimPreserve2D
+cell	C28	n	3.0
+cell	D28	n	2.0
+cell	E28	e	#VALUE!
+cell	A29	s	preserve2d_same
+cell	B29	s	ArrReDimPreserve2D
+cell	C29	n	2.0
+cell	D29	n	2.0
+cell	E29	s	2x2:22
+cell	A30	s	redim_clears
+cell	B30	s	ArrReDimClears
+cell	C30	n	0.0
+cell	A31	s	redim_bounds_ok
+cell	B31	s	ArrReDimBounds
+cell	C31	n	-5.0
+cell	D31	n	5.0
+cell	E31	s	-5..5
+cell	A32	s	redim_bounds_single
+cell	B32	s	ArrReDimBounds
+cell	C32	n	7.0
+cell	D32	n	7.0
+cell	E32	s	7..7
+cell	A33	s	redim_bounds_reversed
+cell	B33	s	ArrReDimBounds
+cell	C33	n	3.0
+cell	D33	n	1.0
+cell	E33	e	#VALUE!
+cell	A34	s	array_item_0
+cell	B34	s	ArrArrayItem
+cell	C34	n	0.0
+cell	D34	n	10.0
+cell	A35	s	array_item_1
+cell	B35	s	ArrArrayItem
+cell	C35	n	1.0
+cell	D35	s	twenty
+cell	A36	s	array_item_2
+cell	B36	s	ArrArrayItem
+cell	C36	n	2.0
+cell	D36	n	30.5
+cell	A37	s	array_item_3
+cell	B37	s	ArrArrayItem
+cell	C37	n	3.0
+cell	D37	e	#VALUE!
+cell	A38	s	array_item_neg
+cell	B38	s	ArrArrayItem
+cell	C38	n	-1.0
+cell	D38	e	#VALUE!
+cell	A39	s	array_item_frac
+cell	B39	s	ArrArrayItem
+cell	C39	n	0.5
+cell	D39	n	10.0
+cell	A40	s	array_empty
+cell	B40	s	ArrEmptyArray
+cell	C40	s	0..-1
+cell	A41	s	split_bounds
+cell	B41	s	ArrSplitBounds
+cell	C41	s	a,b,c
+cell	D41	s	,
+cell	E41	s	0..2
+cell	A42	s	split_bounds_blank
+cell	B42	s	ArrSplitBounds
+cell	C42	s	
+cell	D42	s	,
+cell	E42	s	0..-1
+cell	A43	s	split_bounds_no_delim
+cell	B43	s	ArrSplitBounds
+cell	C43	s	abc
+cell	D43	s	,
+cell	E43	s	0..0
+cell	A44	s	split_bounds_trailing
+cell	B44	s	ArrSplitBounds
+cell	C44	s	a,
+cell	D44	s	,
+cell	E44	s	0..1
+cell	A45	s	typenames
+cell	B45	s	ArrTypeNames
+cell	C45	s	Variant() Long() String() True False
+cell	A46	s	copy_num
+cell	B46	s	ArrCopyOnAssign
+cell	C46	n	1.0
+cell	D46	s	1|changed
+cell	A47	s	copy_text
+cell	B47	s	ArrCopyOnAssign
+cell	C47	s	orig
+cell	D47	s	orig|changed
+cell	A48	s	foreach_copy
+cell	B48	s	ArrForEachCopy
+cell	C48	n	6.0
+cell	A49	s	foreach_split
+cell	B49	s	ArrForEachJoin
+cell	C49	s	a,b,,c
+cell	D49	s	,
+cell	E49	s	<a><b><><c>
+cell	A50	s	foreach_split_blank
+cell	B50	s	ArrForEachJoin
+cell	C50	s	
+cell	D50	s	,
+cell	E50	s	
+cell	A51	s	foreach_2d
+cell	B51	s	ArrForEach2D
+cell	C51	s	11 21 12 22 13 23
+cell	A52	s	join_num
+cell	B52	s	ArrJoinMixed
+cell	C52	n	0.1
+cell	D52	s	1,2.5,True,0.1
+cell	A53	s	join_empty
+cell	B53	s	ArrJoinMixed
+cell	D53	s	1,2.5,True,
+cell	A54	s	join_err
+cell	B54	s	ArrJoinMixed
+cell	C54	e	#N/A
+cell	D54	e	#VALUE!
+cell	A55	s	erase_dynamic
+cell	B55	s	ArrErase
+cell	C55	b	TRUE
+cell	D55	e	#VALUE!
+cell	A56	s	erase_fixed
+cell	B56	s	ArrErase
+cell	C56	b	FALSE
+cell	D56	n	0.0
+cell	A57	s	sum_variant_nums
+cell	B57	s	ArrSumVariant
+cell	C57	n	1.0
+cell	D57	n	2.0
+cell	E57	n	4.0
+cell	A58	s	sum_variant_strs
+cell	B58	s	ArrSumVariant
+cell	C58	s	1
+cell	D58	s	2
+cell	E58	n	4.0
+cell	A59	s	sum_variant_empty
+cell	B59	s	ArrSumVariant
+cell	E59	n	1.0
+cell	A60	s	sum_variant_text
+cell	B60	s	ArrSumVariant
+cell	C60	s	a
+cell	D60	n	1.0
+cell	E60	e	#VALUE!
+cell	A61	s	return_one
+cell	B61	s	ArrReturnOne
+cell	C61	n	42.0
+cell	D61	n	42.0
+cell	A62	s	return_one_text
+cell	B62	s	ArrReturnOne
+cell	C62	s	x
+cell	D62	s	x
+cell	A63	s	return_row
+cell	B63	s	ArrReturnRow
+cell	C63	n	3.0
+cell	D63	n	10.0
+cell	A64	s	return_row_single
+cell	B64	s	ArrReturnRow
+cell	C64	n	1.0
+cell	D64	n	10.0
+cell	A65	s	return_column
+cell	B65	s	ArrReturnColumn
+cell	C65	n	3.0
+cell	D65	s	row 1
+case	fixed_bounds	C2	ArrFixedBounds()	s	0..5 1..3 -2..2
+case	bounds2d_dim1	D3	ArrBounds2D(C3)	s	1..3
+case	bounds2d_dim2	D4	ArrBounds2D(C4)	s	0..4
+case	bounds2d_dim3	D5	ArrBounds2D(C5)	e	#VALUE!
+case	bounds2d_dim0	D6	ArrBounds2D(C6)	e	#VALUE!
+case	defaults	C7	ArrDefaults()	s	0|0|[]|False|Empty
+case	item_first	D8	ArrItem(C8)	s	one
+case	item_last	D9	ArrItem(C9)	s	three
+case	item_zero	D10	ArrItem(C10)	e	#VALUE!
+case	item_past_end	D11	ArrItem(C11)	e	#VALUE!
+case	item_frac_even	D12	ArrItem(C12)	s	two
+case	item_frac_odd	D13	ArrItem(C13)	s	two
+case	item_text	D14	ArrItem(C14)	s	two
+case	item_text_bad	D15	ArrItem(C15)	e	#VALUE!
+case	item_empty	D16	ArrItem(C16)	e	#VALUE!
+case	item_true	D17	ArrItem(C17)	e	#VALUE!
+case	preserve_grow	D18	ArrReDimPreserve(C18)	s	1..5: 10 20 30 0 0
+case	preserve_same	D19	ArrReDimPreserve(C19)	s	1..3: 10 20 30
+case	preserve_shrink	D20	ArrReDimPreserve(C20)	s	1..2: 10 20
+case	preserve_to_lower	D21	ArrReDimPreserve(C21)	s	1..1: 10
+case	preserve_empty	D22	ArrReDimPreserve(C22)	e	#VALUE!
+case	preserve_lower_same	D23	ArrReDimPreserveLower(C23)	s	1..3:0
+case	preserve_lower_changed	D24	ArrReDimPreserveLower(C24)	e	#VALUE!
+case	preserve_lower_up	D25	ArrReDimPreserveLower(C25)	e	#VALUE!
+case	preserve2d_last_grow	E26	ArrReDimPreserve2D(C26,D26)	s	2x4:22
+case	preserve2d_last_shrink	E27	ArrReDimPreserve2D(C27,D27)	e	#VALUE!
+case	preserve2d_first_grow	E28	ArrReDimPreserve2D(C28,D28)	e	#VALUE!
+case	preserve2d_same	E29	ArrReDimPreserve2D(C29,D29)	s	2x2:22
+case	redim_clears	C30	ArrReDimClears()	n	0.0
+case	redim_bounds_ok	E31	ArrReDimBounds(C31,D31)	s	-5..5
+case	redim_bounds_single	E32	ArrReDimBounds(C32,D32)	s	7..7
+case	redim_bounds_reversed	E33	ArrReDimBounds(C33,D33)	e	#VALUE!
+case	array_item_0	D34	ArrArrayItem(C34)	n	10.0
+case	array_item_1	D35	ArrArrayItem(C35)	s	twenty
+case	array_item_2	D36	ArrArrayItem(C36)	n	30.5
+case	array_item_3	D37	ArrArrayItem(C37)	e	#VALUE!
+case	array_item_neg	D38	ArrArrayItem(C38)	e	#VALUE!
+case	array_item_frac	D39	ArrArrayItem(C39)	n	10.0
+case	array_empty	C40	ArrEmptyArray()	s	0..-1
+case	split_bounds	E41	ArrSplitBounds(C41,D41)	s	0..2
+case	split_bounds_blank	E42	ArrSplitBounds(C42,D42)	s	0..-1
+case	split_bounds_no_delim	E43	ArrSplitBounds(C43,D43)	s	0..0
+case	split_bounds_trailing	E44	ArrSplitBounds(C44,D44)	s	0..1
+case	typenames	C45	ArrTypeNames()	s	Variant() Long() String() True False
+case	copy_num	D46	ArrCopyOnAssign(C46)	s	1|changed
+case	copy_text	D47	ArrCopyOnAssign(C47)	s	orig|changed
+case	foreach_copy	C48	ArrForEachCopy()	n	6.0
+case	foreach_split	E49	ArrForEachJoin(C49,D49)	s	<a><b><><c>
+case	foreach_split_blank	E50	ArrForEachJoin(C50,D50)	s	
+case	foreach_2d	C51	ArrForEach2D()	s	11 21 12 22 13 23
+case	join_num	D52	ArrJoinMixed(C52)	s	1,2.5,True,0.1
+case	join_empty	D53	ArrJoinMixed(C53)	s	1,2.5,True,
+case	join_err	D54	ArrJoinMixed(C54)	e	#VALUE!
+case	erase_dynamic	D55	ArrErase(C55)	e	#VALUE!
+case	erase_fixed	D56	ArrErase(C56)	n	0.0
+case	sum_variant_nums	E57	ArrSumVariant(C57,D57)	n	4.0
+case	sum_variant_strs	E58	ArrSumVariant(C58,D58)	n	4.0
+case	sum_variant_empty	E59	ArrSumVariant(C59,D59)	n	1.0
+case	sum_variant_text	E60	ArrSumVariant(C60,D60)	e	#VALUE!
+case	return_one	D61	ArrReturnOne(C61)	n	42.0
+case	return_one_text	D62	ArrReturnOne(C62)	s	x
+case	return_row	D63	ArrReturnRow(C63)	n	10.0
+case	return_row_single	D64	ArrReturnRow(C64)	n	10.0
+case	return_column	D65	ArrReturnColumn(C65)	s	row 1

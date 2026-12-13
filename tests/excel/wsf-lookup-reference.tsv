@@ -1,0 +1,462 @@
+# Excel's saved results for the wsf-lookup-reference VBA test workbook. Generated; don't edit.
+sheet	wsf-lookup-reference	69	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	average
+cell	B2	s	Wf_Average
+cell	C2	s	range T2:T6
+cell	D2	s	range U2:U6
+cell	E2	n	4.5
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	average_edge
+cell	B3	s	Wf_Average
+cell	C3	s	range W2:W6
+cell	D3	s	range W2:W6
+cell	E3	n	2.0
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	averageifs
+cell	B4	s	Wf_AverageIfs
+cell	C4	s	range U2:U6
+cell	D4	s	range T2:T6
+cell	E4	s	>2
+cell	F4	n	8.0
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	averageifs_edge
+cell	B5	s	Wf_AverageIfs
+cell	C5	s	range W2:W6
+cell	D5	s	range W2:W6
+cell	E5	s	>2
+cell	F5	n	3.0
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	choose
+cell	B6	s	Wf_Choose
+cell	C6	n	2.0
+cell	D6	s	a
+cell	E6	s	b
+cell	F6	s	b
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	choose_edge
+cell	B7	s	Wf_Choose
+cell	C7	n	0.0
+cell	D7	s	a
+cell	E7	s	b
+cell	F7	e	#VALUE!
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	choose_text
+cell	B8	s	Wf_Choose
+cell	C8	s	x
+cell	D8	s	a
+cell	E8	s	b
+cell	F8	e	#VALUE!
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	count
+cell	B9	s	Wf_Count
+cell	C9	s	range T2:T6
+cell	D9	s	range U2:U6
+cell	E9	n	10.0
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	count_edge
+cell	B10	s	Wf_Count
+cell	C10	s	range W2:W6
+cell	D10	s	range W2:W6
+cell	E10	n	4.0
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	counta
+cell	B11	s	Wf_CountA
+cell	C11	s	range T2:T6
+cell	D11	s	range U2:U6
+cell	E11	n	10.0
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	counta_edge
+cell	B12	s	Wf_CountA
+cell	C12	s	range W2:W6
+cell	D12	s	range W2:W6
+cell	E12	n	8.0
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	countifs
+cell	B13	s	Wf_CountIfs
+cell	C13	s	range T2:T6
+cell	D13	s	>2
+cell	E13	s	range U2:U6
+cell	F13	s	<10
+cell	G13	n	2.0
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	A14	s	countifs_edge
+cell	B14	s	Wf_CountIfs
+cell	C14	s	range W2:W6
+cell	D14	s	>2
+cell	E14	s	range W2:W6
+cell	F14	s	<10
+cell	G14	n	1.0
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	A15	s	hlookup
+cell	B15	s	Wf_HLookup
+cell	C15	n	3.0
+cell	D15	s	range T2:W2
+cell	E15	n	1.0
+cell	F15	b	FALSE
+cell	G15	e	#N/A
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+cell	A16	s	hlookup_edge
+cell	B16	s	Wf_HLookup
+cell	C16	n	0.0
+cell	D16	s	range T2:W2
+cell	E16	n	0.0
+cell	F16	b	FALSE
+cell	G16	e	#N/A
+cell	A17	s	hlookup_text
+cell	B17	s	Wf_HLookup
+cell	C17	s	x
+cell	D17	s	range T2:W2
+cell	E17	n	1.0
+cell	F17	b	FALSE
+cell	G17	e	#N/A
+cell	A18	s	iferror
+cell	B18	s	Wf_IfError
+cell	C18	e	#N/A
+cell	D18	s	x
+cell	E18	s	x
+cell	A19	s	ifna
+cell	B19	s	Wf_IfNa
+cell	C19	e	#N/A
+cell	D19	s	x
+cell	E19	s	x
+cell	A20	s	index
+cell	B20	s	Wf_Index
+cell	C20	s	range T2:U6
+cell	D20	n	2.0
+cell	E20	n	2.0
+cell	F20	n	4.0
+cell	A21	s	index_edge
+cell	B21	s	Wf_Index
+cell	C21	s	range T2:U6
+cell	D21	n	0.0
+cell	E21	n	0.0
+cell	F21	n	1.0
+cell	A22	s	index_text
+cell	B22	s	Wf_Index
+cell	C22	s	range T2:U6
+cell	D22	s	x
+cell	E22	n	2.0
+cell	F22	e	#VALUE!
+cell	A23	s	iserr
+cell	B23	s	Wf_IsErr
+cell	C23	s	range T2:T6
+cell	D23	b	FALSE
+cell	A24	s	iserr_edge
+cell	B24	s	Wf_IsErr
+cell	C24	s	range W2:W6
+cell	D24	b	FALSE
+cell	A25	s	iserror
+cell	B25	s	Wf_IsError
+cell	C25	s	range T2:T6
+cell	D25	b	FALSE
+cell	A26	s	iserror_edge
+cell	B26	s	Wf_IsError
+cell	C26	s	range W2:W6
+cell	D26	b	FALSE
+cell	A27	s	iseven
+cell	B27	s	Wf_IsEven
+cell	C27	n	2.5
+cell	D27	b	TRUE
+cell	A28	s	iseven_edge
+cell	B28	s	Wf_IsEven
+cell	C28	n	0.0
+cell	D28	b	TRUE
+cell	A29	s	iseven_text
+cell	B29	s	Wf_IsEven
+cell	C29	s	x
+cell	D29	e	#VALUE!
+cell	A30	s	islogical
+cell	B30	s	Wf_IsLogical
+cell	C30	s	range T2:T6
+cell	D30	b	FALSE
+cell	A31	s	islogical_edge
+cell	B31	s	Wf_IsLogical
+cell	C31	s	range W2:W6
+cell	D31	b	FALSE
+cell	A32	s	isna
+cell	B32	s	Wf_IsNA
+cell	C32	s	range T2:T6
+cell	D32	b	FALSE
+cell	A33	s	isna_edge
+cell	B33	s	Wf_IsNA
+cell	C33	s	range W2:W6
+cell	D33	b	FALSE
+cell	A34	s	isnontext
+cell	B34	s	Wf_IsNonText
+cell	C34	s	range T2:T6
+cell	D34	b	TRUE
+cell	A35	s	isnontext_edge
+cell	B35	s	Wf_IsNonText
+cell	C35	s	range W2:W6
+cell	D35	b	TRUE
+cell	A36	s	isnumber
+cell	B36	s	Wf_IsNumber
+cell	C36	s	range T2:T6
+cell	D36	b	TRUE
+cell	A37	s	isnumber_edge
+cell	B37	s	Wf_IsNumber
+cell	C37	s	range W2:W6
+cell	D37	b	TRUE
+cell	A38	s	isodd
+cell	B38	s	Wf_IsOdd
+cell	C38	n	2.5
+cell	D38	b	FALSE
+cell	A39	s	isodd_edge
+cell	B39	s	Wf_IsOdd
+cell	C39	n	0.0
+cell	D39	b	FALSE
+cell	A40	s	isodd_text
+cell	B40	s	Wf_IsOdd
+cell	C40	s	x
+cell	D40	e	#VALUE!
+cell	A41	s	istext
+cell	B41	s	Wf_IsText
+cell	C41	s	range T2:T6
+cell	D41	b	FALSE
+cell	A42	s	istext_edge
+cell	B42	s	Wf_IsText
+cell	C42	s	range W2:W6
+cell	D42	b	FALSE
+cell	A43	s	lookup
+cell	B43	s	Wf_Lookup
+cell	C43	n	3.0
+cell	D43	s	range T2:T6
+cell	E43	s	range U2:U6
+cell	F43	n	6.0
+cell	A44	s	lookup_edge
+cell	B44	s	Wf_Lookup
+cell	C44	n	0.0
+cell	D44	s	range W2:W6
+cell	E44	s	range W2:W6
+cell	F44	e	#N/A
+cell	A45	s	lookup_text
+cell	B45	s	Wf_Lookup
+cell	C45	s	x
+cell	D45	s	range T2:T6
+cell	E45	s	range U2:U6
+cell	F45	e	#N/A
+cell	A46	s	match
+cell	B46	s	Wf_Match
+cell	C46	n	3.0
+cell	D46	s	range T2:T6
+cell	E46	n	0.0
+cell	F46	n	3.0
+cell	A47	s	match_edge
+cell	B47	s	Wf_Match
+cell	C47	n	0.0
+cell	D47	s	range W2:W6
+cell	E47	n	0.0
+cell	F47	e	#N/A
+cell	A48	s	match_text
+cell	B48	s	Wf_Match
+cell	C48	s	x
+cell	D48	s	range T2:T6
+cell	E48	n	0.0
+cell	F48	e	#N/A
+cell	A49	s	max
+cell	B49	s	Wf_Max
+cell	C49	s	range T2:T6
+cell	D49	s	range U2:U6
+cell	E49	n	10.0
+cell	A50	s	max_edge
+cell	B50	s	Wf_Max
+cell	C50	s	range W2:W6
+cell	D50	s	range W2:W6
+cell	E50	n	3.0
+cell	A51	s	min
+cell	B51	s	Wf_Min
+cell	C51	s	range T2:T6
+cell	D51	s	range U2:U6
+cell	E51	n	1.0
+cell	A52	s	min_edge
+cell	B52	s	Wf_Min
+cell	C52	s	range W2:W6
+cell	D52	s	range W2:W6
+cell	E52	n	1.0
+cell	A53	s	power
+cell	B53	s	Wf_Power
+cell	C53	n	2.0
+cell	D53	n	10.0
+cell	E53	n	1024.0
+cell	A54	s	power_edge
+cell	B54	s	Wf_Power
+cell	C54	n	0.0
+cell	D54	n	0.0
+cell	E54	e	#NUM!
+cell	A55	s	power_text
+cell	B55	s	Wf_Power
+cell	C55	s	x
+cell	D55	n	10.0
+cell	E55	e	#VALUE!
+cell	A56	s	proper
+cell	B56	s	Wf_Proper
+cell	C56	s	range T2:T6
+cell	D56	s	1
+cell	A57	s	proper_edge
+cell	B57	s	Wf_Proper
+cell	C57	s	range W2:W6
+cell	D57	s	1
+cell	A58	s	round
+cell	B58	s	Wf_Round
+cell	C58	n	2.5
+cell	D58	n	3.0
+cell	E58	n	2.5
+cell	A59	s	round_edge
+cell	B59	s	Wf_Round
+cell	C59	n	0.0
+cell	D59	n	0.0
+cell	E59	n	0.0
+cell	A60	s	round_text
+cell	B60	s	Wf_Round
+cell	C60	s	x
+cell	D60	n	3.0
+cell	E60	e	#VALUE!
+cell	A61	s	sum
+cell	B61	s	Wf_Sum
+cell	C61	s	range T2:T6
+cell	D61	s	range U2:U6
+cell	E61	n	45.0
+cell	A62	s	sum_edge
+cell	B62	s	Wf_Sum
+cell	C62	s	range W2:W6
+cell	D62	s	range W2:W6
+cell	E62	n	8.0
+cell	A63	s	sumifs
+cell	B63	s	Wf_SumIfs
+cell	C63	s	range U2:U6
+cell	D63	s	range T2:T6
+cell	E63	s	>2
+cell	F63	n	24.0
+cell	A64	s	sumifs_edge
+cell	B64	s	Wf_SumIfs
+cell	C64	s	range W2:W6
+cell	D64	s	range W2:W6
+cell	E64	s	>2
+cell	F64	n	3.0
+cell	A65	s	trim
+cell	B65	s	Wf_Trim
+cell	C65	s	range T2:T6
+cell	D65	s	1
+cell	A66	s	trim_edge
+cell	B66	s	Wf_Trim
+cell	C66	s	range W2:W6
+cell	D66	s	1
+cell	A67	s	vlookup
+cell	B67	s	Wf_VLookup
+cell	C67	n	3.0
+cell	D67	s	range T2:U6
+cell	E67	n	2.0
+cell	F67	b	FALSE
+cell	G67	n	6.0
+cell	A68	s	vlookup_edge
+cell	B68	s	Wf_VLookup
+cell	C68	n	0.0
+cell	D68	s	range T2:U6
+cell	E68	n	0.0
+cell	F68	b	FALSE
+cell	G68	e	#N/A
+cell	A69	s	vlookup_text
+cell	B69	s	Wf_VLookup
+cell	C69	s	x
+cell	D69	s	range T2:U6
+cell	E69	n	2.0
+cell	F69	b	FALSE
+cell	G69	e	#N/A
+case	average	E2	Wf_Average(T2:T6,U2:U6)	n	4.5
+case	average_edge	E3	Wf_Average(W2:W6,W2:W6)	n	2.0
+case	averageifs	F4	Wf_AverageIfs(U2:U6,T2:T6,E4)	n	8.0
+case	averageifs_edge	F5	Wf_AverageIfs(W2:W6,W2:W6,E5)	n	3.0
+case	choose	F6	Wf_Choose(C6,D6,E6)	s	b
+case	choose_edge	F7	Wf_Choose(C7,D7,E7)	e	#VALUE!
+case	choose_text	F8	Wf_Choose(C8,D8,E8)	e	#VALUE!
+case	count	E9	Wf_Count(T2:T6,U2:U6)	n	10.0
+case	count_edge	E10	Wf_Count(W2:W6,W2:W6)	n	4.0
+case	counta	E11	Wf_CountA(T2:T6,U2:U6)	n	10.0
+case	counta_edge	E12	Wf_CountA(W2:W6,W2:W6)	n	8.0
+case	countifs	G13	Wf_CountIfs(T2:T6,D13,U2:U6,F13)	n	2.0
+case	countifs_edge	G14	Wf_CountIfs(W2:W6,D14,W2:W6,F14)	n	1.0
+case	hlookup	G15	Wf_HLookup(C15,T2:W2,E15,F15)	e	#N/A
+case	hlookup_edge	G16	Wf_HLookup(C16,T2:W2,E16,F16)	e	#N/A
+case	hlookup_text	G17	Wf_HLookup(C17,T2:W2,E17,F17)	e	#N/A
+case	iferror	E18	Wf_IfError(C18,D18)	s	x
+case	ifna	E19	Wf_IfNa(C19,D19)	s	x
+case	index	F20	Wf_Index(T2:U6,D20,E20)	n	4.0
+case	index_edge	F21	Wf_Index(T2:U6,D21,E21)	n	1.0
+case	index_text	F22	Wf_Index(T2:U6,D22,E22)	e	#VALUE!
+case	iserr	D23	Wf_IsErr(T2:T6)	b	FALSE
+case	iserr_edge	D24	Wf_IsErr(W2:W6)	b	FALSE
+case	iserror	D25	Wf_IsError(T2:T6)	b	FALSE
+case	iserror_edge	D26	Wf_IsError(W2:W6)	b	FALSE
+case	iseven	D27	Wf_IsEven(C27)	b	TRUE
+case	iseven_edge	D28	Wf_IsEven(C28)	b	TRUE
+case	iseven_text	D29	Wf_IsEven(C29)	e	#VALUE!
+case	islogical	D30	Wf_IsLogical(T2:T6)	b	FALSE
+case	islogical_edge	D31	Wf_IsLogical(W2:W6)	b	FALSE
+case	isna	D32	Wf_IsNA(T2:T6)	b	FALSE
+case	isna_edge	D33	Wf_IsNA(W2:W6)	b	FALSE
+case	isnontext	D34	Wf_IsNonText(T2:T6)	b	TRUE
+case	isnontext_edge	D35	Wf_IsNonText(W2:W6)	b	TRUE
+case	isnumber	D36	Wf_IsNumber(T2:T6)	b	TRUE
+case	isnumber_edge	D37	Wf_IsNumber(W2:W6)	b	TRUE
+case	isodd	D38	Wf_IsOdd(C38)	b	FALSE
+case	isodd_edge	D39	Wf_IsOdd(C39)	b	FALSE
+case	isodd_text	D40	Wf_IsOdd(C40)	e	#VALUE!
+case	istext	D41	Wf_IsText(T2:T6)	b	FALSE
+case	istext_edge	D42	Wf_IsText(W2:W6)	b	FALSE
+case	lookup	F43	Wf_Lookup(C43,T2:T6,U2:U6)	n	6.0
+case	lookup_edge	F44	Wf_Lookup(C44,W2:W6,W2:W6)	e	#N/A
+case	lookup_text	F45	Wf_Lookup(C45,T2:T6,U2:U6)	e	#N/A
+case	match	F46	Wf_Match(C46,T2:T6,E46)	n	3.0
+case	match_edge	F47	Wf_Match(C47,W2:W6,E47)	e	#N/A
+case	match_text	F48	Wf_Match(C48,T2:T6,E48)	e	#N/A
+case	max	E49	Wf_Max(T2:T6,U2:U6)	n	10.0
+case	max_edge	E50	Wf_Max(W2:W6,W2:W6)	n	3.0
+case	min	E51	Wf_Min(T2:T6,U2:U6)	n	1.0
+case	min_edge	E52	Wf_Min(W2:W6,W2:W6)	n	1.0
+case	power	E53	Wf_Power(C53,D53)	n	1024.0
+case	power_edge	E54	Wf_Power(C54,D54)	e	#NUM!
+case	power_text	E55	Wf_Power(C55,D55)	e	#VALUE!
+case	proper	D56	Wf_Proper(T2:T6)	s	1
+case	proper_edge	D57	Wf_Proper(W2:W6)	s	1
+case	round	E58	Wf_Round(C58,D58)	n	2.5
+case	round_edge	E59	Wf_Round(C59,D59)	n	0.0
+case	round_text	E60	Wf_Round(C60,D60)	e	#VALUE!
+case	sum	E61	Wf_Sum(T2:T6,U2:U6)	n	45.0
+case	sum_edge	E62	Wf_Sum(W2:W6,W2:W6)	n	8.0
+case	sumifs	F63	Wf_SumIfs(U2:U6,T2:T6,E63)	n	24.0
+case	sumifs_edge	F64	Wf_SumIfs(W2:W6,W2:W6,E64)	n	3.0
+case	trim	D65	Wf_Trim(T2:T6)	s	1
+case	trim_edge	D66	Wf_Trim(W2:W6)	s	1
+case	vlookup	G67	Wf_VLookup(C67,T2:U6,E67,F67)	n	6.0
+case	vlookup_edge	G68	Wf_VLookup(C68,T2:U6,E68,F68)	e	#N/A
+case	vlookup_text	G69	Wf_VLookup(C69,T2:U6,E69,F69)	e	#N/A

@@ -1,0 +1,205 @@
+# Excel's saved results for the whole-columns VBA test workbook. Generated; don't edit.
+sheet	whole-columns	39	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	last_row_a
+cell	B2	s	WcLastRow
+cell	C2	s	A
+cell	D2	n	6.0
+cell	A3	s	last_row_d
+cell	B3	s	WcLastRow
+cell	C3	s	D
+cell	D3	n	2.0
+cell	A4	s	last_row_empty
+cell	B4	s	WcLastRow
+cell	C4	s	C
+cell	D4	n	1.0
+cell	A5	s	last_column_1
+cell	B5	s	WcLastColumn
+cell	C5	n	1.0
+cell	D5	n	2.0
+cell	A6	s	last_column_2
+cell	B6	s	WcLastColumn
+cell	C6	n	2.0
+cell	D6	n	4.0
+cell	A7	s	end_down
+cell	B7	s	WcEndDown
+cell	C7	s	A1
+cell	D7	s	A6
+cell	A8	s	end_down_from_last
+cell	B8	s	WcEndDown
+cell	C8	s	A6
+cell	D8	s	A1048576
+cell	A9	s	end_down_blank
+cell	B9	s	WcEndDown
+cell	C9	s	C1
+cell	D9	s	C1048576
+cell	A10	s	end_right
+cell	B10	s	WcEndRight
+cell	C10	s	A2
+cell	D10	s	B2
+cell	A11	s	end_right_from_b
+cell	B11	s	WcEndRight
+cell	C11	s	B2
+cell	D11	s	D2
+cell	A12	s	end_up
+cell	B12	s	WcEndUp
+cell	C12	s	A4
+cell	D12	s	A1
+cell	A13	s	end_up_blank
+cell	B13	s	WcEndUp
+cell	C13	s	A20
+cell	D13	s	A6
+cell	A14	s	match
+cell	B14	s	WcMatch
+cell	C14	n	3.0
+cell	D14	n	4.0
+cell	A15	s	match_text
+cell	B15	s	WcMatch
+cell	C15	s	id
+cell	D15	n	1.0
+cell	A16	s	match_missing
+cell	B16	s	WcMatch
+cell	C16	n	9.0
+cell	D16	e	#N/A
+cell	A17	s	vlookup
+cell	B17	s	WcVLookup
+cell	C17	n	4.0
+cell	D17	n	0.4
+cell	A18	s	sum
+cell	B18	s	WcSum
+cell	C18	n	1.5
+cell	A19	s	countif
+cell	B19	s	WcCountIf
+cell	C19	s	>2
+cell	D19	n	3.0
+cell	A20	s	counta
+cell	B20	s	WcCountA
+cell	C20	n	12.0
+cell	A21	s	countblank
+cell	B21	s	WcCountBlank
+cell	C21	n	1048576.0
+cell	A22	s	size_column
+cell	B22	s	WcSize
+cell	C22	s	A:A
+cell	D22	s	1048576x1 $A:$A A:A
+cell	A23	s	size_columns
+cell	B23	s	WcSize
+cell	C23	s	$B:$C
+cell	D23	s	1048576x2 $B:$C B:C
+cell	A24	s	size_rows
+cell	B24	s	WcSize
+cell	C24	s	2:3
+cell	D24	s	2x16384 $2:$3 2:3
+cell	A25	s	size_cells
+cell	B25	s	WcSize
+cell	C25	s	A2:B3
+cell	D25	s	2x2 $A$2:$B$3 A2:B3
+cell	A26	s	column_cell
+cell	B26	s	WcColumnCell
+cell	C26	n	3.0
+cell	D26	n	0.2
+cell	A27	s	column_cell_far
+cell	B27	s	WcColumnCell
+cell	C27	n	500000.0
+cell	D27	n	0.0
+cell	A28	s	offset_column
+cell	B28	s	WcOffsetColumn
+cell	C28	s	$B:$B
+cell	A29	s	column_ubound
+cell	B29	s	WcColumnUBound
+cell	C29	s	1048576 2
+cell	A30	s	letter
+cell	B30	s	WcLetter
+cell	C30	n	3.0
+cell	D30	s	B
+cell	E30	n	0.2
+cell	A31	s	letter_lower
+cell	B31	s	WcLetter
+cell	C31	n	2.0
+cell	D31	s	d
+cell	E31	s	x
+cell	A32	s	sheet_size
+cell	B32	s	WcSheetSize
+cell	C32	s	1048576 16384 1048576
+cell	A33	s	named
+cell	B33	s	WcNamed
+cell	C33	s	5 0.2 $A$2:$B$6
+cell	A34	s	named_match
+cell	B34	s	WcNamedMatch
+cell	C34	n	4.0
+cell	D34	s	5 $A:$A
+cell	A35	s	local
+cell	B35	s	WcLocal
+cell	C35	s	x
+cell	A36	s	local_elsewhere
+cell	B36	s	WcLocalElsewhere
+cell	C36	e	#VALUE!
+cell	A37	s	computed_address
+cell	B37	s	WcComputedName
+cell	C37	s	A1:B2
+cell	D37	n	4.0
+cell	A38	s	computed_rates
+cell	B38	s	WcComputedName
+cell	C38	s	Rates
+cell	D38	n	10.0
+cell	A39	s	constant_name
+cell	B39	s	WcComputedName
+cell	C39	s	Constant
+cell	D39	e	#VALUE!
+sheet	Data	6	4
+cell	A1	s	id
+cell	B1	s	rate
+cell	A2	n	1.0
+cell	B2	n	0.1
+cell	D2	s	x
+cell	A3	n	2.0
+cell	B3	n	0.2
+cell	A4	n	3.0
+cell	B4	n	0.3
+cell	A5	n	4.0
+cell	B5	n	0.4
+cell	A6	n	5.0
+cell	B6	n	0.5
+name	Ids	Data	$A:$A
+name	Data!Local	Data	$D$2
+name	Rates	Data	$A$2:$B$6
+case	last_row_a	D2	WcLastRow(C2)	n	6.0
+case	last_row_d	D3	WcLastRow(C3)	n	2.0
+case	last_row_empty	D4	WcLastRow(C4)	n	1.0
+case	last_column_1	D5	WcLastColumn(C5)	n	2.0
+case	last_column_2	D6	WcLastColumn(C6)	n	4.0
+case	end_down	D7	WcEndDown(C7)	s	A6
+case	end_down_from_last	D8	WcEndDown(C8)	s	A1048576
+case	end_down_blank	D9	WcEndDown(C9)	s	C1048576
+case	end_right	D10	WcEndRight(C10)	s	B2
+case	end_right_from_b	D11	WcEndRight(C11)	s	D2
+case	end_up	D12	WcEndUp(C12)	s	A1
+case	end_up_blank	D13	WcEndUp(C13)	s	A6
+case	match	D14	WcMatch(C14)	n	4.0
+case	match_text	D15	WcMatch(C15)	n	1.0
+case	match_missing	D16	WcMatch(C16)	e	#N/A
+case	vlookup	D17	WcVLookup(C17)	n	0.4
+case	sum	C18	WcSum()	n	1.5
+case	countif	D19	WcCountIf(C19)	n	3.0
+case	counta	C20	WcCountA()	n	12.0
+case	countblank	C21	WcCountBlank()	n	1048576.0
+case	size_column	D22	WcSize(C22)	s	1048576x1 $A:$A A:A
+case	size_columns	D23	WcSize(C23)	s	1048576x2 $B:$C B:C
+case	size_rows	D24	WcSize(C24)	s	2x16384 $2:$3 2:3
+case	size_cells	D25	WcSize(C25)	s	2x2 $A$2:$B$3 A2:B3
+case	column_cell	D26	WcColumnCell(C26)	n	0.2
+case	column_cell_far	D27	WcColumnCell(C27)	n	0.0
+case	offset_column	C28	WcOffsetColumn()	s	$B:$B
+case	column_ubound	C29	WcColumnUBound()	s	1048576 2
+case	letter	E30	WcLetter(C30,D30)	n	0.2
+case	letter_lower	E31	WcLetter(C31,D31)	s	x
+case	sheet_size	C32	WcSheetSize()	s	1048576 16384 1048576
+case	named	C33	WcNamed()	s	5 0.2 $A$2:$B$6
+case	named_match	D34	WcNamedMatch(C34)	s	5 $A:$A
+case	local	C35	WcLocal()	s	x
+case	local_elsewhere	C36	WcLocalElsewhere()	e	#VALUE!
+case	computed_address	D37	WcComputedName(C37)	n	4.0
+case	computed_rates	D38	WcComputedName(C38)	n	10.0
+case	constant_name	D39	WcComputedName(C39)	e	#VALUE!

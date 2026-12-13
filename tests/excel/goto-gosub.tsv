@@ -1,0 +1,88 @@
+# Excel's saved results for the goto-gosub VBA test workbook. Generated; don't edit.
+sheet	goto-gosub	17	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	goto_loop
+cell	B2	s	GotoLoop
+cell	C2	n	4.0
+cell	D2	n	10.0
+cell	A3	s	goto_loop_zero
+cell	B3	s	GotoLoop
+cell	C3	n	0.0
+cell	D3	n	0.0
+cell	A4	s	goto_loop_one
+cell	B4	s	GotoLoop
+cell	C4	n	1.0
+cell	D4	n	1.0
+cell	A5	s	goto_forward_pos
+cell	B5	s	GotoForward
+cell	C5	n	1.0
+cell	D5	s	start+positive+end
+cell	A6	s	goto_forward_neg
+cell	B6	s	GotoForward
+cell	C6	n	-1.0
+cell	D6	s	start+end
+cell	A7	s	goto_out_found
+cell	B7	s	GotoOutOfLoop
+cell	C7	n	5.0
+cell	D7	n	3.0
+cell	E7	s	found 3
+cell	A8	s	goto_out_none
+cell	B8	s	GotoOutOfLoop
+cell	C8	n	5.0
+cell	D8	n	9.0
+cell	E8	s	none 6
+cell	A9	s	goto_out_empty
+cell	B9	s	GotoOutOfLoop
+cell	C9	n	0.0
+cell	D9	n	1.0
+cell	E9	s	none 1
+cell	A10	s	goto_line_small
+cell	B10	s	GotoLineNumber
+cell	C10	n	4.0
+cell	D10	n	8.0
+cell	A11	s	goto_line_big
+cell	B11	s	GotoLineNumber
+cell	C11	n	40.0
+cell	D11	n	40.0
+cell	A12	s	gosub_square
+cell	B12	s	GosubSquare
+cell	C12	n	-3.0
+cell	D12	n	9.0
+cell	A13	s	gosub_square_zero
+cell	B13	s	GosubSquare
+cell	C13	n	0.0
+cell	D13	n	0.0
+cell	A14	s	gosub_twice
+cell	B14	s	GosubTwice
+cell	C14	n	1.5
+cell	D14	s	d|d 6
+cell	A15	s	gosub_nested
+cell	B15	s	GosubNested
+cell	C15	n	7.0
+cell	D15	s	so1io2e7
+cell	A16	s	return_without_gosub
+cell	B16	s	ReturnWithoutGosub
+cell	C16	n	1.0
+cell	D16	e	#VALUE!
+cell	A17	s	return_without_gosub_caught
+cell	B17	s	ReturnWithoutGosubCaught
+cell	C17	n	1.0
+cell	D17	s	err 3
+case	goto_loop	D2	GotoLoop(C2)	n	10.0
+case	goto_loop_zero	D3	GotoLoop(C3)	n	0.0
+case	goto_loop_one	D4	GotoLoop(C4)	n	1.0
+case	goto_forward_pos	D5	GotoForward(C5)	s	start+positive+end
+case	goto_forward_neg	D6	GotoForward(C6)	s	start+end
+case	goto_out_found	E7	GotoOutOfLoop(C7,D7)	s	found 3
+case	goto_out_none	E8	GotoOutOfLoop(C8,D8)	s	none 6
+case	goto_out_empty	E9	GotoOutOfLoop(C9,D9)	s	none 1
+case	goto_line_small	D10	GotoLineNumber(C10)	n	8.0
+case	goto_line_big	D11	GotoLineNumber(C11)	n	40.0
+case	gosub_square	D12	GosubSquare(C12)	n	9.0
+case	gosub_square_zero	D13	GosubSquare(C13)	n	0.0
+case	gosub_twice	D14	GosubTwice(C14)	s	d|d 6
+case	gosub_nested	D15	GosubNested(C15)	s	so1io2e7
+case	return_without_gosub	D16	ReturnWithoutGosub(C16)	e	#VALUE!
+case	return_without_gosub_caught	D17	ReturnWithoutGosubCaught(C17)	s	err 3

@@ -1,0 +1,440 @@
+//! What converted control flow needs: `If` conditions, `For` loops, `IIf`, `Switch`, `Choose`,
+//! `Err.Raise`, and indexing a Variant that may hold an array or a Range.
+
+use crate::arrays;
+use crate::compare::{order, CompareMode, Declared};
+use crate::convert::{c_bool, c_dbl, c_lng, c_str, VbaType};
+use crate::error::{VbaError, VbaResult};
+use crate::ops::{self, Promote};
+use crate::range;
+use crate::variant::{Object, Variant};
+use std::cmp::Ordering;
+
+/// The condition of `If`, `ElseIf`, `Do While`, `Case`…: Null counts as
+/// False; an error value is error 13; anything else as `CBool` reads it
+/// (text that is neither a number nor "True"/"False" is error 13).
+pub fn condition(value: &Variant) -> VbaResult<bool> {
+    let value = value.default_value();
+    match value {
+        Variant::Null => Ok(false),
+        Variant::Error(_) | Variant::Missing => Err(VbaError::type_mismatch()),
+        other => c_bool(&other),
+    }
+}
+
+/// `Err.Raise number`: the error to return. 0 and numbers above 65535 are
+/// error 5; negative ones (`vbObjectError + n`) are kept, as Excel does.
+pub fn raise(number: &Variant) -> VbaError {
+    match c_lng(number) {
+        Ok(n) if n != 0 && n <= 65535 => VbaError::new(n),
+        Ok(_) => VbaError::invalid_call(),
+        Err(e) => e,
+    }
+}
+
+/// `Err.Raise number, , description`: [`raise`] with the description given
+/// (Null or Empty keeps the number's own).
+pub fn raise_with(number: &Variant, description: &Variant) -> VbaError {
+    let error = raise(number);
+    if matches!(description, Variant::Null | Variant::Empty | Variant::Missing) {
+        return error;
+    }
+    match c_str(description) {
+        Ok(text) => VbaError::with_description(error.number, text.to_string()),
+        Err(e) => e,
+    }
+}
+
+/// A call of a `Declare`'d function (a Windows API or other DLL function),
+/// which converted code can't make: error 453, VBA's "Specified DLL function
+/// not found", raised where the call is reached, so the procedure's `On
+/// Error` handling runs as it would if the DLL call failed.
+pub fn not_callable(name: &str, library: &str) -> VbaError {
+    let description = format!("Can't call {name} in {library}: Codcel doesn't run Declare'd (DLL) functions");
+    VbaError::with_description(453, description)
+}
+
+/// `IIf(condition, a, b)`: both `a` and `b` were evaluated already.
+pub fn iif(test: &Variant, a: Variant, b: Variant) -> VbaResult<Variant> {
+    Ok(if condition(test)? { a } else { b })
+}
+
+/// `Switch(test1, value1, test2, value2, …)`: the value after the first test
+/// that is True, Null when none is. Every argument was evaluated already, as
+/// VBA does. Tests read as [`condition`] reads them (Null is False); an odd
+/// number of arguments is error 5.
+pub fn switch(pairs: Vec<Variant>) -> VbaResult<Variant> {
+    if !pairs.len().is_multiple_of(2) {
+        return Err(VbaError::invalid_call());
+    }
+    let mut pairs = pairs.into_iter();
+    while let (Some(test), Some(value)) = (pairs.next(), pairs.next()) {
+        if condition(&test)? {
+            return Ok(value);
+        }
+    }
+    Ok(Variant::Null)
+}
+
+/// `Choose(index, choice1, choice2, …)`: the choice at `index` (from 1),
+/// truncated to a whole number (Excel: `Choose(1.6, …)` is the first, not as
+/// documented rounded); Null when it is below 1 or past
+/// the last choice. Every choice was evaluated already. A Null index is
+/// error 94; an error value or text that isn't a number is error 13.
+pub fn choose(index: &Variant, choices: Vec<Variant>) -> VbaResult<Variant> {
+    let at = crate::convert::number(&index.default_value(), false)?.trunc();
+    if !(at >= 1.0 && at <= choices.len() as f64) {
+        return Ok(Variant::Null);
+    }
+    Ok(choices.into_iter().nth(at as usize - 1).unwrap_or(Variant::Null))
+}
+
+/// `x Is Nothing`.
+pub fn is_nothing(value: &Variant) -> Variant {
+    Variant::Boolean(matches!(value, Variant::Object(Object::Nothing)))
+}
+
+/// `x Is y`: the same object. Two Ranges are the same when they hold the
+/// same cells at the same place (Excel's own Range objects are new on each
+/// read, so VBA is only True for the same variable's object). Error 424 when
+/// either side isn't an object.
+pub fn is_same(a: &Variant, b: &Variant) -> VbaResult<Variant> {
+    match (a, b) {
+        (Variant::Object(a), Variant::Object(b)) => Ok(Variant::Boolean(a == b)),
+        _ => Err(VbaError::new(crate::error::OBJECT_REQUIRED)),
+    }
+}
+
+/// The object types `TypeOf x Is …` can name.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ObjectType {
+    /// `Object`: any object but Nothing.
+    Object,
+    Range,
+    Dictionary,
+    Collection,
+    Worksheet,
+}
+
+/// `TypeOf x Is T`: False for Nothing and for anything that isn't an object.
+pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
+    let is = matches!(
+        (value, object_type),
+        (Variant::Object(Object::Range(_)), ObjectType::Range | ObjectType::Object)
+            | (Variant::Object(Object::Dictionary(_)), ObjectType::Dictionary | ObjectType::Object)
+            | (Variant::Object(Object::Collection(_)), ObjectType::Collection | ObjectType::Object)
+            | (Variant::Object(Object::Worksheet(_)), ObjectType::Worksheet | ObjectType::Object)
+    );
+    Variant::Boolean(is)
+}
+
+/// `x(i, …)` where `x` may be an array (an element), a Range (its default
+/// member `Item`, a cell), a Dictionary or a Collection (their `Item`).
+/// Anything else is error 13.
+pub fn index(value: &Variant, indexes: &[Variant]) -> VbaResult<Variant> {
+    match value {
+        Variant::Object(Object::Range(_)) => match indexes {
+            [i] => range::item(value, i, None),
+            [i, j] => range::item(value, i, Some(j)),
+            _ => Err(VbaError::new(450)),
+        },
+        Variant::Object(Object::Nothing) => Err(VbaError::new(crate::error::OBJECT_NOT_SET)),
+        Variant::Object(_) => crate::objects::call(value, "item", indexes.to_vec(), Vec::new()),
+        _ => arrays::get(value, indexes),
+    }
+}
+
+/// `x(i, …) = value` (`set` for `Set x(i) = object`): an array's element, or
+/// a Dictionary's item. A Collection's items can't be assigned (error 438).
+pub fn let_index(target: &mut Variant, indexes: &[Variant], value: &Variant, set: bool) -> VbaResult<()> {
+    match target {
+        Variant::Object(_) => crate::objects::let_member(target, "item", indexes.to_vec(), value, set),
+        _ => arrays::set(target, indexes, value),
+    }
+}
+
+/// VBA's `Err` object, one per converted procedure with an error handler:
+/// set when the handler catches an error, cleared by `Resume` and `Err.Clear`.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct ErrObject {
+    number: i32,
+    description: String,
+}
+
+impl ErrObject {
+    /// The handler caught `error`.
+    pub fn set(&mut self, error: &VbaError) {
+        self.number = error.number;
+        self.description = error.description.clone();
+    }
+
+    /// `Err.Clear`.
+    pub fn clear(&mut self) {
+        *self = ErrObject::default();
+    }
+
+    /// `Err.Number`, a Long: 0 when there is no error.
+    pub fn number(&self) -> Variant {
+        Variant::Long(self.number)
+    }
+
+    /// `Err.Description`.
+    pub fn description(&self) -> Variant {
+        Variant::from(self.description.as_str())
+    }
+}
+
+/// Run-time error 20, `Resume` outside an error handler.
+pub fn resume_without_error() -> VbaError {
+    VbaError::new(20)
+}
+
+/// A module-level or `Static` variable: one value for the whole program, as
+/// VBA keeps one for the Excel session, shared by every call. Converted code
+/// declares one `static` per variable; it starts as `initial()` on first use.
+/// Its lock covers one read or write; [`exclusive`] covers a whole call.
+pub struct Shared {
+    initial: fn() -> Variant,
+    value: std::sync::Mutex<Option<Variant>>,
+}
+
+impl Shared {
+    pub const fn new(initial: fn() -> Variant) -> Shared {
+        Shared { initial, value: std::sync::Mutex::new(None) }
+    }
+
+    fn lock<T>(&self, f: impl FnOnce(&mut Variant) -> T) -> T {
+        let mut guard = self.value.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let value = guard.get_or_insert_with(self.initial);
+        f(value)
+    }
+
+    /// The value (a copy).
+    pub fn get(&self) -> Variant {
+        self.lock(|v| v.clone())
+    }
+
+    /// `x = value`.
+    pub fn set(&self, value: Variant) {
+        self.lock(|v| *v = value);
+    }
+
+    /// Reads part of the value (`a(i)`) without copying all of it.
+    pub fn read<T>(&self, f: impl FnOnce(&Variant) -> T) -> T {
+        self.lock(|v| f(v))
+    }
+
+    /// Changes the value in place (`a(i) = x`, `ReDim`, `Erase`).
+    pub fn write<T>(&self, f: impl FnOnce(&mut Variant) -> T) -> T {
+        self.lock(f)
+    }
+}
+
+/// Runs `f`, a call of a converted function that uses [`Shared`] variables,
+/// while no other thread runs one. Excel runs VBA one call at a time, so VBA
+/// expects nothing else to change its variables during a call (`If Not loaded
+/// Then Load`, then reading what `Load` filled). A call inside `f` on the same
+/// thread runs as part of it.
+pub fn exclusive<T>(f: impl FnOnce() -> T) -> T {
+    static RUNNING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    thread_local! {
+        static HELD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    }
+    /// Clears `HELD` when the call ends, by a panic too.
+    struct Release;
+    impl Drop for Release {
+        fn drop(&mut self) {
+            HELD.with(|held| held.set(false));
+        }
+    }
+    if HELD.with(|held| held.get()) {
+        return f();
+    }
+    let _running = RUNNING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    HELD.with(|held| held.set(true));
+    let _release = Release;
+    f()
+}
+
+/// Run-time error 3, `Return` without a `GoSub`.
+pub fn return_without_gosub() -> VbaError {
+    VbaError::new(3)
+}
+
+/// The items a `For Each` loop has still to visit, for code that runs the
+/// loop a step at a time (a procedure with an error handler).
+#[derive(Debug, Clone, Default)]
+pub struct Each(std::collections::VecDeque<Variant>);
+
+impl Each {
+    pub fn new(items: Vec<Variant>) -> Each {
+        Each(items.into())
+    }
+
+    /// The next item; None when the loop is done.
+    #[allow(clippy::should_implement_trait)]
+    pub fn next(&mut self) -> Option<Variant> {
+        self.0.pop_front()
+    }
+}
+
+/// A running `For counter = start To end [Step step]` loop. The end and step
+/// are evaluated once, converted to the counter's declared type.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ForLoop {
+    counter_type: VbaType,
+    start: Variant,
+    end: Variant,
+    step: Variant,
+    descending: bool,
+}
+
+/// A loop not started yet, for code that declares it before it runs.
+impl Default for ForLoop {
+    fn default() -> Self {
+        ForLoop {
+            counter_type: VbaType::Variant,
+            start: Variant::Empty,
+            end: Variant::Empty,
+            step: Variant::Empty,
+            descending: false,
+        }
+    }
+}
+
+impl ForLoop {
+    /// The loop; [`ForLoop::first`] is the counter's first value.
+    pub fn start(counter_type: VbaType, start: &Variant, end: &Variant, step: Option<&Variant>) -> VbaResult<ForLoop> {
+        let start = counter_type.assign(start)?;
+        let end = counter_type.assign(end)?;
+        let step = counter_type.assign(step.unwrap_or(&Variant::Integer(1)))?;
+        let descending = c_dbl(&step)? < 0.0;
+        Ok(ForLoop { counter_type, start, end, step, descending })
+    }
+
+    /// The counter's first value: the start, converted to its type.
+    pub fn first(&self) -> Variant {
+        self.start.clone()
+    }
+
+    /// Whether the body runs for this value of the counter.
+    pub fn more(&self, counter: &Variant) -> VbaResult<bool> {
+        let ordering = order(counter, Declared::Typed, &self.end, Declared::Typed, CompareMode::Binary)?;
+        Ok(match ordering {
+            None => false,
+            Some(Ordering::Equal) => true,
+            Some(Ordering::Less) => !self.descending,
+            Some(Ordering::Greater) => self.descending,
+        })
+    }
+
+    /// The counter's next value: overflow is error 6 for a typed counter, a
+    /// Variant counter widens.
+    pub fn next(&self, counter: &Variant) -> VbaResult<Variant> {
+        let promote = if self.counter_type == VbaType::Variant { Promote::Yes } else { Promote::No };
+        self.counter_type.assign(&ops::add(counter, &self.step, promote)?)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn raised_errors_keep_their_description() {
+        let e = raise_with(&Variant::Long(10014), &"ISO 8601 conversion error".into());
+        assert_eq!((e.number, e.description.as_str()), (10014, "ISO 8601 conversion error"));
+        assert_eq!(raise_with(&Variant::Long(5), &Variant::Missing), VbaError::invalid_call());
+    }
+
+    #[test]
+    fn declared_calls_are_error_453() {
+        let e = not_callable("GetTimeZoneInformation", "kernel32");
+        assert_eq!(e.number, 453);
+        assert!(e.description.contains("GetTimeZoneInformation in kernel32"), "{}", e.description);
+    }
+
+    fn run(t: VbaType, a: f64, b: f64, s: f64) -> VbaResult<(usize, Variant)> {
+        let lp = ForLoop::start(t, &Variant::Double(a), &Variant::Double(b), Some(&Variant::Double(s)))?;
+        let mut i = lp.first();
+        let mut n = 0;
+        while lp.more(&i)? {
+            n += 1;
+            i = lp.next(&i)?;
+        }
+        Ok((n, i))
+    }
+
+    #[test]
+    fn for_loops_count_and_end_one_step_past() {
+        assert_eq!(run(VbaType::Long, 1.0, 3.0, 1.0), Ok((3, Variant::Long(4))));
+        assert_eq!(run(VbaType::Long, 3.0, 1.0, -1.0), Ok((3, Variant::Long(0))));
+        assert_eq!(run(VbaType::Long, 3.0, 1.0, 1.0), Ok((0, Variant::Long(3))));
+        assert_eq!(run(VbaType::Double, 0.0, 1.0, 0.5), Ok((3, Variant::Double(1.5))));
+        assert_eq!(run(VbaType::Integer, 32766.0, 32767.0, 1.0), Err(VbaError::overflow()));
+    }
+
+    #[test]
+    fn shared_values_start_initial_and_keep_changes() {
+        static COUNT: Shared = Shared::new(|| Variant::Long(0));
+        assert_eq!(COUNT.get(), Variant::Long(0));
+        COUNT.set(Variant::Long(5));
+        assert_eq!(COUNT.read(|v| v.clone()), Variant::Long(5));
+    }
+
+    #[test]
+    fn exclusive_calls_do_not_interleave() {
+        static COUNT: Shared = Shared::new(|| Variant::Long(0));
+        std::thread::scope(|scope| {
+            for _ in 0..8 {
+                scope.spawn(|| {
+                    for _ in 0..500 {
+                        exclusive(|| {
+                            let Variant::Long(n) = COUNT.get() else { return };
+                            std::thread::yield_now();
+                            COUNT.set(Variant::Long(n + 1));
+                        });
+                    }
+                });
+            }
+        });
+        assert_eq!(COUNT.get(), Variant::Long(4000));
+    }
+
+    #[test]
+    fn exclusive_calls_nest_and_survive_a_panic() {
+        assert_eq!(exclusive(|| exclusive(|| 1) + exclusive(|| 2)), 3);
+        let panicked = std::panic::catch_unwind(|| exclusive(|| std::panic::resume_unwind(Box::new(()))));
+        assert!(panicked.is_err());
+        assert_eq!(exclusive(|| 4), 4);
+        // Released for other threads too.
+        assert_eq!(std::thread::spawn(|| exclusive(|| 5)).join().ok(), Some(5));
+    }
+
+    #[test]
+    fn conditions() {
+        assert_eq!(condition(&Variant::Null), Ok(false));
+        assert_eq!(condition(&Variant::Empty), Ok(false));
+        assert_eq!(condition(&Variant::from("true")), Ok(true));
+        assert_eq!(condition(&Variant::from("x")), Err(VbaError::type_mismatch()));
+    }
+
+    #[test]
+    fn switch_and_choose() {
+        let t = |b| Variant::Boolean(b);
+        assert_eq!(switch(vec![t(false), 1.into(), t(true), 2.into()]), Ok(Variant::from(2)));
+        assert_eq!(switch(vec![t(false), 1.into()]), Ok(Variant::Null));
+        assert_eq!(switch(vec![Variant::Null, 1.into(), t(true), 2.into()]), Ok(Variant::from(2)));
+        assert_eq!(switch(vec![t(true)]), Err(VbaError::invalid_call()));
+        assert_eq!(switch(Vec::new()), Ok(Variant::Null));
+        let abc = || vec![Variant::from("a"), Variant::from("b"), Variant::from("c")];
+        assert_eq!(choose(&Variant::Double(2.0), abc()), Ok(Variant::from("b")));
+        assert_eq!(choose(&Variant::Double(2.5), abc()), Ok(Variant::from("b")));
+        assert_eq!(choose(&Variant::Double(1.6), abc()), Ok(Variant::from("a")));
+        assert_eq!(choose(&Variant::Double(3.5), abc()), Ok(Variant::from("c")));
+        assert_eq!(choose(&Variant::Double(0.6), abc()), Ok(Variant::Null));
+        assert_eq!(choose(&Variant::Double(4.0), abc()), Ok(Variant::Null));
+        assert_eq!(choose(&Variant::Null, abc()), Err(VbaError::invalid_use_of_null()));
+        assert_eq!(choose(&Variant::Error(2042), abc()), Err(VbaError::type_mismatch()));
+    }
+}

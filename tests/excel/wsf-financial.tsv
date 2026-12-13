@@ -1,0 +1,1316 @@
+# Excel's saved results for the wsf-financial VBA test workbook. Generated; don't edit.
+sheet	wsf-financial	160	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	accrint
+cell	B2	s	Wf_AccrInt
+cell	C2	d	45292.0
+cell	D2	d	45474.0
+cell	E2	d	45383.0
+cell	F2	n	0.05
+cell	G2	n	1000.0
+cell	H2	n	2.0
+cell	I2	n	12.5
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	accrint_edge
+cell	B3	s	Wf_AccrInt
+cell	C3	d	45292.0
+cell	D3	d	45474.0
+cell	E3	d	45383.0
+cell	F3	n	0.0
+cell	G3	n	0.0
+cell	H3	n	0.0
+cell	I3	e	#NUM!
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	accrint_text
+cell	B4	s	Wf_AccrInt
+cell	C4	d	45292.0
+cell	D4	d	45474.0
+cell	E4	d	45383.0
+cell	F4	s	x
+cell	G4	n	1000.0
+cell	H4	n	2.0
+cell	I4	e	#VALUE!
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	accrintm
+cell	B5	s	Wf_AccrIntM
+cell	C5	d	45292.0
+cell	D5	d	45474.0
+cell	E5	n	0.05
+cell	F5	n	1000.0
+cell	G5	n	25.0
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	accrintm_edge
+cell	B6	s	Wf_AccrIntM
+cell	C6	d	45292.0
+cell	D6	d	45474.0
+cell	E6	n	0.0
+cell	F6	n	0.0
+cell	G6	e	#NUM!
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	accrintm_text
+cell	B7	s	Wf_AccrIntM
+cell	C7	d	45292.0
+cell	D7	d	45474.0
+cell	E7	s	x
+cell	F7	n	1000.0
+cell	G7	e	#VALUE!
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	amordegrc
+cell	B8	s	Wf_AmorDegrc
+cell	C8	n	2400.0
+cell	D8	d	45292.0
+cell	E8	d	45657.0
+cell	F8	n	300.0
+cell	G8	n	1.0
+cell	H8	n	0.15
+cell	I8	n	563.0
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	amordegrc_edge
+cell	B9	s	Wf_AmorDegrc
+cell	C9	n	0.0
+cell	D9	d	45292.0
+cell	E9	d	45657.0
+cell	F9	n	0.0
+cell	G9	n	0.0
+cell	H9	n	0.0
+cell	I9	e	#NUM!
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	amordegrc_text
+cell	B10	s	Wf_AmorDegrc
+cell	C10	s	x
+cell	D10	d	45292.0
+cell	E10	d	45657.0
+cell	F10	n	300.0
+cell	G10	n	1.0
+cell	H10	n	0.15
+cell	I10	e	#VALUE!
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	amorlinc
+cell	B11	s	Wf_AmorLinc
+cell	C11	n	2400.0
+cell	D11	d	45292.0
+cell	E11	d	45657.0
+cell	F11	n	300.0
+cell	G11	n	1.0
+cell	H11	n	0.15
+cell	I11	n	360.0
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	amorlinc_edge
+cell	B12	s	Wf_AmorLinc
+cell	C12	n	0.0
+cell	D12	d	45292.0
+cell	E12	d	45657.0
+cell	F12	n	0.0
+cell	G12	n	0.0
+cell	H12	n	0.0
+cell	I12	e	#NUM!
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	amorlinc_text
+cell	B13	s	Wf_AmorLinc
+cell	C13	s	x
+cell	D13	d	45292.0
+cell	E13	d	45657.0
+cell	F13	n	300.0
+cell	G13	n	1.0
+cell	H13	n	0.15
+cell	I13	e	#VALUE!
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	A14	s	coupdaybs
+cell	B14	s	Wf_CoupDayBs
+cell	C14	d	45316.0
+cell	D14	d	47802.0
+cell	E14	n	2.0
+cell	F14	n	70.0
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	A15	s	coupdaybs_edge
+cell	B15	s	Wf_CoupDayBs
+cell	C15	d	45316.0
+cell	D15	d	47802.0
+cell	E15	n	0.0
+cell	F15	e	#NUM!
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+cell	A16	s	coupdaybs_text
+cell	B16	s	Wf_CoupDayBs
+cell	C16	d	45316.0
+cell	D16	d	47802.0
+cell	E16	s	x
+cell	F16	e	#VALUE!
+cell	A17	s	coupdays
+cell	B17	s	Wf_CoupDays
+cell	C17	d	45316.0
+cell	D17	d	47802.0
+cell	E17	n	2.0
+cell	F17	n	180.0
+cell	A18	s	coupdays_edge
+cell	B18	s	Wf_CoupDays
+cell	C18	d	45316.0
+cell	D18	d	47802.0
+cell	E18	n	0.0
+cell	F18	e	#NUM!
+cell	A19	s	coupdays_text
+cell	B19	s	Wf_CoupDays
+cell	C19	d	45316.0
+cell	D19	d	47802.0
+cell	E19	s	x
+cell	F19	e	#VALUE!
+cell	A20	s	coupdaysnc
+cell	B20	s	Wf_CoupDaysNc
+cell	C20	d	45316.0
+cell	D20	d	47802.0
+cell	E20	n	2.0
+cell	F20	n	110.0
+cell	A21	s	coupdaysnc_edge
+cell	B21	s	Wf_CoupDaysNc
+cell	C21	d	45316.0
+cell	D21	d	47802.0
+cell	E21	n	0.0
+cell	F21	e	#NUM!
+cell	A22	s	coupdaysnc_text
+cell	B22	s	Wf_CoupDaysNc
+cell	C22	d	45316.0
+cell	D22	d	47802.0
+cell	E22	s	x
+cell	F22	e	#VALUE!
+cell	A23	s	coupncd
+cell	B23	s	Wf_CoupNcd
+cell	C23	d	45316.0
+cell	D23	d	47802.0
+cell	E23	n	2.0
+cell	F23	n	45427.0
+cell	A24	s	coupncd_edge
+cell	B24	s	Wf_CoupNcd
+cell	C24	d	45316.0
+cell	D24	d	47802.0
+cell	E24	n	0.0
+cell	F24	e	#NUM!
+cell	A25	s	coupncd_text
+cell	B25	s	Wf_CoupNcd
+cell	C25	d	45316.0
+cell	D25	d	47802.0
+cell	E25	s	x
+cell	F25	e	#VALUE!
+cell	A26	s	coupnum
+cell	B26	s	Wf_CoupNum
+cell	C26	d	45316.0
+cell	D26	d	47802.0
+cell	E26	n	2.0
+cell	F26	n	14.0
+cell	A27	s	coupnum_edge
+cell	B27	s	Wf_CoupNum
+cell	C27	d	45316.0
+cell	D27	d	47802.0
+cell	E27	n	0.0
+cell	F27	e	#NUM!
+cell	A28	s	coupnum_text
+cell	B28	s	Wf_CoupNum
+cell	C28	d	45316.0
+cell	D28	d	47802.0
+cell	E28	s	x
+cell	F28	e	#VALUE!
+cell	A29	s	couppcd
+cell	B29	s	Wf_CoupPcd
+cell	C29	d	45316.0
+cell	D29	d	47802.0
+cell	E29	n	2.0
+cell	F29	n	45245.0
+cell	A30	s	couppcd_edge
+cell	B30	s	Wf_CoupPcd
+cell	C30	d	45316.0
+cell	D30	d	47802.0
+cell	E30	n	0.0
+cell	F30	e	#NUM!
+cell	A31	s	couppcd_text
+cell	B31	s	Wf_CoupPcd
+cell	C31	d	45316.0
+cell	D31	d	47802.0
+cell	E31	s	x
+cell	F31	e	#VALUE!
+cell	A32	s	cumipmt
+cell	B32	s	Wf_CumIPmt
+cell	C32	n	0.004
+cell	D32	n	360.0
+cell	E32	n	200000.0
+cell	F32	n	1.0
+cell	G32	n	12.0
+cell	H32	n	0.0
+cell	I32	n	-9533.291099227343
+cell	A33	s	cumipmt_edge
+cell	B33	s	Wf_CumIPmt
+cell	C33	n	0.0
+cell	D33	n	0.0
+cell	E33	n	0.0
+cell	F33	n	0.0
+cell	G33	n	0.0
+cell	H33	n	0.0
+cell	I33	e	#NUM!
+cell	A34	s	cumipmt_text
+cell	B34	s	Wf_CumIPmt
+cell	C34	s	x
+cell	D34	n	360.0
+cell	E34	n	200000.0
+cell	F34	n	1.0
+cell	G34	n	12.0
+cell	H34	n	0.0
+cell	I34	e	#VALUE!
+cell	A35	s	cumprinc
+cell	B35	s	Wf_CumPrinc
+cell	C35	n	0.004
+cell	D35	n	360.0
+cell	E35	n	200000.0
+cell	F35	n	1.0
+cell	G35	n	12.0
+cell	H35	n	0.0
+cell	I35	n	-3058.677404964691
+cell	A36	s	cumprinc_edge
+cell	B36	s	Wf_CumPrinc
+cell	C36	n	0.0
+cell	D36	n	0.0
+cell	E36	n	0.0
+cell	F36	n	0.0
+cell	G36	n	0.0
+cell	H36	n	0.0
+cell	I36	e	#NUM!
+cell	A37	s	cumprinc_text
+cell	B37	s	Wf_CumPrinc
+cell	C37	s	x
+cell	D37	n	360.0
+cell	E37	n	200000.0
+cell	F37	n	1.0
+cell	G37	n	12.0
+cell	H37	n	0.0
+cell	I37	e	#VALUE!
+cell	A38	s	db
+cell	B38	s	Wf_Db
+cell	C38	n	10000.0
+cell	D38	n	1000.0
+cell	E38	n	5.0
+cell	F38	n	1.0
+cell	G38	n	3690.0
+cell	A39	s	db_edge
+cell	B39	s	Wf_Db
+cell	C39	n	0.0
+cell	D39	n	0.0
+cell	E39	n	0.0
+cell	F39	n	0.0
+cell	G39	e	#NUM!
+cell	A40	s	db_text
+cell	B40	s	Wf_Db
+cell	C40	s	x
+cell	D40	n	1000.0
+cell	E40	n	5.0
+cell	F40	n	1.0
+cell	G40	e	#VALUE!
+cell	A41	s	ddb
+cell	B41	s	Wf_Ddb
+cell	C41	n	10000.0
+cell	D41	n	1000.0
+cell	E41	n	5.0
+cell	F41	n	1.0
+cell	G41	n	4000.0
+cell	A42	s	ddb_edge
+cell	B42	s	Wf_Ddb
+cell	C42	n	0.0
+cell	D42	n	0.0
+cell	E42	n	0.0
+cell	F42	n	0.0
+cell	G42	e	#NUM!
+cell	A43	s	ddb_text
+cell	B43	s	Wf_Ddb
+cell	C43	s	x
+cell	D43	n	1000.0
+cell	E43	n	5.0
+cell	F43	n	1.0
+cell	G43	e	#VALUE!
+cell	A44	s	disc
+cell	B44	s	Wf_Disc
+cell	C44	d	45316.0
+cell	D44	d	45458.0
+cell	E44	n	97.975
+cell	F44	n	100.0
+cell	G44	n	0.05207142857142884
+cell	A45	s	disc_edge
+cell	B45	s	Wf_Disc
+cell	C45	d	45316.0
+cell	D45	d	45458.0
+cell	E45	n	0.0
+cell	F45	n	0.0
+cell	G45	e	#NUM!
+cell	A46	s	disc_text
+cell	B46	s	Wf_Disc
+cell	C46	d	45316.0
+cell	D46	d	45458.0
+cell	E46	s	x
+cell	F46	n	100.0
+cell	G46	e	#VALUE!
+cell	A47	s	dollarde
+cell	B47	s	Wf_DollarDe
+cell	C47	n	1.02
+cell	D47	n	16.0
+cell	E47	n	1.125
+cell	A48	s	dollarde_edge
+cell	B48	s	Wf_DollarDe
+cell	C48	n	0.0
+cell	D48	n	0.0
+cell	E48	e	#DIV/0!
+cell	A49	s	dollarde_text
+cell	B49	s	Wf_DollarDe
+cell	C49	s	x
+cell	D49	n	16.0
+cell	E49	e	#VALUE!
+cell	A50	s	dollarfr
+cell	B50	s	Wf_DollarFr
+cell	C50	n	1.125
+cell	D50	n	16.0
+cell	E50	n	1.02
+cell	A51	s	dollarfr_edge
+cell	B51	s	Wf_DollarFr
+cell	C51	n	0.0
+cell	D51	n	0.0
+cell	E51	e	#DIV/0!
+cell	A52	s	dollarfr_text
+cell	B52	s	Wf_DollarFr
+cell	C52	s	x
+cell	D52	n	16.0
+cell	E52	e	#VALUE!
+cell	A53	s	duration
+cell	B53	s	Wf_Duration
+cell	C53	d	45292.0
+cell	D53	d	48214.0
+cell	E53	n	0.08
+cell	F53	n	0.09
+cell	G53	n	2.0
+cell	H53	n	5.993774955545186
+cell	A54	s	duration_edge
+cell	B54	s	Wf_Duration
+cell	C54	d	45292.0
+cell	D54	d	48214.0
+cell	E54	n	0.0
+cell	F54	n	0.0
+cell	G54	n	0.0
+cell	H54	e	#NUM!
+cell	A55	s	duration_text
+cell	B55	s	Wf_Duration
+cell	C55	d	45292.0
+cell	D55	d	48214.0
+cell	E55	s	x
+cell	F55	n	0.09
+cell	G55	n	2.0
+cell	H55	e	#VALUE!
+cell	A56	s	effect
+cell	B56	s	Wf_Effect
+cell	C56	n	0.05
+cell	D56	n	12.0
+cell	E56	n	0.05116189788173342
+cell	A57	s	effect_edge
+cell	B57	s	Wf_Effect
+cell	C57	n	0.0
+cell	D57	n	0.0
+cell	E57	e	#NUM!
+cell	A58	s	effect_text
+cell	B58	s	Wf_Effect
+cell	C58	s	x
+cell	D58	n	12.0
+cell	E58	e	#VALUE!
+cell	A59	s	fv
+cell	B59	s	Wf_Fv
+cell	C59	n	0.004
+cell	D59	n	120.0
+cell	E59	n	-100.0
+cell	F59	n	15363.195901040206
+cell	A60	s	fv_edge
+cell	B60	s	Wf_Fv
+cell	C60	n	0.0
+cell	D60	n	0.0
+cell	E60	n	0.0
+cell	F60	n	0.0
+cell	A61	s	fv_text
+cell	B61	s	Wf_Fv
+cell	C61	s	x
+cell	D61	n	120.0
+cell	E61	n	-100.0
+cell	F61	e	#VALUE!
+cell	A62	s	fvschedule
+cell	B62	s	Wf_FVSchedule
+cell	C62	n	100.0
+cell	D62	s	range T2:T6
+cell	E62	n	72000.0
+cell	A63	s	fvschedule_edge
+cell	B63	s	Wf_FVSchedule
+cell	C63	n	0.0
+cell	D63	s	range W2:W6
+cell	E63	e	#VALUE!
+cell	A64	s	fvschedule_text
+cell	B64	s	Wf_FVSchedule
+cell	C64	s	x
+cell	D64	s	range T2:T6
+cell	E64	e	#VALUE!
+cell	A65	s	intrate
+cell	B65	s	Wf_IntRate
+cell	C65	d	45337.0
+cell	D65	d	45427.0
+cell	E65	n	1000000.0
+cell	F65	n	1014420.0
+cell	G65	n	0.05768
+cell	A66	s	intrate_edge
+cell	B66	s	Wf_IntRate
+cell	C66	d	45337.0
+cell	D66	d	45427.0
+cell	E66	n	0.0
+cell	F66	n	0.0
+cell	G66	e	#NUM!
+cell	A67	s	intrate_text
+cell	B67	s	Wf_IntRate
+cell	C67	d	45337.0
+cell	D67	d	45427.0
+cell	E67	s	x
+cell	F67	n	1014420.0
+cell	G67	e	#VALUE!
+cell	A68	s	ipmt
+cell	B68	s	Wf_Ipmt
+cell	C68	n	0.004
+cell	D68	n	1.0
+cell	E68	n	360.0
+cell	F68	n	200000.0
+cell	G68	n	-800.0
+cell	A69	s	ipmt_edge
+cell	B69	s	Wf_Ipmt
+cell	C69	n	0.0
+cell	D69	n	0.0
+cell	E69	n	0.0
+cell	F69	n	0.0
+cell	G69	e	#NUM!
+cell	A70	s	ipmt_text
+cell	B70	s	Wf_Ipmt
+cell	C70	s	x
+cell	D70	n	1.0
+cell	E70	n	360.0
+cell	F70	n	200000.0
+cell	G70	e	#VALUE!
+cell	A71	s	irr
+cell	B71	s	Wf_Irr
+cell	C71	s	range U2:U6
+cell	D71	e	#NUM!
+cell	A72	s	irr_edge
+cell	B72	s	Wf_Irr
+cell	C72	s	range W2:W6
+cell	D72	e	#NUM!
+cell	A73	s	ispmt
+cell	B73	s	Wf_Ispmt
+cell	C73	n	0.004
+cell	D73	n	1.0
+cell	E73	n	360.0
+cell	F73	n	200000.0
+cell	G73	n	-797.7777777777778
+cell	A74	s	ispmt_edge
+cell	B74	s	Wf_Ispmt
+cell	C74	n	0.0
+cell	D74	n	0.0
+cell	E74	n	0.0
+cell	F74	n	0.0
+cell	G74	e	#DIV/0!
+cell	A75	s	ispmt_text
+cell	B75	s	Wf_Ispmt
+cell	C75	s	x
+cell	D75	n	1.0
+cell	E75	n	360.0
+cell	F75	n	200000.0
+cell	G75	e	#VALUE!
+cell	A76	s	mduration
+cell	B76	s	Wf_MDuration
+cell	C76	d	45292.0
+cell	D76	d	48214.0
+cell	E76	n	0.08
+cell	F76	n	0.09
+cell	G76	n	2.0
+cell	H76	n	5.735669813918839
+cell	A77	s	mduration_edge
+cell	B77	s	Wf_MDuration
+cell	C77	d	45292.0
+cell	D77	d	48214.0
+cell	E77	n	0.0
+cell	F77	n	0.0
+cell	G77	n	0.0
+cell	H77	e	#NUM!
+cell	A78	s	mduration_text
+cell	B78	s	Wf_MDuration
+cell	C78	d	45292.0
+cell	D78	d	48214.0
+cell	E78	s	x
+cell	F78	n	0.09
+cell	G78	n	2.0
+cell	H78	e	#VALUE!
+cell	A79	s	mirr
+cell	B79	s	Wf_MIrr
+cell	C79	s	range T7:T11
+cell	D79	n	0.1
+cell	E79	n	0.12
+cell	F79	n	0.1390332647327417
+cell	A80	s	mirr_edge
+cell	B80	s	Wf_MIrr
+cell	C80	s	range T7:T11
+cell	D80	n	0.0
+cell	E80	n	0.0
+cell	F80	n	0.08775730593727715
+cell	A81	s	mirr_text
+cell	B81	s	Wf_MIrr
+cell	C81	s	range T7:T11
+cell	D81	s	x
+cell	E81	n	0.12
+cell	F81	e	#VALUE!
+cell	A82	s	nominal
+cell	B82	s	Wf_Nominal
+cell	C82	n	0.05
+cell	D82	n	12.0
+cell	E82	n	0.04888948540378024
+cell	A83	s	nominal_edge
+cell	B83	s	Wf_Nominal
+cell	C83	n	0.0
+cell	D83	n	0.0
+cell	E83	e	#NUM!
+cell	A84	s	nominal_text
+cell	B84	s	Wf_Nominal
+cell	C84	s	x
+cell	D84	n	12.0
+cell	E84	e	#VALUE!
+cell	A85	s	nper
+cell	B85	s	Wf_NPer
+cell	C85	n	0.004
+cell	D85	n	-1000.0
+cell	E85	n	100000.0
+cell	F85	n	127.96164881786277
+cell	A86	s	nper_edge
+cell	B86	s	Wf_NPer
+cell	C86	n	0.0
+cell	D86	n	0.0
+cell	E86	n	0.0
+cell	F86	e	#DIV/0!
+cell	A87	s	nper_text
+cell	B87	s	Wf_NPer
+cell	C87	s	x
+cell	D87	n	-1000.0
+cell	E87	n	100000.0
+cell	F87	e	#VALUE!
+cell	A88	s	npv
+cell	B88	s	Wf_Npv
+cell	C88	n	0.1
+cell	D88	n	-100.0
+cell	E88	n	60.0
+cell	F88	n	70.0
+cell	G88	n	11.269722013523655
+cell	A89	s	npv_edge
+cell	B89	s	Wf_Npv
+cell	C89	n	0.0
+cell	D89	n	0.0
+cell	E89	n	0.0
+cell	F89	n	0.0
+cell	G89	n	0.0
+cell	A90	s	npv_text
+cell	B90	s	Wf_Npv
+cell	C90	s	x
+cell	D90	n	-100.0
+cell	E90	n	60.0
+cell	F90	n	70.0
+cell	G90	e	#VALUE!
+cell	A91	s	oddfprice
+cell	B91	s	Wf_OddFPrice
+cell	C91	d	45607.0
+cell	D91	d	49735.0
+cell	E91	d	45580.0
+cell	F91	d	45717.0
+cell	G91	n	0.0785
+cell	H91	n	0.0625
+cell	I91	n	100.0
+cell	J91	n	2.0
+cell	K91	n	112.83721205485271
+cell	A92	s	oddfprice_edge
+cell	B92	s	Wf_OddFPrice
+cell	C92	d	45607.0
+cell	D92	d	49735.0
+cell	E92	d	45580.0
+cell	F92	d	45717.0
+cell	G92	n	0.0
+cell	H92	n	0.0
+cell	I92	n	0.0
+cell	J92	n	0.0
+cell	K92	e	#NUM!
+cell	A93	s	oddfprice_text
+cell	B93	s	Wf_OddFPrice
+cell	C93	d	45607.0
+cell	D93	d	49735.0
+cell	E93	d	45580.0
+cell	F93	d	45717.0
+cell	G93	s	x
+cell	H93	n	0.0625
+cell	I93	n	100.0
+cell	J93	n	2.0
+cell	K93	e	#VALUE!
+cell	A94	s	oddfyield
+cell	B94	s	Wf_OddFYield
+cell	C94	d	45607.0
+cell	D94	d	49735.0
+cell	E94	d	45580.0
+cell	F94	d	45717.0
+cell	G94	n	0.0575
+cell	H94	n	84.5
+cell	I94	n	100.0
+cell	J94	n	2.0
+cell	K94	n	0.07843001690058438
+cell	A95	s	oddfyield_edge
+cell	B95	s	Wf_OddFYield
+cell	C95	d	45607.0
+cell	D95	d	49735.0
+cell	E95	d	45580.0
+cell	F95	d	45717.0
+cell	G95	n	0.0
+cell	H95	n	0.0
+cell	I95	n	0.0
+cell	J95	n	0.0
+cell	K95	e	#NUM!
+cell	A96	s	oddfyield_text
+cell	B96	s	Wf_OddFYield
+cell	C96	d	45607.0
+cell	D96	d	49735.0
+cell	E96	d	45580.0
+cell	F96	d	45717.0
+cell	G96	s	x
+cell	H96	n	84.5
+cell	I96	n	100.0
+cell	J96	n	2.0
+cell	K96	e	#VALUE!
+cell	A97	s	oddlprice
+cell	B97	s	Wf_OddLPrice
+cell	C97	d	45329.0
+cell	D97	d	45458.0
+cell	E97	d	45214.0
+cell	F97	n	0.0375
+cell	G97	n	0.0405
+cell	H97	n	100.0
+cell	I97	n	2.0
+cell	J97	n	99.87828601472134
+cell	A98	s	oddlprice_edge
+cell	B98	s	Wf_OddLPrice
+cell	C98	d	45329.0
+cell	D98	d	45458.0
+cell	E98	d	45214.0
+cell	F98	n	0.0
+cell	G98	n	0.0
+cell	H98	n	0.0
+cell	I98	n	0.0
+cell	J98	e	#NUM!
+cell	A99	s	oddlprice_text
+cell	B99	s	Wf_OddLPrice
+cell	C99	d	45329.0
+cell	D99	d	45458.0
+cell	E99	d	45214.0
+cell	F99	s	x
+cell	G99	n	0.0405
+cell	H99	n	100.0
+cell	I99	n	2.0
+cell	J99	e	#VALUE!
+cell	A100	s	oddlyield
+cell	B100	s	Wf_OddLYield
+cell	C100	d	45402.0
+cell	D100	d	45458.0
+cell	E100	d	45284.0
+cell	F100	n	0.0375
+cell	G100	n	99.875
+cell	H100	n	100.0
+cell	I100	n	2.0
+cell	J100	n	0.04519223562916916
+cell	A101	s	oddlyield_edge
+cell	B101	s	Wf_OddLYield
+cell	C101	d	45402.0
+cell	D101	d	45458.0
+cell	E101	d	45284.0
+cell	F101	n	0.0
+cell	G101	n	0.0
+cell	H101	n	0.0
+cell	I101	n	0.0
+cell	J101	e	#NUM!
+cell	A102	s	oddlyield_text
+cell	B102	s	Wf_OddLYield
+cell	C102	d	45402.0
+cell	D102	d	45458.0
+cell	E102	d	45284.0
+cell	F102	s	x
+cell	G102	n	99.875
+cell	H102	n	100.0
+cell	I102	n	2.0
+cell	J102	e	#VALUE!
+cell	A103	s	pduration
+cell	B103	s	Wf_PDuration
+cell	C103	n	0.05
+cell	D103	n	100.0
+cell	E103	n	200.0
+cell	F103	n	14.206699082890445
+cell	A104	s	pduration_edge
+cell	B104	s	Wf_PDuration
+cell	C104	n	0.0
+cell	D104	n	0.0
+cell	E104	n	0.0
+cell	F104	e	#NUM!
+cell	A105	s	pduration_text
+cell	B105	s	Wf_PDuration
+cell	C105	s	x
+cell	D105	n	100.0
+cell	E105	n	200.0
+cell	F105	e	#VALUE!
+cell	A106	s	pmt
+cell	B106	s	Wf_Pmt
+cell	C106	n	0.004
+cell	D106	n	360.0
+cell	E106	n	200000.0
+cell	F106	n	-1049.3307086826694
+cell	A107	s	pmt_edge
+cell	B107	s	Wf_Pmt
+cell	C107	n	0.0
+cell	D107	n	0.0
+cell	E107	n	0.0
+cell	F107	e	#NUM!
+cell	A108	s	pmt_text
+cell	B108	s	Wf_Pmt
+cell	C108	s	x
+cell	D108	n	360.0
+cell	E108	n	200000.0
+cell	F108	e	#VALUE!
+cell	A109	s	ppmt
+cell	B109	s	Wf_Ppmt
+cell	C109	n	0.004
+cell	D109	n	1.0
+cell	E109	n	360.0
+cell	F109	n	200000.0
+cell	G109	n	-249.3307086826693
+cell	A110	s	ppmt_edge
+cell	B110	s	Wf_Ppmt
+cell	C110	n	0.0
+cell	D110	n	0.0
+cell	E110	n	0.0
+cell	F110	n	0.0
+cell	G110	e	#NUM!
+cell	A111	s	ppmt_text
+cell	B111	s	Wf_Ppmt
+cell	C111	s	x
+cell	D111	n	1.0
+cell	E111	n	360.0
+cell	F111	n	200000.0
+cell	G111	e	#VALUE!
+cell	A112	s	price
+cell	B112	s	Wf_Price
+cell	C112	d	45337.0
+cell	D112	d	47802.0
+cell	E112	n	0.0575
+cell	F112	n	0.065
+cell	G112	n	100.0
+cell	H112	n	2.0
+cell	I112	n	95.94263693828222
+cell	A113	s	price_edge
+cell	B113	s	Wf_Price
+cell	C113	d	45337.0
+cell	D113	d	47802.0
+cell	E113	n	0.0
+cell	F113	n	0.0
+cell	G113	n	0.0
+cell	H113	n	0.0
+cell	I113	e	#NUM!
+cell	A114	s	price_text
+cell	B114	s	Wf_Price
+cell	C114	d	45337.0
+cell	D114	d	47802.0
+cell	E114	s	x
+cell	F114	n	0.065
+cell	G114	n	100.0
+cell	H114	n	2.0
+cell	I114	e	#VALUE!
+cell	A115	s	pricedisc
+cell	B115	s	Wf_PriceDisc
+cell	C115	d	45338.0
+cell	D115	d	45352.0
+cell	E115	n	0.0525
+cell	F115	n	100.0
+cell	G115	n	99.78125
+cell	A116	s	pricedisc_edge
+cell	B116	s	Wf_PriceDisc
+cell	C116	d	45338.0
+cell	D116	d	45352.0
+cell	E116	n	0.0
+cell	F116	n	0.0
+cell	G116	e	#NUM!
+cell	A117	s	pricedisc_text
+cell	B117	s	Wf_PriceDisc
+cell	C117	d	45338.0
+cell	D117	d	45352.0
+cell	E117	s	x
+cell	F117	n	100.0
+cell	G117	e	#VALUE!
+cell	A118	s	pricemat
+cell	B118	s	Wf_PriceMat
+cell	C118	d	45337.0
+cell	D118	d	45395.0
+cell	E118	d	45241.0
+cell	F118	n	0.061
+cell	G118	n	0.061
+cell	H118	n	99.98449887555694
+cell	A119	s	pricemat_edge
+cell	B119	s	Wf_PriceMat
+cell	C119	d	45337.0
+cell	D119	d	45395.0
+cell	E119	d	45241.0
+cell	F119	n	0.0
+cell	G119	n	0.0
+cell	H119	n	100.0
+cell	A120	s	pricemat_text
+cell	B120	s	Wf_PriceMat
+cell	C120	d	45337.0
+cell	D120	d	45395.0
+cell	E120	d	45241.0
+cell	F120	s	x
+cell	G120	n	0.061
+cell	H120	e	#VALUE!
+cell	A121	s	pv
+cell	B121	s	Wf_Pv
+cell	C121	n	0.004
+cell	D121	n	360.0
+cell	E121	n	-1000.0
+cell	F121	n	190597.68130781254
+cell	A122	s	pv_edge
+cell	B122	s	Wf_Pv
+cell	C122	n	0.0
+cell	D122	n	0.0
+cell	E122	n	0.0
+cell	F122	n	0.0
+cell	A123	s	pv_text
+cell	B123	s	Wf_Pv
+cell	C123	s	x
+cell	D123	n	360.0
+cell	E123	n	-1000.0
+cell	F123	e	#VALUE!
+cell	A124	s	rate
+cell	B124	s	Wf_Rate
+cell	C124	n	360.0
+cell	D124	n	-1000.0
+cell	E124	n	200000.0
+cell	F124	n	0.003655927952362746
+cell	A125	s	rate_edge
+cell	B125	s	Wf_Rate
+cell	C125	n	0.0
+cell	D125	n	0.0
+cell	E125	n	0.0
+cell	F125	e	#NUM!
+cell	A126	s	rate_text
+cell	B126	s	Wf_Rate
+cell	C126	s	x
+cell	D126	n	-1000.0
+cell	E126	n	200000.0
+cell	F126	e	#VALUE!
+cell	A127	s	received
+cell	B127	s	Wf_Received
+cell	C127	d	45337.0
+cell	D127	d	45427.0
+cell	E127	n	1000000.0
+cell	F127	n	0.0575
+cell	G127	n	1014584.6544071021
+cell	A128	s	received_edge
+cell	B128	s	Wf_Received
+cell	C128	d	45337.0
+cell	D128	d	45427.0
+cell	E128	n	0.0
+cell	F128	n	0.0
+cell	G128	e	#NUM!
+cell	A129	s	received_text
+cell	B129	s	Wf_Received
+cell	C129	d	45337.0
+cell	D129	d	45427.0
+cell	E129	s	x
+cell	F129	n	0.0575
+cell	G129	e	#VALUE!
+cell	A130	s	rri
+cell	B130	s	Wf_Rri
+cell	C130	n	10.0
+cell	D130	n	100.0
+cell	E130	n	200.0
+cell	F130	n	0.07177346253629313
+cell	A131	s	rri_edge
+cell	B131	s	Wf_Rri
+cell	C131	n	0.0
+cell	D131	n	0.0
+cell	E131	n	0.0
+cell	F131	e	#NUM!
+cell	A132	s	rri_text
+cell	B132	s	Wf_Rri
+cell	C132	s	x
+cell	D132	n	100.0
+cell	E132	n	200.0
+cell	F132	e	#VALUE!
+cell	A133	s	sln
+cell	B133	s	Wf_Sln
+cell	C133	n	10000.0
+cell	D133	n	1000.0
+cell	E133	n	5.0
+cell	F133	n	1800.0
+cell	A134	s	sln_edge
+cell	B134	s	Wf_Sln
+cell	C134	n	0.0
+cell	D134	n	0.0
+cell	E134	n	0.0
+cell	F134	e	#DIV/0!
+cell	A135	s	sln_text
+cell	B135	s	Wf_Sln
+cell	C135	s	x
+cell	D135	n	1000.0
+cell	E135	n	5.0
+cell	F135	e	#VALUE!
+cell	A136	s	syd
+cell	B136	s	Wf_Syd
+cell	C136	n	10000.0
+cell	D136	n	1000.0
+cell	E136	n	5.0
+cell	F136	n	1.0
+cell	G136	n	3000.0
+cell	A137	s	syd_edge
+cell	B137	s	Wf_Syd
+cell	C137	n	0.0
+cell	D137	n	0.0
+cell	E137	n	0.0
+cell	F137	n	0.0
+cell	G137	e	#NUM!
+cell	A138	s	syd_text
+cell	B138	s	Wf_Syd
+cell	C138	s	x
+cell	D138	n	1000.0
+cell	E138	n	5.0
+cell	F138	n	1.0
+cell	G138	e	#VALUE!
+cell	A139	s	tbilleq
+cell	B139	s	Wf_TBillEq
+cell	C139	d	45382.0
+cell	D139	d	45444.0
+cell	E139	n	0.0914
+cell	F139	n	0.09415149356594302
+cell	A140	s	tbilleq_edge
+cell	B140	s	Wf_TBillEq
+cell	C140	d	45382.0
+cell	D140	d	45444.0
+cell	E140	n	0.0
+cell	F140	e	#NUM!
+cell	A141	s	tbilleq_text
+cell	B141	s	Wf_TBillEq
+cell	C141	d	45382.0
+cell	D141	d	45444.0
+cell	E141	s	x
+cell	F141	e	#VALUE!
+cell	A142	s	tbillprice
+cell	B142	s	Wf_TBillPrice
+cell	C142	d	45382.0
+cell	D142	d	45444.0
+cell	E142	n	0.09
+cell	F142	n	98.45
+cell	A143	s	tbillprice_edge
+cell	B143	s	Wf_TBillPrice
+cell	C143	d	45382.0
+cell	D143	d	45444.0
+cell	E143	n	0.0
+cell	F143	e	#NUM!
+cell	A144	s	tbillprice_text
+cell	B144	s	Wf_TBillPrice
+cell	C144	d	45382.0
+cell	D144	d	45444.0
+cell	E144	s	x
+cell	F144	e	#VALUE!
+cell	A145	s	tbillyield
+cell	B145	s	Wf_TBillYield
+cell	C145	d	45382.0
+cell	D145	d	45444.0
+cell	E145	n	98.45
+cell	F145	n	0.09141696292534264
+cell	A146	s	tbillyield_edge
+cell	B146	s	Wf_TBillYield
+cell	C146	d	45382.0
+cell	D146	d	45444.0
+cell	E146	n	0.0
+cell	F146	e	#NUM!
+cell	A147	s	tbillyield_text
+cell	B147	s	Wf_TBillYield
+cell	C147	d	45382.0
+cell	D147	d	45444.0
+cell	E147	s	x
+cell	F147	e	#VALUE!
+cell	A148	s	vdb
+cell	B148	s	Wf_Vdb
+cell	C148	n	10000.0
+cell	D148	n	1000.0
+cell	E148	n	5.0
+cell	F148	n	0.0
+cell	G148	n	1.0
+cell	H148	n	4000.0
+cell	A149	s	vdb_edge
+cell	B149	s	Wf_Vdb
+cell	C149	n	0.0
+cell	D149	n	0.0
+cell	E149	n	0.0
+cell	F149	n	0.0
+cell	G149	n	0.0
+cell	H149	e	#DIV/0!
+cell	A150	s	vdb_text
+cell	B150	s	Wf_Vdb
+cell	C150	s	x
+cell	D150	n	1000.0
+cell	E150	n	5.0
+cell	F150	n	0.0
+cell	G150	n	1.0
+cell	H150	e	#VALUE!
+cell	A151	s	xirr
+cell	B151	s	Wf_Xirr
+cell	C151	s	range T7:T11
+cell	D151	s	range U7:U11
+cell	E151	n	0.506820684671402
+cell	A152	s	xnpv
+cell	B152	s	Wf_Xnpv
+cell	C152	n	0.1
+cell	D152	s	range T7:T11
+cell	E152	s	range U7:U11
+cell	F152	n	291.57478364092765
+cell	A153	s	xnpv_edge
+cell	B153	s	Wf_Xnpv
+cell	C153	n	0.0
+cell	D153	s	range T7:T11
+cell	E153	s	range U7:U11
+cell	F153	e	#NUM!
+cell	A154	s	xnpv_text
+cell	B154	s	Wf_Xnpv
+cell	C154	s	x
+cell	D154	s	range T7:T11
+cell	E154	s	range U7:U11
+cell	F154	e	#VALUE!
+cell	A155	s	yielddisc
+cell	B155	s	Wf_YieldDisc
+cell	C155	d	45338.0
+cell	D155	d	45352.0
+cell	E155	n	99.795
+cell	F155	n	100.0
+cell	G155	n	0.04930106718773444
+cell	A156	s	yielddisc_edge
+cell	B156	s	Wf_YieldDisc
+cell	C156	d	45338.0
+cell	D156	d	45352.0
+cell	E156	n	0.0
+cell	F156	n	0.0
+cell	G156	e	#NUM!
+cell	A157	s	yielddisc_text
+cell	B157	s	Wf_YieldDisc
+cell	C157	d	45338.0
+cell	D157	d	45352.0
+cell	E157	s	x
+cell	F157	n	100.0
+cell	G157	e	#VALUE!
+cell	A158	s	yieldmat
+cell	B158	s	Wf_YieldMat
+cell	C158	d	45366.0
+cell	D158	d	45599.0
+cell	E158	d	45238.0
+cell	F158	n	0.0625
+cell	G158	n	100.0123
+cell	H158	n	0.06095433369153867
+cell	A159	s	yieldmat_edge
+cell	B159	s	Wf_YieldMat
+cell	C159	d	45366.0
+cell	D159	d	45599.0
+cell	E159	d	45238.0
+cell	F159	n	0.0
+cell	G159	n	0.0
+cell	H159	e	#NUM!
+cell	A160	s	yieldmat_text
+cell	B160	s	Wf_YieldMat
+cell	C160	d	45366.0
+cell	D160	d	45599.0
+cell	E160	d	45238.0
+cell	F160	s	x
+cell	G160	n	100.0123
+cell	H160	e	#VALUE!
+case	accrint	I2	Wf_AccrInt(C2,D2,E2,F2,G2,H2)	n	12.5
+case	accrint_edge	I3	Wf_AccrInt(C3,D3,E3,F3,G3,H3)	e	#NUM!
+case	accrint_text	I4	Wf_AccrInt(C4,D4,E4,F4,G4,H4)	e	#VALUE!
+case	accrintm	G5	Wf_AccrIntM(C5,D5,E5,F5)	n	25.0
+case	accrintm_edge	G6	Wf_AccrIntM(C6,D6,E6,F6)	e	#NUM!
+case	accrintm_text	G7	Wf_AccrIntM(C7,D7,E7,F7)	e	#VALUE!
+case	amordegrc	I8	Wf_AmorDegrc(C8,D8,E8,F8,G8,H8)	n	563.0
+case	amordegrc_edge	I9	Wf_AmorDegrc(C9,D9,E9,F9,G9,H9)	e	#NUM!
+case	amordegrc_text	I10	Wf_AmorDegrc(C10,D10,E10,F10,G10,H10)	e	#VALUE!
+case	amorlinc	I11	Wf_AmorLinc(C11,D11,E11,F11,G11,H11)	n	360.0
+case	amorlinc_edge	I12	Wf_AmorLinc(C12,D12,E12,F12,G12,H12)	e	#NUM!
+case	amorlinc_text	I13	Wf_AmorLinc(C13,D13,E13,F13,G13,H13)	e	#VALUE!
+case	coupdaybs	F14	Wf_CoupDayBs(C14,D14,E14)	n	70.0
+case	coupdaybs_edge	F15	Wf_CoupDayBs(C15,D15,E15)	e	#NUM!
+case	coupdaybs_text	F16	Wf_CoupDayBs(C16,D16,E16)	e	#VALUE!
+case	coupdays	F17	Wf_CoupDays(C17,D17,E17)	n	180.0
+case	coupdays_edge	F18	Wf_CoupDays(C18,D18,E18)	e	#NUM!
+case	coupdays_text	F19	Wf_CoupDays(C19,D19,E19)	e	#VALUE!
+case	coupdaysnc	F20	Wf_CoupDaysNc(C20,D20,E20)	n	110.0
+case	coupdaysnc_edge	F21	Wf_CoupDaysNc(C21,D21,E21)	e	#NUM!
+case	coupdaysnc_text	F22	Wf_CoupDaysNc(C22,D22,E22)	e	#VALUE!
+case	coupncd	F23	Wf_CoupNcd(C23,D23,E23)	n	45427.0
+case	coupncd_edge	F24	Wf_CoupNcd(C24,D24,E24)	e	#NUM!
+case	coupncd_text	F25	Wf_CoupNcd(C25,D25,E25)	e	#VALUE!
+case	coupnum	F26	Wf_CoupNum(C26,D26,E26)	n	14.0
+case	coupnum_edge	F27	Wf_CoupNum(C27,D27,E27)	e	#NUM!
+case	coupnum_text	F28	Wf_CoupNum(C28,D28,E28)	e	#VALUE!
+case	couppcd	F29	Wf_CoupPcd(C29,D29,E29)	n	45245.0
+case	couppcd_edge	F30	Wf_CoupPcd(C30,D30,E30)	e	#NUM!
+case	couppcd_text	F31	Wf_CoupPcd(C31,D31,E31)	e	#VALUE!
+case	cumipmt	I32	Wf_CumIPmt(C32,D32,E32,F32,G32,H32)	n	-9533.291099227343
+case	cumipmt_edge	I33	Wf_CumIPmt(C33,D33,E33,F33,G33,H33)	e	#NUM!
+case	cumipmt_text	I34	Wf_CumIPmt(C34,D34,E34,F34,G34,H34)	e	#VALUE!
+case	cumprinc	I35	Wf_CumPrinc(C35,D35,E35,F35,G35,H35)	n	-3058.677404964691
+case	cumprinc_edge	I36	Wf_CumPrinc(C36,D36,E36,F36,G36,H36)	e	#NUM!
+case	cumprinc_text	I37	Wf_CumPrinc(C37,D37,E37,F37,G37,H37)	e	#VALUE!
+case	db	G38	Wf_Db(C38,D38,E38,F38)	n	3690.0
+case	db_edge	G39	Wf_Db(C39,D39,E39,F39)	e	#NUM!
+case	db_text	G40	Wf_Db(C40,D40,E40,F40)	e	#VALUE!
+case	ddb	G41	Wf_Ddb(C41,D41,E41,F41)	n	4000.0
+case	ddb_edge	G42	Wf_Ddb(C42,D42,E42,F42)	e	#NUM!
+case	ddb_text	G43	Wf_Ddb(C43,D43,E43,F43)	e	#VALUE!
+case	disc	G44	Wf_Disc(C44,D44,E44,F44)	n	0.05207142857142884
+case	disc_edge	G45	Wf_Disc(C45,D45,E45,F45)	e	#NUM!
+case	disc_text	G46	Wf_Disc(C46,D46,E46,F46)	e	#VALUE!
+case	dollarde	E47	Wf_DollarDe(C47,D47)	n	1.125
+case	dollarde_edge	E48	Wf_DollarDe(C48,D48)	e	#DIV/0!
+case	dollarde_text	E49	Wf_DollarDe(C49,D49)	e	#VALUE!
+case	dollarfr	E50	Wf_DollarFr(C50,D50)	n	1.02
+case	dollarfr_edge	E51	Wf_DollarFr(C51,D51)	e	#DIV/0!
+case	dollarfr_text	E52	Wf_DollarFr(C52,D52)	e	#VALUE!
+case	duration	H53	Wf_Duration(C53,D53,E53,F53,G53)	n	5.993774955545186
+case	duration_edge	H54	Wf_Duration(C54,D54,E54,F54,G54)	e	#NUM!
+case	duration_text	H55	Wf_Duration(C55,D55,E55,F55,G55)	e	#VALUE!
+case	effect	E56	Wf_Effect(C56,D56)	n	0.05116189788173342
+case	effect_edge	E57	Wf_Effect(C57,D57)	e	#NUM!
+case	effect_text	E58	Wf_Effect(C58,D58)	e	#VALUE!
+case	fv	F59	Wf_Fv(C59,D59,E59)	n	15363.195901040206
+case	fv_edge	F60	Wf_Fv(C60,D60,E60)	n	0.0
+case	fv_text	F61	Wf_Fv(C61,D61,E61)	e	#VALUE!
+case	fvschedule	E62	Wf_FVSchedule(C62,T2:T6)	n	72000.0
+case	fvschedule_edge	E63	Wf_FVSchedule(C63,W2:W6)	e	#VALUE!
+case	fvschedule_text	E64	Wf_FVSchedule(C64,T2:T6)	e	#VALUE!
+case	intrate	G65	Wf_IntRate(C65,D65,E65,F65)	n	0.05768
+case	intrate_edge	G66	Wf_IntRate(C66,D66,E66,F66)	e	#NUM!
+case	intrate_text	G67	Wf_IntRate(C67,D67,E67,F67)	e	#VALUE!
+case	ipmt	G68	Wf_Ipmt(C68,D68,E68,F68)	n	-800.0
+case	ipmt_edge	G69	Wf_Ipmt(C69,D69,E69,F69)	e	#NUM!
+case	ipmt_text	G70	Wf_Ipmt(C70,D70,E70,F70)	e	#VALUE!
+case	irr	D71	Wf_Irr(U2:U6)	e	#NUM!
+case	irr_edge	D72	Wf_Irr(W2:W6)	e	#NUM!
+case	ispmt	G73	Wf_Ispmt(C73,D73,E73,F73)	n	-797.7777777777778
+case	ispmt_edge	G74	Wf_Ispmt(C74,D74,E74,F74)	e	#DIV/0!
+case	ispmt_text	G75	Wf_Ispmt(C75,D75,E75,F75)	e	#VALUE!
+case	mduration	H76	Wf_MDuration(C76,D76,E76,F76,G76)	n	5.735669813918839
+case	mduration_edge	H77	Wf_MDuration(C77,D77,E77,F77,G77)	e	#NUM!
+case	mduration_text	H78	Wf_MDuration(C78,D78,E78,F78,G78)	e	#VALUE!
+case	mirr	F79	Wf_MIrr(T7:T11,D79,E79)	n	0.1390332647327417
+case	mirr_edge	F80	Wf_MIrr(T7:T11,D80,E80)	n	0.08775730593727715
+case	mirr_text	F81	Wf_MIrr(T7:T11,D81,E81)	e	#VALUE!
+case	nominal	E82	Wf_Nominal(C82,D82)	n	0.04888948540378024
+case	nominal_edge	E83	Wf_Nominal(C83,D83)	e	#NUM!
+case	nominal_text	E84	Wf_Nominal(C84,D84)	e	#VALUE!
+case	nper	F85	Wf_NPer(C85,D85,E85)	n	127.96164881786277
+case	nper_edge	F86	Wf_NPer(C86,D86,E86)	e	#DIV/0!
+case	nper_text	F87	Wf_NPer(C87,D87,E87)	e	#VALUE!
+case	npv	G88	Wf_Npv(C88,D88,E88,F88)	n	11.269722013523655
+case	npv_edge	G89	Wf_Npv(C89,D89,E89,F89)	n	0.0
+case	npv_text	G90	Wf_Npv(C90,D90,E90,F90)	e	#VALUE!
+case	oddfprice	K91	Wf_OddFPrice(C91,D91,E91,F91,G91,H91,I91,J91)	n	112.83721205485271
+case	oddfprice_edge	K92	Wf_OddFPrice(C92,D92,E92,F92,G92,H92,I92,J92)	e	#NUM!
+case	oddfprice_text	K93	Wf_OddFPrice(C93,D93,E93,F93,G93,H93,I93,J93)	e	#VALUE!
+case	oddfyield	K94	Wf_OddFYield(C94,D94,E94,F94,G94,H94,I94,J94)	n	0.07843001690058438
+case	oddfyield_edge	K95	Wf_OddFYield(C95,D95,E95,F95,G95,H95,I95,J95)	e	#NUM!
+case	oddfyield_text	K96	Wf_OddFYield(C96,D96,E96,F96,G96,H96,I96,J96)	e	#VALUE!
+case	oddlprice	J97	Wf_OddLPrice(C97,D97,E97,F97,G97,H97,I97)	n	99.87828601472134
+case	oddlprice_edge	J98	Wf_OddLPrice(C98,D98,E98,F98,G98,H98,I98)	e	#NUM!
+case	oddlprice_text	J99	Wf_OddLPrice(C99,D99,E99,F99,G99,H99,I99)	e	#VALUE!
+case	oddlyield	J100	Wf_OddLYield(C100,D100,E100,F100,G100,H100,I100)	n	0.04519223562916916
+case	oddlyield_edge	J101	Wf_OddLYield(C101,D101,E101,F101,G101,H101,I101)	e	#NUM!
+case	oddlyield_text	J102	Wf_OddLYield(C102,D102,E102,F102,G102,H102,I102)	e	#VALUE!
+case	pduration	F103	Wf_PDuration(C103,D103,E103)	n	14.206699082890445
+case	pduration_edge	F104	Wf_PDuration(C104,D104,E104)	e	#NUM!
+case	pduration_text	F105	Wf_PDuration(C105,D105,E105)	e	#VALUE!
+case	pmt	F106	Wf_Pmt(C106,D106,E106)	n	-1049.3307086826694
+case	pmt_edge	F107	Wf_Pmt(C107,D107,E107)	e	#NUM!
+case	pmt_text	F108	Wf_Pmt(C108,D108,E108)	e	#VALUE!
+case	ppmt	G109	Wf_Ppmt(C109,D109,E109,F109)	n	-249.3307086826693
+case	ppmt_edge	G110	Wf_Ppmt(C110,D110,E110,F110)	e	#NUM!
+case	ppmt_text	G111	Wf_Ppmt(C111,D111,E111,F111)	e	#VALUE!
+case	price	I112	Wf_Price(C112,D112,E112,F112,G112,H112)	n	95.94263693828222
+case	price_edge	I113	Wf_Price(C113,D113,E113,F113,G113,H113)	e	#NUM!
+case	price_text	I114	Wf_Price(C114,D114,E114,F114,G114,H114)	e	#VALUE!
+case	pricedisc	G115	Wf_PriceDisc(C115,D115,E115,F115)	n	99.78125
+case	pricedisc_edge	G116	Wf_PriceDisc(C116,D116,E116,F116)	e	#NUM!
+case	pricedisc_text	G117	Wf_PriceDisc(C117,D117,E117,F117)	e	#VALUE!
+case	pricemat	H118	Wf_PriceMat(C118,D118,E118,F118,G118)	n	99.98449887555694
+case	pricemat_edge	H119	Wf_PriceMat(C119,D119,E119,F119,G119)	n	100.0
+case	pricemat_text	H120	Wf_PriceMat(C120,D120,E120,F120,G120)	e	#VALUE!
+case	pv	F121	Wf_Pv(C121,D121,E121)	n	190597.68130781254
+case	pv_edge	F122	Wf_Pv(C122,D122,E122)	n	0.0
+case	pv_text	F123	Wf_Pv(C123,D123,E123)	e	#VALUE!
+case	rate	F124	Wf_Rate(C124,D124,E124)	n	0.003655927952362746
+case	rate_edge	F125	Wf_Rate(C125,D125,E125)	e	#NUM!
+case	rate_text	F126	Wf_Rate(C126,D126,E126)	e	#VALUE!
+case	received	G127	Wf_Received(C127,D127,E127,F127)	n	1014584.6544071021
+case	received_edge	G128	Wf_Received(C128,D128,E128,F128)	e	#NUM!
+case	received_text	G129	Wf_Received(C129,D129,E129,F129)	e	#VALUE!
+case	rri	F130	Wf_Rri(C130,D130,E130)	n	0.07177346253629313
+case	rri_edge	F131	Wf_Rri(C131,D131,E131)	e	#NUM!
+case	rri_text	F132	Wf_Rri(C132,D132,E132)	e	#VALUE!
+case	sln	F133	Wf_Sln(C133,D133,E133)	n	1800.0
+case	sln_edge	F134	Wf_Sln(C134,D134,E134)	e	#DIV/0!
+case	sln_text	F135	Wf_Sln(C135,D135,E135)	e	#VALUE!
+case	syd	G136	Wf_Syd(C136,D136,E136,F136)	n	3000.0
+case	syd_edge	G137	Wf_Syd(C137,D137,E137,F137)	e	#NUM!
+case	syd_text	G138	Wf_Syd(C138,D138,E138,F138)	e	#VALUE!
+case	tbilleq	F139	Wf_TBillEq(C139,D139,E139)	n	0.09415149356594302
+case	tbilleq_edge	F140	Wf_TBillEq(C140,D140,E140)	e	#NUM!
+case	tbilleq_text	F141	Wf_TBillEq(C141,D141,E141)	e	#VALUE!
+case	tbillprice	F142	Wf_TBillPrice(C142,D142,E142)	n	98.45
+case	tbillprice_edge	F143	Wf_TBillPrice(C143,D143,E143)	e	#NUM!
+case	tbillprice_text	F144	Wf_TBillPrice(C144,D144,E144)	e	#VALUE!
+case	tbillyield	F145	Wf_TBillYield(C145,D145,E145)	n	0.09141696292534264
+case	tbillyield_edge	F146	Wf_TBillYield(C146,D146,E146)	e	#NUM!
+case	tbillyield_text	F147	Wf_TBillYield(C147,D147,E147)	e	#VALUE!
+case	vdb	H148	Wf_Vdb(C148,D148,E148,F148,G148)	n	4000.0
+case	vdb_edge	H149	Wf_Vdb(C149,D149,E149,F149,G149)	e	#DIV/0!
+case	vdb_text	H150	Wf_Vdb(C150,D150,E150,F150,G150)	e	#VALUE!
+case	xirr	E151	Wf_Xirr(T7:T11,U7:U11)	n	0.506820684671402
+case	xnpv	F152	Wf_Xnpv(C152,T7:T11,U7:U11)	n	291.57478364092765
+case	xnpv_edge	F153	Wf_Xnpv(C153,T7:T11,U7:U11)	e	#NUM!
+case	xnpv_text	F154	Wf_Xnpv(C154,T7:T11,U7:U11)	e	#VALUE!
+case	yielddisc	G155	Wf_YieldDisc(C155,D155,E155,F155)	n	0.04930106718773444
+case	yielddisc_edge	G156	Wf_YieldDisc(C156,D156,E156,F156)	e	#NUM!
+case	yielddisc_text	G157	Wf_YieldDisc(C157,D157,E157,F157)	e	#VALUE!
+case	yieldmat	H158	Wf_YieldMat(C158,D158,E158,F158,G158)	n	0.06095433369153867
+case	yieldmat_edge	H159	Wf_YieldMat(C159,D159,E159,F159,G159)	e	#NUM!
+case	yieldmat_text	H160	Wf_YieldMat(C160,D160,E160,F160,G160)	e	#VALUE!

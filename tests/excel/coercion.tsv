@@ -1,0 +1,1019 @@
+# Excel's saved results for the coercion VBA test workbook. Generated; don't edit.
+sheet	coercion	203	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	cstr_int
+cell	B2	s	CoerceCStr
+cell	C2	n	1.0
+cell	D2	s	1
+cell	A3	s	cstr_neg_frac
+cell	B3	s	CoerceCStr
+cell	C3	n	-0.5
+cell	D3	s	-0.5
+cell	A4	s	cstr_tenth
+cell	B4	s	CoerceCStr
+cell	C4	n	0.1
+cell	D4	s	0.1
+cell	A5	s	cstr_sum_float
+cell	B5	s	CoerceCStr
+cell	C5	n	0.30000000000000004
+cell	D5	s	0.3
+cell	A6	s	cstr_big
+cell	B6	s	CoerceCStr
+cell	C6	n	1e300
+cell	D6	s	1E+300
+cell	A7	s	cstr_15digits
+cell	B7	s	CoerceCStr
+cell	C7	n	123456789012345.0
+cell	D7	s	123456789012345
+cell	A8	s	cstr_16digits
+cell	B8	s	CoerceCStr
+cell	C8	n	1234567890123450.0
+cell	D8	s	1.23456789012345E+15
+cell	A9	s	cstr_1e15
+cell	B9	s	CoerceCStr
+cell	C9	n	1000000000000000.0
+cell	D9	s	1E+15
+cell	A10	s	cstr_tiny
+cell	B10	s	CoerceCStr
+cell	C10	n	1e-5
+cell	D10	s	0.00001
+cell	A11	s	cstr_tinier
+cell	B11	s	CoerceCStr
+cell	C11	n	1e-15
+cell	D11	s	0.000000000000001
+cell	A12	s	cstr_true
+cell	B12	s	CoerceCStr
+cell	C12	b	TRUE
+cell	D12	s	True
+cell	A13	s	cstr_false
+cell	B13	s	CoerceCStr
+cell	C13	b	FALSE
+cell	D13	s	False
+cell	A14	s	cstr_empty
+cell	B14	s	CoerceCStr
+cell	D14	s	
+cell	A15	s	cstr_na
+cell	B15	s	CoerceCStr
+cell	C15	e	#N/A
+cell	D15	s	Error 2042
+cell	A16	s	cstr_div0
+cell	B16	s	CoerceCStr
+cell	C16	e	#DIV/0!
+cell	D16	s	Error 2007
+cell	A17	s	cstr_text
+cell	B17	s	CoerceCStr
+cell	C17	s	abc
+cell	D17	s	abc
+cell	A18	s	cdbl_text_num
+cell	B18	s	CoerceCDbl
+cell	C18	s	12
+cell	D18	n	12.0
+cell	A19	s	cdbl_text_spaces
+cell	B19	s	CoerceCDbl
+cell	C19	s	 12 
+cell	D19	n	12.0
+cell	A20	s	cdbl_text_frac
+cell	B20	s	CoerceCDbl
+cell	C20	s	1.5
+cell	D20	n	1.5
+cell	A21	s	cdbl_text_exp
+cell	B21	s	CoerceCDbl
+cell	C21	s	1e3
+cell	D21	n	1000.0
+cell	A22	s	cdbl_text_hex
+cell	B22	s	CoerceCDbl
+cell	C22	s	&H10
+cell	D22	n	16.0
+cell	A23	s	cdbl_text_neg
+cell	B23	s	CoerceCDbl
+cell	C23	s	-7
+cell	D23	n	-7.0
+cell	A24	s	cdbl_text_paren
+cell	B24	s	CoerceCDbl
+cell	C24	s	(5)
+cell	D24	n	-5.0
+cell	A25	s	cdbl_text_trailing
+cell	B25	s	CoerceCDbl
+cell	C25	s	12abc
+cell	D25	e	#VALUE!
+cell	A26	s	cdbl_text_abc
+cell	B26	s	CoerceCDbl
+cell	C26	s	abc
+cell	D26	e	#VALUE!
+cell	A27	s	cdbl_text_blank
+cell	B27	s	CoerceCDbl
+cell	C27	s	
+cell	D27	e	#VALUE!
+cell	A28	s	cdbl_text_spaces_only
+cell	B28	s	CoerceCDbl
+cell	C28	s	   
+cell	D28	e	#VALUE!
+cell	A29	s	cdbl_true
+cell	B29	s	CoerceCDbl
+cell	C29	b	TRUE
+cell	D29	n	-1.0
+cell	A30	s	cdbl_false
+cell	B30	s	CoerceCDbl
+cell	C30	b	FALSE
+cell	D30	n	0.0
+cell	A31	s	cdbl_empty
+cell	B31	s	CoerceCDbl
+cell	D31	n	0.0
+cell	A32	s	cdbl_na
+cell	B32	s	CoerceCDbl
+cell	C32	e	#N/A
+cell	D32	n	2042.0
+cell	A33	s	cdbl_date
+cell	B33	s	CoerceCDbl
+cell	C33	d	45306.0
+cell	D33	n	45306.0
+cell	A34	s	cdbl_date_1900
+cell	B34	s	CoerceCDbl
+cell	C34	d	1.0
+cell	D34	n	1.0
+cell	A35	s	cdbl_date_feb28
+cell	B35	s	CoerceCDbl
+cell	C35	d	59.0
+cell	D35	n	59.0
+cell	A36	s	clng_half
+cell	B36	s	CoerceCLng
+cell	C36	n	0.5
+cell	D36	n	0.0
+cell	A37	s	clng_one_half
+cell	B37	s	CoerceCLng
+cell	C37	n	1.5
+cell	D37	n	2.0
+cell	A38	s	clng_two_half
+cell	B38	s	CoerceCLng
+cell	C38	n	2.5
+cell	D38	n	2.0
+cell	A39	s	clng_neg_two_half
+cell	B39	s	CoerceCLng
+cell	C39	n	-2.5
+cell	D39	n	-2.0
+cell	A40	s	clng_max
+cell	B40	s	CoerceCLng
+cell	C40	n	2147483647.0
+cell	D40	n	2147483647.0
+cell	A41	s	clng_max_half
+cell	B41	s	CoerceCLng
+cell	C41	n	2147483647.5
+cell	D41	e	#VALUE!
+cell	A42	s	clng_max_plus
+cell	B42	s	CoerceCLng
+cell	C42	n	2147483648.0
+cell	D42	e	#VALUE!
+cell	A43	s	clng_min
+cell	B43	s	CoerceCLng
+cell	C43	n	-2147483648.0
+cell	D43	n	-2147483648.0
+cell	A44	s	clng_min_half
+cell	B44	s	CoerceCLng
+cell	C44	n	-2147483648.5
+cell	D44	n	-2147483648.0
+cell	A45	s	clng_min_minus
+cell	B45	s	CoerceCLng
+cell	C45	n	-2147483649.0
+cell	D45	e	#VALUE!
+cell	A46	s	clng_text
+cell	B46	s	CoerceCLng
+cell	C46	s	12.5
+cell	D46	n	12.0
+cell	A47	s	clng_text_bad
+cell	B47	s	CoerceCLng
+cell	C47	s	x
+cell	D47	e	#VALUE!
+cell	A48	s	clng_true
+cell	B48	s	CoerceCLng
+cell	C48	b	TRUE
+cell	D48	n	-1.0
+cell	A49	s	clng_empty
+cell	B49	s	CoerceCLng
+cell	D49	n	0.0
+cell	A50	s	cint_max
+cell	B50	s	CoerceCInt
+cell	C50	n	32767.0
+cell	D50	n	32767.0
+cell	A51	s	cint_max_half
+cell	B51	s	CoerceCInt
+cell	C51	n	32767.5
+cell	D51	e	#VALUE!
+cell	A52	s	cint_max_plus
+cell	B52	s	CoerceCInt
+cell	C52	n	32768.0
+cell	D52	e	#VALUE!
+cell	A53	s	cint_min
+cell	B53	s	CoerceCInt
+cell	C53	n	-32768.0
+cell	D53	n	-32768.0
+cell	A54	s	cint_min_half
+cell	B54	s	CoerceCInt
+cell	C54	n	-32768.5
+cell	D54	n	-32768.0
+cell	A55	s	cint_min_minus
+cell	B55	s	CoerceCInt
+cell	C55	n	-32769.0
+cell	D55	e	#VALUE!
+cell	A56	s	cint_half
+cell	B56	s	CoerceCInt
+cell	C56	n	0.5
+cell	D56	n	0.0
+cell	A57	s	cint_neg_half
+cell	B57	s	CoerceCInt
+cell	C57	n	-0.5
+cell	D57	n	0.0
+cell	A58	s	cint_one_half
+cell	B58	s	CoerceCInt
+cell	C58	n	1.5
+cell	D58	n	2.0
+cell	A59	s	cint_text_half
+cell	B59	s	CoerceCInt
+cell	C59	s	2.5
+cell	D59	n	2.0
+cell	A60	s	cint_true
+cell	B60	s	CoerceCInt
+cell	C60	b	TRUE
+cell	D60	n	-1.0
+cell	A61	s	cbyte_max
+cell	B61	s	CoerceCByte
+cell	C61	n	255.0
+cell	D61	n	255.0
+cell	A62	s	cbyte_over
+cell	B62	s	CoerceCByte
+cell	C62	n	256.0
+cell	D62	e	#VALUE!
+cell	A63	s	cbyte_neg
+cell	B63	s	CoerceCByte
+cell	C63	n	-1.0
+cell	D63	e	#VALUE!
+cell	A64	s	cbyte_neg_half
+cell	B64	s	CoerceCByte
+cell	C64	n	-0.5
+cell	D64	n	0.0
+cell	A65	s	cbyte_half
+cell	B65	s	CoerceCByte
+cell	C65	n	0.5
+cell	D65	n	0.0
+cell	A66	s	csng_tenth
+cell	B66	s	CoerceCSng
+cell	C66	n	0.1
+cell	D66	n	0.10000000149011612
+cell	A67	s	csng_big
+cell	B67	s	CoerceCSng
+cell	C67	n	1e39
+cell	D67	e	#VALUE!
+cell	A68	s	csng_int
+cell	B68	s	CoerceCSng
+cell	C68	n	16777217.0
+cell	D68	n	16777216.0
+cell	A69	s	ccur_round_down
+cell	B69	s	CoerceCCur
+cell	C69	n	1.23454
+cell	D69	n	1.2345
+cell	A70	s	ccur_round_up
+cell	B70	s	CoerceCCur
+cell	C70	n	1.23456
+cell	D70	n	1.2346
+cell	A71	s	ccur_half_even
+cell	B71	s	CoerceCCur
+cell	C71	n	5e-5
+cell	D71	n	0.0001
+cell	A72	s	ccur_half_odd
+cell	B72	s	CoerceCCur
+cell	C72	n	0.00015
+cell	D72	n	0.0001
+cell	A73	s	ccur_max
+cell	B73	s	CoerceCCur
+cell	C73	n	922337203685477.0
+cell	D73	n	922337203685477.0
+cell	A74	s	ccur_over
+cell	B74	s	CoerceCCur
+cell	C74	n	1000000000000000.0
+cell	D74	e	#VALUE!
+cell	A75	s	ccur_text
+cell	B75	s	CoerceCCur
+cell	C75	s	2.5
+cell	D75	n	2.5
+cell	A76	s	cbool_zero
+cell	B76	s	CoerceCBool
+cell	C76	n	0.0
+cell	D76	b	FALSE
+cell	A77	s	cbool_one
+cell	B77	s	CoerceCBool
+cell	C77	n	1.0
+cell	D77	b	TRUE
+cell	A78	s	cbool_neg_frac
+cell	B78	s	CoerceCBool
+cell	C78	n	-0.5
+cell	D78	b	TRUE
+cell	A79	s	cbool_text_true
+cell	B79	s	CoerceCBool
+cell	C79	s	True
+cell	D79	b	TRUE
+cell	A80	s	cbool_text_false_lower
+cell	B80	s	CoerceCBool
+cell	C80	s	false
+cell	D80	b	FALSE
+cell	A81	s	cbool_text_upper
+cell	B81	s	CoerceCBool
+cell	C81	s	TRUE
+cell	D81	b	TRUE
+cell	A82	s	cbool_text_one
+cell	B82	s	CoerceCBool
+cell	C82	s	1
+cell	D82	b	TRUE
+cell	A83	s	cbool_text_zero
+cell	B83	s	CoerceCBool
+cell	C83	s	0
+cell	D83	b	FALSE
+cell	A84	s	cbool_text_yes
+cell	B84	s	CoerceCBool
+cell	C84	s	yes
+cell	D84	e	#VALUE!
+cell	A85	s	cbool_text_blank
+cell	B85	s	CoerceCBool
+cell	C85	s	
+cell	D85	e	#VALUE!
+cell	A86	s	cbool_empty
+cell	B86	s	CoerceCBool
+cell	D86	b	FALSE
+cell	A87	s	cbool_na
+cell	B87	s	CoerceCBool
+cell	C87	e	#N/A
+cell	D87	b	TRUE
+cell	A88	s	cdate_zero
+cell	B88	s	CoerceCDate
+cell	C88	n	0.0
+cell	D88	n	0.0
+cell	A89	s	cdate_one
+cell	B89	s	CoerceCDate
+cell	C89	n	1.0
+cell	D89	n	1.0
+cell	A90	s	cdate_neg
+cell	B90	s	CoerceCDate
+cell	C90	n	-1.0
+cell	D90	n	-1.0
+cell	A91	s	cdate_60
+cell	B91	s	CoerceCDate
+cell	C91	n	60.0
+cell	D91	n	60.0
+cell	A92	s	cdate_frac
+cell	B92	s	CoerceCDate
+cell	C92	n	1.75
+cell	D92	n	1.75
+cell	A93	s	cdate_max
+cell	B93	s	CoerceCDate
+cell	C93	n	2958465.0
+cell	D93	n	2958465.0
+cell	A94	s	cdate_over
+cell	B94	s	CoerceCDate
+cell	C94	n	2958466.0
+cell	D94	e	#VALUE!
+cell	A95	s	cdate_iso
+cell	B95	s	CoerceCDate
+cell	C95	s	2024-01-15
+cell	D95	n	45306.0
+cell	A96	s	cdate_iso_time
+cell	B96	s	CoerceCDate
+cell	C96	s	2024-01-15 12:30
+cell	D96	n	45306.520833333336
+cell	A97	s	cdate_time
+cell	B97	s	CoerceCDate
+cell	C97	s	12:00
+cell	D97	n	0.5
+cell	A98	s	cdate_text_bad
+cell	B98	s	CoerceCDate
+cell	C98	s	abc
+cell	D98	e	#VALUE!
+cell	A99	s	cdate_text_num
+cell	B99	s	CoerceCDate
+cell	C99	s	45306
+cell	D99	n	45306.0
+cell	A100	s	cdate_true
+cell	B100	s	CoerceCDate
+cell	C100	b	TRUE
+cell	D100	n	-1.0
+cell	A101	s	cdate_empty
+cell	B101	s	CoerceCDate
+cell	D101	n	0.0
+cell	A102	s	val_trailing
+cell	B102	s	CoerceVal
+cell	C102	s	12abc
+cell	D102	n	12.0
+cell	A103	s	val_spaces
+cell	B103	s	CoerceVal
+cell	C103	s	  1 2 3
+cell	D103	n	123.0
+cell	A104	s	val_hex
+cell	B104	s	CoerceVal
+cell	C104	s	&H10
+cell	D104	n	16.0
+cell	A105	s	val_hex_ffff
+cell	B105	s	CoerceVal
+cell	C105	s	&HFFFF
+cell	D105	n	-1.0
+cell	A106	s	val_oct
+cell	B106	s	CoerceVal
+cell	C106	s	&O17
+cell	D106	n	15.0
+cell	A107	s	val_exp
+cell	B107	s	CoerceVal
+cell	C107	s	1e3
+cell	D107	n	1000.0
+cell	A108	s	val_d_exp
+cell	B108	s	CoerceVal
+cell	C108	s	1d2
+cell	D108	n	100.0
+cell	A109	s	val_abc
+cell	B109	s	CoerceVal
+cell	C109	s	abc
+cell	D109	n	0.0
+cell	A110	s	val_blank
+cell	B110	s	CoerceVal
+cell	C110	s	
+cell	D110	n	0.0
+cell	A111	s	val_neg
+cell	B111	s	CoerceVal
+cell	C111	s	-1.5
+cell	D111	n	-1.5
+cell	A112	s	val_comma
+cell	B112	s	CoerceVal
+cell	C112	s	1,5
+cell	D112	n	1.0
+cell	A113	s	val_leading_dot
+cell	B113	s	CoerceVal
+cell	C113	s	.5
+cell	D113	n	0.5
+cell	A114	s	val_two_dots
+cell	B114	s	CoerceVal
+cell	C114	s	1.2.3
+cell	D114	n	1.2
+cell	A115	s	val_number
+cell	B115	s	CoerceVal
+cell	C115	n	0.5
+cell	D115	n	0.5
+cell	A116	s	val_true
+cell	B116	s	CoerceVal
+cell	C116	b	TRUE
+cell	D116	n	0.0
+cell	A117	s	val_empty
+cell	B117	s	CoerceVal
+cell	D117	n	0.0
+cell	A118	s	val_na
+cell	B118	s	CoerceVal
+cell	C118	e	#N/A
+cell	D118	e	#VALUE!
+cell	A119	s	str_pos
+cell	B119	s	CoerceStr
+cell	C119	n	5.0
+cell	D119	s	[ 5]
+cell	A120	s	str_neg
+cell	B120	s	CoerceStr
+cell	C120	n	-5.0
+cell	D120	s	[-5]
+cell	A121	s	str_half
+cell	B121	s	CoerceStr
+cell	C121	n	0.5
+cell	D121	s	[ .5]
+cell	A122	s	str_neg_half
+cell	B122	s	CoerceStr
+cell	C122	n	-0.5
+cell	D122	s	[-.5]
+cell	A123	s	str_zero
+cell	B123	s	CoerceStr
+cell	C123	n	0.0
+cell	D123	s	[ 0]
+cell	A124	s	str_text_num
+cell	B124	s	CoerceStr
+cell	C124	s	12
+cell	D124	s	[ 12]
+cell	A125	s	str_true
+cell	B125	s	CoerceStr
+cell	C125	b	TRUE
+cell	D125	s	[True]
+cell	A126	s	typename_num
+cell	B126	s	CoerceTypeName
+cell	C126	n	1.0
+cell	D126	s	Double
+cell	A127	s	typename_text
+cell	B127	s	CoerceTypeName
+cell	C127	s	1
+cell	D127	s	String
+cell	A128	s	typename_bool
+cell	B128	s	CoerceTypeName
+cell	C128	b	TRUE
+cell	D128	s	Boolean
+cell	A129	s	typename_empty
+cell	B129	s	CoerceTypeName
+cell	D129	s	Empty
+cell	A130	s	typename_err
+cell	B130	s	CoerceTypeName
+cell	C130	e	#N/A
+cell	D130	s	Error
+cell	A131	s	typename_date
+cell	B131	s	CoerceTypeName
+cell	C131	d	45306.0
+cell	D131	s	Date
+cell	A132	s	typename_formula_text
+cell	B132	s	CoerceTypeName
+cell	C132	s	
+cell	D132	s	String
+cell	A133	s	vartype_num
+cell	B133	s	CoerceVarType
+cell	C133	n	1.0
+cell	D133	n	5.0
+cell	A134	s	vartype_text
+cell	B134	s	CoerceVarType
+cell	C134	s	1
+cell	D134	n	8.0
+cell	A135	s	vartype_bool
+cell	B135	s	CoerceVarType
+cell	C135	b	TRUE
+cell	D135	n	11.0
+cell	A136	s	vartype_empty
+cell	B136	s	CoerceVarType
+cell	D136	n	0.0
+cell	A137	s	vartype_err
+cell	B137	s	CoerceVarType
+cell	C137	e	#N/A
+cell	D137	n	10.0
+cell	A138	s	vartype_date
+cell	B138	s	CoerceVarType
+cell	C138	d	45306.0
+cell	D138	n	7.0
+cell	A139	s	isnum_text_num
+cell	B139	s	CoerceIsNumeric
+cell	C139	s	12
+cell	D139	b	TRUE
+cell	A140	s	isnum_text_exp
+cell	B140	s	CoerceIsNumeric
+cell	C140	s	1e3
+cell	D140	b	TRUE
+cell	A141	s	isnum_text_hex
+cell	B141	s	CoerceIsNumeric
+cell	C141	s	&H10
+cell	D141	b	TRUE
+cell	A142	s	isnum_text_spaces
+cell	B142	s	CoerceIsNumeric
+cell	C142	s	 12 
+cell	D142	b	TRUE
+cell	A143	s	isnum_text_abc
+cell	B143	s	CoerceIsNumeric
+cell	C143	s	abc
+cell	D143	b	FALSE
+cell	A144	s	isnum_text_blank
+cell	B144	s	CoerceIsNumeric
+cell	C144	s	
+cell	D144	b	FALSE
+cell	A145	s	isnum_empty
+cell	B145	s	CoerceIsNumeric
+cell	D145	b	TRUE
+cell	A146	s	isnum_true
+cell	B146	s	CoerceIsNumeric
+cell	C146	b	TRUE
+cell	D146	b	TRUE
+cell	A147	s	isnum_err
+cell	B147	s	CoerceIsNumeric
+cell	C147	e	#N/A
+cell	D147	b	FALSE
+cell	A148	s	isnum_date
+cell	B148	s	CoerceIsNumeric
+cell	C148	d	45306.0
+cell	D148	b	FALSE
+cell	A149	s	isempty_blank
+cell	B149	s	CoerceIsEmpty
+cell	D149	b	TRUE
+cell	A150	s	isempty_text_blank
+cell	B150	s	CoerceIsEmpty
+cell	C150	s	
+cell	D150	b	FALSE
+cell	A151	s	isempty_zero
+cell	B151	s	CoerceIsEmpty
+cell	C151	n	0.0
+cell	D151	b	FALSE
+cell	A152	s	isempty_formula_blank
+cell	B152	s	CoerceIsEmpty
+cell	C152	s	
+cell	D152	b	FALSE
+cell	A153	s	eq_num_str
+cell	B153	s	CoerceEq
+cell	C153	n	1.0
+cell	D153	s	1
+cell	E153	b	FALSE
+cell	A154	s	eq_num_num
+cell	B154	s	CoerceEq
+cell	C154	n	1.0
+cell	D154	n	1.0
+cell	E154	b	TRUE
+cell	A155	s	eq_empty_zero
+cell	B155	s	CoerceEq
+cell	D155	n	0.0
+cell	E155	b	TRUE
+cell	A156	s	eq_empty_blank_text
+cell	B156	s	CoerceEq
+cell	D156	s	
+cell	E156	b	TRUE
+cell	A157	s	eq_empty_empty
+cell	B157	s	CoerceEq
+cell	E157	b	TRUE
+cell	A158	s	eq_true_neg_one
+cell	B158	s	CoerceEq
+cell	C158	b	TRUE
+cell	D158	n	-1.0
+cell	E158	b	TRUE
+cell	A159	s	eq_true_one
+cell	B159	s	CoerceEq
+cell	C159	b	TRUE
+cell	D159	n	1.0
+cell	E159	b	FALSE
+cell	A160	s	eq_true_text
+cell	B160	s	CoerceEq
+cell	C160	b	TRUE
+cell	D160	s	True
+cell	E160	b	FALSE
+cell	A161	s	eq_case
+cell	B161	s	CoerceEq
+cell	C161	s	a
+cell	D161	s	A
+cell	E161	b	FALSE
+cell	A162	s	eq_err
+cell	B162	s	CoerceEq
+cell	C162	e	#N/A
+cell	D162	n	1.0
+cell	E162	e	#VALUE!
+cell	A163	s	less_str_str
+cell	B163	s	CoerceLess
+cell	C163	s	10
+cell	D163	s	9
+cell	E163	b	TRUE
+cell	A164	s	less_num_num
+cell	B164	s	CoerceLess
+cell	C164	n	10.0
+cell	D164	n	9.0
+cell	E164	b	FALSE
+cell	A165	s	less_num_str
+cell	B165	s	CoerceLess
+cell	C165	n	10.0
+cell	D165	s	9
+cell	E165	b	TRUE
+cell	A166	s	less_str_num
+cell	B166	s	CoerceLess
+cell	C166	s	9
+cell	D166	n	10.0
+cell	E166	b	FALSE
+cell	A167	s	less_empty_neg
+cell	B167	s	CoerceLess
+cell	D167	n	-1.0
+cell	E167	b	FALSE
+cell	A168	s	less_empty_text
+cell	B168	s	CoerceLess
+cell	D168	s	a
+cell	E168	b	TRUE
+cell	A169	s	less_bool_num
+cell	B169	s	CoerceLess
+cell	C169	b	TRUE
+cell	D169	n	0.0
+cell	E169	b	TRUE
+cell	A170	s	eqdblstr_same
+cell	B170	s	CoerceEqDblStr
+cell	C170	n	1.0
+cell	D170	s	1
+cell	E170	b	TRUE
+cell	A171	s	eqdblstr_decimals
+cell	B171	s	CoerceEqDblStr
+cell	C171	n	1.0
+cell	D171	s	1.0
+cell	E171	b	TRUE
+cell	A172	s	eqdblstr_text
+cell	B172	s	CoerceEqDblStr
+cell	C172	n	1.0
+cell	D172	s	x
+cell	E172	e	#VALUE!
+cell	A173	s	eqlit_num
+cell	B173	s	CoerceEqLiteral
+cell	C173	n	1.0
+cell	D173	b	TRUE
+cell	A174	s	eqlit_text
+cell	B174	s	CoerceEqLiteral
+cell	C174	s	1
+cell	D174	b	TRUE
+cell	A175	s	eqlit_text_bad
+cell	B175	s	CoerceEqLiteral
+cell	C175	s	x
+cell	D175	b	FALSE
+cell	A176	s	eqlit_true
+cell	B176	s	CoerceEqLiteral
+cell	C176	b	TRUE
+cell	D176	b	FALSE
+cell	A177	s	strless_case
+cell	B177	s	CoerceStrLess
+cell	C177	s	a
+cell	D177	s	B
+cell	E177	b	FALSE
+cell	A178	s	strless_upper
+cell	B178	s	CoerceStrLess
+cell	C178	s	B
+cell	D178	s	a
+cell	E178	b	TRUE
+cell	A179	s	strless_prefix
+cell	B179	s	CoerceStrLess
+cell	C179	s	ab
+cell	D179	s	abc
+cell	E179	b	TRUE
+cell	A180	s	strless_digits
+cell	B180	s	CoerceStrLess
+cell	C180	s	10
+cell	D180	s	9
+cell	E180	b	TRUE
+cell	A181	s	assignstr_num
+cell	B181	s	CoerceAssignString
+cell	C181	n	0.1
+cell	D181	s	[0.1]
+cell	A182	s	assignstr_true
+cell	B182	s	CoerceAssignString
+cell	C182	b	TRUE
+cell	D182	s	[True]
+cell	A183	s	assignstr_empty
+cell	B183	s	CoerceAssignString
+cell	D183	s	[]
+cell	A184	s	assignstr_err
+cell	B184	s	CoerceAssignString
+cell	C184	e	#N/A
+cell	D184	e	#VALUE!
+cell	A185	s	assignbool_num
+cell	B185	s	CoerceAssignBool
+cell	C185	n	2.0
+cell	D185	b	TRUE
+cell	A186	s	assignbool_text
+cell	B186	s	CoerceAssignBool
+cell	C186	s	true
+cell	D186	b	TRUE
+cell	A187	s	assignbool_text_bad
+cell	B187	s	CoerceAssignBool
+cell	C187	s	yes
+cell	D187	e	#VALUE!
+cell	A188	s	assignbool_empty
+cell	B188	s	CoerceAssignBool
+cell	D188	b	FALSE
+cell	A189	s	assigndbl_text
+cell	B189	s	CoerceAssignDouble
+cell	C189	s	2.5
+cell	D189	n	2.5
+cell	A190	s	assigndbl_bad
+cell	B190	s	CoerceAssignDouble
+cell	C190	s	x
+cell	D190	e	#VALUE!
+cell	A191	s	assigndbl_bool
+cell	B191	s	CoerceAssignDouble
+cell	C191	b	TRUE
+cell	D191	n	-1.0
+cell	A192	s	intparam_ok
+cell	B192	s	CoerceIntParam
+cell	C192	n	5.0
+cell	D192	s	Integer 5
+cell	A193	s	intparam_round
+cell	B193	s	CoerceIntParam
+cell	C193	n	2.5
+cell	D193	s	Integer 2
+cell	A194	s	intparam_overflow
+cell	B194	s	CoerceIntParam
+cell	C194	n	40000.0
+cell	D194	e	#NUM!
+cell	A195	s	intparam_text
+cell	B195	s	CoerceIntParam
+cell	C195	s	12
+cell	D195	s	Integer 12
+cell	A196	s	intparam_text_bad
+cell	B196	s	CoerceIntParam
+cell	C196	s	x
+cell	D196	e	#VALUE!
+cell	A197	s	intparam_empty
+cell	B197	s	CoerceIntParam
+cell	D197	s	Integer 0
+cell	A198	s	intparam_bool
+cell	B198	s	CoerceIntParam
+cell	C198	b	TRUE
+cell	D198	s	Integer -1
+cell	A199	s	intparam_err
+cell	B199	s	CoerceIntParam
+cell	C199	e	#N/A
+cell	D199	e	#VALUE!
+cell	A200	s	strparam_num
+cell	B200	s	CoerceStrParam
+cell	C200	n	1.5
+cell	D200	s	[1.5]
+cell	A201	s	strparam_bool
+cell	B201	s	CoerceStrParam
+cell	C201	b	TRUE
+cell	D201	s	[True]
+cell	A202	s	strparam_empty
+cell	B202	s	CoerceStrParam
+cell	D202	s	[]
+cell	A203	s	strparam_err
+cell	B203	s	CoerceStrParam
+cell	C203	e	#N/A
+cell	D203	e	#VALUE!
+case	cstr_int	D2	CoerceCStr(C2)	s	1
+case	cstr_neg_frac	D3	CoerceCStr(C3)	s	-0.5
+case	cstr_tenth	D4	CoerceCStr(C4)	s	0.1
+case	cstr_sum_float	D5	CoerceCStr(C5)	s	0.3
+case	cstr_big	D6	CoerceCStr(C6)	s	1E+300
+case	cstr_15digits	D7	CoerceCStr(C7)	s	123456789012345
+case	cstr_16digits	D8	CoerceCStr(C8)	s	1.23456789012345E+15
+case	cstr_1e15	D9	CoerceCStr(C9)	s	1E+15
+case	cstr_tiny	D10	CoerceCStr(C10)	s	0.00001
+case	cstr_tinier	D11	CoerceCStr(C11)	s	0.000000000000001
+case	cstr_true	D12	CoerceCStr(C12)	s	True
+case	cstr_false	D13	CoerceCStr(C13)	s	False
+case	cstr_empty	D14	CoerceCStr(C14)	s	
+case	cstr_na	D15	CoerceCStr(C15)	s	Error 2042
+case	cstr_div0	D16	CoerceCStr(C16)	s	Error 2007
+case	cstr_text	D17	CoerceCStr(C17)	s	abc
+case	cdbl_text_num	D18	CoerceCDbl(C18)	n	12.0
+case	cdbl_text_spaces	D19	CoerceCDbl(C19)	n	12.0
+case	cdbl_text_frac	D20	CoerceCDbl(C20)	n	1.5
+case	cdbl_text_exp	D21	CoerceCDbl(C21)	n	1000.0
+case	cdbl_text_hex	D22	CoerceCDbl(C22)	n	16.0
+case	cdbl_text_neg	D23	CoerceCDbl(C23)	n	-7.0
+case	cdbl_text_paren	D24	CoerceCDbl(C24)	n	-5.0
+case	cdbl_text_trailing	D25	CoerceCDbl(C25)	e	#VALUE!
+case	cdbl_text_abc	D26	CoerceCDbl(C26)	e	#VALUE!
+case	cdbl_text_blank	D27	CoerceCDbl(C27)	e	#VALUE!
+case	cdbl_text_spaces_only	D28	CoerceCDbl(C28)	e	#VALUE!
+case	cdbl_true	D29	CoerceCDbl(C29)	n	-1.0
+case	cdbl_false	D30	CoerceCDbl(C30)	n	0.0
+case	cdbl_empty	D31	CoerceCDbl(C31)	n	0.0
+case	cdbl_na	D32	CoerceCDbl(C32)	n	2042.0
+case	cdbl_date	D33	CoerceCDbl(C33)	n	45306.0
+case	cdbl_date_1900	D34	CoerceCDbl(C34)	n	1.0
+case	cdbl_date_feb28	D35	CoerceCDbl(C35)	n	59.0
+case	clng_half	D36	CoerceCLng(C36)	n	0.0
+case	clng_one_half	D37	CoerceCLng(C37)	n	2.0
+case	clng_two_half	D38	CoerceCLng(C38)	n	2.0
+case	clng_neg_two_half	D39	CoerceCLng(C39)	n	-2.0
+case	clng_max	D40	CoerceCLng(C40)	n	2147483647.0
+case	clng_max_half	D41	CoerceCLng(C41)	e	#VALUE!
+case	clng_max_plus	D42	CoerceCLng(C42)	e	#VALUE!
+case	clng_min	D43	CoerceCLng(C43)	n	-2147483648.0
+case	clng_min_half	D44	CoerceCLng(C44)	n	-2147483648.0
+case	clng_min_minus	D45	CoerceCLng(C45)	e	#VALUE!
+case	clng_text	D46	CoerceCLng(C46)	n	12.0
+case	clng_text_bad	D47	CoerceCLng(C47)	e	#VALUE!
+case	clng_true	D48	CoerceCLng(C48)	n	-1.0
+case	clng_empty	D49	CoerceCLng(C49)	n	0.0
+case	cint_max	D50	CoerceCInt(C50)	n	32767.0
+case	cint_max_half	D51	CoerceCInt(C51)	e	#VALUE!
+case	cint_max_plus	D52	CoerceCInt(C52)	e	#VALUE!
+case	cint_min	D53	CoerceCInt(C53)	n	-32768.0
+case	cint_min_half	D54	CoerceCInt(C54)	n	-32768.0
+case	cint_min_minus	D55	CoerceCInt(C55)	e	#VALUE!
+case	cint_half	D56	CoerceCInt(C56)	n	0.0
+case	cint_neg_half	D57	CoerceCInt(C57)	n	0.0
+case	cint_one_half	D58	CoerceCInt(C58)	n	2.0
+case	cint_text_half	D59	CoerceCInt(C59)	n	2.0
+case	cint_true	D60	CoerceCInt(C60)	n	-1.0
+case	cbyte_max	D61	CoerceCByte(C61)	n	255.0
+case	cbyte_over	D62	CoerceCByte(C62)	e	#VALUE!
+case	cbyte_neg	D63	CoerceCByte(C63)	e	#VALUE!
+case	cbyte_neg_half	D64	CoerceCByte(C64)	n	0.0
+case	cbyte_half	D65	CoerceCByte(C65)	n	0.0
+case	csng_tenth	D66	CoerceCSng(C66)	n	0.10000000149011612
+case	csng_big	D67	CoerceCSng(C67)	e	#VALUE!
+case	csng_int	D68	CoerceCSng(C68)	n	16777216.0
+case	ccur_round_down	D69	CoerceCCur(C69)	n	1.2345
+case	ccur_round_up	D70	CoerceCCur(C70)	n	1.2346
+case	ccur_half_even	D71	CoerceCCur(C71)	n	0.0001
+case	ccur_half_odd	D72	CoerceCCur(C72)	n	0.0001
+case	ccur_max	D73	CoerceCCur(C73)	n	922337203685477.0
+case	ccur_over	D74	CoerceCCur(C74)	e	#VALUE!
+case	ccur_text	D75	CoerceCCur(C75)	n	2.5
+case	cbool_zero	D76	CoerceCBool(C76)	b	FALSE
+case	cbool_one	D77	CoerceCBool(C77)	b	TRUE
+case	cbool_neg_frac	D78	CoerceCBool(C78)	b	TRUE
+case	cbool_text_true	D79	CoerceCBool(C79)	b	TRUE
+case	cbool_text_false_lower	D80	CoerceCBool(C80)	b	FALSE
+case	cbool_text_upper	D81	CoerceCBool(C81)	b	TRUE
+case	cbool_text_one	D82	CoerceCBool(C82)	b	TRUE
+case	cbool_text_zero	D83	CoerceCBool(C83)	b	FALSE
+case	cbool_text_yes	D84	CoerceCBool(C84)	e	#VALUE!
+case	cbool_text_blank	D85	CoerceCBool(C85)	e	#VALUE!
+case	cbool_empty	D86	CoerceCBool(C86)	b	FALSE
+case	cbool_na	D87	CoerceCBool(C87)	b	TRUE
+case	cdate_zero	D88	CoerceCDate(C88)	n	0.0
+case	cdate_one	D89	CoerceCDate(C89)	n	1.0
+case	cdate_neg	D90	CoerceCDate(C90)	n	-1.0
+case	cdate_60	D91	CoerceCDate(C91)	n	60.0
+case	cdate_frac	D92	CoerceCDate(C92)	n	1.75
+case	cdate_max	D93	CoerceCDate(C93)	n	2958465.0
+case	cdate_over	D94	CoerceCDate(C94)	e	#VALUE!
+case	cdate_iso	D95	CoerceCDate(C95)	n	45306.0
+case	cdate_iso_time	D96	CoerceCDate(C96)	n	45306.520833333336
+case	cdate_time	D97	CoerceCDate(C97)	n	0.5
+case	cdate_text_bad	D98	CoerceCDate(C98)	e	#VALUE!
+case	cdate_text_num	D99	CoerceCDate(C99)	n	45306.0
+case	cdate_true	D100	CoerceCDate(C100)	n	-1.0
+case	cdate_empty	D101	CoerceCDate(C101)	n	0.0
+case	val_trailing	D102	CoerceVal(C102)	n	12.0
+case	val_spaces	D103	CoerceVal(C103)	n	123.0
+case	val_hex	D104	CoerceVal(C104)	n	16.0
+case	val_hex_ffff	D105	CoerceVal(C105)	n	-1.0
+case	val_oct	D106	CoerceVal(C106)	n	15.0
+case	val_exp	D107	CoerceVal(C107)	n	1000.0
+case	val_d_exp	D108	CoerceVal(C108)	n	100.0
+case	val_abc	D109	CoerceVal(C109)	n	0.0
+case	val_blank	D110	CoerceVal(C110)	n	0.0
+case	val_neg	D111	CoerceVal(C111)	n	-1.5
+case	val_comma	D112	CoerceVal(C112)	n	1.0
+case	val_leading_dot	D113	CoerceVal(C113)	n	0.5
+case	val_two_dots	D114	CoerceVal(C114)	n	1.2
+case	val_number	D115	CoerceVal(C115)	n	0.5
+case	val_true	D116	CoerceVal(C116)	n	0.0
+case	val_empty	D117	CoerceVal(C117)	n	0.0
+case	val_na	D118	CoerceVal(C118)	e	#VALUE!
+case	str_pos	D119	CoerceStr(C119)	s	[ 5]
+case	str_neg	D120	CoerceStr(C120)	s	[-5]
+case	str_half	D121	CoerceStr(C121)	s	[ .5]
+case	str_neg_half	D122	CoerceStr(C122)	s	[-.5]
+case	str_zero	D123	CoerceStr(C123)	s	[ 0]
+case	str_text_num	D124	CoerceStr(C124)	s	[ 12]
+case	str_true	D125	CoerceStr(C125)	s	[True]
+case	typename_num	D126	CoerceTypeName(C126)	s	Double
+case	typename_text	D127	CoerceTypeName(C127)	s	String
+case	typename_bool	D128	CoerceTypeName(C128)	s	Boolean
+case	typename_empty	D129	CoerceTypeName(C129)	s	Empty
+case	typename_err	D130	CoerceTypeName(C130)	s	Error
+case	typename_date	D131	CoerceTypeName(C131)	s	Date
+case	typename_formula_text	D132	CoerceTypeName(C132)	s	String
+case	vartype_num	D133	CoerceVarType(C133)	n	5.0
+case	vartype_text	D134	CoerceVarType(C134)	n	8.0
+case	vartype_bool	D135	CoerceVarType(C135)	n	11.0
+case	vartype_empty	D136	CoerceVarType(C136)	n	0.0
+case	vartype_err	D137	CoerceVarType(C137)	n	10.0
+case	vartype_date	D138	CoerceVarType(C138)	n	7.0
+case	isnum_text_num	D139	CoerceIsNumeric(C139)	b	TRUE
+case	isnum_text_exp	D140	CoerceIsNumeric(C140)	b	TRUE
+case	isnum_text_hex	D141	CoerceIsNumeric(C141)	b	TRUE
+case	isnum_text_spaces	D142	CoerceIsNumeric(C142)	b	TRUE
+case	isnum_text_abc	D143	CoerceIsNumeric(C143)	b	FALSE
+case	isnum_text_blank	D144	CoerceIsNumeric(C144)	b	FALSE
+case	isnum_empty	D145	CoerceIsNumeric(C145)	b	TRUE
+case	isnum_true	D146	CoerceIsNumeric(C146)	b	TRUE
+case	isnum_err	D147	CoerceIsNumeric(C147)	b	FALSE
+case	isnum_date	D148	CoerceIsNumeric(C148)	b	FALSE
+case	isempty_blank	D149	CoerceIsEmpty(C149)	b	TRUE
+case	isempty_text_blank	D150	CoerceIsEmpty(C150)	b	FALSE
+case	isempty_zero	D151	CoerceIsEmpty(C151)	b	FALSE
+case	isempty_formula_blank	D152	CoerceIsEmpty(C152)	b	FALSE
+case	eq_num_str	E153	CoerceEq(C153,D153)	b	FALSE
+case	eq_num_num	E154	CoerceEq(C154,D154)	b	TRUE
+case	eq_empty_zero	E155	CoerceEq(C155,D155)	b	TRUE
+case	eq_empty_blank_text	E156	CoerceEq(C156,D156)	b	TRUE
+case	eq_empty_empty	E157	CoerceEq(C157,D157)	b	TRUE
+case	eq_true_neg_one	E158	CoerceEq(C158,D158)	b	TRUE
+case	eq_true_one	E159	CoerceEq(C159,D159)	b	FALSE
+case	eq_true_text	E160	CoerceEq(C160,D160)	b	FALSE
+case	eq_case	E161	CoerceEq(C161,D161)	b	FALSE
+case	eq_err	E162	CoerceEq(C162,D162)	e	#VALUE!
+case	less_str_str	E163	CoerceLess(C163,D163)	b	TRUE
+case	less_num_num	E164	CoerceLess(C164,D164)	b	FALSE
+case	less_num_str	E165	CoerceLess(C165,D165)	b	TRUE
+case	less_str_num	E166	CoerceLess(C166,D166)	b	FALSE
+case	less_empty_neg	E167	CoerceLess(C167,D167)	b	FALSE
+case	less_empty_text	E168	CoerceLess(C168,D168)	b	TRUE
+case	less_bool_num	E169	CoerceLess(C169,D169)	b	TRUE
+case	eqdblstr_same	E170	CoerceEqDblStr(C170,D170)	b	TRUE
+case	eqdblstr_decimals	E171	CoerceEqDblStr(C171,D171)	b	TRUE
+case	eqdblstr_text	E172	CoerceEqDblStr(C172,D172)	e	#VALUE!
+case	eqlit_num	D173	CoerceEqLiteral(C173)	b	TRUE
+case	eqlit_text	D174	CoerceEqLiteral(C174)	b	TRUE
+case	eqlit_text_bad	D175	CoerceEqLiteral(C175)	b	FALSE
+case	eqlit_true	D176	CoerceEqLiteral(C176)	b	FALSE
+case	strless_case	E177	CoerceStrLess(C177,D177)	b	FALSE
+case	strless_upper	E178	CoerceStrLess(C178,D178)	b	TRUE
+case	strless_prefix	E179	CoerceStrLess(C179,D179)	b	TRUE
+case	strless_digits	E180	CoerceStrLess(C180,D180)	b	TRUE
+case	assignstr_num	D181	CoerceAssignString(C181)	s	[0.1]
+case	assignstr_true	D182	CoerceAssignString(C182)	s	[True]
+case	assignstr_empty	D183	CoerceAssignString(C183)	s	[]
+case	assignstr_err	D184	CoerceAssignString(C184)	e	#VALUE!
+case	assignbool_num	D185	CoerceAssignBool(C185)	b	TRUE
+case	assignbool_text	D186	CoerceAssignBool(C186)	b	TRUE
+case	assignbool_text_bad	D187	CoerceAssignBool(C187)	e	#VALUE!
+case	assignbool_empty	D188	CoerceAssignBool(C188)	b	FALSE
+case	assigndbl_text	D189	CoerceAssignDouble(C189)	n	2.5
+case	assigndbl_bad	D190	CoerceAssignDouble(C190)	e	#VALUE!
+case	assigndbl_bool	D191	CoerceAssignDouble(C191)	n	-1.0
+case	intparam_ok	D192	CoerceIntParam(C192)	s	Integer 5
+case	intparam_round	D193	CoerceIntParam(C193)	s	Integer 2
+case	intparam_overflow	D194	CoerceIntParam(C194)	e	#NUM!
+case	intparam_text	D195	CoerceIntParam(C195)	s	Integer 12
+case	intparam_text_bad	D196	CoerceIntParam(C196)	e	#VALUE!
+case	intparam_empty	D197	CoerceIntParam(C197)	s	Integer 0
+case	intparam_bool	D198	CoerceIntParam(C198)	s	Integer -1
+case	intparam_err	D199	CoerceIntParam(C199)	e	#VALUE!
+case	strparam_num	D200	CoerceStrParam(C200)	s	[1.5]
+case	strparam_bool	D201	CoerceStrParam(C201)	s	[True]
+case	strparam_empty	D202	CoerceStrParam(C202)	s	[]
+case	strparam_err	D203	CoerceStrParam(C203)	e	#VALUE!

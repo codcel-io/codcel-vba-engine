@@ -1,0 +1,188 @@
+# Excel's saved results for the formula-cells VBA test workbook. Generated; don't edit.
+sheet	formula-cells	33	20
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	read_b3
+cell	B2	s	FcRead
+cell	C2	s	B3
+cell	D2	n	20.0
+cell	T2	n	42.0
+cell	A3	s	own_result
+cell	B3	s	FcOwnSheet
+cell	C3	s	D2
+cell	D3	n	20.0
+cell	T3	n	43.0
+cell	A4	s	own_sheet
+cell	B4	s	FcOwnSheet
+cell	C4	s	T3
+cell	D4	n	43.0
+cell	A5	s	read_sum
+cell	B5	s	FcRead
+cell	C5	s	C2
+cell	D5	n	150.0
+cell	A6	s	read_text
+cell	B6	s	FcRead
+cell	C6	s	D2
+cell	D6	s	x1
+cell	A7	s	read_bool
+cell	B7	s	FcRead
+cell	C7	s	E4
+cell	D7	b	TRUE
+cell	A8	s	read_udf
+cell	B8	s	FcRead
+cell	C8	s	F2
+cell	D8	n	4.0
+cell	A9	s	read_date
+cell	B9	s	FcRead
+cell	C9	s	G2
+cell	D9	n	45322.0
+cell	A10	s	type_number
+cell	B10	s	FcTypeName
+cell	C10	s	B2
+cell	D10	s	Double
+cell	A11	s	type_text
+cell	B11	s	FcTypeName
+cell	C11	s	D2
+cell	D11	s	String
+cell	A12	s	type_empty_text
+cell	B12	s	FcTypeName
+cell	C12	s	E2
+cell	D12	s	String
+cell	A13	s	type_error
+cell	B13	s	FcTypeName
+cell	C13	s	E3
+cell	D13	s	Error
+cell	A14	s	type_bool
+cell	B14	s	FcTypeName
+cell	C14	s	E4
+cell	D14	s	Boolean
+cell	A15	s	type_date
+cell	B15	s	FcTypeName
+cell	C15	s	G2
+cell	D15	s	Date
+cell	A16	s	is_empty_text
+cell	B16	s	FcIsEmpty
+cell	C16	s	E2
+cell	D16	b	FALSE
+cell	A17	s	is_empty_blank
+cell	B17	s	FcIsEmpty
+cell	C17	s	H2
+cell	D17	b	TRUE
+cell	A18	s	is_error
+cell	B18	s	FcIsError
+cell	C18	s	E3
+cell	D18	b	TRUE
+cell	A19	s	sum_cells
+cell	B19	s	FcSumCells
+cell	C19	s	B2:B6
+cell	D19	n	150.0
+cell	A20	s	sum_block
+cell	B20	s	FcSumBlock
+cell	C20	s	B2:B6
+cell	D20	n	150.0
+cell	A21	s	sum_column
+cell	B21	s	FcSumColumn
+cell	C21	s	B
+cell	D21	n	150.0
+cell	A22	s	count_blank
+cell	B22	s	FcCountBlank
+cell	C22	s	E2:E5
+cell	D22	n	2.0
+cell	A23	s	last_row_b
+cell	B23	s	FcLastRow
+cell	C23	s	B
+cell	D23	n	6.0
+cell	A24	s	last_row_e
+cell	B24	s	FcLastRow
+cell	C24	s	E
+cell	D24	n	4.0
+cell	A25	s	last_row_c
+cell	B25	s	FcLastRow
+cell	C25	s	C
+cell	D25	n	2.0
+cell	A26	s	below
+cell	B26	s	FcBelow
+cell	C26	s	range Data!B2
+cell	D26	n	20.0
+cell	A27	s	below_last
+cell	B27	s	FcBelow
+cell	C27	s	range Data!B6
+cell	D27	n	0.0
+cell	A28	s	sum_down
+cell	B28	s	FcSumDown
+cell	C28	s	range Data!B2
+cell	D28	n	150.0
+cell	A29	s	sum_down_constants
+cell	B29	s	FcSumDown
+cell	C29	s	range Data!A2
+cell	D29	n	15.0
+cell	A30	s	sum_name
+cell	B30	s	FcSumName
+cell	C30	s	Tens
+cell	D30	n	150.0
+cell	A31	s	sum_resume
+cell	B31	s	FcSumResume
+cell	C31	s	C2:E3
+cell	D31	n	153.0
+cell	A32	s	plus_one
+cell	B32	s	FcPlusOne
+cell	C32	s	B4
+cell	D32	n	31.0
+cell	A33	s	plus_one_error
+cell	B33	s	FcPlusOne
+cell	C33	s	E3
+cell	D33	s	error 13
+sheet	Data	6	7
+cell	A1	s	n
+cell	B1	s	ten
+cell	A2	n	1.0
+cell	B2	n	10.0
+cell	C2	n	150.0
+cell	D2	s	x1
+cell	E2	s	
+cell	F2	n	4.0
+cell	G2	d	45322.0
+cell	A3	n	2.0
+cell	B3	n	20.0
+cell	E3	e	#DIV/0!
+cell	A4	n	3.0
+cell	B4	n	30.0
+cell	E4	b	TRUE
+cell	A5	n	4.0
+cell	B5	n	40.0
+cell	A6	n	5.0
+cell	B6	n	50.0
+name	Tens	Data	$B$2:$B$6
+case	read_b3	D2	FcRead(C2)	n	20.0
+case	own_result	D3	FcOwnSheet(C3)	n	20.0
+case	own_sheet	D4	FcOwnSheet(C4)	n	43.0
+case	read_sum	D5	FcRead(C5)	n	150.0
+case	read_text	D6	FcRead(C6)	s	x1
+case	read_bool	D7	FcRead(C7)	b	TRUE
+case	read_udf	D8	FcRead(C8)	n	4.0
+case	read_date	D9	FcRead(C9)	n	45322.0
+case	type_number	D10	FcTypeName(C10)	s	Double
+case	type_text	D11	FcTypeName(C11)	s	String
+case	type_empty_text	D12	FcTypeName(C12)	s	String
+case	type_error	D13	FcTypeName(C13)	s	Error
+case	type_bool	D14	FcTypeName(C14)	s	Boolean
+case	type_date	D15	FcTypeName(C15)	s	Date
+case	is_empty_text	D16	FcIsEmpty(C16)	b	FALSE
+case	is_empty_blank	D17	FcIsEmpty(C17)	b	TRUE
+case	is_error	D18	FcIsError(C18)	b	TRUE
+case	sum_cells	D19	FcSumCells(C19)	n	150.0
+case	sum_block	D20	FcSumBlock(C20)	n	150.0
+case	sum_column	D21	FcSumColumn(C21)	n	150.0
+case	count_blank	D22	FcCountBlank(C22)	n	2.0
+case	last_row_b	D23	FcLastRow(C23)	n	6.0
+case	last_row_e	D24	FcLastRow(C24)	n	4.0
+case	last_row_c	D25	FcLastRow(C25)	n	2.0
+case	below	D26	FcBelow(Data!B2)	n	20.0
+case	below_last	D27	FcBelow(Data!B6)	n	0.0
+case	sum_down	D28	FcSumDown(Data!B2)	n	150.0
+case	sum_down_constants	D29	FcSumDown(Data!A2)	n	15.0
+case	sum_name	D30	FcSumName(C30)	n	150.0
+case	sum_resume	D31	FcSumResume(C31)	n	153.0
+case	plus_one	D32	FcPlusOne(C32)	n	31.0
+case	plus_one_error	D33	FcPlusOne(C33)	s	error 13

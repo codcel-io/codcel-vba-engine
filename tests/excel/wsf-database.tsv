@@ -1,0 +1,130 @@
+# Excel's saved results for the wsf-database VBA test workbook. Generated; don't edit.
+sheet	wsf-database	15	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	daverage
+cell	B2	s	Wf_DAverage
+cell	C2	s	range T12:U15
+cell	D2	s	B
+cell	E2	s	range W12:W13
+cell	F2	n	25.0
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	dcount
+cell	B3	s	Wf_DCount
+cell	C3	s	range T12:U15
+cell	D3	s	B
+cell	E3	s	range W12:W13
+cell	F3	n	2.0
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	dcounta
+cell	B4	s	Wf_DCountA
+cell	C4	s	range T12:U15
+cell	D4	s	B
+cell	E4	s	range W12:W13
+cell	F4	n	2.0
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	dget
+cell	B5	s	Wf_DGet
+cell	C5	s	range T12:U15
+cell	D5	s	B
+cell	E5	s	range W14:W15
+cell	F5	n	30.0
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	dmax
+cell	B6	s	Wf_DMax
+cell	C6	s	range T12:U15
+cell	D6	s	B
+cell	E6	s	range W12:W13
+cell	F6	n	30.0
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	dmin
+cell	B7	s	Wf_DMin
+cell	C7	s	range T12:U15
+cell	D7	s	B
+cell	E7	s	range W12:W13
+cell	F7	n	20.0
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	dproduct
+cell	B8	s	Wf_DProduct
+cell	C8	s	range T12:U15
+cell	D8	s	B
+cell	E8	s	range W12:W13
+cell	F8	n	600.0
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	dstdev
+cell	B9	s	Wf_DStDev
+cell	C9	s	range T12:U15
+cell	D9	s	B
+cell	E9	s	range W12:W13
+cell	F9	n	7.0710678118654755
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	dstdevp
+cell	B10	s	Wf_DStDevP
+cell	C10	s	range T12:U15
+cell	D10	s	B
+cell	E10	s	range W12:W13
+cell	F10	n	5.0
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	dsum
+cell	B11	s	Wf_DSum
+cell	C11	s	range T12:U15
+cell	D11	s	B
+cell	E11	s	range W12:W13
+cell	F11	n	50.0
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	dvar
+cell	B12	s	Wf_DVar
+cell	C12	s	range T12:U15
+cell	D12	s	B
+cell	E12	s	range W12:W13
+cell	F12	n	50.0
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	dvarp
+cell	B13	s	Wf_DVarP
+cell	C13	s	range T12:U15
+cell	D13	s	B
+cell	E13	s	range W12:W13
+cell	F13	n	25.0
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+case	daverage	F2	Wf_DAverage(T12:U15,D2,W12:W13)	n	25.0
+case	dcount	F3	Wf_DCount(T12:U15,D3,W12:W13)	n	2.0
+case	dcounta	F4	Wf_DCountA(T12:U15,D4,W12:W13)	n	2.0
+case	dget	F5	Wf_DGet(T12:U15,D5,W14:W15)	n	30.0
+case	dmax	F6	Wf_DMax(T12:U15,D6,W12:W13)	n	30.0
+case	dmin	F7	Wf_DMin(T12:U15,D7,W12:W13)	n	20.0
+case	dproduct	F8	Wf_DProduct(T12:U15,D8,W12:W13)	n	600.0
+case	dstdev	F9	Wf_DStDev(T12:U15,D9,W12:W13)	n	7.0710678118654755
+case	dstdevp	F10	Wf_DStDevP(T12:U15,D10,W12:W13)	n	5.0
+case	dsum	F11	Wf_DSum(T12:U15,D11,W12:W13)	n	50.0
+case	dvar	F12	Wf_DVar(T12:U15,D12,W12:W13)	n	50.0
+case	dvarp	F13	Wf_DVarP(T12:U15,D13,W12:W13)	n	25.0

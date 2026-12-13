@@ -1,0 +1,449 @@
+# Excel's saved results for the errors VBA test workbook. Generated; don't edit.
+sheet	errors	87	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	cverr_null
+cell	B2	s	ErrCVErr
+cell	C2	s	NULL
+cell	D2	e	#NULL!
+cell	A3	s	cverr_div0
+cell	B3	s	ErrCVErr
+cell	C3	s	DIV0
+cell	D3	e	#DIV/0!
+cell	A4	s	cverr_value
+cell	B4	s	ErrCVErr
+cell	C4	s	VALUE
+cell	D4	e	#VALUE!
+cell	A5	s	cverr_ref
+cell	B5	s	ErrCVErr
+cell	C5	s	REF
+cell	D5	e	#REF!
+cell	A6	s	cverr_name
+cell	B6	s	ErrCVErr
+cell	C6	s	NAME
+cell	D6	e	#NAME?
+cell	A7	s	cverr_num
+cell	B7	s	ErrCVErr
+cell	C7	s	NUM
+cell	D7	e	#NUM!
+cell	A8	s	cverr_na
+cell	B8	s	ErrCVErr
+cell	C8	s	NA
+cell	D8	e	#N/A
+cell	A9	s	cverrnum_na
+cell	B9	s	ErrCVErrNum
+cell	C9	n	2042.0
+cell	D9	e	#N/A
+cell	A10	s	cverrnum_div0
+cell	B10	s	ErrCVErrNum
+cell	C10	n	2007.0
+cell	D10	e	#DIV/0!
+cell	A11	s	cverrnum_null
+cell	B11	s	ErrCVErrNum
+cell	C11	n	2000.0
+cell	D11	e	#NULL!
+cell	A12	s	cverrnum_other
+cell	B12	s	ErrCVErrNum
+cell	C12	n	2001.0
+cell	D12	e	#VALUE!
+cell	A13	s	cverrnum_one
+cell	B13	s	ErrCVErrNum
+cell	C13	n	1.0
+cell	D13	e	#VALUE!
+cell	A14	s	cverrnum_neg
+cell	B14	s	ErrCVErrNum
+cell	C14	n	-1.0
+cell	D14	e	#VALUE!
+cell	A15	s	constants
+cell	B15	s	ErrConstants
+cell	C15	s	2000 2007 2015 2023 2029 2036 2042
+cell	A16	s	iserror_na
+cell	B16	s	ErrIsError
+cell	C16	e	#N/A
+cell	D16	b	TRUE
+cell	A17	s	iserror_div0
+cell	B17	s	ErrIsError
+cell	C17	e	#DIV/0!
+cell	D17	b	TRUE
+cell	A18	s	iserror_value
+cell	B18	s	ErrIsError
+cell	C18	e	#VALUE!
+cell	D18	b	TRUE
+cell	A19	s	iserror_text
+cell	B19	s	ErrIsError
+cell	C19	s	#N/A
+cell	D19	b	FALSE
+cell	A20	s	iserror_num
+cell	B20	s	ErrIsError
+cell	C20	n	1.0
+cell	D20	b	FALSE
+cell	A21	s	iserror_empty
+cell	B21	s	ErrIsError
+cell	D21	b	FALSE
+cell	A22	s	pass_na
+cell	B22	s	ErrPassThrough
+cell	C22	e	#N/A
+cell	D22	e	#N/A
+cell	A23	s	pass_ref
+cell	B23	s	ErrPassThrough
+cell	C23	e	#REF!
+cell	D23	e	#REF!
+cell	A24	s	pass_num
+cell	B24	s	ErrPassThrough
+cell	C24	e	#NUM!
+cell	D24	e	#NUM!
+cell	A25	s	pass_name
+cell	B25	s	ErrPassThrough
+cell	C25	e	#NAME?
+cell	D25	e	#NAME?
+cell	A26	s	pass_null
+cell	B26	s	ErrPassThrough
+cell	C26	e	#NULL!
+cell	D26	e	#NULL!
+cell	A27	s	pass_value
+cell	B27	s	ErrPassThrough
+cell	C27	n	1.5
+cell	D27	n	1.5
+cell	A28	s	errnum_na
+cell	B28	s	ErrNumberOfErrorValue
+cell	C28	e	#N/A
+cell	D28	n	2042.0
+cell	A29	s	errnum_not
+cell	B29	s	ErrNumberOfErrorValue
+cell	C29	n	1.0
+cell	D29	s	not an error
+cell	A30	s	raise_5
+cell	B30	s	ErrRaiseCaught
+cell	C30	n	5.0
+cell	D30	n	5.0
+cell	A31	s	raise_6
+cell	B31	s	ErrRaiseCaught
+cell	C31	n	6.0
+cell	D31	n	6.0
+cell	A32	s	raise_9
+cell	B32	s	ErrRaiseCaught
+cell	C32	n	9.0
+cell	D32	n	9.0
+cell	A33	s	raise_11
+cell	B33	s	ErrRaiseCaught
+cell	C33	n	11.0
+cell	D33	n	11.0
+cell	A34	s	raise_13
+cell	B34	s	ErrRaiseCaught
+cell	C34	n	13.0
+cell	D34	n	13.0
+cell	A35	s	raise_user
+cell	B35	s	ErrRaiseCaught
+cell	C35	n	1000.0
+cell	D35	n	1000.0
+cell	A36	s	raise_513
+cell	B36	s	ErrRaiseCaught
+cell	C36	n	513.0
+cell	D36	n	513.0
+cell	A37	s	raise_objecterror
+cell	B37	s	ErrRaiseCaught
+cell	C37	n	-2147221503.0
+cell	D37	n	-2147221503.0
+cell	A38	s	raise_zero
+cell	B38	s	ErrRaiseCaught
+cell	C38	n	0.0
+cell	D38	n	5.0
+cell	A39	s	raise_65535
+cell	B39	s	ErrRaiseCaught
+cell	C39	n	65535.0
+cell	D39	n	65535.0
+cell	A40	s	raise_65536
+cell	B40	s	ErrRaiseCaught
+cell	C40	n	65536.0
+cell	D40	n	5.0
+cell	A41	s	unhandled_raise
+cell	B41	s	ErrRaiseUnhandled
+cell	C41	n	1000.0
+cell	D41	e	#VALUE!
+cell	A42	s	unhandled_raise_5
+cell	B42	s	ErrRaiseUnhandled
+cell	C42	n	5.0
+cell	D42	e	#VALUE!
+cell	A43	s	divcaught_ok
+cell	B43	s	ErrDivideCaught
+cell	C43	n	1.0
+cell	D43	n	4.0
+cell	E43	n	0.25
+cell	A44	s	divcaught_div0
+cell	B44	s	ErrDivideCaught
+cell	C44	n	1.0
+cell	D44	n	0.0
+cell	E44	s	err 11
+cell	A45	s	divcaught_zero_zero
+cell	B45	s	ErrDivideCaught
+cell	C45	n	0.0
+cell	D45	n	0.0
+cell	E45	s	err 6
+cell	A46	s	divcaught_text
+cell	B46	s	ErrDivideCaught
+cell	C46	s	x
+cell	D46	n	1.0
+cell	E46	s	err 13
+cell	A47	s	divcaught_overflow
+cell	B47	s	ErrDivideCaught
+cell	C47	s	1E+308
+cell	D47	n	1e-10
+cell	E47	s	err 6
+cell	A48	s	divcaught_err_input
+cell	B48	s	ErrDivideCaught
+cell	C48	e	#N/A
+cell	D48	n	1.0
+cell	E48	s	err 13
+cell	A49	s	unhandled_ok
+cell	B49	s	ErrUnhandled
+cell	C49	n	1.0
+cell	D49	n	4.0
+cell	E49	n	0.25
+cell	A50	s	unhandled_div0
+cell	B50	s	ErrUnhandled
+cell	C50	n	1.0
+cell	D50	n	0.0
+cell	E50	e	#VALUE!
+cell	A51	s	unhandled_text
+cell	B51	s	ErrUnhandled
+cell	C51	s	x
+cell	D51	n	1.0
+cell	E51	e	#VALUE!
+cell	A52	s	unhandled_err_input
+cell	B52	s	ErrUnhandled
+cell	C52	e	#N/A
+cell	D52	n	1.0
+cell	E52	e	#VALUE!
+cell	A53	s	resumenext_one
+cell	B53	s	ErrResumeNext
+cell	C53	n	5.0
+cell	D53	n	3.0
+cell	E53	s	1 0
+cell	A54	s	resumenext_none
+cell	B54	s	ErrResumeNext
+cell	C54	n	5.0
+cell	D54	n	9.0
+cell	E54	s	0 -9
+cell	A55	s	resumenext_first
+cell	B55	s	ErrResumeNext
+cell	C55	n	3.0
+cell	D55	n	1.0
+cell	E55	s	1 18
+cell	A56	s	resumeretry_ok
+cell	B56	s	ErrResumeRetry
+cell	C56	n	6.0
+cell	D56	n	3.0
+cell	E56	s	2 after 0
+cell	A57	s	resumeretry_zero
+cell	B57	s	ErrResumeRetry
+cell	C57	n	6.0
+cell	D57	n	0.0
+cell	E57	s	6 after 1
+cell	A58	s	resumelabel_ok
+cell	B58	s	ErrResumeLabel
+cell	C58	n	2.5
+cell	D58	s	value 2.5
+cell	A59	s	resumelabel_text
+cell	B59	s	ErrResumeLabel
+cell	C59	s	x
+cell	D59	s	fallback 13
+cell	A60	s	resumelabel_err
+cell	B60	s	ErrResumeLabel
+cell	C60	e	#N/A
+cell	D60	s	value 2042
+cell	A61	s	cleared_resume
+cell	B61	s	ErrNumberCleared
+cell	C61	b	FALSE
+cell	D61	s	1001 0
+cell	A62	s	cleared_clear
+cell	B62	s	ErrNumberCleared
+cell	C62	b	TRUE
+cell	D62	s	1001 0
+cell	A63	s	helper_ok
+cell	B63	s	ErrFromHelper
+cell	C63	n	4.0
+cell	D63	n	0.25
+cell	A64	s	helper_div0
+cell	B64	s	ErrFromHelper
+cell	C64	n	0.0
+cell	D64	s	caught 11
+cell	A65	s	gotozero_ok
+cell	B65	s	ErrGoToZero
+cell	C65	n	4.0
+cell	D65	n	0.25
+cell	A66	s	gotozero_div0
+cell	B66	s	ErrGoToZero
+cell	C66	n	0.0
+cell	D66	e	#VALUE!
+cell	A67	s	inhandler_ok
+cell	B67	s	ErrInHandler
+cell	C67	n	4.0
+cell	D67	n	0.25
+cell	A68	s	inhandler_div0
+cell	B68	s	ErrInHandler
+cell	C68	n	0.0
+cell	D68	e	#VALUE!
+cell	A69	s	todouble_num
+cell	B69	s	ErrToDouble
+cell	C69	n	1.5
+cell	D69	n	1.5
+cell	A70	s	todouble_err
+cell	B70	s	ErrToDouble
+cell	C70	e	#N/A
+cell	D70	s	err 13
+cell	A71	s	todouble_text
+cell	B71	s	ErrToDouble
+cell	C71	s	x
+cell	D71	s	err 13
+cell	A72	s	cverr_as_double
+cell	B72	s	ErrCVErrAsDouble
+cell	C72	e	#VALUE!
+cell	A73	s	safesqrt_ok
+cell	B73	s	ErrSafeSqrt
+cell	C73	n	16.0
+cell	D73	n	4.0
+cell	A74	s	safesqrt_textnum
+cell	B74	s	ErrSafeSqrt
+cell	C74	s	4
+cell	D74	n	2.0
+cell	A75	s	safesqrt_neg
+cell	B75	s	ErrSafeSqrt
+cell	C75	n	-4.0
+cell	D75	e	#NUM!
+cell	A76	s	safesqrt_text
+cell	B76	s	ErrSafeSqrt
+cell	C76	s	x
+cell	D76	e	#VALUE!
+cell	A77	s	safesqrt_err
+cell	B77	s	ErrSafeSqrt
+cell	C77	e	#DIV/0!
+cell	D77	e	#DIV/0!
+cell	A78	s	safesqrt_empty
+cell	B78	s	ErrSafeSqrt
+cell	D78	n	0.0
+cell	A79	s	compare_same
+cell	B79	s	ErrCompare
+cell	C79	e	#N/A
+cell	D79	e	#N/A
+cell	E79	b	TRUE
+cell	A80	s	compare_diff
+cell	B80	s	ErrCompare
+cell	C80	e	#N/A
+cell	D80	e	#DIV/0!
+cell	E80	b	FALSE
+cell	A81	s	compare_err_num
+cell	B81	s	ErrCompare
+cell	C81	e	#N/A
+cell	D81	n	1.0
+cell	E81	s	err 13
+cell	A82	s	builtin_sqr
+cell	B82	s	ErrBuiltinArgs
+cell	C82	s	Sqr
+cell	D82	s	err 5
+cell	A83	s	builtin_log
+cell	B83	s	ErrBuiltinArgs
+cell	C83	s	Log
+cell	D83	s	err 5
+cell	A84	s	builtin_mid
+cell	B84	s	ErrBuiltinArgs
+cell	C84	s	Mid
+cell	D84	s	err 5
+cell	A85	s	builtin_chr
+cell	B85	s	ErrBuiltinArgs
+cell	C85	s	Chr
+cell	D85	s	err 5
+cell	A86	s	builtin_array
+cell	B86	s	ErrBuiltinArgs
+cell	C86	s	Array
+cell	D86	s	err 9
+cell	A87	s	builtin_cint
+cell	B87	s	ErrBuiltinArgs
+cell	C87	s	CInt
+cell	D87	s	err 13
+case	cverr_null	D2	ErrCVErr(C2)	e	#NULL!
+case	cverr_div0	D3	ErrCVErr(C3)	e	#DIV/0!
+case	cverr_value	D4	ErrCVErr(C4)	e	#VALUE!
+case	cverr_ref	D5	ErrCVErr(C5)	e	#REF!
+case	cverr_name	D6	ErrCVErr(C6)	e	#NAME?
+case	cverr_num	D7	ErrCVErr(C7)	e	#NUM!
+case	cverr_na	D8	ErrCVErr(C8)	e	#N/A
+case	cverrnum_na	D9	ErrCVErrNum(C9)	e	#N/A
+case	cverrnum_div0	D10	ErrCVErrNum(C10)	e	#DIV/0!
+case	cverrnum_null	D11	ErrCVErrNum(C11)	e	#NULL!
+case	cverrnum_other	D12	ErrCVErrNum(C12)	e	#VALUE!
+case	cverrnum_one	D13	ErrCVErrNum(C13)	e	#VALUE!
+case	cverrnum_neg	D14	ErrCVErrNum(C14)	e	#VALUE!
+case	constants	C15	ErrConstants()	s	2000 2007 2015 2023 2029 2036 2042
+case	iserror_na	D16	ErrIsError(C16)	b	TRUE
+case	iserror_div0	D17	ErrIsError(C17)	b	TRUE
+case	iserror_value	D18	ErrIsError(C18)	b	TRUE
+case	iserror_text	D19	ErrIsError(C19)	b	FALSE
+case	iserror_num	D20	ErrIsError(C20)	b	FALSE
+case	iserror_empty	D21	ErrIsError(C21)	b	FALSE
+case	pass_na	D22	ErrPassThrough(C22)	e	#N/A
+case	pass_ref	D23	ErrPassThrough(C23)	e	#REF!
+case	pass_num	D24	ErrPassThrough(C24)	e	#NUM!
+case	pass_name	D25	ErrPassThrough(C25)	e	#NAME?
+case	pass_null	D26	ErrPassThrough(C26)	e	#NULL!
+case	pass_value	D27	ErrPassThrough(C27)	n	1.5
+case	errnum_na	D28	ErrNumberOfErrorValue(C28)	n	2042.0
+case	errnum_not	D29	ErrNumberOfErrorValue(C29)	s	not an error
+case	raise_5	D30	ErrRaiseCaught(C30)	n	5.0
+case	raise_6	D31	ErrRaiseCaught(C31)	n	6.0
+case	raise_9	D32	ErrRaiseCaught(C32)	n	9.0
+case	raise_11	D33	ErrRaiseCaught(C33)	n	11.0
+case	raise_13	D34	ErrRaiseCaught(C34)	n	13.0
+case	raise_user	D35	ErrRaiseCaught(C35)	n	1000.0
+case	raise_513	D36	ErrRaiseCaught(C36)	n	513.0
+case	raise_objecterror	D37	ErrRaiseCaught(C37)	n	-2147221503.0
+case	raise_zero	D38	ErrRaiseCaught(C38)	n	5.0
+case	raise_65535	D39	ErrRaiseCaught(C39)	n	65535.0
+case	raise_65536	D40	ErrRaiseCaught(C40)	n	5.0
+case	unhandled_raise	D41	ErrRaiseUnhandled(C41)	e	#VALUE!
+case	unhandled_raise_5	D42	ErrRaiseUnhandled(C42)	e	#VALUE!
+case	divcaught_ok	E43	ErrDivideCaught(C43,D43)	n	0.25
+case	divcaught_div0	E44	ErrDivideCaught(C44,D44)	s	err 11
+case	divcaught_zero_zero	E45	ErrDivideCaught(C45,D45)	s	err 6
+case	divcaught_text	E46	ErrDivideCaught(C46,D46)	s	err 13
+case	divcaught_overflow	E47	ErrDivideCaught(C47,D47)	s	err 6
+case	divcaught_err_input	E48	ErrDivideCaught(C48,D48)	s	err 13
+case	unhandled_ok	E49	ErrUnhandled(C49,D49)	n	0.25
+case	unhandled_div0	E50	ErrUnhandled(C50,D50)	e	#VALUE!
+case	unhandled_text	E51	ErrUnhandled(C51,D51)	e	#VALUE!
+case	unhandled_err_input	E52	ErrUnhandled(C52,D52)	e	#VALUE!
+case	resumenext_one	E53	ErrResumeNext(C53,D53)	s	1 0
+case	resumenext_none	E54	ErrResumeNext(C54,D54)	s	0 -9
+case	resumenext_first	E55	ErrResumeNext(C55,D55)	s	1 18
+case	resumeretry_ok	E56	ErrResumeRetry(C56,D56)	s	2 after 0
+case	resumeretry_zero	E57	ErrResumeRetry(C57,D57)	s	6 after 1
+case	resumelabel_ok	D58	ErrResumeLabel(C58)	s	value 2.5
+case	resumelabel_text	D59	ErrResumeLabel(C59)	s	fallback 13
+case	resumelabel_err	D60	ErrResumeLabel(C60)	s	value 2042
+case	cleared_resume	D61	ErrNumberCleared(C61)	s	1001 0
+case	cleared_clear	D62	ErrNumberCleared(C62)	s	1001 0
+case	helper_ok	D63	ErrFromHelper(C63)	n	0.25
+case	helper_div0	D64	ErrFromHelper(C64)	s	caught 11
+case	gotozero_ok	D65	ErrGoToZero(C65)	n	0.25
+case	gotozero_div0	D66	ErrGoToZero(C66)	e	#VALUE!
+case	inhandler_ok	D67	ErrInHandler(C67)	n	0.25
+case	inhandler_div0	D68	ErrInHandler(C68)	e	#VALUE!
+case	todouble_num	D69	ErrToDouble(C69)	n	1.5
+case	todouble_err	D70	ErrToDouble(C70)	s	err 13
+case	todouble_text	D71	ErrToDouble(C71)	s	err 13
+case	cverr_as_double	C72	ErrCVErrAsDouble()	e	#VALUE!
+case	safesqrt_ok	D73	ErrSafeSqrt(C73)	n	4.0
+case	safesqrt_textnum	D74	ErrSafeSqrt(C74)	n	2.0
+case	safesqrt_neg	D75	ErrSafeSqrt(C75)	e	#NUM!
+case	safesqrt_text	D76	ErrSafeSqrt(C76)	e	#VALUE!
+case	safesqrt_err	D77	ErrSafeSqrt(C77)	e	#DIV/0!
+case	safesqrt_empty	D78	ErrSafeSqrt(C78)	n	0.0
+case	compare_same	E79	ErrCompare(C79,D79)	b	TRUE
+case	compare_diff	E80	ErrCompare(C80,D80)	b	FALSE
+case	compare_err_num	E81	ErrCompare(C81,D81)	s	err 13
+case	builtin_sqr	D82	ErrBuiltinArgs(C82)	s	err 5
+case	builtin_log	D83	ErrBuiltinArgs(C83)	s	err 5
+case	builtin_mid	D84	ErrBuiltinArgs(C84)	s	err 5
+case	builtin_chr	D85	ErrBuiltinArgs(C85)	s	err 5
+case	builtin_array	D86	ErrBuiltinArgs(C86)	s	err 9
+case	builtin_cint	D87	ErrBuiltinArgs(C87)	s	err 13

@@ -1,0 +1,1130 @@
+# Excel's saved results for the date-intervals VBA test workbook. Generated; don't edit.
+sheet	date-intervals	163	8
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	add_m_clamp_leap
+cell	B2	s	DAdd
+cell	C2	s	m
+cell	D2	n	1.0
+cell	E2	n	45322.0
+cell	F2	s	2024-2-29 0:0:0
+cell	A3	s	add_m_clamp
+cell	B3	s	DAdd
+cell	C3	s	m
+cell	D3	n	1.0
+cell	E3	n	44957.0
+cell	F3	s	2023-2-28 0:0:0
+cell	A4	s	add_m_13
+cell	B4	s	DAdd
+cell	C4	s	m
+cell	D4	n	13.0
+cell	E4	n	45322.0
+cell	F4	s	2025-2-28 0:0:0
+cell	A5	s	add_m_neg
+cell	B5	s	DAdd
+cell	C5	s	m
+cell	D5	n	-1.0
+cell	E5	n	45322.0
+cell	F5	s	2023-12-31 0:0:0
+cell	A6	s	add_m_neg_year
+cell	B6	s	DAdd
+cell	C6	s	m
+cell	D6	n	-25.0
+cell	E6	n	45322.0
+cell	F6	s	2021-12-31 0:0:0
+cell	A7	s	add_m_time
+cell	B7	s	DAdd
+cell	C7	s	m
+cell	D7	n	1.0
+cell	E7	n	45322.75
+cell	F7	s	2024-2-29 18:0:0
+cell	A8	s	add_m_upper
+cell	B8	s	DAdd
+cell	C8	s	M
+cell	D8	n	1.0
+cell	E8	n	45322.0
+cell	F8	s	2024-2-29 0:0:0
+cell	A9	s	add_yyyy_leap
+cell	B9	s	DAdd
+cell	C9	s	yyyy
+cell	D9	n	1.0
+cell	E9	n	45351.0
+cell	F9	s	2025-2-28 0:0:0
+cell	A10	s	add_yyyy_4
+cell	B10	s	DAdd
+cell	C10	s	yyyy
+cell	D10	n	4.0
+cell	E10	n	45351.0
+cell	F10	s	2028-2-29 0:0:0
+cell	A11	s	add_yyyy_neg
+cell	B11	s	DAdd
+cell	C11	s	yyyy
+cell	D11	n	-124.0
+cell	E11	n	45351.0
+cell	F11	s	1900-2-28 0:0:0
+cell	A12	s	add_q
+cell	B12	s	DAdd
+cell	C12	s	q
+cell	D12	n	1.0
+cell	E12	n	45322.0
+cell	F12	s	2024-4-30 0:0:0
+cell	A13	s	add_q_neg
+cell	B13	s	DAdd
+cell	C13	s	q
+cell	D13	n	-1.0
+cell	E13	n	45382.0
+cell	F13	s	2023-12-31 0:0:0
+cell	A14	s	add_d
+cell	B14	s	DAdd
+cell	C14	s	d
+cell	D14	n	1.0
+cell	E14	n	45322.0
+cell	F14	s	2024-2-1 0:0:0
+cell	A15	s	add_y
+cell	B15	s	DAdd
+cell	C15	s	y
+cell	D15	n	1.0
+cell	E15	n	45322.0
+cell	F15	s	2024-2-1 0:0:0
+cell	A16	s	add_w
+cell	B16	s	DAdd
+cell	C16	s	w
+cell	D16	n	1.0
+cell	E16	n	45322.0
+cell	F16	s	2024-2-1 0:0:0
+cell	A17	s	add_w_saturday
+cell	B17	s	DAdd
+cell	C17	s	w
+cell	D17	n	3.0
+cell	E17	n	45322.0
+cell	F17	s	2024-2-3 0:0:0
+cell	A18	s	add_ww
+cell	B18	s	DAdd
+cell	C18	s	ww
+cell	D18	n	2.0
+cell	E18	n	45322.0
+cell	F18	s	2024-2-14 0:0:0
+cell	A19	s	add_d_neg
+cell	B19	s	DAdd
+cell	C19	s	d
+cell	D19	n	-45306.0
+cell	E19	n	45306.0
+cell	F19	s	1899-12-30 0:0:0
+cell	A20	s	add_d_across_60
+cell	B20	s	DAdd
+cell	C20	s	d
+cell	D20	n	2.0
+cell	E20	n	59.0
+cell	F20	s	1900-3-1 0:0:0
+cell	A21	s	add_d_time
+cell	B21	s	DAdd
+cell	C21	s	d
+cell	D21	n	1.0
+cell	E21	n	45322.75
+cell	F21	s	2024-2-1 18:0:0
+cell	A22	s	add_h
+cell	B22	s	DAdd
+cell	C22	s	h
+cell	D22	n	25.0
+cell	E22	n	45306.0
+cell	F22	s	2024-1-16 1:0:0
+cell	A23	s	add_h_neg
+cell	B23	s	DAdd
+cell	C23	s	h
+cell	D23	n	-1.0
+cell	E23	n	45306.0
+cell	F23	s	2024-1-14 23:0:0
+cell	A24	s	add_n
+cell	B24	s	DAdd
+cell	C24	s	n
+cell	D24	n	-90.0
+cell	E24	n	45306.0
+cell	F24	s	2024-1-14 22:30:0
+cell	A25	s	add_s
+cell	B25	s	DAdd
+cell	C25	s	s
+cell	D25	n	3600.0
+cell	E25	n	45306.0
+cell	F25	s	2024-1-15 1:0:0
+cell	A26	s	add_s_big
+cell	B26	s	DAdd
+cell	C26	s	s
+cell	D26	n	100000.0
+cell	E26	n	45306.5
+cell	F26	s	2024-1-16 15:46:40
+cell	A27	s	add_h_upper
+cell	B27	s	DAdd
+cell	C27	s	H
+cell	D27	n	1.0
+cell	E27	n	45306.0
+cell	F27	s	2024-1-15 1:0:0
+cell	A28	s	add_d_negserial
+cell	B28	s	DAddNum
+cell	C28	s	d
+cell	D28	n	1.0
+cell	E28	n	-1.25
+cell	F28	n	0.25
+cell	A29	s	add_h_negserial
+cell	B29	s	DAddNum
+cell	C29	s	h
+cell	D29	n	24.0
+cell	E29	n	-1.25
+cell	F29	n	0.25
+cell	A30	s	add_h_negserial_frac
+cell	B30	s	DAddNum
+cell	C30	s	h
+cell	D30	n	1.0
+cell	E30	n	-0.75
+cell	F30	n	0.7916666666666666
+cell	A31	s	add_h_to_negative
+cell	B31	s	DAddNum
+cell	C31	s	h
+cell	D31	n	-30.0
+cell	E31	n	0.25
+cell	F31	n	-1.0
+cell	A32	s	add_n_to_negative
+cell	B32	s	DAddNum
+cell	C32	s	n
+cell	D32	n	-1.0
+cell	E32	n	0.0
+cell	F32	n	-1.9993055555555554
+cell	A33	s	add_m_negserial
+cell	B33	s	DAddNum
+cell	C33	s	m
+cell	D33	n	-1.0
+cell	E33	n	-1.25
+cell	F33	n	-31.25
+cell	A34	s	add_d_num
+cell	B34	s	DAddNum
+cell	C34	s	d
+cell	D34	n	30.0
+cell	E34	n	45306.0
+cell	F34	n	45336.0
+cell	A35	s	add_h_num
+cell	B35	s	DAddNum
+cell	C35	s	h
+cell	D35	n	6.0
+cell	E35	n	45306.0
+cell	F35	n	45306.25
+cell	A36	s	add_d_half
+cell	B36	s	DAdd
+cell	C36	s	d
+cell	D36	n	1.5
+cell	E36	n	45306.0
+cell	F36	s	2024-1-16 0:0:0
+cell	A37	s	add_d_2_5
+cell	B37	s	DAdd
+cell	C37	s	d
+cell	D37	n	2.5
+cell	E37	n	45306.0
+cell	F37	s	2024-1-17 0:0:0
+cell	A38	s	add_d_neg_half
+cell	B38	s	DAdd
+cell	C38	s	d
+cell	D38	n	-1.5
+cell	E38	n	45306.0
+cell	F38	s	2024-1-14 0:0:0
+cell	A39	s	add_d_0_4
+cell	B39	s	DAdd
+cell	C39	s	d
+cell	D39	n	0.4
+cell	E39	n	45306.0
+cell	F39	s	2024-1-15 0:0:0
+cell	A40	s	add_d_0_6
+cell	B40	s	DAdd
+cell	C40	s	d
+cell	D40	n	0.6
+cell	E40	n	45306.0
+cell	F40	s	2024-1-15 0:0:0
+cell	A41	s	add_m_half
+cell	B41	s	DAdd
+cell	C41	s	m
+cell	D41	n	1.5
+cell	E41	n	45306.0
+cell	F41	s	2024-2-15 0:0:0
+cell	A42	s	add_h_half
+cell	B42	s	DAdd
+cell	C42	s	h
+cell	D42	n	1.5
+cell	E42	n	45306.0
+cell	F42	s	2024-1-15 1:0:0
+cell	A43	s	add_s_half
+cell	B43	s	DAdd
+cell	C43	s	s
+cell	D43	n	0.5
+cell	E43	n	45306.0
+cell	F43	s	2024-1-15 0:0:0
+cell	A44	s	add_n_text
+cell	B44	s	DAdd
+cell	C44	s	d
+cell	D44	s	2
+cell	E44	n	45306.0
+cell	F44	s	2024-1-17 0:0:0
+cell	A45	s	add_n_empty
+cell	B45	s	DAdd
+cell	C45	s	d
+cell	E45	n	45306.0
+cell	F45	s	2024-1-15 0:0:0
+cell	A46	s	add_n_bool
+cell	B46	s	DAdd
+cell	C46	s	d
+cell	D46	b	TRUE
+cell	E46	n	45306.0
+cell	F46	s	2024-1-14 0:0:0
+cell	A47	s	add_n_bad_text
+cell	B47	s	DAdd
+cell	C47	s	d
+cell	D47	s	x
+cell	E47	n	45306.0
+cell	F47	e	#VALUE!
+cell	A48	s	add_n_huge
+cell	B48	s	DAdd
+cell	C48	s	d
+cell	D48	n	10000000000.0
+cell	E48	n	45306.0
+cell	F48	e	#VALUE!
+cell	A49	s	add_date_text
+cell	B49	s	DAdd
+cell	C49	s	m
+cell	D49	n	1.0
+cell	E49	s	2024-01-31
+cell	F49	s	2024-2-29 0:0:0
+cell	A50	s	add_date_text_time
+cell	B50	s	DAdd
+cell	C50	s	h
+cell	D50	n	1.0
+cell	E50	s	2024-01-31 23:30
+cell	F50	s	2024-2-1 0:30:0
+cell	A51	s	add_date_empty
+cell	B51	s	DAdd
+cell	C51	s	d
+cell	D51	n	1.0
+cell	F51	s	1899-12-31 0:0:0
+cell	A52	s	add_date_bool
+cell	B52	s	DAdd
+cell	C52	s	d
+cell	D52	n	1.0
+cell	E52	b	TRUE
+cell	F52	s	1899-12-30 0:0:0
+cell	A53	s	add_date_bad
+cell	B53	s	DAdd
+cell	C53	s	d
+cell	D53	n	1.0
+cell	E53	s	abc
+cell	F53	e	#VALUE!
+cell	A54	s	add_date_cell
+cell	B54	s	DAdd
+cell	C54	s	d
+cell	D54	n	1.0
+cell	E54	d	45322.0
+cell	F54	s	2024-2-1 0:0:0
+cell	A55	s	add_past_9999
+cell	B55	s	DAdd
+cell	C55	s	d
+cell	D55	n	1.0
+cell	E55	n	2958465.0
+cell	F55	e	#VALUE!
+cell	A56	s	add_9999_last
+cell	B56	s	DAdd
+cell	C56	s	s
+cell	D56	n	86399.0
+cell	E56	n	2958465.0
+cell	F56	s	9999-12-31 23:59:59
+cell	A57	s	add_yyyy_past_9999
+cell	B57	s	DAdd
+cell	C57	s	yyyy
+cell	D57	n	8000.0
+cell	E57	n	45306.0
+cell	F57	e	#VALUE!
+cell	A58	s	add_before_100
+cell	B58	s	DAdd
+cell	C58	s	d
+cell	D58	n	-1.0
+cell	E58	n	-657434.0
+cell	F58	e	#VALUE!
+cell	A59	s	add_m_before_100
+cell	B59	s	DAdd
+cell	C59	s	m
+cell	D59	n	-1.0
+cell	E59	n	-657434.0
+cell	F59	e	#VALUE!
+cell	A60	s	add_bad_interval
+cell	B60	s	DAdd
+cell	C60	s	x
+cell	D60	n	1.0
+cell	E60	n	45306.0
+cell	F60	e	#VALUE!
+cell	A61	s	add_dd_interval
+cell	B61	s	DAdd
+cell	C61	s	dd
+cell	D61	n	1.0
+cell	E61	n	45306.0
+cell	F61	e	#VALUE!
+cell	A62	s	add_empty_interval
+cell	B62	s	DAdd
+cell	C62	s	
+cell	D62	n	1.0
+cell	E62	n	45306.0
+cell	F62	e	#VALUE!
+cell	A63	s	add_space_interval
+cell	B63	s	DAdd
+cell	C63	s	 d
+cell	D63	n	1.0
+cell	E63	n	45306.0
+cell	F63	e	#VALUE!
+cell	A64	s	add_num_interval
+cell	B64	s	DAdd
+cell	C64	n	1.0
+cell	D64	n	1.0
+cell	E64	n	45306.0
+cell	F64	e	#VALUE!
+cell	A65	s	diff_d
+cell	B65	s	DDiff3
+cell	C65	s	d
+cell	D65	n	45306.0
+cell	E65	n	45322.0
+cell	F65	n	16.0
+cell	A66	s	diff_d_neg
+cell	B66	s	DDiff3
+cell	C66	s	d
+cell	D66	n	45322.0
+cell	E66	n	45306.0
+cell	F66	n	-16.0
+cell	A67	s	diff_d_time
+cell	B67	s	DDiff3
+cell	C67	s	d
+cell	D67	n	45306.9
+cell	E67	n	45307.1
+cell	F67	n	1.0
+cell	A68	s	diff_d_time_neg
+cell	B68	s	DDiff3
+cell	C68	s	d
+cell	D68	n	45307.1
+cell	E68	n	45306.9
+cell	F68	n	-1.0
+cell	A69	s	diff_d_same
+cell	B69	s	DDiff3
+cell	C69	s	d
+cell	D69	n	45306.1
+cell	E69	n	45306.9
+cell	F69	n	0.0
+cell	A70	s	diff_y
+cell	B70	s	DDiff3
+cell	C70	s	y
+cell	D70	n	45306.0
+cell	E70	n	45322.0
+cell	F70	n	16.0
+cell	A71	s	diff_d_across_60
+cell	B71	s	DDiff3
+cell	C71	s	d
+cell	D71	n	59.0
+cell	E71	n	61.0
+cell	F71	n	2.0
+cell	A72	s	diff_m
+cell	B72	s	DDiff3
+cell	C72	s	m
+cell	D72	n	45322.0
+cell	E72	n	45323.0
+cell	F72	n	1.0
+cell	A73	s	diff_m_year
+cell	B73	s	DDiff3
+cell	C73	s	m
+cell	D73	n	45291.0
+cell	E73	n	45322.0
+cell	F73	n	1.0
+cell	A74	s	diff_m_neg
+cell	B74	s	DDiff3
+cell	C74	s	m
+cell	D74	n	45322.0
+cell	E74	n	45291.0
+cell	F74	n	-1.0
+cell	A75	s	diff_yyyy
+cell	B75	s	DDiff3
+cell	C75	s	yyyy
+cell	D75	n	45291.0
+cell	E75	n	45292.0
+cell	F75	n	1.0
+cell	A76	s	diff_yyyy_same
+cell	B76	s	DDiff3
+cell	C76	s	yyyy
+cell	D76	n	45292.0
+cell	E76	n	45657.0
+cell	F76	n	0.0
+cell	A77	s	diff_yyyy_neg
+cell	B77	s	DDiff3
+cell	C77	s	yyyy
+cell	D77	n	45657.0
+cell	E77	n	1.0
+cell	F77	n	-125.0
+cell	A78	s	diff_q
+cell	B78	s	DDiff3
+cell	C78	s	q
+cell	D78	n	45382.0
+cell	E78	n	45383.0
+cell	F78	n	1.0
+cell	A79	s	diff_q_year
+cell	B79	s	DDiff3
+cell	C79	s	q
+cell	D79	n	45291.0
+cell	E79	n	45657.0
+cell	F79	n	4.0
+cell	A80	s	diff_h
+cell	B80	s	DDiff3
+cell	C80	s	h
+cell	D80	n	45306.4999
+cell	E80	n	45306.5
+cell	F80	n	1.0
+cell	A81	s	diff_h_same
+cell	B81	s	DDiff3
+cell	C81	s	h
+cell	D81	n	45306.5
+cell	E81	n	45306.54
+cell	F81	n	0.0
+cell	A82	s	diff_h_neg
+cell	B82	s	DDiff3
+cell	C82	s	h
+cell	D82	n	45306.5
+cell	E82	n	45306.4999
+cell	F82	n	-1.0
+cell	A83	s	diff_n
+cell	B83	s	DDiff3
+cell	C83	s	n
+cell	D83	n	45306.0
+cell	E83	n	45306.5
+cell	F83	n	720.0
+cell	A84	s	diff_s
+cell	B84	s	DDiff3
+cell	C84	s	s
+cell	D84	n	45306.0
+cell	E84	n	45307.0
+cell	F84	n	86400.0
+cell	A85	s	diff_s_overflow
+cell	B85	s	DDiff3
+cell	C85	s	s
+cell	D85	n	0.0
+cell	E85	n	45306.0
+cell	F85	n	3914438400.0
+cell	A86	s	diff_n_big
+cell	B86	s	DDiff3
+cell	C86	s	n
+cell	D86	n	0.0
+cell	E86	n	45306.0
+cell	F86	n	65240640.0
+cell	A87	s	diff_d_negserial
+cell	B87	s	DDiff3
+cell	C87	s	d
+cell	D87	n	-1.25
+cell	E87	n	0.25
+cell	F87	n	1.0
+cell	A88	s	diff_d_negserial_same
+cell	B88	s	DDiff3
+cell	C88	s	d
+cell	D88	n	-0.75
+cell	E88	n	0.25
+cell	F88	n	0.0
+cell	A89	s	diff_h_negserial
+cell	B89	s	DDiff3
+cell	C89	s	h
+cell	D89	n	-1.25
+cell	E89	n	0.25
+cell	F89	n	24.0
+cell	A90	s	diff_h_negserial_same_day
+cell	B90	s	DDiff3
+cell	C90	s	h
+cell	D90	n	-0.75
+cell	E90	n	0.25
+cell	F90	n	-11.0
+cell	A91	s	diff_n_negserial
+cell	B91	s	DDiff3
+cell	C91	s	n
+cell	D91	n	-0.5
+cell	E91	n	0.5
+cell	F91	n	1.0
+cell	A92	s	diff_w
+cell	B92	s	DDiff3
+cell	C92	s	w
+cell	D92	n	45306.0
+cell	E92	n	45320.0
+cell	F92	n	2.0
+cell	A93	s	diff_w_short
+cell	B93	s	DDiff3
+cell	C93	s	w
+cell	D93	n	45306.0
+cell	E93	n	45319.0
+cell	F93	n	1.0
+cell	A94	s	diff_w_neg
+cell	B94	s	DDiff3
+cell	C94	s	w
+cell	D94	n	45319.0
+cell	E94	n	45306.0
+cell	F94	n	-1.0
+cell	A95	s	diff_w_neg_full
+cell	B95	s	DDiff3
+cell	C95	s	w
+cell	D95	n	45320.0
+cell	E95	n	45306.0
+cell	F95	n	-2.0
+cell	A96	s	diff_ww_sundays
+cell	B96	s	DDiff3
+cell	C96	s	ww
+cell	D96	n	45305.0
+cell	E96	n	45312.0
+cell	F96	n	1.0
+cell	A97	s	diff_ww_none
+cell	B97	s	DDiff3
+cell	C97	s	ww
+cell	D97	n	45306.0
+cell	E97	n	45311.0
+cell	F97	n	0.0
+cell	A98	s	diff_ww_one
+cell	B98	s	DDiff3
+cell	C98	s	ww
+cell	D98	n	45306.0
+cell	E98	n	45312.0
+cell	F98	n	1.0
+cell	A99	s	diff_ww_neg
+cell	B99	s	DDiff3
+cell	C99	s	ww
+cell	D99	n	45312.0
+cell	E99	n	45306.0
+cell	F99	n	-1.0
+cell	A100	s	diff_ww_monday
+cell	B100	s	DDiff
+cell	C100	s	ww
+cell	D100	n	45305.0
+cell	E100	n	45306.0
+cell	F100	n	2.0
+cell	G100	n	1.0
+cell	A101	s	diff_ww_monday_none
+cell	B101	s	DDiff
+cell	C101	s	ww
+cell	D101	n	45306.0
+cell	E101	n	45312.0
+cell	F101	n	2.0
+cell	G101	n	0.0
+cell	A102	s	diff_ww_system
+cell	B102	s	DDiff
+cell	C102	s	ww
+cell	D102	n	45305.0
+cell	E102	n	45312.0
+cell	F102	n	0.0
+cell	G102	n	1.0
+cell	A103	s	diff_ww_saturday
+cell	B103	s	DDiff
+cell	C103	s	ww
+cell	D103	n	45306.0
+cell	E103	n	45318.0
+cell	F103	n	7.0
+cell	G103	n	2.0
+cell	A104	s	diff_ww_fourdays
+cell	B104	s	DDiff
+cell	C104	s	ww
+cell	D104	n	45291.0
+cell	E104	n	45306.0
+cell	F104	n	2.0
+cell	G104	n	2.0
+cell	H104	n	3.0
+cell	A105	s	diff_w_monday
+cell	B105	s	DDiff
+cell	C105	s	w
+cell	D105	n	45306.0
+cell	E105	n	45320.0
+cell	F105	n	2.0
+cell	G105	n	2.0
+cell	A106	s	diff_text
+cell	B106	s	DDiff3
+cell	C106	s	d
+cell	D106	s	2024-01-15
+cell	E106	s	2024-01-31
+cell	F106	n	16.0
+cell	A107	s	diff_empty
+cell	B107	s	DDiff3
+cell	C107	s	d
+cell	E107	n	45306.0
+cell	F107	n	45306.0
+cell	A108	s	diff_bad_date
+cell	B108	s	DDiff3
+cell	C108	s	d
+cell	D108	s	abc
+cell	E108	n	45306.0
+cell	F108	e	#VALUE!
+cell	A109	s	diff_bad_interval
+cell	B109	s	DDiff3
+cell	C109	s	x
+cell	D109	n	45306.0
+cell	E109	n	45307.0
+cell	F109	e	#VALUE!
+cell	A110	s	diff_upper
+cell	B110	s	DDiff3
+cell	C110	s	D
+cell	D110	n	45306.0
+cell	E110	n	45307.0
+cell	F110	n	1.0
+cell	A111	s	diff_bad_first_day
+cell	B111	s	DDiff
+cell	C111	s	ww
+cell	D111	n	45306.0
+cell	E111	n	45312.0
+cell	F111	n	8.0
+cell	G111	e	#VALUE!
+cell	A112	s	diff_bad_first_week
+cell	B112	s	DDiff
+cell	C112	s	ww
+cell	D112	n	45306.0
+cell	E112	n	45312.0
+cell	F112	n	1.0
+cell	G112	n	4.0
+cell	H112	n	1.0
+cell	A113	s	diff_neg_first_day
+cell	B113	s	DDiff
+cell	C113	s	d
+cell	D113	n	45306.0
+cell	E113	n	45312.0
+cell	F113	n	-1.0
+cell	G113	n	6.0
+cell	A114	s	part_yyyy
+cell	B114	s	DPart2
+cell	C114	s	yyyy
+cell	D114	n	45322.75
+cell	E114	n	2024.0
+cell	A115	s	part_q
+cell	B115	s	DPart2
+cell	C115	s	q
+cell	D115	n	45382.0
+cell	E115	n	1.0
+cell	A116	s	part_q_4
+cell	B116	s	DPart2
+cell	C116	s	q
+cell	D116	n	45657.0
+cell	E116	n	4.0
+cell	A117	s	part_m
+cell	B117	s	DPart2
+cell	C117	s	m
+cell	D117	n	45322.0
+cell	E117	n	1.0
+cell	A118	s	part_y
+cell	B118	s	DPart2
+cell	C118	s	y
+cell	D118	n	45657.0
+cell	E118	n	366.0
+cell	A119	s	part_y_1900
+cell	B119	s	DPart2
+cell	C119	s	y
+cell	D119	n	61.0
+cell	E119	n	60.0
+cell	A120	s	part_y_1900_60
+cell	B120	s	DPart2
+cell	C120	s	y
+cell	D120	n	60.0
+cell	E120	n	59.0
+cell	A121	s	part_d
+cell	B121	s	DPart2
+cell	C121	s	d
+cell	D121	n	45322.0
+cell	E121	n	31.0
+cell	A122	s	part_w
+cell	B122	s	DPart2
+cell	C122	s	w
+cell	D122	n	45306.0
+cell	E122	n	2.0
+cell	A123	s	part_w_monday
+cell	B123	s	DPart
+cell	C123	s	w
+cell	D123	n	45306.0
+cell	E123	n	2.0
+cell	F123	n	1.0
+cell	A124	s	part_w_saturday
+cell	B124	s	DPart
+cell	C124	s	w
+cell	D124	n	45306.0
+cell	E124	n	7.0
+cell	F124	n	3.0
+cell	A125	s	part_h
+cell	B125	s	DPart2
+cell	C125	s	h
+cell	D125	n	45322.75
+cell	E125	n	18.0
+cell	A126	s	part_n
+cell	B126	s	DPart2
+cell	C126	s	n
+cell	D126	n	45306.0104166666
+cell	E126	n	15.0
+cell	A127	s	part_s
+cell	B127	s	DPart2
+cell	C127	s	s
+cell	D127	n	45306.0000231481
+cell	E127	n	2.0
+cell	A128	s	part_h_negserial
+cell	B128	s	DPart2
+cell	C128	s	h
+cell	D128	n	-1.75
+cell	E128	n	18.0
+cell	A129	s	part_d_negserial
+cell	B129	s	DPart2
+cell	C129	s	d
+cell	D129	n	-1.75
+cell	E129	n	29.0
+cell	A130	s	part_upper
+cell	B130	s	DPart2
+cell	C130	s	YYYY
+cell	D130	n	45306.0
+cell	E130	n	2024.0
+cell	A131	s	part_text
+cell	B131	s	DPart2
+cell	C131	s	m
+cell	D131	s	2024-03-31
+cell	E131	n	3.0
+cell	A132	s	part_empty
+cell	B132	s	DPart2
+cell	C132	s	d
+cell	E132	n	30.0
+cell	A133	s	part_bad_interval
+cell	B133	s	DPart2
+cell	C133	s	x
+cell	D133	n	45306.0
+cell	E133	e	#VALUE!
+cell	A134	s	part_bad_date
+cell	B134	s	DPart2
+cell	C134	s	d
+cell	D134	s	abc
+cell	E134	e	#VALUE!
+cell	A135	s	part_bad_first_day
+cell	B135	s	DPart
+cell	C135	s	w
+cell	D135	n	45306.0
+cell	E135	n	8.0
+cell	F135	e	#VALUE!
+cell	A136	s	part_bad_first_week
+cell	B136	s	DPart
+cell	C136	s	ww
+cell	D136	n	45306.0
+cell	E136	n	1.0
+cell	F136	n	4.0
+cell	G136	e	#VALUE!
+cell	A137	s	part_ww
+cell	B137	s	DPart2
+cell	C137	s	ww
+cell	D137	n	45306.0
+cell	E137	n	3.0
+cell	A138	s	part_ww_jan1
+cell	B138	s	DPart2
+cell	C138	s	ww
+cell	D138	n	45292.0
+cell	E138	n	1.0
+cell	A139	s	part_ww_dec31
+cell	B139	s	DPart2
+cell	C139	s	ww
+cell	D139	n	45657.0
+cell	E139	n	53.0
+cell	A140	s	part_ww_jan3_2021
+cell	B140	s	DPart2
+cell	C140	s	ww
+cell	D140	n	44199.0
+cell	E140	n	2.0
+cell	A141	s	part_ww_monday
+cell	B141	s	DPart
+cell	C141	s	ww
+cell	D141	n	44199.0
+cell	E141	n	2.0
+cell	F141	n	1.0
+cell	A142	s	part_ww_fourdays_jan1_2021
+cell	B142	s	DPart
+cell	C142	s	ww
+cell	D142	n	44197.0
+cell	E142	n	2.0
+cell	F142	n	2.0
+cell	G142	n	53.0
+cell	A143	s	part_ww_fourdays_jan3_2021
+cell	B143	s	DPart
+cell	C143	s	ww
+cell	D143	n	44199.0
+cell	E143	n	2.0
+cell	F143	n	2.0
+cell	G143	n	53.0
+cell	A144	s	part_ww_fourdays_dec31_2020
+cell	B144	s	DPart
+cell	C144	s	ww
+cell	D144	n	44196.0
+cell	E144	n	2.0
+cell	F144	n	2.0
+cell	G144	n	53.0
+cell	A145	s	part_ww_fourdays_dec30_2024
+cell	B145	s	DPart
+cell	C145	s	ww
+cell	D145	n	45656.0
+cell	E145	n	2.0
+cell	F145	n	2.0
+cell	G145	n	1.0
+cell	A146	s	part_ww_fourdays_dec31_2024
+cell	B146	s	DPart
+cell	C146	s	ww
+cell	D146	n	45657.0
+cell	E146	n	2.0
+cell	F146	n	2.0
+cell	G146	n	1.0
+cell	A147	s	part_ww_fourdays_jan1_2026
+cell	B147	s	DPart
+cell	C147	s	ww
+cell	D147	n	46023.0
+cell	E147	n	2.0
+cell	F147	n	2.0
+cell	G147	n	1.0
+cell	A148	s	part_ww_fourdays_dec29_2003
+cell	B148	s	DPart
+cell	C148	s	ww
+cell	D148	n	37984.0
+cell	E148	n	2.0
+cell	F148	n	2.0
+cell	G148	n	1.0
+cell	A149	s	part_ww_fourdays_dec29_2008
+cell	B149	s	DPart
+cell	C149	s	ww
+cell	D149	n	39811.0
+cell	E149	n	2.0
+cell	F149	n	2.0
+cell	G149	n	1.0
+cell	A150	s	part_ww_fourdays_dec31_2007
+cell	B150	s	DPart
+cell	C150	s	ww
+cell	D150	n	39447.0
+cell	E150	n	2.0
+cell	F150	n	2.0
+cell	G150	n	1.0
+cell	A151	s	part_ww_fourdays_dec30_2013
+cell	B151	s	DPart
+cell	C151	s	ww
+cell	D151	n	41638.0
+cell	E151	n	2.0
+cell	F151	n	2.0
+cell	G151	n	1.0
+cell	A152	s	part_ww_fourdays_dec30_2019
+cell	B152	s	DPart
+cell	C152	s	ww
+cell	D152	n	43829.0
+cell	E152	n	2.0
+cell	F152	n	2.0
+cell	G152	n	1.0
+cell	A153	s	part_ww_fourdays_sunday
+cell	B153	s	DPart
+cell	C153	s	ww
+cell	D153	n	44197.0
+cell	E153	n	1.0
+cell	F153	n	2.0
+cell	G153	n	53.0
+cell	A154	s	part_ww_fullweek_jan1_2021
+cell	B154	s	DPart
+cell	C154	s	ww
+cell	D154	n	44197.0
+cell	E154	n	2.0
+cell	F154	n	3.0
+cell	G154	n	52.0
+cell	A155	s	part_ww_fullweek_jan3_2021
+cell	B155	s	DPart
+cell	C155	s	ww
+cell	D155	n	44199.0
+cell	E155	n	1.0
+cell	F155	n	3.0
+cell	G155	n	1.0
+cell	A156	s	part_ww_fullweek_dec31_2024
+cell	B156	s	DPart
+cell	C156	s	ww
+cell	D156	n	45657.0
+cell	E156	n	2.0
+cell	F156	n	3.0
+cell	G156	n	53.0
+cell	A157	s	part_ww_fullweek_jan15_2024
+cell	B157	s	DPart
+cell	C157	s	ww
+cell	D157	n	45306.0
+cell	E157	n	2.0
+cell	F157	n	3.0
+cell	G157	n	3.0
+cell	A158	s	part_ww_system
+cell	B158	s	DPart
+cell	C158	s	ww
+cell	D158	n	45306.0
+cell	E158	n	0.0
+cell	F158	n	0.0
+cell	G158	n	3.0
+cell	A159	s	types
+cell	B159	s	DIntervalTypes
+cell	C159	s	Date Long Integer
+cell	A160	s	nulls
+cell	B160	s	DIntervalNull
+cell	C160	s	Null Null Null Null
+cell	A161	s	constants
+cell	B161	s	DIntervalConstants
+cell	C161	s	1 1 2024-2-29 0:0:0
+cell	A162	s	months_loop
+cell	B162	s	DAddMonthsLoop
+cell	C162	n	45322.0
+cell	D162	n	3.0
+cell	E162	s	2024-4-29 0:0:0
+cell	A163	s	months_loop_12
+cell	B163	s	DAddMonthsLoop
+cell	C163	n	45322.0
+cell	D163	n	12.0
+cell	E163	s	2025-1-29 0:0:0
+case	add_m_clamp_leap	F2	DAdd(C2,D2,E2)	s	2024-2-29 0:0:0
+case	add_m_clamp	F3	DAdd(C3,D3,E3)	s	2023-2-28 0:0:0
+case	add_m_13	F4	DAdd(C4,D4,E4)	s	2025-2-28 0:0:0
+case	add_m_neg	F5	DAdd(C5,D5,E5)	s	2023-12-31 0:0:0
+case	add_m_neg_year	F6	DAdd(C6,D6,E6)	s	2021-12-31 0:0:0
+case	add_m_time	F7	DAdd(C7,D7,E7)	s	2024-2-29 18:0:0
+case	add_m_upper	F8	DAdd(C8,D8,E8)	s	2024-2-29 0:0:0
+case	add_yyyy_leap	F9	DAdd(C9,D9,E9)	s	2025-2-28 0:0:0
+case	add_yyyy_4	F10	DAdd(C10,D10,E10)	s	2028-2-29 0:0:0
+case	add_yyyy_neg	F11	DAdd(C11,D11,E11)	s	1900-2-28 0:0:0
+case	add_q	F12	DAdd(C12,D12,E12)	s	2024-4-30 0:0:0
+case	add_q_neg	F13	DAdd(C13,D13,E13)	s	2023-12-31 0:0:0
+case	add_d	F14	DAdd(C14,D14,E14)	s	2024-2-1 0:0:0
+case	add_y	F15	DAdd(C15,D15,E15)	s	2024-2-1 0:0:0
+case	add_w	F16	DAdd(C16,D16,E16)	s	2024-2-1 0:0:0
+case	add_w_saturday	F17	DAdd(C17,D17,E17)	s	2024-2-3 0:0:0
+case	add_ww	F18	DAdd(C18,D18,E18)	s	2024-2-14 0:0:0
+case	add_d_neg	F19	DAdd(C19,D19,E19)	s	1899-12-30 0:0:0
+case	add_d_across_60	F20	DAdd(C20,D20,E20)	s	1900-3-1 0:0:0
+case	add_d_time	F21	DAdd(C21,D21,E21)	s	2024-2-1 18:0:0
+case	add_h	F22	DAdd(C22,D22,E22)	s	2024-1-16 1:0:0
+case	add_h_neg	F23	DAdd(C23,D23,E23)	s	2024-1-14 23:0:0
+case	add_n	F24	DAdd(C24,D24,E24)	s	2024-1-14 22:30:0
+case	add_s	F25	DAdd(C25,D25,E25)	s	2024-1-15 1:0:0
+case	add_s_big	F26	DAdd(C26,D26,E26)	s	2024-1-16 15:46:40
+case	add_h_upper	F27	DAdd(C27,D27,E27)	s	2024-1-15 1:0:0
+case	add_d_negserial	F28	DAddNum(C28,D28,E28)	n	0.25
+case	add_h_negserial	F29	DAddNum(C29,D29,E29)	n	0.25
+case	add_h_negserial_frac	F30	DAddNum(C30,D30,E30)	n	0.7916666666666666
+case	add_h_to_negative	F31	DAddNum(C31,D31,E31)	n	-1.0
+case	add_n_to_negative	F32	DAddNum(C32,D32,E32)	n	-1.9993055555555554
+case	add_m_negserial	F33	DAddNum(C33,D33,E33)	n	-31.25
+case	add_d_num	F34	DAddNum(C34,D34,E34)	n	45336.0
+case	add_h_num	F35	DAddNum(C35,D35,E35)	n	45306.25
+case	add_d_half	F36	DAdd(C36,D36,E36)	s	2024-1-16 0:0:0
+case	add_d_2_5	F37	DAdd(C37,D37,E37)	s	2024-1-17 0:0:0
+case	add_d_neg_half	F38	DAdd(C38,D38,E38)	s	2024-1-14 0:0:0
+case	add_d_0_4	F39	DAdd(C39,D39,E39)	s	2024-1-15 0:0:0
+case	add_d_0_6	F40	DAdd(C40,D40,E40)	s	2024-1-15 0:0:0
+case	add_m_half	F41	DAdd(C41,D41,E41)	s	2024-2-15 0:0:0
+case	add_h_half	F42	DAdd(C42,D42,E42)	s	2024-1-15 1:0:0
+case	add_s_half	F43	DAdd(C43,D43,E43)	s	2024-1-15 0:0:0
+case	add_n_text	F44	DAdd(C44,D44,E44)	s	2024-1-17 0:0:0
+case	add_n_empty	F45	DAdd(C45,D45,E45)	s	2024-1-15 0:0:0
+case	add_n_bool	F46	DAdd(C46,D46,E46)	s	2024-1-14 0:0:0
+case	add_n_bad_text	F47	DAdd(C47,D47,E47)	e	#VALUE!
+case	add_n_huge	F48	DAdd(C48,D48,E48)	e	#VALUE!
+case	add_date_text	F49	DAdd(C49,D49,E49)	s	2024-2-29 0:0:0
+case	add_date_text_time	F50	DAdd(C50,D50,E50)	s	2024-2-1 0:30:0
+case	add_date_empty	F51	DAdd(C51,D51,E51)	s	1899-12-31 0:0:0
+case	add_date_bool	F52	DAdd(C52,D52,E52)	s	1899-12-30 0:0:0
+case	add_date_bad	F53	DAdd(C53,D53,E53)	e	#VALUE!
+case	add_date_cell	F54	DAdd(C54,D54,E54)	s	2024-2-1 0:0:0
+case	add_past_9999	F55	DAdd(C55,D55,E55)	e	#VALUE!
+case	add_9999_last	F56	DAdd(C56,D56,E56)	s	9999-12-31 23:59:59
+case	add_yyyy_past_9999	F57	DAdd(C57,D57,E57)	e	#VALUE!
+case	add_before_100	F58	DAdd(C58,D58,E58)	e	#VALUE!
+case	add_m_before_100	F59	DAdd(C59,D59,E59)	e	#VALUE!
+case	add_bad_interval	F60	DAdd(C60,D60,E60)	e	#VALUE!
+case	add_dd_interval	F61	DAdd(C61,D61,E61)	e	#VALUE!
+case	add_empty_interval	F62	DAdd(C62,D62,E62)	e	#VALUE!
+case	add_space_interval	F63	DAdd(C63,D63,E63)	e	#VALUE!
+case	add_num_interval	F64	DAdd(C64,D64,E64)	e	#VALUE!
+case	diff_d	F65	DDiff3(C65,D65,E65)	n	16.0
+case	diff_d_neg	F66	DDiff3(C66,D66,E66)	n	-16.0
+case	diff_d_time	F67	DDiff3(C67,D67,E67)	n	1.0
+case	diff_d_time_neg	F68	DDiff3(C68,D68,E68)	n	-1.0
+case	diff_d_same	F69	DDiff3(C69,D69,E69)	n	0.0
+case	diff_y	F70	DDiff3(C70,D70,E70)	n	16.0
+case	diff_d_across_60	F71	DDiff3(C71,D71,E71)	n	2.0
+case	diff_m	F72	DDiff3(C72,D72,E72)	n	1.0
+case	diff_m_year	F73	DDiff3(C73,D73,E73)	n	1.0
+case	diff_m_neg	F74	DDiff3(C74,D74,E74)	n	-1.0
+case	diff_yyyy	F75	DDiff3(C75,D75,E75)	n	1.0
+case	diff_yyyy_same	F76	DDiff3(C76,D76,E76)	n	0.0
+case	diff_yyyy_neg	F77	DDiff3(C77,D77,E77)	n	-125.0
+case	diff_q	F78	DDiff3(C78,D78,E78)	n	1.0
+case	diff_q_year	F79	DDiff3(C79,D79,E79)	n	4.0
+case	diff_h	F80	DDiff3(C80,D80,E80)	n	1.0
+case	diff_h_same	F81	DDiff3(C81,D81,E81)	n	0.0
+case	diff_h_neg	F82	DDiff3(C82,D82,E82)	n	-1.0
+case	diff_n	F83	DDiff3(C83,D83,E83)	n	720.0
+case	diff_s	F84	DDiff3(C84,D84,E84)	n	86400.0
+case	diff_s_overflow	F85	DDiff3(C85,D85,E85)	n	3914438400.0
+case	diff_n_big	F86	DDiff3(C86,D86,E86)	n	65240640.0
+case	diff_d_negserial	F87	DDiff3(C87,D87,E87)	n	1.0
+case	diff_d_negserial_same	F88	DDiff3(C88,D88,E88)	n	0.0
+case	diff_h_negserial	F89	DDiff3(C89,D89,E89)	n	24.0
+case	diff_h_negserial_same_day	F90	DDiff3(C90,D90,E90)	n	-11.0
+case	diff_n_negserial	F91	DDiff3(C91,D91,E91)	n	1.0
+case	diff_w	F92	DDiff3(C92,D92,E92)	n	2.0
+case	diff_w_short	F93	DDiff3(C93,D93,E93)	n	1.0
+case	diff_w_neg	F94	DDiff3(C94,D94,E94)	n	-1.0
+case	diff_w_neg_full	F95	DDiff3(C95,D95,E95)	n	-2.0
+case	diff_ww_sundays	F96	DDiff3(C96,D96,E96)	n	1.0
+case	diff_ww_none	F97	DDiff3(C97,D97,E97)	n	0.0
+case	diff_ww_one	F98	DDiff3(C98,D98,E98)	n	1.0
+case	diff_ww_neg	F99	DDiff3(C99,D99,E99)	n	-1.0
+case	diff_ww_monday	G100	DDiff(C100,D100,E100,F100)	n	1.0
+case	diff_ww_monday_none	G101	DDiff(C101,D101,E101,F101)	n	0.0
+case	diff_ww_system	G102	DDiff(C102,D102,E102,F102)	n	1.0
+case	diff_ww_saturday	G103	DDiff(C103,D103,E103,F103)	n	2.0
+case	diff_ww_fourdays	H104	DDiff(C104,D104,E104,F104,G104)	n	3.0
+case	diff_w_monday	G105	DDiff(C105,D105,E105,F105)	n	2.0
+case	diff_text	F106	DDiff3(C106,D106,E106)	n	16.0
+case	diff_empty	F107	DDiff3(C107,D107,E107)	n	45306.0
+case	diff_bad_date	F108	DDiff3(C108,D108,E108)	e	#VALUE!
+case	diff_bad_interval	F109	DDiff3(C109,D109,E109)	e	#VALUE!
+case	diff_upper	F110	DDiff3(C110,D110,E110)	n	1.0
+case	diff_bad_first_day	G111	DDiff(C111,D111,E111,F111)	e	#VALUE!
+case	diff_bad_first_week	H112	DDiff(C112,D112,E112,F112,G112)	n	1.0
+case	diff_neg_first_day	G113	DDiff(C113,D113,E113,F113)	n	6.0
+case	part_yyyy	E114	DPart2(C114,D114)	n	2024.0
+case	part_q	E115	DPart2(C115,D115)	n	1.0
+case	part_q_4	E116	DPart2(C116,D116)	n	4.0
+case	part_m	E117	DPart2(C117,D117)	n	1.0
+case	part_y	E118	DPart2(C118,D118)	n	366.0
+case	part_y_1900	E119	DPart2(C119,D119)	n	60.0
+case	part_y_1900_60	E120	DPart2(C120,D120)	n	59.0
+case	part_d	E121	DPart2(C121,D121)	n	31.0
+case	part_w	E122	DPart2(C122,D122)	n	2.0
+case	part_w_monday	F123	DPart(C123,D123,E123)	n	1.0
+case	part_w_saturday	F124	DPart(C124,D124,E124)	n	3.0
+case	part_h	E125	DPart2(C125,D125)	n	18.0
+case	part_n	E126	DPart2(C126,D126)	n	15.0
+case	part_s	E127	DPart2(C127,D127)	n	2.0
+case	part_h_negserial	E128	DPart2(C128,D128)	n	18.0
+case	part_d_negserial	E129	DPart2(C129,D129)	n	29.0
+case	part_upper	E130	DPart2(C130,D130)	n	2024.0
+case	part_text	E131	DPart2(C131,D131)	n	3.0
+case	part_empty	E132	DPart2(C132,D132)	n	30.0
+case	part_bad_interval	E133	DPart2(C133,D133)	e	#VALUE!
+case	part_bad_date	E134	DPart2(C134,D134)	e	#VALUE!
+case	part_bad_first_day	F135	DPart(C135,D135,E135)	e	#VALUE!
+case	part_bad_first_week	G136	DPart(C136,D136,E136,F136)	e	#VALUE!
+case	part_ww	E137	DPart2(C137,D137)	n	3.0
+case	part_ww_jan1	E138	DPart2(C138,D138)	n	1.0
+case	part_ww_dec31	E139	DPart2(C139,D139)	n	53.0
+case	part_ww_jan3_2021	E140	DPart2(C140,D140)	n	2.0
+case	part_ww_monday	F141	DPart(C141,D141,E141)	n	1.0
+case	part_ww_fourdays_jan1_2021	G142	DPart(C142,D142,E142,F142)	n	53.0
+case	part_ww_fourdays_jan3_2021	G143	DPart(C143,D143,E143,F143)	n	53.0
+case	part_ww_fourdays_dec31_2020	G144	DPart(C144,D144,E144,F144)	n	53.0
+case	part_ww_fourdays_dec30_2024	G145	DPart(C145,D145,E145,F145)	n	1.0
+case	part_ww_fourdays_dec31_2024	G146	DPart(C146,D146,E146,F146)	n	1.0
+case	part_ww_fourdays_jan1_2026	G147	DPart(C147,D147,E147,F147)	n	1.0
+case	part_ww_fourdays_dec29_2003	G148	DPart(C148,D148,E148,F148)	n	1.0
+case	part_ww_fourdays_dec29_2008	G149	DPart(C149,D149,E149,F149)	n	1.0
+case	part_ww_fourdays_dec31_2007	G150	DPart(C150,D150,E150,F150)	n	1.0
+case	part_ww_fourdays_dec30_2013	G151	DPart(C151,D151,E151,F151)	n	1.0
+case	part_ww_fourdays_dec30_2019	G152	DPart(C152,D152,E152,F152)	n	1.0
+case	part_ww_fourdays_sunday	G153	DPart(C153,D153,E153,F153)	n	53.0
+case	part_ww_fullweek_jan1_2021	G154	DPart(C154,D154,E154,F154)	n	52.0
+case	part_ww_fullweek_jan3_2021	G155	DPart(C155,D155,E155,F155)	n	1.0
+case	part_ww_fullweek_dec31_2024	G156	DPart(C156,D156,E156,F156)	n	53.0
+case	part_ww_fullweek_jan15_2024	G157	DPart(C157,D157,E157,F157)	n	3.0
+case	part_ww_system	G158	DPart(C158,D158,E158,F158)	n	3.0
+case	types	C159	DIntervalTypes()	s	Date Long Integer
+case	nulls	C160	DIntervalNull()	s	Null Null Null Null
+case	constants	C161	DIntervalConstants()	s	1 1 2024-2-29 0:0:0
+case	months_loop	E162	DAddMonthsLoop(C162,D162)	s	2024-4-29 0:0:0
+case	months_loop_12	E163	DAddMonthsLoop(C163,D163)	s	2025-1-29 0:0:0

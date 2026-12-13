@@ -1,0 +1,992 @@
+# Excel's saved results for the strings VBA test workbook. Generated; don't edit.
+sheet	strings	162	9
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	len_text
+cell	B2	s	StrLen
+cell	C2	s	abc
+cell	D2	n	3.0
+cell	A3	s	len_blank_text
+cell	B3	s	StrLen
+cell	C3	s	
+cell	D3	n	0.0
+cell	A4	s	len_empty
+cell	B4	s	StrLen
+cell	D4	n	0.0
+cell	A5	s	len_num
+cell	B5	s	StrLen
+cell	C5	n	12.0
+cell	D5	n	2.0
+cell	A6	s	len_neg_frac
+cell	B6	s	StrLen
+cell	C6	n	-0.5
+cell	D6	n	4.0
+cell	A7	s	len_bool
+cell	B7	s	StrLen
+cell	C7	b	TRUE
+cell	D7	n	4.0
+cell	A8	s	len_emoji
+cell	B8	s	StrLen
+cell	C8	s	😀
+cell	D8	n	2.0
+cell	A9	s	len_accent
+cell	B9	s	StrLen
+cell	C9	s	é
+cell	D9	n	1.0
+cell	A10	s	len_err
+cell	B10	s	StrLen
+cell	C10	e	#N/A
+cell	D10	e	#VALUE!
+cell	A11	s	left_1
+cell	B11	s	StrLeft
+cell	C11	s	abc
+cell	D11	n	1.0
+cell	E11	s	[a]
+cell	A12	s	left_past_end
+cell	B12	s	StrLeft
+cell	C12	s	abc
+cell	D12	n	5.0
+cell	E12	s	[abc]
+cell	A13	s	left_zero
+cell	B13	s	StrLeft
+cell	C13	s	abc
+cell	D13	n	0.0
+cell	E13	s	[]
+cell	A14	s	left_neg
+cell	B14	s	StrLeft
+cell	C14	s	abc
+cell	D14	n	-1.0
+cell	E14	e	#VALUE!
+cell	A15	s	left_frac_even
+cell	B15	s	StrLeft
+cell	C15	s	abcdef
+cell	D15	n	2.5
+cell	E15	s	[ab]
+cell	A16	s	left_frac_odd
+cell	B16	s	StrLeft
+cell	C16	s	abcdef
+cell	D16	n	1.5
+cell	E16	s	[ab]
+cell	A17	s	left_num
+cell	B17	s	StrLeft
+cell	C17	n	12345.0
+cell	D17	n	2.0
+cell	E17	s	[12]
+cell	A18	s	left_text_n
+cell	B18	s	StrLeft
+cell	C18	s	abc
+cell	D18	s	2
+cell	E18	s	[ab]
+cell	A19	s	left_empty_n
+cell	B19	s	StrLeft
+cell	C19	s	abc
+cell	E19	s	[]
+cell	A20	s	right_1
+cell	B20	s	StrRight
+cell	C20	s	abc
+cell	D20	n	1.0
+cell	E20	s	[c]
+cell	A21	s	right_past_end
+cell	B21	s	StrRight
+cell	C21	s	abc
+cell	D21	n	5.0
+cell	E21	s	[abc]
+cell	A22	s	right_neg
+cell	B22	s	StrRight
+cell	C22	s	abc
+cell	D22	n	-1.0
+cell	E22	e	#VALUE!
+cell	A23	s	mid_from_2
+cell	B23	s	StrMid
+cell	C23	s	abc
+cell	D23	n	2.0
+cell	E23	s	[bc]
+cell	A24	s	mid_at_end
+cell	B24	s	StrMid
+cell	C24	s	abc
+cell	D24	n	3.0
+cell	E24	s	[c]
+cell	A25	s	mid_past_end
+cell	B25	s	StrMid
+cell	C25	s	abc
+cell	D25	n	4.0
+cell	E25	s	[]
+cell	A26	s	mid_far_past_end
+cell	B26	s	StrMid
+cell	C26	s	abc
+cell	D26	n	10.0
+cell	E26	s	[]
+cell	A27	s	mid_zero
+cell	B27	s	StrMid
+cell	C27	s	abc
+cell	D27	n	0.0
+cell	E27	e	#VALUE!
+cell	A28	s	mid_len
+cell	B28	s	StrMid
+cell	C28	s	abcdef
+cell	D28	n	2.0
+cell	E28	n	3.0
+cell	F28	s	[bcd]
+cell	A29	s	mid_len_past_end
+cell	B29	s	StrMid
+cell	C29	s	abc
+cell	D29	n	2.0
+cell	E29	n	100.0
+cell	F29	s	[bc]
+cell	A30	s	mid_len_zero
+cell	B30	s	StrMid
+cell	C30	s	abc
+cell	D30	n	2.0
+cell	E30	n	0.0
+cell	F30	s	[]
+cell	A31	s	mid_len_neg
+cell	B31	s	StrMid
+cell	C31	s	abc
+cell	D31	n	1.0
+cell	E31	n	-1.0
+cell	F31	e	#VALUE!
+cell	A32	s	mid_frac
+cell	B32	s	StrMid
+cell	C32	s	abcdef
+cell	D32	n	2.5
+cell	E32	n	1.0
+cell	F32	s	[b]
+cell	A33	s	mid_empty_len
+cell	B33	s	StrMid
+cell	C33	s	abc
+cell	D33	n	1.0
+cell	F33	s	[]
+cell	A34	s	leftdollar_empty
+cell	B34	s	StrLeftDollar
+cell	D34	n	3.0
+cell	E34	s	[]
+cell	A35	s	leftdollar_num
+cell	B35	s	StrLeftDollar
+cell	C35	n	3.14159
+cell	D35	n	4.0
+cell	E35	s	[3.14]
+cell	A36	s	leftdollar_err
+cell	B36	s	StrLeftDollar
+cell	C36	e	#N/A
+cell	D36	n	1.0
+cell	E36	e	#VALUE!
+cell	A37	s	instr_found
+cell	B37	s	StrInStr
+cell	C37	s	abcabc
+cell	D37	s	c
+cell	E37	n	3.0
+cell	A38	s	instr_missing
+cell	B38	s	StrInStr
+cell	C38	s	abc
+cell	D38	s	z
+cell	E38	n	0.0
+cell	A39	s	instr_case
+cell	B39	s	StrInStr
+cell	C39	s	abc
+cell	D39	s	B
+cell	E39	n	0.0
+cell	A40	s	instr_find_blank
+cell	B40	s	StrInStr
+cell	C40	s	abc
+cell	D40	s	
+cell	E40	n	1.0
+cell	A41	s	instr_both_blank
+cell	B41	s	StrInStr
+cell	C41	s	
+cell	D41	s	
+cell	E41	n	0.0
+cell	A42	s	instr_in_blank
+cell	B42	s	StrInStr
+cell	C42	s	
+cell	D42	s	a
+cell	E42	n	0.0
+cell	A43	s	instr_num
+cell	B43	s	StrInStr
+cell	C43	n	12345.0
+cell	D43	n	34.0
+cell	E43	n	3.0
+cell	A44	s	instrfrom_start2
+cell	B44	s	StrInStrFrom
+cell	C44	n	2.0
+cell	D44	s	abcabc
+cell	E44	s	a
+cell	F44	n	0.0
+cell	G44	n	4.0
+cell	A45	s	instrfrom_start_end
+cell	B45	s	StrInStrFrom
+cell	C45	n	6.0
+cell	D45	s	abcabc
+cell	E45	s	c
+cell	F45	n	0.0
+cell	G45	n	6.0
+cell	A46	s	instrfrom_past_end
+cell	B46	s	StrInStrFrom
+cell	C46	n	7.0
+cell	D46	s	abcabc
+cell	E46	s	c
+cell	F46	n	0.0
+cell	G46	n	0.0
+cell	A47	s	instrfrom_past_end_blank
+cell	B47	s	StrInStrFrom
+cell	C47	n	7.0
+cell	D47	s	abcabc
+cell	E47	s	
+cell	F47	n	0.0
+cell	G47	n	7.0
+cell	A48	s	instrfrom_start_len_blank
+cell	B48	s	StrInStrFrom
+cell	C48	n	4.0
+cell	D48	s	abc
+cell	E48	s	
+cell	F48	n	0.0
+cell	G48	n	4.0
+cell	A49	s	instrfrom_zero
+cell	B49	s	StrInStrFrom
+cell	C49	n	0.0
+cell	D49	s	abc
+cell	E49	s	a
+cell	F49	n	0.0
+cell	G49	e	#VALUE!
+cell	A50	s	instrfrom_text
+cell	B50	s	StrInStrFrom
+cell	C50	n	1.0
+cell	D50	s	ABC
+cell	E50	s	b
+cell	F50	n	1.0
+cell	G50	n	2.0
+cell	A51	s	instrfrom_binary
+cell	B51	s	StrInStrFrom
+cell	C51	n	1.0
+cell	D51	s	ABC
+cell	E51	s	b
+cell	F51	n	0.0
+cell	G51	n	0.0
+cell	A52	s	instrrev_default
+cell	B52	s	StrInStrRev
+cell	C52	s	abcabc
+cell	D52	s	bc
+cell	E52	n	5.0
+cell	A53	s	instrrev_start
+cell	B53	s	StrInStrRev
+cell	C53	s	abcabc
+cell	D53	s	bc
+cell	E53	n	4.0
+cell	F53	n	2.0
+cell	A54	s	instrrev_start_mid
+cell	B54	s	StrInStrRev
+cell	C54	s	abcabc
+cell	D54	s	bc
+cell	E54	n	5.0
+cell	F54	n	2.0
+cell	A55	s	instrrev_past_end
+cell	B55	s	StrInStrRev
+cell	C55	s	abcabc
+cell	D55	s	bc
+cell	E55	n	10.0
+cell	F55	n	0.0
+cell	A56	s	instrrev_blank_find
+cell	B56	s	StrInStrRev
+cell	C56	s	abc
+cell	D56	s	
+cell	E56	n	3.0
+cell	A57	s	instrrev_zero
+cell	B57	s	StrInStrRev
+cell	C57	s	abc
+cell	D57	s	a
+cell	E57	n	0.0
+cell	F57	e	#VALUE!
+cell	A58	s	instrrev_text
+cell	B58	s	StrInStrRev
+cell	C58	s	abcABC
+cell	D58	s	b
+cell	E58	n	-1.0
+cell	F58	n	1.0
+cell	G58	n	5.0
+cell	A59	s	instrrev_missing
+cell	B59	s	StrInStrRev
+cell	C59	s	abc
+cell	D59	s	z
+cell	E59	n	0.0
+cell	A60	s	replace_all
+cell	B60	s	StrReplace
+cell	C60	s	aaa
+cell	D60	s	a
+cell	E60	s	b
+cell	F60	s	[bbb]
+cell	A61	s	replace_start
+cell	B61	s	StrReplace
+cell	C61	s	aaa
+cell	D61	s	a
+cell	E61	s	b
+cell	F61	n	2.0
+cell	G61	s	[bb]
+cell	A62	s	replace_count
+cell	B62	s	StrReplace
+cell	C62	s	aaa
+cell	D62	s	a
+cell	E62	s	b
+cell	F62	n	1.0
+cell	G62	n	1.0
+cell	H62	s	[baa]
+cell	A63	s	replace_find_blank
+cell	B63	s	StrReplace
+cell	C63	s	abc
+cell	D63	s	
+cell	E63	s	x
+cell	F63	s	[abc]
+cell	A64	s	replace_with_blank
+cell	B64	s	StrReplace
+cell	C64	s	a-b-c
+cell	D64	s	-
+cell	E64	s	
+cell	F64	s	[abc]
+cell	A65	s	replace_case
+cell	B65	s	StrReplace
+cell	C65	s	aAa
+cell	D65	s	a
+cell	E65	s	x
+cell	F65	s	[xAx]
+cell	A66	s	replace_case_text
+cell	B66	s	StrReplace
+cell	C66	s	aAa
+cell	D66	s	a
+cell	E66	s	x
+cell	F66	n	1.0
+cell	G66	n	-1.0
+cell	H66	n	1.0
+cell	I66	s	[xxx]
+cell	A67	s	replace_overlap
+cell	B67	s	StrReplace
+cell	C67	s	aaaa
+cell	D67	s	aa
+cell	E67	s	b
+cell	F67	s	[bb]
+cell	A68	s	replace_start_past_end
+cell	B68	s	StrReplace
+cell	C68	s	abc
+cell	D68	s	a
+cell	E68	s	x
+cell	F68	n	5.0
+cell	G68	s	[]
+cell	A69	s	replace_count_zero
+cell	B69	s	StrReplace
+cell	C69	s	aaa
+cell	D69	s	a
+cell	E69	s	b
+cell	F69	n	1.0
+cell	G69	n	0.0
+cell	H69	s	[aaa]
+cell	A70	s	split_basic
+cell	B70	s	StrSplitJoin
+cell	C70	s	a,b,c
+cell	D70	s	,
+cell	E70	s	|
+cell	F70	s	[a|b|c]
+cell	A71	s	split_empty_parts
+cell	B71	s	StrSplitJoin
+cell	C71	s	a,,b,
+cell	D71	s	,
+cell	E71	s	|
+cell	F71	s	[a||b|]
+cell	A72	s	split_blank
+cell	B72	s	StrSplitJoin
+cell	C72	s	
+cell	D72	s	,
+cell	E72	s	|
+cell	F72	s	[]
+cell	A73	s	split_no_delim
+cell	B73	s	StrSplitJoin
+cell	C73	s	abc
+cell	D73	s	,
+cell	E73	s	|
+cell	F73	s	[abc]
+cell	A74	s	split_blank_delim
+cell	B74	s	StrSplitJoin
+cell	C74	s	a b
+cell	D74	s	
+cell	E74	s	|
+cell	F74	s	[a b]
+cell	A75	s	split_multi_char
+cell	B75	s	StrSplitJoin
+cell	C75	s	a--b--c
+cell	D75	s	--
+cell	E75	s	+
+cell	F75	s	[a+b+c]
+cell	A76	s	split_case
+cell	B76	s	StrSplitJoin
+cell	C76	s	1x2X3
+cell	D76	s	x
+cell	E76	s	|
+cell	F76	s	[1|2X3]
+cell	A77	s	splitlimit_2
+cell	B77	s	StrSplitLimit
+cell	C77	s	a,b,c
+cell	D77	s	,
+cell	E77	n	2.0
+cell	F77	s	2|b,c
+cell	A78	s	splitlimit_1
+cell	B78	s	StrSplitLimit
+cell	C78	s	a,b,c
+cell	D78	s	,
+cell	E78	n	1.0
+cell	F78	s	1|a,b,c
+cell	A79	s	splitlimit_neg
+cell	B79	s	StrSplitLimit
+cell	C79	s	a,b,c
+cell	D79	s	,
+cell	E79	n	-1.0
+cell	F79	s	3|c
+cell	A80	s	splitdefault_spaces
+cell	B80	s	StrSplitDefault
+cell	C80	s	a b  c
+cell	D80	n	4.0
+cell	A81	s	strcomp_less
+cell	B81	s	StrStrComp
+cell	C81	s	a
+cell	D81	s	b
+cell	E81	n	0.0
+cell	F81	n	-1.0
+cell	A82	s	strcomp_case_bin
+cell	B82	s	StrStrComp
+cell	C82	s	a
+cell	D82	s	B
+cell	E82	n	0.0
+cell	F82	n	1.0
+cell	A83	s	strcomp_case_text
+cell	B83	s	StrStrComp
+cell	C83	s	a
+cell	D83	s	B
+cell	E83	n	1.0
+cell	F83	n	-1.0
+cell	A84	s	strcomp_equal_text
+cell	B84	s	StrStrComp
+cell	C84	s	ABC
+cell	D84	s	abc
+cell	E84	n	1.0
+cell	F84	n	0.0
+cell	A85	s	strcomp_num_text
+cell	B85	s	StrStrComp
+cell	C85	n	1.0
+cell	D85	s	1
+cell	E85	n	0.0
+cell	F85	n	0.0
+cell	A86	s	strcomp_num_order
+cell	B86	s	StrStrComp
+cell	C86	n	10.0
+cell	D86	n	9.0
+cell	E86	n	0.0
+cell	F86	n	-1.0
+cell	A87	s	strcomp_empty
+cell	B87	s	StrStrComp
+cell	D87	s	
+cell	E87	n	0.0
+cell	F87	n	0.0
+cell	A88	s	strcomp_prefix
+cell	B88	s	StrStrComp
+cell	C88	s	ab
+cell	D88	s	abc
+cell	E88	n	0.0
+cell	F88	n	-1.0
+cell	A89	s	trim_spaces
+cell	B89	s	StrTrim
+cell	C89	s	  a b  
+cell	D89	s	[a b]
+cell	A90	s	trim_blank
+cell	B90	s	StrTrim
+cell	C90	s	   
+cell	D90	s	[]
+cell	A91	s	trims_space
+cell	B91	s	StrTrims
+cell	C91	s	x
+cell	D91	n	32.0
+cell	E91	s	[x][x ][ x]
+cell	A92	s	trims_tab
+cell	B92	s	StrTrims
+cell	C92	s	x
+cell	D92	n	9.0
+cell	E92	s	[\tx\t][\tx\t][\tx\t]
+cell	A93	s	trims_nbsp
+cell	B93	s	StrTrims
+cell	C93	s	x
+cell	D93	n	160.0
+cell	E93	s	[ x ][ x ][ x ]
+cell	A94	s	case_ascii
+cell	B94	s	StrCase
+cell	C94	s	Hello World
+cell	D94	s	HELLO WORLD|hello world
+cell	A95	s	case_accent
+cell	B95	s	StrCase
+cell	C95	s	äÖé
+cell	D95	s	ÄÖÉ|äöé
+cell	A96	s	case_sharp_s
+cell	B96	s	StrCase
+cell	C96	s	ß
+cell	D96	s	ß|ß
+cell	A97	s	case_digits
+cell	B97	s	StrCase
+cell	C97	s	a1!
+cell	D97	s	A1!|a1!
+cell	A98	s	repeat_char
+cell	B98	s	StrRepeat
+cell	C98	n	3.0
+cell	D98	s	x
+cell	E98	s	[xxx]
+cell	A99	s	repeat_first_char
+cell	B99	s	StrRepeat
+cell	C99	n	3.0
+cell	D99	s	ab
+cell	E99	s	[aaa]
+cell	A100	s	repeat_code
+cell	B100	s	StrRepeat
+cell	C100	n	3.0
+cell	D100	n	65.0
+cell	E100	s	[AAA]
+cell	A101	s	repeat_zero
+cell	B101	s	StrRepeat
+cell	C101	n	0.0
+cell	D101	s	x
+cell	E101	s	[]
+cell	A102	s	repeat_neg
+cell	B102	s	StrRepeat
+cell	C102	n	-1.0
+cell	D102	s	x
+cell	E102	e	#VALUE!
+cell	A103	s	repeat_blank
+cell	B103	s	StrRepeat
+cell	C103	n	3.0
+cell	D103	s	
+cell	E103	e	#VALUE!
+cell	A104	s	space_3
+cell	B104	s	StrSpace
+cell	C104	n	3.0
+cell	D104	s	[   ]
+cell	A105	s	space_0
+cell	B105	s	StrSpace
+cell	C105	n	0.0
+cell	D105	s	[]
+cell	A106	s	space_neg
+cell	B106	s	StrSpace
+cell	C106	n	-1.0
+cell	D106	e	#VALUE!
+cell	A107	s	space_frac
+cell	B107	s	StrSpace
+cell	C107	n	2.5
+cell	D107	s	[  ]
+cell	A108	s	chr_65
+cell	B108	s	StrChr
+cell	C108	n	65.0
+cell	D108	s	A
+cell	A109	s	len_char1
+cell	B109	s	StrLen
+cell	C109	s	
+cell	D109	n	1.0
+cell	A110	s	chr_128
+cell	B110	s	StrChr
+cell	C110	n	128.0
+cell	D110	s	€
+cell	A111	s	chr_255
+cell	B111	s	StrChr
+cell	C111	n	255.0
+cell	D111	s	ÿ
+cell	A112	s	chr_256
+cell	B112	s	StrChr
+cell	C112	n	256.0
+cell	D112	e	#VALUE!
+cell	A113	s	chr_neg
+cell	B113	s	StrChr
+cell	C113	n	-1.0
+cell	D113	e	#VALUE!
+cell	A114	s	asc_a
+cell	B114	s	StrAsc
+cell	C114	s	a
+cell	D114	n	97.0
+cell	A115	s	asc_first
+cell	B115	s	StrAsc
+cell	C115	s	abc
+cell	D115	n	97.0
+cell	A116	s	asc_blank
+cell	B116	s	StrAsc
+cell	C116	s	
+cell	D116	e	#VALUE!
+cell	A117	s	asc_euro
+cell	B117	s	StrAsc
+cell	C117	s	€
+cell	D117	n	128.0
+cell	A118	s	ascw_euro
+cell	B118	s	StrAscW
+cell	C118	s	€
+cell	D118	n	8364.0
+cell	A119	s	ascw_high
+cell	B119	s	StrAscW
+cell	C119	s	가
+cell	D119	n	-21504.0
+cell	A120	s	ascw_emoji
+cell	B120	s	StrAscW
+cell	C120	s	😀
+cell	D120	n	-10179.0
+cell	A121	s	chrw_euro
+cell	B121	s	StrChrW
+cell	C121	n	8364.0
+cell	D121	s	€
+cell	A122	s	chrw_neg
+cell	B122	s	StrChrW
+cell	C122	n	-1.0
+cell	D122	s	￿
+cell	A123	s	chrw_over
+cell	B123	s	StrChrW
+cell	C123	n	65536.0
+cell	D123	e	#VALUE!
+cell	A124	s	ascwchrw_65535
+cell	B124	s	StrAscWChrW
+cell	C124	n	65535.0
+cell	D124	n	-1.0
+cell	A125	s	ascwchrw_32768
+cell	B125	s	StrAscWChrW
+cell	C125	n	32768.0
+cell	D125	n	-32768.0
+cell	A126	s	ascwchrw_neg
+cell	B126	s	StrAscWChrW
+cell	C126	n	-32768.0
+cell	D126	n	-32768.0
+cell	A127	s	like_star
+cell	B127	s	StrLike
+cell	C127	s	abc
+cell	D127	s	a*
+cell	E127	b	TRUE
+cell	A128	s	like_question
+cell	B128	s	StrLike
+cell	C128	s	abc
+cell	D128	s	a?c
+cell	E128	b	TRUE
+cell	A129	s	like_question_short
+cell	B129	s	StrLike
+cell	C129	s	ac
+cell	D129	s	a?c
+cell	E129	b	FALSE
+cell	A130	s	like_digit
+cell	B130	s	StrLike
+cell	C130	s	a1
+cell	D130	s	a#
+cell	E130	b	TRUE
+cell	A131	s	like_digit_no
+cell	B131	s	StrLike
+cell	C131	s	ab
+cell	D131	s	a#
+cell	E131	b	FALSE
+cell	A132	s	like_range
+cell	B132	s	StrLike
+cell	C132	s	b
+cell	D132	s	[a-c]
+cell	E132	b	TRUE
+cell	A133	s	like_neg_range
+cell	B133	s	StrLike
+cell	C133	s	b
+cell	D133	s	[!a-c]
+cell	E133	b	FALSE
+cell	A134	s	like_literal_star
+cell	B134	s	StrLike
+cell	C134	s	a*c
+cell	D134	s	a[*]c
+cell	E134	b	TRUE
+cell	A135	s	like_literal_star_no
+cell	B135	s	StrLike
+cell	C135	s	abc
+cell	D135	s	a[*]c
+cell	E135	b	FALSE
+cell	A136	s	like_case
+cell	B136	s	StrLike
+cell	C136	s	ABC
+cell	D136	s	a*
+cell	E136	b	FALSE
+cell	A137	s	like_blank_star
+cell	B137	s	StrLike
+cell	C137	s	
+cell	D137	s	*
+cell	E137	b	TRUE
+cell	A138	s	like_blank_question
+cell	B138	s	StrLike
+cell	C138	s	
+cell	D138	s	?
+cell	E138	b	FALSE
+cell	A139	s	like_list
+cell	B139	s	StrLike
+cell	C139	s	x
+cell	D139	s	[xyz]
+cell	E139	b	TRUE
+cell	A140	s	like_hyphen_literal
+cell	B140	s	StrLike
+cell	C140	s	-
+cell	D140	s	[-a]
+cell	E140	b	TRUE
+cell	A141	s	like_whole
+cell	B141	s	StrLike
+cell	C141	s	abc
+cell	D141	s	ab
+cell	E141	b	FALSE
+cell	A142	s	format_percent
+cell	B142	s	StrFormat
+cell	C142	n	0.5
+cell	D142	s	0%
+cell	E142	s	[50%]
+cell	A143	s	format_zeros
+cell	B143	s	StrFormat
+cell	C143	n	1234.0
+cell	D143	s	00000
+cell	E143	s	[01234]
+cell	A144	s	format_upper
+cell	B144	s	StrFormat
+cell	C144	s	abc
+cell	D144	s	>
+cell	E144	s	[ABC]
+cell	A145	s	format_lower
+cell	B145	s	StrFormat
+cell	C145	s	ABC
+cell	D145	s	<
+cell	E145	s	[abc]
+cell	A146	s	format_sections
+cell	B146	s	StrFormat
+cell	C146	n	-3.0
+cell	D146	s	0;(0)
+cell	E146	s	[(3)]
+cell	A147	s	format_zero_section
+cell	B147	s	StrFormat
+cell	C147	n	0.0
+cell	D147	s	0;(0);"zero"
+cell	E147	s	[zero]
+cell	A148	s	format_at
+cell	B148	s	StrFormat
+cell	C148	s	ab
+cell	D148	s	@@@@
+cell	E148	s	[  ab]
+cell	A149	s	format_iso_date
+cell	B149	s	StrFormat
+cell	C149	d	45296.0
+cell	D149	s	yyyy-mm-dd
+cell	E149	s	[2024-01-05]
+cell	A150	s	format_time
+cell	B150	s	StrFormat
+cell	C150	n	0.75
+cell	D150	s	hh:nn:ss
+cell	E150	s	[18:00:00]
+cell	A151	s	format_text_number
+cell	B151	s	StrFormat
+cell	C151	s	12
+cell	D151	s	000
+cell	E151	s	[012]
+cell	A152	s	format_empty
+cell	B152	s	StrFormat
+cell	D152	s	0
+cell	E152	s	[]
+cell	A153	s	formatgen_int
+cell	B153	s	StrFormatGeneral
+cell	C153	n	12.0
+cell	D153	s	[12]
+cell	A154	s	formatgen_big
+cell	B154	s	StrFormatGeneral
+cell	C154	n	1e20
+cell	D154	s	[1E+20]
+cell	A155	s	formatgen_bool
+cell	B155	s	StrFormatGeneral
+cell	C155	b	TRUE
+cell	D155	s	[True]
+cell	A156	s	formatgen_empty
+cell	B156	s	StrFormatGeneral
+cell	D156	s	[]
+cell	A157	s	midunits_whole
+cell	B157	s	StrMidUnits
+cell	C157	s	a😀b
+cell	D157	n	2.0
+cell	E157	n	2.0
+cell	F157	s	[-10179,-8704]
+cell	A158	s	midunits_half
+cell	B158	s	StrMidUnits
+cell	C158	s	a😀b
+cell	D158	n	2.0
+cell	E158	n	1.0
+cell	F158	s	[-10179]
+cell	A159	s	midunits_tail
+cell	B159	s	StrMidUnits
+cell	C159	s	a😀b
+cell	D159	n	3.0
+cell	E159	n	2.0
+cell	F159	s	[-8704,98]
+cell	A160	s	midstmt_basic
+cell	B160	s	StrMidStatement
+cell	C160	s	abcdef
+cell	D160	n	2.0
+cell	E160	s	XY
+cell	F160	s	[aXYdef]
+cell	A161	s	midstmt_overflow
+cell	B161	s	StrMidStatement
+cell	C161	s	abc
+cell	D161	n	2.0
+cell	E161	s	XYZW
+cell	F161	s	[aXY]
+cell	A162	s	midstmt_past_end
+cell	B162	s	StrMidStatement
+cell	C162	s	abc
+cell	D162	n	4.0
+cell	E162	s	X
+cell	F162	e	#VALUE!
+case	len_text	D2	StrLen(C2)	n	3.0
+case	len_blank_text	D3	StrLen(C3)	n	0.0
+case	len_empty	D4	StrLen(C4)	n	0.0
+case	len_num	D5	StrLen(C5)	n	2.0
+case	len_neg_frac	D6	StrLen(C6)	n	4.0
+case	len_bool	D7	StrLen(C7)	n	4.0
+case	len_emoji	D8	StrLen(C8)	n	2.0
+case	len_accent	D9	StrLen(C9)	n	1.0
+case	len_err	D10	StrLen(C10)	e	#VALUE!
+case	left_1	E11	StrLeft(C11,D11)	s	[a]
+case	left_past_end	E12	StrLeft(C12,D12)	s	[abc]
+case	left_zero	E13	StrLeft(C13,D13)	s	[]
+case	left_neg	E14	StrLeft(C14,D14)	e	#VALUE!
+case	left_frac_even	E15	StrLeft(C15,D15)	s	[ab]
+case	left_frac_odd	E16	StrLeft(C16,D16)	s	[ab]
+case	left_num	E17	StrLeft(C17,D17)	s	[12]
+case	left_text_n	E18	StrLeft(C18,D18)	s	[ab]
+case	left_empty_n	E19	StrLeft(C19,D19)	s	[]
+case	right_1	E20	StrRight(C20,D20)	s	[c]
+case	right_past_end	E21	StrRight(C21,D21)	s	[abc]
+case	right_neg	E22	StrRight(C22,D22)	e	#VALUE!
+case	mid_from_2	E23	StrMid(C23,D23)	s	[bc]
+case	mid_at_end	E24	StrMid(C24,D24)	s	[c]
+case	mid_past_end	E25	StrMid(C25,D25)	s	[]
+case	mid_far_past_end	E26	StrMid(C26,D26)	s	[]
+case	mid_zero	E27	StrMid(C27,D27)	e	#VALUE!
+case	mid_len	F28	StrMid(C28,D28,E28)	s	[bcd]
+case	mid_len_past_end	F29	StrMid(C29,D29,E29)	s	[bc]
+case	mid_len_zero	F30	StrMid(C30,D30,E30)	s	[]
+case	mid_len_neg	F31	StrMid(C31,D31,E31)	e	#VALUE!
+case	mid_frac	F32	StrMid(C32,D32,E32)	s	[b]
+case	mid_empty_len	F33	StrMid(C33,D33,E33)	s	[]
+case	leftdollar_empty	E34	StrLeftDollar(C34,D34)	s	[]
+case	leftdollar_num	E35	StrLeftDollar(C35,D35)	s	[3.14]
+case	leftdollar_err	E36	StrLeftDollar(C36,D36)	e	#VALUE!
+case	instr_found	E37	StrInStr(C37,D37)	n	3.0
+case	instr_missing	E38	StrInStr(C38,D38)	n	0.0
+case	instr_case	E39	StrInStr(C39,D39)	n	0.0
+case	instr_find_blank	E40	StrInStr(C40,D40)	n	1.0
+case	instr_both_blank	E41	StrInStr(C41,D41)	n	0.0
+case	instr_in_blank	E42	StrInStr(C42,D42)	n	0.0
+case	instr_num	E43	StrInStr(C43,D43)	n	3.0
+case	instrfrom_start2	G44	StrInStrFrom(C44,D44,E44,F44)	n	4.0
+case	instrfrom_start_end	G45	StrInStrFrom(C45,D45,E45,F45)	n	6.0
+case	instrfrom_past_end	G46	StrInStrFrom(C46,D46,E46,F46)	n	0.0
+case	instrfrom_past_end_blank	G47	StrInStrFrom(C47,D47,E47,F47)	n	7.0
+case	instrfrom_start_len_blank	G48	StrInStrFrom(C48,D48,E48,F48)	n	4.0
+case	instrfrom_zero	G49	StrInStrFrom(C49,D49,E49,F49)	e	#VALUE!
+case	instrfrom_text	G50	StrInStrFrom(C50,D50,E50,F50)	n	2.0
+case	instrfrom_binary	G51	StrInStrFrom(C51,D51,E51,F51)	n	0.0
+case	instrrev_default	E52	StrInStrRev(C52,D52)	n	5.0
+case	instrrev_start	F53	StrInStrRev(C53,D53,E53)	n	2.0
+case	instrrev_start_mid	F54	StrInStrRev(C54,D54,E54)	n	2.0
+case	instrrev_past_end	F55	StrInStrRev(C55,D55,E55)	n	0.0
+case	instrrev_blank_find	E56	StrInStrRev(C56,D56)	n	3.0
+case	instrrev_zero	F57	StrInStrRev(C57,D57,E57)	e	#VALUE!
+case	instrrev_text	G58	StrInStrRev(C58,D58,E58,F58)	n	5.0
+case	instrrev_missing	E59	StrInStrRev(C59,D59)	n	0.0
+case	replace_all	F60	StrReplace(C60,D60,E60)	s	[bbb]
+case	replace_start	G61	StrReplace(C61,D61,E61,F61)	s	[bb]
+case	replace_count	H62	StrReplace(C62,D62,E62,F62,G62)	s	[baa]
+case	replace_find_blank	F63	StrReplace(C63,D63,E63)	s	[abc]
+case	replace_with_blank	F64	StrReplace(C64,D64,E64)	s	[abc]
+case	replace_case	F65	StrReplace(C65,D65,E65)	s	[xAx]
+case	replace_case_text	I66	StrReplace(C66,D66,E66,F66,G66,H66)	s	[xxx]
+case	replace_overlap	F67	StrReplace(C67,D67,E67)	s	[bb]
+case	replace_start_past_end	G68	StrReplace(C68,D68,E68,F68)	s	[]
+case	replace_count_zero	H69	StrReplace(C69,D69,E69,F69,G69)	s	[aaa]
+case	split_basic	F70	StrSplitJoin(C70,D70,E70)	s	[a|b|c]
+case	split_empty_parts	F71	StrSplitJoin(C71,D71,E71)	s	[a||b|]
+case	split_blank	F72	StrSplitJoin(C72,D72,E72)	s	[]
+case	split_no_delim	F73	StrSplitJoin(C73,D73,E73)	s	[abc]
+case	split_blank_delim	F74	StrSplitJoin(C74,D74,E74)	s	[a b]
+case	split_multi_char	F75	StrSplitJoin(C75,D75,E75)	s	[a+b+c]
+case	split_case	F76	StrSplitJoin(C76,D76,E76)	s	[1|2X3]
+case	splitlimit_2	F77	StrSplitLimit(C77,D77,E77)	s	2|b,c
+case	splitlimit_1	F78	StrSplitLimit(C78,D78,E78)	s	1|a,b,c
+case	splitlimit_neg	F79	StrSplitLimit(C79,D79,E79)	s	3|c
+case	splitdefault_spaces	D80	StrSplitDefault(C80)	n	4.0
+case	strcomp_less	F81	StrStrComp(C81,D81,E81)	n	-1.0
+case	strcomp_case_bin	F82	StrStrComp(C82,D82,E82)	n	1.0
+case	strcomp_case_text	F83	StrStrComp(C83,D83,E83)	n	-1.0
+case	strcomp_equal_text	F84	StrStrComp(C84,D84,E84)	n	0.0
+case	strcomp_num_text	F85	StrStrComp(C85,D85,E85)	n	0.0
+case	strcomp_num_order	F86	StrStrComp(C86,D86,E86)	n	-1.0
+case	strcomp_empty	F87	StrStrComp(C87,D87,E87)	n	0.0
+case	strcomp_prefix	F88	StrStrComp(C88,D88,E88)	n	-1.0
+case	trim_spaces	D89	StrTrim(C89)	s	[a b]
+case	trim_blank	D90	StrTrim(C90)	s	[]
+case	trims_space	E91	StrTrims(C91,D91)	s	[x][x ][ x]
+case	trims_tab	E92	StrTrims(C92,D92)	s	[\tx\t][\tx\t][\tx\t]
+case	trims_nbsp	E93	StrTrims(C93,D93)	s	[ x ][ x ][ x ]
+case	case_ascii	D94	StrCase(C94)	s	HELLO WORLD|hello world
+case	case_accent	D95	StrCase(C95)	s	ÄÖÉ|äöé
+case	case_sharp_s	D96	StrCase(C96)	s	ß|ß
+case	case_digits	D97	StrCase(C97)	s	A1!|a1!
+case	repeat_char	E98	StrRepeat(C98,D98)	s	[xxx]
+case	repeat_first_char	E99	StrRepeat(C99,D99)	s	[aaa]
+case	repeat_code	E100	StrRepeat(C100,D100)	s	[AAA]
+case	repeat_zero	E101	StrRepeat(C101,D101)	s	[]
+case	repeat_neg	E102	StrRepeat(C102,D102)	e	#VALUE!
+case	repeat_blank	E103	StrRepeat(C103,D103)	e	#VALUE!
+case	space_3	D104	StrSpace(C104)	s	[   ]
+case	space_0	D105	StrSpace(C105)	s	[]
+case	space_neg	D106	StrSpace(C106)	e	#VALUE!
+case	space_frac	D107	StrSpace(C107)	s	[  ]
+case	chr_65	D108	StrChr(C108)	s	A
+case	len_char1	D109	StrLen(C109)	n	1.0
+case	chr_128	D110	StrChr(C110)	s	€
+case	chr_255	D111	StrChr(C111)	s	ÿ
+case	chr_256	D112	StrChr(C112)	e	#VALUE!
+case	chr_neg	D113	StrChr(C113)	e	#VALUE!
+case	asc_a	D114	StrAsc(C114)	n	97.0
+case	asc_first	D115	StrAsc(C115)	n	97.0
+case	asc_blank	D116	StrAsc(C116)	e	#VALUE!
+case	asc_euro	D117	StrAsc(C117)	n	128.0
+case	ascw_euro	D118	StrAscW(C118)	n	8364.0
+case	ascw_high	D119	StrAscW(C119)	n	-21504.0
+case	ascw_emoji	D120	StrAscW(C120)	n	-10179.0
+case	chrw_euro	D121	StrChrW(C121)	s	€
+case	chrw_neg	D122	StrChrW(C122)	s	￿
+case	chrw_over	D123	StrChrW(C123)	e	#VALUE!
+case	ascwchrw_65535	D124	StrAscWChrW(C124)	n	-1.0
+case	ascwchrw_32768	D125	StrAscWChrW(C125)	n	-32768.0
+case	ascwchrw_neg	D126	StrAscWChrW(C126)	n	-32768.0
+case	like_star	E127	StrLike(C127,D127)	b	TRUE
+case	like_question	E128	StrLike(C128,D128)	b	TRUE
+case	like_question_short	E129	StrLike(C129,D129)	b	FALSE
+case	like_digit	E130	StrLike(C130,D130)	b	TRUE
+case	like_digit_no	E131	StrLike(C131,D131)	b	FALSE
+case	like_range	E132	StrLike(C132,D132)	b	TRUE
+case	like_neg_range	E133	StrLike(C133,D133)	b	FALSE
+case	like_literal_star	E134	StrLike(C134,D134)	b	TRUE
+case	like_literal_star_no	E135	StrLike(C135,D135)	b	FALSE
+case	like_case	E136	StrLike(C136,D136)	b	FALSE
+case	like_blank_star	E137	StrLike(C137,D137)	b	TRUE
+case	like_blank_question	E138	StrLike(C138,D138)	b	FALSE
+case	like_list	E139	StrLike(C139,D139)	b	TRUE
+case	like_hyphen_literal	E140	StrLike(C140,D140)	b	TRUE
+case	like_whole	E141	StrLike(C141,D141)	b	FALSE
+case	format_percent	E142	StrFormat(C142,D142)	s	[50%]
+case	format_zeros	E143	StrFormat(C143,D143)	s	[01234]
+case	format_upper	E144	StrFormat(C144,D144)	s	[ABC]
+case	format_lower	E145	StrFormat(C145,D145)	s	[abc]
+case	format_sections	E146	StrFormat(C146,D146)	s	[(3)]
+case	format_zero_section	E147	StrFormat(C147,D147)	s	[zero]
+case	format_at	E148	StrFormat(C148,D148)	s	[  ab]
+case	format_iso_date	E149	StrFormat(C149,D149)	s	[2024-01-05]
+case	format_time	E150	StrFormat(C150,D150)	s	[18:00:00]
+case	format_text_number	E151	StrFormat(C151,D151)	s	[012]
+case	format_empty	E152	StrFormat(C152,D152)	s	[]
+case	formatgen_int	D153	StrFormatGeneral(C153)	s	[12]
+case	formatgen_big	D154	StrFormatGeneral(C154)	s	[1E+20]
+case	formatgen_bool	D155	StrFormatGeneral(C155)	s	[True]
+case	formatgen_empty	D156	StrFormatGeneral(C156)	s	[]
+case	midunits_whole	F157	StrMidUnits(C157,D157,E157)	s	[-10179,-8704]
+case	midunits_half	F158	StrMidUnits(C158,D158,E158)	s	[-10179]
+case	midunits_tail	F159	StrMidUnits(C159,D159,E159)	s	[-8704,98]
+case	midstmt_basic	F160	StrMidStatement(C160,D160,E160)	s	[aXYdef]
+case	midstmt_overflow	F161	StrMidStatement(C161,D161,E161)	s	[aXY]
+case	midstmt_past_end	F162	StrMidStatement(C162,D162,E162)	e	#VALUE!

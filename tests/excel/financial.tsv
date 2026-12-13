@@ -1,0 +1,818 @@
+# Excel's saved results for the financial VBA test workbook. Generated; don't edit.
+sheet	financial	106	10
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	pmt_basic
+cell	B2	s	FinCall
+cell	C2	s	pmt
+cell	D2	n	0.00416666666666666
+cell	E2	n	360.0
+cell	F2	n	200000.0
+cell	G2	n	-1073.6432460242777
+cell	A3	s	pmt_fv
+cell	B3	s	FinCall
+cell	C3	s	pmt
+cell	D3	n	0.005
+cell	E3	n	120.0
+cell	F3	n	0.0
+cell	G3	n	-100000.0
+cell	H3	n	610.205019416512
+cell	A4	s	pmt_due_begin
+cell	B4	s	FinCall
+cell	C4	s	pmt
+cell	D4	n	0.005
+cell	E4	n	120.0
+cell	F4	n	10000.0
+cell	H4	n	1.0
+cell	I4	n	-110.46816113597134
+cell	A5	s	pmt_due_two
+cell	B5	s	FinCall
+cell	C5	s	pmt
+cell	D5	n	0.005
+cell	E5	n	120.0
+cell	F5	n	10000.0
+cell	H5	n	2.0
+cell	I5	n	-110.46816113597134
+cell	A6	s	pmt_due_neg
+cell	B6	s	FinCall
+cell	C6	s	pmt
+cell	D6	n	0.005
+cell	E6	n	120.0
+cell	F6	n	10000.0
+cell	H6	n	-1.0
+cell	I6	n	-110.46816113597134
+cell	A7	s	pmt_due_half
+cell	B7	s	FinCall
+cell	C7	s	pmt
+cell	D7	n	0.005
+cell	E7	n	120.0
+cell	F7	n	10000.0
+cell	H7	n	0.5
+cell	I7	n	-111.02050194165119
+cell	A8	s	pmt_fv_due
+cell	B8	s	FinCall
+cell	C8	s	pmt
+cell	D8	n	0.005
+cell	E8	n	120.0
+cell	F8	n	10000.0
+cell	G8	n	5000.0
+cell	H8	n	1.0
+cell	I8	n	-140.82661981340976
+cell	A9	s	pmt_zero_rate
+cell	B9	s	FinCall
+cell	C9	s	pmt
+cell	D9	n	0.0
+cell	E9	n	12.0
+cell	F9	n	1200.0
+cell	G9	n	-100.0
+cell	A10	s	pmt_zero_rate_due
+cell	B10	s	FinCall
+cell	C10	s	pmt
+cell	D10	n	0.0
+cell	E10	n	12.0
+cell	F10	n	1200.0
+cell	G10	n	100.0
+cell	H10	n	1.0
+cell	I10	n	-108.33333333333333
+cell	A11	s	pmt_rate_minus_one
+cell	B11	s	FinCall
+cell	C11	s	pmt
+cell	D11	n	-1.0
+cell	E11	n	12.0
+cell	F11	n	1200.0
+cell	G11	n	0.0
+cell	A12	s	pmt_rate_below
+cell	B12	s	FinCall
+cell	C12	s	pmt
+cell	D12	n	-2.0
+cell	E12	n	12.0
+cell	F12	n	1200.0
+cell	G12	e	#VALUE!
+cell	A13	s	pmt_negative_rate
+cell	B13	s	FinCall
+cell	C13	s	pmt
+cell	D13	n	-0.01
+cell	E13	n	12.0
+cell	F13	n	1200.0
+cell	G13	n	-93.61973727669121
+cell	A14	s	pmt_nper_zero
+cell	B14	s	FinCall
+cell	C14	s	pmt
+cell	D14	n	0.01
+cell	E14	n	0.0
+cell	F14	n	1000.0
+cell	G14	e	#VALUE!
+cell	A15	s	pmt_nper_neg
+cell	B15	s	FinCall
+cell	C15	s	pmt
+cell	D15	n	0.01
+cell	E15	n	-12.0
+cell	F15	n	1000.0
+cell	G15	n	78.8487886783416
+cell	A16	s	pmt_nper_frac
+cell	B16	s	FinCall
+cell	C16	s	pmt
+cell	D16	n	0.01
+cell	E16	n	12.5
+cell	F16	n	1000.0
+cell	G16	n	-85.50295921073275
+cell	A17	s	pmt_text
+cell	B17	s	FinCall
+cell	C17	s	pmt
+cell	D17	s	0.01
+cell	E17	s	12
+cell	F17	s	1000
+cell	G17	n	-88.84878867834168
+cell	A18	s	pmt_text_bad
+cell	B18	s	FinCall
+cell	C18	s	pmt
+cell	D18	s	x
+cell	E18	n	12.0
+cell	F18	n	1000.0
+cell	G18	e	#VALUE!
+cell	A19	s	pmt_empty_rate
+cell	B19	s	FinCall
+cell	C19	s	pmt
+cell	E19	n	12.0
+cell	F19	n	1200.0
+cell	G19	n	-100.0
+cell	A20	s	pmt_true_rate
+cell	B20	s	FinCall
+cell	C20	s	pmt
+cell	D20	b	TRUE
+cell	E20	n	12.0
+cell	F20	n	1200.0
+cell	G20	n	0.0
+cell	A21	s	pmt_error
+cell	B21	s	FinCall
+cell	C21	s	pmt
+cell	D21	e	#N/A
+cell	E21	n	12.0
+cell	F21	n	1200.0
+cell	G21	e	#VALUE!
+cell	A22	s	pmt_passed_missing
+cell	B22	s	FPmtPassed
+cell	C22	n	0.01
+cell	D22	n	12.0
+cell	E22	n	1000.0
+cell	F22	n	-88.84878867834168
+cell	A23	s	pmt_passed_fv
+cell	B23	s	FPmtPassed
+cell	C23	n	0.01
+cell	D23	n	12.0
+cell	E23	n	1000.0
+cell	F23	n	500.0
+cell	G23	n	-128.2731830175125
+cell	A24	s	pv_basic
+cell	B24	s	FinCall
+cell	C24	s	pv
+cell	D24	n	0.01
+cell	E24	n	12.0
+cell	F24	n	-100.0
+cell	G24	n	1125.5077473484635
+cell	A25	s	pv_fv
+cell	B25	s	FinCall
+cell	C25	s	pv
+cell	D25	n	0.01
+cell	E25	n	12.0
+cell	F25	n	0.0
+cell	G25	n	1000.0
+cell	H25	n	-887.4492252651537
+cell	A26	s	pv_due
+cell	B26	s	FinCall
+cell	C26	s	pv
+cell	D26	n	0.01
+cell	E26	n	12.0
+cell	F26	n	-100.0
+cell	H26	n	1.0
+cell	I26	n	1136.762824821948
+cell	A27	s	pv_zero_rate
+cell	B27	s	FinCall
+cell	C27	s	pv
+cell	D27	n	0.0
+cell	E27	n	12.0
+cell	F27	n	-100.0
+cell	G27	n	-500.0
+cell	H27	n	1700.0
+cell	A28	s	pv_rate_minus_one
+cell	B28	s	FinCall
+cell	C28	s	pv
+cell	D28	n	-1.0
+cell	E28	n	12.0
+cell	F28	n	-100.0
+cell	G28	e	#VALUE!
+cell	A29	s	pv_nper_zero
+cell	B29	s	FinCall
+cell	C29	s	pv
+cell	D29	n	0.01
+cell	E29	n	0.0
+cell	F29	n	-100.0
+cell	G29	n	0.0
+cell	A30	s	fv_basic
+cell	B30	s	FinCall
+cell	C30	s	fv
+cell	D30	n	0.01
+cell	E30	n	12.0
+cell	F30	n	-100.0
+cell	G30	n	1268.2503013196977
+cell	A31	s	fv_pv_due
+cell	B31	s	FinCall
+cell	C31	s	fv
+cell	D31	n	0.005
+cell	E31	n	10.0
+cell	F31	n	-200.0
+cell	G31	n	-500.0
+cell	H31	n	1.0
+cell	I31	n	2581.4033740601362
+cell	A32	s	fv_zero_rate
+cell	B32	s	FinCall
+cell	C32	s	fv
+cell	D32	n	0.0
+cell	E32	n	12.0
+cell	F32	n	-100.0
+cell	G32	n	-1000.0
+cell	H32	n	2200.0
+cell	A33	s	fv_huge
+cell	B33	s	FinCall
+cell	C33	s	fv
+cell	D33	n	10.0
+cell	E33	n	1000.0
+cell	F33	n	-1.0
+cell	G33	e	#VALUE!
+cell	A34	s	fv_rate_minus_one
+cell	B34	s	FinCall
+cell	C34	s	fv
+cell	D34	n	-1.0
+cell	E34	n	12.0
+cell	F34	n	-100.0
+cell	G34	n	100.0
+cell	A35	s	nper_basic
+cell	B35	s	FinCall
+cell	C35	s	nper
+cell	D35	n	0.01
+cell	E35	n	-100.0
+cell	F35	n	-1000.0
+cell	G35	n	10000.0
+cell	H35	n	60.0821228537616
+cell	A36	s	nper_loan
+cell	B36	s	FinCall
+cell	C36	s	nper
+cell	D36	n	0.01
+cell	E36	n	-100.0
+cell	F36	n	1000.0
+cell	G36	n	10.588644459423275
+cell	A37	s	nper_due
+cell	B37	s	FinCall
+cell	C37	s	nper
+cell	D37	n	0.01
+cell	E37	n	-100.0
+cell	F37	n	1000.0
+cell	G37	n	0.0
+cell	H37	n	1.0
+cell	I37	n	10.478145085116774
+cell	A38	s	nper_zero_rate
+cell	B38	s	FinCall
+cell	C38	s	nper
+cell	D38	n	0.0
+cell	E38	n	-100.0
+cell	F38	n	1000.0
+cell	G38	n	10.0
+cell	A39	s	nper_never
+cell	B39	s	FinCall
+cell	C39	s	nper
+cell	D39	n	0.01
+cell	E39	n	-1.0
+cell	F39	n	1000.0
+cell	G39	e	#VALUE!
+cell	A40	s	nper_zero_pmt_zero_rate
+cell	B40	s	FinCall
+cell	C40	s	nper
+cell	D40	n	0.0
+cell	E40	n	0.0
+cell	F40	n	1000.0
+cell	G40	e	#VALUE!
+cell	A41	s	rate_basic
+cell	B41	s	FRate
+cell	C41	n	48.0
+cell	D41	n	-200.0
+cell	E41	n	8000.0
+cell	F41	n	0.00770147248820978
+cell	A42	s	rate_fv
+cell	B42	s	FRate
+cell	C42	n	120.0
+cell	D42	n	0.0
+cell	E42	n	-1000.0
+cell	F42	n	2000.0
+cell	G42	n	0.005792941068052011
+cell	A43	s	rate_due
+cell	B43	s	FRate
+cell	C43	n	48.0
+cell	D43	n	-200.0
+cell	E43	n	8000.0
+cell	F43	n	0.0
+cell	G43	n	1.0
+cell	H43	n	0.008052981923913068
+cell	A44	s	rate_guess
+cell	B44	s	FRate
+cell	C44	n	48.0
+cell	D44	n	-200.0
+cell	E44	n	8000.0
+cell	H44	n	0.5
+cell	I44	n	0.0077014724882021515
+cell	A45	s	rate_all
+cell	B45	s	FRate
+cell	C45	n	48.0
+cell	D45	n	-200.0
+cell	E45	n	8000.0
+cell	F45	n	0.0
+cell	G45	n	1.0
+cell	H45	n	0.01
+cell	I45	n	0.008052981923906646
+cell	A46	s	rate_zero
+cell	B46	s	FRate
+cell	C46	n	12.0
+cell	D46	n	-100.0
+cell	E46	n	1200.0
+cell	F46	e	#VALUE!
+cell	A47	s	rate_no_solution
+cell	B47	s	FRate
+cell	C47	n	10.0
+cell	D47	n	100.0
+cell	E47	n	100.0
+cell	F47	e	#VALUE!
+cell	A48	s	rate_nper_zero
+cell	B48	s	FRate
+cell	C48	n	0.0
+cell	D48	n	-100.0
+cell	E48	n	1000.0
+cell	F48	e	#VALUE!
+cell	A49	s	ipmt_first
+cell	B49	s	FPart
+cell	C49	s	ipmt
+cell	D49	n	0.00833333333333333
+cell	E49	n	1.0
+cell	F49	n	36.0
+cell	G49	n	8000.0
+cell	H49	n	-66.66666666666664
+cell	A50	s	ipmt_last
+cell	B50	s	FPart
+cell	C50	s	ipmt
+cell	D50	n	0.00833333333333333
+cell	E50	n	36.0
+cell	F50	n	36.0
+cell	G50	n	8000.0
+cell	H50	n	-2.133367748352921
+cell	A51	s	ipmt_fv
+cell	B51	s	FPart
+cell	C51	s	ipmt
+cell	D51	n	0.01
+cell	E51	n	3.0
+cell	F51	n	12.0
+cell	G51	n	0.0
+cell	H51	n	12000.0
+cell	I51	n	19.018327829216016
+cell	A52	s	ipmt_due_first
+cell	B52	s	FPart
+cell	C52	s	ipmt
+cell	D52	n	0.01
+cell	E52	n	1.0
+cell	F52	n	12.0
+cell	G52	n	1000.0
+cell	I52	n	1.0
+cell	J52	n	0.0
+cell	A53	s	ipmt_due_second
+cell	B53	s	FPart
+cell	C53	s	ipmt
+cell	D53	n	0.01
+cell	E53	n	2.0
+cell	F53	n	12.0
+cell	G53	n	1000.0
+cell	I53	n	1.0
+cell	J53	n	-9.120309022986717
+cell	A54	s	ipmt_per_zero
+cell	B54	s	FPart
+cell	C54	s	ipmt
+cell	D54	n	0.01
+cell	E54	n	0.0
+cell	F54	n	12.0
+cell	G54	n	1000.0
+cell	H54	e	#VALUE!
+cell	A55	s	ipmt_per_past
+cell	B55	s	FPart
+cell	C55	s	ipmt
+cell	D55	n	0.01
+cell	E55	n	13.0
+cell	F55	n	12.0
+cell	G55	n	1000.0
+cell	H55	e	#VALUE!
+cell	A56	s	ipmt_per_frac
+cell	B56	s	FPart
+cell	C56	s	ipmt
+cell	D56	n	0.01
+cell	E56	n	1.5
+cell	F56	n	12.0
+cell	G56	n	1000.0
+cell	H56	n	-9.606736769003795
+cell	A57	s	ipmt_zero_rate
+cell	B57	s	FPart
+cell	C57	s	ipmt
+cell	D57	n	0.0
+cell	E57	n	1.0
+cell	F57	n	12.0
+cell	G57	n	1000.0
+cell	H57	n	0.0
+cell	A58	s	ppmt_first
+cell	B58	s	FPart
+cell	C58	s	ppmt
+cell	D58	n	0.00833333333333333
+cell	E58	n	1.0
+cell	F58	n	36.0
+cell	G58	n	8000.0
+cell	H58	n	-191.4708308840339
+cell	A59	s	ppmt_last
+cell	B59	s	FPart
+cell	C59	s	ppmt
+cell	D59	n	0.00833333333333333
+cell	E59	n	36.0
+cell	F59	n	36.0
+cell	G59	n	8000.0
+cell	H59	n	-256.0041298023476
+cell	A60	s	ppmt_due_first
+cell	B60	s	FPart
+cell	C60	s	ppmt
+cell	D60	n	0.01
+cell	E60	n	1.0
+cell	F60	n	12.0
+cell	G60	n	1000.0
+cell	I60	n	1.0
+cell	J60	n	-87.9690977013284
+cell	A61	s	ppmt_per_zero
+cell	B61	s	FPart
+cell	C61	s	ppmt
+cell	D61	n	0.01
+cell	E61	n	0.0
+cell	F61	n	12.0
+cell	G61	n	1000.0
+cell	H61	e	#VALUE!
+cell	A62	s	ppmt_zero_rate
+cell	B62	s	FPart
+cell	C62	s	ppmt
+cell	D62	n	0.0
+cell	E62	n	1.0
+cell	F62	n	12.0
+cell	G62	n	1200.0
+cell	H62	n	-100.0
+cell	A63	s	npv_basic
+cell	B63	s	FNpv
+cell	C63	n	0.1
+cell	D63	s	-10000;3000;4200;6800
+cell	E63	n	1188.4434123352228
+cell	A64	s	npv_one
+cell	B64	s	FNpv
+cell	C64	n	0.1
+cell	D64	s	100
+cell	E64	n	90.9090909090909
+cell	A65	s	npv_zero_rate
+cell	B65	s	FNpv
+cell	C65	n	0.0
+cell	D65	s	100;200
+cell	E65	n	300.0
+cell	A66	s	npv_rate_minus_one
+cell	B66	s	FNpv
+cell	C66	n	-1.0
+cell	D66	s	100;200
+cell	E66	e	#VALUE!
+cell	A67	s	npv_text_rate
+cell	B67	s	FNpv
+cell	C67	s	0.1
+cell	D67	s	100;200
+cell	E67	n	256.198347107438
+cell	A68	s	irr_basic
+cell	B68	s	FIrr
+cell	C68	s	-70000;12000;15000;18000;21000;26000
+cell	D68	n	0.08663094803317968
+cell	A69	s	irr_negative
+cell	B69	s	FIrr
+cell	C69	s	-70000;12000;15000;18000;21000
+cell	D69	n	-0.021244848273470028
+cell	A70	s	irr_guess
+cell	B70	s	FIrr
+cell	C70	s	-70000;12000;15000;18000;21000
+cell	D70	n	-0.1
+cell	E70	n	-0.021244848273424728
+cell	A71	s	irr_guess_far
+cell	B71	s	FIrr
+cell	C71	s	-70000;12000;15000;18000;21000;26000
+cell	D71	n	5.0
+cell	E71	e	#VALUE!
+cell	A72	s	irr_two
+cell	B72	s	FIrr
+cell	C72	s	-100;110
+cell	D72	n	0.1
+cell	A73	s	irr_no_sign_change
+cell	B73	s	FIrr
+cell	C73	s	100;200
+cell	D73	e	#VALUE!
+cell	A74	s	irr_all_negative
+cell	B74	s	FIrr
+cell	C74	s	-100;-200
+cell	D74	e	#VALUE!
+cell	A75	s	irr_single
+cell	B75	s	FIrr
+cell	C75	s	-100
+cell	D75	e	#VALUE!
+cell	A76	s	irr_zero_first
+cell	B76	s	FIrr
+cell	C76	s	0;-100;60;60
+cell	D76	n	0.13066238629180169
+cell	A77	s	irr_from_1
+cell	B77	s	FIrrFrom1
+cell	C77	s	-100;60;60
+cell	D77	n	0.1306623862918074
+cell	A78	s	mirr_basic
+cell	B78	s	FMirr
+cell	C78	s	-120000;39000;30000;21000;37000;46000
+cell	D78	n	0.1
+cell	E78	n	0.12
+cell	F78	n	0.12609413036590533
+cell	A79	s	mirr_three
+cell	B79	s	FMirr
+cell	C79	s	-120000;39000;30000;21000
+cell	D79	n	0.1
+cell	E79	n	0.12
+cell	F79	n	-0.048044655249980694
+cell	A80	s	mirr_no_negative
+cell	B80	s	FMirr
+cell	C80	s	100;200
+cell	D80	n	0.1
+cell	E80	n	0.12
+cell	F80	e	#VALUE!
+cell	A81	s	mirr_rate_minus_one
+cell	B81	s	FMirr
+cell	C81	s	-100;200
+cell	D81	n	-1.0
+cell	E81	n	0.12
+cell	F81	e	#VALUE!
+cell	A82	s	ddb_first
+cell	B82	s	FDdb
+cell	C82	n	2400.0
+cell	D82	n	300.0
+cell	E82	n	120.0
+cell	F82	n	1.0
+cell	G82	n	40.0
+cell	A83	s	ddb_last
+cell	B83	s	FDdb
+cell	C83	n	2400.0
+cell	D83	n	300.0
+cell	E83	n	120.0
+cell	F83	n	120.0
+cell	G83	n	5.413156473956505
+cell	A84	s	ddb_year
+cell	B84	s	FDdb
+cell	C84	n	2400.0
+cell	D84	n	300.0
+cell	E84	n	10.0
+cell	F84	n	1.0
+cell	G84	n	480.0
+cell	A85	s	ddb_factor
+cell	B85	s	FDdb
+cell	C85	n	2400.0
+cell	D85	n	300.0
+cell	E85	n	10.0
+cell	F85	n	2.0
+cell	G85	n	1.5
+cell	H85	n	306.0
+cell	A86	s	ddb_period_frac
+cell	B86	s	FDdb
+cell	C86	n	2400.0
+cell	D86	n	300.0
+cell	E86	n	10.0
+cell	F86	n	1.5
+cell	G86	n	429.3250516799596
+cell	A87	s	ddb_past_life
+cell	B87	s	FDdb
+cell	C87	n	2400.0
+cell	D87	n	300.0
+cell	E87	n	10.0
+cell	F87	n	11.0
+cell	G87	e	#VALUE!
+cell	A88	s	ddb_period_zero
+cell	B88	s	FDdb
+cell	C88	n	2400.0
+cell	D88	n	300.0
+cell	E88	n	10.0
+cell	F88	n	0.0
+cell	G88	e	#VALUE!
+cell	A89	s	ddb_salvage_above
+cell	B89	s	FDdb
+cell	C89	n	300.0
+cell	D89	n	2400.0
+cell	E89	n	10.0
+cell	F89	n	1.0
+cell	G89	n	-2100.0
+cell	A90	s	ddb_life_zero
+cell	B90	s	FDdb
+cell	C90	n	2400.0
+cell	D90	n	300.0
+cell	E90	n	0.0
+cell	F90	n	1.0
+cell	G90	e	#VALUE!
+cell	A91	s	ddb_factor_zero
+cell	B91	s	FDdb
+cell	C91	n	2400.0
+cell	D91	n	300.0
+cell	E91	n	10.0
+cell	F91	n	1.0
+cell	G91	n	0.0
+cell	H91	e	#VALUE!
+cell	A92	s	sln_basic
+cell	B92	s	FSln
+cell	C92	n	30000.0
+cell	D92	n	7500.0
+cell	E92	n	10.0
+cell	F92	n	2250.0
+cell	A93	s	sln_life_zero
+cell	B93	s	FSln
+cell	C93	n	30000.0
+cell	D93	n	7500.0
+cell	E93	n	0.0
+cell	F93	e	#VALUE!
+cell	A94	s	sln_life_neg
+cell	B94	s	FSln
+cell	C94	n	30000.0
+cell	D94	n	7500.0
+cell	E94	n	-10.0
+cell	F94	n	-2250.0
+cell	A95	s	sln_salvage_above
+cell	B95	s	FSln
+cell	C95	n	7500.0
+cell	D95	n	30000.0
+cell	E95	n	10.0
+cell	F95	n	-2250.0
+cell	A96	s	syd_first
+cell	B96	s	FSyd
+cell	C96	n	30000.0
+cell	D96	n	7500.0
+cell	E96	n	10.0
+cell	F96	n	1.0
+cell	G96	n	4090.909090909091
+cell	A97	s	syd_last
+cell	B97	s	FSyd
+cell	C97	n	30000.0
+cell	D97	n	7500.0
+cell	E97	n	10.0
+cell	F97	n	10.0
+cell	G97	n	409.09090909090907
+cell	A98	s	syd_past_life
+cell	B98	s	FSyd
+cell	C98	n	30000.0
+cell	D98	n	7500.0
+cell	E98	n	10.0
+cell	F98	n	11.0
+cell	G98	e	#VALUE!
+cell	A99	s	syd_period_zero
+cell	B99	s	FSyd
+cell	C99	n	30000.0
+cell	D99	n	7500.0
+cell	E99	n	10.0
+cell	F99	n	0.0
+cell	G99	e	#VALUE!
+cell	A100	s	syd_period_frac
+cell	B100	s	FSyd
+cell	C100	n	30000.0
+cell	D100	n	7500.0
+cell	E100	n	10.0
+cell	F100	n	1.5
+cell	G100	n	3886.3636363636365
+cell	A101	s	syd_life_zero
+cell	B101	s	FSyd
+cell	C101	n	30000.0
+cell	D101	n	7500.0
+cell	E101	n	0.0
+cell	F101	n	1.0
+cell	G101	e	#VALUE!
+cell	A102	s	types
+cell	B102	s	FinTypes
+cell	C102	s	Double Double Double Double Double
+cell	A103	s	null_rate
+cell	B103	s	FinNull
+cell	C103	n	1.0
+cell	D103	e	#VALUE!
+cell	A104	s	null_fv
+cell	B104	s	FinNull
+cell	C104	n	2.0
+cell	D104	e	#VALUE!
+cell	A105	s	null_salvage
+cell	B105	s	FinNull
+cell	C105	n	3.0
+cell	D105	e	#VALUE!
+cell	A106	s	null_npv_rate
+cell	B106	s	FinNull
+cell	C106	n	4.0
+cell	D106	e	#VALUE!
+case	pmt_basic	G2	FinCall(C2,D2,E2,F2)	n	-1073.6432460242777
+case	pmt_fv	H3	FinCall(C3,D3,E3,F3,G3)	n	610.205019416512
+case	pmt_due_begin	I4	FinCall(C4,D4,E4,F4,,H4)	n	-110.46816113597134
+case	pmt_due_two	I5	FinCall(C5,D5,E5,F5,,H5)	n	-110.46816113597134
+case	pmt_due_neg	I6	FinCall(C6,D6,E6,F6,,H6)	n	-110.46816113597134
+case	pmt_due_half	I7	FinCall(C7,D7,E7,F7,,H7)	n	-111.02050194165119
+case	pmt_fv_due	I8	FinCall(C8,D8,E8,F8,G8,H8)	n	-140.82661981340976
+case	pmt_zero_rate	G9	FinCall(C9,D9,E9,F9)	n	-100.0
+case	pmt_zero_rate_due	I10	FinCall(C10,D10,E10,F10,G10,H10)	n	-108.33333333333333
+case	pmt_rate_minus_one	G11	FinCall(C11,D11,E11,F11)	n	0.0
+case	pmt_rate_below	G12	FinCall(C12,D12,E12,F12)	e	#VALUE!
+case	pmt_negative_rate	G13	FinCall(C13,D13,E13,F13)	n	-93.61973727669121
+case	pmt_nper_zero	G14	FinCall(C14,D14,E14,F14)	e	#VALUE!
+case	pmt_nper_neg	G15	FinCall(C15,D15,E15,F15)	n	78.8487886783416
+case	pmt_nper_frac	G16	FinCall(C16,D16,E16,F16)	n	-85.50295921073275
+case	pmt_text	G17	FinCall(C17,D17,E17,F17)	n	-88.84878867834168
+case	pmt_text_bad	G18	FinCall(C18,D18,E18,F18)	e	#VALUE!
+case	pmt_empty_rate	G19	FinCall(C19,D19,E19,F19)	n	-100.0
+case	pmt_true_rate	G20	FinCall(C20,D20,E20,F20)	n	0.0
+case	pmt_error	G21	FinCall(C21,D21,E21,F21)	e	#VALUE!
+case	pmt_passed_missing	F22	FPmtPassed(C22,D22,E22)	n	-88.84878867834168
+case	pmt_passed_fv	G23	FPmtPassed(C23,D23,E23,F23)	n	-128.2731830175125
+case	pv_basic	G24	FinCall(C24,D24,E24,F24)	n	1125.5077473484635
+case	pv_fv	H25	FinCall(C25,D25,E25,F25,G25)	n	-887.4492252651537
+case	pv_due	I26	FinCall(C26,D26,E26,F26,,H26)	n	1136.762824821948
+case	pv_zero_rate	H27	FinCall(C27,D27,E27,F27,G27)	n	1700.0
+case	pv_rate_minus_one	G28	FinCall(C28,D28,E28,F28)	e	#VALUE!
+case	pv_nper_zero	G29	FinCall(C29,D29,E29,F29)	n	0.0
+case	fv_basic	G30	FinCall(C30,D30,E30,F30)	n	1268.2503013196977
+case	fv_pv_due	I31	FinCall(C31,D31,E31,F31,G31,H31)	n	2581.4033740601362
+case	fv_zero_rate	H32	FinCall(C32,D32,E32,F32,G32)	n	2200.0
+case	fv_huge	G33	FinCall(C33,D33,E33,F33)	e	#VALUE!
+case	fv_rate_minus_one	G34	FinCall(C34,D34,E34,F34)	n	100.0
+case	nper_basic	H35	FinCall(C35,D35,E35,F35,G35)	n	60.0821228537616
+case	nper_loan	G36	FinCall(C36,D36,E36,F36)	n	10.588644459423275
+case	nper_due	I37	FinCall(C37,D37,E37,F37,G37,H37)	n	10.478145085116774
+case	nper_zero_rate	G38	FinCall(C38,D38,E38,F38)	n	10.0
+case	nper_never	G39	FinCall(C39,D39,E39,F39)	e	#VALUE!
+case	nper_zero_pmt_zero_rate	G40	FinCall(C40,D40,E40,F40)	e	#VALUE!
+case	rate_basic	F41	FRate(C41,D41,E41)	n	0.00770147248820978
+case	rate_fv	G42	FRate(C42,D42,E42,F42)	n	0.005792941068052011
+case	rate_due	H43	FRate(C43,D43,E43,F43,G43)	n	0.008052981923913068
+case	rate_guess	I44	FRate(C44,D44,E44,,,H44)	n	0.0077014724882021515
+case	rate_all	I45	FRate(C45,D45,E45,F45,G45,H45)	n	0.008052981923906646
+case	rate_zero	F46	FRate(C46,D46,E46)	e	#VALUE!
+case	rate_no_solution	F47	FRate(C47,D47,E47)	e	#VALUE!
+case	rate_nper_zero	F48	FRate(C48,D48,E48)	e	#VALUE!
+case	ipmt_first	H49	FPart(C49,D49,E49,F49,G49)	n	-66.66666666666664
+case	ipmt_last	H50	FPart(C50,D50,E50,F50,G50)	n	-2.133367748352921
+case	ipmt_fv	I51	FPart(C51,D51,E51,F51,G51,H51)	n	19.018327829216016
+case	ipmt_due_first	J52	FPart(C52,D52,E52,F52,G52,,I52)	n	0.0
+case	ipmt_due_second	J53	FPart(C53,D53,E53,F53,G53,,I53)	n	-9.120309022986717
+case	ipmt_per_zero	H54	FPart(C54,D54,E54,F54,G54)	e	#VALUE!
+case	ipmt_per_past	H55	FPart(C55,D55,E55,F55,G55)	e	#VALUE!
+case	ipmt_per_frac	H56	FPart(C56,D56,E56,F56,G56)	n	-9.606736769003795
+case	ipmt_zero_rate	H57	FPart(C57,D57,E57,F57,G57)	n	0.0
+case	ppmt_first	H58	FPart(C58,D58,E58,F58,G58)	n	-191.4708308840339
+case	ppmt_last	H59	FPart(C59,D59,E59,F59,G59)	n	-256.0041298023476
+case	ppmt_due_first	J60	FPart(C60,D60,E60,F60,G60,,I60)	n	-87.9690977013284
+case	ppmt_per_zero	H61	FPart(C61,D61,E61,F61,G61)	e	#VALUE!
+case	ppmt_zero_rate	H62	FPart(C62,D62,E62,F62,G62)	n	-100.0
+case	npv_basic	E63	FNpv(C63,D63)	n	1188.4434123352228
+case	npv_one	E64	FNpv(C64,D64)	n	90.9090909090909
+case	npv_zero_rate	E65	FNpv(C65,D65)	n	300.0
+case	npv_rate_minus_one	E66	FNpv(C66,D66)	e	#VALUE!
+case	npv_text_rate	E67	FNpv(C67,D67)	n	256.198347107438
+case	irr_basic	D68	FIrr(C68)	n	0.08663094803317968
+case	irr_negative	D69	FIrr(C69)	n	-0.021244848273470028
+case	irr_guess	E70	FIrr(C70,D70)	n	-0.021244848273424728
+case	irr_guess_far	E71	FIrr(C71,D71)	e	#VALUE!
+case	irr_two	D72	FIrr(C72)	n	0.1
+case	irr_no_sign_change	D73	FIrr(C73)	e	#VALUE!
+case	irr_all_negative	D74	FIrr(C74)	e	#VALUE!
+case	irr_single	D75	FIrr(C75)	e	#VALUE!
+case	irr_zero_first	D76	FIrr(C76)	n	0.13066238629180169
+case	irr_from_1	D77	FIrrFrom1(C77)	n	0.1306623862918074
+case	mirr_basic	F78	FMirr(C78,D78,E78)	n	0.12609413036590533
+case	mirr_three	F79	FMirr(C79,D79,E79)	n	-0.048044655249980694
+case	mirr_no_negative	F80	FMirr(C80,D80,E80)	e	#VALUE!
+case	mirr_rate_minus_one	F81	FMirr(C81,D81,E81)	e	#VALUE!
+case	ddb_first	G82	FDdb(C82,D82,E82,F82)	n	40.0
+case	ddb_last	G83	FDdb(C83,D83,E83,F83)	n	5.413156473956505
+case	ddb_year	G84	FDdb(C84,D84,E84,F84)	n	480.0
+case	ddb_factor	H85	FDdb(C85,D85,E85,F85,G85)	n	306.0
+case	ddb_period_frac	G86	FDdb(C86,D86,E86,F86)	n	429.3250516799596
+case	ddb_past_life	G87	FDdb(C87,D87,E87,F87)	e	#VALUE!
+case	ddb_period_zero	G88	FDdb(C88,D88,E88,F88)	e	#VALUE!
+case	ddb_salvage_above	G89	FDdb(C89,D89,E89,F89)	n	-2100.0
+case	ddb_life_zero	G90	FDdb(C90,D90,E90,F90)	e	#VALUE!
+case	ddb_factor_zero	H91	FDdb(C91,D91,E91,F91,G91)	e	#VALUE!
+case	sln_basic	F92	FSln(C92,D92,E92)	n	2250.0
+case	sln_life_zero	F93	FSln(C93,D93,E93)	e	#VALUE!
+case	sln_life_neg	F94	FSln(C94,D94,E94)	n	-2250.0
+case	sln_salvage_above	F95	FSln(C95,D95,E95)	n	-2250.0
+case	syd_first	G96	FSyd(C96,D96,E96,F96)	n	4090.909090909091
+case	syd_last	G97	FSyd(C97,D97,E97,F97)	n	409.09090909090907
+case	syd_past_life	G98	FSyd(C98,D98,E98,F98)	e	#VALUE!
+case	syd_period_zero	G99	FSyd(C99,D99,E99,F99)	e	#VALUE!
+case	syd_period_frac	G100	FSyd(C100,D100,E100,F100)	n	3886.3636363636365
+case	syd_life_zero	G101	FSyd(C101,D101,E101,F101)	e	#VALUE!
+case	types	C102	FinTypes()	s	Double Double Double Double Double
+case	null_rate	D103	FinNull(C103)	e	#VALUE!
+case	null_fv	D104	FinNull(C104)	e	#VALUE!
+case	null_salvage	D105	FinNull(C105)	e	#VALUE!
+case	null_npv_rate	D106	FinNull(C106)	e	#VALUE!

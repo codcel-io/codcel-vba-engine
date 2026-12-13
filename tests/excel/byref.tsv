@@ -1,0 +1,224 @@
+# Excel's saved results for the byref VBA test workbook. Generated; don't edit.
+sheet	byref	45	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	default_pos
+cell	B2	s	ByRefDefault
+cell	C2	n	1.0
+cell	D2	n	2.0
+cell	A3	s	default_neg
+cell	B3	s	ByRefDefault
+cell	C3	n	-1.5
+cell	D3	n	-0.5
+cell	A4	s	default_zero
+cell	B4	s	ByRefDefault
+cell	C4	n	0.0
+cell	D4	n	1.0
+cell	A5	s	default_empty
+cell	B5	s	ByRefDefault
+cell	D5	n	1.0
+cell	A6	s	default_text
+cell	B6	s	ByRefDefault
+cell	C6	s	2
+cell	D6	n	3.0
+cell	A7	s	callkw_pos
+cell	B7	s	ByRefCallKeyword
+cell	C7	n	1.0
+cell	D7	n	2.0
+cell	A8	s	callkw_neg
+cell	B8	s	ByRefCallKeyword
+cell	C8	n	-0.5
+cell	D8	n	0.5
+cell	A9	s	byval_pos
+cell	B9	s	ByRefByVal
+cell	C9	n	1.0
+cell	D9	n	1.0
+cell	A10	s	byval_neg
+cell	B10	s	ByRefByVal
+cell	C10	n	-0.5
+cell	D10	n	-0.5
+cell	A11	s	paren_copy
+cell	B11	s	ByRefParenCopy
+cell	C11	n	1.0
+cell	D11	n	1.0
+cell	A12	s	paren_copy_neg
+cell	B12	s	ByRefParenCopy
+cell	C12	n	-3.0
+cell	D12	n	-3.0
+cell	A13	s	paren_nocall
+cell	B13	s	ByRefParenNoCall
+cell	C13	n	1.0
+cell	D13	n	1.0
+cell	A14	s	paren_nocall_neg
+cell	B14	s	ByRefParenNoCall
+cell	C14	n	-3.0
+cell	D14	n	-3.0
+cell	A15	s	expression_copy
+cell	B15	s	ByRefExpression
+cell	C15	n	1.0
+cell	D15	n	1.0
+cell	A16	s	array_element
+cell	B16	s	ByRefArrayElement
+cell	C16	n	5.0
+cell	D16	s	0 6 0
+cell	A17	s	array_element_neg
+cell	B17	s	ByRefArrayElement
+cell	C17	n	-1.0
+cell	D17	s	0 0 0
+cell	A18	s	variant_num
+cell	B18	s	ByRefVariant
+cell	C18	n	1.0
+cell	D18	n	2.0
+cell	A19	s	variant_text
+cell	B19	s	ByRefVariant
+cell	C19	s	1
+cell	D19	n	2.0
+cell	A20	s	variant_empty
+cell	B20	s	ByRefVariant
+cell	D20	n	1.0
+cell	A21	s	variant_bool
+cell	B21	s	ByRefVariant
+cell	C21	b	TRUE
+cell	D21	n	0.0
+cell	A22	s	variant_bad_text
+cell	B22	s	ByRefVariant
+cell	C22	s	x
+cell	D22	e	#VALUE!
+cell	A23	s	expr_right_3
+cell	B23	s	ByRefInExpressionRight
+cell	C23	n	3.0
+cell	D23	n	12.0
+cell	A24	s	expr_right_neg
+cell	B24	s	ByRefInExpressionRight
+cell	C24	n	-1.0
+cell	D24	n	-4.0
+cell	A25	s	expr_left_3
+cell	B25	s	ByRefInExpressionLeft
+cell	C25	n	3.0
+cell	D25	n	12.0
+cell	A26	s	expr_left_neg
+cell	B26	s	ByRefInExpressionLeft
+cell	C26	n	-1.0
+cell	D26	n	-4.0
+cell	A27	s	swap_nums
+cell	B27	s	ByRefSwap
+cell	C27	n	1.0
+cell	D27	n	2.0
+cell	E27	s	2,1
+cell	A28	s	swap_mixed
+cell	B28	s	ByRefSwap
+cell	C28	s	a
+cell	D28	n	2.5
+cell	E28	s	2.5,a
+cell	A29	s	swap_empty
+cell	B29	s	ByRefSwap
+cell	D29	s	b
+cell	E29	s	b,
+cell	A30	s	aliased_3
+cell	B30	s	ByRefAliased
+cell	C30	n	3.0
+cell	D30	n	7.0
+cell	A31	s	aliased_zero
+cell	B31	s	ByRefAliased
+cell	C31	n	0.0
+cell	D31	n	1.0
+cell	A32	s	aliased_neg
+cell	B32	s	ByRefAliased
+cell	C32	n	-2.0
+cell	D32	n	-3.0
+cell	A33	s	whole_array_4
+cell	B33	s	ByRefWholeArray
+cell	C33	n	4.0
+cell	D33	n	16.0
+cell	A34	s	whole_array_1
+cell	B34	s	ByRefWholeArray
+cell	C34	n	1.0
+cell	D34	n	1.0
+cell	A35	s	variant_array_byval
+cell	B35	s	ByRefVariantArray
+cell	C35	b	FALSE
+cell	D35	s	orig
+cell	A36	s	variant_array_byref
+cell	B36	s	ByRefVariantArray
+cell	C36	b	TRUE
+cell	D36	s	changed
+cell	A37	s	string_build_3
+cell	B37	s	ByRefStringBuild
+cell	C37	n	3.0
+cell	D37	s	[123]
+cell	A38	s	string_build_0
+cell	B38	s	ByRefStringBuild
+cell	C38	n	0.0
+cell	D38	s	[]
+cell	A39	s	loop_counter_5
+cell	B39	s	ByRefLoopCounter
+cell	C39	n	5.0
+cell	D39	s	135
+cell	A40	s	loop_counter_6
+cell	B40	s	ByRefLoopCounter
+cell	C40	n	6.0
+cell	D40	s	135
+cell	A41	s	loop_counter_1
+cell	B41	s	ByRefLoopCounter
+cell	C41	n	1.0
+cell	D41	s	1
+cell	A42	s	own_param
+cell	B42	s	ByRefOwnParam
+cell	C42	n	4.0
+cell	D42	n	8.0
+cell	A43	s	own_param_text
+cell	B43	s	ByRefOwnParam
+cell	C43	s	4
+cell	D43	n	8.0
+cell	A44	s	own_param_bad
+cell	B44	s	ByRefOwnParam
+cell	C44	s	x
+cell	D44	e	#VALUE!
+cell	A45	s	own_param_empty
+cell	B45	s	ByRefOwnParam
+cell	D45	n	0.0
+case	default_pos	D2	ByRefDefault(C2)	n	2.0
+case	default_neg	D3	ByRefDefault(C3)	n	-0.5
+case	default_zero	D4	ByRefDefault(C4)	n	1.0
+case	default_empty	D5	ByRefDefault(C5)	n	1.0
+case	default_text	D6	ByRefDefault(C6)	n	3.0
+case	callkw_pos	D7	ByRefCallKeyword(C7)	n	2.0
+case	callkw_neg	D8	ByRefCallKeyword(C8)	n	0.5
+case	byval_pos	D9	ByRefByVal(C9)	n	1.0
+case	byval_neg	D10	ByRefByVal(C10)	n	-0.5
+case	paren_copy	D11	ByRefParenCopy(C11)	n	1.0
+case	paren_copy_neg	D12	ByRefParenCopy(C12)	n	-3.0
+case	paren_nocall	D13	ByRefParenNoCall(C13)	n	1.0
+case	paren_nocall_neg	D14	ByRefParenNoCall(C14)	n	-3.0
+case	expression_copy	D15	ByRefExpression(C15)	n	1.0
+case	array_element	D16	ByRefArrayElement(C16)	s	0 6 0
+case	array_element_neg	D17	ByRefArrayElement(C17)	s	0 0 0
+case	variant_num	D18	ByRefVariant(C18)	n	2.0
+case	variant_text	D19	ByRefVariant(C19)	n	2.0
+case	variant_empty	D20	ByRefVariant(C20)	n	1.0
+case	variant_bool	D21	ByRefVariant(C21)	n	0.0
+case	variant_bad_text	D22	ByRefVariant(C22)	e	#VALUE!
+case	expr_right_3	D23	ByRefInExpressionRight(C23)	n	12.0
+case	expr_right_neg	D24	ByRefInExpressionRight(C24)	n	-4.0
+case	expr_left_3	D25	ByRefInExpressionLeft(C25)	n	12.0
+case	expr_left_neg	D26	ByRefInExpressionLeft(C26)	n	-4.0
+case	swap_nums	E27	ByRefSwap(C27,D27)	s	2,1
+case	swap_mixed	E28	ByRefSwap(C28,D28)	s	2.5,a
+case	swap_empty	E29	ByRefSwap(C29,D29)	s	b,
+case	aliased_3	D30	ByRefAliased(C30)	n	7.0
+case	aliased_zero	D31	ByRefAliased(C31)	n	1.0
+case	aliased_neg	D32	ByRefAliased(C32)	n	-3.0
+case	whole_array_4	D33	ByRefWholeArray(C33)	n	16.0
+case	whole_array_1	D34	ByRefWholeArray(C34)	n	1.0
+case	variant_array_byval	D35	ByRefVariantArray(C35)	s	orig
+case	variant_array_byref	D36	ByRefVariantArray(C36)	s	changed
+case	string_build_3	D37	ByRefStringBuild(C37)	s	[123]
+case	string_build_0	D38	ByRefStringBuild(C38)	s	[]
+case	loop_counter_5	D39	ByRefLoopCounter(C39)	s	135
+case	loop_counter_6	D40	ByRefLoopCounter(C40)	s	135
+case	loop_counter_1	D41	ByRefLoopCounter(C41)	s	1
+case	own_param	D42	ByRefOwnParam(C42)	n	8.0
+case	own_param_text	D43	ByRefOwnParam(C43)	n	8.0
+case	own_param_bad	D44	ByRefOwnParam(C44)	e	#VALUE!
+case	own_param_empty	D45	ByRefOwnParam(C45)	n	0.0

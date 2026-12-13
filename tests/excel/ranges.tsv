@@ -1,0 +1,438 @@
+# Excel's saved results for the ranges VBA test workbook. Generated; don't edit.
+sheet	ranges	74	35
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	vtype_single_num
+cell	B2	s	RngValueType
+cell	C2	s	range X2
+cell	D2	s	Double
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	n	3.0
+cell	X2	n	5.0
+cell	Z2	n	10.0
+cell	AB2	n	1.0
+cell	AC2	n	2.0
+cell	AD2	n	3.0
+cell	AE2	n	4.0
+cell	AF2	n	5.0
+cell	AH2	n	1.0
+cell	AI2	n	2.0
+cell	A3	s	vtype_single_blank
+cell	B3	s	RngValueType
+cell	C3	s	range X3
+cell	D3	s	Empty
+cell	T3	s	x
+cell	V3	n	4.5
+cell	Z3	n	20.0
+cell	AH3	n	3.0
+cell	AI3	n	4.0
+cell	A4	s	vtype_single_text
+cell	B4	s	RngValueType
+cell	C4	s	range X4
+cell	D4	s	String
+cell	T4	b	TRUE
+cell	U4	e	#N/A
+cell	V4	s	12
+cell	X4	s	hello
+cell	A5	s	vtype_single_err
+cell	B5	s	RngValueType
+cell	C5	s	range X5
+cell	D5	s	Error
+cell	X5	e	#DIV/0!
+cell	Z5	n	40.0
+cell	A6	s	vtype_single_date
+cell	B6	s	RngValueType
+cell	C6	s	range X6
+cell	D6	s	Date
+cell	X6	d	45306.0
+cell	Z6	s	abc
+cell	A7	s	vtype_multi
+cell	B7	s	RngValueType
+cell	C7	s	range T2:V4
+cell	D7	s	Variant()
+cell	X7	d	1.0
+cell	A8	s	vtype_row
+cell	B8	s	RngValueType
+cell	C8	s	range AB2:AF2
+cell	D8	s	Variant()
+cell	A9	s	value2_date
+cell	B9	s	RngValueVsValue2
+cell	C9	s	range X6
+cell	D9	s	Date / Double:45306
+cell	A10	s	value2_date_1900
+cell	B10	s	RngValueVsValue2
+cell	C10	s	range X7
+cell	D10	s	Date / Double:1
+cell	A11	s	value2_num
+cell	B11	s	RngValueVsValue2
+cell	C11	s	range X2
+cell	D11	s	Double / Double:5
+cell	A12	s	counts_block
+cell	B12	s	RngCounts
+cell	C12	s	range T2:V4
+cell	D12	s	9 3x3 9
+cell	A13	s	counts_single
+cell	B13	s	RngCounts
+cell	C13	s	range X2
+cell	D13	s	1 1x1 1
+cell	A14	s	counts_column
+cell	B14	s	RngCounts
+cell	C14	s	range Z2:Z6
+cell	D14	s	5 5x1 5
+cell	A15	s	counts_row
+cell	B15	s	RngCounts
+cell	C15	s	range AB2:AF2
+cell	D15	s	5 1x5 5
+cell	A16	s	rowcol_block
+cell	B16	s	RngRowColumn
+cell	C16	s	range T2:V4
+cell	D16	s	2,20
+cell	A17	s	rowcol_single
+cell	B17	s	RngRowColumn
+cell	C17	s	range X4
+cell	D17	s	4,24
+cell	A18	s	cell_1_1
+cell	B18	s	RngCell
+cell	C18	s	range T2:V4
+cell	D18	n	1.0
+cell	E18	n	1.0
+cell	F18	s	Double:1
+cell	A19	s	cell_2_1_text
+cell	B19	s	RngCell
+cell	C19	s	range T2:V4
+cell	D19	n	2.0
+cell	E19	n	1.0
+cell	F19	s	String:x
+cell	A20	s	cell_2_2_blank
+cell	B20	s	RngCell
+cell	C20	s	range T2:V4
+cell	D20	n	2.0
+cell	E20	n	2.0
+cell	F20	s	Empty:
+cell	A21	s	cell_3_1_bool
+cell	B21	s	RngCell
+cell	C21	s	range T2:V4
+cell	D21	n	3.0
+cell	E21	n	1.0
+cell	F21	s	Boolean:True
+cell	A22	s	cell_3_2_err
+cell	B22	s	RngCell
+cell	C22	s	range T2:V4
+cell	D22	n	3.0
+cell	E22	n	2.0
+cell	F22	s	Error:Error 2042
+cell	A23	s	cell_3_3_textnum
+cell	B23	s	RngCell
+cell	C23	s	range T2:V4
+cell	D23	n	3.0
+cell	E23	n	3.0
+cell	F23	s	String:12
+cell	A24	s	cell_outside_below
+cell	B24	s	RngCell
+cell	C24	s	range AH2:AI3
+cell	D24	n	3.0
+cell	E24	n	1.0
+cell	F24	s	Empty:
+cell	A25	s	cell_outside_right
+cell	B25	s	RngCell
+cell	C25	s	range AH2:AI3
+cell	D25	n	1.0
+cell	E25	n	3.0
+cell	F25	s	Empty:
+cell	A26	s	cell_zero
+cell	B26	s	RngCell
+cell	C26	s	range T2:V4
+cell	D26	n	0.0
+cell	E26	n	1.0
+cell	F26	s	Empty:
+cell	A27	s	cell_single_offset
+cell	B27	s	RngCell
+cell	C27	s	range Z2
+cell	D27	n	2.0
+cell	E27	n	1.0
+cell	F27	s	Double:20
+cell	A28	s	item_1
+cell	B28	s	RngItem
+cell	C28	s	range T2:V4
+cell	D28	n	1.0
+cell	E28	s	Double:1
+cell	A29	s	item_3
+cell	B29	s	RngItem
+cell	C29	s	range T2:V4
+cell	D29	n	3.0
+cell	E29	s	Double:3
+cell	A30	s	item_4_next_row
+cell	B30	s	RngItem
+cell	C30	s	range T2:V4
+cell	D30	n	4.0
+cell	E30	s	String:x
+cell	A31	s	item_9
+cell	B31	s	RngItem
+cell	C31	s	range T2:V4
+cell	D31	n	9.0
+cell	E31	s	String:12
+cell	A32	s	item_past_end
+cell	B32	s	RngItem
+cell	C32	s	range AH2:AI3
+cell	D32	n	5.0
+cell	E32	s	Empty:
+cell	A33	s	item_column
+cell	B33	s	RngItem
+cell	C33	s	range Z2:Z6
+cell	D33	n	3.0
+cell	E33	s	Empty:
+cell	A34	s	item_row
+cell	B34	s	RngItem
+cell	C34	s	range AB2:AF2
+cell	D34	n	5.0
+cell	E34	s	Double:5
+cell	A35	s	item_zero
+cell	B35	s	RngItem
+cell	C35	s	range T2:V4
+cell	D35	n	0.0
+cell	E35	s	Empty:
+cell	A36	s	item2_2_3
+cell	B36	s	RngItem2
+cell	C36	s	range T2:V4
+cell	D36	n	2.0
+cell	E36	n	3.0
+cell	F36	s	Double:4.5
+cell	A37	s	item2_outside
+cell	B37	s	RngItem2
+cell	C37	s	range AH2:AI3
+cell	D37	n	2.0
+cell	E37	n	3.0
+cell	F37	s	Empty:
+cell	A38	s	bounds_block
+cell	B38	s	RngValueBounds
+cell	C38	s	range T2:V4
+cell	D38	s	1..3,1..3
+cell	A39	s	bounds_row
+cell	B39	s	RngValueBounds
+cell	C39	s	range AB2:AF2
+cell	D39	s	1..1,1..5
+cell	A40	s	bounds_column
+cell	B40	s	RngValueBounds
+cell	C40	s	range Z2:Z6
+cell	D40	s	1..5,1..1
+cell	A41	s	bounds_single
+cell	B41	s	RngValueBounds
+cell	C41	s	range X2
+cell	D41	s	scalar
+cell	A42	s	valueat_2_3
+cell	B42	s	RngValueAt
+cell	C42	s	range T2:V4
+cell	D42	n	2.0
+cell	E42	n	3.0
+cell	F42	s	Double:4.5
+cell	A43	s	valueat_blank
+cell	B43	s	RngValueAt
+cell	C43	s	range T2:V4
+cell	D43	n	2.0
+cell	E43	n	2.0
+cell	F43	s	Empty:
+cell	A44	s	valueat_err
+cell	B44	s	RngValueAt
+cell	C44	s	range T2:V4
+cell	D44	n	3.0
+cell	E44	n	2.0
+cell	F44	s	Error:Error 2042
+cell	A45	s	valueat_zero
+cell	B45	s	RngValueAt
+cell	C45	s	range T2:V4
+cell	D45	n	0.0
+cell	E45	n	1.0
+cell	F45	e	#VALUE!
+cell	A46	s	valueat_outside
+cell	B46	s	RngValueAt
+cell	C46	s	range T2:V4
+cell	D46	n	4.0
+cell	E46	n	1.0
+cell	F46	e	#VALUE!
+cell	A47	s	single_as_array
+cell	B47	s	RngSingleAsArray
+cell	C47	s	range X2
+cell	D47	e	#VALUE!
+cell	A48	s	foreach_block
+cell	B48	s	RngForEachOrder
+cell	C48	s	range T2:V4
+cell	D48	s	1|2|3|x|(empty)|4.5|True|#ERR|12
+cell	A49	s	foreach_column
+cell	B49	s	RngForEachOrder
+cell	C49	s	range Z2:Z6
+cell	D49	s	10|20|(empty)|40|abc
+cell	A50	s	foreach_numbers
+cell	B50	s	RngForEachOrder
+cell	C50	s	range AH2:AI3
+cell	D50	s	1|2|3|4
+cell	A51	s	sumnum_block
+cell	B51	s	RngSumNumbers
+cell	C51	s	range T2:V4
+cell	D51	n	10.5
+cell	A52	s	sumnum_column
+cell	B52	s	RngSumNumbers
+cell	C52	s	range Z2:Z6
+cell	D52	n	70.0
+cell	A53	s	sumplain_numbers
+cell	B53	s	RngSumPlain
+cell	C53	s	range AH2:AI3
+cell	D53	n	10.0
+cell	A54	s	sumplain_with_blank
+cell	B54	s	RngSumPlain
+cell	C54	s	range Z2:Z5
+cell	D54	n	70.0
+cell	A55	s	sumplain_with_text
+cell	B55	s	RngSumPlain
+cell	C55	s	range Z2:Z6
+cell	D55	e	#VALUE!
+cell	A56	s	sumplain_block
+cell	B56	s	RngSumPlain
+cell	C56	s	range T2:V4
+cell	D56	e	#VALUE!
+cell	A57	s	sumplain_first_row
+cell	B57	s	RngSumPlain
+cell	C57	s	range T2:V2
+cell	D57	n	6.0
+cell	A58	s	sumplain_bool_textnum
+cell	B58	s	RngSumPlain
+cell	C58	s	range T4
+cell	D58	n	-1.0
+cell	A59	s	countempty_block
+cell	B59	s	RngCountEmpty
+cell	C59	s	range T2:V4
+cell	D59	n	1.0
+cell	A60	s	countempty_column
+cell	B60	s	RngCountEmpty
+cell	C60	s	range Z2:Z6
+cell	D60	n	1.0
+cell	A61	s	countempty_blank
+cell	B61	s	RngCountEmpty
+cell	C61	s	range X3
+cell	D61	n	1.0
+cell	A62	s	indexed_block
+cell	B62	s	RngIndexedSum
+cell	C62	s	range T2:V4
+cell	D62	n	177.5
+cell	A63	s	indexed_numbers
+cell	B63	s	RngIndexedSum
+cell	C63	s	range AH2:AI3
+cell	D63	n	186.0
+cell	A64	s	implicit_num
+cell	B64	s	RngImplicitValue
+cell	C64	s	range X2
+cell	D64	s	Double:5
+cell	A65	s	implicit_blank
+cell	B65	s	RngImplicitValue
+cell	C65	s	range X3
+cell	D65	s	Empty:
+cell	A66	s	implicit_err
+cell	B66	s	RngImplicitValue
+cell	C66	s	range X5
+cell	D66	s	Error:Error 2007
+cell	A67	s	implicit_multi
+cell	B67	s	RngImplicitValue
+cell	C67	s	range AH2:AI3
+cell	D67	s	Variant()
+cell	A68	s	variant_param
+cell	B68	s	RngVariantParam
+cell	C68	s	range X2
+cell	D68	s	True Range
+cell	A69	s	variant_param_text
+cell	B69	s	RngVariantParam
+cell	C69	s	range X4
+cell	D69	s	True Range
+cell	A70	s	variant_arith
+cell	B70	s	RngVariantArith
+cell	C70	s	range X2
+cell	D70	n	10.0
+cell	A71	s	variant_arith_blank
+cell	B71	s	RngVariantArith
+cell	C71	s	range X3
+cell	D71	n	0.0
+cell	A72	s	variant_arith_multi
+cell	B72	s	RngVariantArith
+cell	C72	s	range AH2:AI3
+cell	D72	e	#VALUE!
+cell	A73	s	with_block
+cell	B73	s	RngWith
+cell	C73	s	range T2:V4
+cell	D73	s	9 Double:1
+cell	A74	s	with_column
+cell	B74	s	RngWith
+cell	C74	s	range Z2:Z6
+cell	D74	s	5 Double:10
+case	vtype_single_num	D2	RngValueType(X2)	s	Double
+case	vtype_single_blank	D3	RngValueType(X3)	s	Empty
+case	vtype_single_text	D4	RngValueType(X4)	s	String
+case	vtype_single_err	D5	RngValueType(X5)	s	Error
+case	vtype_single_date	D6	RngValueType(X6)	s	Date
+case	vtype_multi	D7	RngValueType(T2:V4)	s	Variant()
+case	vtype_row	D8	RngValueType(AB2:AF2)	s	Variant()
+case	value2_date	D9	RngValueVsValue2(X6)	s	Date / Double:45306
+case	value2_date_1900	D10	RngValueVsValue2(X7)	s	Date / Double:1
+case	value2_num	D11	RngValueVsValue2(X2)	s	Double / Double:5
+case	counts_block	D12	RngCounts(T2:V4)	s	9 3x3 9
+case	counts_single	D13	RngCounts(X2)	s	1 1x1 1
+case	counts_column	D14	RngCounts(Z2:Z6)	s	5 5x1 5
+case	counts_row	D15	RngCounts(AB2:AF2)	s	5 1x5 5
+case	rowcol_block	D16	RngRowColumn(T2:V4)	s	2,20
+case	rowcol_single	D17	RngRowColumn(X4)	s	4,24
+case	cell_1_1	F18	RngCell(T2:V4,D18,E18)	s	Double:1
+case	cell_2_1_text	F19	RngCell(T2:V4,D19,E19)	s	String:x
+case	cell_2_2_blank	F20	RngCell(T2:V4,D20,E20)	s	Empty:
+case	cell_3_1_bool	F21	RngCell(T2:V4,D21,E21)	s	Boolean:True
+case	cell_3_2_err	F22	RngCell(T2:V4,D22,E22)	s	Error:Error 2042
+case	cell_3_3_textnum	F23	RngCell(T2:V4,D23,E23)	s	String:12
+case	cell_outside_below	F24	RngCell(AH2:AI3,D24,E24)	s	Empty:
+case	cell_outside_right	F25	RngCell(AH2:AI3,D25,E25)	s	Empty:
+case	cell_zero	F26	RngCell(T2:V4,D26,E26)	s	Empty:
+case	cell_single_offset	F27	RngCell(Z2,D27,E27)	s	Double:20
+case	item_1	E28	RngItem(T2:V4,D28)	s	Double:1
+case	item_3	E29	RngItem(T2:V4,D29)	s	Double:3
+case	item_4_next_row	E30	RngItem(T2:V4,D30)	s	String:x
+case	item_9	E31	RngItem(T2:V4,D31)	s	String:12
+case	item_past_end	E32	RngItem(AH2:AI3,D32)	s	Empty:
+case	item_column	E33	RngItem(Z2:Z6,D33)	s	Empty:
+case	item_row	E34	RngItem(AB2:AF2,D34)	s	Double:5
+case	item_zero	E35	RngItem(T2:V4,D35)	s	Empty:
+case	item2_2_3	F36	RngItem2(T2:V4,D36,E36)	s	Double:4.5
+case	item2_outside	F37	RngItem2(AH2:AI3,D37,E37)	s	Empty:
+case	bounds_block	D38	RngValueBounds(T2:V4)	s	1..3,1..3
+case	bounds_row	D39	RngValueBounds(AB2:AF2)	s	1..1,1..5
+case	bounds_column	D40	RngValueBounds(Z2:Z6)	s	1..5,1..1
+case	bounds_single	D41	RngValueBounds(X2)	s	scalar
+case	valueat_2_3	F42	RngValueAt(T2:V4,D42,E42)	s	Double:4.5
+case	valueat_blank	F43	RngValueAt(T2:V4,D43,E43)	s	Empty:
+case	valueat_err	F44	RngValueAt(T2:V4,D44,E44)	s	Error:Error 2042
+case	valueat_zero	F45	RngValueAt(T2:V4,D45,E45)	e	#VALUE!
+case	valueat_outside	F46	RngValueAt(T2:V4,D46,E46)	e	#VALUE!
+case	single_as_array	D47	RngSingleAsArray(X2)	e	#VALUE!
+case	foreach_block	D48	RngForEachOrder(T2:V4)	s	1|2|3|x|(empty)|4.5|True|#ERR|12
+case	foreach_column	D49	RngForEachOrder(Z2:Z6)	s	10|20|(empty)|40|abc
+case	foreach_numbers	D50	RngForEachOrder(AH2:AI3)	s	1|2|3|4
+case	sumnum_block	D51	RngSumNumbers(T2:V4)	n	10.5
+case	sumnum_column	D52	RngSumNumbers(Z2:Z6)	n	70.0
+case	sumplain_numbers	D53	RngSumPlain(AH2:AI3)	n	10.0
+case	sumplain_with_blank	D54	RngSumPlain(Z2:Z5)	n	70.0
+case	sumplain_with_text	D55	RngSumPlain(Z2:Z6)	e	#VALUE!
+case	sumplain_block	D56	RngSumPlain(T2:V4)	e	#VALUE!
+case	sumplain_first_row	D57	RngSumPlain(T2:V2)	n	6.0
+case	sumplain_bool_textnum	D58	RngSumPlain(T4)	n	-1.0
+case	countempty_block	D59	RngCountEmpty(T2:V4)	n	1.0
+case	countempty_column	D60	RngCountEmpty(Z2:Z6)	n	1.0
+case	countempty_blank	D61	RngCountEmpty(X3)	n	1.0
+case	indexed_block	D62	RngIndexedSum(T2:V4)	n	177.5
+case	indexed_numbers	D63	RngIndexedSum(AH2:AI3)	n	186.0
+case	implicit_num	D64	RngImplicitValue(X2)	s	Double:5
+case	implicit_blank	D65	RngImplicitValue(X3)	s	Empty:
+case	implicit_err	D66	RngImplicitValue(X5)	s	Error:Error 2007
+case	implicit_multi	D67	RngImplicitValue(AH2:AI3)	s	Variant()
+case	variant_param	D68	RngVariantParam(X2)	s	True Range
+case	variant_param_text	D69	RngVariantParam(X4)	s	True Range
+case	variant_arith	D70	RngVariantArith(X2)	n	10.0
+case	variant_arith_blank	D71	RngVariantArith(X3)	n	0.0
+case	variant_arith_multi	D72	RngVariantArith(AH2:AI3)	e	#VALUE!
+case	with_block	D73	RngWith(T2:V4)	s	9 Double:1
+case	with_column	D74	RngWith(Z2:Z6)	s	5 Double:10

@@ -1,0 +1,168 @@
+# Excel's saved results for the fixed-strings VBA test workbook. Generated; don't edit.
+sheet	fixed-strings	34	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	initial
+cell	B2	s	FixInitial
+cell	C2	s	5 0 0 True
+cell	A3	s	assign_abc
+cell	B3	s	FixAssign
+cell	C3	s	ab
+cell	D3	s	[ab   ]5
+cell	A4	s	assign_longer
+cell	B4	s	FixAssign
+cell	C4	s	abcdefg
+cell	D4	s	[abcde]5
+cell	A5	s	assign_exact
+cell	B5	s	FixAssign
+cell	C5	s	abcde
+cell	D5	s	[abcde]5
+cell	A6	s	assign_number
+cell	B6	s	FixAssign
+cell	C6	n	12.5
+cell	D6	s	[12.5 ]5
+cell	A7	s	assign_bool
+cell	B7	s	FixAssign
+cell	C7	b	TRUE
+cell	D7	s	[True ]5
+cell	A8	s	assign_blank
+cell	B8	s	FixAssign
+cell	D8	s	[     ]5
+cell	A9	s	assign_spaces
+cell	B9	s	FixAssign
+cell	C9	s	  a
+cell	D9	s	[  a  ]5
+cell	A10	s	fix_empty_text
+cell	B10	s	FixDo
+cell	C10	s	empty_text
+cell	D10	s	[     ]5
+cell	A11	s	fix_concat
+cell	B11	s	FixDo
+cell	C11	s	concat
+cell	D11	s	[ab   x]6
+cell	A12	s	fix_rtrim
+cell	B12	s	FixDo
+cell	C12	s	rtrim
+cell	D12	s	[ab]2
+cell	A13	s	fix_compare
+cell	B13	s	FixDo
+cell	C13	s	compare
+cell	D13	s	False True True
+cell	A14	s	fix_copy_to_string
+cell	B14	s	FixDo
+cell	C14	s	copy_to_string
+cell	D14	s	[ab   ]5
+cell	A15	s	fix_fixed_to_fixed
+cell	B15	s	FixDo
+cell	C15	s	fixed_to_fixed
+cell	D15	s	[ab]2
+cell	A16	s	fix_byref
+cell	B16	s	FixDo
+cell	C16	s	byref
+cell	D16	s	[ab   ]5
+cell	A17	s	fix_mid_statement
+cell	B17	s	FixDo
+cell	C17	s	mid_statement
+cell	D17	s	[aXYde]5
+cell	A18	s	fix_in_type
+cell	B18	s	FixDo
+cell	C18	s	in_type
+cell	D18	s	[ABC]3 [me]2
+cell	A19	s	fix_in_type_initial
+cell	B19	s	FixDo
+cell	C19	s	in_type_initial
+cell	D19	s	3 0
+cell	A20	s	fix_module_variable
+cell	B20	s	FixDo
+cell	C20	s	module_variable
+cell	D20	s	[x   ]4
+cell	A21	s	fix_unicode
+cell	B21	s	FixDo
+cell	C21	s	unicode
+cell	D21	s	[€1   ]5 8364
+cell	A22	s	fix_number
+cell	B22	s	FixDo
+cell	C22	s	number
+cell	D22	s	[12345]5
+cell	A23	s	fix_lset_variable
+cell	B23	s	FixDo
+cell	C23	s	lset_variable
+cell	D23	s	[ab   ]5
+cell	A24	s	fix_rset_variable
+cell	B24	s	FixDo
+cell	C24	s	rset_variable
+cell	D24	s	[   ab]5
+cell	A25	s	fix_rset_longer
+cell	B25	s	FixDo
+cell	C25	s	rset_longer
+cell	D25	s	[abc]3
+cell	A26	s	fix_lset_longer
+cell	B26	s	FixDo
+cell	C26	s	lset_longer
+cell	D26	s	[abc]3
+cell	A27	s	fix_lset_fixed
+cell	B27	s	FixDo
+cell	C27	s	lset_fixed
+cell	D27	s	[a    ]5
+cell	A28	s	fix_rset_fixed
+cell	B28	s	FixDo
+cell	C28	s	rset_fixed
+cell	D28	s	[    a]5
+cell	A29	s	fix_rset_empty_target
+cell	B29	s	FixDo
+cell	C29	s	rset_empty_target
+cell	D29	s	[]0
+cell	A30	s	fix_lset_number
+cell	B30	s	FixDo
+cell	C30	s	lset_number
+cell	D30	s	[3.5    ]7
+cell	A31	s	fix_rset_in_type
+cell	B31	s	FixDo
+cell	C31	s	rset_in_type
+cell	D31	s	[ ab]3
+cell	A32	s	fix_not_a_case
+cell	B32	s	FixDo
+cell	C32	s	not_a_case
+cell	D32	s	case not covered
+cell	A33	s	fix_err_null
+cell	B33	s	FixErr
+cell	C33	s	null
+cell	D33	s	error 94
+cell	A34	s	fix_err_error_value
+cell	B34	s	FixErr
+cell	C34	s	error_value
+cell	D34	s	error 13
+case	initial	C2	FixInitial()	s	5 0 0 True
+case	assign_abc	D3	FixAssign(C3)	s	[ab   ]5
+case	assign_longer	D4	FixAssign(C4)	s	[abcde]5
+case	assign_exact	D5	FixAssign(C5)	s	[abcde]5
+case	assign_number	D6	FixAssign(C6)	s	[12.5 ]5
+case	assign_bool	D7	FixAssign(C7)	s	[True ]5
+case	assign_blank	D8	FixAssign(C8)	s	[     ]5
+case	assign_spaces	D9	FixAssign(C9)	s	[  a  ]5
+case	fix_empty_text	D10	FixDo(C10)	s	[     ]5
+case	fix_concat	D11	FixDo(C11)	s	[ab   x]6
+case	fix_rtrim	D12	FixDo(C12)	s	[ab]2
+case	fix_compare	D13	FixDo(C13)	s	False True True
+case	fix_copy_to_string	D14	FixDo(C14)	s	[ab   ]5
+case	fix_fixed_to_fixed	D15	FixDo(C15)	s	[ab]2
+case	fix_byref	D16	FixDo(C16)	s	[ab   ]5
+case	fix_mid_statement	D17	FixDo(C17)	s	[aXYde]5
+case	fix_in_type	D18	FixDo(C18)	s	[ABC]3 [me]2
+case	fix_in_type_initial	D19	FixDo(C19)	s	3 0
+case	fix_module_variable	D20	FixDo(C20)	s	[x   ]4
+case	fix_unicode	D21	FixDo(C21)	s	[€1   ]5 8364
+case	fix_number	D22	FixDo(C22)	s	[12345]5
+case	fix_lset_variable	D23	FixDo(C23)	s	[ab   ]5
+case	fix_rset_variable	D24	FixDo(C24)	s	[   ab]5
+case	fix_rset_longer	D25	FixDo(C25)	s	[abc]3
+case	fix_lset_longer	D26	FixDo(C26)	s	[abc]3
+case	fix_lset_fixed	D27	FixDo(C27)	s	[a    ]5
+case	fix_rset_fixed	D28	FixDo(C28)	s	[    a]5
+case	fix_rset_empty_target	D29	FixDo(C29)	s	[]0
+case	fix_lset_number	D30	FixDo(C30)	s	[3.5    ]7
+case	fix_rset_in_type	D31	FixDo(C31)	s	[ ab]3
+case	fix_not_a_case	D32	FixDo(C32)	s	case not covered
+case	fix_err_null	D33	FixErr(C33)	s	error 94
+case	fix_err_error_value	D34	FixErr(C34)	s	error 13

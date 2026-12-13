@@ -1,0 +1,105 @@
+# Excel's saved results for the range-variants VBA test workbook. Generated; don't edit.
+sheet	range-variants	20	22
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	vartype_number
+cell	B2	s	RvVarType
+cell	C2	s	range T2
+cell	D2	n	5.0
+cell	T2	n	1.5
+cell	U2	s	text
+cell	V2	b	TRUE
+cell	A3	s	vartype_text
+cell	B3	s	RvVarType
+cell	C3	s	range U2
+cell	D3	n	8.0
+cell	U3	d	45306.0
+cell	V3	e	#N/A
+cell	A4	s	vartype_bool
+cell	B4	s	RvVarType
+cell	C4	s	range V2
+cell	D4	n	11.0
+cell	A5	s	vartype_empty
+cell	B5	s	RvVarType
+cell	C5	s	range T3
+cell	D5	n	0.0
+cell	A6	s	vartype_date
+cell	B6	s	RvVarType
+cell	C6	s	range U3
+cell	D6	n	7.0
+cell	A7	s	vartype_error
+cell	B7	s	RvVarType
+cell	C7	s	range V3
+cell	D7	n	10.0
+cell	A8	s	vartype_block
+cell	B8	s	RvVarType
+cell	C8	s	range T2:V3
+cell	D8	n	8204.0
+cell	A9	s	vartype_value
+cell	B9	s	RvVarType
+cell	C9	n	1.5
+cell	D9	n	5.0
+cell	A10	s	typename_cell
+cell	B10	s	RvTypeName
+cell	C10	s	range T2
+cell	D10	s	Range
+cell	A11	s	typename_value
+cell	B11	s	RvTypeName
+cell	C11	n	1.5
+cell	D11	s	Range
+cell	A12	s	isobject_cell
+cell	B12	s	RvIsObject
+cell	C12	s	range T2
+cell	D12	b	TRUE
+cell	A13	s	isobject_value
+cell	B13	s	RvIsObject
+cell	C13	n	1.5
+cell	D13	b	TRUE
+cell	A14	s	kind_number
+cell	B14	s	RvKind
+cell	C14	s	range T2
+cell	D14	s	double 1.5
+cell	A15	s	kind_text
+cell	B15	s	RvKind
+cell	C15	s	range U2
+cell	D15	s	string text
+cell	A16	s	kind_bool
+cell	B16	s	RvKind
+cell	C16	s	range V2
+cell	D16	s	boolean True
+cell	A17	s	kind_empty
+cell	B17	s	RvKind
+cell	C17	s	range T3
+cell	D17	s	empty
+cell	A18	s	kind_block
+cell	B18	s	RvKind
+cell	C18	s	range T2:V3
+cell	D18	e	#VALUE!
+cell	A19	s	copied_number
+cell	B19	s	RvCopiedVarType
+cell	C19	s	range T2
+cell	D19	n	5.0
+cell	A20	s	copied_block
+cell	B20	s	RvCopiedVarType
+cell	C20	s	range T2:V3
+cell	D20	n	8204.0
+case	vartype_number	D2	RvVarType(T2)	n	5.0
+case	vartype_text	D3	RvVarType(U2)	n	8.0
+case	vartype_bool	D4	RvVarType(V2)	n	11.0
+case	vartype_empty	D5	RvVarType(T3)	n	0.0
+case	vartype_date	D6	RvVarType(U3)	n	7.0
+case	vartype_error	D7	RvVarType(V3)	n	10.0
+case	vartype_block	D8	RvVarType(T2:V3)	n	8204.0
+case	vartype_value	D9	RvVarType(C9)	n	5.0
+case	typename_cell	D10	RvTypeName(T2)	s	Range
+case	typename_value	D11	RvTypeName(C11)	s	Range
+case	isobject_cell	D12	RvIsObject(T2)	b	TRUE
+case	isobject_value	D13	RvIsObject(C13)	b	TRUE
+case	kind_number	D14	RvKind(T2)	s	double 1.5
+case	kind_text	D15	RvKind(U2)	s	string text
+case	kind_bool	D16	RvKind(V2)	s	boolean True
+case	kind_empty	D17	RvKind(T3)	s	empty
+case	kind_block	D18	RvKind(T2:V3)	e	#VALUE!
+case	copied_number	D19	RvCopiedVarType(T2)	n	5.0
+case	copied_block	D20	RvCopiedVarType(T2:V3)	n	8204.0

@@ -1,0 +1,754 @@
+# Excel's saved results for the format-functions VBA test workbook. Generated; don't edit.
+sheet	format-functions	131	8
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	num_int
+cell	B2	s	FNum1
+cell	C2	n	1234.0
+cell	D2	s	1,234.00
+cell	A3	s	num_round_half
+cell	B3	s	FNum1
+cell	C3	n	1234.565
+cell	D3	s	1,234.57
+cell	A4	s	num_round_up
+cell	B4	s	FNum1
+cell	C4	n	0.125
+cell	D4	s	0.13
+cell	A5	s	num_neg
+cell	B5	s	FNum1
+cell	C5	n	-1234.5
+cell	D5	s	-1,234.50
+cell	A6	s	num_neg_small
+cell	B6	s	FNum1
+cell	C6	n	-0.5
+cell	D6	s	-0.50
+cell	A7	s	num_neg_to_zero
+cell	B7	s	FNum1
+cell	C7	n	-0.001
+cell	D7	s	0.00
+cell	A8	s	num_zero
+cell	B8	s	FNum1
+cell	C8	n	0.0
+cell	D8	s	0.00
+cell	A9	s	num_million
+cell	B9	s	FNum1
+cell	C9	n	1234567.891
+cell	D9	s	1,234,567.89
+cell	A10	s	num_big
+cell	B10	s	FNum1
+cell	C10	n	1000000000000000.0
+cell	D10	s	1,000,000,000,000,000.00
+cell	A11	s	num_huge
+cell	B11	s	FNum1
+cell	C11	n	1e20
+cell	D11	s	100,000,000,000,000,000,000.00
+cell	A12	s	num_tiny
+cell	B12	s	FNum1
+cell	C12	n	1e-10
+cell	D12	s	0.00
+cell	A13	s	num_text
+cell	B13	s	FNum1
+cell	C13	s	1234.5
+cell	D13	s	1,234.50
+cell	A14	s	num_text_bad
+cell	B14	s	FNum1
+cell	C14	s	abc
+cell	D14	e	#VALUE!
+cell	A15	s	num_empty
+cell	B15	s	FNum1
+cell	D15	s	
+cell	A16	s	num_true
+cell	B16	s	FNum1
+cell	C16	b	TRUE
+cell	D16	s	-1.00
+cell	A17	s	num_date_cell
+cell	B17	s	FNum1
+cell	C17	d	45306.0
+cell	D17	s	45,306.00
+cell	A18	s	num_error
+cell	B18	s	FNum1
+cell	C18	e	#N/A
+cell	D18	e	#VALUE!
+cell	A19	s	num_d0
+cell	B19	s	FNum
+cell	C19	n	1234.5
+cell	D19	n	0.0
+cell	E19	e	#VALUE!
+cell	A20	s	num_d0_half_even
+cell	B20	s	FNum
+cell	C20	n	2.5
+cell	D20	n	0.0
+cell	E20	e	#VALUE!
+cell	A21	s	num_d0_3_5
+cell	B21	s	FNum
+cell	C21	n	3.5
+cell	D21	n	0.0
+cell	E21	e	#VALUE!
+cell	A22	s	num_d0_neg
+cell	B22	s	FNum
+cell	C22	n	-2.5
+cell	D22	n	0.0
+cell	E22	e	#VALUE!
+cell	A23	s	num_d3
+cell	B23	s	FNum
+cell	C23	n	0.0005
+cell	D23	n	3.0
+cell	E23	e	#VALUE!
+cell	A24	s	num_d5
+cell	B24	s	FNum
+cell	C24	n	1.5
+cell	D24	n	5.0
+cell	E24	e	#VALUE!
+cell	A25	s	num_d_minus1
+cell	B25	s	FNum
+cell	C25	n	1.239
+cell	D25	n	-1.0
+cell	E25	e	#VALUE!
+cell	A26	s	num_d_minus2
+cell	B26	s	FNum
+cell	C26	n	1.5
+cell	D26	n	-2.0
+cell	E26	e	#VALUE!
+cell	A27	s	num_d_100
+cell	B27	s	FNum
+cell	C27	n	1.5
+cell	D27	n	100.0
+cell	E27	e	#VALUE!
+cell	A28	s	num_d_99
+cell	B28	s	FNum
+cell	C28	n	1.5
+cell	D28	n	99.0
+cell	E28	e	#VALUE!
+cell	A29	s	num_d_text
+cell	B29	s	FNum
+cell	C29	n	1.5
+cell	D29	s	1
+cell	E29	e	#VALUE!
+cell	A30	s	num_d_empty
+cell	B30	s	FNum
+cell	C30	n	1.5
+cell	E30	e	#VALUE!
+cell	A31	s	num_lead_false
+cell	B31	s	FNum
+cell	C31	n	0.5
+cell	E31	n	0.0
+cell	F31	e	#VALUE!
+cell	A32	s	num_lead_false_neg
+cell	B32	s	FNum
+cell	C32	n	-0.5
+cell	E32	n	0.0
+cell	F32	e	#VALUE!
+cell	A33	s	num_lead_false_int
+cell	B33	s	FNum
+cell	C33	n	1.5
+cell	E33	n	0.0
+cell	F33	e	#VALUE!
+cell	A34	s	num_lead_true
+cell	B34	s	FNum
+cell	C34	n	0.5
+cell	E34	n	-1.0
+cell	F34	e	#VALUE!
+cell	A35	s	num_lead_one
+cell	B35	s	FNum
+cell	C35	n	0.5
+cell	E35	n	1.0
+cell	F35	e	#VALUE!
+cell	A36	s	num_lead_bad
+cell	B36	s	FNum
+cell	C36	n	0.5
+cell	E36	n	5.0
+cell	F36	e	#VALUE!
+cell	A37	s	num_parens
+cell	B37	s	FNum
+cell	C37	n	-2.0
+cell	F37	n	-1.0
+cell	G37	e	#VALUE!
+cell	A38	s	num_parens_pos
+cell	B38	s	FNum
+cell	C38	n	2.0
+cell	F38	n	-1.0
+cell	G38	e	#VALUE!
+cell	A39	s	num_parens_zero
+cell	B39	s	FNum
+cell	C39	n	-0.001
+cell	F39	n	-1.0
+cell	G39	e	#VALUE!
+cell	A40	s	num_parens_false
+cell	B40	s	FNum
+cell	C40	n	-2.0
+cell	F40	n	0.0
+cell	G40	e	#VALUE!
+cell	A41	s	num_group_false
+cell	B41	s	FNum
+cell	C41	n	1234567.5
+cell	G41	n	0.0
+cell	H41	e	#VALUE!
+cell	A42	s	num_group_default
+cell	B42	s	FNum
+cell	C42	n	1234567.5
+cell	G42	n	-2.0
+cell	H42	e	#VALUE!
+cell	A43	s	num_all
+cell	B43	s	FNum
+cell	C43	n	-1234567.5
+cell	D43	n	1.0
+cell	E43	n	0.0
+cell	F43	n	-1.0
+cell	G43	n	0.0
+cell	H43	s	(1234567.5)
+cell	A44	s	pct_basic
+cell	B44	s	FPct
+cell	C44	n	0.1234
+cell	D44	e	#VALUE!
+cell	A45	s	pct_one
+cell	B45	s	FPct
+cell	C45	n	1.0
+cell	D45	e	#VALUE!
+cell	A46	s	pct_neg
+cell	B46	s	FPct
+cell	C46	n	-0.05
+cell	D46	e	#VALUE!
+cell	A47	s	pct_d3
+cell	B47	s	FPct
+cell	C47	n	0.12345
+cell	D47	n	3.0
+cell	E47	e	#VALUE!
+cell	A48	s	pct_d0
+cell	B48	s	FPct
+cell	C48	n	1.5
+cell	D48	n	0.0
+cell	E48	e	#VALUE!
+cell	A49	s	pct_zero
+cell	B49	s	FPct
+cell	C49	n	0.0
+cell	D49	e	#VALUE!
+cell	A50	s	pct_text
+cell	B50	s	FPct
+cell	C50	s	0.5
+cell	D50	e	#VALUE!
+cell	A51	s	pct_group
+cell	B51	s	FPct
+cell	C51	n	12345.678
+cell	D51	e	#VALUE!
+cell	A52	s	pct_parens
+cell	B52	s	FPct
+cell	C52	n	-0.1
+cell	F52	n	-1.0
+cell	G52	e	#VALUE!
+cell	A53	s	pct_lead_false
+cell	B53	s	FPct
+cell	C53	n	0.001
+cell	D53	n	1.0
+cell	E53	n	0.0
+cell	F53	e	#VALUE!
+cell	A54	s	pct_bad
+cell	B54	s	FPct
+cell	C54	s	x
+cell	D54	e	#VALUE!
+cell	A55	s	cur_basic
+cell	B55	s	FCur
+cell	C55	n	1234.5
+cell	D55	e	#VALUE!
+cell	A56	s	cur_neg
+cell	B56	s	FCur
+cell	C56	n	-1234.5
+cell	D56	e	#VALUE!
+cell	A57	s	cur_zero
+cell	B57	s	FCur
+cell	C57	n	0.0
+cell	D57	e	#VALUE!
+cell	A58	s	cur_round
+cell	B58	s	FCur
+cell	C58	n	0.005
+cell	D58	e	#VALUE!
+cell	A59	s	cur_d0
+cell	B59	s	FCur
+cell	C59	n	1234.5
+cell	D59	n	0.0
+cell	E59	e	#VALUE!
+cell	A60	s	cur_d3
+cell	B60	s	FCur
+cell	C60	n	1.2345
+cell	D60	n	3.0
+cell	E60	e	#VALUE!
+cell	A61	s	cur_parens
+cell	B61	s	FCur
+cell	C61	n	-1234.5
+cell	F61	n	-1.0
+cell	G61	e	#VALUE!
+cell	A62	s	cur_parens_false
+cell	B62	s	FCur
+cell	C62	n	-1234.5
+cell	F62	n	0.0
+cell	G62	e	#VALUE!
+cell	A63	s	cur_lead_false
+cell	B63	s	FCur
+cell	C63	n	0.5
+cell	E63	n	0.0
+cell	F63	e	#VALUE!
+cell	A64	s	cur_group_false
+cell	B64	s	FCur
+cell	C64	n	1234567.0
+cell	G64	n	0.0
+cell	H64	e	#VALUE!
+cell	A65	s	cur_text
+cell	B65	s	FCur
+cell	C65	s	12.5
+cell	D65	e	#VALUE!
+cell	A66	s	cur_bad
+cell	B66	s	FCur
+cell	C66	s	abc
+cell	D66	e	#VALUE!
+cell	A67	s	cur_neg_to_zero
+cell	B67	s	FCur
+cell	C67	n	-0.001
+cell	D67	e	#VALUE!
+cell	A68	s	dt_general
+cell	B68	s	FDTOne
+cell	C68	n	45306.75
+cell	D68	s	15/01/2024 18:00:00
+cell	A69	s	dt_general_date_only
+cell	B69	s	FDTOne
+cell	C69	n	45306.0
+cell	D69	s	15/01/2024
+cell	A70	s	dt_general_time_only
+cell	B70	s	FDTOne
+cell	C70	n	0.75
+cell	D70	s	18:00:00
+cell	A71	s	dt_general_zero
+cell	B71	s	FDTOne
+cell	C71	n	0.0
+cell	D71	s	00:00:00
+cell	A72	s	dt_general_negative
+cell	B72	s	FDTOne
+cell	C72	n	-1.25
+cell	D72	s	29/12/1899 06:00:00
+cell	A73	s	dt_general_seconds
+cell	B73	s	FDTOne
+cell	C73	n	45296.000011574
+cell	D73	s	05/01/2024 00:00:01
+cell	A74	s	dt_long_date
+cell	B74	s	FDT
+cell	C74	n	45296.0
+cell	D74	n	1.0
+cell	E74	s	05 January 2024
+cell	A75	s	dt_short_date
+cell	B75	s	FDT
+cell	C75	n	45296.75
+cell	D75	n	2.0
+cell	E75	s	05/01/2024
+cell	A76	s	dt_long_time
+cell	B76	s	FDT
+cell	C76	n	45296.7534722222
+cell	D76	n	3.0
+cell	E76	s	18:05:00
+cell	A77	s	dt_short_time
+cell	B77	s	FDT
+cell	C77	n	45296.7534722222
+cell	D77	n	4.0
+cell	E77	s	18:05
+cell	A78	s	dt_short_time_morning
+cell	B78	s	FDT
+cell	C78	n	0.25
+cell	D78	n	4.0
+cell	E78	s	06:00
+cell	A79	s	dt_named_0
+cell	B79	s	FDT
+cell	C79	n	45306.5
+cell	D79	n	0.0
+cell	E79	s	15/01/2024 12:00:00
+cell	A80	s	dt_named_missing
+cell	B80	s	FDT
+cell	C80	n	45306.5
+cell	D80	e	#VALUE!
+cell	A81	s	dt_named_5
+cell	B81	s	FDT
+cell	C81	n	45306.0
+cell	D81	n	5.0
+cell	E81	e	#VALUE!
+cell	A82	s	dt_named_neg
+cell	B82	s	FDT
+cell	C82	n	45306.0
+cell	D82	n	-1.0
+cell	E82	e	#VALUE!
+cell	A83	s	dt_text
+cell	B83	s	FDT
+cell	C83	s	2024-01-15 18:30
+cell	D83	n	0.0
+cell	E83	s	15/01/2024 18:30:00
+cell	A84	s	dt_text_bad
+cell	B84	s	FDT
+cell	C84	s	abc
+cell	D84	n	0.0
+cell	E84	e	#VALUE!
+cell	A85	s	dt_empty
+cell	B85	s	FDTOne
+cell	D85	s	00:00:00
+cell	A86	s	dt_date_cell
+cell	B86	s	FDT
+cell	C86	d	45296.0
+cell	D86	n	1.0
+cell	E86	s	05 January 2024
+cell	A87	s	dt_1900
+cell	B87	s	FDT
+cell	C87	n	61.0
+cell	D87	n	2.0
+cell	E87	s	01/03/1900
+cell	A88	s	dt_last
+cell	B88	s	FDT
+cell	C88	n	2958465.0
+cell	D88	n	1.0
+cell	E88	s	31 December 9999
+cell	A89	s	named_short_date
+cell	B89	s	FmtDate
+cell	C89	n	45296.75
+cell	D89	s	Short Date
+cell	E89	s	05/01/2024
+cell	A90	s	named_long_date
+cell	B90	s	FmtDate
+cell	C90	n	45296.0
+cell	D90	s	Long Date
+cell	E90	s	05 January 2024
+cell	A91	s	named_medium_date
+cell	B91	s	FmtDate
+cell	C91	n	45296.0
+cell	D91	s	Medium Date
+cell	E91	s	05-Jan-24
+cell	A92	s	named_general_date
+cell	B92	s	FmtDate
+cell	C92	n	45296.75
+cell	D92	s	General Date
+cell	E92	s	05/01/2024 18:00:00
+cell	A93	s	named_general_date_only
+cell	B93	s	FmtDate
+cell	C93	n	45296.0
+cell	D93	s	General Date
+cell	E93	s	05/01/2024
+cell	A94	s	named_long_time
+cell	B94	s	FmtDate
+cell	C94	n	45296.75
+cell	D94	s	Long Time
+cell	E94	s	18:00:00
+cell	A95	s	named_medium_time
+cell	B95	s	FmtDate
+cell	C95	n	45296.75
+cell	D95	s	Medium Time
+cell	E95	s	06:00 PM
+cell	A96	s	named_short_time
+cell	B96	s	FmtDate
+cell	C96	n	45296.75
+cell	D96	s	Short Time
+cell	E96	s	18:00
+cell	A97	s	named_currency
+cell	B97	s	Fmt
+cell	C97	n	1234.5
+cell	D97	s	Currency
+cell	E97	s	£1,234.50
+cell	A98	s	named_currency_neg
+cell	B98	s	Fmt
+cell	C98	n	-1234.5
+cell	D98	s	Currency
+cell	E98	s	-£1,234.50
+cell	A99	s	named_fixed
+cell	B99	s	Fmt
+cell	C99	n	1234.567
+cell	D99	s	Fixed
+cell	E99	s	1234.57
+cell	A100	s	named_standard
+cell	B100	s	Fmt
+cell	C100	n	1234.567
+cell	D100	s	Standard
+cell	E100	s	1,234.57
+cell	A101	s	named_percent
+cell	B101	s	Fmt
+cell	C101	n	0.1234
+cell	D101	s	Percent
+cell	E101	s	12.34%
+cell	A102	s	named_scientific
+cell	B102	s	Fmt
+cell	C102	n	1234.5
+cell	D102	s	Scientific
+cell	E102	s	1.23E+03
+cell	A103	s	named_general_number
+cell	B103	s	Fmt
+cell	C103	n	1234.5
+cell	D103	s	General Number
+cell	E103	s	1234.5
+cell	A104	s	named_yes_no
+cell	B104	s	Fmt
+cell	C104	n	0.0
+cell	D104	s	Yes/No
+cell	E104	s	No
+cell	A105	s	named_true_false
+cell	B105	s	Fmt
+cell	C105	n	-2.0
+cell	D105	s	True/False
+cell	E105	s	True
+cell	A106	s	named_on_off
+cell	B106	s	Fmt
+cell	C106	n	1.0
+cell	D106	s	On/Off
+cell	E106	s	On
+cell	A107	s	named_lower_case
+cell	B107	s	FmtDate
+cell	C107	n	45296.0
+cell	D107	s	short date
+cell	E107	s	05/01/2024
+cell	A108	s	tok_ddddd
+cell	B108	s	FmtDate
+cell	C108	n	45296.0
+cell	D108	s	ddddd
+cell	E108	s	05/01/2024
+cell	A109	s	tok_dddddd
+cell	B109	s	FmtDate
+cell	C109	n	45296.0
+cell	D109	s	dddddd
+cell	E109	s	05 January 2024
+cell	A110	s	tok_ttttt
+cell	B110	s	FmtDate
+cell	C110	n	45296.75
+cell	D110	s	ttttt
+cell	E110	s	18:00:00
+cell	A111	s	tok_c
+cell	B111	s	FmtDate
+cell	C111	n	45296.75
+cell	D111	s	c
+cell	E111	s	05/01/2024 18:00:00
+cell	A112	s	tok_names
+cell	B112	s	FmtDate
+cell	C112	n	45296.0
+cell	D112	s	dddd ddd mmmm mmm
+cell	E112	s	Friday Fri January Jan
+cell	A113	s	wk_default
+cell	B113	s	FmtDate
+cell	C113	n	45656.0
+cell	D113	s	ww
+cell	E113	s	53
+cell	A114	s	wk_w_default
+cell	B114	s	FmtDate
+cell	C114	n	45656.0
+cell	D114	s	w
+cell	E114	s	2
+cell	A115	s	wk_monday
+cell	B115	s	FmtWeeks
+cell	C115	n	45656.0
+cell	D115	s	w
+cell	E115	n	2.0
+cell	F115	e	#VALUE!
+cell	A116	s	wk_saturday
+cell	B116	s	FmtWeeks
+cell	C116	n	45656.0
+cell	D116	s	w
+cell	E116	n	7.0
+cell	F116	e	#VALUE!
+cell	A117	s	wk_iso
+cell	B117	s	FmtWeeks
+cell	C117	n	45656.0
+cell	D117	s	ww
+cell	E117	n	2.0
+cell	F117	n	2.0
+cell	G117	s	1
+cell	A118	s	wk_iso_jan1_2021
+cell	B118	s	FmtWeeks
+cell	C118	n	44197.0
+cell	D118	s	ww
+cell	E118	n	2.0
+cell	F118	n	2.0
+cell	G118	s	53
+cell	A119	s	wk_full_week
+cell	B119	s	FmtWeeks
+cell	C119	n	44197.0
+cell	D119	s	ww
+cell	E119	n	2.0
+cell	F119	n	3.0
+cell	G119	s	52
+cell	A120	s	wk_jan1_rule
+cell	B120	s	FmtWeeks
+cell	C120	n	45657.0
+cell	D120	s	ww
+cell	E120	n	1.0
+cell	F120	n	1.0
+cell	G120	s	53
+cell	A121	s	wk_system
+cell	B121	s	FmtWeeks
+cell	C121	n	45306.0
+cell	D121	s	ww
+cell	E121	n	0.0
+cell	F121	n	0.0
+cell	G121	s	3
+cell	A122	s	wk_bad_day
+cell	B122	s	FmtWeeks
+cell	C122	n	45306.0
+cell	D122	s	ww
+cell	E122	n	8.0
+cell	F122	e	#VALUE!
+cell	A123	s	wk_bad_week
+cell	B123	s	FmtWeeks
+cell	C123	n	45306.0
+cell	D123	s	ww
+cell	E123	n	1.0
+cell	F123	n	4.0
+cell	G123	e	#VALUE!
+cell	A124	s	wk_missing_week
+cell	B124	s	FmtWeeks
+cell	C124	n	45306.0
+cell	D124	s	ww
+cell	E124	n	2.0
+cell	F124	e	#VALUE!
+cell	A125	s	constants
+cell	B125	s	FConstants
+cell	C125	s	(1,234.5)|05 January 2024|18:05|1
+cell	A126	s	types
+cell	B126	s	FTypes
+cell	C126	s	String String String String
+cell	A127	s	null_number
+cell	B127	s	FNull
+cell	C127	n	1.0
+cell	D127	s	String
+cell	A128	s	null_currency
+cell	B128	s	FNull
+cell	C128	n	2.0
+cell	D128	s	String
+cell	A129	s	null_percent
+cell	B129	s	FNull
+cell	C129	n	3.0
+cell	D129	s	String
+cell	A130	s	null_date_time
+cell	B130	s	FNull
+cell	C130	n	4.0
+cell	D130	s	String
+cell	A131	s	null_format
+cell	B131	s	FNull
+cell	C131	n	5.0
+cell	D131	s	String
+case	num_int	D2	FNum1(C2)	s	1,234.00
+case	num_round_half	D3	FNum1(C3)	s	1,234.57
+case	num_round_up	D4	FNum1(C4)	s	0.13
+case	num_neg	D5	FNum1(C5)	s	-1,234.50
+case	num_neg_small	D6	FNum1(C6)	s	-0.50
+case	num_neg_to_zero	D7	FNum1(C7)	s	0.00
+case	num_zero	D8	FNum1(C8)	s	0.00
+case	num_million	D9	FNum1(C9)	s	1,234,567.89
+case	num_big	D10	FNum1(C10)	s	1,000,000,000,000,000.00
+case	num_huge	D11	FNum1(C11)	s	100,000,000,000,000,000,000.00
+case	num_tiny	D12	FNum1(C12)	s	0.00
+case	num_text	D13	FNum1(C13)	s	1,234.50
+case	num_text_bad	D14	FNum1(C14)	e	#VALUE!
+case	num_empty	D15	FNum1(C15)	s	
+case	num_true	D16	FNum1(C16)	s	-1.00
+case	num_date_cell	D17	FNum1(C17)	s	45,306.00
+case	num_error	D18	FNum1(C18)	e	#VALUE!
+case	num_d0	E19	FNum(C19,D19)	e	#VALUE!
+case	num_d0_half_even	E20	FNum(C20,D20)	e	#VALUE!
+case	num_d0_3_5	E21	FNum(C21,D21)	e	#VALUE!
+case	num_d0_neg	E22	FNum(C22,D22)	e	#VALUE!
+case	num_d3	E23	FNum(C23,D23)	e	#VALUE!
+case	num_d5	E24	FNum(C24,D24)	e	#VALUE!
+case	num_d_minus1	E25	FNum(C25,D25)	e	#VALUE!
+case	num_d_minus2	E26	FNum(C26,D26)	e	#VALUE!
+case	num_d_100	E27	FNum(C27,D27)	e	#VALUE!
+case	num_d_99	E28	FNum(C28,D28)	e	#VALUE!
+case	num_d_text	E29	FNum(C29,D29)	e	#VALUE!
+case	num_d_empty	E30	FNum(C30,D30)	e	#VALUE!
+case	num_lead_false	F31	FNum(C31,,E31)	e	#VALUE!
+case	num_lead_false_neg	F32	FNum(C32,,E32)	e	#VALUE!
+case	num_lead_false_int	F33	FNum(C33,,E33)	e	#VALUE!
+case	num_lead_true	F34	FNum(C34,,E34)	e	#VALUE!
+case	num_lead_one	F35	FNum(C35,,E35)	e	#VALUE!
+case	num_lead_bad	F36	FNum(C36,,E36)	e	#VALUE!
+case	num_parens	G37	FNum(C37,,,F37)	e	#VALUE!
+case	num_parens_pos	G38	FNum(C38,,,F38)	e	#VALUE!
+case	num_parens_zero	G39	FNum(C39,,,F39)	e	#VALUE!
+case	num_parens_false	G40	FNum(C40,,,F40)	e	#VALUE!
+case	num_group_false	H41	FNum(C41,,,,G41)	e	#VALUE!
+case	num_group_default	H42	FNum(C42,,,,G42)	e	#VALUE!
+case	num_all	H43	FNum(C43,D43,E43,F43,G43)	s	(1234567.5)
+case	pct_basic	D44	FPct(C44)	e	#VALUE!
+case	pct_one	D45	FPct(C45)	e	#VALUE!
+case	pct_neg	D46	FPct(C46)	e	#VALUE!
+case	pct_d3	E47	FPct(C47,D47)	e	#VALUE!
+case	pct_d0	E48	FPct(C48,D48)	e	#VALUE!
+case	pct_zero	D49	FPct(C49)	e	#VALUE!
+case	pct_text	D50	FPct(C50)	e	#VALUE!
+case	pct_group	D51	FPct(C51)	e	#VALUE!
+case	pct_parens	G52	FPct(C52,,,F52)	e	#VALUE!
+case	pct_lead_false	F53	FPct(C53,D53,E53)	e	#VALUE!
+case	pct_bad	D54	FPct(C54)	e	#VALUE!
+case	cur_basic	D55	FCur(C55)	e	#VALUE!
+case	cur_neg	D56	FCur(C56)	e	#VALUE!
+case	cur_zero	D57	FCur(C57)	e	#VALUE!
+case	cur_round	D58	FCur(C58)	e	#VALUE!
+case	cur_d0	E59	FCur(C59,D59)	e	#VALUE!
+case	cur_d3	E60	FCur(C60,D60)	e	#VALUE!
+case	cur_parens	G61	FCur(C61,,,F61)	e	#VALUE!
+case	cur_parens_false	G62	FCur(C62,,,F62)	e	#VALUE!
+case	cur_lead_false	F63	FCur(C63,,E63)	e	#VALUE!
+case	cur_group_false	H64	FCur(C64,,,,G64)	e	#VALUE!
+case	cur_text	D65	FCur(C65)	e	#VALUE!
+case	cur_bad	D66	FCur(C66)	e	#VALUE!
+case	cur_neg_to_zero	D67	FCur(C67)	e	#VALUE!
+case	dt_general	D68	FDTOne(C68)	s	15/01/2024 18:00:00
+case	dt_general_date_only	D69	FDTOne(C69)	s	15/01/2024
+case	dt_general_time_only	D70	FDTOne(C70)	s	18:00:00
+case	dt_general_zero	D71	FDTOne(C71)	s	00:00:00
+case	dt_general_negative	D72	FDTOne(C72)	s	29/12/1899 06:00:00
+case	dt_general_seconds	D73	FDTOne(C73)	s	05/01/2024 00:00:01
+case	dt_long_date	E74	FDT(C74,D74)	s	05 January 2024
+case	dt_short_date	E75	FDT(C75,D75)	s	05/01/2024
+case	dt_long_time	E76	FDT(C76,D76)	s	18:05:00
+case	dt_short_time	E77	FDT(C77,D77)	s	18:05
+case	dt_short_time_morning	E78	FDT(C78,D78)	s	06:00
+case	dt_named_0	E79	FDT(C79,D79)	s	15/01/2024 12:00:00
+case	dt_named_missing	D80	FDT(C80)	e	#VALUE!
+case	dt_named_5	E81	FDT(C81,D81)	e	#VALUE!
+case	dt_named_neg	E82	FDT(C82,D82)	e	#VALUE!
+case	dt_text	E83	FDT(C83,D83)	s	15/01/2024 18:30:00
+case	dt_text_bad	E84	FDT(C84,D84)	e	#VALUE!
+case	dt_empty	D85	FDTOne(C85)	s	00:00:00
+case	dt_date_cell	E86	FDT(C86,D86)	s	05 January 2024
+case	dt_1900	E87	FDT(C87,D87)	s	01/03/1900
+case	dt_last	E88	FDT(C88,D88)	s	31 December 9999
+case	named_short_date	E89	FmtDate(C89,D89)	s	05/01/2024
+case	named_long_date	E90	FmtDate(C90,D90)	s	05 January 2024
+case	named_medium_date	E91	FmtDate(C91,D91)	s	05-Jan-24
+case	named_general_date	E92	FmtDate(C92,D92)	s	05/01/2024 18:00:00
+case	named_general_date_only	E93	FmtDate(C93,D93)	s	05/01/2024
+case	named_long_time	E94	FmtDate(C94,D94)	s	18:00:00
+case	named_medium_time	E95	FmtDate(C95,D95)	s	06:00 PM
+case	named_short_time	E96	FmtDate(C96,D96)	s	18:00
+case	named_currency	E97	Fmt(C97,D97)	s	£1,234.50
+case	named_currency_neg	E98	Fmt(C98,D98)	s	-£1,234.50
+case	named_fixed	E99	Fmt(C99,D99)	s	1234.57
+case	named_standard	E100	Fmt(C100,D100)	s	1,234.57
+case	named_percent	E101	Fmt(C101,D101)	s	12.34%
+case	named_scientific	E102	Fmt(C102,D102)	s	1.23E+03
+case	named_general_number	E103	Fmt(C103,D103)	s	1234.5
+case	named_yes_no	E104	Fmt(C104,D104)	s	No
+case	named_true_false	E105	Fmt(C105,D105)	s	True
+case	named_on_off	E106	Fmt(C106,D106)	s	On
+case	named_lower_case	E107	FmtDate(C107,D107)	s	05/01/2024
+case	tok_ddddd	E108	FmtDate(C108,D108)	s	05/01/2024
+case	tok_dddddd	E109	FmtDate(C109,D109)	s	05 January 2024
+case	tok_ttttt	E110	FmtDate(C110,D110)	s	18:00:00
+case	tok_c	E111	FmtDate(C111,D111)	s	05/01/2024 18:00:00
+case	tok_names	E112	FmtDate(C112,D112)	s	Friday Fri January Jan
+case	wk_default	E113	FmtDate(C113,D113)	s	53
+case	wk_w_default	E114	FmtDate(C114,D114)	s	2
+case	wk_monday	F115	FmtWeeks(C115,D115,E115)	e	#VALUE!
+case	wk_saturday	F116	FmtWeeks(C116,D116,E116)	e	#VALUE!
+case	wk_iso	G117	FmtWeeks(C117,D117,E117,F117)	s	1
+case	wk_iso_jan1_2021	G118	FmtWeeks(C118,D118,E118,F118)	s	53
+case	wk_full_week	G119	FmtWeeks(C119,D119,E119,F119)	s	52
+case	wk_jan1_rule	G120	FmtWeeks(C120,D120,E120,F120)	s	53
+case	wk_system	G121	FmtWeeks(C121,D121,E121,F121)	s	3
+case	wk_bad_day	F122	FmtWeeks(C122,D122,E122)	e	#VALUE!
+case	wk_bad_week	G123	FmtWeeks(C123,D123,E123,F123)	e	#VALUE!
+case	wk_missing_week	F124	FmtWeeks(C124,D124,E124)	e	#VALUE!
+case	constants	C125	FConstants()	s	(1,234.5)|05 January 2024|18:05|1
+case	types	C126	FTypes()	s	String String String String
+case	null_number	D127	FNull(C127)	s	String
+case	null_currency	D128	FNull(C128)	s	String
+case	null_percent	D129	FNull(C129)	s	String
+case	null_date_time	D130	FNull(C130)	s	String
+case	null_format	D131	FNull(C131)	s	String

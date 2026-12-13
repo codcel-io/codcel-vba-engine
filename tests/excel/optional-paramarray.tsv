@@ -1,0 +1,277 @@
+# Excel's saved results for the optional-paramarray VBA test workbook. Generated; don't edit.
+sheet	optional-paramarray	52	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	ismissing_omitted
+cell	B2	s	OptIsMissing
+cell	C2	b	TRUE
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	W2	n	10.0
+cell	A3	s	ismissing_value
+cell	B3	s	OptIsMissing
+cell	C3	n	1.0
+cell	D3	b	FALSE
+cell	T3	s	x
+cell	U3	n	4.0
+cell	A4	s	ismissing_blank
+cell	B4	s	OptIsMissing
+cell	D4	b	FALSE
+cell	A5	s	ismissing_err
+cell	B5	s	OptIsMissing
+cell	C5	e	#N/A
+cell	D5	b	FALSE
+cell	A6	s	which_none
+cell	B6	s	OptWhichMissing
+cell	C6	s	---
+cell	A7	s	which_first
+cell	B7	s	OptWhichMissing
+cell	C7	n	1.0
+cell	D7	s	a--
+cell	A8	s	which_all
+cell	B8	s	OptWhichMissing
+cell	C8	n	1.0
+cell	D8	n	2.0
+cell	E8	n	3.0
+cell	F8	s	abc
+cell	A9	s	which_middle
+cell	B9	s	OptWhichMissing
+cell	C9	n	1.0
+cell	E9	n	3.0
+cell	F9	s	a-c
+cell	A10	s	which_first_omitted
+cell	B10	s	OptWhichMissing
+cell	D10	n	2.0
+cell	E10	s	-b-
+cell	A11	s	which_blank_middle
+cell	B11	s	OptWhichMissing
+cell	C11	n	1.0
+cell	E11	n	3.0
+cell	F11	s	abc
+cell	A12	s	default_omitted
+cell	B12	s	OptDefault
+cell	C12	n	1.0
+cell	D12	n	11.0
+cell	A13	s	default_given
+cell	B13	s	OptDefault
+cell	C13	n	1.0
+cell	D13	n	2.0
+cell	E13	n	3.0
+cell	A14	s	default_blank
+cell	B14	s	OptDefault
+cell	C14	n	1.0
+cell	E14	n	1.0
+cell	A15	s	default_text_num
+cell	B15	s	OptDefault
+cell	C15	n	1.0
+cell	D15	s	2
+cell	E15	n	3.0
+cell	A16	s	default_text_bad
+cell	B16	s	OptDefault
+cell	C16	n	1.0
+cell	D16	s	x
+cell	E16	e	#VALUE!
+cell	A17	s	vdefault_omitted
+cell	B17	s	OptVariantDefault
+cell	C17	s	False Integer
+cell	A18	s	vdefault_given
+cell	B18	s	OptVariantDefault
+cell	C18	n	7.0
+cell	D18	s	False Range
+cell	A19	s	typed_all_omitted
+cell	B19	s	OptTypedNoDefault
+cell	C19	s	n=0 s=[] b=False missing=False
+cell	A20	s	typed_given
+cell	B20	s	OptTypedNoDefault
+cell	C20	n	5.0
+cell	D20	s	s
+cell	E20	b	TRUE
+cell	F20	s	n=5 s=[s] b=True missing=False
+cell	A21	s	typed_first_omitted
+cell	B21	s	OptTypedNoDefault
+cell	D21	s	s
+cell	E21	s	n=0 s=[s] b=False missing=False
+cell	A22	s	typed_blanks
+cell	B22	s	OptTypedNoDefault
+cell	F22	s	n=0 s=[] b=False missing=False
+cell	A23	s	missing_typename_omitted
+cell	B23	s	OptMissingTypeName
+cell	C23	s	Error
+cell	A24	s	missing_typename_given
+cell	B24	s	OptMissingTypeName
+cell	C24	n	1.0
+cell	D24	s	Range
+cell	A25	s	missing_arith_omitted
+cell	B25	s	OptMissingArith
+cell	C25	e	#VALUE!
+cell	A26	s	missing_arith_given
+cell	B26	s	OptMissingArith
+cell	C26	n	1.0
+cell	D26	n	2.0
+cell	A27	s	forward_omitted
+cell	B27	s	OptForwardMissing
+cell	C27	b	TRUE
+cell	A28	s	forward_given
+cell	B28	s	OptForwardMissing
+cell	C28	n	1.0
+cell	D28	b	FALSE
+cell	A29	s	count_zero
+cell	B29	s	ParamCount
+cell	C29	n	0.0
+cell	A30	s	count_one
+cell	B30	s	ParamCount
+cell	C30	n	1.0
+cell	D30	n	1.0
+cell	A31	s	count_three
+cell	B31	s	ParamCount
+cell	C31	n	1.0
+cell	D31	s	a
+cell	E31	b	TRUE
+cell	F31	n	3.0
+cell	A32	s	count_blank
+cell	B32	s	ParamCount
+cell	D32	n	1.0
+cell	A33	s	count_range
+cell	B33	s	ParamCount
+cell	C33	s	range T2:U3
+cell	D33	n	1.0
+cell	A34	s	count_middle_missing
+cell	B34	s	ParamCount
+cell	C34	n	1.0
+cell	E34	n	3.0
+cell	F34	n	3.0
+cell	A35	s	bounds_zero
+cell	B35	s	ParamBounds
+cell	C35	s	0..-1
+cell	A36	s	bounds_two
+cell	B36	s	ParamBounds
+cell	C36	n	1.0
+cell	D36	n	2.0
+cell	E36	s	0..1
+cell	A37	s	types_cells
+cell	B37	s	ParamTypes
+cell	C37	n	1.0
+cell	D37	s	a
+cell	E37	s	[Range,Range]
+cell	A38	s	types_middle_missing
+cell	B38	s	ParamTypes
+cell	C38	n	1.0
+cell	E38	n	3.0
+cell	F38	s	[Range,Error,Range]
+cell	A39	s	types_none
+cell	B39	s	ParamTypes
+cell	C39	s	[]
+cell	A40	s	which_param_middle
+cell	B40	s	ParamWhichMissing
+cell	C40	n	1.0
+cell	E40	n	3.0
+cell	F40	s	[x-x]
+cell	A41	s	which_param_none
+cell	B41	s	ParamWhichMissing
+cell	C41	s	[]
+cell	A42	s	sum_none
+cell	B42	s	ParamSum
+cell	C42	n	0.0
+cell	A43	s	sum_cells
+cell	B43	s	ParamSum
+cell	C43	n	1.0
+cell	D43	n	2.5
+cell	E43	s	3
+cell	F43	n	3.5
+cell	A44	s	sum_ranges
+cell	B44	s	ParamSum
+cell	C44	s	range T2:U3
+cell	D44	s	range W2
+cell	E44	n	17.0
+cell	A45	s	sum_range_and_cells
+cell	B45	s	ParamSum
+cell	C45	s	range T2:U3
+cell	D45	n	5.0
+cell	E45	b	TRUE
+cell	F45	n	12.0
+cell	A46	s	sum_with_missing
+cell	B46	s	ParamSum
+cell	C46	n	1.0
+cell	E46	n	2.0
+cell	F46	n	3.0
+cell	A47	s	sum_errors_skipped
+cell	B47	s	ParamSum
+cell	C47	e	#N/A
+cell	D47	n	1.0
+cell	E47	n	1.0
+cell	A48	s	fixed_only
+cell	B48	s	ParamAfterFixed
+cell	C48	s	p
+cell	D48	s	p
+cell	A49	s	fixed_and_rest
+cell	B49	s	ParamAfterFixed
+cell	C49	s	p
+cell	D49	n	1.0
+cell	E49	s	b
+cell	F49	b	TRUE
+cell	G49	s	p|1|b|True
+cell	A50	s	fixed_rest_blank
+cell	B50	s	ParamAfterFixed
+cell	C50	s	p
+cell	E50	s	p|
+cell	A51	s	forward_none
+cell	B51	s	ParamForward
+cell	C51	n	0.0
+cell	A52	s	forward_three
+cell	B52	s	ParamForward
+cell	C52	n	1.0
+cell	D52	n	2.0
+cell	E52	n	3.0
+cell	F52	n	3.0
+case	ismissing_omitted	C2	OptIsMissing()	b	TRUE
+case	ismissing_value	D3	OptIsMissing(C3)	b	FALSE
+case	ismissing_blank	D4	OptIsMissing(C4)	b	FALSE
+case	ismissing_err	D5	OptIsMissing(C5)	b	FALSE
+case	which_none	C6	OptWhichMissing()	s	---
+case	which_first	D7	OptWhichMissing(C7)	s	a--
+case	which_all	F8	OptWhichMissing(C8,D8,E8)	s	abc
+case	which_middle	F9	OptWhichMissing(C9,,E9)	s	a-c
+case	which_first_omitted	E10	OptWhichMissing(,D10)	s	-b-
+case	which_blank_middle	F11	OptWhichMissing(C11,D11,E11)	s	abc
+case	default_omitted	D12	OptDefault(C12)	n	11.0
+case	default_given	E13	OptDefault(C13,D13)	n	3.0
+case	default_blank	E14	OptDefault(C14,D14)	n	1.0
+case	default_text_num	E15	OptDefault(C15,D15)	n	3.0
+case	default_text_bad	E16	OptDefault(C16,D16)	e	#VALUE!
+case	vdefault_omitted	C17	OptVariantDefault()	s	False Integer
+case	vdefault_given	D18	OptVariantDefault(C18)	s	False Range
+case	typed_all_omitted	C19	OptTypedNoDefault()	s	n=0 s=[] b=False missing=False
+case	typed_given	F20	OptTypedNoDefault(C20,D20,E20)	s	n=5 s=[s] b=True missing=False
+case	typed_first_omitted	E21	OptTypedNoDefault(,D21)	s	n=0 s=[s] b=False missing=False
+case	typed_blanks	F22	OptTypedNoDefault(C22,D22,E22)	s	n=0 s=[] b=False missing=False
+case	missing_typename_omitted	C23	OptMissingTypeName()	s	Error
+case	missing_typename_given	D24	OptMissingTypeName(C24)	s	Range
+case	missing_arith_omitted	C25	OptMissingArith()	e	#VALUE!
+case	missing_arith_given	D26	OptMissingArith(C26)	n	2.0
+case	forward_omitted	C27	OptForwardMissing()	b	TRUE
+case	forward_given	D28	OptForwardMissing(C28)	b	FALSE
+case	count_zero	C29	ParamCount()	n	0.0
+case	count_one	D30	ParamCount(C30)	n	1.0
+case	count_three	F31	ParamCount(C31,D31,E31)	n	3.0
+case	count_blank	D32	ParamCount(C32)	n	1.0
+case	count_range	D33	ParamCount(T2:U3)	n	1.0
+case	count_middle_missing	F34	ParamCount(C34,,E34)	n	3.0
+case	bounds_zero	C35	ParamBounds()	s	0..-1
+case	bounds_two	E36	ParamBounds(C36,D36)	s	0..1
+case	types_cells	E37	ParamTypes(C37,D37)	s	[Range,Range]
+case	types_middle_missing	F38	ParamTypes(C38,,E38)	s	[Range,Error,Range]
+case	types_none	C39	ParamTypes()	s	[]
+case	which_param_middle	F40	ParamWhichMissing(C40,,E40)	s	[x-x]
+case	which_param_none	C41	ParamWhichMissing()	s	[]
+case	sum_none	C42	ParamSum()	n	0.0
+case	sum_cells	F43	ParamSum(C43,D43,E43)	n	3.5
+case	sum_ranges	E44	ParamSum(T2:U3,W2)	n	17.0
+case	sum_range_and_cells	F45	ParamSum(T2:U3,D45,E45)	n	12.0
+case	sum_with_missing	F46	ParamSum(C46,,E46)	n	3.0
+case	sum_errors_skipped	E47	ParamSum(C47,D47)	n	1.0
+case	fixed_only	D48	ParamAfterFixed(C48)	s	p
+case	fixed_and_rest	G49	ParamAfterFixed(C49,D49,E49,F49)	s	p|1|b|True
+case	fixed_rest_blank	E50	ParamAfterFixed(C50,D50)	s	p|
+case	forward_none	C51	ParamForward()	n	0.0
+case	forward_three	F52	ParamForward(C52,D52,E52)	n	3.0

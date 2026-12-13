@@ -1,0 +1,641 @@
+//! `WorksheetFunction.X(…)` and `Application.X(…)`: Excel's own functions
+//! called from VBA, computed by the calculation engine so VBA and the
+//! worksheet agree.
+//!
+//! The two forms differ only when Excel's function fails: `WorksheetFunction`
+//! raises run-time error 1004 (an unhandled one shows `#VALUE!`),
+//! `Application` returns the error value, which `IsError` can test. A result
+//! that is a cell holding an error (`Index` of a `#N/A` cell) is a value, not
+//! a failure, in both forms. A function Excel's `WorksheetFunction` doesn't
+//! have (`Mod`) is error 438.
+//!
+//! Which arguments count follows Excel: in a Range (a reference) or a VBA
+//! array only numbers count and an error cell is the result; a single value
+//! passed directly counts if it reads as a number (`"2"`, TRUE as 1, Empty as
+//! 0) and is `#VALUE!` if it doesn't.
+
+use crate::boundary::{error_number, excel_error, to_cell_value};
+use crate::convert::c_lng;
+use crate::error::{VbaError, VbaResult};
+use crate::variant::{Array, Object, Variant};
+use codcel_calculation_engine::condition_base;
+use codcel_calculation_engine::excel_error::ExcelError;
+use codcel_calculation_engine::lookup_and_reference::codcel_h_lookup::codcel_h_lookup;
+use codcel_calculation_engine::lookup_and_reference::codcel_index::codcel_index;
+use codcel_calculation_engine::lookup_and_reference::codcel_lookup::codcel_lookup;
+use codcel_calculation_engine::lookup_and_reference::codcel_v_lookup::codcel_v_lookup;
+use codcel_calculation_engine::lookup_and_reference::lookup_match::LookupMatcher;
+use codcel_calculation_engine::maths::codcel_power::codcel_power;
+use codcel_calculation_engine::maths::codcel_round::codcel_round;
+use codcel_calculation_engine::maths::codcel_sum::codcel_sum;
+use codcel_calculation_engine::statistical::codcel_average::codcel_average;
+use codcel_calculation_engine::statistical::codcel_max::codcel_max;
+use codcel_calculation_engine::value::Value;
+use std::cmp::Ordering;
+use std::error::Error;
+
+/// How the function was called.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Form {
+    /// `WorksheetFunction.X` / `Application.WorksheetFunction.X`: a failure raises 1004.
+    WorksheetFunction,
+    /// `Application.X`: a failure is returned as an error value.
+    Application,
+}
+
+/// `WorksheetFunction.<name>(args)` or `Application.<name>(args)`.
+pub fn call(name: &str, args: &[Variant], form: Form) -> VbaResult<Variant> {
+    // Arguments left out at the end (a missing Optional passed on) are left out.
+    let given = args.iter().rposition(|a| !matches!(a, Variant::Missing)).map_or(0, |i| i + 1);
+    let args = &args[..given];
+    match evaluate(name, args)? {
+        // A whole column holds its cells only down to the sheet's last used
+        // one: the rest are blank, which COUNTBLANK counts.
+        Ok(Variant::Double(n)) if name.eq_ignore_ascii_case("CountBlank") => Ok(Variant::Double(n + unheld(args))),
+        Ok(value) => Ok(value),
+        Err(error) => match form {
+            Form::WorksheetFunction => Err(unable_to_get(name)),
+            Form::Application => Ok(Variant::Error(error_number(error))),
+        },
+    }
+}
+
+/// The cells of whole columns or rows among `args` that the Ranges don't
+/// hold (past the sheet's last used cell, so blank).
+fn unheld(args: &[Variant]) -> f64 {
+    args.iter()
+        .map(|arg| match arg {
+            Variant::Object(Object::Range(range)) => {
+                let held: usize = range.values.iter().map(Vec::len).sum();
+                (range.rows() * range.columns()).saturating_sub(held) as f64
+            }
+            _ => 0.0,
+        })
+        .sum()
+}
+
+/// Run-time error 1004, what `WorksheetFunction.X` raises when Excel's
+/// function fails.
+pub fn unable_to_get(function: &str) -> VbaError {
+    VbaError::with_description(1004, format!("Unable to get the {function} property of the WorksheetFunction class"))
+}
+
+/// The function's result, or the Excel error it fails with. The outer error
+/// is a VBA error (438 for a function Excel doesn't have).
+fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelError>> {
+    let arg = |i: usize| args.get(i).cloned().unwrap_or(Variant::Missing);
+    Ok(match name.to_ascii_lowercase().as_str() {
+        "sum" => numbers(args).and_then(|n| engine(codcel_sum(n))).map(Variant::Double),
+        "max" => numbers(args).and_then(|n| engine(codcel_max(n))).map(Variant::Double),
+        "min" => numbers(args).map(|n| Variant::Double(if n.is_empty() { 0.0 } else { n.into_iter().fold(f64::INFINITY, f64::min) })),
+        "average" => numbers(args).and_then(|n| {
+            if n.is_empty() {
+                Err(ExcelError::Div0)
+            } else {
+                engine(codcel_average(n)).map(Variant::Double)
+            }
+        }),
+        "count" => Ok(Variant::Double(count(args, |v| matches!(v, Variant::Double(_) | Variant::Date(_) | Variant::Currency(_))) as f64)),
+        "counta" => Ok(Variant::Double(count(args, |v| !matches!(v, Variant::Empty)) as f64)),
+        "power" => power(&arg(0), &arg(1)),
+        "round" => scalar(&arg(0)).and_then(|x| {
+            let d = scalar(&arg(1))?.trunc();
+            engine(codcel_round(x, d as i32)).map(Variant::Double)
+        }),
+        "vlookup" => vlookup(&arg(0), &arg(1), &arg(2), args.get(3)),
+        "match" => lookup_position(&arg(0), &arg(1), args.get(2)),
+        "index" => index(&arg(0), &arg(1), args.get(2)),
+        "hlookup" => hlookup(&arg(0), &arg(1), &arg(2), args.get(3)),
+        "lookup" => lookup(&arg(0), &arg(1), args.get(2)),
+        "iserr" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::Error(n) if n != NA))),
+        "iserror" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::Error(_)))),
+        "isna" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::Error(NA)))),
+        "islogical" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::Boolean(_)))),
+        "istext" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::String(_)))),
+        "isnontext" => Ok(Variant::Boolean(!matches!(single(&arg(0)), Variant::String(_)))),
+        "isnumber" => Ok(Variant::Boolean(is_number(&single(&arg(0))))),
+        "iseven" | "isodd" => parity(&arg(0), name.eq_ignore_ascii_case("iseven")),
+        "iferror" => Ok(match single(&arg(0)) {
+            Variant::Error(_) => single(&arg(1)),
+            value => value,
+        }),
+        "sumifs" | "countifs" | "averageifs" => ifs(&name.to_ascii_lowercase(), args),
+        "ifna" => Ok(match single(&arg(0)) {
+            Variant::Error(NA) => single(&arg(1)),
+            value => value,
+        }),
+        other => match generated(other, args) {
+            Some(result) => result,
+            None => return Err(VbaError::new(438)),
+        },
+    })
+}
+
+/// `#N/A`'s error number.
+const NA: i32 = 2042;
+
+/// A function of the generated table ([`crate::worksheet_table`]), with the
+/// VBA's format and strictness.
+fn generated(name: &str, args: &[Variant]) -> Option<Result<Variant, ExcelError>> {
+    let result = crate::settings::current_vba_format(|vf, strict| crate::worksheet_table::call(name, args, vf, strict))?;
+    let result = outcome(result);
+    // `Dollar` and `Fixed` of a number, as the caller's locale writes them. Not `Text`: its
+    // pattern is in the symbols of the VBA's locale.
+    let written = matches!(name, "dollar" | "usdollar" | "fixed") && args.first().is_some_and(|a| is_number(&single(a)));
+    match result {
+        Ok(Variant::String(text)) if written && crate::regional::Locales::current().caller.is_some() => {
+            let shown = crate::settings::current(|s| {
+                crate::worksheet_table::call(name, args, &s.value_format, s.strict_type_conversion)
+            });
+            Some(Ok(Variant::String(match shown.map(outcome) {
+                Some(Ok(Variant::String(shown))) => text.shown_as(&shown.to_string_lossy()),
+                _ => text,
+            })))
+        }
+        other => Some(other),
+    }
+}
+
+/// The engine's own message when a function of the generated table fails
+/// (for finding the engine code that fails while comparing with Excel).
+#[doc(hidden)]
+pub fn engine_message(name: &str, args: &[Variant]) -> Option<String> {
+    let given = args.iter().rposition(|a| !matches!(a, Variant::Missing)).map_or(0, |i| i + 1);
+    let result = crate::settings::current_vba_format(|vf, strict| {
+        crate::worksheet_table::call(&name.to_ascii_lowercase(), &args[..given], vf, strict)
+    })?;
+    result.err().map(|e| e.to_string())
+}
+
+/// An engine result as the function's: an error value is a failure.
+fn outcome(result: Result<Value, Box<dyn Error + Send + Sync>>) -> Result<Variant, ExcelError> {
+    match engine(result) {
+        Ok(Value::Error(e)) => Err(e),
+        Ok(value) => Ok(from_engine(value)),
+        Err(e) => Err(e),
+    }
+}
+
+// The arguments packed as generated formula code packs them for the engine
+// (`build_function_call_parameter_list` in the transpiler).
+
+/// A single value: a one-cell Range is its value, a larger one or a VBA
+/// array an area; left out is `Value::None`.
+pub(crate) fn value_arg(args: &[Variant], i: usize) -> Value {
+    match args.get(i) {
+        None | Some(Variant::Missing) => Value::None,
+        Some(Variant::Object(Object::Range(range))) if range.rows() == 1 && range.columns() == 1 => {
+            to_cell_value(&range.values[0][0])
+        }
+        Some(v @ (Variant::Object(Object::Range(_)) | Variant::Array(_))) => Value::AreaValue(table(v)),
+        Some(other) => to_cell_value(other),
+    }
+}
+
+/// An array parameter: a Range or array as an area, a value as it is.
+pub(crate) fn area_arg(args: &[Variant], i: usize) -> Value {
+    match args.get(i) {
+        None | Some(Variant::Missing) => Value::None,
+        Some(v @ (Variant::Object(Object::Range(_)) | Variant::Array(_))) => Value::AreaValue(table(v)),
+        Some(other) => to_cell_value(other),
+    }
+}
+
+/// The last array parameter given several arguments (`NPV(rate, a, b, c)`):
+/// one area, a row per value.
+pub(crate) fn variadic_area(args: &[Variant], i: usize) -> Value {
+    if args.len() <= i + 1 {
+        return area_arg(args, i);
+    }
+    let mut rows = Vec::new();
+    for arg in &args[i..] {
+        match arg {
+            Variant::Object(Object::Range(_)) | Variant::Array(_) => rows.extend(table(arg)),
+            other => rows.push(vec![to_cell_value(other)]),
+        }
+    }
+    Value::AreaValue(rows)
+}
+
+/// The arguments from `i` on, for a range parameter. A function that reads
+/// references (`reads`) gets each Range or VBA array as a reference, whose
+/// text is skipped; others get areas.
+pub(crate) fn rest_args(args: &[Variant], i: usize, reads: bool) -> Vec<Value> {
+    args.iter()
+        .skip(i)
+        .filter(|a| !matches!(a, Variant::Missing))
+        .map(|arg| match arg {
+            Variant::Object(Object::Range(_)) | Variant::Array(_) if reads => {
+                Value::VecValue(table(arg).into_iter().flatten().collect())
+            }
+            Variant::Object(Object::Range(_)) | Variant::Array(_) => Value::AreaValue(table(arg)),
+            other => to_cell_value(other),
+        })
+        .collect()
+}
+
+/// Every argument as an area, in one list (`SUMPRODUCT(a, b, …)`).
+pub(crate) fn multiple_area(args: &[Variant]) -> Value {
+    Value::VecValue(args.iter().map(|a| Value::AreaValue(table(a))).collect())
+}
+
+/// `SUMIFS`/`AVERAGEIFS(range, criteria_range1, criteria1, …)` and
+/// `COUNTIFS(criteria_range1, criteria1, …)`: the criteria pairs as one list.
+fn ifs(name: &str, args: &[Variant]) -> Result<Variant, ExcelError> {
+    let first = if name == "countifs" { 0 } else { 1 };
+    if args.len() < first + 2 || !(args.len() - first).is_multiple_of(2) {
+        return Err(ExcelError::Value);
+    }
+    let criteria: Vec<Value> = (first..args.len())
+        .map(|i| if (i - first) % 2 == 0 { area_arg(args, i) } else { value_arg(args, i) })
+        .collect();
+    let criteria = Value::VecValue(criteria);
+    outcome(crate::settings::current_vba_format(|vf, strict| match name {
+        "sumifs" => condition_base::sum_ifs(area_arg(args, 0), criteria, strict, vf),
+        "averageifs" => condition_base::average_ifs(area_arg(args, 0), criteria, strict, vf),
+        _ => condition_base::count_ifs(criteria, vf),
+    }))
+}
+
+/// A value argument: a Range's top-left cell, anything else as it is.
+fn single(value: &Variant) -> Variant {
+    match value {
+        Variant::Object(Object::Range(range)) => range.values.first().and_then(|row| row.first()).cloned().unwrap_or(Variant::Empty),
+        other => other.clone(),
+    }
+}
+
+fn is_number(value: &Variant) -> bool {
+    matches!(
+        value,
+        Variant::Byte(_) | Variant::Integer(_) | Variant::Long(_) | Variant::Single(_) | Variant::Double(_) | Variant::Currency(_) | Variant::Date(_)
+    )
+}
+
+/// Excel's `ISEVEN`/`ISODD`: the number truncated; text that isn't a number is `#VALUE!`.
+fn parity(value: &Variant, even: bool) -> Result<Variant, ExcelError> {
+    let n = scalar(&single(value))?.trunc();
+    Ok(Variant::Boolean((n % 2.0 == 0.0) == even))
+}
+
+/// Excel's `HLOOKUP(key, table, row[, approximate])`.
+fn hlookup(key: &Variant, range: &Variant, row: &Variant, approximate: Option<&Variant>) -> Result<Variant, ExcelError> {
+    let key = to_cell_value(&key.default_value());
+    let approximate = match given(approximate) {
+        None => None,
+        Some(v) => Some(scalar(v)? != 0.0),
+    };
+    // Excel looks the key up before it checks the index: a key not found is #N/A. A found key
+    // with a text or error index is #REF! (=VLOOKUP(3, T2:U6, "x", FALSE) and
+    // =VLOOKUP(3, T2:U6, #N/A, FALSE) are #REF! in Excel), and with an index below 1 #VALUE!.
+    let index = match whole(row) {
+        Ok(index) if index >= 1 => index,
+        index => {
+            engine(codcel_h_lookup(key, table(range), 1, approximate))?;
+            return Err(if index.is_ok() { ExcelError::Value } else { ExcelError::Ref });
+        }
+    };
+    engine(codcel_h_lookup(key, table(range), index, approximate)).map(from_engine)
+}
+
+/// Excel's `LOOKUP(key, vector[, result])`.
+fn lookup(key: &Variant, vector: &Variant, result: Option<&Variant>) -> Result<Variant, ExcelError> {
+    let key = to_cell_value(&key.default_value());
+    let flat = |v: &Variant| table(v).into_iter().flatten().collect::<Vec<Value>>();
+    engine(codcel_lookup(key, flat(vector), given(result).map(flat))).map(from_engine)
+}
+
+fn engine<T>(result: Result<T, Box<dyn Error + Send + Sync>>) -> Result<T, ExcelError> {
+    result.map_err(|e| ExcelError::from_err(e.as_ref()))
+}
+
+/// The cells of a Range or the items of an array, or the value itself.
+fn elements(value: &Variant) -> Vec<Variant> {
+    match value {
+        Variant::Object(Object::Range(range)) => range.values.iter().flatten().cloned().collect(),
+        Variant::Array(array) => array.items.clone(),
+        other => vec![other.clone()],
+    }
+}
+
+/// The numbers of numeric aggregate arguments (`SUM`, `MAX`, `AVERAGE`).
+fn numbers(args: &[Variant]) -> Result<Vec<f64>, ExcelError> {
+    let mut out = Vec::new();
+    for arg in args.iter().filter(|a| !matches!(a, Variant::Missing)) {
+        match arg {
+            Variant::Object(_) | Variant::Array(_) => {
+                for item in elements(arg) {
+                    match item {
+                        Variant::Error(n) => return Err(excel_error(n)),
+                        Variant::Double(x) | Variant::Date(x) => out.push(x),
+                        Variant::Currency(c) => out.push(c.to_f64()),
+                        Variant::Integer(n) => out.push(f64::from(n)),
+                        Variant::Long(n) => out.push(f64::from(n)),
+                        Variant::Single(n) => out.push(f64::from(n)),
+                        Variant::Byte(n) => out.push(f64::from(n)),
+                        _ => {}
+                    }
+                }
+            }
+            single => out.push(scalar(single)?),
+        }
+    }
+    Ok(out)
+}
+
+/// One value passed directly, as Excel reads a number: TRUE is 1, Empty 0,
+/// text if it reads as a number; an error value is itself.
+fn scalar(value: &Variant) -> Result<f64, ExcelError> {
+    match value.default_value() {
+        Variant::Error(n) => Err(excel_error(n)),
+        Variant::Boolean(b) => Ok(if b { 1.0 } else { 0.0 }),
+        Variant::Empty => Ok(0.0),
+        Variant::String(s) => crate::convert::text_number(&s).ok_or(ExcelError::Value),
+        other => crate::convert::c_dbl(&other).map_err(|_| ExcelError::Value),
+    }
+}
+
+/// `COUNT` and `COUNTA` never fail: they count the elements `counted` accepts.
+fn count(args: &[Variant], counted: impl Fn(&Variant) -> bool) -> usize {
+    args.iter().filter(|a| !matches!(a, Variant::Missing)).flat_map(elements).filter(|v| counted(v)).count()
+}
+
+/// Excel's `POWER`: `#NUM!` for a negative base with a fractional exponent,
+/// `#DIV/0!` for 0 to a negative power.
+fn power(base: &Variant, exponent: &Variant) -> Result<Variant, ExcelError> {
+    let (x, y) = (scalar(base)?, scalar(exponent)?);
+    if x == 0.0 && y == 0.0 {
+        return Err(ExcelError::Num);
+    }
+    if x == 0.0 && y < 0.0 {
+        return Err(ExcelError::Div0);
+    }
+    if x < 0.0 && y.fract() != 0.0 {
+        return Err(ExcelError::Num);
+    }
+    let r = engine(codcel_power(x, y))?;
+    if r.is_finite() {
+        Ok(Variant::Double(r))
+    } else {
+        Err(ExcelError::Num)
+    }
+}
+
+/// A table argument as rows of engine values: a Range's cells, a 2-D array's
+/// rows, a 1-D array as one row.
+fn table(value: &Variant) -> Vec<Vec<Value>> {
+    match value {
+        Variant::Object(Object::Range(range)) => {
+            range.values.iter().map(|row| row.iter().map(to_cell_value).collect()).collect()
+        }
+        Variant::Array(array) => match array.bounds.as_slice() {
+            [(rl, ru), (cl, cu)] => {
+                let (rows, columns) = ((ru - rl + 1).max(0) as usize, (cu - cl + 1).max(0) as usize);
+                (0..rows)
+                    .map(|i| (0..columns).map(|j| array.items.get(i + j * rows).map_or(Value::None, to_cell_value)).collect())
+                    .collect()
+            }
+            _ => vec![array.items.iter().map(to_cell_value).collect()],
+        },
+        single => vec![vec![to_cell_value(single)]],
+    }
+}
+
+/// An engine value as a VBA result: a range of several cells is a 1-based 2-D
+/// array.
+fn from_engine(value: Value) -> Variant {
+    match value {
+        Value::AreaValue(rows) if rows.len() == 1 && rows[0].len() == 1 => crate::boundary::from_value(&rows[0][0]),
+        Value::AreaValue(rows) => {
+            let (r, c) = (rows.len(), rows.first().map_or(0, Vec::len));
+            let mut items = Vec::with_capacity(r * c);
+            for j in 0..c {
+                for row in &rows {
+                    items.push(row.get(j).map_or(Variant::Empty, crate::boundary::from_value));
+                }
+            }
+            let bounds = vec![(1, r as i32), (1, c as i32)];
+            Variant::Array(Box::new(Array { bounds, items, element: crate::convert::VbaType::Variant, fixed: false }))
+        }
+        // A list (FREQUENCY, TREND, MODE.MULT) is one column, as the transpiler reads it.
+        Value::VecValue(items) => from_engine(Value::AreaValue(items.into_iter().map(|v| vec![v]).collect())),
+        other => crate::boundary::from_value(&other),
+    }
+}
+
+fn whole(value: &Variant) -> Result<i32, ExcelError> {
+    match &single(value) {
+        Variant::Error(n) => Err(excel_error(*n)),
+        other => c_lng(other).map_err(|_| ExcelError::Value),
+    }
+}
+
+fn given(arg: Option<&Variant>) -> Option<&Variant> {
+    arg.filter(|v| !matches!(v, Variant::Missing))
+}
+
+/// Excel's `VLOOKUP(key, table, column[, approximate])`.
+fn vlookup(key: &Variant, range: &Variant, column: &Variant, approximate: Option<&Variant>) -> Result<Variant, ExcelError> {
+    let key = to_cell_value(&key.default_value());
+    let approximate = match given(approximate) {
+        None => None,
+        Some(v) => Some(scalar(v)? != 0.0),
+    };
+    // Excel looks the key up before it checks the index: a key not found is #N/A. A found key
+    // with a text or error index is #REF! (=VLOOKUP(3, T2:U6, "x", FALSE) and
+    // =VLOOKUP(3, T2:U6, #N/A, FALSE) are #REF! in Excel), and with an index below 1 #VALUE!.
+    let index = match whole(column) {
+        Ok(index) if index >= 1 => index,
+        index => {
+            engine(codcel_v_lookup(key, table(range), 1, approximate))?;
+            return Err(if index.is_ok() { ExcelError::Value } else { ExcelError::Ref });
+        }
+    };
+    engine(codcel_v_lookup(key, table(range), index, approximate)).map(from_engine)
+}
+
+/// Excel's `INDEX(array, row[, column])`.
+fn index(array: &Variant, row: &Variant, column: Option<&Variant>) -> Result<Variant, ExcelError> {
+    let column = given(column).map(whole).transpose()?;
+    engine(codcel_index(table(array), whole(row)?, column)).map(from_engine)
+}
+
+/// How Excel orders two lookup values of the same kind; None across kinds
+/// (a number never matches text, `MATCH("4", {4})` is `#N/A`).
+fn excel_order(a: &Value, b: &Value) -> Option<Ordering> {
+    match (a, b) {
+        (Value::F64(x), Value::F64(y)) => x.partial_cmp(y),
+        (Value::String(x), Value::String(y)) => Some(x.to_lowercase().cmp(&y.to_lowercase())),
+        (Value::Bool(x), Value::Bool(y)) => Some(x.cmp(y)),
+        _ => None,
+    }
+}
+
+/// Excel's `MATCH(key, array[, type])`: the 1-based position (a Double), or
+/// `#N/A`. Type 0 is an exact, case-insensitive match with wildcards; 1 the
+/// last value at or below the key in an ascending list; -1 the last value at
+/// or above it in a descending one.
+fn lookup_position(key: &Variant, array: &Variant, match_type: Option<&Variant>) -> Result<Variant, ExcelError> {
+    let key = to_cell_value(&key.default_value());
+    let kind = match given(match_type) {
+        None => 1,
+        // A text or error type is #REF! (=MATCH(3, T2:T6, "x") and =MATCH(3, T2:T6, #N/A) are
+        // #REF! in Excel).
+        Some(v) => whole(v).map_err(|_| ExcelError::Ref)?.signum(),
+    };
+    let values: Vec<Value> = table(array).into_iter().flatten().collect();
+    let found = if kind == 0 {
+        let matcher = engine(LookupMatcher::new(&key))?;
+        values.iter().position(|v| matcher.matches(v))
+    } else {
+        let mut best = None;
+        for (i, v) in values.iter().enumerate() {
+            match excel_order(v, &key) {
+                Some(Ordering::Equal) => {
+                    best = Some(i);
+                    break;
+                }
+                Some(o) if (kind == 1 && o == Ordering::Less) || (kind == -1 && o == Ordering::Greater) => best = Some(i),
+                Some(_) => break,
+                None => {}
+            }
+        }
+        best
+    };
+    found.map(|i| Variant::Double((i + 1) as f64)).ok_or(ExcelError::Na)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::variant::Range;
+
+    fn range(values: Vec<Vec<Variant>>) -> Variant {
+        Variant::Object(Object::Range(Range::new(values)))
+    }
+
+    #[test]
+    fn references_skip_text_values_count_it() {
+        let r = range(vec![vec![1.0.into()], vec!["2".into()], vec![Variant::Boolean(true)]]);
+        assert_eq!(call("Sum", &[r], Form::WorksheetFunction), Ok(Variant::Double(1.0)));
+        let direct = [Variant::from("2"), Variant::Boolean(true)];
+        assert_eq!(call("Sum", &direct, Form::WorksheetFunction), Ok(Variant::Double(3.0)));
+    }
+
+    #[test]
+    fn the_two_forms_fail_differently() {
+        let r = range(vec![vec![1.0.into()], vec![Variant::Error(2042)]]);
+        assert_eq!(call("Sum", std::slice::from_ref(&r), Form::Application), Ok(Variant::Error(2042)));
+        assert_eq!(call("Sum", &[r], Form::WorksheetFunction).map_err(|e| e.number), Err(1004));
+        assert_eq!(call("Mod", &[], Form::WorksheetFunction).map_err(|e| e.number), Err(438));
+    }
+
+    #[test]
+    fn match_is_case_insensitive_and_typed() {
+        let letters = crate::arrays::array_of(0, vec!["a".into(), "b".into(), "c".into()]);
+        assert_eq!(call("Match", &["C".into(), letters, Variant::Integer(0)], Form::Application), Ok(Variant::Double(3.0)));
+        let numbers = range(vec![vec![3.0.into()], vec![4.0.into()]]);
+        assert_eq!(call("Match", &["4".into(), numbers, Variant::Integer(0)], Form::Application), Ok(Variant::Error(2042)));
+    }
+}
+
+#[cfg(test)]
+mod table_tests {
+    use super::*;
+    use crate::variant::Range;
+
+    fn range(values: Vec<Vec<Variant>>) -> Variant {
+        Variant::Object(Object::Range(Range::new(values)))
+    }
+
+    fn column(values: &[Variant]) -> Variant {
+        range(values.iter().map(|v| vec![v.clone()]).collect())
+    }
+
+    fn d(x: f64) -> Variant {
+        Variant::Double(x)
+    }
+
+    fn number(result: VbaResult<Variant>) -> f64 {
+        match result {
+            Ok(Variant::Double(x)) => x,
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn every_implemented_member_dispatches() {
+        for member in crate::worksheet_table::IMPLEMENTED {
+            for n in 0..=4 {
+                let args: Vec<Variant> = (0..n).map(|i| d(f64::from(i) + 1.0)).collect();
+                let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| call(member, &args, Form::Application)));
+                match result {
+                    Ok(Err(e)) => assert_ne!(e.number, 438, "{member} with {n} arguments"),
+                    Ok(Ok(_)) => {}
+                    Err(_) => panic!("{member} panicked with {n} arguments"),
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn arguments_are_packed_as_formulas_pack_them() {
+        let wf = Form::WorksheetFunction;
+        // A single value per parameter.
+        let pmt = number(call("Pmt", &[d(0.05 / 12.0), d(360.0), d(200_000.0)], wf));
+        assert!((pmt + 1_073.643_246_7).abs() < 1e-6, "{pmt}");
+        // A range and a criterion.
+        let r = column(&[d(1.0), d(2.0), d(3.0), d(4.0)]);
+        assert_eq!(number(call("CountIf", &[r.clone(), ">2".into()], wf)), 2.0);
+        // Several areas in one list.
+        let a = column(&[d(1.0), d(2.0)]);
+        let b = column(&[d(3.0), d(4.0)]);
+        assert_eq!(number(call("SumProduct", &[a.clone(), b.clone()], wf)), 11.0);
+        // A rate, then values.
+        let npv = number(call("Npv", &[d(0.1), d(100.0), d(200.0)], wf));
+        assert!((npv - 256.198_347_1).abs() < 1e-6, "{npv}");
+        // A reference's text is skipped (STDEV reads references).
+        let s = column(&[d(2.0), d(4.0), "x".into(), d(4.0), d(4.0), d(5.0), d(5.0), d(7.0), d(9.0)]);
+        let sd = number(call("StDev_P", &[s], wf));
+        assert!((sd - 2.0).abs() < 1e-12, "{sd}");
+        // Criteria pairs.
+        assert_eq!(number(call("SumIfs", &[b.clone(), a.clone(), ">1".into()], wf)), 4.0);
+        assert_eq!(number(call("CountIfs", &[r, ">1".into(), column(&[d(1.0), d(1.0), d(1.0), d(1.0)]), "1".into()], wf)), 3.0);
+        let z = number(call("Norm_S_Inv", &[d(0.975)], wf));
+        assert!((z - 1.959_963_985).abs() < 1e-8, "{z}");
+    }
+
+    #[test]
+    fn a_failure_raises_or_returns_the_error() {
+        // NORM.S.INV outside (0, 1) fails. (Excel's error is #NUM!; the
+        // engine gives #VALUE!, for formulas too: an engine issue.)
+        assert!(matches!(call("Norm_S_Inv", &[d(2.0)], Form::Application), Ok(Variant::Error(_))));
+        assert_eq!(call("Norm_S_Inv", &[d(2.0)], Form::WorksheetFunction).map_err(|e| e.number), Err(1004));
+    }
+
+    #[test]
+    fn lookup_index_errors_are_excels() {
+        let app = Form::Application;
+        let cell = |v: Variant| range(vec![vec![v]]);
+        let t = range(vec![
+            vec![1.0.into(), 2.0.into()],
+            vec![2.0.into(), 4.0.into()],
+            vec![3.0.into(), 6.0.into()],
+        ]);
+        let na = Variant::Error(NA);
+        let err = |n: i32| Ok(Variant::Error(n));
+        // =VLOOKUP(3, T2:U6, "x", FALSE) and =VLOOKUP(3, T2:U6, #N/A, FALSE) are #REF! in Excel
+        assert_eq!(call("VLookup", &[3.0.into(), t.clone(), cell("x".into()), false.into()], app), err(2023));
+        assert_eq!(call("VLookup", &[3.0.into(), t.clone(), cell(na.clone()), false.into()], app), err(2023));
+        // =HLOOKUP(3, T2:W2, "x", FALSE) is #N/A in Excel (3 is not in the row)
+        let row = range(vec![vec![1.0.into(), 2.0.into(), "a".into(), 1.0.into()]]);
+        assert_eq!(call("HLookup", &[3.0.into(), row.clone(), cell("x".into()), false.into()], app), err(NA));
+        assert_eq!(call("HLookup", &[3.0.into(), row, cell(na.clone()), false.into()], app), err(NA));
+        // =INDEX(T2:U6, #N/A, 2) and =INDEX(T2:U6, 2, #N/A) are #N/A in Excel
+        assert_eq!(call("Index", &[t.clone(), cell(na.clone()), 2.0.into()], app), err(NA));
+        assert_eq!(call("Index", &[t.clone(), 2.0.into(), cell(na.clone())], app), err(NA));
+        // =MATCH(3, T2:T6, "x") and =MATCH(3, T2:T6, #N/A) are #REF! in Excel
+        assert_eq!(call("Match", &[3.0.into(), t.clone(), cell("x".into())], app), err(2023));
+        assert_eq!(call("Match", &[3.0.into(), t, cell(na)], app), err(2023));
+    }
+}

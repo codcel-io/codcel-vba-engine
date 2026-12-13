@@ -1,0 +1,966 @@
+# Excel's saved results for the arithmetic VBA test workbook. Generated; don't edit.
+sheet	arithmetic	157	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	add_num_num
+cell	B2	s	ArithAdd
+cell	C2	n	1.0
+cell	D2	n	2.0
+cell	E2	n	3.0
+cell	A3	s	add_neg_frac
+cell	B3	s	ArithAdd
+cell	C3	n	-0.5
+cell	D3	n	0.25
+cell	E3	n	-0.25
+cell	A4	s	add_str_str
+cell	B4	s	ArithAdd
+cell	C4	s	1
+cell	D4	s	2
+cell	E4	s	12
+cell	A5	s	add_str_num
+cell	B5	s	ArithAdd
+cell	C5	s	1
+cell	D5	n	2.0
+cell	E5	n	3.0
+cell	A6	s	add_num_str
+cell	B6	s	ArithAdd
+cell	C6	n	2.0
+cell	D6	s	1.5
+cell	E6	n	3.5
+cell	A7	s	add_text_num
+cell	B7	s	ArithAdd
+cell	C7	s	abc
+cell	D7	n	1.0
+cell	E7	e	#VALUE!
+cell	A8	s	add_text_text
+cell	B8	s	ArithAdd
+cell	C8	s	ab
+cell	D8	s	cd
+cell	E8	s	abcd
+cell	A9	s	add_empty_num
+cell	B9	s	ArithAdd
+cell	D9	n	5.0
+cell	E9	n	5.0
+cell	A10	s	add_empty_empty
+cell	B10	s	ArithAdd
+cell	E10	n	0.0
+cell	A11	s	add_empty_str
+cell	B11	s	ArithAdd
+cell	D11	s	x
+cell	E11	s	x
+cell	A12	s	add_bool_num
+cell	B12	s	ArithAdd
+cell	C12	b	TRUE
+cell	D12	n	1.0
+cell	E12	n	0.0
+cell	A13	s	add_bool_bool
+cell	B13	s	ArithAdd
+cell	C13	b	TRUE
+cell	D13	b	TRUE
+cell	E13	n	-2.0
+cell	A14	s	add_err_num
+cell	B14	s	ArithAdd
+cell	C14	e	#N/A
+cell	D14	n	1.0
+cell	E14	e	#VALUE!
+cell	A15	s	add_big
+cell	B15	s	ArithAdd
+cell	C15	s	1E+308
+cell	D15	s	1E+308
+cell	E15	s	1E+3081E+308
+cell	A16	s	add_tiny
+cell	B16	s	ArithAdd
+cell	C16	n	1e-300
+cell	D16	n	1e-300
+cell	E16	n	2e-300
+cell	A17	s	addtype_num_num
+cell	B17	s	ArithAddType
+cell	C17	n	1.0
+cell	D17	n	2.0
+cell	E17	s	Double
+cell	A18	s	addtype_str_str
+cell	B18	s	ArithAddType
+cell	C18	s	1
+cell	D18	s	2
+cell	E18	s	String
+cell	A19	s	addtype_str_num
+cell	B19	s	ArithAddType
+cell	C19	s	1
+cell	D19	n	2.0
+cell	E19	s	Double
+cell	A20	s	addtype_bool_bool
+cell	B20	s	ArithAddType
+cell	C20	b	TRUE
+cell	D20	b	FALSE
+cell	E20	s	Integer
+cell	A21	s	addtype_empty_empty
+cell	B21	s	ArithAddType
+cell	E21	s	Integer
+cell	A22	s	addtype_empty_str
+cell	B22	s	ArithAddType
+cell	D22	s	x
+cell	E22	s	String
+cell	A23	s	addtype_bool_str
+cell	B23	s	ArithAddType
+cell	C23	b	TRUE
+cell	D23	s	2
+cell	E23	s	Double
+cell	A24	s	concat_num_num
+cell	B24	s	ArithConcat
+cell	C24	n	1.0
+cell	D24	n	2.0
+cell	E24	s	12
+cell	A25	s	concat_frac
+cell	B25	s	ArithConcat
+cell	C25	n	1.5
+cell	D25	n	-2.0
+cell	E25	s	1.5-2
+cell	A26	s	concat_big
+cell	B26	s	ArithConcat
+cell	C26	n	1e300
+cell	D26	s	x
+cell	E26	s	1E+300x
+cell	A27	s	concat_tiny
+cell	B27	s	ArithConcat
+cell	C27	n	1e-5
+cell	D27	s	
+cell	E27	s	0.00001
+cell	A28	s	concat_bool
+cell	B28	s	ArithConcat
+cell	C28	b	TRUE
+cell	D28	b	FALSE
+cell	E28	s	TrueFalse
+cell	A29	s	concat_empty
+cell	B29	s	ArithConcat
+cell	D29	s	x
+cell	E29	s	x
+cell	A30	s	concat_err
+cell	B30	s	ArithConcat
+cell	C30	e	#N/A
+cell	D30	s	x
+cell	E30	e	#VALUE!
+cell	A31	s	concat_15digits
+cell	B31	s	ArithConcat
+cell	C31	n	123456789012345.0
+cell	D31	s	
+cell	E31	s	123456789012345
+cell	A32	s	concat_16digits
+cell	B32	s	ArithConcat
+cell	C32	n	1234567890123450.0
+cell	D32	s	
+cell	E32	s	1.23456789012345E+15
+cell	A33	s	sub_str_num
+cell	B33	s	ArithSub
+cell	C33	s	10
+cell	D33	n	3.0
+cell	E33	n	7.0
+cell	A34	s	sub_text
+cell	B34	s	ArithSub
+cell	C34	s	x
+cell	D34	n	1.0
+cell	E34	e	#VALUE!
+cell	A35	s	sub_empty
+cell	B35	s	ArithSub
+cell	E35	n	0.0
+cell	A36	s	mul_overflow_double
+cell	B36	s	ArithMul
+cell	C36	s	1E+308
+cell	D36	n	10.0
+cell	E36	e	#VALUE!
+cell	A37	s	mul_str_str
+cell	B37	s	ArithMul
+cell	C37	s	2
+cell	D37	s	3
+cell	E37	n	6.0
+cell	A38	s	mul_bool
+cell	B38	s	ArithMul
+cell	C38	b	TRUE
+cell	D38	n	3.0
+cell	E38	n	-3.0
+cell	A39	s	div_basic
+cell	B39	s	ArithDiv
+cell	C39	n	1.0
+cell	D39	n	3.0
+cell	E39	n	0.3333333333333333
+cell	A40	s	div_by_zero
+cell	B40	s	ArithDiv
+cell	C40	n	1.0
+cell	D40	n	0.0
+cell	E40	e	#VALUE!
+cell	A41	s	div_zero_by_zero
+cell	B41	s	ArithDiv
+cell	C41	n	0.0
+cell	D41	n	0.0
+cell	E41	e	#VALUE!
+cell	A42	s	div_by_empty
+cell	B42	s	ArithDiv
+cell	C42	n	1.0
+cell	E42	e	#VALUE!
+cell	A43	s	div_neg
+cell	B43	s	ArithDiv
+cell	C43	n	-7.0
+cell	D43	n	2.0
+cell	E43	n	-3.5
+cell	A44	s	idiv_pos
+cell	B44	s	ArithIntDiv
+cell	C44	n	7.0
+cell	D44	n	2.0
+cell	E44	n	3.0
+cell	A45	s	idiv_neg_dividend
+cell	B45	s	ArithIntDiv
+cell	C45	n	-7.0
+cell	D45	n	2.0
+cell	E45	n	-3.0
+cell	A46	s	idiv_neg_divisor
+cell	B46	s	ArithIntDiv
+cell	C46	n	7.0
+cell	D46	n	-2.0
+cell	E46	n	-3.0
+cell	A47	s	idiv_frac_up
+cell	B47	s	ArithIntDiv
+cell	C47	n	7.5
+cell	D47	n	2.0
+cell	E47	n	4.0
+cell	A48	s	idiv_frac_even
+cell	B48	s	ArithIntDiv
+cell	C48	n	6.5
+cell	D48	n	2.0
+cell	E48	n	3.0
+cell	A49	s	idiv_half_one
+cell	B49	s	ArithIntDiv
+cell	C49	n	2.5
+cell	D49	n	1.0
+cell	E49	n	2.0
+cell	A50	s	idiv_neg_half
+cell	B50	s	ArithIntDiv
+cell	C50	n	-2.5
+cell	D50	n	1.0
+cell	E50	n	-2.0
+cell	A51	s	idiv_divisor_half
+cell	B51	s	ArithIntDiv
+cell	C51	n	7.0
+cell	D51	n	0.5
+cell	E51	e	#VALUE!
+cell	A52	s	idiv_divisor_1_5
+cell	B52	s	ArithIntDiv
+cell	C52	n	7.0
+cell	D52	n	1.5
+cell	E52	n	3.0
+cell	A53	s	idiv_zero
+cell	B53	s	ArithIntDiv
+cell	C53	n	1.0
+cell	D53	n	0.0
+cell	E53	e	#VALUE!
+cell	A54	s	idiv_str
+cell	B54	s	ArithIntDiv
+cell	C54	s	9
+cell	D54	n	2.0
+cell	E54	n	4.0
+cell	A55	s	idiv_long_overflow
+cell	B55	s	ArithIntDiv
+cell	C55	n	3000000000.0
+cell	D55	n	1.0
+cell	E55	e	#VALUE!
+cell	A56	s	idiv_long_min
+cell	B56	s	ArithIntDiv
+cell	C56	n	-2147483648.0
+cell	D56	n	1.0
+cell	E56	n	-2147483648.0
+cell	A57	s	mod_pos
+cell	B57	s	ArithMod
+cell	C57	n	7.0
+cell	D57	n	3.0
+cell	E57	n	1.0
+cell	A58	s	mod_neg_dividend
+cell	B58	s	ArithMod
+cell	C58	n	-7.0
+cell	D58	n	3.0
+cell	E58	n	-1.0
+cell	A59	s	mod_neg_divisor
+cell	B59	s	ArithMod
+cell	C59	n	7.0
+cell	D59	n	-3.0
+cell	E59	n	1.0
+cell	A60	s	mod_both_neg
+cell	B60	s	ArithMod
+cell	C60	n	-7.0
+cell	D60	n	-3.0
+cell	E60	n	-1.0
+cell	A61	s	mod_frac_5_5
+cell	B61	s	ArithMod
+cell	C61	n	5.5
+cell	D61	n	2.0
+cell	E61	n	0.0
+cell	A62	s	mod_frac_4_5
+cell	B62	s	ArithMod
+cell	C62	n	4.5
+cell	D62	n	2.0
+cell	E62	n	0.0
+cell	A63	s	mod_divisor_2_5
+cell	B63	s	ArithMod
+cell	C63	n	7.0
+cell	D63	n	2.5
+cell	E63	n	1.0
+cell	A64	s	mod_divisor_0_5
+cell	B64	s	ArithMod
+cell	C64	n	7.0
+cell	D64	n	0.5
+cell	E64	e	#VALUE!
+cell	A65	s	mod_zero
+cell	B65	s	ArithMod
+cell	C65	n	1.0
+cell	D65	n	0.0
+cell	E65	e	#VALUE!
+cell	A66	s	mod_long_overflow
+cell	B66	s	ArithMod
+cell	C66	n	2147483648.0
+cell	D66	n	2.0
+cell	E66	e	#VALUE!
+cell	A67	s	mod_neg_half
+cell	B67	s	ArithMod
+cell	C67	n	-2.5
+cell	D67	n	2.0
+cell	E67	n	0.0
+cell	A68	s	pow_neg_odd
+cell	B68	s	ArithPow
+cell	C68	n	-2.0
+cell	D68	n	3.0
+cell	E68	n	-8.0
+cell	A69	s	pow_neg_even
+cell	B69	s	ArithPow
+cell	C69	n	-2.0
+cell	D69	n	2.0
+cell	E69	n	4.0
+cell	A70	s	pow_neg_frac
+cell	B70	s	ArithPow
+cell	C70	n	-8.0
+cell	D70	n	0.333333333333333
+cell	E70	e	#VALUE!
+cell	A71	s	pow_neg_half
+cell	B71	s	ArithPow
+cell	C71	n	-4.0
+cell	D71	n	0.5
+cell	E71	e	#VALUE!
+cell	A72	s	pow_zero_zero
+cell	B72	s	ArithPow
+cell	C72	n	0.0
+cell	D72	n	0.0
+cell	E72	n	1.0
+cell	A73	s	pow_zero_neg
+cell	B73	s	ArithPow
+cell	C73	n	0.0
+cell	D73	n	-1.0
+cell	E73	e	#VALUE!
+cell	A74	s	pow_frac
+cell	B74	s	ArithPow
+cell	C74	n	2.0
+cell	D74	n	0.5
+cell	E74	n	1.4142135623730951
+cell	A75	s	pow_overflow
+cell	B75	s	ArithPow
+cell	C75	n	10.0
+cell	D75	n	400.0
+cell	E75	e	#VALUE!
+cell	A76	s	pow_neg_exp
+cell	B76	s	ArithPow
+cell	C76	n	2.0
+cell	D76	n	-2.0
+cell	E76	n	0.25
+cell	A77	s	negpow_pos
+cell	B77	s	ArithNegPow
+cell	C77	n	3.0
+cell	D77	n	-9.0
+cell	A78	s	negpow_neg
+cell	B78	s	ArithNegPow
+cell	C78	n	-3.0
+cell	D78	n	-9.0
+cell	A79	s	neg_empty
+cell	B79	s	ArithNeg
+cell	D79	n	0.0
+cell	A80	s	neg_str
+cell	B80	s	ArithNeg
+cell	C80	s	5
+cell	D80	n	-5.0
+cell	A81	s	neg_bool
+cell	B81	s	ArithNeg
+cell	C81	b	TRUE
+cell	D81	n	1.0
+cell	A82	s	intmul_ok
+cell	B82	s	ArithIntMul
+cell	C82	n	200.0
+cell	D82	n	100.0
+cell	E82	n	20000.0
+cell	A83	s	intmul_overflow
+cell	B83	s	ArithIntMul
+cell	C83	n	200.0
+cell	D83	n	200.0
+cell	E83	e	#VALUE!
+cell	A84	s	intmul_181
+cell	B84	s	ArithIntMul
+cell	C84	n	181.0
+cell	D84	n	181.0
+cell	E84	n	32761.0
+cell	A85	s	intmul_182
+cell	B85	s	ArithIntMul
+cell	C85	n	182.0
+cell	D85	n	182.0
+cell	E85	e	#VALUE!
+cell	A86	s	intmul_min_one
+cell	B86	s	ArithIntMul
+cell	C86	n	-32768.0
+cell	D86	n	1.0
+cell	E86	n	-32768.0
+cell	A87	s	intmul_min_neg_one
+cell	B87	s	ArithIntMul
+cell	C87	n	-32768.0
+cell	D87	n	-1.0
+cell	E87	e	#VALUE!
+cell	A88	s	intmul_max_neg_one
+cell	B88	s	ArithIntMul
+cell	C88	n	32767.0
+cell	D88	n	-1.0
+cell	E88	n	-32767.0
+cell	A89	s	intmul_assign_overflow
+cell	B89	s	ArithIntMul
+cell	C89	n	32768.0
+cell	D89	n	1.0
+cell	E89	e	#VALUE!
+cell	A90	s	intmul_assign_round
+cell	B90	s	ArithIntMul
+cell	C90	n	2.5
+cell	D90	n	3.0
+cell	E90	n	6.0
+cell	A91	s	intmul_tolong_overflow
+cell	B91	s	ArithIntMulToLong
+cell	C91	n	200.0
+cell	D91	n	200.0
+cell	E91	e	#VALUE!
+cell	A92	s	intmul_clng_ok
+cell	B92	s	ArithIntMulCLng
+cell	C92	n	200.0
+cell	D92	n	200.0
+cell	E92	n	40000.0
+cell	A93	s	intadd_max
+cell	B93	s	ArithIntAdd
+cell	C93	n	32767.0
+cell	D93	n	0.0
+cell	E93	n	32767.0
+cell	A94	s	intadd_overflow
+cell	B94	s	ArithIntAdd
+cell	C94	n	32767.0
+cell	D94	n	1.0
+cell	E94	e	#VALUE!
+cell	A95	s	intadd_min
+cell	B95	s	ArithIntAdd
+cell	C95	n	-32768.0
+cell	D95	n	0.0
+cell	E95	n	-32768.0
+cell	A96	s	intadd_under
+cell	B96	s	ArithIntAdd
+cell	C96	n	-32768.0
+cell	D96	n	-1.0
+cell	E96	e	#VALUE!
+cell	A97	s	longmul_ok
+cell	B97	s	ArithLongMul
+cell	C97	n	200.0
+cell	D97	n	200.0
+cell	E97	n	40000.0
+cell	A98	s	longmul_46340
+cell	B98	s	ArithLongMul
+cell	C98	n	46340.0
+cell	D98	n	46340.0
+cell	E98	n	2147395600.0
+cell	A99	s	longmul_46341
+cell	B99	s	ArithLongMul
+cell	C99	n	46341.0
+cell	D99	n	46341.0
+cell	E99	e	#VALUE!
+cell	A100	s	longadd_max
+cell	B100	s	ArithLongAdd
+cell	C100	n	2147483647.0
+cell	D100	n	0.0
+cell	E100	n	2147483647.0
+cell	A101	s	longadd_overflow
+cell	B101	s	ArithLongAdd
+cell	C101	n	2147483647.0
+cell	D101	n	1.0
+cell	E101	e	#VALUE!
+cell	A102	s	longadd_min
+cell	B102	s	ArithLongAdd
+cell	C102	n	-2147483648.0
+cell	D102	n	0.0
+cell	E102	n	-2147483648.0
+cell	A103	s	longadd_under
+cell	B103	s	ArithLongAdd
+cell	C103	n	-2147483648.0
+cell	D103	n	-1.0
+cell	E103	e	#VALUE!
+cell	A104	s	longadd_assign_overflow
+cell	B104	s	ArithLongAdd
+cell	C104	n	2147483648.0
+cell	D104	n	0.0
+cell	E104	e	#VALUE!
+cell	A105	s	bytesub_ok
+cell	B105	s	ArithByteSub
+cell	C105	n	3.0
+cell	D105	n	2.0
+cell	E105	n	1.0
+cell	A106	s	bytesub_under
+cell	B106	s	ArithByteSub
+cell	C106	n	2.0
+cell	D106	n	3.0
+cell	E106	e	#VALUE!
+cell	A107	s	bytesub_assign_256
+cell	B107	s	ArithByteSub
+cell	C107	n	256.0
+cell	D107	n	0.0
+cell	E107	e	#VALUE!
+cell	A108	s	varintmul_ok
+cell	B108	s	ArithVarIntMul
+cell	C108	n	200.0
+cell	D108	n	100.0
+cell	E108	s	Integer 20000
+cell	A109	s	varintmul_promote
+cell	B109	s	ArithVarIntMul
+cell	C109	n	200.0
+cell	D109	n	200.0
+cell	E109	s	Long 40000
+cell	A110	s	varlongadd_ok
+cell	B110	s	ArithVarLongAdd
+cell	C110	n	1.0
+cell	D110	n	2.0
+cell	E110	s	Long 3
+cell	A111	s	varlongadd_promote
+cell	B111	s	ArithVarLongAdd
+cell	C111	n	2147483647.0
+cell	D111	n	1.0
+cell	E111	s	Double 2147483648
+cell	A112	s	rt_int_int_add
+cell	B112	s	ArithResultType
+cell	C112	s	+
+cell	D112	s	Integer
+cell	E112	s	Integer
+cell	F112	s	Integer
+cell	A113	s	rt_int_long_add
+cell	B113	s	ArithResultType
+cell	C113	s	+
+cell	D113	s	Integer
+cell	E113	s	Long
+cell	F113	s	Long
+cell	A114	s	rt_byte_byte_add
+cell	B114	s	ArithResultType
+cell	C114	s	+
+cell	D114	s	Byte
+cell	E114	s	Byte
+cell	F114	s	Byte
+cell	A115	s	rt_byte_int_add
+cell	B115	s	ArithResultType
+cell	C115	s	+
+cell	D115	s	Byte
+cell	E115	s	Integer
+cell	F115	s	Integer
+cell	A116	s	rt_int_single_add
+cell	B116	s	ArithResultType
+cell	C116	s	+
+cell	D116	s	Integer
+cell	E116	s	Single
+cell	F116	s	Single
+cell	A117	s	rt_long_single_add
+cell	B117	s	ArithResultType
+cell	C117	s	+
+cell	D117	s	Long
+cell	E117	s	Single
+cell	F117	s	Double
+cell	A118	s	rt_single_double_add
+cell	B118	s	ArithResultType
+cell	C118	s	+
+cell	D118	s	Single
+cell	E118	s	Double
+cell	F118	s	Double
+cell	A119	s	rt_cur_double_add
+cell	B119	s	ArithResultType
+cell	C119	s	+
+cell	D119	s	Currency
+cell	E119	s	Double
+cell	F119	s	Currency
+cell	A120	s	rt_date_int_add
+cell	B120	s	ArithResultType
+cell	C120	s	+
+cell	D120	s	Date
+cell	E120	s	Integer
+cell	F120	s	Date
+cell	A121	s	rt_date_date_add
+cell	B121	s	ArithResultType
+cell	C121	s	+
+cell	D121	s	Date
+cell	E121	s	Date
+cell	F121	s	Date
+cell	A122	s	rt_date_date_sub
+cell	B122	s	ArithResultType
+cell	C122	s	-
+cell	D122	s	Date
+cell	E122	s	Date
+cell	F122	s	Double
+cell	A123	s	rt_str_str_add
+cell	B123	s	ArithResultType
+cell	C123	s	+
+cell	D123	s	String
+cell	E123	s	String
+cell	F123	s	String
+cell	A124	s	rt_str_int_add
+cell	B124	s	ArithResultType
+cell	C124	s	+
+cell	D124	s	String
+cell	E124	s	Integer
+cell	F124	s	Double
+cell	A125	s	rt_bool_bool_add
+cell	B125	s	ArithResultType
+cell	C125	s	+
+cell	D125	s	Boolean
+cell	E125	s	Boolean
+cell	F125	s	Integer
+cell	A126	s	rt_bool_byte_add
+cell	B126	s	ArithResultType
+cell	C126	s	+
+cell	D126	s	Boolean
+cell	E126	s	Byte
+cell	F126	s	Integer
+cell	A127	s	rt_empty_int_add
+cell	B127	s	ArithResultType
+cell	C127	s	+
+cell	D127	s	Empty
+cell	E127	s	Integer
+cell	F127	s	Integer
+cell	A128	s	rt_int_int_div
+cell	B128	s	ArithResultType
+cell	C128	s	/
+cell	D128	s	Integer
+cell	E128	s	Integer
+cell	F128	s	Double
+cell	A129	s	rt_single_single_div
+cell	B129	s	ArithResultType
+cell	C129	s	/
+cell	D129	s	Single
+cell	E129	s	Single
+cell	F129	s	Single
+cell	A130	s	rt_cur_cur_div
+cell	B130	s	ArithResultType
+cell	C130	s	/
+cell	D130	s	Currency
+cell	E130	s	Currency
+cell	F130	s	Double
+cell	A131	s	rt_double_double_idiv
+cell	B131	s	ArithResultType
+cell	C131	s	\\
+cell	D131	s	Double
+cell	E131	s	Double
+cell	F131	s	Long
+cell	A132	s	rt_int_int_idiv
+cell	B132	s	ArithResultType
+cell	C132	s	\\
+cell	D132	s	Integer
+cell	E132	s	Integer
+cell	F132	s	Integer
+cell	A133	s	rt_byte_byte_idiv
+cell	B133	s	ArithResultType
+cell	C133	s	\\
+cell	D133	s	Byte
+cell	E133	s	Byte
+cell	F133	s	Byte
+cell	A134	s	rt_double_double_mod
+cell	B134	s	ArithResultType
+cell	C134	s	Mod
+cell	D134	s	Double
+cell	E134	s	Double
+cell	F134	s	Long
+cell	A135	s	rt_int_int_pow
+cell	B135	s	ArithResultType
+cell	C135	s	^
+cell	D135	s	Integer
+cell	E135	s	Integer
+cell	F135	s	Double
+cell	A136	s	rt_cur_int_mul
+cell	B136	s	ArithResultType
+cell	C136	s	*
+cell	D136	s	Currency
+cell	E136	s	Integer
+cell	F136	s	Currency
+cell	A137	s	rt_int_int_concat
+cell	B137	s	ArithResultType
+cell	C137	s	&
+cell	D137	s	Integer
+cell	E137	s	Integer
+cell	F137	s	String
+cell	A138	s	logic_and_nums
+cell	B138	s	ArithLogic
+cell	C138	s	And
+cell	D138	n	5.0
+cell	E138	n	3.0
+cell	F138	n	1.0
+cell	A139	s	logic_or_nums
+cell	B139	s	ArithLogic
+cell	C139	s	Or
+cell	D139	n	5.0
+cell	E139	n	2.0
+cell	F139	n	7.0
+cell	A140	s	logic_xor_nums
+cell	B140	s	ArithLogic
+cell	C140	s	Xor
+cell	D140	n	5.0
+cell	E140	n	1.0
+cell	F140	n	4.0
+cell	A141	s	logic_eqv_nums
+cell	B141	s	ArithLogic
+cell	C141	s	Eqv
+cell	D141	n	5.0
+cell	E141	n	3.0
+cell	F141	n	-7.0
+cell	A142	s	logic_imp_nums
+cell	B142	s	ArithLogic
+cell	C142	s	Imp
+cell	D142	n	5.0
+cell	E142	n	3.0
+cell	F142	n	-5.0
+cell	A143	s	logic_not_zero
+cell	B143	s	ArithLogic
+cell	C143	s	Not
+cell	D143	n	0.0
+cell	F143	n	-1.0
+cell	A144	s	logic_not_five
+cell	B144	s	ArithLogic
+cell	C144	s	Not
+cell	D144	n	5.0
+cell	F144	n	-6.0
+cell	A145	s	logic_not_true
+cell	B145	s	ArithLogic
+cell	C145	s	Not
+cell	D145	b	TRUE
+cell	F145	b	FALSE
+cell	A146	s	logic_not_half
+cell	B146	s	ArithLogic
+cell	C146	s	Not
+cell	D146	n	2.5
+cell	F146	n	-3.0
+cell	A147	s	logic_and_bools
+cell	B147	s	ArithLogic
+cell	C147	s	And
+cell	D147	b	TRUE
+cell	E147	b	FALSE
+cell	F147	b	FALSE
+cell	A148	s	logic_and_bool_num
+cell	B148	s	ArithLogic
+cell	C148	s	And
+cell	D148	b	TRUE
+cell	E148	n	5.0
+cell	F148	n	5.0
+cell	A149	s	logic_and_frac
+cell	B149	s	ArithLogic
+cell	C149	s	And
+cell	D149	n	2.5
+cell	E149	n	3.0
+cell	F149	n	2.0
+cell	A150	s	logic_and_text
+cell	B150	s	ArithLogic
+cell	C150	s	And
+cell	D150	s	x
+cell	E150	n	1.0
+cell	F150	e	#VALUE!
+cell	A151	s	logic_or_str_nums
+cell	B151	s	ArithLogic
+cell	C151	s	Or
+cell	D151	s	4
+cell	E151	s	1
+cell	F151	n	5.0
+cell	A152	s	sumeq_double
+cell	B152	s	ArithSumEquals
+cell	C152	n	0.1
+cell	D152	n	0.2
+cell	E152	n	0.3
+cell	F152	b	FALSE
+cell	A153	s	sumeq_double_exact
+cell	B153	s	ArithSumEquals
+cell	C153	n	0.5
+cell	D153	n	0.25
+cell	E153	n	0.75
+cell	F153	b	TRUE
+cell	A154	s	sumeq_currency
+cell	B154	s	ArithCurSumEquals
+cell	C154	n	0.1
+cell	D154	n	0.2
+cell	E154	n	0.3
+cell	F154	b	TRUE
+cell	A155	s	prec_basic
+cell	B155	s	ArithPrecedence
+cell	C155	n	7.0
+cell	D155	n	3.0
+cell	E155	n	2.0
+cell	F155	s	13|10|0|102
+cell	A156	s	prec_neg
+cell	B156	s	ArithPrecedence
+cell	C156	n	-7.0
+cell	D156	n	5.0
+cell	E156	n	2.0
+cell	F156	s	3|-17|-1|-22
+cell	A157	s	prec_div_zero
+cell	B157	s	ArithPrecedence
+cell	C157	n	7.0
+cell	D157	n	1.0
+cell	E157	n	2.0
+cell	F157	e	#VALUE!
+case	add_num_num	E2	ArithAdd(C2,D2)	n	3.0
+case	add_neg_frac	E3	ArithAdd(C3,D3)	n	-0.25
+case	add_str_str	E4	ArithAdd(C4,D4)	s	12
+case	add_str_num	E5	ArithAdd(C5,D5)	n	3.0
+case	add_num_str	E6	ArithAdd(C6,D6)	n	3.5
+case	add_text_num	E7	ArithAdd(C7,D7)	e	#VALUE!
+case	add_text_text	E8	ArithAdd(C8,D8)	s	abcd
+case	add_empty_num	E9	ArithAdd(C9,D9)	n	5.0
+case	add_empty_empty	E10	ArithAdd(C10,D10)	n	0.0
+case	add_empty_str	E11	ArithAdd(C11,D11)	s	x
+case	add_bool_num	E12	ArithAdd(C12,D12)	n	0.0
+case	add_bool_bool	E13	ArithAdd(C13,D13)	n	-2.0
+case	add_err_num	E14	ArithAdd(C14,D14)	e	#VALUE!
+case	add_big	E15	ArithAdd(C15,D15)	s	1E+3081E+308
+case	add_tiny	E16	ArithAdd(C16,D16)	n	2e-300
+case	addtype_num_num	E17	ArithAddType(C17,D17)	s	Double
+case	addtype_str_str	E18	ArithAddType(C18,D18)	s	String
+case	addtype_str_num	E19	ArithAddType(C19,D19)	s	Double
+case	addtype_bool_bool	E20	ArithAddType(C20,D20)	s	Integer
+case	addtype_empty_empty	E21	ArithAddType(C21,D21)	s	Integer
+case	addtype_empty_str	E22	ArithAddType(C22,D22)	s	String
+case	addtype_bool_str	E23	ArithAddType(C23,D23)	s	Double
+case	concat_num_num	E24	ArithConcat(C24,D24)	s	12
+case	concat_frac	E25	ArithConcat(C25,D25)	s	1.5-2
+case	concat_big	E26	ArithConcat(C26,D26)	s	1E+300x
+case	concat_tiny	E27	ArithConcat(C27,D27)	s	0.00001
+case	concat_bool	E28	ArithConcat(C28,D28)	s	TrueFalse
+case	concat_empty	E29	ArithConcat(C29,D29)	s	x
+case	concat_err	E30	ArithConcat(C30,D30)	e	#VALUE!
+case	concat_15digits	E31	ArithConcat(C31,D31)	s	123456789012345
+case	concat_16digits	E32	ArithConcat(C32,D32)	s	1.23456789012345E+15
+case	sub_str_num	E33	ArithSub(C33,D33)	n	7.0
+case	sub_text	E34	ArithSub(C34,D34)	e	#VALUE!
+case	sub_empty	E35	ArithSub(C35,D35)	n	0.0
+case	mul_overflow_double	E36	ArithMul(C36,D36)	e	#VALUE!
+case	mul_str_str	E37	ArithMul(C37,D37)	n	6.0
+case	mul_bool	E38	ArithMul(C38,D38)	n	-3.0
+case	div_basic	E39	ArithDiv(C39,D39)	n	0.3333333333333333
+case	div_by_zero	E40	ArithDiv(C40,D40)	e	#VALUE!
+case	div_zero_by_zero	E41	ArithDiv(C41,D41)	e	#VALUE!
+case	div_by_empty	E42	ArithDiv(C42,D42)	e	#VALUE!
+case	div_neg	E43	ArithDiv(C43,D43)	n	-3.5
+case	idiv_pos	E44	ArithIntDiv(C44,D44)	n	3.0
+case	idiv_neg_dividend	E45	ArithIntDiv(C45,D45)	n	-3.0
+case	idiv_neg_divisor	E46	ArithIntDiv(C46,D46)	n	-3.0
+case	idiv_frac_up	E47	ArithIntDiv(C47,D47)	n	4.0
+case	idiv_frac_even	E48	ArithIntDiv(C48,D48)	n	3.0
+case	idiv_half_one	E49	ArithIntDiv(C49,D49)	n	2.0
+case	idiv_neg_half	E50	ArithIntDiv(C50,D50)	n	-2.0
+case	idiv_divisor_half	E51	ArithIntDiv(C51,D51)	e	#VALUE!
+case	idiv_divisor_1_5	E52	ArithIntDiv(C52,D52)	n	3.0
+case	idiv_zero	E53	ArithIntDiv(C53,D53)	e	#VALUE!
+case	idiv_str	E54	ArithIntDiv(C54,D54)	n	4.0
+case	idiv_long_overflow	E55	ArithIntDiv(C55,D55)	e	#VALUE!
+case	idiv_long_min	E56	ArithIntDiv(C56,D56)	n	-2147483648.0
+case	mod_pos	E57	ArithMod(C57,D57)	n	1.0
+case	mod_neg_dividend	E58	ArithMod(C58,D58)	n	-1.0
+case	mod_neg_divisor	E59	ArithMod(C59,D59)	n	1.0
+case	mod_both_neg	E60	ArithMod(C60,D60)	n	-1.0
+case	mod_frac_5_5	E61	ArithMod(C61,D61)	n	0.0
+case	mod_frac_4_5	E62	ArithMod(C62,D62)	n	0.0
+case	mod_divisor_2_5	E63	ArithMod(C63,D63)	n	1.0
+case	mod_divisor_0_5	E64	ArithMod(C64,D64)	e	#VALUE!
+case	mod_zero	E65	ArithMod(C65,D65)	e	#VALUE!
+case	mod_long_overflow	E66	ArithMod(C66,D66)	e	#VALUE!
+case	mod_neg_half	E67	ArithMod(C67,D67)	n	0.0
+case	pow_neg_odd	E68	ArithPow(C68,D68)	n	-8.0
+case	pow_neg_even	E69	ArithPow(C69,D69)	n	4.0
+case	pow_neg_frac	E70	ArithPow(C70,D70)	e	#VALUE!
+case	pow_neg_half	E71	ArithPow(C71,D71)	e	#VALUE!
+case	pow_zero_zero	E72	ArithPow(C72,D72)	n	1.0
+case	pow_zero_neg	E73	ArithPow(C73,D73)	e	#VALUE!
+case	pow_frac	E74	ArithPow(C74,D74)	n	1.4142135623730951
+case	pow_overflow	E75	ArithPow(C75,D75)	e	#VALUE!
+case	pow_neg_exp	E76	ArithPow(C76,D76)	n	0.25
+case	negpow_pos	D77	ArithNegPow(C77)	n	-9.0
+case	negpow_neg	D78	ArithNegPow(C78)	n	-9.0
+case	neg_empty	D79	ArithNeg(C79)	n	0.0
+case	neg_str	D80	ArithNeg(C80)	n	-5.0
+case	neg_bool	D81	ArithNeg(C81)	n	1.0
+case	intmul_ok	E82	ArithIntMul(C82,D82)	n	20000.0
+case	intmul_overflow	E83	ArithIntMul(C83,D83)	e	#VALUE!
+case	intmul_181	E84	ArithIntMul(C84,D84)	n	32761.0
+case	intmul_182	E85	ArithIntMul(C85,D85)	e	#VALUE!
+case	intmul_min_one	E86	ArithIntMul(C86,D86)	n	-32768.0
+case	intmul_min_neg_one	E87	ArithIntMul(C87,D87)	e	#VALUE!
+case	intmul_max_neg_one	E88	ArithIntMul(C88,D88)	n	-32767.0
+case	intmul_assign_overflow	E89	ArithIntMul(C89,D89)	e	#VALUE!
+case	intmul_assign_round	E90	ArithIntMul(C90,D90)	n	6.0
+case	intmul_tolong_overflow	E91	ArithIntMulToLong(C91,D91)	e	#VALUE!
+case	intmul_clng_ok	E92	ArithIntMulCLng(C92,D92)	n	40000.0
+case	intadd_max	E93	ArithIntAdd(C93,D93)	n	32767.0
+case	intadd_overflow	E94	ArithIntAdd(C94,D94)	e	#VALUE!
+case	intadd_min	E95	ArithIntAdd(C95,D95)	n	-32768.0
+case	intadd_under	E96	ArithIntAdd(C96,D96)	e	#VALUE!
+case	longmul_ok	E97	ArithLongMul(C97,D97)	n	40000.0
+case	longmul_46340	E98	ArithLongMul(C98,D98)	n	2147395600.0
+case	longmul_46341	E99	ArithLongMul(C99,D99)	e	#VALUE!
+case	longadd_max	E100	ArithLongAdd(C100,D100)	n	2147483647.0
+case	longadd_overflow	E101	ArithLongAdd(C101,D101)	e	#VALUE!
+case	longadd_min	E102	ArithLongAdd(C102,D102)	n	-2147483648.0
+case	longadd_under	E103	ArithLongAdd(C103,D103)	e	#VALUE!
+case	longadd_assign_overflow	E104	ArithLongAdd(C104,D104)	e	#VALUE!
+case	bytesub_ok	E105	ArithByteSub(C105,D105)	n	1.0
+case	bytesub_under	E106	ArithByteSub(C106,D106)	e	#VALUE!
+case	bytesub_assign_256	E107	ArithByteSub(C107,D107)	e	#VALUE!
+case	varintmul_ok	E108	ArithVarIntMul(C108,D108)	s	Integer 20000
+case	varintmul_promote	E109	ArithVarIntMul(C109,D109)	s	Long 40000
+case	varlongadd_ok	E110	ArithVarLongAdd(C110,D110)	s	Long 3
+case	varlongadd_promote	E111	ArithVarLongAdd(C111,D111)	s	Double 2147483648
+case	rt_int_int_add	F112	ArithResultType(C112,D112,E112)	s	Integer
+case	rt_int_long_add	F113	ArithResultType(C113,D113,E113)	s	Long
+case	rt_byte_byte_add	F114	ArithResultType(C114,D114,E114)	s	Byte
+case	rt_byte_int_add	F115	ArithResultType(C115,D115,E115)	s	Integer
+case	rt_int_single_add	F116	ArithResultType(C116,D116,E116)	s	Single
+case	rt_long_single_add	F117	ArithResultType(C117,D117,E117)	s	Double
+case	rt_single_double_add	F118	ArithResultType(C118,D118,E118)	s	Double
+case	rt_cur_double_add	F119	ArithResultType(C119,D119,E119)	s	Currency
+case	rt_date_int_add	F120	ArithResultType(C120,D120,E120)	s	Date
+case	rt_date_date_add	F121	ArithResultType(C121,D121,E121)	s	Date
+case	rt_date_date_sub	F122	ArithResultType(C122,D122,E122)	s	Double
+case	rt_str_str_add	F123	ArithResultType(C123,D123,E123)	s	String
+case	rt_str_int_add	F124	ArithResultType(C124,D124,E124)	s	Double
+case	rt_bool_bool_add	F125	ArithResultType(C125,D125,E125)	s	Integer
+case	rt_bool_byte_add	F126	ArithResultType(C126,D126,E126)	s	Integer
+case	rt_empty_int_add	F127	ArithResultType(C127,D127,E127)	s	Integer
+case	rt_int_int_div	F128	ArithResultType(C128,D128,E128)	s	Double
+case	rt_single_single_div	F129	ArithResultType(C129,D129,E129)	s	Single
+case	rt_cur_cur_div	F130	ArithResultType(C130,D130,E130)	s	Double
+case	rt_double_double_idiv	F131	ArithResultType(C131,D131,E131)	s	Long
+case	rt_int_int_idiv	F132	ArithResultType(C132,D132,E132)	s	Integer
+case	rt_byte_byte_idiv	F133	ArithResultType(C133,D133,E133)	s	Byte
+case	rt_double_double_mod	F134	ArithResultType(C134,D134,E134)	s	Long
+case	rt_int_int_pow	F135	ArithResultType(C135,D135,E135)	s	Double
+case	rt_cur_int_mul	F136	ArithResultType(C136,D136,E136)	s	Currency
+case	rt_int_int_concat	F137	ArithResultType(C137,D137,E137)	s	String
+case	logic_and_nums	F138	ArithLogic(C138,D138,E138)	n	1.0
+case	logic_or_nums	F139	ArithLogic(C139,D139,E139)	n	7.0
+case	logic_xor_nums	F140	ArithLogic(C140,D140,E140)	n	4.0
+case	logic_eqv_nums	F141	ArithLogic(C141,D141,E141)	n	-7.0
+case	logic_imp_nums	F142	ArithLogic(C142,D142,E142)	n	-5.0
+case	logic_not_zero	F143	ArithLogic(C143,D143,E143)	n	-1.0
+case	logic_not_five	F144	ArithLogic(C144,D144,E144)	n	-6.0
+case	logic_not_true	F145	ArithLogic(C145,D145,E145)	b	FALSE
+case	logic_not_half	F146	ArithLogic(C146,D146,E146)	n	-3.0
+case	logic_and_bools	F147	ArithLogic(C147,D147,E147)	b	FALSE
+case	logic_and_bool_num	F148	ArithLogic(C148,D148,E148)	n	5.0
+case	logic_and_frac	F149	ArithLogic(C149,D149,E149)	n	2.0
+case	logic_and_text	F150	ArithLogic(C150,D150,E150)	e	#VALUE!
+case	logic_or_str_nums	F151	ArithLogic(C151,D151,E151)	n	5.0
+case	sumeq_double	F152	ArithSumEquals(C152,D152,E152)	b	FALSE
+case	sumeq_double_exact	F153	ArithSumEquals(C153,D153,E153)	b	TRUE
+case	sumeq_currency	F154	ArithCurSumEquals(C154,D154,E154)	b	TRUE
+case	prec_basic	F155	ArithPrecedence(C155,D155,E155)	s	13|10|0|102
+case	prec_neg	F156	ArithPrecedence(C156,D156,E156)	s	3|-17|-1|-22
+case	prec_div_zero	F157	ArithPrecedence(C157,D157,E157)	e	#VALUE!

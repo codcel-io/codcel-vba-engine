@@ -1,0 +1,37 @@
+[package]
+name = "codcel-vba-engine"
+# Same version as codcel-calculation-engine: generated projects pin both, and
+# this crate's `Value` must be that engine's `Value`.
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.89"
+authors = ["Codcel <support@codcel.io>"]
+description = "VBA runtime semantics (Variant arithmetic, coercion, comparison, VBA built-ins) for VBA functions Codcel converts to Rust."
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/codcel-io/codcel-vba-engine"
+homepage = "https://codcel.io"
+keywords = ["vba", "excel", "spreadsheet", "variant", "runtime"]
+categories = ["mathematics", "date-and-time", "text-processing"]
+include = [
+    "src/**/*.rs",
+    "clippy.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+codcel-calculation-engine = { git = "https://github.com/codcel-io/codcel-calculation-engine.git", branch = "pre-release-0.2.0" }
+chrono = "0.4.45"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

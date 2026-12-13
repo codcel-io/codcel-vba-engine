@@ -1,0 +1,256 @@
+# Excel's saved results for the range-reach VBA test workbook. Generated; don't edit.
+sheet	range-reach	35	24
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	offset_down
+cell	B2	s	RchOffset
+cell	C2	s	range U3
+cell	D2	n	1.0
+cell	E2	n	0.0
+cell	F2	s	$U$4 12 1
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	n	3.0
+cell	W2	n	4.0
+cell	X2	n	5.0
+cell	A3	s	offset_right
+cell	B3	s	RchOffset
+cell	C3	s	range U3
+cell	D3	n	0.0
+cell	E3	n	2.0
+cell	F3	s	$W$3 9 1
+cell	T3	n	6.0
+cell	U3	n	7.0
+cell	V3	n	8.0
+cell	W3	n	9.0
+cell	X3	n	10.0
+cell	A4	s	offset_up_left
+cell	B4	s	RchOffset
+cell	C4	s	range U3
+cell	D4	n	-1.0
+cell	E4	n	-1.0
+cell	F4	s	$T$2 1 1
+cell	T4	n	11.0
+cell	U4	n	12.0
+cell	V4	n	13.0
+cell	W4	n	14.0
+cell	X4	n	15.0
+cell	A5	s	offset_block
+cell	B5	s	RchOffset
+cell	C5	s	range U3:V4
+cell	D5	n	2.0
+cell	E5	n	1.0
+cell	F5	s	$V$5:$W$6 18 4
+cell	T5	n	16.0
+cell	U5	s	x
+cell	V5	n	18.0
+cell	W5	n	19.0
+cell	X5	n	20.0
+cell	A6	s	offset_zero
+cell	B6	s	RchOffset
+cell	C6	s	range U3:V4
+cell	D6	n	0.0
+cell	E6	n	0.0
+cell	F6	s	$U$3:$V$4 7 4
+cell	T6	n	21.0
+cell	U6	n	22.0
+cell	W6	n	24.0
+cell	X6	n	25.0
+cell	A7	s	offset_fraction
+cell	B7	s	RchOffset
+cell	C7	s	range U3
+cell	D7	n	1.5
+cell	E7	n	0.5
+cell	F7	s	$U$5 x 1
+cell	T7	n	26.0
+cell	U7	n	27.0
+cell	V7	n	28.0
+cell	W7	n	29.0
+cell	X7	n	30.0
+cell	A8	s	offset_text_number
+cell	B8	s	RchOffset
+cell	C8	s	range U3
+cell	D8	s	1
+cell	E8	s	1
+cell	F8	s	$V$4 13 1
+cell	T8	n	31.0
+cell	U8	n	32.0
+cell	V8	n	33.0
+cell	W8	n	34.0
+cell	X8	n	35.0
+cell	A9	s	offset_value
+cell	B9	s	RchOffsetValue
+cell	C9	s	range T2
+cell	D9	n	3.0
+cell	E9	n	1.0
+cell	F9	s	x
+cell	A10	s	offset_blank
+cell	B10	s	RchOffsetValue
+cell	C10	s	range T2
+cell	D10	n	4.0
+cell	E10	n	2.0
+cell	F10	n	0.0
+cell	A11	s	offset_named
+cell	B11	s	RchOffsetNamed
+cell	C11	s	range V4
+cell	D11	s	14 18 $V$4
+cell	A12	s	resize_grow
+cell	B12	s	RchResize
+cell	C12	s	range U3
+cell	D12	n	2.0
+cell	E12	n	3.0
+cell	F12	s	$U$3:$W$4 7 6
+cell	A13	s	resize_shrink
+cell	B13	s	RchResize
+cell	C13	s	range U3:W5
+cell	D13	n	1.0
+cell	E13	n	1.0
+cell	F13	s	$U$3 7 1
+cell	A14	s	resize_omitted
+cell	B14	s	RchResizeOmitted
+cell	C14	s	range U3:V4
+cell	D14	s	$U$3:$V$4 $U$3:$V$4
+cell	A15	s	address_abs
+cell	B15	s	RchAddress
+cell	C15	s	range U3:V4
+cell	D15	b	TRUE
+cell	E15	b	TRUE
+cell	F15	s	$U$3:$V$4
+cell	A16	s	address_rel
+cell	B16	s	RchAddress
+cell	C16	s	range U3:V4
+cell	D16	b	FALSE
+cell	E16	b	FALSE
+cell	F16	s	U3:V4
+cell	A17	s	address_row_abs
+cell	B17	s	RchAddress
+cell	C17	s	range U3
+cell	D17	b	TRUE
+cell	E17	b	FALSE
+cell	F17	s	U$3
+cell	A18	s	address_col_abs
+cell	B18	s	RchAddress
+cell	C18	s	range U3
+cell	D18	b	FALSE
+cell	E18	b	TRUE
+cell	F18	s	$U3
+cell	A19	s	address_r1c1
+cell	B19	s	RchAddressR1C1
+cell	C19	s	range U3:V4
+cell	D19	s	R3C21:R4C22 $U$3:$V$4
+cell	A20	s	row_column
+cell	B20	s	RchRowColumn
+cell	C20	s	range U3
+cell	D20	s	5,22 3
+cell	A21	s	cells_inside
+cell	B21	s	RchCells
+cell	C21	s	range U3:V4
+cell	D21	n	2.0
+cell	E21	n	2.0
+cell	F21	n	13.0
+cell	A22	s	cells_below
+cell	B22	s	RchCells
+cell	C22	s	range U3:V4
+cell	D22	n	3.0
+cell	E22	n	1.0
+cell	F22	s	x
+cell	A23	s	cells_right
+cell	B23	s	RchCells
+cell	C23	s	range U3:V4
+cell	D23	n	1.0
+cell	E23	n	4.0
+cell	F23	n	10.0
+cell	A24	s	cells_above
+cell	B24	s	RchCells
+cell	C24	s	range U3:V4
+cell	D24	n	0.0
+cell	E24	n	1.0
+cell	F24	n	2.0
+cell	A25	s	cells_left
+cell	B25	s	RchCells
+cell	C25	s	range U3:V4
+cell	D25	n	1.0
+cell	E25	n	-1.0
+cell	F25	n	0.0
+cell	A26	s	item_past_end
+cell	B26	s	RchItem
+cell	C26	s	range U3:V4
+cell	D26	n	5.0
+cell	E26	s	x
+cell	A27	s	item_zero
+cell	B27	s	RchItem
+cell	C27	s	range U3:V4
+cell	D27	n	0.0
+cell	E27	n	6.0
+cell	A28	s	sum_around
+cell	B28	s	RchSumAround
+cell	C28	s	range V4
+cell	D28	n	100.0
+cell	A29	s	sum_around_text
+cell	B29	s	RchSumAround
+cell	C29	s	range U4
+cell	D29	n	91.0
+cell	A30	s	neighbours
+cell	B30	s	RchNeighbours
+cell	C30	s	range T2:T4
+cell	D30	n	176.0
+cell	A31	s	err_offset_up
+cell	B31	s	RchErr
+cell	C31	s	range U3
+cell	D31	s	offset_up
+cell	E31	s	error 1004
+cell	A32	s	err_offset_left
+cell	B32	s	RchErr
+cell	C32	s	range U3
+cell	D32	s	offset_left
+cell	E32	s	error 1004
+cell	A33	s	err_cells_up
+cell	B33	s	RchErr
+cell	C33	s	range U3
+cell	D33	s	cells_up
+cell	E33	s	error 1004
+cell	A34	s	err_resize_zero
+cell	B34	s	RchErr
+cell	C34	s	range U3
+cell	D34	s	resize_zero
+cell	E34	s	error 1004
+cell	A35	s	err_offset_text
+cell	B35	s	RchErr
+cell	C35	s	range U3
+cell	D35	s	offset_text
+cell	E35	s	error 13
+case	offset_down	F2	RchOffset(U3,D2,E2)	s	$U$4 12 1
+case	offset_right	F3	RchOffset(U3,D3,E3)	s	$W$3 9 1
+case	offset_up_left	F4	RchOffset(U3,D4,E4)	s	$T$2 1 1
+case	offset_block	F5	RchOffset(U3:V4,D5,E5)	s	$V$5:$W$6 18 4
+case	offset_zero	F6	RchOffset(U3:V4,D6,E6)	s	$U$3:$V$4 7 4
+case	offset_fraction	F7	RchOffset(U3,D7,E7)	s	$U$5 x 1
+case	offset_text_number	F8	RchOffset(U3,D8,E8)	s	$V$4 13 1
+case	offset_value	F9	RchOffsetValue(T2,D9,E9)	s	x
+case	offset_blank	F10	RchOffsetValue(T2,D10,E10)	n	0.0
+case	offset_named	D11	RchOffsetNamed(V4)	s	14 18 $V$4
+case	resize_grow	F12	RchResize(U3,D12,E12)	s	$U$3:$W$4 7 6
+case	resize_shrink	F13	RchResize(U3:W5,D13,E13)	s	$U$3 7 1
+case	resize_omitted	D14	RchResizeOmitted(U3:V4)	s	$U$3:$V$4 $U$3:$V$4
+case	address_abs	F15	RchAddress(U3:V4,D15,E15)	s	$U$3:$V$4
+case	address_rel	F16	RchAddress(U3:V4,D16,E16)	s	U3:V4
+case	address_row_abs	F17	RchAddress(U3,D17,E17)	s	U$3
+case	address_col_abs	F18	RchAddress(U3,D18,E18)	s	$U3
+case	address_r1c1	D19	RchAddressR1C1(U3:V4)	s	R3C21:R4C22 $U$3:$V$4
+case	row_column	D20	RchRowColumn(U3)	s	5,22 3
+case	cells_inside	F21	RchCells(U3:V4,D21,E21)	n	13.0
+case	cells_below	F22	RchCells(U3:V4,D22,E22)	s	x
+case	cells_right	F23	RchCells(U3:V4,D23,E23)	n	10.0
+case	cells_above	F24	RchCells(U3:V4,D24,E24)	n	2.0
+case	cells_left	F25	RchCells(U3:V4,D25,E25)	n	0.0
+case	item_past_end	E26	RchItem(U3:V4,D26)	s	x
+case	item_zero	E27	RchItem(U3:V4,D27)	n	6.0
+case	sum_around	D28	RchSumAround(V4)	n	100.0
+case	sum_around_text	D29	RchSumAround(U4)	n	91.0
+case	neighbours	D30	RchNeighbours(T2:T4)	n	176.0
+case	err_offset_up	E31	RchErr(U3,D31)	s	error 1004
+case	err_offset_left	E32	RchErr(U3,D32)	s	error 1004
+case	err_cells_up	E33	RchErr(U3,D33)	s	error 1004
+case	err_resize_zero	E34	RchErr(U3,D34)	s	error 1004
+case	err_offset_text	E35	RchErr(U3,D35)	s	error 13

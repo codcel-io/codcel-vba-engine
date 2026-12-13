@@ -1,0 +1,509 @@
+# Excel's saved results for the worksheetfunction VBA test workbook. Generated; don't edit.
+sheet	worksheetfunction	79	30
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	sum_numbers
+cell	B2	s	WsfSum
+cell	C2	s	range T2:T6
+cell	D2	n	14.0
+cell	T2	n	3.0
+cell	U2	s	a
+cell	V2	n	1.0
+cell	W2	s	apple
+cell	X2	n	1.5
+cell	Z2	n	1.0
+cell	AD2	n	10.0
+cell	A3	s	sum_text
+cell	B3	s	WsfSum
+cell	C3	s	range U2:U6
+cell	D3	n	0.0
+cell	T3	n	1.0
+cell	U3	s	b
+cell	V3	e	#N/A
+cell	W3	s	banana
+cell	X3	n	2.0
+cell	Z3	s	2
+cell	AD3	n	20.0
+cell	A4	s	sum_with_error
+cell	B4	s	WsfSum
+cell	C4	s	range V2:V4
+cell	D4	e	#VALUE!
+cell	T4	n	4.0
+cell	U4	s	c
+cell	V4	n	3.0
+cell	W4	s	cherry
+cell	X4	n	3.0
+cell	Z4	b	TRUE
+cell	AD4	n	30.0
+cell	A5	s	sum_mixed
+cell	B5	s	WsfSum
+cell	C5	s	range Z2:Z4
+cell	D5	n	1.0
+cell	T5	n	1.0
+cell	U5	s	d
+cell	AD5	n	40.0
+cell	A6	s	sum_blanks
+cell	B6	s	WsfSum
+cell	C6	s	range AB2:AB3
+cell	D6	n	0.0
+cell	T6	n	5.0
+cell	U6	s	e
+cell	A7	s	appsum_numbers
+cell	B7	s	WsfAppSum
+cell	C7	s	range T2:T6
+cell	D7	n	14.0
+cell	A8	s	appsum_with_error
+cell	B8	s	WsfAppSum
+cell	C8	s	range V2:V4
+cell	D8	e	#N/A
+cell	A9	s	appsum_iserror_yes
+cell	B9	s	WsfAppSumIsError
+cell	C9	s	range V2:V4
+cell	D9	b	TRUE
+cell	A10	s	appsum_iserror_no
+cell	B10	s	WsfAppSumIsError
+cell	C10	s	range T2:T6
+cell	D10	b	FALSE
+cell	A11	s	sumvalues_nums
+cell	B11	s	WsfSumValues
+cell	C11	n	1.0
+cell	D11	n	2.0
+cell	E11	n	3.0
+cell	A12	s	sumvalues_textnum
+cell	B12	s	WsfSumValues
+cell	C12	s	2
+cell	D12	n	1.0
+cell	E12	n	3.0
+cell	A13	s	sumvalues_bool
+cell	B13	s	WsfSumValues
+cell	C13	b	TRUE
+cell	D13	n	1.0
+cell	E13	n	2.0
+cell	A14	s	sumvalues_text
+cell	B14	s	WsfSumValues
+cell	C14	s	x
+cell	D14	n	1.0
+cell	E14	e	#VALUE!
+cell	A15	s	sumvalues_empty
+cell	B15	s	WsfSumValues
+cell	D15	n	1.0
+cell	E15	n	1.0
+cell	A16	s	sumvalues_err
+cell	B16	s	WsfSumValues
+cell	C16	e	#N/A
+cell	D16	n	1.0
+cell	E16	e	#VALUE!
+cell	A17	s	sumrefs_textnum
+cell	B17	s	WsfSumRefs
+cell	C17	s	2
+cell	D17	n	1.0
+cell	E17	n	1.0
+cell	A18	s	sumrefs_bool
+cell	B18	s	WsfSumRefs
+cell	C18	b	TRUE
+cell	D18	n	1.0
+cell	E18	n	1.0
+cell	A19	s	sumrefs_err
+cell	B19	s	WsfSumRefs
+cell	C19	e	#N/A
+cell	D19	n	1.0
+cell	E19	e	#VALUE!
+cell	A20	s	sumarray_mixed
+cell	B20	s	WsfSumArray
+cell	C20	n	1.0
+cell	D20	s	2
+cell	E20	b	TRUE
+cell	F20	n	1.0
+cell	A21	s	sumarray_nums
+cell	B21	s	WsfSumArray
+cell	C21	n	1.0
+cell	D21	n	2.0
+cell	E21	n	3.0
+cell	F21	n	6.0
+cell	A22	s	max_numbers
+cell	B22	s	WsfMax
+cell	C22	s	range T2:T6
+cell	D22	n	5.0
+cell	A23	s	max_text
+cell	B23	s	WsfMax
+cell	C23	s	range U2:U6
+cell	D23	n	0.0
+cell	A24	s	max_with_error
+cell	B24	s	WsfMax
+cell	C24	s	range V2:V4
+cell	D24	e	#VALUE!
+cell	A25	s	max_blanks
+cell	B25	s	WsfMax
+cell	C25	s	range AB2:AB3
+cell	D25	n	0.0
+cell	A26	s	appmax_with_error
+cell	B26	s	WsfAppMax
+cell	C26	s	range V2:V4
+cell	D26	e	#N/A
+cell	A27	s	maxarray
+cell	B27	s	WsfMaxArray
+cell	C27	n	-1.0
+cell	D27	n	-5.0
+cell	E27	n	-3.0
+cell	F27	n	-1.0
+cell	A28	s	vlookup_exact
+cell	B28	s	WsfVLookup
+cell	C28	s	banana
+cell	D28	s	range W2:X4
+cell	E28	n	2.0
+cell	F28	b	TRUE
+cell	G28	n	2.0
+cell	A29	s	vlookup_case
+cell	B29	s	WsfVLookup
+cell	C29	s	BANANA
+cell	D29	s	range W2:X4
+cell	E29	n	2.0
+cell	F29	b	TRUE
+cell	G29	n	2.0
+cell	A30	s	vlookup_missing
+cell	B30	s	WsfVLookup
+cell	C30	s	kiwi
+cell	D30	s	range W2:X4
+cell	E30	n	2.0
+cell	F30	b	TRUE
+cell	G30	e	#VALUE!
+cell	A31	s	vlookup_approx
+cell	B31	s	WsfVLookup
+cell	C31	s	blueberry
+cell	D31	s	range W2:X4
+cell	E31	n	2.0
+cell	F31	b	FALSE
+cell	G31	n	2.0
+cell	A32	s	vlookup_col_too_big
+cell	B32	s	WsfVLookup
+cell	C32	s	apple
+cell	D32	s	range W2:X4
+cell	E32	n	3.0
+cell	F32	b	TRUE
+cell	G32	e	#VALUE!
+cell	A33	s	vlookup_wildcard
+cell	B33	s	WsfVLookup
+cell	C33	s	ch*
+cell	D33	s	range W2:X4
+cell	E33	n	2.0
+cell	F33	b	TRUE
+cell	G33	n	3.0
+cell	A34	s	appvlookup_exact
+cell	B34	s	WsfAppVLookup
+cell	C34	s	cherry
+cell	D34	s	range W2:X4
+cell	E34	n	2.0
+cell	F34	b	TRUE
+cell	G34	n	3.0
+cell	A35	s	appvlookup_missing
+cell	B35	s	WsfAppVLookup
+cell	C35	s	kiwi
+cell	D35	s	range W2:X4
+cell	E35	n	2.0
+cell	F35	b	TRUE
+cell	G35	e	#N/A
+cell	A36	s	appvlookup_col_too_big
+cell	B36	s	WsfAppVLookup
+cell	C36	s	apple
+cell	D36	s	range W2:X4
+cell	E36	n	3.0
+cell	F36	b	TRUE
+cell	G36	e	#REF!
+cell	A37	s	appvlookup_before_first
+cell	B37	s	WsfAppVLookup
+cell	C37	s	aardvark
+cell	D37	s	range W2:X4
+cell	E37	n	2.0
+cell	F37	b	FALSE
+cell	G37	e	#N/A
+cell	A38	s	vlookupor_found
+cell	B38	s	WsfVLookupOr
+cell	C38	s	apple
+cell	D38	s	range W2:X4
+cell	E38	s	none
+cell	F38	n	1.5
+cell	A39	s	vlookupor_missing
+cell	B39	s	WsfVLookupOr
+cell	C39	s	kiwi
+cell	D39	s	range W2:X4
+cell	E39	s	none
+cell	F39	s	none
+cell	A40	s	match_exact
+cell	B40	s	WsfMatch
+cell	C40	s	c
+cell	D40	s	range U2:U6
+cell	E40	n	0.0
+cell	F40	n	3.0
+cell	A41	s	match_missing
+cell	B41	s	WsfMatch
+cell	C41	s	z
+cell	D41	s	range U2:U6
+cell	E41	n	0.0
+cell	F41	e	#VALUE!
+cell	A42	s	match_number
+cell	B42	s	WsfMatch
+cell	C42	n	4.0
+cell	D42	s	range T2:T6
+cell	E42	n	0.0
+cell	F42	n	3.0
+cell	A43	s	match_textnum_vs_number
+cell	B43	s	WsfMatch
+cell	C43	s	4
+cell	D43	s	range T2:T6
+cell	E43	n	0.0
+cell	F43	e	#VALUE!
+cell	A44	s	match_approx
+cell	B44	s	WsfMatch
+cell	C44	n	25.0
+cell	D44	s	range AD2:AD5
+cell	E44	n	1.0
+cell	F44	n	2.0
+cell	A45	s	match_approx_below
+cell	B45	s	WsfMatch
+cell	C45	n	5.0
+cell	D45	s	range AD2:AD5
+cell	E45	n	1.0
+cell	F45	e	#VALUE!
+cell	A46	s	appmatch_exact
+cell	B46	s	WsfAppMatch
+cell	C46	s	c
+cell	D46	s	range U2:U6
+cell	E46	n	0.0
+cell	F46	n	3.0
+cell	A47	s	appmatch_missing
+cell	B47	s	WsfAppMatch
+cell	C47	s	z
+cell	D47	s	range U2:U6
+cell	E47	n	0.0
+cell	F47	e	#N/A
+cell	A48	s	appmatch_approx_below
+cell	B48	s	WsfAppMatch
+cell	C48	n	5.0
+cell	D48	s	range AD2:AD5
+cell	E48	n	1.0
+cell	F48	e	#N/A
+cell	A49	s	appmatchtype_found
+cell	B49	s	WsfAppMatchType
+cell	C49	s	b
+cell	D49	s	range U2:U6
+cell	E49	s	Double
+cell	A50	s	appmatchtype_missing
+cell	B50	s	WsfAppMatchType
+cell	C50	s	z
+cell	D50	s	range U2:U6
+cell	E50	s	Error
+cell	A51	s	matcharray_found
+cell	B51	s	WsfMatchArray
+cell	C51	s	b
+cell	D51	n	2.0
+cell	A52	s	matcharray_case
+cell	B52	s	WsfMatchArray
+cell	C52	s	C
+cell	D52	n	3.0
+cell	A53	s	matcharray_missing
+cell	B53	s	WsfMatchArray
+cell	C53	s	z
+cell	D53	e	#N/A
+cell	A54	s	index_cell
+cell	B54	s	WsfIndex
+cell	C54	s	range W2:X4
+cell	D54	n	2.0
+cell	E54	n	2.0
+cell	F54	n	2.0
+cell	A55	s	index_column_only
+cell	B55	s	WsfIndex
+cell	C55	s	range T2:T6
+cell	D55	n	3.0
+cell	E55	n	1.0
+cell	F55	n	4.0
+cell	A56	s	index_out_of_range
+cell	B56	s	WsfIndex
+cell	C56	s	range W2:X4
+cell	D56	n	4.0
+cell	E56	n	1.0
+cell	F56	e	#VALUE!
+cell	A57	s	index_error_cell
+cell	B57	s	WsfIndex
+cell	C57	s	range V2:V4
+cell	D57	n	2.0
+cell	E57	n	1.0
+cell	F57	e	#N/A
+cell	A58	s	appindex_out_of_range
+cell	B58	s	WsfAppIndex
+cell	C58	s	range W2:X4
+cell	D58	n	4.0
+cell	E58	n	1.0
+cell	F58	e	#REF!
+cell	A59	s	appindex_error_cell
+cell	B59	s	WsfAppIndex
+cell	C59	s	range V2:V4
+cell	D59	n	2.0
+cell	E59	n	1.0
+cell	F59	e	#N/A
+cell	A60	s	indexarray_1
+cell	B60	s	WsfIndexArray
+cell	C60	n	1.0
+cell	D60	n	10.0
+cell	A61	s	indexarray_3
+cell	B61	s	WsfIndexArray
+cell	C61	n	3.0
+cell	D61	n	30.0
+cell	A62	s	indexarray_0
+cell	B62	s	WsfIndexArray
+cell	C62	n	0.0
+cell	D62	n	10.0
+cell	A63	s	indexarray_4
+cell	B63	s	WsfIndexArray
+cell	C63	n	4.0
+cell	D63	e	#VALUE!
+cell	A64	s	average_numbers
+cell	B64	s	WsfAverage
+cell	C64	s	range T2:T6
+cell	D64	n	2.8
+cell	A65	s	average_blanks
+cell	B65	s	WsfAverage
+cell	C65	s	range AB2:AB3
+cell	D65	e	#VALUE!
+cell	A66	s	appaverage_blanks
+cell	B66	s	WsfAppAverage
+cell	C66	s	range AB2:AB3
+cell	D66	e	#DIV/0!
+cell	A67	s	counts_mixed
+cell	B67	s	WsfCounts
+cell	C67	s	range Z2:Z4
+cell	D67	s	1 3
+cell	A68	s	counts_with_error
+cell	B68	s	WsfCounts
+cell	C68	s	range V2:V4
+cell	D68	s	2 3
+cell	A69	s	counts_blanks
+cell	B69	s	WsfCounts
+cell	C69	s	range AB2:AB3
+cell	D69	s	0 0
+cell	A70	s	power_ok
+cell	B70	s	WsfPower
+cell	C70	n	2.0
+cell	D70	n	10.0
+cell	E70	n	1024.0
+cell	A71	s	power_neg_frac
+cell	B71	s	WsfPower
+cell	C71	n	-8.0
+cell	D71	n	0.5
+cell	E71	e	#VALUE!
+cell	A72	s	apppower_neg_frac
+cell	B72	s	WsfAppPower
+cell	C72	n	-8.0
+cell	D72	n	0.5
+cell	E72	e	#NUM!
+cell	A73	s	apppower_zero_neg
+cell	B73	s	WsfAppPower
+cell	C73	n	0.0
+cell	D73	n	-1.0
+cell	E73	e	#DIV/0!
+cell	A74	s	proper
+cell	B74	s	WsfProper
+cell	C74	s	hello wORLD o'neil
+cell	D74	s	Hello World O'Neil
+cell	A75	s	trim_inner
+cell	B75	s	WsfTrim
+cell	C75	s	  a   b  
+cell	D75	s	[a b]|[a   b]
+cell	A76	s	mod_neg_dividend
+cell	B76	s	WsfMod
+cell	C76	n	-7.0
+cell	D76	n	3.0
+cell	E76	e	#VALUE!
+cell	A77	s	mod_neg_divisor
+cell	B77	s	WsfMod
+cell	C77	n	7.0
+cell	D77	n	-3.0
+cell	E77	e	#VALUE!
+cell	A78	s	mod_frac
+cell	B78	s	WsfMod
+cell	C78	n	5.5
+cell	D78	n	2.0
+cell	E78	e	#VALUE!
+cell	A79	s	mod_zero
+cell	B79	s	WsfMod
+cell	C79	n	1.0
+cell	D79	n	0.0
+cell	E79	e	#VALUE!
+case	sum_numbers	D2	WsfSum(T2:T6)	n	14.0
+case	sum_text	D3	WsfSum(U2:U6)	n	0.0
+case	sum_with_error	D4	WsfSum(V2:V4)	e	#VALUE!
+case	sum_mixed	D5	WsfSum(Z2:Z4)	n	1.0
+case	sum_blanks	D6	WsfSum(AB2:AB3)	n	0.0
+case	appsum_numbers	D7	WsfAppSum(T2:T6)	n	14.0
+case	appsum_with_error	D8	WsfAppSum(V2:V4)	e	#N/A
+case	appsum_iserror_yes	D9	WsfAppSumIsError(V2:V4)	b	TRUE
+case	appsum_iserror_no	D10	WsfAppSumIsError(T2:T6)	b	FALSE
+case	sumvalues_nums	E11	WsfSumValues(C11,D11)	n	3.0
+case	sumvalues_textnum	E12	WsfSumValues(C12,D12)	n	3.0
+case	sumvalues_bool	E13	WsfSumValues(C13,D13)	n	2.0
+case	sumvalues_text	E14	WsfSumValues(C14,D14)	e	#VALUE!
+case	sumvalues_empty	E15	WsfSumValues(C15,D15)	n	1.0
+case	sumvalues_err	E16	WsfSumValues(C16,D16)	e	#VALUE!
+case	sumrefs_textnum	E17	WsfSumRefs(C17,D17)	n	1.0
+case	sumrefs_bool	E18	WsfSumRefs(C18,D18)	n	1.0
+case	sumrefs_err	E19	WsfSumRefs(C19,D19)	e	#VALUE!
+case	sumarray_mixed	F20	WsfSumArray(C20,D20,E20)	n	1.0
+case	sumarray_nums	F21	WsfSumArray(C21,D21,E21)	n	6.0
+case	max_numbers	D22	WsfMax(T2:T6)	n	5.0
+case	max_text	D23	WsfMax(U2:U6)	n	0.0
+case	max_with_error	D24	WsfMax(V2:V4)	e	#VALUE!
+case	max_blanks	D25	WsfMax(AB2:AB3)	n	0.0
+case	appmax_with_error	D26	WsfAppMax(V2:V4)	e	#N/A
+case	maxarray	F27	WsfMaxArray(C27,D27,E27)	n	-1.0
+case	vlookup_exact	G28	WsfVLookup(C28,W2:X4,E28,F28)	n	2.0
+case	vlookup_case	G29	WsfVLookup(C29,W2:X4,E29,F29)	n	2.0
+case	vlookup_missing	G30	WsfVLookup(C30,W2:X4,E30,F30)	e	#VALUE!
+case	vlookup_approx	G31	WsfVLookup(C31,W2:X4,E31,F31)	n	2.0
+case	vlookup_col_too_big	G32	WsfVLookup(C32,W2:X4,E32,F32)	e	#VALUE!
+case	vlookup_wildcard	G33	WsfVLookup(C33,W2:X4,E33,F33)	n	3.0
+case	appvlookup_exact	G34	WsfAppVLookup(C34,W2:X4,E34,F34)	n	3.0
+case	appvlookup_missing	G35	WsfAppVLookup(C35,W2:X4,E35,F35)	e	#N/A
+case	appvlookup_col_too_big	G36	WsfAppVLookup(C36,W2:X4,E36,F36)	e	#REF!
+case	appvlookup_before_first	G37	WsfAppVLookup(C37,W2:X4,E37,F37)	e	#N/A
+case	vlookupor_found	F38	WsfVLookupOr(C38,W2:X4,E38)	n	1.5
+case	vlookupor_missing	F39	WsfVLookupOr(C39,W2:X4,E39)	s	none
+case	match_exact	F40	WsfMatch(C40,U2:U6,E40)	n	3.0
+case	match_missing	F41	WsfMatch(C41,U2:U6,E41)	e	#VALUE!
+case	match_number	F42	WsfMatch(C42,T2:T6,E42)	n	3.0
+case	match_textnum_vs_number	F43	WsfMatch(C43,T2:T6,E43)	e	#VALUE!
+case	match_approx	F44	WsfMatch(C44,AD2:AD5,E44)	n	2.0
+case	match_approx_below	F45	WsfMatch(C45,AD2:AD5,E45)	e	#VALUE!
+case	appmatch_exact	F46	WsfAppMatch(C46,U2:U6,E46)	n	3.0
+case	appmatch_missing	F47	WsfAppMatch(C47,U2:U6,E47)	e	#N/A
+case	appmatch_approx_below	F48	WsfAppMatch(C48,AD2:AD5,E48)	e	#N/A
+case	appmatchtype_found	E49	WsfAppMatchType(C49,U2:U6)	s	Double
+case	appmatchtype_missing	E50	WsfAppMatchType(C50,U2:U6)	s	Error
+case	matcharray_found	D51	WsfMatchArray(C51)	n	2.0
+case	matcharray_case	D52	WsfMatchArray(C52)	n	3.0
+case	matcharray_missing	D53	WsfMatchArray(C53)	e	#N/A
+case	index_cell	F54	WsfIndex(W2:X4,D54,E54)	n	2.0
+case	index_column_only	F55	WsfIndex(T2:T6,D55,E55)	n	4.0
+case	index_out_of_range	F56	WsfIndex(W2:X4,D56,E56)	e	#VALUE!
+case	index_error_cell	F57	WsfIndex(V2:V4,D57,E57)	e	#N/A
+case	appindex_out_of_range	F58	WsfAppIndex(W2:X4,D58,E58)	e	#REF!
+case	appindex_error_cell	F59	WsfAppIndex(V2:V4,D59,E59)	e	#N/A
+case	indexarray_1	D60	WsfIndexArray(C60)	n	10.0
+case	indexarray_3	D61	WsfIndexArray(C61)	n	30.0
+case	indexarray_0	D62	WsfIndexArray(C62)	n	10.0
+case	indexarray_4	D63	WsfIndexArray(C63)	e	#VALUE!
+case	average_numbers	D64	WsfAverage(T2:T6)	n	2.8
+case	average_blanks	D65	WsfAverage(AB2:AB3)	e	#VALUE!
+case	appaverage_blanks	D66	WsfAppAverage(AB2:AB3)	e	#DIV/0!
+case	counts_mixed	D67	WsfCounts(Z2:Z4)	s	1 3
+case	counts_with_error	D68	WsfCounts(V2:V4)	s	2 3
+case	counts_blanks	D69	WsfCounts(AB2:AB3)	s	0 0
+case	power_ok	E70	WsfPower(C70,D70)	n	1024.0
+case	power_neg_frac	E71	WsfPower(C71,D71)	e	#VALUE!
+case	apppower_neg_frac	E72	WsfAppPower(C72,D72)	e	#NUM!
+case	apppower_zero_neg	E73	WsfAppPower(C73,D73)	e	#DIV/0!
+case	proper	D74	WsfProper(C74)	s	Hello World O'Neil
+case	trim_inner	D75	WsfTrim(C75)	s	[a b]|[a   b]
+case	mod_neg_dividend	E76	WsfMod(C76,D76)	e	#VALUE!
+case	mod_neg_divisor	E77	WsfMod(C77,D77)	e	#VALUE!
+case	mod_frac	E78	WsfMod(C78,D78)	e	#VALUE!
+case	mod_zero	E79	WsfMod(C79,D79)	e	#VALUE!

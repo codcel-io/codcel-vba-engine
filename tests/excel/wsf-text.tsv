@@ -1,0 +1,218 @@
+# Excel's saved results for the wsf-text VBA test workbook. Generated; don't edit.
+sheet	wsf-text	30	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	asc
+cell	B2	s	Wf_Asc
+cell	C2	s	abc
+cell	D2	s	abc
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	bahttext
+cell	B3	s	Wf_BahtText
+cell	C3	n	1234.0
+cell	D3	s	หนึ่งพันสองร้อยสามสิบสี่บาทถ้วน
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	bahttext_edge
+cell	B4	s	Wf_BahtText
+cell	C4	n	0.0
+cell	D4	s	ศูนย์บาทถ้วน
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	bahttext_text
+cell	B5	s	Wf_BahtText
+cell	C5	s	x
+cell	D5	e	#VALUE!
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	clean
+cell	B6	s	Wf_Clean
+cell	C6	s	ab
+cell	D6	s	ab
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	dbcs
+cell	B7	s	Wf_Dbcs
+cell	C7	s	abc
+cell	D7	s	abc
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	find
+cell	B8	s	Wf_Find
+cell	C8	s	b
+cell	D8	s	abcb
+cell	E8	n	2.0
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	fixed
+cell	B9	s	Wf_Fixed
+cell	C9	n	1234.567
+cell	D9	n	1.0
+cell	E9	s	1,234.6
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	fixed_edge
+cell	B10	s	Wf_Fixed
+cell	C10	n	0.0
+cell	D10	n	0.0
+cell	E10	s	0
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	fixed_text
+cell	B11	s	Wf_Fixed
+cell	C11	s	x
+cell	D11	n	1.0
+cell	E11	e	#VALUE!
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	numbervalue
+cell	B12	s	Wf_NumberValue
+cell	C12	s	1,234.5
+cell	D12	s	.
+cell	E12	s	,
+cell	F12	n	1234.5
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	replace
+cell	B13	s	Wf_Replace
+cell	C13	s	abcdef
+cell	D13	n	2.0
+cell	E13	n	3.0
+cell	F13	s	X
+cell	G13	s	aXef
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	A14	s	replace_edge
+cell	B14	s	Wf_Replace
+cell	C14	s	abcdef
+cell	D14	n	0.0
+cell	E14	n	0.0
+cell	F14	s	X
+cell	G14	e	#VALUE!
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	A15	s	replace_text
+cell	B15	s	Wf_Replace
+cell	C15	s	abcdef
+cell	D15	s	x
+cell	E15	n	3.0
+cell	F15	s	X
+cell	G15	e	#VALUE!
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+cell	A16	s	rept
+cell	B16	s	Wf_Rept
+cell	C16	s	ab
+cell	D16	n	3.0
+cell	E16	s	ababab
+cell	A17	s	rept_edge
+cell	B17	s	Wf_Rept
+cell	C17	s	ab
+cell	D17	n	0.0
+cell	E17	s	
+cell	A18	s	rept_text
+cell	B18	s	Wf_Rept
+cell	C18	s	ab
+cell	D18	s	x
+cell	E18	e	#VALUE!
+cell	A19	s	search
+cell	B19	s	Wf_Search
+cell	C19	s	B
+cell	D19	s	abcb
+cell	E19	n	2.0
+cell	A20	s	substitute
+cell	B20	s	Wf_Substitute
+cell	C20	s	a-b-c
+cell	D20	s	-
+cell	E20	s	+
+cell	F20	s	a+b+c
+cell	A21	s	text
+cell	B21	s	Wf_Text
+cell	C21	n	1234.567
+cell	D21	s	#,##0.00
+cell	E21	s	1,234.57
+cell	A22	s	text_edge
+cell	B22	s	Wf_Text
+cell	C22	n	0.0
+cell	D22	s	#,##0.00
+cell	E22	s	0.00
+cell	A23	s	text_text
+cell	B23	s	Wf_Text
+cell	C23	s	x
+cell	D23	s	#,##0.00
+cell	E23	s	x
+cell	A24	s	unichar
+cell	B24	s	Wf_Unichar
+cell	C24	n	9731.0
+cell	D24	s	☃
+cell	A25	s	unichar_edge
+cell	B25	s	Wf_Unichar
+cell	C25	n	0.0
+cell	D25	e	#VALUE!
+cell	A26	s	unichar_text
+cell	B26	s	Wf_Unichar
+cell	C26	s	x
+cell	D26	e	#VALUE!
+cell	A27	s	unicode
+cell	B27	s	Wf_Unicode
+cell	C27	s	A
+cell	D27	n	65.0
+cell	A28	s	usdollar
+cell	B28	s	Wf_USDollar
+cell	C28	n	1234.567
+cell	D28	n	2.0
+cell	E28	s	£1,234.57
+cell	A29	s	usdollar_edge
+cell	B29	s	Wf_USDollar
+cell	C29	n	0.0
+cell	D29	n	0.0
+cell	E29	s	£0
+cell	A30	s	usdollar_text
+cell	B30	s	Wf_USDollar
+cell	C30	s	x
+cell	D30	n	2.0
+cell	E30	e	#VALUE!
+case	asc	D2	Wf_Asc(C2)	s	abc
+case	bahttext	D3	Wf_BahtText(C3)	s	หนึ่งพันสองร้อยสามสิบสี่บาทถ้วน
+case	bahttext_edge	D4	Wf_BahtText(C4)	s	ศูนย์บาทถ้วน
+case	bahttext_text	D5	Wf_BahtText(C5)	e	#VALUE!
+case	clean	D6	Wf_Clean(C6)	s	ab
+case	dbcs	D7	Wf_Dbcs(C7)	s	abc
+case	find	E8	Wf_Find(C8,D8)	n	2.0
+case	fixed	E9	Wf_Fixed(C9,D9)	s	1,234.6
+case	fixed_edge	E10	Wf_Fixed(C10,D10)	s	0
+case	fixed_text	E11	Wf_Fixed(C11,D11)	e	#VALUE!
+case	numbervalue	F12	Wf_NumberValue(C12,D12,E12)	n	1234.5
+case	replace	G13	Wf_Replace(C13,D13,E13,F13)	s	aXef
+case	replace_edge	G14	Wf_Replace(C14,D14,E14,F14)	e	#VALUE!
+case	replace_text	G15	Wf_Replace(C15,D15,E15,F15)	e	#VALUE!
+case	rept	E16	Wf_Rept(C16,D16)	s	ababab
+case	rept_edge	E17	Wf_Rept(C17,D17)	s	
+case	rept_text	E18	Wf_Rept(C18,D18)	e	#VALUE!
+case	search	E19	Wf_Search(C19,D19)	n	2.0
+case	substitute	F20	Wf_Substitute(C20,D20,E20)	s	a+b+c
+case	text	E21	Wf_Text(C21,D21)	s	1,234.57
+case	text_edge	E22	Wf_Text(C22,D22)	s	0.00
+case	text_text	E23	Wf_Text(C23,D23)	s	x
+case	unichar	D24	Wf_Unichar(C24)	s	☃
+case	unichar_edge	D25	Wf_Unichar(C25)	e	#VALUE!
+case	unichar_text	D26	Wf_Unichar(C26)	e	#VALUE!
+case	unicode	D27	Wf_Unicode(C27)	n	65.0
+case	usdollar	E28	Wf_USDollar(C28,D28)	s	£1,234.57
+case	usdollar_edge	E29	Wf_USDollar(C29,D29)	s	£0
+case	usdollar_text	E30	Wf_USDollar(C30,D30)	e	#VALUE!

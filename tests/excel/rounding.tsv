@@ -1,0 +1,432 @@
+# Excel's saved results for the rounding VBA test workbook. Generated; don't edit.
+sheet	rounding	82	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	round_0_5
+cell	B2	s	RoundVba
+cell	C2	n	0.5
+cell	D2	n	0.0
+cell	A3	s	round_1_5
+cell	B3	s	RoundVba
+cell	C3	n	1.5
+cell	D3	n	2.0
+cell	A4	s	round_2_5
+cell	B4	s	RoundVba
+cell	C4	n	2.5
+cell	D4	n	2.0
+cell	A5	s	round_3_5
+cell	B5	s	RoundVba
+cell	C5	n	3.5
+cell	D5	n	4.0
+cell	A6	s	round_neg_0_5
+cell	B6	s	RoundVba
+cell	C6	n	-0.5
+cell	D6	n	0.0
+cell	A7	s	round_neg_1_5
+cell	B7	s	RoundVba
+cell	C7	n	-1.5
+cell	D7	n	-2.0
+cell	A8	s	round_neg_2_5
+cell	B8	s	RoundVba
+cell	C8	n	-2.5
+cell	D8	n	-2.0
+cell	A9	s	round_2_4999
+cell	B9	s	RoundVba
+cell	C9	n	2.4999999
+cell	D9	n	2.0
+cell	A10	s	round_big
+cell	B10	s	RoundVba
+cell	C10	n	12345678.5
+cell	D10	n	12345678.0
+cell	A11	s	round_text
+cell	B11	s	RoundVba
+cell	C11	s	2.5
+cell	D11	n	2.0
+cell	A12	s	round_text_bad
+cell	B12	s	RoundVba
+cell	C12	s	x
+cell	D12	e	#VALUE!
+cell	A13	s	round_empty
+cell	B13	s	RoundVba
+cell	D13	n	0.0
+cell	A14	s	round_true
+cell	B14	s	RoundVba
+cell	C14	b	TRUE
+cell	D14	n	-1.0
+cell	A15	s	round_na
+cell	B15	s	RoundVba
+cell	C15	e	#N/A
+cell	D15	e	#VALUE!
+cell	A16	s	round_d2_0_125
+cell	B16	s	RoundVba
+cell	C16	n	0.125
+cell	D16	n	2.0
+cell	E16	n	0.12
+cell	A17	s	round_d2_0_135
+cell	B17	s	RoundVba
+cell	C17	n	0.135
+cell	D17	n	2.0
+cell	E17	n	0.14
+cell	A18	s	round_d2_2_675
+cell	B18	s	RoundVba
+cell	C18	n	2.675
+cell	D18	n	2.0
+cell	E18	n	2.68
+cell	A19	s	round_d2_1_005
+cell	B19	s	RoundVba
+cell	C19	n	1.005
+cell	D19	n	2.0
+cell	E19	n	1.0
+cell	A20	s	round_d1_0_25
+cell	B20	s	RoundVba
+cell	C20	n	0.25
+cell	D20	n	1.0
+cell	E20	n	0.2
+cell	A21	s	round_d1_0_35
+cell	B21	s	RoundVba
+cell	C21	n	0.35
+cell	D21	n	1.0
+cell	E21	n	0.4
+cell	A22	s	round_d1_neg_0_25
+cell	B22	s	RoundVba
+cell	C22	n	-0.25
+cell	D22	n	1.0
+cell	E22	n	-0.2
+cell	A23	s	round_d0
+cell	B23	s	RoundVba
+cell	C23	n	2.5
+cell	D23	n	0.0
+cell	E23	n	2.0
+cell	A24	s	round_dneg
+cell	B24	s	RoundVba
+cell	C24	n	1234.0
+cell	D24	n	-1.0
+cell	E24	e	#VALUE!
+cell	A25	s	round_d_frac
+cell	B25	s	RoundVba
+cell	C25	n	1.2345
+cell	D25	n	2.5
+cell	E25	n	1.23
+cell	A26	s	round_d15
+cell	B26	s	RoundVba
+cell	C26	n	0.1
+cell	D26	n	15.0
+cell	E26	n	0.1
+cell	A27	s	round_d22
+cell	B27	s	RoundVba
+cell	C27	n	0.1
+cell	D27	n	22.0
+cell	E27	n	0.1
+cell	A28	s	round_d23
+cell	B28	s	RoundVba
+cell	C28	n	0.1
+cell	D28	n	23.0
+cell	E28	e	#VALUE!
+cell	A29	s	round_d_empty
+cell	B29	s	RoundVba
+cell	C29	n	2.5
+cell	E29	n	2.0
+cell	A30	s	roundtype_num
+cell	B30	s	RoundVbaType
+cell	C30	n	2.5
+cell	D30	s	Double
+cell	A31	s	roundtype_text
+cell	B31	s	RoundVbaType
+cell	C31	s	2.5
+cell	D31	s	Double
+cell	A32	s	roundtype_bool
+cell	B32	s	RoundVbaType
+cell	C32	b	TRUE
+cell	D32	s	Integer
+cell	A33	s	roundtype_empty
+cell	B33	s	RoundVbaType
+cell	D33	s	Integer
+cell	A34	s	roundcur_half_even
+cell	B34	s	RoundVbaCurrency
+cell	C34	n	2.5
+cell	D34	n	0.0
+cell	E34	n	2.0
+cell	A35	s	roundcur_d2
+cell	B35	s	RoundVbaCurrency
+cell	C35	n	0.125
+cell	D35	n	2.0
+cell	E35	n	0.12
+cell	A36	s	roundcur_d2_odd
+cell	B36	s	RoundVbaCurrency
+cell	C36	n	0.135
+cell	D36	n	2.0
+cell	E36	n	0.14
+cell	A37	s	ws_0_5
+cell	B37	s	RoundWs
+cell	C37	n	0.5
+cell	D37	n	0.0
+cell	E37	n	1.0
+cell	A38	s	ws_2_5
+cell	B38	s	RoundWs
+cell	C38	n	2.5
+cell	D38	n	0.0
+cell	E38	n	3.0
+cell	A39	s	ws_neg_2_5
+cell	B39	s	RoundWs
+cell	C39	n	-2.5
+cell	D39	n	0.0
+cell	E39	n	-3.0
+cell	A40	s	ws_d2_0_125
+cell	B40	s	RoundWs
+cell	C40	n	0.125
+cell	D40	n	2.0
+cell	E40	n	0.13
+cell	A41	s	ws_d2_2_675
+cell	B41	s	RoundWs
+cell	C41	n	2.675
+cell	D41	n	2.0
+cell	E41	n	2.68
+cell	A42	s	ws_d2_1_005
+cell	B42	s	RoundWs
+cell	C42	n	1.005
+cell	D42	n	2.0
+cell	E42	n	1.01
+cell	A43	s	ws_dneg
+cell	B43	s	RoundWs
+cell	C43	n	1250.0
+cell	D43	n	-2.0
+cell	E43	n	1300.0
+cell	A44	s	ws_text
+cell	B44	s	RoundWs
+cell	C44	s	2.5
+cell	D44	n	0.0
+cell	E44	n	3.0
+cell	A45	s	ws_empty
+cell	B45	s	RoundWs
+cell	D45	n	0.0
+cell	E45	n	0.0
+cell	A46	s	ws_err
+cell	B46	s	RoundWs
+cell	C46	e	#N/A
+cell	D46	n	0.0
+cell	E46	e	#VALUE!
+cell	A47	s	cint_0_5
+cell	B47	s	RoundCInt
+cell	C47	n	0.5
+cell	D47	n	0.0
+cell	A48	s	cint_1_5
+cell	B48	s	RoundCInt
+cell	C48	n	1.5
+cell	D48	n	2.0
+cell	A49	s	cint_2_5
+cell	B49	s	RoundCInt
+cell	C49	n	2.5
+cell	D49	n	2.0
+cell	A50	s	cint_neg_2_5
+cell	B50	s	RoundCInt
+cell	C50	n	-2.5
+cell	D50	n	-2.0
+cell	A51	s	cint_neg_3_5
+cell	B51	s	RoundCInt
+cell	C51	n	-3.5
+cell	D51	n	-4.0
+cell	A52	s	cint_2_5000001
+cell	B52	s	RoundCInt
+cell	C52	n	2.5000001
+cell	D52	n	3.0
+cell	A53	s	clng_2_5
+cell	B53	s	RoundCLng
+cell	C53	n	2.5
+cell	D53	n	2.0
+cell	A54	s	clng_neg_0_5
+cell	B54	s	RoundCLng
+cell	C54	n	-0.5
+cell	D54	n	0.0
+cell	A55	s	clng_big_half
+cell	B55	s	RoundCLng
+cell	C55	n	1000000.5
+cell	D55	n	1000000.0
+cell	A56	s	assignint_0_5
+cell	B56	s	RoundAssignInt
+cell	C56	n	0.5
+cell	D56	n	0.0
+cell	A57	s	assignint_1_5
+cell	B57	s	RoundAssignInt
+cell	C57	n	1.5
+cell	D57	n	2.0
+cell	A58	s	assignint_neg_1_5
+cell	B58	s	RoundAssignInt
+cell	C58	n	-1.5
+cell	D58	n	-2.0
+cell	A59	s	assignint_text
+cell	B59	s	RoundAssignInt
+cell	C59	s	4.5
+cell	D59	n	4.0
+cell	A60	s	assignlong_2_5
+cell	B60	s	RoundAssignLong
+cell	C60	n	2.5
+cell	D60	n	2.0
+cell	A61	s	assignlong_neg_2_5
+cell	B61	s	RoundAssignLong
+cell	C61	n	-2.5
+cell	D61	n	-2.0
+cell	A62	s	assigncur_half_even
+cell	B62	s	RoundAssignCurrency
+cell	C62	n	1.00005
+cell	D62	n	1.0001
+cell	A63	s	assigncur_half_odd
+cell	B63	s	RoundAssignCurrency
+cell	C63	n	1.00015
+cell	D63	n	1.0002
+cell	A64	s	assigncur_neg
+cell	B64	s	RoundAssignCurrency
+cell	C64	n	-1.00005
+cell	D64	n	-1.0001
+cell	A65	s	int_pos
+cell	B65	s	RoundInt
+cell	C65	n	2.7
+cell	D65	n	2.0
+cell	A66	s	int_neg
+cell	B66	s	RoundInt
+cell	C66	n	-2.5
+cell	D66	n	-3.0
+cell	A67	s	int_neg_small
+cell	B67	s	RoundInt
+cell	C67	n	-0.1
+cell	D67	n	-1.0
+cell	A68	s	int_text
+cell	B68	s	RoundInt
+cell	C68	s	-2.5
+cell	D68	n	-3.0
+cell	A69	s	int_empty
+cell	B69	s	RoundInt
+cell	D69	n	0.0
+cell	A70	s	int_true
+cell	B70	s	RoundInt
+cell	C70	b	TRUE
+cell	D70	n	-1.0
+cell	A71	s	fix_pos
+cell	B71	s	RoundFix
+cell	C71	n	2.7
+cell	D71	n	2.0
+cell	A72	s	fix_neg
+cell	B72	s	RoundFix
+cell	C72	n	-2.5
+cell	D72	n	-2.0
+cell	A73	s	fix_neg_small
+cell	B73	s	RoundFix
+cell	C73	n	-0.1
+cell	D73	n	0.0
+cell	A74	s	intfix_neg
+cell	B74	s	RoundIntFix
+cell	C74	n	-7.9
+cell	D74	s	-8 -7
+cell	A75	s	intfix_big
+cell	B75	s	RoundIntFix
+cell	C75	n	-1e20
+cell	D75	s	-1E+20 -1E+20
+cell	A76	s	fmt_0_5
+cell	B76	s	RoundFormat0
+cell	C76	n	0.5
+cell	D76	s	1
+cell	A77	s	fmt_1_5
+cell	B77	s	RoundFormat0
+cell	C77	n	1.5
+cell	D77	s	2
+cell	A78	s	fmt_2_5
+cell	B78	s	RoundFormat0
+cell	C78	n	2.5
+cell	D78	s	3
+cell	A79	s	fmt_neg_2_5
+cell	B79	s	RoundFormat0
+cell	C79	n	-2.5
+cell	D79	s	-3
+cell	A80	s	fmt_neg_0_4
+cell	B80	s	RoundFormat0
+cell	C80	n	-0.4
+cell	D80	s	0
+cell	A81	s	sumhalves_4
+cell	B81	s	RoundSumHalves
+cell	C81	n	4.0
+cell	D81	n	8.0
+cell	A82	s	sumhalves_10
+cell	B82	s	RoundSumHalves
+cell	C82	n	10.0
+cell	D82	n	50.0
+case	round_0_5	D2	RoundVba(C2)	n	0.0
+case	round_1_5	D3	RoundVba(C3)	n	2.0
+case	round_2_5	D4	RoundVba(C4)	n	2.0
+case	round_3_5	D5	RoundVba(C5)	n	4.0
+case	round_neg_0_5	D6	RoundVba(C6)	n	0.0
+case	round_neg_1_5	D7	RoundVba(C7)	n	-2.0
+case	round_neg_2_5	D8	RoundVba(C8)	n	-2.0
+case	round_2_4999	D9	RoundVba(C9)	n	2.0
+case	round_big	D10	RoundVba(C10)	n	12345678.0
+case	round_text	D11	RoundVba(C11)	n	2.0
+case	round_text_bad	D12	RoundVba(C12)	e	#VALUE!
+case	round_empty	D13	RoundVba(C13)	n	0.0
+case	round_true	D14	RoundVba(C14)	n	-1.0
+case	round_na	D15	RoundVba(C15)	e	#VALUE!
+case	round_d2_0_125	E16	RoundVba(C16,D16)	n	0.12
+case	round_d2_0_135	E17	RoundVba(C17,D17)	n	0.14
+case	round_d2_2_675	E18	RoundVba(C18,D18)	n	2.68
+case	round_d2_1_005	E19	RoundVba(C19,D19)	n	1.0
+case	round_d1_0_25	E20	RoundVba(C20,D20)	n	0.2
+case	round_d1_0_35	E21	RoundVba(C21,D21)	n	0.4
+case	round_d1_neg_0_25	E22	RoundVba(C22,D22)	n	-0.2
+case	round_d0	E23	RoundVba(C23,D23)	n	2.0
+case	round_dneg	E24	RoundVba(C24,D24)	e	#VALUE!
+case	round_d_frac	E25	RoundVba(C25,D25)	n	1.23
+case	round_d15	E26	RoundVba(C26,D26)	n	0.1
+case	round_d22	E27	RoundVba(C27,D27)	n	0.1
+case	round_d23	E28	RoundVba(C28,D28)	e	#VALUE!
+case	round_d_empty	E29	RoundVba(C29,D29)	n	2.0
+case	roundtype_num	D30	RoundVbaType(C30)	s	Double
+case	roundtype_text	D31	RoundVbaType(C31)	s	Double
+case	roundtype_bool	D32	RoundVbaType(C32)	s	Integer
+case	roundtype_empty	D33	RoundVbaType(C33)	s	Integer
+case	roundcur_half_even	E34	RoundVbaCurrency(C34,D34)	n	2.0
+case	roundcur_d2	E35	RoundVbaCurrency(C35,D35)	n	0.12
+case	roundcur_d2_odd	E36	RoundVbaCurrency(C36,D36)	n	0.14
+case	ws_0_5	E37	RoundWs(C37,D37)	n	1.0
+case	ws_2_5	E38	RoundWs(C38,D38)	n	3.0
+case	ws_neg_2_5	E39	RoundWs(C39,D39)	n	-3.0
+case	ws_d2_0_125	E40	RoundWs(C40,D40)	n	0.13
+case	ws_d2_2_675	E41	RoundWs(C41,D41)	n	2.68
+case	ws_d2_1_005	E42	RoundWs(C42,D42)	n	1.01
+case	ws_dneg	E43	RoundWs(C43,D43)	n	1300.0
+case	ws_text	E44	RoundWs(C44,D44)	n	3.0
+case	ws_empty	E45	RoundWs(C45,D45)	n	0.0
+case	ws_err	E46	RoundWs(C46,D46)	e	#VALUE!
+case	cint_0_5	D47	RoundCInt(C47)	n	0.0
+case	cint_1_5	D48	RoundCInt(C48)	n	2.0
+case	cint_2_5	D49	RoundCInt(C49)	n	2.0
+case	cint_neg_2_5	D50	RoundCInt(C50)	n	-2.0
+case	cint_neg_3_5	D51	RoundCInt(C51)	n	-4.0
+case	cint_2_5000001	D52	RoundCInt(C52)	n	3.0
+case	clng_2_5	D53	RoundCLng(C53)	n	2.0
+case	clng_neg_0_5	D54	RoundCLng(C54)	n	0.0
+case	clng_big_half	D55	RoundCLng(C55)	n	1000000.0
+case	assignint_0_5	D56	RoundAssignInt(C56)	n	0.0
+case	assignint_1_5	D57	RoundAssignInt(C57)	n	2.0
+case	assignint_neg_1_5	D58	RoundAssignInt(C58)	n	-2.0
+case	assignint_text	D59	RoundAssignInt(C59)	n	4.0
+case	assignlong_2_5	D60	RoundAssignLong(C60)	n	2.0
+case	assignlong_neg_2_5	D61	RoundAssignLong(C61)	n	-2.0
+case	assigncur_half_even	D62	RoundAssignCurrency(C62)	n	1.0001
+case	assigncur_half_odd	D63	RoundAssignCurrency(C63)	n	1.0002
+case	assigncur_neg	D64	RoundAssignCurrency(C64)	n	-1.0001
+case	int_pos	D65	RoundInt(C65)	n	2.0
+case	int_neg	D66	RoundInt(C66)	n	-3.0
+case	int_neg_small	D67	RoundInt(C67)	n	-1.0
+case	int_text	D68	RoundInt(C68)	n	-3.0
+case	int_empty	D69	RoundInt(C69)	n	0.0
+case	int_true	D70	RoundInt(C70)	n	-1.0
+case	fix_pos	D71	RoundFix(C71)	n	2.0
+case	fix_neg	D72	RoundFix(C72)	n	-2.0
+case	fix_neg_small	D73	RoundFix(C73)	n	0.0
+case	intfix_neg	D74	RoundIntFix(C74)	s	-8 -7
+case	intfix_big	D75	RoundIntFix(C75)	s	-1E+20 -1E+20
+case	fmt_0_5	D76	RoundFormat0(C76)	s	1
+case	fmt_1_5	D77	RoundFormat0(C77)	s	2
+case	fmt_2_5	D78	RoundFormat0(C78)	s	3
+case	fmt_neg_2_5	D79	RoundFormat0(C79)	s	-3
+case	fmt_neg_0_4	D80	RoundFormat0(C80)	s	0
+case	sumhalves_4	D81	RoundSumHalves(C81)	n	8.0
+case	sumhalves_10	D82	RoundSumHalves(C82)	n	50.0

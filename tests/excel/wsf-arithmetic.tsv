@@ -1,0 +1,1012 @@
+# Excel's saved results for the wsf-arithmetic VBA test workbook. Generated; don't edit.
+sheet	wsf-arithmetic	183	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	acos
+cell	B2	s	Wf_Acos
+cell	C2	n	0.5
+cell	D2	n	1.0471975511965976
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	s	a
+cell	W2	n	1.0
+cell	A3	s	acos_edge
+cell	B3	s	Wf_Acos
+cell	C3	n	0.0
+cell	D3	n	1.5707963267948966
+cell	T3	n	2.0
+cell	U3	n	4.0
+cell	V3	s	b
+cell	W3	s	x
+cell	A4	s	acos_text
+cell	B4	s	Wf_Acos
+cell	C4	s	x
+cell	D4	e	#VALUE!
+cell	T4	n	3.0
+cell	U4	n	6.0
+cell	V4	s	c
+cell	W4	b	TRUE
+cell	A5	s	acosh
+cell	B5	s	Wf_Acosh
+cell	C5	n	2.0
+cell	D5	n	1.3169578969248166
+cell	T5	n	4.0
+cell	U5	n	8.0
+cell	V5	s	d
+cell	A6	s	acosh_edge
+cell	B6	s	Wf_Acosh
+cell	C6	n	0.0
+cell	D6	e	#NUM!
+cell	T6	n	5.0
+cell	U6	n	10.0
+cell	V6	s	e
+cell	W6	n	3.0
+cell	A7	s	acosh_text
+cell	B7	s	Wf_Acosh
+cell	C7	s	x
+cell	D7	e	#VALUE!
+cell	T7	n	-1000.0
+cell	U7	d	45292.0
+cell	A8	s	acot
+cell	B8	s	Wf_Acot
+cell	C8	s	range T2:T6
+cell	D8	n	0.7853981633974483
+cell	T8	n	300.0
+cell	U8	d	45352.0
+cell	A9	s	acot_edge
+cell	B9	s	Wf_Acot
+cell	C9	s	range W2:W6
+cell	D9	n	0.7853981633974483
+cell	T9	n	400.0
+cell	U9	d	45595.0
+cell	A10	s	acoth
+cell	B10	s	Wf_Acoth
+cell	C10	n	2.0
+cell	D10	n	0.5493061443340549
+cell	T10	n	500.0
+cell	U10	d	45703.0
+cell	A11	s	acoth_edge
+cell	B11	s	Wf_Acoth
+cell	C11	n	0.0
+cell	D11	e	#NUM!
+cell	T11	n	200.0
+cell	U11	d	45748.0
+cell	A12	s	acoth_text
+cell	B12	s	Wf_Acoth
+cell	C12	s	x
+cell	D12	e	#VALUE!
+cell	T12	s	A
+cell	U12	s	B
+cell	W12	s	A
+cell	A13	s	aggregate
+cell	B13	s	Wf_Aggregate
+cell	C13	n	9.0
+cell	D13	n	4.0
+cell	E13	s	range T2:T6
+cell	F13	n	15.0
+cell	T13	n	1.0
+cell	U13	n	10.0
+cell	W13	s	>1
+cell	A14	s	aggregate_edge
+cell	B14	s	Wf_Aggregate
+cell	C14	n	0.0
+cell	D14	n	0.0
+cell	E14	s	range W2:W6
+cell	F14	e	#VALUE!
+cell	T14	n	2.0
+cell	U14	n	20.0
+cell	W14	s	A
+cell	A15	s	aggregate_text
+cell	B15	s	Wf_Aggregate
+cell	C15	s	x
+cell	D15	n	4.0
+cell	E15	s	range T2:T6
+cell	F15	e	#VALUE!
+cell	T15	n	3.0
+cell	U15	n	30.0
+cell	W15	n	3.0
+cell	A16	s	arabic
+cell	B16	s	Wf_Arabic
+cell	C16	s	MCMXC
+cell	D16	n	1990.0
+cell	A17	s	asin
+cell	B17	s	Wf_Asin
+cell	C17	n	0.5
+cell	D17	n	0.5235987755982989
+cell	A18	s	asin_edge
+cell	B18	s	Wf_Asin
+cell	C18	n	0.0
+cell	D18	n	0.0
+cell	A19	s	asin_text
+cell	B19	s	Wf_Asin
+cell	C19	s	x
+cell	D19	e	#VALUE!
+cell	A20	s	asinh
+cell	B20	s	Wf_Asinh
+cell	C20	n	2.5
+cell	D20	n	1.6472311463710958
+cell	A21	s	asinh_edge
+cell	B21	s	Wf_Asinh
+cell	C21	n	0.0
+cell	D21	n	0.0
+cell	A22	s	asinh_text
+cell	B22	s	Wf_Asinh
+cell	C22	s	x
+cell	D22	e	#VALUE!
+cell	A23	s	atan2
+cell	B23	s	Wf_Atan2
+cell	C23	n	1.0
+cell	D23	n	2.0
+cell	E23	n	1.1071487177940904
+cell	A24	s	atan2_edge
+cell	B24	s	Wf_Atan2
+cell	C24	n	0.0
+cell	D24	n	0.0
+cell	E24	e	#DIV/0!
+cell	A25	s	atan2_text
+cell	B25	s	Wf_Atan2
+cell	C25	s	x
+cell	D25	n	2.0
+cell	E25	e	#VALUE!
+cell	A26	s	atanh
+cell	B26	s	Wf_Atanh
+cell	C26	n	0.5
+cell	D26	n	0.5493061443340549
+cell	A27	s	atanh_edge
+cell	B27	s	Wf_Atanh
+cell	C27	n	0.0
+cell	D27	n	0.0
+cell	A28	s	atanh_text
+cell	B28	s	Wf_Atanh
+cell	C28	s	x
+cell	D28	e	#VALUE!
+cell	A29	s	base
+cell	B29	s	Wf_Base
+cell	C29	n	255.0
+cell	D29	n	16.0
+cell	E29	s	FF
+cell	A30	s	base_edge
+cell	B30	s	Wf_Base
+cell	C30	n	0.0
+cell	D30	n	0.0
+cell	E30	e	#NUM!
+cell	A31	s	base_text
+cell	B31	s	Wf_Base
+cell	C31	s	x
+cell	D31	n	16.0
+cell	E31	e	#VALUE!
+cell	A32	s	ceiling
+cell	B32	s	Wf_Ceiling
+cell	C32	n	7.3
+cell	D32	n	2.0
+cell	E32	n	8.0
+cell	A33	s	ceiling_edge
+cell	B33	s	Wf_Ceiling
+cell	C33	n	0.0
+cell	D33	n	0.0
+cell	E33	n	0.0
+cell	A34	s	ceiling_text
+cell	B34	s	Wf_Ceiling
+cell	C34	s	x
+cell	D34	n	2.0
+cell	E34	e	#VALUE!
+cell	A35	s	ceiling_math
+cell	B35	s	Wf_Ceiling_Math
+cell	C35	n	7.3
+cell	D35	n	2.0
+cell	E35	n	8.0
+cell	A36	s	ceiling_math_edge
+cell	B36	s	Wf_Ceiling_Math
+cell	C36	n	0.0
+cell	D36	n	0.0
+cell	E36	n	0.0
+cell	A37	s	ceiling_math_text
+cell	B37	s	Wf_Ceiling_Math
+cell	C37	s	x
+cell	D37	n	2.0
+cell	E37	e	#VALUE!
+cell	A38	s	ceiling_precise
+cell	B38	s	Wf_Ceiling_Precise
+cell	C38	n	7.3
+cell	D38	n	2.0
+cell	E38	n	8.0
+cell	A39	s	ceiling_precise_edge
+cell	B39	s	Wf_Ceiling_Precise
+cell	C39	n	0.0
+cell	D39	n	0.0
+cell	E39	n	0.0
+cell	A40	s	ceiling_precise_text
+cell	B40	s	Wf_Ceiling_Precise
+cell	C40	s	x
+cell	D40	n	2.0
+cell	E40	e	#VALUE!
+cell	A41	s	combin
+cell	B41	s	Wf_Combin
+cell	C41	n	5.0
+cell	D41	n	2.0
+cell	E41	n	10.0
+cell	A42	s	combin_edge
+cell	B42	s	Wf_Combin
+cell	C42	n	0.0
+cell	D42	n	0.0
+cell	E42	n	1.0
+cell	A43	s	combin_text
+cell	B43	s	Wf_Combin
+cell	C43	s	x
+cell	D43	n	2.0
+cell	E43	e	#VALUE!
+cell	A44	s	combina
+cell	B44	s	Wf_Combina
+cell	C44	n	5.0
+cell	D44	n	2.0
+cell	E44	n	15.0
+cell	A45	s	combina_edge
+cell	B45	s	Wf_Combina
+cell	C45	n	0.0
+cell	D45	n	0.0
+cell	E45	n	1.0
+cell	A46	s	combina_text
+cell	B46	s	Wf_Combina
+cell	C46	s	x
+cell	D46	n	2.0
+cell	E46	e	#VALUE!
+cell	A47	s	cosh
+cell	B47	s	Wf_Cosh
+cell	C47	n	2.5
+cell	D47	n	6.132289479663686
+cell	A48	s	cosh_edge
+cell	B48	s	Wf_Cosh
+cell	C48	n	0.0
+cell	D48	n	1.0
+cell	A49	s	cosh_text
+cell	B49	s	Wf_Cosh
+cell	C49	s	x
+cell	D49	e	#VALUE!
+cell	A50	s	cot
+cell	B50	s	Wf_Cot
+cell	C50	s	range T2:T6
+cell	D50	n	0.6420926159343306
+cell	A51	s	cot_edge
+cell	B51	s	Wf_Cot
+cell	C51	s	range W2:W6
+cell	D51	n	0.6420926159343306
+cell	A52	s	coth
+cell	B52	s	Wf_Coth
+cell	C52	n	2.0
+cell	D52	n	1.037314720727548
+cell	A53	s	coth_edge
+cell	B53	s	Wf_Coth
+cell	C53	n	0.0
+cell	D53	e	#DIV/0!
+cell	A54	s	coth_text
+cell	B54	s	Wf_Coth
+cell	C54	s	x
+cell	D54	e	#VALUE!
+cell	A55	s	countblank
+cell	B55	s	Wf_CountBlank
+cell	C55	s	range T2:T6
+cell	D55	s	range U2:U6
+cell	E55	e	#VALUE!
+cell	A56	s	countblank_edge
+cell	B56	s	Wf_CountBlank
+cell	C56	s	range W2:W6
+cell	D56	s	range W2:W6
+cell	E56	e	#VALUE!
+cell	A57	s	csc
+cell	B57	s	Wf_Csc
+cell	C57	s	range T2:T6
+cell	D57	n	1.1883951057781212
+cell	A58	s	csc_edge
+cell	B58	s	Wf_Csc
+cell	C58	s	range W2:W6
+cell	D58	n	1.1883951057781212
+cell	A59	s	csch
+cell	B59	s	Wf_Csch
+cell	C59	s	range T2:T6
+cell	D59	n	0.8509181282393216
+cell	A60	s	csch_edge
+cell	B60	s	Wf_Csch
+cell	C60	s	range W2:W6
+cell	D60	n	0.8509181282393216
+cell	A61	s	decimal
+cell	B61	s	Wf_Decimal
+cell	C61	s	FF
+cell	D61	n	16.0
+cell	E61	n	255.0
+cell	A62	s	decimal_edge
+cell	B62	s	Wf_Decimal
+cell	C62	s	FF
+cell	D62	n	0.0
+cell	E62	e	#NUM!
+cell	A63	s	decimal_text
+cell	B63	s	Wf_Decimal
+cell	C63	s	FF
+cell	D63	s	x
+cell	E63	e	#VALUE!
+cell	A64	s	degrees
+cell	B64	s	Wf_Degrees
+cell	C64	n	2.5
+cell	D64	n	143.2394487827058
+cell	A65	s	degrees_edge
+cell	B65	s	Wf_Degrees
+cell	C65	n	0.0
+cell	D65	n	0.0
+cell	A66	s	degrees_text
+cell	B66	s	Wf_Degrees
+cell	C66	s	x
+cell	D66	e	#VALUE!
+cell	A67	s	devsq
+cell	B67	s	Wf_DevSq
+cell	C67	s	range T2:T6
+cell	D67	s	range U2:U6
+cell	E67	n	72.5
+cell	A68	s	devsq_edge
+cell	B68	s	Wf_DevSq
+cell	C68	s	range W2:W6
+cell	D68	s	range W2:W6
+cell	E68	n	4.0
+cell	A69	s	even
+cell	B69	s	Wf_Even
+cell	C69	n	2.5
+cell	D69	n	4.0
+cell	A70	s	even_edge
+cell	B70	s	Wf_Even
+cell	C70	n	0.0
+cell	D70	n	0.0
+cell	A71	s	even_text
+cell	B71	s	Wf_Even
+cell	C71	s	x
+cell	D71	e	#VALUE!
+cell	A72	s	fact
+cell	B72	s	Wf_Fact
+cell	C72	n	2.0
+cell	D72	n	2.0
+cell	A73	s	fact_edge
+cell	B73	s	Wf_Fact
+cell	C73	n	0.0
+cell	D73	n	1.0
+cell	A74	s	fact_text
+cell	B74	s	Wf_Fact
+cell	C74	s	x
+cell	D74	e	#VALUE!
+cell	A75	s	factdouble
+cell	B75	s	Wf_FactDouble
+cell	C75	n	2.0
+cell	D75	n	2.0
+cell	A76	s	factdouble_edge
+cell	B76	s	Wf_FactDouble
+cell	C76	n	0.0
+cell	D76	n	1.0
+cell	A77	s	factdouble_text
+cell	B77	s	Wf_FactDouble
+cell	C77	s	x
+cell	D77	e	#VALUE!
+cell	A78	s	floor
+cell	B78	s	Wf_Floor
+cell	C78	n	7.3
+cell	D78	n	2.0
+cell	E78	n	6.0
+cell	A79	s	floor_edge
+cell	B79	s	Wf_Floor
+cell	C79	n	0.0
+cell	D79	n	0.0
+cell	E79	n	0.0
+cell	A80	s	floor_text
+cell	B80	s	Wf_Floor
+cell	C80	s	x
+cell	D80	n	2.0
+cell	E80	e	#VALUE!
+cell	A81	s	floor_math
+cell	B81	s	Wf_Floor_Math
+cell	C81	n	7.3
+cell	D81	n	2.0
+cell	E81	n	6.0
+cell	A82	s	floor_math_edge
+cell	B82	s	Wf_Floor_Math
+cell	C82	n	0.0
+cell	D82	n	0.0
+cell	E82	n	0.0
+cell	A83	s	floor_math_text
+cell	B83	s	Wf_Floor_Math
+cell	C83	s	x
+cell	D83	n	2.0
+cell	E83	e	#VALUE!
+cell	A84	s	floor_precise
+cell	B84	s	Wf_Floor_Precise
+cell	C84	n	7.3
+cell	D84	n	2.0
+cell	E84	n	6.0
+cell	A85	s	floor_precise_edge
+cell	B85	s	Wf_Floor_Precise
+cell	C85	n	0.0
+cell	D85	n	0.0
+cell	E85	n	0.0
+cell	A86	s	floor_precise_text
+cell	B86	s	Wf_Floor_Precise
+cell	C86	s	x
+cell	D86	n	2.0
+cell	E86	e	#VALUE!
+cell	A87	s	gcd
+cell	B87	s	Wf_Gcd
+cell	C87	s	range T2:T6
+cell	D87	s	range U2:U6
+cell	E87	n	1.0
+cell	A88	s	gcd_edge
+cell	B88	s	Wf_Gcd
+cell	C88	s	range W2:W6
+cell	D88	s	range W2:W6
+cell	E88	e	#VALUE!
+cell	A89	s	iso_ceiling
+cell	B89	s	Wf_ISO_Ceiling
+cell	C89	n	7.3
+cell	D89	n	2.0
+cell	E89	n	8.0
+cell	A90	s	iso_ceiling_edge
+cell	B90	s	Wf_ISO_Ceiling
+cell	C90	n	0.0
+cell	D90	n	0.0
+cell	E90	n	0.0
+cell	A91	s	iso_ceiling_text
+cell	B91	s	Wf_ISO_Ceiling
+cell	C91	s	x
+cell	D91	n	2.0
+cell	E91	e	#VALUE!
+cell	A92	s	lcm
+cell	B92	s	Wf_Lcm
+cell	C92	s	range T2:T6
+cell	D92	s	range U2:U6
+cell	E92	n	120.0
+cell	A93	s	lcm_edge
+cell	B93	s	Wf_Lcm
+cell	C93	s	range W2:W6
+cell	D93	s	range W2:W6
+cell	E93	e	#VALUE!
+cell	A94	s	ln
+cell	B94	s	Wf_Ln
+cell	C94	s	range T2:T6
+cell	D94	n	0.0
+cell	A95	s	ln_edge
+cell	B95	s	Wf_Ln
+cell	C95	s	range W2:W6
+cell	D95	n	0.0
+cell	A96	s	log
+cell	B96	s	Wf_Log
+cell	C96	n	100.0
+cell	D96	n	10.0
+cell	E96	n	2.0
+cell	A97	s	log_edge
+cell	B97	s	Wf_Log
+cell	C97	n	0.0
+cell	D97	n	0.0
+cell	E97	e	#NUM!
+cell	A98	s	log_text
+cell	B98	s	Wf_Log
+cell	C98	s	x
+cell	D98	n	10.0
+cell	E98	e	#VALUE!
+cell	A99	s	log10
+cell	B99	s	Wf_Log10
+cell	C99	s	range T2:T6
+cell	D99	n	0.0
+cell	A100	s	log10_edge
+cell	B100	s	Wf_Log10
+cell	C100	s	range W2:W6
+cell	D100	n	0.0
+cell	A101	s	mdeterm
+cell	B101	s	Wf_MDeterm
+cell	C101	s	range T7:U8
+cell	D101	n	-58939600.0
+cell	A102	s	minverse
+cell	B102	s	Wf_MInverse
+cell	C102	s	range T7:U8
+cell	D102	n	-0.0007694656902999002
+cell	A105	s	mmult
+cell	B105	s	Wf_MMult
+cell	C105	s	range T7:U8
+cell	D105	s	range T7:U8
+cell	E105	n	14587600.0
+cell	A108	s	mround
+cell	B108	s	Wf_MRound
+cell	C108	n	7.3
+cell	D108	n	2.0
+cell	E108	n	8.0
+cell	A109	s	mround_edge
+cell	B109	s	Wf_MRound
+cell	C109	n	0.0
+cell	D109	n	0.0
+cell	E109	n	0.0
+cell	A110	s	mround_text
+cell	B110	s	Wf_MRound
+cell	C110	s	x
+cell	D110	n	2.0
+cell	E110	e	#VALUE!
+cell	A111	s	multinomial
+cell	B111	s	Wf_MultiNomial
+cell	C111	s	range T2:T6
+cell	D111	s	range U2:U6
+cell	E111	n	6.845116392948165e35
+cell	A112	s	multinomial_edge
+cell	B112	s	Wf_MultiNomial
+cell	C112	s	range W2:W6
+cell	D112	s	range W2:W6
+cell	E112	e	#VALUE!
+cell	A113	s	munit
+cell	B113	s	Wf_Munit
+cell	C113	n	2.0
+cell	D113	n	1.0
+cell	A116	s	munit_edge
+cell	B116	s	Wf_Munit
+cell	C116	n	0.0
+cell	D116	e	#VALUE!
+cell	A119	s	munit_text
+cell	B119	s	Wf_Munit
+cell	C119	s	x
+cell	D119	e	#VALUE!
+cell	A122	s	odd
+cell	B122	s	Wf_Odd
+cell	C122	s	range T2:T6
+cell	D122	n	1.0
+cell	A123	s	odd_edge
+cell	B123	s	Wf_Odd
+cell	C123	s	range W2:W6
+cell	D123	n	1.0
+cell	A124	s	permut
+cell	B124	s	Wf_Permut
+cell	C124	n	5.0
+cell	D124	n	2.0
+cell	E124	n	20.0
+cell	A125	s	permut_edge
+cell	B125	s	Wf_Permut
+cell	C125	n	0.0
+cell	D125	n	0.0
+cell	E125	n	1.0
+cell	A126	s	permut_text
+cell	B126	s	Wf_Permut
+cell	C126	s	x
+cell	D126	n	2.0
+cell	E126	e	#VALUE!
+cell	A127	s	permutationa
+cell	B127	s	Wf_Permutationa
+cell	C127	n	5.0
+cell	D127	n	2.0
+cell	E127	n	25.0
+cell	A128	s	permutationa_edge
+cell	B128	s	Wf_Permutationa
+cell	C128	n	0.0
+cell	D128	n	0.0
+cell	E128	n	1.0
+cell	A129	s	permutationa_text
+cell	B129	s	Wf_Permutationa
+cell	C129	s	x
+cell	D129	n	2.0
+cell	E129	e	#VALUE!
+cell	A130	s	pi
+cell	B130	s	Wf_Pi
+cell	C130	n	3.141592653589793
+cell	A131	s	product
+cell	B131	s	Wf_Product
+cell	C131	s	range T2:T6
+cell	D131	s	range U2:U6
+cell	E131	n	460800.0
+cell	A132	s	product_edge
+cell	B132	s	Wf_Product
+cell	C132	s	range W2:W6
+cell	D132	s	range W2:W6
+cell	E132	n	9.0
+cell	A133	s	quotient
+cell	B133	s	Wf_Quotient
+cell	C133	n	7.0
+cell	D133	n	2.0
+cell	E133	n	3.0
+cell	A134	s	quotient_edge
+cell	B134	s	Wf_Quotient
+cell	C134	n	0.0
+cell	D134	n	0.0
+cell	E134	e	#DIV/0!
+cell	A135	s	quotient_text
+cell	B135	s	Wf_Quotient
+cell	C135	s	x
+cell	D135	n	2.0
+cell	E135	e	#VALUE!
+cell	A136	s	radians
+cell	B136	s	Wf_Radians
+cell	C136	n	2.5
+cell	D136	n	0.04363323129985824
+cell	A137	s	radians_edge
+cell	B137	s	Wf_Radians
+cell	C137	n	0.0
+cell	D137	n	0.0
+cell	A138	s	radians_text
+cell	B138	s	Wf_Radians
+cell	C138	s	x
+cell	D138	e	#VALUE!
+cell	A139	s	randbetween
+cell	B139	s	Wf_RandBetween
+cell	C139	n	5.0
+cell	D139	n	5.0
+cell	E139	n	5.0
+cell	A140	s	randbetween_edge
+cell	B140	s	Wf_RandBetween
+cell	C140	n	0.0
+cell	D140	n	0.0
+cell	E140	n	0.0
+cell	A141	s	randbetween_text
+cell	B141	s	Wf_RandBetween
+cell	C141	s	x
+cell	D141	n	5.0
+cell	E141	e	#VALUE!
+cell	A142	s	roman
+cell	B142	s	Wf_Roman
+cell	C142	n	1990.0
+cell	D142	s	MCMXC
+cell	A143	s	roman_edge
+cell	B143	s	Wf_Roman
+cell	C143	n	0.0
+cell	D143	s	
+cell	A144	s	roman_text
+cell	B144	s	Wf_Roman
+cell	C144	s	x
+cell	D144	e	#VALUE!
+cell	A145	s	rounddown
+cell	B145	s	Wf_RoundDown
+cell	C145	n	7.345
+cell	D145	n	2.0
+cell	E145	n	7.34
+cell	A146	s	rounddown_edge
+cell	B146	s	Wf_RoundDown
+cell	C146	n	0.0
+cell	D146	n	0.0
+cell	E146	n	0.0
+cell	A147	s	rounddown_text
+cell	B147	s	Wf_RoundDown
+cell	C147	s	x
+cell	D147	n	2.0
+cell	E147	e	#VALUE!
+cell	A148	s	roundup
+cell	B148	s	Wf_RoundUp
+cell	C148	n	7.345
+cell	D148	n	2.0
+cell	E148	n	7.35
+cell	A149	s	roundup_edge
+cell	B149	s	Wf_RoundUp
+cell	C149	n	0.0
+cell	D149	n	0.0
+cell	E149	n	0.0
+cell	A150	s	roundup_text
+cell	B150	s	Wf_RoundUp
+cell	C150	s	x
+cell	D150	n	2.0
+cell	E150	e	#VALUE!
+cell	A151	s	sec
+cell	B151	s	Wf_Sec
+cell	C151	s	range T2:T6
+cell	D151	n	1.8508157176809255
+cell	A152	s	sec_edge
+cell	B152	s	Wf_Sec
+cell	C152	s	range W2:W6
+cell	D152	n	1.8508157176809255
+cell	A153	s	sech
+cell	B153	s	Wf_Sech
+cell	C153	s	range T2:T6
+cell	D153	n	0.6480542736638855
+cell	A154	s	sech_edge
+cell	B154	s	Wf_Sech
+cell	C154	s	range W2:W6
+cell	D154	n	0.6480542736638855
+cell	A155	s	seriessum
+cell	B155	s	Wf_SeriesSum
+cell	C155	n	2.0
+cell	D155	n	1.0
+cell	E155	n	1.0
+cell	F155	s	range T2:T6
+cell	G155	n	258.0
+cell	A156	s	seriessum_edge
+cell	B156	s	Wf_SeriesSum
+cell	C156	n	0.0
+cell	D156	n	0.0
+cell	E156	n	0.0
+cell	F156	s	range W2:W6
+cell	G156	e	#NUM!
+cell	A157	s	seriessum_text
+cell	B157	s	Wf_SeriesSum
+cell	C157	s	x
+cell	D157	n	1.0
+cell	E157	n	1.0
+cell	F157	s	range T2:T6
+cell	G157	e	#VALUE!
+cell	A158	s	sinh
+cell	B158	s	Wf_Sinh
+cell	C158	s	range T2:T6
+cell	D158	n	1.1752011936438014
+cell	A159	s	sinh_edge
+cell	B159	s	Wf_Sinh
+cell	C159	s	range W2:W6
+cell	D159	n	1.1752011936438014
+cell	A160	s	sqrtpi
+cell	B160	s	Wf_SqrtPi
+cell	C160	n	2.5
+cell	D160	n	2.8024956081989645
+cell	A161	s	sqrtpi_edge
+cell	B161	s	Wf_SqrtPi
+cell	C161	n	0.0
+cell	D161	n	0.0
+cell	A162	s	sqrtpi_text
+cell	B162	s	Wf_SqrtPi
+cell	C162	s	x
+cell	D162	e	#VALUE!
+cell	A163	s	subtotal
+cell	B163	s	Wf_Subtotal
+cell	C163	n	9.0
+cell	D163	s	range T2:T6
+cell	E163	n	15.0
+cell	A164	s	subtotal_edge
+cell	B164	s	Wf_Subtotal
+cell	C164	n	0.0
+cell	D164	s	range W2:W6
+cell	E164	e	#VALUE!
+cell	A165	s	subtotal_text
+cell	B165	s	Wf_Subtotal
+cell	C165	s	x
+cell	D165	s	range T2:T6
+cell	E165	e	#VALUE!
+cell	A166	s	sumproduct
+cell	B166	s	Wf_SumProduct
+cell	C166	s	range T2:T6
+cell	D166	s	range U2:U6
+cell	E166	n	110.0
+cell	A167	s	sumproduct_edge
+cell	B167	s	Wf_SumProduct
+cell	C167	s	range W2:W6
+cell	D167	s	range W2:W6
+cell	E167	n	10.0
+cell	A168	s	sumsq
+cell	B168	s	Wf_SumSq
+cell	C168	s	range T2:T6
+cell	D168	s	range U2:U6
+cell	E168	n	275.0
+cell	A169	s	sumsq_edge
+cell	B169	s	Wf_SumSq
+cell	C169	s	range W2:W6
+cell	D169	s	range W2:W6
+cell	E169	n	20.0
+cell	A170	s	sumx2my2
+cell	B170	s	Wf_SumX2MY2
+cell	C170	s	range T2:T6
+cell	D170	s	range U2:U6
+cell	E170	n	-165.0
+cell	A171	s	sumx2my2_edge
+cell	B171	s	Wf_SumX2MY2
+cell	C171	s	range W2:W6
+cell	D171	s	range W2:W6
+cell	E171	n	0.0
+cell	A172	s	sumx2py2
+cell	B172	s	Wf_SumX2PY2
+cell	C172	s	range T2:T6
+cell	D172	s	range U2:U6
+cell	E172	n	275.0
+cell	A173	s	sumx2py2_edge
+cell	B173	s	Wf_SumX2PY2
+cell	C173	s	range W2:W6
+cell	D173	s	range W2:W6
+cell	E173	n	20.0
+cell	A174	s	sumxmy2
+cell	B174	s	Wf_SumXMY2
+cell	C174	s	range T2:T6
+cell	D174	s	range U2:U6
+cell	E174	n	55.0
+cell	A175	s	sumxmy2_edge
+cell	B175	s	Wf_SumXMY2
+cell	C175	s	range W2:W6
+cell	D175	s	range W2:W6
+cell	E175	n	0.0
+cell	A176	s	t_dist_2t
+cell	B176	s	Wf_T_Dist_2T
+cell	C176	n	1.5
+cell	D176	n	10.0
+cell	E176	n	0.16450732644544028
+cell	A177	s	t_dist_2t_edge
+cell	B177	s	Wf_T_Dist_2T
+cell	C177	n	0.0
+cell	D177	n	0.0
+cell	E177	e	#NUM!
+cell	A178	s	t_dist_2t_text
+cell	B178	s	Wf_T_Dist_2T
+cell	C178	s	x
+cell	D178	n	10.0
+cell	E178	e	#VALUE!
+cell	A179	s	t_inv_2t
+cell	B179	s	Wf_T_Inv_2T
+cell	C179	n	0.05
+cell	D179	n	10.0
+cell	E179	n	2.2281388519862744
+cell	A180	s	t_inv_2t_edge
+cell	B180	s	Wf_T_Inv_2T
+cell	C180	n	0.0
+cell	D180	n	0.0
+cell	E180	e	#NUM!
+cell	A181	s	t_inv_2t_text
+cell	B181	s	Wf_T_Inv_2T
+cell	C181	s	x
+cell	D181	n	10.0
+cell	E181	e	#VALUE!
+cell	A182	s	tanh
+cell	B182	s	Wf_Tanh
+cell	C182	s	range T2:T6
+cell	D182	n	0.7615941559557649
+cell	A183	s	tanh_edge
+cell	B183	s	Wf_Tanh
+cell	C183	s	range W2:W6
+cell	D183	n	0.7615941559557649
+case	acos	D2	Wf_Acos(C2)	n	1.0471975511965976
+case	acos_edge	D3	Wf_Acos(C3)	n	1.5707963267948966
+case	acos_text	D4	Wf_Acos(C4)	e	#VALUE!
+case	acosh	D5	Wf_Acosh(C5)	n	1.3169578969248166
+case	acosh_edge	D6	Wf_Acosh(C6)	e	#NUM!
+case	acosh_text	D7	Wf_Acosh(C7)	e	#VALUE!
+case	acot	D8	Wf_Acot(T2:T6)	n	0.7853981633974483
+case	acot_edge	D9	Wf_Acot(W2:W6)	n	0.7853981633974483
+case	acoth	D10	Wf_Acoth(C10)	n	0.5493061443340549
+case	acoth_edge	D11	Wf_Acoth(C11)	e	#NUM!
+case	acoth_text	D12	Wf_Acoth(C12)	e	#VALUE!
+case	aggregate	F13	Wf_Aggregate(C13,D13,T2:T6)	n	15.0
+case	aggregate_edge	F14	Wf_Aggregate(C14,D14,W2:W6)	e	#VALUE!
+case	aggregate_text	F15	Wf_Aggregate(C15,D15,T2:T6)	e	#VALUE!
+case	arabic	D16	Wf_Arabic(C16)	n	1990.0
+case	asin	D17	Wf_Asin(C17)	n	0.5235987755982989
+case	asin_edge	D18	Wf_Asin(C18)	n	0.0
+case	asin_text	D19	Wf_Asin(C19)	e	#VALUE!
+case	asinh	D20	Wf_Asinh(C20)	n	1.6472311463710958
+case	asinh_edge	D21	Wf_Asinh(C21)	n	0.0
+case	asinh_text	D22	Wf_Asinh(C22)	e	#VALUE!
+case	atan2	E23	Wf_Atan2(C23,D23)	n	1.1071487177940904
+case	atan2_edge	E24	Wf_Atan2(C24,D24)	e	#DIV/0!
+case	atan2_text	E25	Wf_Atan2(C25,D25)	e	#VALUE!
+case	atanh	D26	Wf_Atanh(C26)	n	0.5493061443340549
+case	atanh_edge	D27	Wf_Atanh(C27)	n	0.0
+case	atanh_text	D28	Wf_Atanh(C28)	e	#VALUE!
+case	base	E29	Wf_Base(C29,D29)	s	FF
+case	base_edge	E30	Wf_Base(C30,D30)	e	#NUM!
+case	base_text	E31	Wf_Base(C31,D31)	e	#VALUE!
+case	ceiling	E32	Wf_Ceiling(C32,D32)	n	8.0
+case	ceiling_edge	E33	Wf_Ceiling(C33,D33)	n	0.0
+case	ceiling_text	E34	Wf_Ceiling(C34,D34)	e	#VALUE!
+case	ceiling_math	E35	Wf_Ceiling_Math(C35,D35)	n	8.0
+case	ceiling_math_edge	E36	Wf_Ceiling_Math(C36,D36)	n	0.0
+case	ceiling_math_text	E37	Wf_Ceiling_Math(C37,D37)	e	#VALUE!
+case	ceiling_precise	E38	Wf_Ceiling_Precise(C38,D38)	n	8.0
+case	ceiling_precise_edge	E39	Wf_Ceiling_Precise(C39,D39)	n	0.0
+case	ceiling_precise_text	E40	Wf_Ceiling_Precise(C40,D40)	e	#VALUE!
+case	combin	E41	Wf_Combin(C41,D41)	n	10.0
+case	combin_edge	E42	Wf_Combin(C42,D42)	n	1.0
+case	combin_text	E43	Wf_Combin(C43,D43)	e	#VALUE!
+case	combina	E44	Wf_Combina(C44,D44)	n	15.0
+case	combina_edge	E45	Wf_Combina(C45,D45)	n	1.0
+case	combina_text	E46	Wf_Combina(C46,D46)	e	#VALUE!
+case	cosh	D47	Wf_Cosh(C47)	n	6.132289479663686
+case	cosh_edge	D48	Wf_Cosh(C48)	n	1.0
+case	cosh_text	D49	Wf_Cosh(C49)	e	#VALUE!
+case	cot	D50	Wf_Cot(T2:T6)	n	0.6420926159343306
+case	cot_edge	D51	Wf_Cot(W2:W6)	n	0.6420926159343306
+case	coth	D52	Wf_Coth(C52)	n	1.037314720727548
+case	coth_edge	D53	Wf_Coth(C53)	e	#DIV/0!
+case	coth_text	D54	Wf_Coth(C54)	e	#VALUE!
+case	countblank	E55	Wf_CountBlank(T2:T6,U2:U6)	e	#VALUE!
+case	countblank_edge	E56	Wf_CountBlank(W2:W6,W2:W6)	e	#VALUE!
+case	csc	D57	Wf_Csc(T2:T6)	n	1.1883951057781212
+case	csc_edge	D58	Wf_Csc(W2:W6)	n	1.1883951057781212
+case	csch	D59	Wf_Csch(T2:T6)	n	0.8509181282393216
+case	csch_edge	D60	Wf_Csch(W2:W6)	n	0.8509181282393216
+case	decimal	E61	Wf_Decimal(C61,D61)	n	255.0
+case	decimal_edge	E62	Wf_Decimal(C62,D62)	e	#NUM!
+case	decimal_text	E63	Wf_Decimal(C63,D63)	e	#VALUE!
+case	degrees	D64	Wf_Degrees(C64)	n	143.2394487827058
+case	degrees_edge	D65	Wf_Degrees(C65)	n	0.0
+case	degrees_text	D66	Wf_Degrees(C66)	e	#VALUE!
+case	devsq	E67	Wf_DevSq(T2:T6,U2:U6)	n	72.5
+case	devsq_edge	E68	Wf_DevSq(W2:W6,W2:W6)	n	4.0
+case	even	D69	Wf_Even(C69)	n	4.0
+case	even_edge	D70	Wf_Even(C70)	n	0.0
+case	even_text	D71	Wf_Even(C71)	e	#VALUE!
+case	fact	D72	Wf_Fact(C72)	n	2.0
+case	fact_edge	D73	Wf_Fact(C73)	n	1.0
+case	fact_text	D74	Wf_Fact(C74)	e	#VALUE!
+case	factdouble	D75	Wf_FactDouble(C75)	n	2.0
+case	factdouble_edge	D76	Wf_FactDouble(C76)	n	1.0
+case	factdouble_text	D77	Wf_FactDouble(C77)	e	#VALUE!
+case	floor	E78	Wf_Floor(C78,D78)	n	6.0
+case	floor_edge	E79	Wf_Floor(C79,D79)	n	0.0
+case	floor_text	E80	Wf_Floor(C80,D80)	e	#VALUE!
+case	floor_math	E81	Wf_Floor_Math(C81,D81)	n	6.0
+case	floor_math_edge	E82	Wf_Floor_Math(C82,D82)	n	0.0
+case	floor_math_text	E83	Wf_Floor_Math(C83,D83)	e	#VALUE!
+case	floor_precise	E84	Wf_Floor_Precise(C84,D84)	n	6.0
+case	floor_precise_edge	E85	Wf_Floor_Precise(C85,D85)	n	0.0
+case	floor_precise_text	E86	Wf_Floor_Precise(C86,D86)	e	#VALUE!
+case	gcd	E87	Wf_Gcd(T2:T6,U2:U6)	n	1.0
+case	gcd_edge	E88	Wf_Gcd(W2:W6,W2:W6)	e	#VALUE!
+case	iso_ceiling	E89	Wf_ISO_Ceiling(C89,D89)	n	8.0
+case	iso_ceiling_edge	E90	Wf_ISO_Ceiling(C90,D90)	n	0.0
+case	iso_ceiling_text	E91	Wf_ISO_Ceiling(C91,D91)	e	#VALUE!
+case	lcm	E92	Wf_Lcm(T2:T6,U2:U6)	n	120.0
+case	lcm_edge	E93	Wf_Lcm(W2:W6,W2:W6)	e	#VALUE!
+case	ln	D94	Wf_Ln(T2:T6)	n	0.0
+case	ln_edge	D95	Wf_Ln(W2:W6)	n	0.0
+case	log	E96	Wf_Log(C96,D96)	n	2.0
+case	log_edge	E97	Wf_Log(C97,D97)	e	#NUM!
+case	log_text	E98	Wf_Log(C98,D98)	e	#VALUE!
+case	log10	D99	Wf_Log10(T2:T6)	n	0.0
+case	log10_edge	D100	Wf_Log10(W2:W6)	n	0.0
+case	mdeterm	D101	Wf_MDeterm(T7:U8)	n	-58939600.0
+case	minverse	D102	Wf_MInverse(T7:U8)	n	-0.0007694656902999002
+case	mmult	E105	Wf_MMult(T7:U8,T7:U8)	n	14587600.0
+case	mround	E108	Wf_MRound(C108,D108)	n	8.0
+case	mround_edge	E109	Wf_MRound(C109,D109)	n	0.0
+case	mround_text	E110	Wf_MRound(C110,D110)	e	#VALUE!
+case	multinomial	E111	Wf_MultiNomial(T2:T6,U2:U6)	n	6.845116392948165e35
+case	multinomial_edge	E112	Wf_MultiNomial(W2:W6,W2:W6)	e	#VALUE!
+case	munit	D113	Wf_Munit(C113)	n	1.0
+case	munit_edge	D116	Wf_Munit(C116)	e	#VALUE!
+case	munit_text	D119	Wf_Munit(C119)	e	#VALUE!
+case	odd	D122	Wf_Odd(T2:T6)	n	1.0
+case	odd_edge	D123	Wf_Odd(W2:W6)	n	1.0
+case	permut	E124	Wf_Permut(C124,D124)	n	20.0
+case	permut_edge	E125	Wf_Permut(C125,D125)	n	1.0
+case	permut_text	E126	Wf_Permut(C126,D126)	e	#VALUE!
+case	permutationa	E127	Wf_Permutationa(C127,D127)	n	25.0
+case	permutationa_edge	E128	Wf_Permutationa(C128,D128)	n	1.0
+case	permutationa_text	E129	Wf_Permutationa(C129,D129)	e	#VALUE!
+case	pi	C130	Wf_Pi()	n	3.141592653589793
+case	product	E131	Wf_Product(T2:T6,U2:U6)	n	460800.0
+case	product_edge	E132	Wf_Product(W2:W6,W2:W6)	n	9.0
+case	quotient	E133	Wf_Quotient(C133,D133)	n	3.0
+case	quotient_edge	E134	Wf_Quotient(C134,D134)	e	#DIV/0!
+case	quotient_text	E135	Wf_Quotient(C135,D135)	e	#VALUE!
+case	radians	D136	Wf_Radians(C136)	n	0.04363323129985824
+case	radians_edge	D137	Wf_Radians(C137)	n	0.0
+case	radians_text	D138	Wf_Radians(C138)	e	#VALUE!
+case	randbetween	E139	Wf_RandBetween(C139,D139)	n	5.0
+case	randbetween_edge	E140	Wf_RandBetween(C140,D140)	n	0.0
+case	randbetween_text	E141	Wf_RandBetween(C141,D141)	e	#VALUE!
+case	roman	D142	Wf_Roman(C142)	s	MCMXC
+case	roman_edge	D143	Wf_Roman(C143)	s	
+case	roman_text	D144	Wf_Roman(C144)	e	#VALUE!
+case	rounddown	E145	Wf_RoundDown(C145,D145)	n	7.34
+case	rounddown_edge	E146	Wf_RoundDown(C146,D146)	n	0.0
+case	rounddown_text	E147	Wf_RoundDown(C147,D147)	e	#VALUE!
+case	roundup	E148	Wf_RoundUp(C148,D148)	n	7.35
+case	roundup_edge	E149	Wf_RoundUp(C149,D149)	n	0.0
+case	roundup_text	E150	Wf_RoundUp(C150,D150)	e	#VALUE!
+case	sec	D151	Wf_Sec(T2:T6)	n	1.8508157176809255
+case	sec_edge	D152	Wf_Sec(W2:W6)	n	1.8508157176809255
+case	sech	D153	Wf_Sech(T2:T6)	n	0.6480542736638855
+case	sech_edge	D154	Wf_Sech(W2:W6)	n	0.6480542736638855
+case	seriessum	G155	Wf_SeriesSum(C155,D155,E155,T2:T6)	n	258.0
+case	seriessum_edge	G156	Wf_SeriesSum(C156,D156,E156,W2:W6)	e	#NUM!
+case	seriessum_text	G157	Wf_SeriesSum(C157,D157,E157,T2:T6)	e	#VALUE!
+case	sinh	D158	Wf_Sinh(T2:T6)	n	1.1752011936438014
+case	sinh_edge	D159	Wf_Sinh(W2:W6)	n	1.1752011936438014
+case	sqrtpi	D160	Wf_SqrtPi(C160)	n	2.8024956081989645
+case	sqrtpi_edge	D161	Wf_SqrtPi(C161)	n	0.0
+case	sqrtpi_text	D162	Wf_SqrtPi(C162)	e	#VALUE!
+case	subtotal	E163	Wf_Subtotal(C163,T2:T6)	n	15.0
+case	subtotal_edge	E164	Wf_Subtotal(C164,W2:W6)	e	#VALUE!
+case	subtotal_text	E165	Wf_Subtotal(C165,T2:T6)	e	#VALUE!
+case	sumproduct	E166	Wf_SumProduct(T2:T6,U2:U6)	n	110.0
+case	sumproduct_edge	E167	Wf_SumProduct(W2:W6,W2:W6)	n	10.0
+case	sumsq	E168	Wf_SumSq(T2:T6,U2:U6)	n	275.0
+case	sumsq_edge	E169	Wf_SumSq(W2:W6,W2:W6)	n	20.0
+case	sumx2my2	E170	Wf_SumX2MY2(T2:T6,U2:U6)	n	-165.0
+case	sumx2my2_edge	E171	Wf_SumX2MY2(W2:W6,W2:W6)	n	0.0
+case	sumx2py2	E172	Wf_SumX2PY2(T2:T6,U2:U6)	n	275.0
+case	sumx2py2_edge	E173	Wf_SumX2PY2(W2:W6,W2:W6)	n	20.0
+case	sumxmy2	E174	Wf_SumXMY2(T2:T6,U2:U6)	n	55.0
+case	sumxmy2_edge	E175	Wf_SumXMY2(W2:W6,W2:W6)	n	0.0
+case	t_dist_2t	E176	Wf_T_Dist_2T(C176,D176)	n	0.16450732644544028
+case	t_dist_2t_edge	E177	Wf_T_Dist_2T(C177,D177)	e	#NUM!
+case	t_dist_2t_text	E178	Wf_T_Dist_2T(C178,D178)	e	#VALUE!
+case	t_inv_2t	E179	Wf_T_Inv_2T(C179,D179)	n	2.2281388519862744
+case	t_inv_2t_edge	E180	Wf_T_Inv_2T(C180,D180)	e	#NUM!
+case	t_inv_2t_text	E181	Wf_T_Inv_2T(C181,D181)	e	#VALUE!
+case	tanh	D182	Wf_Tanh(T2:T6)	n	0.7615941559557649
+case	tanh_edge	D183	Wf_Tanh(W2:W6)	n	0.7615941559557649

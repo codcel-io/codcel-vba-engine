@@ -1,0 +1,598 @@
+# Excel's saved results for the dates VBA test workbook. Generated; don't edit.
+sheet	dates	101	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	arrives_number
+cell	B2	s	DateArrives
+cell	C2	n	45306.0
+cell	D2	s	Double 45306
+cell	A3	s	arrives_date
+cell	B3	s	DateArrives
+cell	C3	d	45306.0
+cell	D3	s	Date 45306
+cell	A4	s	arrives_date_1900_01_01
+cell	B4	s	DateArrives
+cell	C4	d	1.0
+cell	D4	s	Date 1
+cell	A5	s	arrives_date_1900_02_28
+cell	B5	s	DateArrives
+cell	C5	d	59.0
+cell	D5	s	Date 59
+cell	A6	s	arrives_date_1900_02_29
+cell	B6	s	DateArrives
+cell	C6	d	60.0
+cell	D6	s	Date 60
+cell	A7	s	arrives_date_1900_03_01
+cell	B7	s	DateArrives
+cell	C7	d	61.0
+cell	D7	s	Date 61
+cell	A8	s	arrives_datetime
+cell	B8	s	DateArrives
+cell	C8	d	45306.5
+cell	D8	s	Date 45306.5
+cell	A9	s	arrives_text
+cell	B9	s	DateArrives
+cell	C9	s	2024-01-15
+cell	D9	e	#VALUE!
+cell	A10	s	ds_basic
+cell	B10	s	DateSerialNum
+cell	C10	n	2024.0
+cell	D10	n	1.0
+cell	E10	n	15.0
+cell	F10	n	45306.0
+cell	A11	s	ds_month_13
+cell	B11	s	DateSerialNum
+cell	C11	n	2024.0
+cell	D11	n	13.0
+cell	E11	n	1.0
+cell	F11	n	45658.0
+cell	A12	s	ds_month_0
+cell	B12	s	DateSerialNum
+cell	C12	n	2024.0
+cell	D12	n	0.0
+cell	E12	n	1.0
+cell	F12	n	45261.0
+cell	A13	s	ds_month_neg
+cell	B13	s	DateSerialNum
+cell	C13	n	2024.0
+cell	D13	n	-1.0
+cell	E13	n	1.0
+cell	F13	n	45231.0
+cell	A14	s	ds_day_0
+cell	B14	s	DateSerialNum
+cell	C14	n	2024.0
+cell	D14	n	3.0
+cell	E14	n	0.0
+cell	F14	n	45351.0
+cell	A15	s	ds_day_neg
+cell	B15	s	DateSerialNum
+cell	C15	n	2024.0
+cell	D15	n	1.0
+cell	E15	n	-1.0
+cell	F15	n	45290.0
+cell	A16	s	ds_day_400
+cell	B16	s	DateSerialNum
+cell	C16	n	2024.0
+cell	D16	n	1.0
+cell	E16	n	400.0
+cell	F16	n	45691.0
+cell	A17	s	ds_1899_12_30
+cell	B17	s	DateSerialNum
+cell	C17	n	1899.0
+cell	D17	n	12.0
+cell	E17	n	30.0
+cell	F17	n	0.0
+cell	A18	s	ds_1899_12_31
+cell	B18	s	DateSerialNum
+cell	C18	n	1899.0
+cell	D18	n	12.0
+cell	E18	n	31.0
+cell	F18	n	1.0
+cell	A19	s	ds_1900_01_01
+cell	B19	s	DateSerialNum
+cell	C19	n	1900.0
+cell	D19	n	1.0
+cell	E19	n	1.0
+cell	F19	n	2.0
+cell	A20	s	ds_1900_02_28
+cell	B20	s	DateSerialNum
+cell	C20	n	1900.0
+cell	D20	n	2.0
+cell	E20	n	28.0
+cell	F20	n	60.0
+cell	A21	s	ds_1900_02_29
+cell	B21	s	DateSerialNum
+cell	C21	n	1900.0
+cell	D21	n	2.0
+cell	E21	n	29.0
+cell	F21	n	61.0
+cell	A22	s	ds_1900_03_01
+cell	B22	s	DateSerialNum
+cell	C22	n	1900.0
+cell	D22	n	3.0
+cell	E22	n	1.0
+cell	F22	n	61.0
+cell	A23	s	ds_year_29
+cell	B23	s	DateSerialNum
+cell	C23	n	29.0
+cell	D23	n	1.0
+cell	E23	n	1.0
+cell	F23	n	47119.0
+cell	A24	s	ds_year_30
+cell	B24	s	DateSerialNum
+cell	C24	n	30.0
+cell	D24	n	1.0
+cell	E24	n	1.0
+cell	F24	n	47484.0
+cell	A25	s	ds_year_99
+cell	B25	s	DateSerialNum
+cell	C25	n	99.0
+cell	D25	n	12.0
+cell	E25	n	31.0
+cell	F25	n	36525.0
+cell	A26	s	ds_year_100
+cell	B26	s	DateSerialNum
+cell	C26	n	100.0
+cell	D26	n	1.0
+cell	E26	n	1.0
+cell	F26	n	-657434.0
+cell	A27	s	ds_year_9999
+cell	B27	s	DateSerialNum
+cell	C27	n	9999.0
+cell	D27	n	12.0
+cell	E27	n	31.0
+cell	F27	n	2958465.0
+cell	A28	s	ds_year_10000
+cell	B28	s	DateSerialNum
+cell	C28	n	10000.0
+cell	D28	n	1.0
+cell	E28	n	1.0
+cell	F28	e	#VALUE!
+cell	A29	s	ds_frac_month
+cell	B29	s	DateSerialNum
+cell	C29	n	2024.0
+cell	D29	n	2.5
+cell	E29	n	1.0
+cell	F29	n	45323.0
+cell	A30	s	ds_frac_day
+cell	B30	s	DateSerialNum
+cell	C30	n	2024.0
+cell	D30	n	1.0
+cell	E30	n	1.5
+cell	F30	n	45293.0
+cell	A31	s	ds_text_args
+cell	B31	s	DateSerialNum
+cell	C31	s	2024
+cell	D31	s	2
+cell	E31	s	29
+cell	F31	n	45351.0
+cell	A32	s	ds_empty_args
+cell	B32	s	DateSerialNum
+cell	F32	n	36494.0
+cell	A33	s	dsymd_leap
+cell	B33	s	DateSerialYmd
+cell	C33	n	2024.0
+cell	D33	n	2.0
+cell	E33	n	30.0
+cell	F33	s	2024-3-1
+cell	A34	s	dsymd_non_leap
+cell	B34	s	DateSerialYmd
+cell	C34	n	2023.0
+cell	D34	n	2.0
+cell	E34	n	29.0
+cell	F34	s	2023-3-1
+cell	A35	s	dsymd_1900_feb
+cell	B35	s	DateSerialYmd
+cell	C35	n	1900.0
+cell	D35	n	2.0
+cell	E35	n	29.0
+cell	F35	s	1900-3-1
+cell	A36	s	dsymd_month_25
+cell	B36	s	DateSerialYmd
+cell	C36	n	2024.0
+cell	D36	n	25.0
+cell	E36	n	31.0
+cell	F36	s	2026-1-31
+cell	A37	s	ymd_0
+cell	B37	s	DateYmd
+cell	C37	n	0.0
+cell	D37	s	1899-12-30
+cell	A38	s	ymd_1
+cell	B38	s	DateYmd
+cell	C38	n	1.0
+cell	D38	s	1899-12-31
+cell	A39	s	ymd_59
+cell	B39	s	DateYmd
+cell	C39	n	59.0
+cell	D39	s	1900-2-27
+cell	A40	s	ymd_60
+cell	B40	s	DateYmd
+cell	C40	n	60.0
+cell	D40	s	1900-2-28
+cell	A41	s	ymd_61
+cell	B41	s	DateYmd
+cell	C41	n	61.0
+cell	D41	s	1900-3-1
+cell	A42	s	ymd_neg
+cell	B42	s	DateYmd
+cell	C42	n	-1.0
+cell	D42	s	1899-12-29
+cell	A43	s	ymd_frac
+cell	B43	s	DateYmd
+cell	C43	n	45306.99
+cell	D43	s	2024-1-15
+cell	A44	s	ymd_big
+cell	B44	s	DateYmd
+cell	C44	n	2958465.0
+cell	D44	s	9999-12-31
+cell	A45	s	ymd_too_big
+cell	B45	s	DateYmd
+cell	C45	n	2958466.0
+cell	D45	e	#VALUE!
+cell	A46	s	ymd_date_cell
+cell	B46	s	DateYmd
+cell	C46	d	1.0
+cell	D46	s	1899-12-31
+cell	A47	s	ymd_date_cell_feb28
+cell	B47	s	DateYmd
+cell	C47	d	59.0
+cell	D47	s	1900-2-27
+cell	A48	s	ymd_text
+cell	B48	s	DateYmd
+cell	C48	s	2024-01-15
+cell	D48	s	2024-1-15
+cell	A49	s	ymd_text_bad
+cell	B49	s	DateYmd
+cell	C49	s	abc
+cell	D49	e	#VALUE!
+cell	A50	s	ymd_empty
+cell	B50	s	DateYmd
+cell	D50	s	1899-12-30
+cell	A51	s	ymd_true
+cell	B51	s	DateYmd
+cell	C51	b	TRUE
+cell	D51	s	1899-12-29
+cell	A52	s	wd_0
+cell	B52	s	DateWeekday
+cell	C52	n	0.0
+cell	D52	n	7.0
+cell	A53	s	wd_1
+cell	B53	s	DateWeekday
+cell	C53	n	1.0
+cell	D53	n	1.0
+cell	A54	s	wd_60
+cell	B54	s	DateWeekday
+cell	C54	n	60.0
+cell	D54	n	4.0
+cell	A55	s	wd_61
+cell	B55	s	DateWeekday
+cell	C55	n	61.0
+cell	D55	n	5.0
+cell	A56	s	wd_2024
+cell	B56	s	DateWeekday
+cell	C56	n	45306.0
+cell	D56	n	2.0
+cell	A57	s	wd_monday_first
+cell	B57	s	DateWeekday
+cell	C57	n	45306.0
+cell	D57	n	2.0
+cell	E57	n	1.0
+cell	A58	s	wd_saturday_first
+cell	B58	s	DateWeekday
+cell	C58	n	45306.0
+cell	D58	n	7.0
+cell	E58	n	3.0
+cell	A59	s	wd_bad_first
+cell	B59	s	DateWeekday
+cell	C59	n	45306.0
+cell	D59	n	8.0
+cell	E59	e	#VALUE!
+cell	A60	s	wd_neg
+cell	B60	s	DateWeekday
+cell	C60	n	-1.0
+cell	D60	n	6.0
+cell	A61	s	ts_noon
+cell	B61	s	DateTimeSerialNum
+cell	C61	n	12.0
+cell	D61	n	0.0
+cell	E61	n	0.0
+cell	F61	n	0.5
+cell	A62	s	ts_25h
+cell	B62	s	DateTimeSerialNum
+cell	C62	n	25.0
+cell	D62	n	0.0
+cell	E62	n	0.0
+cell	F62	n	1.0416666666666667
+cell	A63	s	ts_neg_minute
+cell	B63	s	DateTimeSerialNum
+cell	C63	n	0.0
+cell	D63	n	-1.0
+cell	E63	n	0.0
+cell	F63	n	-0.0006944444444444445
+cell	A64	s	ts_90s
+cell	B64	s	DateTimeSerialNum
+cell	C64	n	0.0
+cell	D64	n	0.0
+cell	E64	n	90.0
+cell	F64	n	0.0010416666666666667
+cell	A65	s	ts_neg_hour
+cell	B65	s	DateTimeSerialNum
+cell	C65	n	-1.0
+cell	D65	n	0.0
+cell	E65	n	0.0
+cell	F65	n	-0.041666666666666664
+cell	A66	s	ts_overflow
+cell	B66	s	DateTimeSerialNum
+cell	C66	n	0.0
+cell	D66	n	0.0
+cell	E66	n	40000.0
+cell	F66	e	#VALUE!
+cell	A67	s	hms_noon
+cell	B67	s	DateHms
+cell	C67	n	0.5
+cell	D67	s	12:0:0
+cell	A68	s	hms_quarter_past
+cell	B68	s	DateHms
+cell	C68	n	0.0104166666666667
+cell	D68	s	0:15:0
+cell	A69	s	hms_almost_midnight
+cell	B69	s	DateHms
+cell	C69	n	0.999999
+cell	D69	s	0:0:0
+cell	A70	s	hms_neg
+cell	B70	s	DateHms
+cell	C70	n	-0.25
+cell	D70	s	6:0:0
+cell	A71	s	hms_neg_day
+cell	B71	s	DateHms
+cell	C71	n	-1.75
+cell	D71	s	18:0:0
+cell	A72	s	hms_date_time
+cell	B72	s	DateHms
+cell	C72	n	45306.75
+cell	D72	s	18:0:0
+cell	A73	s	add_days
+cell	B73	s	DateAddDays
+cell	C73	n	45306.0
+cell	D73	n	30.0
+cell	E73	n	45336.0
+cell	A74	s	add_neg_days
+cell	B74	s	DateAddDays
+cell	C74	n	61.0
+cell	D74	n	-1.0
+cell	E74	n	60.0
+cell	A75	s	add_across_60
+cell	B75	s	DateAddDays
+cell	C75	n	59.0
+cell	D75	n	2.0
+cell	E75	n	61.0
+cell	A76	s	add_frac
+cell	B76	s	DateAddDays
+cell	C76	n	45306.0
+cell	D76	n	0.25
+cell	E76	n	45306.25
+cell	A77	s	add_text_date
+cell	B77	s	DateAddDays
+cell	C77	s	2024-01-31
+cell	D77	n	1.0
+cell	E77	n	45323.0
+cell	A78	s	add_date_cell
+cell	B78	s	DateAddDays
+cell	C78	d	59.0
+cell	D78	n	1.0
+cell	E78	n	60.0
+cell	A79	s	add_type_int
+cell	B79	s	DateAddDaysType
+cell	C79	n	45306.0
+cell	D79	n	1.0
+cell	E79	s	Date
+cell	A80	s	add_type_text
+cell	B80	s	DateAddDaysType
+cell	C80	n	45306.0
+cell	D80	s	1
+cell	E80	s	Date
+cell	A81	s	diff_basic
+cell	B81	s	DateDiffDays
+cell	C81	n	45306.0
+cell	D81	n	45000.0
+cell	E81	s	Double 306
+cell	A82	s	diff_neg
+cell	B82	s	DateDiffDays
+cell	C82	n	0.0
+cell	D82	n	1.0
+cell	E82	s	Double -1
+cell	A83	s	diff_time
+cell	B83	s	DateDiffDays
+cell	C83	n	45306.75
+cell	D83	n	45306.0
+cell	E83	s	Double 0.75
+cell	A84	s	diff_cells_feb
+cell	B84	s	DateDiffDays
+cell	C84	d	61.0
+cell	D84	d	59.0
+cell	E84	s	Double 2
+cell	A85	s	cmp_less
+cell	B85	s	DateCompare
+cell	C85	n	45306.0
+cell	D85	n	45307.0
+cell	E85	s	<
+cell	A86	s	cmp_equal
+cell	B86	s	DateCompare
+cell	C86	n	45306.0
+cell	D86	s	2024-01-15
+cell	E86	s	=
+cell	A87	s	cmp_time_same_day
+cell	B87	s	DateCompare
+cell	C87	n	45306.5
+cell	D87	n	45306.0
+cell	E87	s	>
+cell	A88	s	cmp_cell_num
+cell	B88	s	DateCompare
+cell	C88	d	45306.0
+cell	D88	n	45306.0
+cell	E88	s	=
+cell	A89	s	ret_2024
+cell	B89	s	DateReturn
+cell	C89	n	2024.0
+cell	D89	n	1.0
+cell	E89	n	15.0
+cell	F89	n	45306.0
+cell	A90	s	ret_1900_03_01
+cell	B90	s	DateReturn
+cell	C90	n	1900.0
+cell	D90	n	3.0
+cell	E90	n	1.0
+cell	F90	n	61.0
+cell	A91	s	ret_1900_02_28
+cell	B91	s	DateReturn
+cell	C91	n	1900.0
+cell	D91	n	2.0
+cell	E91	n	28.0
+cell	F91	n	60.0
+cell	A92	s	ret_1900_01_01
+cell	B92	s	DateReturn
+cell	C92	n	1900.0
+cell	D92	n	1.0
+cell	E92	n	1.0
+cell	F92	n	2.0
+cell	A93	s	ret_1899_12_31
+cell	B93	s	DateReturn
+cell	C93	n	1899.0
+cell	D93	n	12.0
+cell	E93	n	31.0
+cell	F93	n	1.0
+cell	A94	s	ret_1899_12_30
+cell	B94	s	DateReturn
+cell	C94	n	1899.0
+cell	D94	n	12.0
+cell	E94	n	30.0
+cell	F94	n	0.0
+cell	A95	s	ret_1800
+cell	B95	s	DateReturn
+cell	C95	n	1800.0
+cell	D95	n	1.0
+cell	E95	n	1.0
+cell	F95	n	-36522.0
+cell	A96	s	literal
+cell	B96	s	DateLiteral
+cell	C96	s	45306 0 61
+cell	A97	s	serial_types
+cell	B97	s	DateSerialType
+cell	C97	s	Date Date
+cell	A98	s	assign_num
+cell	B98	s	DateAssign
+cell	C98	n	45306.5
+cell	D98	n	45306.5
+cell	A99	s	assign_text
+cell	B99	s	DateAssign
+cell	C99	s	2024-01-15
+cell	D99	n	45306.0
+cell	A100	s	assign_bad
+cell	B100	s	DateAssign
+cell	C100	s	x
+cell	D100	e	#VALUE!
+cell	A101	s	assign_neg
+cell	B101	s	DateAssign
+cell	C101	n	-1.0
+cell	D101	n	-1.0
+case	arrives_number	D2	DateArrives(C2)	s	Double 45306
+case	arrives_date	D3	DateArrives(C3)	s	Date 45306
+case	arrives_date_1900_01_01	D4	DateArrives(C4)	s	Date 1
+case	arrives_date_1900_02_28	D5	DateArrives(C5)	s	Date 59
+case	arrives_date_1900_02_29	D6	DateArrives(C6)	s	Date 60
+case	arrives_date_1900_03_01	D7	DateArrives(C7)	s	Date 61
+case	arrives_datetime	D8	DateArrives(C8)	s	Date 45306.5
+case	arrives_text	D9	DateArrives(C9)	e	#VALUE!
+case	ds_basic	F10	DateSerialNum(C10,D10,E10)	n	45306.0
+case	ds_month_13	F11	DateSerialNum(C11,D11,E11)	n	45658.0
+case	ds_month_0	F12	DateSerialNum(C12,D12,E12)	n	45261.0
+case	ds_month_neg	F13	DateSerialNum(C13,D13,E13)	n	45231.0
+case	ds_day_0	F14	DateSerialNum(C14,D14,E14)	n	45351.0
+case	ds_day_neg	F15	DateSerialNum(C15,D15,E15)	n	45290.0
+case	ds_day_400	F16	DateSerialNum(C16,D16,E16)	n	45691.0
+case	ds_1899_12_30	F17	DateSerialNum(C17,D17,E17)	n	0.0
+case	ds_1899_12_31	F18	DateSerialNum(C18,D18,E18)	n	1.0
+case	ds_1900_01_01	F19	DateSerialNum(C19,D19,E19)	n	2.0
+case	ds_1900_02_28	F20	DateSerialNum(C20,D20,E20)	n	60.0
+case	ds_1900_02_29	F21	DateSerialNum(C21,D21,E21)	n	61.0
+case	ds_1900_03_01	F22	DateSerialNum(C22,D22,E22)	n	61.0
+case	ds_year_29	F23	DateSerialNum(C23,D23,E23)	n	47119.0
+case	ds_year_30	F24	DateSerialNum(C24,D24,E24)	n	47484.0
+case	ds_year_99	F25	DateSerialNum(C25,D25,E25)	n	36525.0
+case	ds_year_100	F26	DateSerialNum(C26,D26,E26)	n	-657434.0
+case	ds_year_9999	F27	DateSerialNum(C27,D27,E27)	n	2958465.0
+case	ds_year_10000	F28	DateSerialNum(C28,D28,E28)	e	#VALUE!
+case	ds_frac_month	F29	DateSerialNum(C29,D29,E29)	n	45323.0
+case	ds_frac_day	F30	DateSerialNum(C30,D30,E30)	n	45293.0
+case	ds_text_args	F31	DateSerialNum(C31,D31,E31)	n	45351.0
+case	ds_empty_args	F32	DateSerialNum(C32,D32,E32)	n	36494.0
+case	dsymd_leap	F33	DateSerialYmd(C33,D33,E33)	s	2024-3-1
+case	dsymd_non_leap	F34	DateSerialYmd(C34,D34,E34)	s	2023-3-1
+case	dsymd_1900_feb	F35	DateSerialYmd(C35,D35,E35)	s	1900-3-1
+case	dsymd_month_25	F36	DateSerialYmd(C36,D36,E36)	s	2026-1-31
+case	ymd_0	D37	DateYmd(C37)	s	1899-12-30
+case	ymd_1	D38	DateYmd(C38)	s	1899-12-31
+case	ymd_59	D39	DateYmd(C39)	s	1900-2-27
+case	ymd_60	D40	DateYmd(C40)	s	1900-2-28
+case	ymd_61	D41	DateYmd(C41)	s	1900-3-1
+case	ymd_neg	D42	DateYmd(C42)	s	1899-12-29
+case	ymd_frac	D43	DateYmd(C43)	s	2024-1-15
+case	ymd_big	D44	DateYmd(C44)	s	9999-12-31
+case	ymd_too_big	D45	DateYmd(C45)	e	#VALUE!
+case	ymd_date_cell	D46	DateYmd(C46)	s	1899-12-31
+case	ymd_date_cell_feb28	D47	DateYmd(C47)	s	1900-2-27
+case	ymd_text	D48	DateYmd(C48)	s	2024-1-15
+case	ymd_text_bad	D49	DateYmd(C49)	e	#VALUE!
+case	ymd_empty	D50	DateYmd(C50)	s	1899-12-30
+case	ymd_true	D51	DateYmd(C51)	s	1899-12-29
+case	wd_0	D52	DateWeekday(C52)	n	7.0
+case	wd_1	D53	DateWeekday(C53)	n	1.0
+case	wd_60	D54	DateWeekday(C54)	n	4.0
+case	wd_61	D55	DateWeekday(C55)	n	5.0
+case	wd_2024	D56	DateWeekday(C56)	n	2.0
+case	wd_monday_first	E57	DateWeekday(C57,D57)	n	1.0
+case	wd_saturday_first	E58	DateWeekday(C58,D58)	n	3.0
+case	wd_bad_first	E59	DateWeekday(C59,D59)	e	#VALUE!
+case	wd_neg	D60	DateWeekday(C60)	n	6.0
+case	ts_noon	F61	DateTimeSerialNum(C61,D61,E61)	n	0.5
+case	ts_25h	F62	DateTimeSerialNum(C62,D62,E62)	n	1.0416666666666667
+case	ts_neg_minute	F63	DateTimeSerialNum(C63,D63,E63)	n	-0.0006944444444444445
+case	ts_90s	F64	DateTimeSerialNum(C64,D64,E64)	n	0.0010416666666666667
+case	ts_neg_hour	F65	DateTimeSerialNum(C65,D65,E65)	n	-0.041666666666666664
+case	ts_overflow	F66	DateTimeSerialNum(C66,D66,E66)	e	#VALUE!
+case	hms_noon	D67	DateHms(C67)	s	12:0:0
+case	hms_quarter_past	D68	DateHms(C68)	s	0:15:0
+case	hms_almost_midnight	D69	DateHms(C69)	s	0:0:0
+case	hms_neg	D70	DateHms(C70)	s	6:0:0
+case	hms_neg_day	D71	DateHms(C71)	s	18:0:0
+case	hms_date_time	D72	DateHms(C72)	s	18:0:0
+case	add_days	E73	DateAddDays(C73,D73)	n	45336.0
+case	add_neg_days	E74	DateAddDays(C74,D74)	n	60.0
+case	add_across_60	E75	DateAddDays(C75,D75)	n	61.0
+case	add_frac	E76	DateAddDays(C76,D76)	n	45306.25
+case	add_text_date	E77	DateAddDays(C77,D77)	n	45323.0
+case	add_date_cell	E78	DateAddDays(C78,D78)	n	60.0
+case	add_type_int	E79	DateAddDaysType(C79,D79)	s	Date
+case	add_type_text	E80	DateAddDaysType(C80,D80)	s	Date
+case	diff_basic	E81	DateDiffDays(C81,D81)	s	Double 306
+case	diff_neg	E82	DateDiffDays(C82,D82)	s	Double -1
+case	diff_time	E83	DateDiffDays(C83,D83)	s	Double 0.75
+case	diff_cells_feb	E84	DateDiffDays(C84,D84)	s	Double 2
+case	cmp_less	E85	DateCompare(C85,D85)	s	<
+case	cmp_equal	E86	DateCompare(C86,D86)	s	=
+case	cmp_time_same_day	E87	DateCompare(C87,D87)	s	>
+case	cmp_cell_num	E88	DateCompare(C88,D88)	s	=
+case	ret_2024	F89	DateReturn(C89,D89,E89)	n	45306.0
+case	ret_1900_03_01	F90	DateReturn(C90,D90,E90)	n	61.0
+case	ret_1900_02_28	F91	DateReturn(C91,D91,E91)	n	60.0
+case	ret_1900_01_01	F92	DateReturn(C92,D92,E92)	n	2.0
+case	ret_1899_12_31	F93	DateReturn(C93,D93,E93)	n	1.0
+case	ret_1899_12_30	F94	DateReturn(C94,D94,E94)	n	0.0
+case	ret_1800	F95	DateReturn(C95,D95,E95)	n	-36522.0
+case	literal	C96	DateLiteral()	s	45306 0 61
+case	serial_types	C97	DateSerialType()	s	Date Date
+case	assign_num	D98	DateAssign(C98)	n	45306.5
+case	assign_text	D99	DateAssign(C99)	n	45306.0
+case	assign_bad	D100	DateAssign(C100)	e	#VALUE!
+case	assign_neg	D101	DateAssign(C101)	n	-1.0
