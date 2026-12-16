@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://codcel.io">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/codcel-io/codcel-table-engine/refs/tags/release-0.1.9/assets/codcel-logo-lockup-dark.svg">
-      <img src="https://raw.githubusercontent.com/codcel-io/codcel-table-engine/refs/tags/release-0.1.9/assets/codcel-logo-lockup.svg" alt="Codcel" width="320">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/codcel-io/codcel-vba-engine/refs/heads/main/assets/codcel-logo-lockup-dark.svg">
+      <img src="https://raw.githubusercontent.com/codcel-io/codcel-vba-engine/refs/heads/main/assets/codcel-logo-lockup.svg" alt="Codcel" width="320">
     </picture>
   </a>
 </p>
