@@ -29,7 +29,7 @@ targets = ["x86_64-unknown-linux-gnu"]
 
 [dependencies]
 codcel-calculation-engine = { git = "https://github.com/codcel-io/codcel-calculation-engine.git", branch = "pre-release-0.2.1" }
-chrono = "0.4.45"
+chrono = "0.4.46"
 
 [lints.clippy]
 unwrap_used = "deny"
