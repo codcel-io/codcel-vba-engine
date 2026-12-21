@@ -37,7 +37,7 @@ This crate is the runtime only. It does not read or convert VBA source; Codcel d
 
 ```toml
 [dependencies]
-codcel-vba-engine = "0.2.0"
+codcel-vba-engine = "0.2.1"
 ```
 
 ```rust
