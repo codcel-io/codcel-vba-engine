@@ -1,0 +1,220 @@
+# Excel's saved results for the err-object VBA test workbook. Generated; don't edit.
+sheet	err-object	47	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	eo_helperreads
+cell	B2	s	EoHelperReads
+cell	C2	s	1000 1000
+cell	A3	s	eo_afterplainhelper
+cell	B3	s	EoAfterPlainHelper
+cell	C3	n	1000.0
+cell	A4	s	eo_afterswallow
+cell	B4	s	EoAfterSwallow
+cell	C4	s	1001 1001
+cell	A5	s	eo_afterhandled
+cell	B5	s	EoAfterHandled
+cell	C5	s	1002 0
+cell	A6	s	eo_handlerswallow
+cell	B6	s	EoHandlerSwallow
+cell	C6	s	1001 1001
+cell	A7	s	eo_handlerhandled
+cell	B7	s	EoHandlerHandled
+cell	C7	s	1002 0
+cell	A8	s	eo_helperclears
+cell	B8	s	EoHelperClears
+cell	C8	n	0.0
+cell	A9	s	eo_helperturnsoff
+cell	B9	s	EoHelperTurnsOff
+cell	C9	n	0.0
+cell	A10	s	eo_resumenexthelper
+cell	B10	s	EoResumeNextHelper
+cell	C10	s	1000 1000
+cell	A11	s	eo_setnumber
+cell	B11	s	EoSetNumber
+cell	C11	s	77 77
+cell	A12	s	eo_source
+cell	B12	s	EoSource
+cell	C12	s	1003|MySource|My text
+cell	A13	s	eo_sourcedefault
+cell	B13	s	EoSourceDefault
+cell	C13	s	VBAProject
+cell	A14	s	eo_sourcecleared
+cell	B14	s	EoSourceCleared
+cell	C14	s	[][]
+cell	A15	s	eo_reraise
+cell	B15	s	EoReraise
+cell	C15	s	1003|MySource>Inner|My text!
+cell	A16	s	eo_erlnone
+cell	B16	s	EoErlNone
+cell	C16	n	0.0
+cell	A17	s	eo_alone0
+cell	B17	s	EoErrAlone
+cell	C17	n	0.0
+cell	D17	s	failed 11
+cell	A18	s	eo_aloneif0
+cell	B18	s	EoErrAloneIf
+cell	C18	n	0.0
+cell	D18	s	failed
+cell	A19	s	eo_alone2
+cell	B19	s	EoErrAlone
+cell	C19	n	2.0
+cell	D19	s	ok 0
+cell	A20	s	eo_aloneif2
+cell	B20	s	EoErrAloneIf
+cell	C20	n	2.0
+cell	D20	s	ok
+cell	A21	s	eo_src_rt
+cell	B21	s	EoSourceRuntime
+cell	C21	n	0.0
+cell	D21	s	VBAProject
+cell	A22	s	eo_stmt5
+cell	B22	s	EoErrorStatement
+cell	C22	n	5.0
+cell	D22	n	5.0
+cell	A23	s	eo_stmt6
+cell	B23	s	EoErrorStatement
+cell	C23	n	6.0
+cell	D23	n	6.0
+cell	A24	s	eo_stmt11
+cell	B24	s	EoErrorStatement
+cell	C24	n	11.0
+cell	D24	n	11.0
+cell	A25	s	eo_stmt13
+cell	B25	s	EoErrorStatement
+cell	C25	n	13.0
+cell	D25	n	13.0
+cell	A26	s	eo_stmt0
+cell	B26	s	EoErrorStatement
+cell	C26	n	0.0
+cell	D26	n	5.0
+cell	A27	s	eo_stmt1000
+cell	B27	s	EoErrorStatement
+cell	C27	n	1000.0
+cell	D27	n	1000.0
+cell	A28	s	eo_stmt70000
+cell	B28	s	EoErrorStatement
+cell	C28	n	70000.0
+cell	D28	n	5.0
+cell	A29	s	eo_fn5
+cell	B29	s	EoErrorFunction
+cell	C29	n	5.0
+cell	D29	s	True True Invalid procedure call or argument
+cell	A30	s	eo_fn6
+cell	B30	s	EoErrorFunction
+cell	C30	n	6.0
+cell	D30	s	True True Overflow
+cell	A31	s	eo_fn9
+cell	B31	s	EoErrorFunction
+cell	C31	n	9.0
+cell	D31	s	True True Subscript out of range
+cell	A32	s	eo_fn11
+cell	B32	s	EoErrorFunction
+cell	C32	n	11.0
+cell	D32	s	True True Division by zero
+cell	A33	s	eo_fn13
+cell	B33	s	EoErrorFunction
+cell	C33	n	13.0
+cell	D33	s	True True Type mismatch
+cell	A34	s	eo_fn91
+cell	B34	s	EoErrorFunction
+cell	C34	n	91.0
+cell	D34	s	True True Object variable or With block variable not set
+cell	A35	s	eo_fn94
+cell	B35	s	EoErrorFunction
+cell	C35	n	94.0
+cell	D35	s	True True Invalid use of Null
+cell	A36	s	eo_fn424
+cell	B36	s	EoErrorFunction
+cell	C36	n	424.0
+cell	D36	s	True True Object required
+cell	A37	s	eo_fn438
+cell	B37	s	EoErrorFunction
+cell	C37	n	438.0
+cell	D37	s	True True Object doesn't support this property or method
+cell	A38	s	eo_fn448
+cell	B38	s	EoErrorFunction
+cell	C38	n	448.0
+cell	D38	s	True True Named argument not found
+cell	A39	s	eo_fn449
+cell	B39	s	EoErrorFunction
+cell	C39	n	449.0
+cell	D39	s	True True Argument not optional
+cell	A40	s	eo_fn450
+cell	B40	s	EoErrorFunction
+cell	C40	n	450.0
+cell	D40	s	True True Wrong number of arguments or invalid property assignment
+cell	A41	s	eo_fn457
+cell	B41	s	EoErrorFunction
+cell	C41	n	457.0
+cell	D41	s	True True This key is already associated with an element of this collection
+cell	A42	s	eo_fn1000
+cell	B42	s	EoErrorFunction
+cell	C42	n	1000.0
+cell	D42	s	True True Application-defined or object-defined error
+cell	A43	s	eo_erl0
+cell	B43	s	EoErl
+cell	C43	n	0.0
+cell	D43	n	10.0
+cell	A44	s	eo_erl1
+cell	B44	s	EoErl
+cell	C44	n	1.0
+cell	D44	n	20.0
+cell	A45	s	eo_erl2
+cell	B45	s	EoErl
+cell	C45	n	2.0
+cell	D45	n	20.0
+cell	A46	s	eo_erl3
+cell	B46	s	EoErl
+cell	C46	n	3.0
+cell	D46	n	30.0
+cell	A47	s	eo_erl9
+cell	B47	s	EoErl
+cell	C47	n	9.0
+cell	D47	s	none 0
+case	eo_helperreads	C2	EoHelperReads()	s	1000 1000
+case	eo_afterplainhelper	C3	EoAfterPlainHelper()	n	1000.0
+case	eo_afterswallow	C4	EoAfterSwallow()	s	1001 1001
+case	eo_afterhandled	C5	EoAfterHandled()	s	1002 0
+case	eo_handlerswallow	C6	EoHandlerSwallow()	s	1001 1001
+case	eo_handlerhandled	C7	EoHandlerHandled()	s	1002 0
+case	eo_helperclears	C8	EoHelperClears()	n	0.0
+case	eo_helperturnsoff	C9	EoHelperTurnsOff()	n	0.0
+case	eo_resumenexthelper	C10	EoResumeNextHelper()	s	1000 1000
+case	eo_setnumber	C11	EoSetNumber()	s	77 77
+case	eo_source	C12	EoSource()	s	1003|MySource|My text
+case	eo_sourcedefault	C13	EoSourceDefault()	s	VBAProject
+case	eo_sourcecleared	C14	EoSourceCleared()	s	[][]
+case	eo_reraise	C15	EoReraise()	s	1003|MySource>Inner|My text!
+case	eo_erlnone	C16	EoErlNone()	n	0.0
+case	eo_alone0	D17	EoErrAlone(C17)	s	failed 11
+case	eo_aloneif0	D18	EoErrAloneIf(C18)	s	failed
+case	eo_alone2	D19	EoErrAlone(C19)	s	ok 0
+case	eo_aloneif2	D20	EoErrAloneIf(C20)	s	ok
+case	eo_src_rt	D21	EoSourceRuntime(C21)	s	VBAProject
+case	eo_stmt5	D22	EoErrorStatement(C22)	n	5.0
+case	eo_stmt6	D23	EoErrorStatement(C23)	n	6.0
+case	eo_stmt11	D24	EoErrorStatement(C24)	n	11.0
+case	eo_stmt13	D25	EoErrorStatement(C25)	n	13.0
+case	eo_stmt0	D26	EoErrorStatement(C26)	n	5.0
+case	eo_stmt1000	D27	EoErrorStatement(C27)	n	1000.0
+case	eo_stmt70000	D28	EoErrorStatement(C28)	n	5.0
+case	eo_fn5	D29	EoErrorFunction(C29)	s	True True Invalid procedure call or argument
+case	eo_fn6	D30	EoErrorFunction(C30)	s	True True Overflow
+case	eo_fn9	D31	EoErrorFunction(C31)	s	True True Subscript out of range
+case	eo_fn11	D32	EoErrorFunction(C32)	s	True True Division by zero
+case	eo_fn13	D33	EoErrorFunction(C33)	s	True True Type mismatch
+case	eo_fn91	D34	EoErrorFunction(C34)	s	True True Object variable or With block variable not set
+case	eo_fn94	D35	EoErrorFunction(C35)	s	True True Invalid use of Null
+case	eo_fn424	D36	EoErrorFunction(C36)	s	True True Object required
+case	eo_fn438	D37	EoErrorFunction(C37)	s	True True Object doesn't support this property or method
+case	eo_fn448	D38	EoErrorFunction(C38)	s	True True Named argument not found
+case	eo_fn449	D39	EoErrorFunction(C39)	s	True True Argument not optional
+case	eo_fn450	D40	EoErrorFunction(C40)	s	True True Wrong number of arguments or invalid property assignment
+case	eo_fn457	D41	EoErrorFunction(C41)	s	True True This key is already associated with an element of this collection
+case	eo_fn1000	D42	EoErrorFunction(C42)	s	True True Application-defined or object-defined error
+case	eo_erl0	D43	EoErl(C43)	n	10.0
+case	eo_erl1	D44	EoErl(C44)	n	20.0
+case	eo_erl2	D45	EoErl(C45)	n	20.0
+case	eo_erl3	D46	EoErl(C46)	n	30.0
+case	eo_erl9	D47	EoErl(C47)	s	none 0

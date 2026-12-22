@@ -1,0 +1,93 @@
+# Excel's saved results for the evaluation-order VBA test workbook. Generated; don't edit.
+sheet	evaluation-order	23	3
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	eo_byte
+cell	B2	s	EoByte
+cell	C2	e	#VALUE!
+cell	A3	s	eo_integer
+cell	B3	s	EoInteger
+cell	C3	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+cell	A4	s	eo_long
+cell	B4	s	EoLong
+cell	C4	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+cell	A5	s	eo_longlong
+cell	B5	s	EoLongLong
+cell	C5	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+cell	A6	s	eo_single
+cell	B6	s	EoSingle
+cell	C6	s	0 4/5 True 0 5,5 0 0 5 0 -10
+cell	A7	s	eo_double
+cell	B7	s	EoDouble
+cell	C7	s	0 4/5 True 0 5,5 0 0 5 0 -10
+cell	A8	s	eo_currency
+cell	B8	s	EoCurrency
+cell	C8	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+cell	A9	s	eo_date
+cell	B9	s	EoDate
+cell	C9	s	0 03/01/1900/04/01/1900 True 0 04/01/1900,04/01/1900 0 0 04/01/1900 0 -10
+cell	A10	s	eo_string
+cell	B10	s	EoString
+cell	C10	s	0 4/5 True 0 5,5 0 0 5 0 -10
+cell	A11	s	eo_variant
+cell	B11	s	EoVariant
+cell	C11	s	0 4/5 True 0 5,5 0 0 3 0 -9
+cell	A12	s	eo_iflong
+cell	B12	s	EoIfLong
+cell	C12	s	old
+cell	A13	s	eo_ifdouble
+cell	B13	s	EoIfDouble
+cell	C13	s	new
+cell	A14	s	eo_chainlong
+cell	B14	s	EoChainLong
+cell	C14	n	14.0
+cell	A15	s	eo_chaindouble
+cell	B15	s	EoChainDouble
+cell	C15	n	15.0
+cell	A16	s	eo_leftlong
+cell	B16	s	EoLeftLong
+cell	C16	s	-2.5 -1 1 0 False5 False
+cell	A17	s	eo_leftdouble
+cell	B17	s	EoLeftDouble
+cell	C17	s	-2.5 0 -2.76393202250021 0 False5 True 20 0
+cell	A18	s	eo_leftstring
+cell	B18	s	EoLeftString
+cell	C18	s	55 35 45 False
+cell	A19	s	eo_leftvariant
+cell	B19	s	EoLeftVariant
+cell	C19	s	55 False -1 5
+cell	A20	s	eo_arguments
+cell	B20	s	EoArguments
+cell	C20	s	5,6 5,6 555 55 5
+cell	A21	s	eo_targetindex
+cell	B21	s	EoTargetIndex
+cell	C21	s	0 5
+cell	A22	s	eo_readindex
+cell	B22	s	EoReadIndex
+cell	C22	s	45 55
+cell	A23	s	eo_module
+cell	B23	s	EoModule
+cell	C23	s	-1 0 0 0 5,5 5,5 5 -1 4/5
+case	eo_byte	C2	EoByte()	e	#VALUE!
+case	eo_integer	C3	EoInteger()	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+case	eo_long	C4	EoLong()	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+case	eo_longlong	C5	EoLongLong()	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+case	eo_single	C6	EoSingle()	s	0 4/5 True 0 5,5 0 0 5 0 -10
+case	eo_double	C7	EoDouble()	s	0 4/5 True 0 5,5 0 0 5 0 -10
+case	eo_currency	C8	EoCurrency()	s	-1 4/5 False 0 5,5 -1 -1 3 -1 -9
+case	eo_date	C9	EoDate()	s	0 03/01/1900/04/01/1900 True 0 04/01/1900,04/01/1900 0 0 04/01/1900 0 -10
+case	eo_string	C10	EoString()	s	0 4/5 True 0 5,5 0 0 5 0 -10
+case	eo_variant	C11	EoVariant()	s	0 4/5 True 0 5,5 0 0 3 0 -9
+case	eo_iflong	C12	EoIfLong()	s	old
+case	eo_ifdouble	C13	EoIfDouble()	s	new
+case	eo_chainlong	C14	EoChainLong()	n	14.0
+case	eo_chaindouble	C15	EoChainDouble()	n	15.0
+case	eo_leftlong	C16	EoLeftLong()	s	-2.5 -1 1 0 False5 False
+case	eo_leftdouble	C17	EoLeftDouble()	s	-2.5 0 -2.76393202250021 0 False5 True 20 0
+case	eo_leftstring	C18	EoLeftString()	s	55 35 45 False
+case	eo_leftvariant	C19	EoLeftVariant()	s	55 False -1 5
+case	eo_arguments	C20	EoArguments()	s	5,6 5,6 555 55 5
+case	eo_targetindex	C21	EoTargetIndex()	s	0 5
+case	eo_readindex	C22	EoReadIndex()	s	45 55
+case	eo_module	C23	EoModule()	s	-1 0 0 0 5,5 5,5 5 -1 4/5

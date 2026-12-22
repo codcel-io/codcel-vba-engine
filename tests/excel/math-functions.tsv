@@ -1,0 +1,696 @@
+# Excel's saved results for the math-functions VBA test workbook. Generated; don't edit.
+sheet	math-functions	115	7
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	sin_1
+cell	B2	s	MathCall
+cell	C2	s	sin
+cell	D2	n	0.0
+cell	E2	n	0.0
+cell	A3	s	sin_2
+cell	B3	s	MathCall
+cell	C3	s	sin
+cell	D3	n	1.0
+cell	E3	n	0.8414709848078965
+cell	A4	s	sin_3
+cell	B4	s	MathCall
+cell	C4	s	sin
+cell	D4	n	-2.5
+cell	E4	n	-0.5984721441039565
+cell	A5	s	sin_4
+cell	B5	s	MathCall
+cell	C5	s	sin
+cell	D5	n	100.0
+cell	E5	n	-0.5063656411097588
+cell	A6	s	sin_5
+cell	B6	s	MathCall
+cell	C6	s	sin
+cell	D6	s	0.5
+cell	E6	n	0.479425538604203
+cell	A7	s	sin_6
+cell	B7	s	MathCall
+cell	C7	s	sin
+cell	D7	b	TRUE
+cell	E7	n	-0.8414709848078965
+cell	A8	s	sin_7
+cell	B8	s	MathCall
+cell	C8	s	sin
+cell	E8	n	0.0
+cell	A9	s	sin_8
+cell	B9	s	MathCall
+cell	C9	s	sin
+cell	D9	s	x
+cell	E9	e	#VALUE!
+cell	A10	s	cos_1
+cell	B10	s	MathCall
+cell	C10	s	cos
+cell	D10	n	0.0
+cell	E10	n	1.0
+cell	A11	s	cos_2
+cell	B11	s	MathCall
+cell	C11	s	cos
+cell	D11	n	1.0
+cell	E11	n	0.5403023058681397
+cell	A12	s	cos_3
+cell	B12	s	MathCall
+cell	C12	s	cos
+cell	D12	n	-2.5
+cell	E12	n	-0.8011436155469337
+cell	A13	s	cos_4
+cell	B13	s	MathCall
+cell	C13	s	cos
+cell	D13	n	100.0
+cell	E13	n	0.8623188722876839
+cell	A14	s	cos_5
+cell	B14	s	MathCall
+cell	C14	s	cos
+cell	D14	s	0.5
+cell	E14	n	0.8775825618903728
+cell	A15	s	cos_6
+cell	B15	s	MathCall
+cell	C15	s	cos
+cell	E15	n	1.0
+cell	A16	s	cos_7
+cell	B16	s	MathCall
+cell	C16	s	cos
+cell	D16	s	x
+cell	E16	e	#VALUE!
+cell	A17	s	tan_1
+cell	B17	s	MathCall
+cell	C17	s	tan
+cell	D17	n	0.0
+cell	E17	n	0.0
+cell	A18	s	tan_2
+cell	B18	s	MathCall
+cell	C18	s	tan
+cell	D18	n	1.0
+cell	E18	n	1.5574077246549025
+cell	A19	s	tan_3
+cell	B19	s	MathCall
+cell	C19	s	tan
+cell	D19	n	-2.5
+cell	E19	n	0.7470222972386603
+cell	A20	s	tan_4
+cell	B20	s	MathCall
+cell	C20	s	tan
+cell	D20	n	1.57079632679489
+cell	E20	n	148752623989353.72
+cell	A21	s	tan_5
+cell	B21	s	MathCall
+cell	C21	s	tan
+cell	D21	s	x
+cell	E21	e	#VALUE!
+cell	A22	s	atn_1
+cell	B22	s	MathCall
+cell	C22	s	atn
+cell	D22	n	0.0
+cell	E22	n	0.0
+cell	A23	s	atn_2
+cell	B23	s	MathCall
+cell	C23	s	atn
+cell	D23	n	1.0
+cell	E23	n	0.7853981633974483
+cell	A24	s	atn_3
+cell	B24	s	MathCall
+cell	C24	s	atn
+cell	D24	n	-1.0
+cell	E24	n	-0.7853981633974483
+cell	A25	s	atn_4
+cell	B25	s	MathCall
+cell	C25	s	atn
+cell	D25	n	10000000000.0
+cell	E25	n	1.5707963266948965
+cell	A26	s	atn_5
+cell	B26	s	MathCall
+cell	C26	s	atn
+cell	D26	s	0.5
+cell	E26	n	0.4636476090008061
+cell	A27	s	atn_6
+cell	B27	s	MathCall
+cell	C27	s	atn
+cell	D27	s	x
+cell	E27	e	#VALUE!
+cell	A28	s	exp_1
+cell	B28	s	MathCall
+cell	C28	s	exp
+cell	D28	n	0.0
+cell	E28	n	1.0
+cell	A29	s	exp_2
+cell	B29	s	MathCall
+cell	C29	s	exp
+cell	D29	n	1.0
+cell	E29	n	2.718281828459045
+cell	A30	s	exp_3
+cell	B30	s	MathCall
+cell	C30	s	exp
+cell	D30	n	-1.0
+cell	E30	n	0.36787944117144233
+cell	A31	s	exp_4
+cell	B31	s	MathCall
+cell	C31	s	exp
+cell	D31	n	709.0
+cell	E31	n	8.218407461554972e307
+cell	A32	s	exp_5
+cell	B32	s	MathCall
+cell	C32	s	exp
+cell	D32	n	710.0
+cell	E32	e	#VALUE!
+cell	A33	s	exp_6
+cell	B33	s	MathCall
+cell	C33	s	exp
+cell	D33	n	-800.0
+cell	E33	n	0.0
+cell	A34	s	exp_7
+cell	B34	s	MathCall
+cell	C34	s	exp
+cell	D34	s	2
+cell	E34	n	7.38905609893065
+cell	A35	s	exp_8
+cell	B35	s	MathCall
+cell	C35	s	exp
+cell	D35	s	x
+cell	E35	e	#VALUE!
+cell	A36	s	log_1
+cell	B36	s	MathCall
+cell	C36	s	log
+cell	D36	n	1.0
+cell	E36	n	0.0
+cell	A37	s	log_2
+cell	B37	s	MathCall
+cell	C37	s	log
+cell	D37	n	2.71828182845904
+cell	E37	n	0.9999999999999981
+cell	A38	s	log_3
+cell	B38	s	MathCall
+cell	C38	s	log
+cell	D38	n	0.5
+cell	E38	n	-0.6931471805599453
+cell	A39	s	log_4
+cell	B39	s	MathCall
+cell	C39	s	log
+cell	D39	n	1e300
+cell	E39	n	690.7755278982137
+cell	A40	s	log_5
+cell	B40	s	MathCall
+cell	C40	s	log
+cell	D40	n	0.0
+cell	E40	e	#VALUE!
+cell	A41	s	log_6
+cell	B41	s	MathCall
+cell	C41	s	log
+cell	D41	n	-1.0
+cell	E41	e	#VALUE!
+cell	A42	s	log_7
+cell	B42	s	MathCall
+cell	C42	s	log
+cell	E42	e	#VALUE!
+cell	A43	s	log_8
+cell	B43	s	MathCall
+cell	C43	s	log
+cell	D43	s	x
+cell	E43	e	#VALUE!
+cell	A44	s	sqr_1
+cell	B44	s	MathCall
+cell	C44	s	sqr
+cell	D44	n	0.0
+cell	E44	n	0.0
+cell	A45	s	sqr_2
+cell	B45	s	MathCall
+cell	C45	s	sqr
+cell	D45	n	2.0
+cell	E45	n	1.4142135623730951
+cell	A46	s	sqr_3
+cell	B46	s	MathCall
+cell	C46	s	sqr
+cell	D46	n	1e300
+cell	E46	n	1e150
+cell	A47	s	sqr_4
+cell	B47	s	MathCall
+cell	C47	s	sqr
+cell	D47	n	-1.0
+cell	E47	e	#VALUE!
+cell	A48	s	sqr_5
+cell	B48	s	MathCall
+cell	C48	s	sqr
+cell	D48	s	9
+cell	E48	n	3.0
+cell	A49	s	sqr_6
+cell	B49	s	MathCall
+cell	C49	s	sqr
+cell	E49	n	0.0
+cell	A50	s	sqr_7
+cell	B50	s	MathCall
+cell	C50	s	sqr
+cell	D50	s	x
+cell	E50	e	#VALUE!
+cell	A51	s	sgn_1
+cell	B51	s	MathCall
+cell	C51	s	sgn
+cell	D51	n	-2.5
+cell	E51	n	-1.0
+cell	A52	s	sgn_2
+cell	B52	s	MathCall
+cell	C52	s	sgn
+cell	D52	n	0.0
+cell	E52	n	0.0
+cell	A53	s	sgn_3
+cell	B53	s	MathCall
+cell	C53	s	sgn
+cell	D53	n	3.0
+cell	E53	n	1.0
+cell	A54	s	sgn_4
+cell	B54	s	MathCall
+cell	C54	s	sgn
+cell	D54	s	-4
+cell	E54	n	-1.0
+cell	A55	s	sgn_5
+cell	B55	s	MathCall
+cell	C55	s	sgn
+cell	D55	b	TRUE
+cell	E55	n	-1.0
+cell	A56	s	sgn_6
+cell	B56	s	MathCall
+cell	C56	s	sgn
+cell	E56	n	0.0
+cell	A57	s	sgn_7
+cell	B57	s	MathCall
+cell	C57	s	sgn
+cell	D57	s	x
+cell	E57	e	#VALUE!
+cell	A58	s	abs_1
+cell	B58	s	MathCall
+cell	C58	s	abs
+cell	D58	n	-2.5
+cell	E58	n	2.5
+cell	A59	s	abs_2
+cell	B59	s	MathCall
+cell	C59	s	abs
+cell	D59	n	0.0
+cell	E59	n	0.0
+cell	A60	s	abs_3
+cell	B60	s	MathCall
+cell	C60	s	abs
+cell	D60	n	3.0
+cell	E60	n	3.0
+cell	A61	s	abs_4
+cell	B61	s	MathCall
+cell	C61	s	abs
+cell	D61	s	-4
+cell	E61	n	4.0
+cell	A62	s	abs_5
+cell	B62	s	MathCall
+cell	C62	s	abs
+cell	D62	b	TRUE
+cell	E62	n	1.0
+cell	A63	s	abs_6
+cell	B63	s	MathCall
+cell	C63	s	abs
+cell	E63	n	0.0
+cell	A64	s	abs_7
+cell	B64	s	MathCall
+cell	C64	s	abs
+cell	D64	s	x
+cell	E64	e	#VALUE!
+cell	A65	s	err_exp_710
+cell	B65	s	MathErr
+cell	C65	s	exp
+cell	D65	n	710.0
+cell	E65	n	6.0
+cell	A66	s	err_log_0
+cell	B66	s	MathErr
+cell	C66	s	log
+cell	D66	n	0.0
+cell	E66	n	5.0
+cell	A67	s	err_log_neg1
+cell	B67	s	MathErr
+cell	C67	s	log
+cell	D67	n	-1.0
+cell	E67	n	5.0
+cell	A68	s	err_sqr_neg1
+cell	B68	s	MathErr
+cell	C68	s	sqr
+cell	D68	n	-1.0
+cell	E68	n	5.0
+cell	A69	s	err_sin_x
+cell	B69	s	MathErr
+cell	C69	s	sin
+cell	D69	s	x
+cell	E69	n	13.0
+cell	A70	s	err_sgn_x
+cell	B70	s	MathErr
+cell	C70	s	sgn
+cell	D70	s	x
+cell	E70	n	13.0
+cell	A71	s	err_abs_1
+cell	B71	s	MathErr
+cell	C71	s	abs
+cell	D71	n	1.0
+cell	E71	n	0.0
+cell	A72	s	type_sgn_int
+cell	B72	s	MathType
+cell	C72	s	sgn
+cell	D72	s	int
+cell	E72	n	1.0
+cell	F72	s	Integer
+cell	A73	s	type_sgn_lng
+cell	B73	s	MathType
+cell	C73	s	sgn
+cell	D73	s	lng
+cell	E73	n	1.0
+cell	F73	s	Integer
+cell	A74	s	type_sgn_sng
+cell	B74	s	MathType
+cell	C74	s	sgn
+cell	D74	s	sng
+cell	E74	n	1.0
+cell	F74	s	Integer
+cell	A75	s	type_sgn_cur
+cell	B75	s	MathType
+cell	C75	s	sgn
+cell	D75	s	cur
+cell	E75	n	1.0
+cell	F75	s	Integer
+cell	A76	s	type_sgn_byte
+cell	B76	s	MathType
+cell	C76	s	sgn
+cell	D76	s	byte
+cell	E76	n	1.0
+cell	F76	s	Integer
+cell	A77	s	type_sgn_bool
+cell	B77	s	MathType
+cell	C77	s	sgn
+cell	D77	s	bool
+cell	E77	n	1.0
+cell	F77	s	Integer
+cell	A78	s	type_sgn_date
+cell	B78	s	MathType
+cell	C78	s	sgn
+cell	D78	s	date
+cell	E78	n	1.0
+cell	F78	s	Integer
+cell	A79	s	type_sgn_dbl
+cell	B79	s	MathType
+cell	C79	s	sgn
+cell	D79	s	dbl
+cell	E79	n	1.0
+cell	F79	s	Integer
+cell	A80	s	type_abs_int
+cell	B80	s	MathType
+cell	C80	s	abs
+cell	D80	s	int
+cell	E80	n	1.0
+cell	F80	s	Integer
+cell	A81	s	type_abs_lng
+cell	B81	s	MathType
+cell	C81	s	abs
+cell	D81	s	lng
+cell	E81	n	1.0
+cell	F81	s	Long
+cell	A82	s	type_abs_sng
+cell	B82	s	MathType
+cell	C82	s	abs
+cell	D82	s	sng
+cell	E82	n	1.0
+cell	F82	s	Single
+cell	A83	s	type_abs_cur
+cell	B83	s	MathType
+cell	C83	s	abs
+cell	D83	s	cur
+cell	E83	n	1.0
+cell	F83	s	Currency
+cell	A84	s	type_abs_byte
+cell	B84	s	MathType
+cell	C84	s	abs
+cell	D84	s	byte
+cell	E84	n	1.0
+cell	F84	s	Byte
+cell	A85	s	type_abs_bool
+cell	B85	s	MathType
+cell	C85	s	abs
+cell	D85	s	bool
+cell	E85	n	1.0
+cell	F85	s	Integer
+cell	A86	s	type_abs_date
+cell	B86	s	MathType
+cell	C86	s	abs
+cell	D86	s	date
+cell	E86	n	1.0
+cell	F86	s	Date
+cell	A87	s	type_abs_dbl
+cell	B87	s	MathType
+cell	C87	s	abs
+cell	D87	s	dbl
+cell	E87	n	1.0
+cell	F87	s	Double
+cell	A88	s	type_sqr_int
+cell	B88	s	MathType
+cell	C88	s	sqr
+cell	D88	s	int
+cell	E88	n	1.0
+cell	F88	s	Double
+cell	A89	s	type_sqr_lng
+cell	B89	s	MathType
+cell	C89	s	sqr
+cell	D89	s	lng
+cell	E89	n	1.0
+cell	F89	s	Double
+cell	A90	s	type_sqr_sng
+cell	B90	s	MathType
+cell	C90	s	sqr
+cell	D90	s	sng
+cell	E90	n	1.0
+cell	F90	s	Double
+cell	A91	s	type_sqr_cur
+cell	B91	s	MathType
+cell	C91	s	sqr
+cell	D91	s	cur
+cell	E91	n	1.0
+cell	F91	s	Double
+cell	A92	s	type_sqr_byte
+cell	B92	s	MathType
+cell	C92	s	sqr
+cell	D92	s	byte
+cell	E92	n	1.0
+cell	F92	s	Double
+cell	A93	s	type_sqr_bool
+cell	B93	s	MathType
+cell	C93	s	sqr
+cell	D93	s	bool
+cell	E93	n	1.0
+cell	F93	e	#VALUE!
+cell	A94	s	type_sqr_date
+cell	B94	s	MathType
+cell	C94	s	sqr
+cell	D94	s	date
+cell	E94	n	1.0
+cell	F94	s	Double
+cell	A95	s	type_sqr_dbl
+cell	B95	s	MathType
+cell	C95	s	sqr
+cell	D95	s	dbl
+cell	E95	n	1.0
+cell	F95	s	Double
+cell	A96	s	pi
+cell	B96	s	MathPi
+cell	C96	n	3.141592653589793
+cell	A97	s	arcsin_half
+cell	B97	s	MathArcSin
+cell	C97	n	0.5
+cell	D97	n	0.5235987755982989
+cell	A98	s	arcsin_one
+cell	B98	s	MathArcSin
+cell	C98	n	1.0
+cell	D98	e	#VALUE!
+cell	A99	s	log10_1000
+cell	B99	s	MathLog10
+cell	C99	n	1000.0
+cell	D99	n	2.9999999999999996
+cell	A100	s	log10_zero
+cell	B100	s	MathLog10
+cell	C100	n	0.0
+cell	D100	e	#VALUE!
+cell	A101	s	distance
+cell	B101	s	MathDistanceKm
+cell	C101	n	51.5074
+cell	D101	n	-0.1278
+cell	E101	n	38.7223
+cell	F101	n	-9.1393
+cell	G101	n	1584.9872957094044
+cell	A102	s	distance_same
+cell	B102	s	MathDistanceKm
+cell	C102	n	51.5
+cell	D102	n	0.0
+cell	E102	n	51.5
+cell	F102	n	0.0
+cell	G102	n	0.0
+cell	A103	s	isnull_null
+cell	B103	s	NullCheck
+cell	C103	s	null
+cell	D103	n	1.0
+cell	E103	b	TRUE
+cell	A104	s	isnull_plus
+cell	B104	s	NullCheck
+cell	C104	s	plus
+cell	D104	n	1.0
+cell	E104	b	TRUE
+cell	A105	s	isnull_concat
+cell	B105	s	NullCheck
+cell	C105	s	concat
+cell	D105	n	1.0
+cell	E105	b	FALSE
+cell	A106	s	isnull_compare
+cell	B106	s	NullCheck
+cell	C106	s	compare
+cell	D106	n	1.0
+cell	E106	b	TRUE
+cell	A107	s	isnull_cell
+cell	B107	s	NullCheck
+cell	C107	s	cell
+cell	D107	n	1.0
+cell	E107	b	FALSE
+cell	A108	s	isnull_blank_cell
+cell	B108	s	NullCheck
+cell	C108	s	cell
+cell	E108	b	FALSE
+cell	A109	s	cvar_dbl
+cell	B109	s	CVarType
+cell	C109	n	1.5
+cell	D109	s	Double:1.5
+cell	A110	s	cvar_text
+cell	B110	s	CVarType
+cell	C110	s	abc
+cell	D110	s	String:abc
+cell	A111	s	cvar_bool
+cell	B111	s	CVarType
+cell	C111	b	TRUE
+cell	D111	s	Boolean:True
+cell	A112	s	cvar_empty
+cell	B112	s	CVarType
+cell	D112	s	Empty:
+cell	A113	s	cvdate_num
+cell	B113	s	CVDateText
+cell	C113	n	45306.5
+cell	D113	s	Date 2024-01-15 12:00:00
+cell	A114	s	cvdate_text
+cell	B114	s	CVDateText
+cell	C114	s	2024-01-15
+cell	D114	s	Date 2024-01-15 00:00:00
+cell	A115	s	cvdate_bad
+cell	B115	s	CVDateText
+cell	C115	s	x
+cell	D115	e	#VALUE!
+case	sin_1	E2	MathCall(C2,D2)	n	0.0
+case	sin_2	E3	MathCall(C3,D3)	n	0.8414709848078965
+case	sin_3	E4	MathCall(C4,D4)	n	-0.5984721441039565
+case	sin_4	E5	MathCall(C5,D5)	n	-0.5063656411097588
+case	sin_5	E6	MathCall(C6,D6)	n	0.479425538604203
+case	sin_6	E7	MathCall(C7,D7)	n	-0.8414709848078965
+case	sin_7	E8	MathCall(C8,D8)	n	0.0
+case	sin_8	E9	MathCall(C9,D9)	e	#VALUE!
+case	cos_1	E10	MathCall(C10,D10)	n	1.0
+case	cos_2	E11	MathCall(C11,D11)	n	0.5403023058681397
+case	cos_3	E12	MathCall(C12,D12)	n	-0.8011436155469337
+case	cos_4	E13	MathCall(C13,D13)	n	0.8623188722876839
+case	cos_5	E14	MathCall(C14,D14)	n	0.8775825618903728
+case	cos_6	E15	MathCall(C15,D15)	n	1.0
+case	cos_7	E16	MathCall(C16,D16)	e	#VALUE!
+case	tan_1	E17	MathCall(C17,D17)	n	0.0
+case	tan_2	E18	MathCall(C18,D18)	n	1.5574077246549025
+case	tan_3	E19	MathCall(C19,D19)	n	0.7470222972386603
+case	tan_4	E20	MathCall(C20,D20)	n	148752623989353.72
+case	tan_5	E21	MathCall(C21,D21)	e	#VALUE!
+case	atn_1	E22	MathCall(C22,D22)	n	0.0
+case	atn_2	E23	MathCall(C23,D23)	n	0.7853981633974483
+case	atn_3	E24	MathCall(C24,D24)	n	-0.7853981633974483
+case	atn_4	E25	MathCall(C25,D25)	n	1.5707963266948965
+case	atn_5	E26	MathCall(C26,D26)	n	0.4636476090008061
+case	atn_6	E27	MathCall(C27,D27)	e	#VALUE!
+case	exp_1	E28	MathCall(C28,D28)	n	1.0
+case	exp_2	E29	MathCall(C29,D29)	n	2.718281828459045
+case	exp_3	E30	MathCall(C30,D30)	n	0.36787944117144233
+case	exp_4	E31	MathCall(C31,D31)	n	8.218407461554972e307
+case	exp_5	E32	MathCall(C32,D32)	e	#VALUE!
+case	exp_6	E33	MathCall(C33,D33)	n	0.0
+case	exp_7	E34	MathCall(C34,D34)	n	7.38905609893065
+case	exp_8	E35	MathCall(C35,D35)	e	#VALUE!
+case	log_1	E36	MathCall(C36,D36)	n	0.0
+case	log_2	E37	MathCall(C37,D37)	n	0.9999999999999981
+case	log_3	E38	MathCall(C38,D38)	n	-0.6931471805599453
+case	log_4	E39	MathCall(C39,D39)	n	690.7755278982137
+case	log_5	E40	MathCall(C40,D40)	e	#VALUE!
+case	log_6	E41	MathCall(C41,D41)	e	#VALUE!
+case	log_7	E42	MathCall(C42,D42)	e	#VALUE!
+case	log_8	E43	MathCall(C43,D43)	e	#VALUE!
+case	sqr_1	E44	MathCall(C44,D44)	n	0.0
+case	sqr_2	E45	MathCall(C45,D45)	n	1.4142135623730951
+case	sqr_3	E46	MathCall(C46,D46)	n	1e150
+case	sqr_4	E47	MathCall(C47,D47)	e	#VALUE!
+case	sqr_5	E48	MathCall(C48,D48)	n	3.0
+case	sqr_6	E49	MathCall(C49,D49)	n	0.0
+case	sqr_7	E50	MathCall(C50,D50)	e	#VALUE!
+case	sgn_1	E51	MathCall(C51,D51)	n	-1.0
+case	sgn_2	E52	MathCall(C52,D52)	n	0.0
+case	sgn_3	E53	MathCall(C53,D53)	n	1.0
+case	sgn_4	E54	MathCall(C54,D54)	n	-1.0
+case	sgn_5	E55	MathCall(C55,D55)	n	-1.0
+case	sgn_6	E56	MathCall(C56,D56)	n	0.0
+case	sgn_7	E57	MathCall(C57,D57)	e	#VALUE!
+case	abs_1	E58	MathCall(C58,D58)	n	2.5
+case	abs_2	E59	MathCall(C59,D59)	n	0.0
+case	abs_3	E60	MathCall(C60,D60)	n	3.0
+case	abs_4	E61	MathCall(C61,D61)	n	4.0
+case	abs_5	E62	MathCall(C62,D62)	n	1.0
+case	abs_6	E63	MathCall(C63,D63)	n	0.0
+case	abs_7	E64	MathCall(C64,D64)	e	#VALUE!
+case	err_exp_710	E65	MathErr(C65,D65)	n	6.0
+case	err_log_0	E66	MathErr(C66,D66)	n	5.0
+case	err_log_neg1	E67	MathErr(C67,D67)	n	5.0
+case	err_sqr_neg1	E68	MathErr(C68,D68)	n	5.0
+case	err_sin_x	E69	MathErr(C69,D69)	n	13.0
+case	err_sgn_x	E70	MathErr(C70,D70)	n	13.0
+case	err_abs_1	E71	MathErr(C71,D71)	n	0.0
+case	type_sgn_int	F72	MathType(C72,D72,E72)	s	Integer
+case	type_sgn_lng	F73	MathType(C73,D73,E73)	s	Integer
+case	type_sgn_sng	F74	MathType(C74,D74,E74)	s	Integer
+case	type_sgn_cur	F75	MathType(C75,D75,E75)	s	Integer
+case	type_sgn_byte	F76	MathType(C76,D76,E76)	s	Integer
+case	type_sgn_bool	F77	MathType(C77,D77,E77)	s	Integer
+case	type_sgn_date	F78	MathType(C78,D78,E78)	s	Integer
+case	type_sgn_dbl	F79	MathType(C79,D79,E79)	s	Integer
+case	type_abs_int	F80	MathType(C80,D80,E80)	s	Integer
+case	type_abs_lng	F81	MathType(C81,D81,E81)	s	Long
+case	type_abs_sng	F82	MathType(C82,D82,E82)	s	Single
+case	type_abs_cur	F83	MathType(C83,D83,E83)	s	Currency
+case	type_abs_byte	F84	MathType(C84,D84,E84)	s	Byte
+case	type_abs_bool	F85	MathType(C85,D85,E85)	s	Integer
+case	type_abs_date	F86	MathType(C86,D86,E86)	s	Date
+case	type_abs_dbl	F87	MathType(C87,D87,E87)	s	Double
+case	type_sqr_int	F88	MathType(C88,D88,E88)	s	Double
+case	type_sqr_lng	F89	MathType(C89,D89,E89)	s	Double
+case	type_sqr_sng	F90	MathType(C90,D90,E90)	s	Double
+case	type_sqr_cur	F91	MathType(C91,D91,E91)	s	Double
+case	type_sqr_byte	F92	MathType(C92,D92,E92)	s	Double
+case	type_sqr_bool	F93	MathType(C93,D93,E93)	e	#VALUE!
+case	type_sqr_date	F94	MathType(C94,D94,E94)	s	Double
+case	type_sqr_dbl	F95	MathType(C95,D95,E95)	s	Double
+case	pi	C96	MathPi()	n	3.141592653589793
+case	arcsin_half	D97	MathArcSin(C97)	n	0.5235987755982989
+case	arcsin_one	D98	MathArcSin(C98)	e	#VALUE!
+case	log10_1000	D99	MathLog10(C99)	n	2.9999999999999996
+case	log10_zero	D100	MathLog10(C100)	e	#VALUE!
+case	distance	G101	MathDistanceKm(C101,D101,E101,F101)	n	1584.9872957094044
+case	distance_same	G102	MathDistanceKm(C102,D102,E102,F102)	n	0.0
+case	isnull_null	E103	NullCheck(C103,D103)	b	TRUE
+case	isnull_plus	E104	NullCheck(C104,D104)	b	TRUE
+case	isnull_concat	E105	NullCheck(C105,D105)	b	FALSE
+case	isnull_compare	E106	NullCheck(C106,D106)	b	TRUE
+case	isnull_cell	E107	NullCheck(C107,D107)	b	FALSE
+case	isnull_blank_cell	E108	NullCheck(C108,D108)	b	FALSE
+case	cvar_dbl	D109	CVarType(C109)	s	Double:1.5
+case	cvar_text	D110	CVarType(C110)	s	String:abc
+case	cvar_bool	D111	CVarType(C111)	s	Boolean:True
+case	cvar_empty	D112	CVarType(C112)	s	Empty:
+case	cvdate_num	D113	CVDateText(C113)	s	Date 2024-01-15 12:00:00
+case	cvdate_text	D114	CVDateText(C114)	s	Date 2024-01-15 00:00:00
+case	cvdate_bad	D115	CVDateText(C115)	e	#VALUE!

@@ -12,8 +12,10 @@
 //! of the functions in a corpus of VBA test workbooks and compare each case
 //! with the value Excel saved, kept in `tests/excel/`.
 
+mod ansi;
 pub mod arrays;
 pub mod boundary;
+pub mod class;
 pub mod compare;
 pub mod control;
 pub mod convert;
@@ -27,6 +29,7 @@ pub mod objects;
 pub mod ops;
 pub mod range;
 pub mod records;
+pub mod regexp;
 pub mod regional;
 pub mod settings;
 pub mod strings;
@@ -41,5 +44,5 @@ pub use convert::VbaType;
 pub use error::{VbaError, VbaResult};
 pub use ops::Promote;
 pub use settings::{Settings, Workbook};
-pub use variant::{Array, Currency, Object, Range, Sheet, Variant, Worksheet};
+pub use variant::{Array, Currency, Object, Range, RangeUnit, Sheet, Variant, Worksheet};
 pub use vba_string::VbaString;

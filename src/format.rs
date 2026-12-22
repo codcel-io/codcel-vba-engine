@@ -62,7 +62,7 @@ pub fn format_weeks(
         value,
         Variant::Error(_) | Variant::Missing | Variant::Array(_) | Variant::Object(_)
     ) {
-        return Err(VbaError::type_mismatch());
+        return Err(value.not_a_value());
     }
     format_value(&value, &fmt, weeks).map(Variant::String)
 }
@@ -176,7 +176,7 @@ fn format_operand(value: &Variant) -> VbaResult<Option<f64>> {
     match &value {
         Variant::Null | Variant::Empty => Ok(None),
         Variant::Error(_) | Variant::Missing | Variant::Array(_) | Variant::Object(_) => {
-            Err(VbaError::type_mismatch())
+            Err(value.not_a_value())
         }
         Variant::String(s) => text_number(s)
             .map(Some)
@@ -743,6 +743,11 @@ pub(crate) fn general_date(serial: f64, regional: &Regional) -> String {
 /// A date as `Format`'s `Long Date` writes it.
 pub(crate) fn long_date(serial: f64, regional: &Regional) -> String {
     format_date(serial, &regional.long_date, regional, DEFAULT_WEEKS)
+}
+
+/// A month or day name, in full or short.
+pub(crate) fn name(name: &str, short: bool) -> String {
+    if short { short_name(name) } else { name.to_string() }
 }
 
 /// A month or day name's first three letters (`mmm`, `ddd`).

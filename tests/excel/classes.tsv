@@ -1,0 +1,308 @@
+# Excel's saved results for the classes VBA test workbook. Generated; don't edit.
+sheet	classes	75	20
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	cl_init
+cell	B2	s	cl_init
+cell	C2	s	nobody10
+cell	T2	n	5.0
+cell	A3	s	cl_field
+cell	B3	s	cl_field
+cell	C3	s	Ana3Integer
+cell	T3	n	6.5
+cell	A4	s	cl_field_type
+cell	B4	s	cl_field_type
+cell	C4	s	IntegerCurrency52
+cell	T4	n	2.0
+cell	A5	s	cl_field_bad
+cell	B5	s	cl_field_bad
+cell	C5	e	#VALUE!
+cell	A6	s	cl_field_overflow
+cell	B6	s	cl_field_overflow
+cell	C6	s	6/0
+cell	A7	s	cl_property
+cell	B7	s	cl_property
+cell	C7	n	12.34567
+cell	D7	s	24.6914/1/12.3457
+cell	A8	s	cl_property_error
+cell	B8	s	cl_property_error
+cell	C8	s	1234AccountToo low10
+cell	A9	s	cl_property_raise
+cell	B9	s	cl_property_raise
+cell	C9	e	#VALUE!
+cell	A10	s	cl_property_arg
+cell	B10	s	cl_property_arg
+cell	C10	s	0,8,18
+cell	A11	s	cl_property_range
+cell	B11	s	cl_property_range
+cell	C11	s	start9
+cell	A12	s	cl_chain
+cell	B12	s	cl_chain
+cell	C12	n	21.0
+cell	A13	s	cl_named
+cell	B13	s	cl_named
+cell	C13	s	Acc:nobody:18!
+cell	A14	s	cl_optional
+cell	B14	s	cl_optional
+cell	C14	s	Acc:nobody:10P:nobody:10Acc:nobody:105
+cell	A15	s	cl_byref
+cell	B15	s	cl_byref
+cell	C15	s	11/0
+cell	A16	s	cl_byref_call
+cell	B16	s	cl_byref_call
+cell	C16	n	10.0
+cell	A17	s	cl_paramarray
+cell	B17	s	cl_paramarray
+cell	C17	n	6.5
+cell	A18	s	cl_recursion
+cell	B18	s	cl_recursion
+cell	C18	n	720.0
+cell	A19	s	cl_friend
+cell	B19	s	cl_friend
+cell	C19	s	AccountAccount8True
+cell	A20	s	cl_partner
+cell	B20	s	cl_partner
+cell	C20	s	BobTrueTrue
+cell	A21	s	cl_reference
+cell	B21	s	cl_reference
+cell	C21	s	samenobodyFalse
+cell	A22	s	cl_nothing
+cell	B22	s	cl_nothing
+cell	C22	e	#VALUE!
+cell	A23	s	cl_nothing_number
+cell	B23	s	cl_nothing_number
+cell	C23	s	91/91
+cell	A24	s	cl_as_new_again
+cell	B24	s	cl_as_new_again
+cell	C24	s	nobodyFalse
+cell	A25	s	cl_as_new_lazy
+cell	B25	s	cl_as_new_lazy
+cell	C25	s	start;init;ax;
+cell	A26	s	cl_new_log
+cell	B26	s	cl_new_log
+cell	C26	s	23init;b1;b2;
+cell	A27	s	cl_let_order
+cell	B27	s	cl_let_order
+cell	C27	s	tget;tm;tlet3;319
+cell	A28	s	cl_object_order
+cell	B28	s	cl_object_order
+cell	C28	s	val;obj;tlet5;
+cell	A29	s	cl_object_order_field
+cell	B29	s	cl_object_order_field
+cell	C29	s	init;val;obj;5
+cell	A30	s	cl_argument_order
+cell	B30	s	cl_argument_order
+cell	C30	s	2arg;obj;t1;
+cell	A31	s	cl_read_twice
+cell	B31	s	cl_read_twice
+cell	C31	n	21.0
+cell	A32	s	cl_with
+cell	B32	s	cl_with
+cell	C32	s	Acc:W:166
+cell	A33	s	cl_with_new
+cell	B33	s	cl_with_new
+cell	C33	s	T:temp:10
+cell	A34	s	cl_nested_with
+cell	B34	s	cl_nested_with
+cell	C34	s	12in
+cell	A35	s	cl_list
+cell	B35	s	cl_list
+cell	C35	n	4.0
+cell	D35	s	16,9,4,1,
+cell	A36	s	cl_long_list
+cell	B36	s	cl_long_list
+cell	C36	n	999.0
+cell	A37	s	cl_late
+cell	B37	s	cl_late
+cell	C37	s	late3D:late:513
+cell	A38	s	cl_late_variant
+cell	B38	s	cl_late_variant
+cell	C38	s	5nm29
+cell	A39	s	cl_late_missing
+cell	B39	s	cl_late_missing
+cell	C39	s	438/438
+cell	A40	s	cl_late_private
+cell	B40	s	cl_late_private
+cell	C40	n	438.0
+cell	A41	s	cl_late_arguments
+cell	B41	s	cl_late_arguments
+cell	C41	s	449/450/13/0/20/448
+cell	A42	s	cl_late_range
+cell	B42	s	cl_late_range
+cell	C42	s	range T2
+cell	D42	s	521[5,2][3,77]
+cell	A43	s	cl_set_wrong
+cell	B43	s	cl_set_wrong
+cell	C43	s	13True
+cell	A44	s	cl_pass_wrong
+cell	B44	s	cl_pass_wrong
+cell	C44	s	none13
+cell	A45	s	cl_pass
+cell	B45	s	cl_pass
+cell	C45	s	argarg
+cell	A46	s	cl_replace_byref
+cell	B46	s	cl_replace_byref
+cell	C46	s	new
+cell	A47	s	cl_typeof
+cell	B47	s	cl_typeof
+cell	C47	s	TrueFalseTrue
+cell	A48	s	cl_typeof_nothing
+cell	B48	s	cl_typeof_nothing
+cell	C48	e	#VALUE!
+cell	A49	s	cl_collection
+cell	B49	s	cl_collection
+cell	C49	s	6/50/oneAcc:nobody:3
+cell	A50	s	cl_dictionary
+cell	B50	s	cl_dictionary
+cell	C50	s	nobodywhyby objectTrue
+cell	A51	s	cl_array
+cell	B51	s	cl_array
+cell	C51	s	40mid
+cell	A52	s	cl_variant_array
+cell	B52	s	cl_variant_array
+cell	C52	s	va4
+cell	A53	s	cl_type_field
+cell	B53	s	cl_type_field
+cell	C53	s	Acc:held:11
+cell	A54	s	cl_bag
+cell	B54	s	cl_bag
+cell	C54	s	31020z
+cell	A55	s	cl_bag_each
+cell	B55	s	cl_bag_each
+cell	C55	s	68nobody
+cell	A56	s	cl_bag_each_late
+cell	B56	s	cl_bag_each_late
+cell	C56	s	7282728
+cell	A57	s	cl_bag_let
+cell	B57	s	cl_bag_let
+cell	C57	s	new!er!1
+cell	A58	s	cl_bag_error
+cell	B58	s	cl_bag_error
+cell	C58	n	5.0
+cell	A59	s	cl_bag_all
+cell	B59	s	cl_bag_all
+cell	C59	s	265
+cell	A60	s	cl_each_plain
+cell	B60	s	cl_each_plain
+cell	C60	s	in92
+cell	A61	s	cl_index_plain
+cell	B61	s	cl_index_plain
+cell	C61	n	438.0
+cell	A62	s	cl_value_plain
+cell	B62	s	cl_value_plain
+cell	C62	s	438/438/438/438/438/438
+cell	A63	s	cl_default
+cell	B63	s	cl_default
+cell	C63	s	5/5/True2.5Money
+cell	A64	s	cl_default_late
+cell	B64	s	cl_default_late
+cell	C64	s	4Double2True5
+cell	A65	s	cl_default_method
+cell	B65	s	cl_default_method
+cell	C65	n	5.0
+cell	A66	s	cl_default_result
+cell	B66	s	cl_default_result
+cell	C66	n	3.25
+cell	A67	s	cl_object_result
+cell	B67	s	cl_object_result
+cell	C67	e	#VALUE!
+cell	A68	s	cl_matrix
+cell	B68	s	cl_matrix
+cell	C68	s	range T2:T4
+cell	D68	s	0-9/5/13.53c3[ab  ]True
+cell	A69	s	cl_matrix_array
+cell	B69	s	cl_matrix_array
+cell	C69	s	1,100,3,2
+cell	A70	s	cl_matrix_names
+cell	B70	s	cl_matrix_names
+cell	C70	s	62True
+cell	A71	s	cl_compare
+cell	B71	s	cl_compare
+cell	C71	s	TrueTrueFalse
+cell	A72	s	cl_iif
+cell	B72	s	cl_iif
+cell	C72	s	b
+cell	A73	s	cl_error_inside
+cell	B73	s	cl_error_inside
+cell	C73	s	9nobody
+cell	A74	s	cl_module_object
+cell	B74	s	cl_module_object
+cell	C74	s	keptkept
+cell	A75	s	cl_static
+cell	B75	s	cl_static
+cell	C75	n	-1.0
+case	cl_init	C2	cl_init()	s	nobody10
+case	cl_field	C3	cl_field()	s	Ana3Integer
+case	cl_field_type	C4	cl_field_type()	s	IntegerCurrency52
+case	cl_field_bad	C5	cl_field_bad()	e	#VALUE!
+case	cl_field_overflow	C6	cl_field_overflow()	s	6/0
+case	cl_property	D7	cl_property(C7)	s	24.6914/1/12.3457
+case	cl_property_error	C8	cl_property_error()	s	1234AccountToo low10
+case	cl_property_raise	C9	cl_property_raise()	e	#VALUE!
+case	cl_property_arg	C10	cl_property_arg()	s	0,8,18
+case	cl_property_range	C11	cl_property_range()	s	start9
+case	cl_chain	C12	cl_chain()	n	21.0
+case	cl_named	C13	cl_named()	s	Acc:nobody:18!
+case	cl_optional	C14	cl_optional()	s	Acc:nobody:10P:nobody:10Acc:nobody:105
+case	cl_byref	C15	cl_byref()	s	11/0
+case	cl_byref_call	C16	cl_byref_call()	n	10.0
+case	cl_paramarray	C17	cl_paramarray()	n	6.5
+case	cl_recursion	C18	cl_recursion()	n	720.0
+case	cl_friend	C19	cl_friend()	s	AccountAccount8True
+case	cl_partner	C20	cl_partner()	s	BobTrueTrue
+case	cl_reference	C21	cl_reference()	s	samenobodyFalse
+case	cl_nothing	C22	cl_nothing()	e	#VALUE!
+case	cl_nothing_number	C23	cl_nothing_number()	s	91/91
+case	cl_as_new_again	C24	cl_as_new_again()	s	nobodyFalse
+case	cl_as_new_lazy	C25	cl_as_new_lazy()	s	start;init;ax;
+case	cl_new_log	C26	cl_new_log()	s	23init;b1;b2;
+case	cl_let_order	C27	cl_let_order()	s	tget;tm;tlet3;319
+case	cl_object_order	C28	cl_object_order()	s	val;obj;tlet5;
+case	cl_object_order_field	C29	cl_object_order_field()	s	init;val;obj;5
+case	cl_argument_order	C30	cl_argument_order()	s	2arg;obj;t1;
+case	cl_read_twice	C31	cl_read_twice()	n	21.0
+case	cl_with	C32	cl_with()	s	Acc:W:166
+case	cl_with_new	C33	cl_with_new()	s	T:temp:10
+case	cl_nested_with	C34	cl_nested_with()	s	12in
+case	cl_list	D35	cl_list(C35)	s	16,9,4,1,
+case	cl_long_list	C36	cl_long_list()	n	999.0
+case	cl_late	C37	cl_late()	s	late3D:late:513
+case	cl_late_variant	C38	cl_late_variant()	s	5nm29
+case	cl_late_missing	C39	cl_late_missing()	s	438/438
+case	cl_late_private	C40	cl_late_private()	n	438.0
+case	cl_late_arguments	C41	cl_late_arguments()	s	449/450/13/0/20/448
+case	cl_late_range	D42	cl_late_range(T2)	s	521[5,2][3,77]
+case	cl_set_wrong	C43	cl_set_wrong()	s	13True
+case	cl_pass_wrong	C44	cl_pass_wrong()	s	none13
+case	cl_pass	C45	cl_pass()	s	argarg
+case	cl_replace_byref	C46	cl_replace_byref()	s	new
+case	cl_typeof	C47	cl_typeof()	s	TrueFalseTrue
+case	cl_typeof_nothing	C48	cl_typeof_nothing()	e	#VALUE!
+case	cl_collection	C49	cl_collection()	s	6/50/oneAcc:nobody:3
+case	cl_dictionary	C50	cl_dictionary()	s	nobodywhyby objectTrue
+case	cl_array	C51	cl_array()	s	40mid
+case	cl_variant_array	C52	cl_variant_array()	s	va4
+case	cl_type_field	C53	cl_type_field()	s	Acc:held:11
+case	cl_bag	C54	cl_bag()	s	31020z
+case	cl_bag_each	C55	cl_bag_each()	s	68nobody
+case	cl_bag_each_late	C56	cl_bag_each_late()	s	7282728
+case	cl_bag_let	C57	cl_bag_let()	s	new!er!1
+case	cl_bag_error	C58	cl_bag_error()	n	5.0
+case	cl_bag_all	C59	cl_bag_all()	s	265
+case	cl_each_plain	C60	cl_each_plain()	s	in92
+case	cl_index_plain	C61	cl_index_plain()	n	438.0
+case	cl_value_plain	C62	cl_value_plain()	s	438/438/438/438/438/438
+case	cl_default	C63	cl_default()	s	5/5/True2.5Money
+case	cl_default_late	C64	cl_default_late()	s	4Double2True5
+case	cl_default_method	C65	cl_default_method()	n	5.0
+case	cl_default_result	C66	cl_default_result()	n	3.25
+case	cl_object_result	C67	cl_object_result()	e	#VALUE!
+case	cl_matrix	D68	cl_matrix(T2:T4)	s	0-9/5/13.53c3[ab  ]True
+case	cl_matrix_array	C69	cl_matrix_array()	s	1,100,3,2
+case	cl_matrix_names	C70	cl_matrix_names()	s	62True
+case	cl_compare	C71	cl_compare()	s	TrueTrueFalse
+case	cl_iif	C72	cl_iif()	s	b
+case	cl_error_inside	C73	cl_error_inside()	s	9nobody
+case	cl_module_object	C74	cl_module_object()	s	keptkept
+case	cl_static	C75	cl_static()	n	-1.0

@@ -105,6 +105,12 @@ impl Sheet for CellSheet {
     fn extent(&self) -> Option<(u32, u32)> {
         Some(self.extent)
     }
+
+    fn used_range(&self) -> Option<(u32, u32, u32, u32)> {
+        let start = (u32::MAX, u32::MAX, 0, 0);
+        let used = self.cells.keys().fold(start, |u, (r, c)| (u.0.min(r + 1), u.1.min(c + 1), u.2.max(r + 1), u.3.max(c + 1)));
+        (used.0 <= used.2).then_some(used)
+    }
 }
 
 /// The workbook a case's call sees: its formula's cell, every sheet, and the names.

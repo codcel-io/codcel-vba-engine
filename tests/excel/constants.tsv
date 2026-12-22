@@ -1,0 +1,309 @@
+# Excel's saved results for the constants VBA test workbook. Generated; don't edit.
+sheet	constants	62	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	text_vbcr
+cell	B2	s	ConstText
+cell	C2	s	vbCr
+cell	D2	s	1[13]
+cell	A3	s	text_vblf
+cell	B3	s	ConstText
+cell	C3	s	vbLf
+cell	D3	s	1[10]
+cell	A4	s	text_vbcrlf
+cell	B4	s	ConstText
+cell	C4	s	vbCrLf
+cell	D4	s	2[13][10]
+cell	A5	s	text_vbnewline
+cell	B5	s	ConstText
+cell	C5	s	vbNewLine
+cell	D5	s	2[13][10]
+cell	A6	s	text_vbtab
+cell	B6	s	ConstText
+cell	C6	s	vbTab
+cell	D6	s	1[9]
+cell	A7	s	text_vbback
+cell	B7	s	ConstText
+cell	C7	s	vbBack
+cell	D7	s	1[8]
+cell	A8	s	text_vbformfeed
+cell	B8	s	ConstText
+cell	C8	s	vbFormFeed
+cell	D8	s	1[12]
+cell	A9	s	text_vbverticaltab
+cell	B9	s	ConstText
+cell	C9	s	vbVerticalTab
+cell	D9	s	1[11]
+cell	A10	s	text_vbnullchar
+cell	B10	s	ConstText
+cell	C10	s	vbNullChar
+cell	D10	s	1[0]
+cell	A11	s	text_vbnullstring
+cell	B11	s	ConstText
+cell	C11	s	vbNullString
+cell	D11	s	0
+cell	A12	s	num_vbempty
+cell	B12	s	ConstNumber
+cell	C12	s	vbEmpty
+cell	D12	n	0.0
+cell	A13	s	num_vbnull
+cell	B13	s	ConstNumber
+cell	C13	s	vbNull
+cell	D13	n	1.0
+cell	A14	s	num_vbinteger
+cell	B14	s	ConstNumber
+cell	C14	s	vbInteger
+cell	D14	n	2.0
+cell	A15	s	num_vblong
+cell	B15	s	ConstNumber
+cell	C15	s	vbLong
+cell	D15	n	3.0
+cell	A16	s	num_vbsingle
+cell	B16	s	ConstNumber
+cell	C16	s	vbSingle
+cell	D16	n	4.0
+cell	A17	s	num_vbdouble
+cell	B17	s	ConstNumber
+cell	C17	s	vbDouble
+cell	D17	n	5.0
+cell	A18	s	num_vbcurrency
+cell	B18	s	ConstNumber
+cell	C18	s	vbCurrency
+cell	D18	n	6.0
+cell	A19	s	num_vbdate
+cell	B19	s	ConstNumber
+cell	C19	s	vbDate
+cell	D19	n	7.0
+cell	A20	s	num_vbstring
+cell	B20	s	ConstNumber
+cell	C20	s	vbString
+cell	D20	n	8.0
+cell	A21	s	num_vbobject
+cell	B21	s	ConstNumber
+cell	C21	s	vbObject
+cell	D21	n	9.0
+cell	A22	s	num_vberror
+cell	B22	s	ConstNumber
+cell	C22	s	vbError
+cell	D22	n	10.0
+cell	A23	s	num_vbboolean
+cell	B23	s	ConstNumber
+cell	C23	s	vbBoolean
+cell	D23	n	11.0
+cell	A24	s	num_vbvariant
+cell	B24	s	ConstNumber
+cell	C24	s	vbVariant
+cell	D24	n	12.0
+cell	A25	s	num_vbdataobject
+cell	B25	s	ConstNumber
+cell	C25	s	vbDataObject
+cell	D25	n	13.0
+cell	A26	s	num_vbdecimal
+cell	B26	s	ConstNumber
+cell	C26	s	vbDecimal
+cell	D26	n	14.0
+cell	A27	s	num_vbbyte
+cell	B27	s	ConstNumber
+cell	C27	s	vbByte
+cell	D27	n	17.0
+cell	A28	s	num_vbuserdefinedtype
+cell	B28	s	ConstNumber
+cell	C28	s	vbUserDefinedType
+cell	D28	n	36.0
+cell	A29	s	num_vbarray
+cell	B29	s	ConstNumber
+cell	C29	s	vbArray
+cell	D29	n	8192.0
+cell	A30	s	num_vbusesystem
+cell	B30	s	ConstNumber
+cell	C30	s	vbUseSystem
+cell	D30	n	0.0
+cell	A31	s	num_vbusesystemdayofweek
+cell	B31	s	ConstNumber
+cell	C31	s	vbUseSystemDayOfWeek
+cell	D31	n	0.0
+cell	A32	s	num_vbsunday
+cell	B32	s	ConstNumber
+cell	C32	s	vbSunday
+cell	D32	n	1.0
+cell	A33	s	num_vbmonday
+cell	B33	s	ConstNumber
+cell	C33	s	vbMonday
+cell	D33	n	2.0
+cell	A34	s	num_vbtuesday
+cell	B34	s	ConstNumber
+cell	C34	s	vbTuesday
+cell	D34	n	3.0
+cell	A35	s	num_vbwednesday
+cell	B35	s	ConstNumber
+cell	C35	s	vbWednesday
+cell	D35	n	4.0
+cell	A36	s	num_vbthursday
+cell	B36	s	ConstNumber
+cell	C36	s	vbThursday
+cell	D36	n	5.0
+cell	A37	s	num_vbfriday
+cell	B37	s	ConstNumber
+cell	C37	s	vbFriday
+cell	D37	n	6.0
+cell	A38	s	num_vbsaturday
+cell	B38	s	ConstNumber
+cell	C38	s	vbSaturday
+cell	D38	n	7.0
+cell	A39	s	num_vbfirstjan1
+cell	B39	s	ConstNumber
+cell	C39	s	vbFirstJan1
+cell	D39	n	1.0
+cell	A40	s	num_vbfirstfourdays
+cell	B40	s	ConstNumber
+cell	C40	s	vbFirstFourDays
+cell	D40	n	2.0
+cell	A41	s	num_vbfirstfullweek
+cell	B41	s	ConstNumber
+cell	C41	s	vbFirstFullWeek
+cell	D41	n	3.0
+cell	A42	s	num_vbbinarycompare
+cell	B42	s	ConstNumber
+cell	C42	s	vbBinaryCompare
+cell	D42	n	0.0
+cell	A43	s	num_vbtextcompare
+cell	B43	s	ConstNumber
+cell	C43	s	vbTextCompare
+cell	D43	n	1.0
+cell	A44	s	num_vbdatabasecompare
+cell	B44	s	ConstNumber
+cell	C44	s	vbDatabaseCompare
+cell	D44	n	2.0
+cell	A45	s	num_vbgeneraldate
+cell	B45	s	ConstNumber
+cell	C45	s	vbGeneralDate
+cell	D45	n	0.0
+cell	A46	s	num_vblongdate
+cell	B46	s	ConstNumber
+cell	C46	s	vbLongDate
+cell	D46	n	1.0
+cell	A47	s	num_vbshortdate
+cell	B47	s	ConstNumber
+cell	C47	s	vbShortDate
+cell	D47	n	2.0
+cell	A48	s	num_vblongtime
+cell	B48	s	ConstNumber
+cell	C48	s	vbLongTime
+cell	D48	n	3.0
+cell	A49	s	num_vbshorttime
+cell	B49	s	ConstNumber
+cell	C49	s	vbShortTime
+cell	D49	n	4.0
+cell	A50	s	num_vbtrue
+cell	B50	s	ConstNumber
+cell	C50	s	vbTrue
+cell	D50	n	-1.0
+cell	A51	s	num_vbfalse
+cell	B51	s	ConstNumber
+cell	C51	s	vbFalse
+cell	D51	n	0.0
+cell	A52	s	num_vbusedefault
+cell	B52	s	ConstNumber
+cell	C52	s	vbUseDefault
+cell	D52	n	-2.0
+cell	A53	s	num_vbobjecterror
+cell	B53	s	ConstNumber
+cell	C53	s	vbObjectError
+cell	D53	n	-2147221504.0
+cell	A54	s	vartype_number
+cell	B54	s	ConstVarType
+cell	C54	n	1.5
+cell	D54	s	number
+cell	A55	s	vartype_text
+cell	B55	s	ConstVarType
+cell	C55	s	a
+cell	D55	s	text
+cell	A56	s	vartype_bool
+cell	B56	s	ConstVarType
+cell	C56	b	TRUE
+cell	D56	s	logical
+cell	A57	s	vartype_empty
+cell	B57	s	ConstVarType
+cell	D57	s	empty
+cell	A58	s	vartype_error
+cell	B58	s	ConstVarType
+cell	C58	e	#N/A
+cell	D58	s	error
+cell	A59	s	split_lines
+cell	B59	s	ConstSplitLines
+cell	C59	s	one
+cell	D59	s	two
+cell	E59	s	4:one|two|one|two
+cell	A60	s	split_lines_blank
+cell	B60	s	ConstSplitLines
+cell	C60	s	
+cell	D60	s	two
+cell	E60	s	4:|two||two
+cell	A61	s	const_vba
+cell	B61	s	ConstVba
+cell	C61	s	Long6 Long7 Long1 Long2 Long4 Long32 Long1 Long2 Long3 Long255 Long65280 Long16711680 Long16777215 Long65535 Long16711935 Long16776960 Long0 Integer65 Integer13 Integer112 Long-2147483633 Long16 Long0 Long1 Long0 
+cell	A62	s	const_excel
+cell	B62	s	ConstExcel
+cell	C62	s	Long-4135 Long-4105 Long-4108 Long-4131 Long-4152 Long1 Long2 Long9 Long-4142 Long-4163 Long-4123 Long1 Long2 Long1 Long2 Long1 Long2 Long1 Long2 Long1 Long2 Long0 Long11 Long12 Long2 Long1 Long-4163 Long-1 Long0 Long51 Long6 Long-4121 Long-4161 Long5 Long-4142 
+case	text_vbcr	D2	ConstText(C2)	s	1[13]
+case	text_vblf	D3	ConstText(C3)	s	1[10]
+case	text_vbcrlf	D4	ConstText(C4)	s	2[13][10]
+case	text_vbnewline	D5	ConstText(C5)	s	2[13][10]
+case	text_vbtab	D6	ConstText(C6)	s	1[9]
+case	text_vbback	D7	ConstText(C7)	s	1[8]
+case	text_vbformfeed	D8	ConstText(C8)	s	1[12]
+case	text_vbverticaltab	D9	ConstText(C9)	s	1[11]
+case	text_vbnullchar	D10	ConstText(C10)	s	1[0]
+case	text_vbnullstring	D11	ConstText(C11)	s	0
+case	num_vbempty	D12	ConstNumber(C12)	n	0.0
+case	num_vbnull	D13	ConstNumber(C13)	n	1.0
+case	num_vbinteger	D14	ConstNumber(C14)	n	2.0
+case	num_vblong	D15	ConstNumber(C15)	n	3.0
+case	num_vbsingle	D16	ConstNumber(C16)	n	4.0
+case	num_vbdouble	D17	ConstNumber(C17)	n	5.0
+case	num_vbcurrency	D18	ConstNumber(C18)	n	6.0
+case	num_vbdate	D19	ConstNumber(C19)	n	7.0
+case	num_vbstring	D20	ConstNumber(C20)	n	8.0
+case	num_vbobject	D21	ConstNumber(C21)	n	9.0
+case	num_vberror	D22	ConstNumber(C22)	n	10.0
+case	num_vbboolean	D23	ConstNumber(C23)	n	11.0
+case	num_vbvariant	D24	ConstNumber(C24)	n	12.0
+case	num_vbdataobject	D25	ConstNumber(C25)	n	13.0
+case	num_vbdecimal	D26	ConstNumber(C26)	n	14.0
+case	num_vbbyte	D27	ConstNumber(C27)	n	17.0
+case	num_vbuserdefinedtype	D28	ConstNumber(C28)	n	36.0
+case	num_vbarray	D29	ConstNumber(C29)	n	8192.0
+case	num_vbusesystem	D30	ConstNumber(C30)	n	0.0
+case	num_vbusesystemdayofweek	D31	ConstNumber(C31)	n	0.0
+case	num_vbsunday	D32	ConstNumber(C32)	n	1.0
+case	num_vbmonday	D33	ConstNumber(C33)	n	2.0
+case	num_vbtuesday	D34	ConstNumber(C34)	n	3.0
+case	num_vbwednesday	D35	ConstNumber(C35)	n	4.0
+case	num_vbthursday	D36	ConstNumber(C36)	n	5.0
+case	num_vbfriday	D37	ConstNumber(C37)	n	6.0
+case	num_vbsaturday	D38	ConstNumber(C38)	n	7.0
+case	num_vbfirstjan1	D39	ConstNumber(C39)	n	1.0
+case	num_vbfirstfourdays	D40	ConstNumber(C40)	n	2.0
+case	num_vbfirstfullweek	D41	ConstNumber(C41)	n	3.0
+case	num_vbbinarycompare	D42	ConstNumber(C42)	n	0.0
+case	num_vbtextcompare	D43	ConstNumber(C43)	n	1.0
+case	num_vbdatabasecompare	D44	ConstNumber(C44)	n	2.0
+case	num_vbgeneraldate	D45	ConstNumber(C45)	n	0.0
+case	num_vblongdate	D46	ConstNumber(C46)	n	1.0
+case	num_vbshortdate	D47	ConstNumber(C47)	n	2.0
+case	num_vblongtime	D48	ConstNumber(C48)	n	3.0
+case	num_vbshorttime	D49	ConstNumber(C49)	n	4.0
+case	num_vbtrue	D50	ConstNumber(C50)	n	-1.0
+case	num_vbfalse	D51	ConstNumber(C51)	n	0.0
+case	num_vbusedefault	D52	ConstNumber(C52)	n	-2.0
+case	num_vbobjecterror	D53	ConstNumber(C53)	n	-2147221504.0
+case	vartype_number	D54	ConstVarType(C54)	s	number
+case	vartype_text	D55	ConstVarType(C55)	s	text
+case	vartype_bool	D56	ConstVarType(C56)	s	logical
+case	vartype_empty	D57	ConstVarType(C57)	s	empty
+case	vartype_error	D58	ConstVarType(C58)	s	error
+case	split_lines	E59	ConstSplitLines(C59,D59)	s	4:one|two|one|two
+case	split_lines_blank	E60	ConstSplitLines(C60,D60)	s	4:|two||two
+case	const_vba	C61	ConstVba()	s	Long6 Long7 Long1 Long2 Long4 Long32 Long1 Long2 Long3 Long255 Long65280 Long16711680 Long16777215 Long65535 Long16711935 Long16776960 Long0 Integer65 Integer13 Integer112 Long-2147483633 Long16 Long0 Long1 Long0 
+case	const_excel	C62	ConstExcel()	s	Long-4135 Long-4105 Long-4108 Long-4131 Long-4152 Long1 Long2 Long9 Long-4142 Long-4163 Long-4123 Long1 Long2 Long1 Long2 Long1 Long2 Long1 Long2 Long1 Long2 Long0 Long11 Long12 Long2 Long1 Long-4163 Long-1 Long0 Long51 Long6 Long-4121 Long-4161 Long5 Long-4142 

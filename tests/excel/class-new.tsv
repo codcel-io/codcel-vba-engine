@@ -1,0 +1,19 @@
+# Excel's saved results for the class-new VBA test workbook. Generated; don't edit.
+sheet	class-new	3	22
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	counter_average
+cell	B2	s	CounterAverageOf
+cell	C2	s	range T2:V2
+cell	D2	n	3.0
+cell	T2	n	1.0
+cell	U2	s	x
+cell	V2	n	5.0
+cell	A3	s	counter_sum
+cell	B3	s	CounterSumOf
+cell	C3	n	1.5
+cell	D3	n	2.0
+cell	E3	n	3.5
+case	counter_average	D2	CounterAverageOf(T2:V2)	n	3.0
+case	counter_sum	E3	CounterSumOf(C3,D3)	n	3.5

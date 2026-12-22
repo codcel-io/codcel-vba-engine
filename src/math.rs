@@ -20,6 +20,7 @@ fn numeric(value: &Variant) -> VbaResult<Variant> {
         v @ (Variant::Null
         | Variant::Byte(_)
         | Variant::Integer(_)
+        | Variant::LongLong(_)
         | Variant::Long(_)
         | Variant::Single(_)
         | Variant::Double(_)
@@ -87,6 +88,7 @@ pub fn abs(value: &Variant) -> VbaResult<Variant> {
     Ok(match numeric(value)? {
         Variant::Integer(n) => Variant::Integer(n.checked_abs().ok_or_else(VbaError::overflow)?),
         Variant::Long(n) => Variant::Long(n.checked_abs().ok_or_else(VbaError::overflow)?),
+        Variant::LongLong(n) => Variant::LongLong(n.checked_abs().ok_or_else(VbaError::overflow)?),
         Variant::Single(x) => Variant::Single(x.abs()),
         Variant::Double(x) => Variant::Double(x.abs()),
         Variant::Date(x) => Variant::Date(x.abs()),
@@ -245,6 +247,7 @@ fn radix(value: &Variant, base: u32) -> VbaResult<Variant> {
         Variant::Byte(n) => u64::from(n),
         Variant::Integer(n) => u64::from(n as u16),
         Variant::Long(n) => u64::from(n as u32),
+        Variant::LongLong(n) => n as u64,
         other => {
             let x = number(&other, false)?.round_ties_even();
             if x.is_nan() || !(-9_223_372_036_854_775_808.0..9_223_372_036_854_775_808.0).contains(&x) {
@@ -255,6 +258,29 @@ fn radix(value: &Variant, base: u32) -> VbaResult<Variant> {
     };
     let text = if base == 16 { format!("{bits:X}") } else { format!("{bits:o}") };
     Ok(Variant::from(text.as_str()))
+}
+
+/// `RGB(red, green, blue)`: a part above 255 is 255; a negative one is error 5.
+pub fn rgb(red: &Variant, green: &Variant, blue: &Variant) -> VbaResult<Variant> {
+    let mut colour = 0;
+    for part in [blue, green, red] {
+        let part = i32::from(crate::convert::c_int(part)?);
+        if part < 0 {
+            return Err(VbaError::invalid_call());
+        }
+        colour = colour * 256 + part.min(255);
+    }
+    Ok(Variant::Long(colour))
+}
+
+/// `QBColor(n)`: one of QuickBASIC's 16 colours; error 5 for another number.
+pub fn qb_color(number: &Variant) -> VbaResult<Variant> {
+    const COLOURS: [i32; 16] = [
+        0, 0x80_0000, 0x8000, 0x80_8000, 0x80, 0x80_0080, 0x8080, 0xC0_C0C0, 0x80_8080, 0xFF_0000, 0xFF00, 0xFF_FF00, 0xFF,
+        0xFF_00FF, 0xFFFF, 0xFF_FFFF,
+    ];
+    let n = usize::try_from(crate::convert::c_int(number)?).ok();
+    n.and_then(|n| COLOURS.get(n)).map(|c| Variant::Long(*c)).ok_or_else(VbaError::invalid_call)
 }
 
 #[cfg(test)]

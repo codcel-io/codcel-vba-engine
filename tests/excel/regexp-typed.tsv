@@ -1,0 +1,36 @@
+# Excel's saved results for the regexp-typed VBA test workbook. Generated; don't edit.
+sheet	regexp-typed	8	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	rt_new
+cell	B2	s	rt_new
+cell	C2	s	abbbc
+cell	D2	s	a-cFalseFalse[]
+cell	A3	s	rt_set
+cell	B3	s	rt_set
+cell	C3	s	a1 b2
+cell	D3	s	a102a12;b232b22;2b2a1
+cell	A4	s	rt_qualified
+cell	B4	s	rt_qualified
+cell	C4	s	b@1
+cell	A5	s	rt_pass
+cell	B5	s	rt_pass
+cell	C5	s	TrueFalseTrue
+cell	A6	s	rt_nothing
+cell	B6	s	rt_nothing
+cell	C6	n	91.0
+cell	A7	s	rt_named
+cell	B7	s	rt_named
+cell	C7	s	bxnanaFalse
+cell	A8	s	rt_dates
+cell	B8	s	rt_dates
+cell	C8	s	on 2026-12-22.
+cell	D8	n	46378.0
+case	rt_new	D2	rt_new(C2)	s	a-cFalseFalse[]
+case	rt_set	D3	rt_set(C3)	s	a102a12;b232b22;2b2a1
+case	rt_qualified	C4	rt_qualified()	s	b@1
+case	rt_pass	C5	rt_pass()	s	TrueFalseTrue
+case	rt_nothing	C6	rt_nothing()	n	91.0
+case	rt_named	C7	rt_named()	s	bxnanaFalse
+case	rt_dates	D8	rt_dates(C8)	n	46378.0

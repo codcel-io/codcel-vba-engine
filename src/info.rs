@@ -7,6 +7,15 @@ use crate::variant::Variant;
 
 pub use crate::convert::is_numeric;
 
+/// `IsDate(x)`: a Date, or text that is a date or a time. A number isn't.
+pub fn is_date(value: &Variant) -> bool {
+    match value.default_value() {
+        Variant::Date(_) => true,
+        Variant::String(s) => crate::text::parse_date_only(&s.to_string_lossy(), &crate::regional::Locales::current().vba).is_some(),
+        _ => false,
+    }
+}
+
 /// `TypeName(x)`.
 pub fn type_name(value: &Variant) -> Variant {
     Variant::from(value.type_name())

@@ -78,9 +78,8 @@ pub fn order(
         (Variant::Error(_) | Variant::Missing, _) | (_, Variant::Error(_) | Variant::Missing) => {
             return Err(VbaError::type_mismatch())
         }
-        (Variant::Array(_) | Variant::Object(_), _) | (_, Variant::Array(_) | Variant::Object(_)) => {
-            return Err(VbaError::type_mismatch())
-        }
+        (Variant::Array(_) | Variant::Object(_), _) => return Err(a.not_a_value()),
+        (_, Variant::Array(_) | Variant::Object(_)) => return Err(b.not_a_value()),
         (Variant::String(x), Variant::String(y)) => return Ok(Some(compare_text(x, y, mode))),
         (Variant::String(x), Variant::Empty) => return Ok(Some(compare_text(x, &VbaString::new(), mode))),
         (Variant::Empty, Variant::String(y)) => return Ok(Some(compare_text(&VbaString::new(), y, mode))),
@@ -106,8 +105,23 @@ pub fn order(
 }
 
 fn numeric(a: &Variant, b: &Variant) -> VbaResult<Ordering> {
+    if let (Some(x), Some(y)) = (exact(a), exact(b)) {
+        return Ok(x.cmp(&y));
+    }
     let (x, y) = (number(a, false)?, number(b, false)?);
     Ok(x.partial_cmp(&y).unwrap_or(Ordering::Equal))
+}
+
+/// The value of a LongLong or a narrower whole number: LongLongs past 2^53
+/// differ where the same Doubles don't.
+fn exact(value: &Variant) -> Option<i64> {
+    match value {
+        Variant::Byte(n) => Some(i64::from(*n)),
+        Variant::Integer(n) => Some(i64::from(*n)),
+        Variant::Long(n) => Some(i64::from(*n)),
+        Variant::LongLong(n) => Some(*n),
+        _ => None,
+    }
 }
 
 /// Strings compared as VBA does: by UTF-16 code unit (`Binary`), or ignoring

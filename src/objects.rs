@@ -28,6 +28,7 @@
 //! isn't there error 5, a key that isn't a String error 13, an existing key
 //! error 457, a Null index error 13; its items can't be assigned (451).
 
+use crate::class::Args;
 use crate::convert::{c_lng, VbaType};
 use crate::error::{VbaError, VbaResult, OBJECT_NOT_SET, OBJECT_REQUIRED};
 use crate::range;
@@ -176,13 +177,19 @@ impl DictionaryData {
             Variant::String(s) => Key::Text(s.to_lower()),
             Variant::Error(n) => Key::Error(*n),
             Variant::Missing => Key::Error(448),
+            Variant::Object(Object::Instance(i)) => Key::Object(i.address()),
+            Variant::Object(Object::RegExp(r)) => Key::Object(r.address()),
+            Variant::Object(Object::Matches(m)) => Key::Object(m.address()),
+            Variant::Object(Object::Match(m)) => Key::Object(m.address()),
+            Variant::Object(Object::SubMatches(m)) => Key::Object(m.address()),
             Variant::Object(Object::Dictionary(d)) => Key::Object(Arc::as_ptr(&d.0) as usize),
             Variant::Object(Object::Collection(c)) => Key::Object(Arc::as_ptr(&c.0) as usize),
             Variant::Object(Object::Nothing) => Key::Object(0),
             Variant::Object(Object::Range(_) | Object::Worksheet(_)) => {
                 Key::Unique(UNIQUE.fetch_add(1, Ordering::Relaxed))
             }
-            Variant::Array(_) | Variant::Record(_) => return Err(VbaError::invalid_call()),
+            // Excel: a LongLong can't be a key (error 5).
+            Variant::LongLong(_) | Variant::Array(_) | Variant::Record(_) => return Err(VbaError::invalid_call()),
         })
     }
 
@@ -241,7 +248,8 @@ struct CollectionData {
 
 impl CollectionData {
     /// The position (from 0) an index or key names: error 9 for an index
-    /// outside 1..=Count, error 5 for a key that isn't there.
+    /// outside 1..=Count (error 5 in an empty Collection), error 5 for a key
+    /// that isn't there.
     fn position(&self, index: &Variant) -> VbaResult<usize> {
         match index.default_value() {
             Variant::String(key) => {
@@ -251,6 +259,9 @@ impl CollectionData {
             Variant::Null => Err(VbaError::type_mismatch()),
             other => {
                 let n = c_lng(&other)?;
+                if self.order.is_empty() {
+                    return Err(VbaError::invalid_call());
+                }
                 if n < 1 || n as usize > self.order.len() {
                     return Err(VbaError::subscript());
                 }
@@ -406,6 +417,11 @@ pub fn call(target: &Variant, member: &str, args: Vec<Variant>, named: Vec<(&str
             }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
+        Object::RegExp(regexp) => regexp.call(&member, args, named),
+        Object::Matches(matches) => matches.call(&member, args, named),
+        Object::Match(found) => found.call(&member, args, named),
+        Object::SubMatches(groups) => groups.call(&member, args, named),
+        Object::Instance(instance) => instance.call(&member, Args::with_names(args, named)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }
 }
@@ -501,6 +517,7 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
     // `x = obj` takes the object's value; `Set x = obj` the object.
     let value = if set { value.clone() } else { VbaType::Variant.assign(value)? };
     match object(target)? {
+        Object::Instance(instance) => (instance.class().assign)(instance, &member, Args::new(args), &value, set),
         Object::Dictionary(d) => {
             let mut data = lock(&d.0);
             match (member.as_str(), args.as_slice()) {
@@ -540,6 +557,10 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
             }
         }
         // `c(1) = x`: Item has no Let.
+        Object::RegExp(regexp) if args.is_empty() => regexp.assign(&member, &value),
+        Object::RegExp(_) | Object::Matches(_) | Object::Match(_) | Object::SubMatches(_) => {
+            Err(VbaError::new(WRONG_ARGUMENTS))
+        }
         Object::Collection(_) => Err(VbaError::new(NO_PROPERTY_LET)),
         Object::Range(_) | Object::Worksheet(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
@@ -555,6 +576,8 @@ pub fn for_each(target: &Object) -> Option<Vec<Variant>> {
             let data = lock(&c.0);
             Some((0..data.order.len()).map(|at| data.item(at)).collect())
         }
+        Object::Matches(matches) => Some(matches.items()),
+        Object::SubMatches(groups) => Some(groups.items()),
         _ => None,
     }
 }

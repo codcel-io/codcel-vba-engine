@@ -24,6 +24,8 @@ pub enum Variant {
     Byte(u8),
     Integer(i16),
     Long(i32),
+    /// `LongLong` (and `LongPtr`, the same type in 64-bit Office).
+    LongLong(i64),
     Single(f32),
     Double(f64),
     Currency(Currency),
@@ -46,7 +48,7 @@ pub enum Variant {
 }
 
 /// The objects converted code can hold. Anything else makes the function a
-/// stub (`unsupported/class-new`, `create-object`).
+/// stub (`unsupported/create-object`).
 #[derive(Debug, Clone, PartialEq)]
 pub enum Object {
     Nothing,
@@ -57,6 +59,21 @@ pub enum Object {
     Collection(Collection),
     /// A worksheet (`Worksheets("Rates")`, `ActiveSheet`, `r.Worksheet`).
     Worksheet(Worksheet),
+    /// An object of a class module of the project ([`crate::class`]).
+    Instance(crate::class::Instance),
+    /// `VBScript.RegExp` and what its `Execute` gives ([`crate::regexp`]).
+    RegExp(crate::regexp::RegExp),
+    Matches(crate::regexp::Matches),
+    Match(crate::regexp::Match),
+    SubMatches(crate::regexp::SubMatches),
+}
+
+impl Object {
+    /// Whether using the object as a value asks for its default member, with
+    /// that member's error when there is none or it needs an argument.
+    pub(crate) fn has_no_value(&self) -> bool {
+        !matches!(self, Object::Nothing | Object::Range(_) | Object::Worksheet(_))
+    }
 }
 
 /// A worksheet converted code can read: the cells its [`Sheet`] gives (in a
@@ -74,7 +91,7 @@ impl Worksheet {
     /// The sheet as a Range of no cells at A1, from which `Cells(i, j)` and
     /// `Range("B2")` reach its cells.
     pub fn top_left(&self) -> Range {
-        Range { values: Vec::new(), origin: Some((1, 1)), sheet: Some(self.sheet.clone()), size: None }
+        Range { values: Vec::new(), origin: Some((1, 1)), sheet: Some(self.sheet.clone()), ..Range::default() }
     }
 }
 
@@ -116,6 +133,22 @@ pub trait Sheet: Send + Sync {
     fn is_blank(&self, row: u32, column: u32) -> bool {
         matches!(self.cell(row, column), Ok(Variant::Empty))
     }
+
+    /// The first row and column and the last row and column of `UsedRange`,
+    /// which counts formatted blank cells too; None when not known.
+    fn used_range(&self) -> Option<(u32, u32, u32, u32)> {
+        None
+    }
+}
+
+/// What a Range counts and lists: its cells, or whole rows or columns
+/// (`r.Rows`, `r.Rows(2)`, `r.EntireColumn`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum RangeUnit {
+    #[default]
+    Cells,
+    Rows,
+    Columns,
 }
 
 /// A worksheet range passed to a function: its values, row by row, where it
@@ -131,6 +164,10 @@ pub struct Range {
     /// or row (`Range("A:A")`) is read only to its sheet's last used cell,
     /// and the cells past it are blank. Worksheet functions get `values`.
     pub size: Option<(usize, usize)>,
+    pub unit: RangeUnit,
+    /// The cells haven't been read (`r.EntireRow`: often only for its place,
+    /// and the sheet may hold cells that can't be): see [`Range::loaded`].
+    pub unread: bool,
 }
 
 impl std::fmt::Debug for Range {
@@ -147,13 +184,13 @@ impl std::fmt::Debug for Range {
 /// Two Ranges are equal when they hold the same values at the same place.
 impl PartialEq for Range {
     fn eq(&self, other: &Self) -> bool {
-        self.values == other.values && self.origin == other.origin && self.size == other.size
+        self.values == other.values && self.origin == other.origin && self.size == other.size && self.unit == other.unit
     }
 }
 
 impl Range {
     pub fn new(values: Vec<Vec<Variant>>) -> Self {
-        Self { values, origin: None, sheet: None, size: None }
+        Self { values, origin: None, sheet: None, ..Range::default() }
     }
 
     pub fn rows(&self) -> usize {
@@ -186,15 +223,31 @@ impl Range {
         Variant::Array(Box::new(Array { bounds, items, element: VbaType::Variant, fixed: false }))
     }
 
-    /// Error 1004 for a cell this Range was made without (`End` of a formula
-    /// cell): reading its value needs the cell.
-    pub fn check_read(&self) -> VbaResult<()> {
-        if self.values.is_empty() && self.size == Some((1, 1)) {
-            if let (Some(sheet), Some((row, column))) = (&self.sheet, self.origin) {
-                sheet.cell(row, column)?;
-            }
+    /// The Range with its cells' values, read from the sheet when it was made
+    /// without them (`End` of a formula cell, `EntireRow`).
+    pub fn loaded(&self) -> VbaResult<std::borrow::Cow<'_, Range>> {
+        if !self.unread {
+            return Ok(std::borrow::Cow::Borrowed(self));
         }
-        Ok(())
+        let read = self.block(1, 1, self.rows() as i64, self.columns() as i64)?;
+        Ok(std::borrow::Cow::Owned(Range { unit: self.unit, ..read }))
+    }
+
+    /// As [`Range::block`], without reading the cells.
+    pub fn block_unread(&self, row: i64, column: i64, rows: i64, columns: i64) -> VbaResult<Range> {
+        let (top, left) = self.origin.unwrap_or((1, 1));
+        let (top, left) = (i64::from(top) + row - 1, i64::from(left) + column - 1);
+        if top < 1 || left < 1 || top + rows - 1 > MAX_ROWS || left + columns - 1 > MAX_COLUMNS {
+            return Err(VbaError::with_description(1004, "Application-defined or object-defined error"));
+        }
+        Ok(Range {
+            values: Vec::new(),
+            origin: self.origin.map(|_| (top as u32, left as u32)),
+            sheet: self.sheet.clone(),
+            size: Some((rows as usize, columns as usize)),
+            unit: RangeUnit::Cells,
+            unread: true,
+        })
     }
 
     /// The cell `row`, `column` relative to the top-left cell (1, 1); 0 and
@@ -225,7 +278,7 @@ impl Range {
             values: vec![vec![value]],
             origin: self.origin.map(|_| (absolute_row as u32, absolute_column as u32)),
             sheet: self.sheet.clone(),
-            size: None,
+            ..Range::default()
         })
     }
 
@@ -276,20 +329,18 @@ impl Range {
         let size = ((read_rows, read_columns) != (rows.max(0), columns.max(0)))
             .then_some((rows.max(0) as usize, columns.max(0) as usize));
         let origin = (origin.0 as u32, origin.1 as u32);
-        Ok(Range { values, origin: self.origin.map(|_| origin), sheet: self.sheet.clone(), size })
+        Ok(Range { values, origin: self.origin.map(|_| origin), sheet: self.sheet.clone(), size, ..Range::default() })
     }
 
-    /// Every cell, row by row, as one-cell Ranges (`For Each c In r`).
-    pub fn cells(&self) -> Vec<Range> {
-        let mut cells = Vec::with_capacity(self.rows() * self.columns());
-        for row in 1..=self.rows() as i64 {
-            for column in 1..=self.columns() as i64 {
-                if let Ok(cell) = self.cell(row, column) {
-                    cells.push(cell);
-                }
-            }
+    /// What `For Each` gives: every cell, row by row, or every row or column.
+    pub fn items(&self) -> VbaResult<Vec<Range>> {
+        let (rows, columns) = (self.rows() as i64, self.columns() as i64);
+        let line = |block: VbaResult<Range>, unit| block.map(|b| Range { unit, ..b });
+        match self.unit {
+            RangeUnit::Rows => (1..=rows).map(|i| line(self.block(i, 1, 1, columns), RangeUnit::Rows)).collect(),
+            RangeUnit::Columns => (1..=columns).map(|i| line(self.block(1, i, rows, 1), RangeUnit::Columns)).collect(),
+            RangeUnit::Cells => (1..=rows).flat_map(|r| (1..=columns).map(move |c| self.cell(r, c))).collect(),
         }
-        cells
     }
 }
 
@@ -429,6 +480,7 @@ pub mod var_type {
     pub const BOOLEAN: i32 = 11;
     pub const VARIANT: i32 = 12;
     pub const BYTE: i32 = 17;
+    pub const LONG_LONG: i32 = 20;
     pub const USER_DEFINED_TYPE: i32 = 36;
     pub const ARRAY: i32 = 8192;
 }
@@ -445,6 +497,7 @@ impl Variant {
             Variant::Byte(_) => BYTE,
             Variant::Integer(_) => INTEGER,
             Variant::Long(_) => LONG,
+            Variant::LongLong(_) => LONG_LONG,
             Variant::Single(_) => SINGLE,
             Variant::Double(_) => DOUBLE,
             Variant::Currency(_) => CURRENCY,
@@ -452,6 +505,11 @@ impl Variant {
             Variant::String(_) => STRING,
             Variant::Error(_) | Variant::Missing => ERROR,
             Variant::Array(a) => ARRAY + a.element.var_type(),
+            // With a default member, that of its value.
+            Variant::Object(Object::Instance(instance)) => match instance.default_value() {
+                Ok(value) if !matches!(value, Variant::Object(_)) => value.var_type(),
+                _ => OBJECT,
+            },
             Variant::Object(_) => OBJECT,
             Variant::Record(_) => USER_DEFINED_TYPE,
         }
@@ -474,6 +532,7 @@ impl Variant {
             Variant::Byte(_) => "Byte",
             Variant::Integer(_) => "Integer",
             Variant::Long(_) => "Long",
+            Variant::LongLong(_) => "LongLong",
             Variant::Single(_) => "Single",
             Variant::Double(_) => "Double",
             Variant::Currency(_) => "Currency",
@@ -487,6 +546,11 @@ impl Variant {
             Variant::Object(Object::Dictionary(_)) => "Dictionary",
             Variant::Object(Object::Collection(_)) => "Collection",
             Variant::Object(Object::Worksheet(_)) => "Worksheet",
+            Variant::Object(Object::Instance(instance)) => instance.class().name,
+            Variant::Object(Object::RegExp(_)) => "RegExp",
+            Variant::Object(Object::Matches(_)) => "MatchCollection",
+            Variant::Object(Object::Match(_)) => "Match",
+            Variant::Object(Object::SubMatches(_)) => "SubMatches",
         }
     }
 
@@ -498,8 +562,29 @@ impl Variant {
     /// anything else itself.
     pub fn default_value(&self) -> Variant {
         match self {
-            Variant::Object(Object::Range(range)) => range.value(),
+            // An unread Range whose cells can't be read is `#REF!`, not blank.
+            Variant::Object(Object::Range(range)) => range.loaded().map_or(Variant::Error(2023), |r| r.value()),
+            // One without a default member, or whose default member fails, stays the
+            // object: what uses it asks again and raises the error.
+            Variant::Object(Object::Instance(instance)) => instance.default_value().unwrap_or_else(|_| self.clone()),
+            Variant::Object(Object::Match(found)) => found.value(),
             other => other.clone(),
+        }
+    }
+
+    /// Why an object can't be used as a value: error 438 (or the error of its
+    /// default member) for a class module's or a RegExp, 450 for a collection,
+    /// whose default member needs an argument, 13 for any other value.
+    pub(crate) fn not_a_value(&self) -> VbaError {
+        match self {
+            Variant::Object(Object::Instance(instance)) => {
+                instance.default_value().err().unwrap_or_else(VbaError::type_mismatch)
+            }
+            Variant::Object(Object::RegExp(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
+            Variant::Object(
+                Object::Dictionary(_) | Object::Collection(_) | Object::Matches(_) | Object::SubMatches(_),
+            ) => VbaError::new(crate::objects::WRONG_ARGUMENTS),
+            _ => VbaError::type_mismatch(),
         }
     }
 }
@@ -519,6 +604,12 @@ impl From<i16> for Variant {
 impl From<i32> for Variant {
     fn from(x: i32) -> Self {
         Variant::Long(x)
+    }
+}
+
+impl From<i64> for Variant {
+    fn from(x: i64) -> Self {
+        Variant::LongLong(x)
     }
 }
 

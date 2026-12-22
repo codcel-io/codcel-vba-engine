@@ -6,8 +6,9 @@
 //! module's `Option Compare`, or the explicit compare argument through
 //! [`compare_arg`].
 
+use crate::ansi;
 use crate::compare::{compare_text, CompareMode};
-use crate::convert::{c_lng, to_text};
+use crate::convert::{c_bool, c_lng, to_text, VbaType};
 use crate::error::{VbaError, VbaResult};
 use crate::variant::{Array, Variant};
 use crate::vba_string::VbaString;
@@ -282,7 +283,7 @@ pub fn replace(
 /// An array of Strings from 0, as `Split` returns (`0 To -1` when empty).
 fn string_array(parts: Vec<VbaString>) -> Variant {
     let mut array = Array::from_items(0, parts.into_iter().map(Variant::String).collect());
-    array.element = crate::convert::VbaType::String;
+    array.element = VbaType::String;
     Variant::Array(Box::new(array))
 }
 
@@ -403,30 +404,9 @@ pub fn string_of(n: &Variant, character: &Variant) -> VbaResult<Variant> {
     let unit = match character.default_value() {
         Variant::Null => return Ok(Variant::Null),
         Variant::String(s) => *s.units().first().ok_or_else(VbaError::invalid_call)?,
-        other => ansi_to_unit(c_lng(&other)?.rem_euclid(256) as u8),
+        other => ansi::to_unit(c_lng(&other)?.rem_euclid(256) as u8),
     };
     Ok(string(VbaString::from_units(vec![unit; n])))
-}
-
-/// Windows-1252 bytes 0x80..=0x9F as UTF-16 (the others are the same number).
-const CP1252_HIGH: [u16; 32] = [
-    0x20AC, 0x0081, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008D,
-    0x017D, 0x008F, 0x0090, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A,
-    0x0153, 0x009D, 0x017E, 0x0178,
-];
-
-fn ansi_to_unit(byte: u8) -> u16 {
-    match byte {
-        0x80..=0x9F => CP1252_HIGH[usize::from(byte - 0x80)],
-        other => u16::from(other),
-    }
-}
-
-fn unit_to_ansi(unit: u16) -> u8 {
-    if unit < 0x80 || (0xA0..=0xFF).contains(&unit) {
-        return unit as u8;
-    }
-    CP1252_HIGH.iter().position(|&u| u == unit).map_or(b'?', |i| 0x80 + i as u8)
 }
 
 /// `Chr(n)`: the character of an ANSI code (Windows-1252: 128 is "€"); error
@@ -434,7 +414,7 @@ fn unit_to_ansi(unit: u16) -> u8 {
 pub fn chr(n: &Variant) -> VbaResult<Variant> {
     let n = c_lng(n)?;
     let byte = u8::try_from(n).map_err(|_| VbaError::invalid_call())?;
-    Ok(string(VbaString::from_units(vec![ansi_to_unit(byte)])))
+    Ok(string(VbaString::from_units(vec![ansi::to_unit(byte)])))
 }
 
 /// `ChrW(n)`: the UTF-16 unit `n` (-32768 to 65535; a negative n is n + 65536).
@@ -451,15 +431,151 @@ fn first_unit(s: &Variant) -> VbaResult<u16> {
     s.units().first().copied().ok_or_else(VbaError::invalid_call)
 }
 
-/// `Asc(s)`: the ANSI code of the first character ("" is error 5); a
-/// character Windows-1252 lacks is "?" (63).
+/// `Asc(s)`: the ANSI code of the first character ("" is error 5); of a
+/// character Windows-1252 lacks, that of the nearest it has, or "?" (63).
 pub fn asc(s: &Variant) -> VbaResult<Variant> {
-    Ok(Variant::Integer(i16::from(unit_to_ansi(first_unit(s)?))))
+    Ok(Variant::Integer(i16::from(ansi::from_unit(first_unit(s)?))))
 }
 
 /// `AscW(s)`: the first UTF-16 unit as a signed Integer (above 32767 is negative).
 pub fn asc_w(s: &Variant) -> VbaResult<Variant> {
     Ok(Variant::Integer(first_unit(s)? as i16))
+}
+
+/// `StrReverse(s)`: error 94 for Null.
+pub fn str_reverse(s: &Variant) -> VbaResult<Variant> {
+    let s = text_or_null(s)?.ok_or_else(VbaError::invalid_use_of_null)?;
+    Ok(string(VbaString::from_units(s.units().iter().rev().copied().collect())))
+}
+
+/// `StrConv(s, conversion)`: `vbUpperCase` (1), `vbLowerCase` (2) and
+/// `vbProperCase` (3), which work through the ANSI code page; `vbUnicode` (64)
+/// and `vbFromUnicode` (128), between text and ANSI bytes, two to a character.
+/// The conversions for East Asian text, and two at once, are error 5, as in
+/// Excel with a western code page.
+pub fn str_conv(s: &Variant, conversion: &Variant) -> VbaResult<Variant> {
+    let conversion = c_lng(conversion)?;
+    let Some(s) = text_or_null(s)? else { return Ok(Variant::Null) };
+    let ansi_text = |s: VbaString| {
+        let units: Vec<u16> = s.units().iter().map(|&u| ansi::to_unit(ansi::from_unit(u))).collect();
+        // Kept as it is when nothing changes: it may know how the caller is shown a number.
+        if units == s.units() { s } else { VbaString::from_units(units) }
+    };
+    Ok(string(match conversion {
+        0 => s,
+        1 => ansi_text(s).to_upper(),
+        2 => ansi_text(s).to_lower(),
+        3 => ansi_text(s).to_proper(),
+        64 => VbaString::from_units(s.bytes().into_iter().map(ansi::to_unit).collect()),
+        128 => VbaString::from_bytes(&s.units().iter().map(|&u| ansi::from_unit(u)).collect::<Vec<u8>>()),
+        _ => return Err(VbaError::invalid_call()),
+    }))
+}
+
+/// `Filter(array, match[, include[, compare]])`: the items of a
+/// one-dimensional array of Strings or Variants that hold `match` (or, with
+/// `include` False, don't), in an array from 0.
+pub fn filter(
+    array: &Variant, find: &Variant, include: Option<&Variant>, compare: Option<&Variant>, option_compare: CompareMode,
+) -> VbaResult<Variant> {
+    let Variant::Array(array) = array else { return Err(VbaError::type_mismatch()) };
+    if array.dimensions() != 1 || !matches!(array.element, VbaType::String | VbaType::FixedString(_) | VbaType::Variant) {
+        return Err(VbaError::type_mismatch());
+    }
+    let include = given(include).map(c_bool).transpose()?.unwrap_or(true);
+    let mode = match given(compare).map(c_lng).transpose()? {
+        None => option_compare,
+        Some(0) => CompareMode::Binary,
+        Some(1 | 3..) => CompareMode::Text,
+        Some(_) => return Err(VbaError::invalid_call()),
+    };
+    let find = fold(&to_text(&find.default_value())?, mode);
+    let mut kept = Vec::new();
+    for item in array.items.iter() {
+        let text = to_text(&item.default_value())?;
+        if position(fold(&text, mode).units(), find.units(), 0).is_some() == include {
+            kept.push(text);
+        }
+    }
+    Ok(string_array(kept))
+}
+
+/// `LenB(x)`: the bytes of `CStr(x)`, two to a character.
+pub fn len_b(value: &Variant) -> VbaResult<Variant> {
+    Ok(text_or_null(value)?.map_or(Variant::Null, |s| Variant::Long(s.byte_len() as i32)))
+}
+
+/// `LeftB(s, n)`: the first `n` bytes.
+pub fn left_b(s: &Variant, n: &Variant) -> VbaResult<Variant> {
+    let n = count(n)?;
+    Ok(text_or_null(s)?.map_or(Variant::Null, |s| string(s.slice_bytes(0, n))))
+}
+
+/// `RightB(s, n)`: the last `n` bytes.
+pub fn right_b(s: &Variant, n: &Variant) -> VbaResult<Variant> {
+    let n = count(n)?;
+    Ok(text_or_null(s)?.map_or(Variant::Null, |s| string(s.slice_bytes(s.byte_len().saturating_sub(n), usize::MAX))))
+}
+
+/// `MidB(s, start[, length])`, counted in bytes.
+pub fn mid_b(s: &Variant, start: &Variant, length: Option<&Variant>) -> VbaResult<Variant> {
+    let from = count(start)?.checked_sub(1).ok_or_else(VbaError::invalid_call)?;
+    let length = given(length).map(count).transpose()?;
+    let to = length.map_or(usize::MAX, |n| from.saturating_add(n));
+    Ok(text_or_null(s)?.map_or(Variant::Null, |s| string(s.slice_bytes(from, to))))
+}
+
+/// `InStrB([start,] s, find)`: the position in bytes. It always compares the
+/// bytes, whatever the compare argument says.
+pub fn instr_b(start: Option<&Variant>, s: &Variant, find: &Variant) -> VbaResult<Variant> {
+    let start = given(start).map(count).transpose()?.unwrap_or(1);
+    let from = start.checked_sub(1).ok_or_else(VbaError::invalid_call)?;
+    let (Some(s), Some(find)) = (text_or_null(s)?, text_or_null(find)?) else { return Ok(Variant::Null) };
+    let (s, find) = (s.bytes(), find.bytes());
+    if s.is_empty() || find.is_empty() {
+        return Ok(Variant::Long(if s.is_empty() || start > s.len() + 1 { 0 } else { start as i32 }));
+    }
+    let at = s.get(from..).and_then(|rest| rest.windows(find.len()).position(|w| w == find));
+    Ok(Variant::Long(at.map_or(0, |i| (from + i) as i32 + 1)))
+}
+
+/// `AscB(s)`: the first byte.
+pub fn asc_b(s: &Variant) -> VbaResult<Variant> {
+    let s = text_or_null(s)?.ok_or_else(VbaError::invalid_use_of_null)?;
+    s.bytes().first().map(|b| Variant::Byte(*b)).ok_or_else(VbaError::invalid_call)
+}
+
+/// `ChrB(n)`: a string of one byte.
+pub fn chr_b(n: &Variant) -> VbaResult<Variant> {
+    let byte = u8::try_from(c_lng(n)?).map_err(|_| VbaError::invalid_call())?;
+    Ok(string(VbaString::from_bytes(&[byte])))
+}
+
+/// `Partition(number, start, stop, interval)`: the range `number` is in, as
+/// `" 10: 19"`, each side as wide as the widest it can be.
+pub fn partition(number: &Variant, start: &Variant, stop: &Variant, interval: &Variant) -> VbaResult<Variant> {
+    let mut values = [0i64; 4];
+    for (value, argument) in values.iter_mut().zip([number, start, stop, interval]) {
+        let argument = argument.default_value();
+        if argument.is_null() {
+            return Ok(Variant::Null);
+        }
+        *value = i64::from(c_lng(&argument)?);
+    }
+    let [number, start, stop, interval] = values;
+    if start < 0 || stop <= start || interval < 1 {
+        return Err(VbaError::invalid_call());
+    }
+    let width = (start - 1).to_string().len().max((stop + 1).to_string().len());
+    let text = if number < start {
+        format!("{:width$}:{:>width$}", "", start - 1)
+    } else if number > stop {
+        format!("{:>width$}:{:width$}", stop + 1, "")
+    } else {
+        let low = start + (number - start) / interval * interval;
+        format!("{low:>width$}:{:>width$}", (low + interval - 1).min(stop))
+    };
+    Ok(string(VbaString::from(text)))
 }
 
 /// One element of a `Like` pattern.

@@ -1,0 +1,213 @@
+# Excel's saved results for the byref-types VBA test workbook. Generated; don't edit.
+sheet	byref-types	43	22
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	bt_literal
+cell	B2	s	BtLiteral
+cell	C2	n	40000.0
+cell	T2	n	3.7
+cell	U2	n	2.5
+cell	V2	s	8
+cell	A3	s	bt_kd
+cell	B3	s	BtKindDouble
+cell	C3	n	1.0
+cell	D3	s	Double 2
+cell	U3	n	2.5
+cell	A4	s	bt_kl_half
+cell	B4	s	BtKindLong
+cell	C4	n	2.5
+cell	D4	s	Long 2
+cell	U4	n	-0.5
+cell	A5	s	bt_kl_up
+cell	B5	s	BtKindLong
+cell	C5	n	3.7
+cell	D5	s	Long 4
+cell	A6	s	bt_kl_neg
+cell	B6	s	BtKindLong
+cell	C6	n	-1.5
+cell	D6	s	Long -2
+cell	A7	s	bt_ks
+cell	B7	s	BtKindString
+cell	C7	n	0.25
+cell	D7	s	String 4 0.25
+cell	A8	s	bt_kb
+cell	B8	s	BtKindBoolean
+cell	C8	n	2.0
+cell	D8	s	Boolean True
+cell	A9	s	bt_kb0
+cell	B9	s	BtKindBoolean
+cell	C9	n	0.0
+cell	D9	s	Boolean False
+cell	A10	s	bt_text_bad
+cell	B10	s	BtBadText
+cell	C10	s	abc
+cell	D10	s	err 13
+cell	A11	s	bt_text_ok
+cell	B11	s	BtBadText
+cell	C11	s	12
+cell	D11	s	Long 12
+cell	A12	s	bt_text_empty
+cell	B12	s	BtBadText
+cell	C12	s	
+cell	D12	s	err 13
+cell	A13	s	bt_cell
+cell	B13	s	BtCellValue
+cell	C13	s	range T2
+cell	D13	s	Long 4|String 3 3.7
+cell	A14	s	bt_cell_text
+cell	B14	s	BtCellValue
+cell	C14	s	range V2
+cell	D14	s	Long 8|String 1 8
+cell	A15	s	bt_cell_blank
+cell	B15	s	BtCellValue
+cell	C15	s	range T9
+cell	D15	s	Long 0|String 0 
+cell	A16	s	bt_paren
+cell	B16	s	BtParen
+cell	C16	n	200.0
+cell	D16	n	40000.0
+cell	A17	s	bt_ve_int
+cell	B17	s	BtVariantElement
+cell	C17	n	3.0
+cell	D17	s	Double 3|3 Double
+cell	A18	s	bt_ve_dbl
+cell	B18	s	BtVariantElement
+cell	C18	n	3.5
+cell	D18	s	Double 3.5|3.5 Double
+cell	A19	s	bt_vev
+cell	B19	s	BtVariantElementVariant
+cell	C19	n	3.0
+cell	D19	s	4 Double
+cell	A20	s	bt_range
+cell	B20	s	BtRangeArray
+cell	C20	s	range U2:V4
+cell	D20	s	Long 2;Long 2;Long 0;
+cell	A21	s	bt_if_big
+cell	B21	s	BtIfElement
+cell	C21	n	11.0
+cell	D21	s	big
+cell	A22	s	bt_if_small
+cell	B22	s	BtIfElement
+cell	C22	n	9.0
+cell	D22	s	small
+cell	A23	s	bt_ifc_1
+cell	B23	s	BtIfChanges
+cell	C23	n	1.0
+cell	D23	s	took 0
+cell	A24	s	bt_ifc_0
+cell	B24	s	BtIfChanges
+cell	C24	n	0.0
+cell	D24	s	none -1 -1
+cell	A25	s	bt_while
+cell	B25	s	BtWhile
+cell	C25	n	3.0
+cell	D25	s	3 -1
+cell	A26	s	bt_while0
+cell	B26	s	BtWhile
+cell	C26	n	0.0
+cell	D26	s	0 -1
+cell	A27	s	bt_until
+cell	B27	s	BtLoopUntil
+cell	C27	n	2.0
+cell	D27	s	4 6
+cell	A28	s	bt_until9
+cell	B28	s	BtLoopUntil
+cell	C28	n	9.0
+cell	D28	s	1 10
+cell	A29	s	bt_sel0
+cell	B29	s	BtSelect
+cell	C29	n	0.0
+cell	D29	s	one 1
+cell	A30	s	bt_sel5
+cell	B30	s	BtSelect
+cell	C30	n	5.0
+cell	D30	s	else 7
+cell	A31	s	bt_for
+cell	B31	s	BtForHeader
+cell	C31	n	1.0
+cell	D31	s	2,3,4,5,3
+cell	A32	s	bt_reads
+cell	B32	s	BtIfReads
+cell	C32	n	4.0
+cell	D32	s	before
+cell	A33	s	bt_handled
+cell	B33	s	BtHandled
+cell	C33	n	0.0
+cell	D33	s	0 -1 -1
+cell	A34	s	bt_handled3
+cell	B34	s	BtHandled
+cell	C34	n	3.0
+cell	D34	s	3 -1 -1
+cell	A35	s	bt_redim
+cell	B35	s	BtReDim
+cell	C35	n	4.0
+cell	D35	s	5 5
+cell	A36	s	bt_with
+cell	B36	s	BtWithIndex
+cell	C36	s	10 20|20 0
+cell	A37	s	bt_withh
+cell	B37	s	BtWithIndexHandled
+cell	C37	s	20 0
+cell	A38	s	bt_withn
+cell	B38	s	BtWithNested
+cell	C38	s	2 4 6
+cell	A39	s	bt_objitem
+cell	B39	s	BtObjectItem
+cell	C39	n	3.0
+cell	D39	s	3 3
+cell	A40	s	bt_rngitem
+cell	B40	s	BtRangeItem
+cell	C40	s	range T2
+cell	D40	s	Range|Double
+cell	A41	s	bt_varparam
+cell	B41	s	BtVariantParam
+cell	C41	s	Long 3 String 2.6 Long 5
+cell	A42	s	bt_varinside
+cell	B42	s	BtVariantParamInside
+cell	C42	s	Long 3 3
+cell	A43	s	bt_vartext
+cell	B43	s	BtVariantParamText
+cell	C43	s	err 13 5
+case	bt_literal	C2	BtLiteral()	n	40000.0
+case	bt_kd	D3	BtKindDouble(C3)	s	Double 2
+case	bt_kl_half	D4	BtKindLong(C4)	s	Long 2
+case	bt_kl_up	D5	BtKindLong(C5)	s	Long 4
+case	bt_kl_neg	D6	BtKindLong(C6)	s	Long -2
+case	bt_ks	D7	BtKindString(C7)	s	String 4 0.25
+case	bt_kb	D8	BtKindBoolean(C8)	s	Boolean True
+case	bt_kb0	D9	BtKindBoolean(C9)	s	Boolean False
+case	bt_text_bad	D10	BtBadText(C10)	s	err 13
+case	bt_text_ok	D11	BtBadText(C11)	s	Long 12
+case	bt_text_empty	D12	BtBadText(C12)	s	err 13
+case	bt_cell	D13	BtCellValue(T2)	s	Long 4|String 3 3.7
+case	bt_cell_text	D14	BtCellValue(V2)	s	Long 8|String 1 8
+case	bt_cell_blank	D15	BtCellValue(T9)	s	Long 0|String 0 
+case	bt_paren	D16	BtParen(C16)	n	40000.0
+case	bt_ve_int	D17	BtVariantElement(C17)	s	Double 3|3 Double
+case	bt_ve_dbl	D18	BtVariantElement(C18)	s	Double 3.5|3.5 Double
+case	bt_vev	D19	BtVariantElementVariant(C19)	s	4 Double
+case	bt_range	D20	BtRangeArray(U2:V4)	s	Long 2;Long 2;Long 0;
+case	bt_if_big	D21	BtIfElement(C21)	s	big
+case	bt_if_small	D22	BtIfElement(C22)	s	small
+case	bt_ifc_1	D23	BtIfChanges(C23)	s	took 0
+case	bt_ifc_0	D24	BtIfChanges(C24)	s	none -1 -1
+case	bt_while	D25	BtWhile(C25)	s	3 -1
+case	bt_while0	D26	BtWhile(C26)	s	0 -1
+case	bt_until	D27	BtLoopUntil(C27)	s	4 6
+case	bt_until9	D28	BtLoopUntil(C28)	s	1 10
+case	bt_sel0	D29	BtSelect(C29)	s	one 1
+case	bt_sel5	D30	BtSelect(C30)	s	else 7
+case	bt_for	D31	BtForHeader(C31)	s	2,3,4,5,3
+case	bt_reads	D32	BtIfReads(C32)	s	before
+case	bt_handled	D33	BtHandled(C33)	s	0 -1 -1
+case	bt_handled3	D34	BtHandled(C34)	s	3 -1 -1
+case	bt_redim	D35	BtReDim(C35)	s	5 5
+case	bt_with	C36	BtWithIndex()	s	10 20|20 0
+case	bt_withh	C37	BtWithIndexHandled()	s	20 0
+case	bt_withn	C38	BtWithNested()	s	2 4 6
+case	bt_objitem	D39	BtObjectItem(C39)	s	3 3
+case	bt_rngitem	D40	BtRangeItem(T2)	s	Range|Double
+case	bt_varparam	C41	BtVariantParam()	s	Long 3 String 2.6 Long 5
+case	bt_varinside	C42	BtVariantParamInside()	s	Long 3 3
+case	bt_vartext	C43	BtVariantParamText()	s	err 13 5

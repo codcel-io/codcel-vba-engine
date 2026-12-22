@@ -1,0 +1,1103 @@
+# Excel's saved results for the longlong VBA test workbook. Generated; don't edit.
+sheet	longlong	191	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	ll_show_5
+cell	B2	s	LlShow
+cell	C2	n	5.0
+cell	D2	s	LongLong 5 20 8
+cell	A3	s	ll_show_2.5
+cell	B3	s	LlShow
+cell	C3	n	2.5
+cell	D3	s	LongLong 2 20 8
+cell	A4	s	ll_show_3.5
+cell	B4	s	LlShow
+cell	C4	n	3.5
+cell	D4	s	LongLong 4 20 8
+cell	A5	s	ll_show_-7
+cell	B5	s	LlShow
+cell	C5	n	-7.0
+cell	D5	s	LongLong -7 20 8
+cell	A6	s	ll_show_5000000000
+cell	B6	s	LlShow
+cell	C6	n	5000000000.0
+cell	D6	s	LongLong 5000000000 20 8
+cell	A7	s	ll_c1
+cell	B7	s	LlCLngLng
+cell	C7	n	5.0
+cell	D7	s	LongLong 5
+cell	A8	s	ll_c2
+cell	B8	s	LlCLngLng
+cell	C8	n	2.5
+cell	D8	s	LongLong 2
+cell	A9	s	ll_c3
+cell	B9	s	LlCLngLng
+cell	C9	n	-2.5
+cell	D9	s	LongLong -2
+cell	A10	s	ll_c4
+cell	B10	s	LlCLngLng
+cell	C10	n	1e18
+cell	D10	s	LongLong 1000000000000000000
+cell	A11	s	ll_c5
+cell	B11	s	LlCLngLng
+cell	C11	n	1e19
+cell	D11	s	err 6
+cell	A12	s	ll_c6
+cell	B12	s	LlCLngLng
+cell	C12	s	12
+cell	D12	s	LongLong 12
+cell	A13	s	ll_c7
+cell	B13	s	LlCLngLng
+cell	C13	s	5000000000
+cell	D13	s	LongLong 5000000000
+cell	A14	s	ll_c8
+cell	B14	s	LlCLngLng
+cell	C14	s	9007199254740993
+cell	D14	s	LongLong 9007199254740993
+cell	A15	s	ll_c9
+cell	B15	s	LlCLngLng
+cell	C15	s	abc
+cell	D15	s	err 13
+cell	A16	s	ll_c10
+cell	B16	s	LlCLngLng
+cell	C16	s	
+cell	D16	s	err 13
+cell	A17	s	ll_c11
+cell	B17	s	LlCLngLng
+cell	C17	b	TRUE
+cell	D17	s	LongLong -1
+cell	A18	s	ll_c12
+cell	B18	s	LlCLngLng
+cell	D18	s	LongLong 0
+cell	A19	s	ll_c13
+cell	B19	s	LlCLngLng
+cell	C19	e	#N/A
+cell	D19	s	LongLong 2042
+cell	A20	s	ll_ptr
+cell	B20	s	LlCLngPtr
+cell	C20	n	2.6
+cell	D20	s	LongLong 3
+cell	A21	s	ll_m1_byte
+cell	B21	s	LlMixed
+cell	C21	s	+
+cell	D21	s	byte
+cell	E21	s	LongLong 9
+cell	A22	s	ll_m1_bool
+cell	B22	s	LlMixed
+cell	C22	s	+
+cell	D22	s	bool
+cell	E22	s	LongLong 6
+cell	A23	s	ll_m1_int
+cell	B23	s	LlMixed
+cell	C23	s	+
+cell	D23	s	int
+cell	E23	s	LongLong 9
+cell	A24	s	ll_m1_long
+cell	B24	s	LlMixed
+cell	C24	s	+
+cell	D24	s	long
+cell	E24	s	LongLong 9
+cell	A25	s	ll_m1_ll
+cell	B25	s	LlMixed
+cell	C25	s	+
+cell	D25	s	ll
+cell	E25	s	LongLong 9
+cell	A26	s	ll_m1_single
+cell	B26	s	LlMixed
+cell	C26	s	+
+cell	D26	s	single
+cell	E26	s	Double 9
+cell	A27	s	ll_m1_double
+cell	B27	s	LlMixed
+cell	C27	s	+
+cell	D27	s	double
+cell	E27	s	Double 9
+cell	A28	s	ll_m1_cur
+cell	B28	s	LlMixed
+cell	C28	s	+
+cell	D28	s	cur
+cell	E28	s	Currency 9
+cell	A29	s	ll_m1_date
+cell	B29	s	LlMixed
+cell	C29	s	+
+cell	D29	s	date
+cell	E29	s	Date 08/01/1900
+cell	A30	s	ll_m1_str
+cell	B30	s	LlMixed
+cell	C30	s	+
+cell	D30	s	str
+cell	E30	s	Double 9
+cell	A31	s	ll_m1_empty
+cell	B31	s	LlMixed
+cell	C31	s	+
+cell	D31	s	empty
+cell	E31	s	LongLong 7
+cell	A32	s	ll_m1_null
+cell	B32	s	LlMixed
+cell	C32	s	+
+cell	D32	s	null
+cell	E32	s	Null 
+cell	A33	s	ll_m2_byte
+cell	B33	s	LlMixed
+cell	C33	s	-
+cell	D33	s	byte
+cell	E33	s	LongLong -5
+cell	A34	s	ll_m2_bool
+cell	B34	s	LlMixed
+cell	C34	s	-
+cell	D34	s	bool
+cell	E34	s	LongLong -8
+cell	A35	s	ll_m2_int
+cell	B35	s	LlMixed
+cell	C35	s	-
+cell	D35	s	int
+cell	E35	s	LongLong -5
+cell	A36	s	ll_m2_long
+cell	B36	s	LlMixed
+cell	C36	s	-
+cell	D36	s	long
+cell	E36	s	LongLong -5
+cell	A37	s	ll_m2_ll
+cell	B37	s	LlMixed
+cell	C37	s	-
+cell	D37	s	ll
+cell	E37	s	LongLong -5
+cell	A38	s	ll_m2_single
+cell	B38	s	LlMixed
+cell	C38	s	-
+cell	D38	s	single
+cell	E38	s	Double -5
+cell	A39	s	ll_m2_double
+cell	B39	s	LlMixed
+cell	C39	s	-
+cell	D39	s	double
+cell	E39	s	Double -5
+cell	A40	s	ll_m2_cur
+cell	B40	s	LlMixed
+cell	C40	s	-
+cell	D40	s	cur
+cell	E40	s	Currency -5
+cell	A41	s	ll_m2_date
+cell	B41	s	LlMixed
+cell	C41	s	-
+cell	D41	s	date
+cell	E41	s	Date 25/12/1899
+cell	A42	s	ll_m2_str
+cell	B42	s	LlMixed
+cell	C42	s	-
+cell	D42	s	str
+cell	E42	s	Double -5
+cell	A43	s	ll_m2_empty
+cell	B43	s	LlMixed
+cell	C43	s	-
+cell	D43	s	empty
+cell	E43	s	LongLong -7
+cell	A44	s	ll_m2_null
+cell	B44	s	LlMixed
+cell	C44	s	-
+cell	D44	s	null
+cell	E44	s	Null 
+cell	A45	s	ll_m3_byte
+cell	B45	s	LlMixed
+cell	C45	s	*
+cell	D45	s	byte
+cell	E45	s	LongLong 14
+cell	A46	s	ll_m3_bool
+cell	B46	s	LlMixed
+cell	C46	s	*
+cell	D46	s	bool
+cell	E46	s	LongLong -7
+cell	A47	s	ll_m3_int
+cell	B47	s	LlMixed
+cell	C47	s	*
+cell	D47	s	int
+cell	E47	s	LongLong 14
+cell	A48	s	ll_m3_long
+cell	B48	s	LlMixed
+cell	C48	s	*
+cell	D48	s	long
+cell	E48	s	LongLong 14
+cell	A49	s	ll_m3_ll
+cell	B49	s	LlMixed
+cell	C49	s	*
+cell	D49	s	ll
+cell	E49	s	LongLong 14
+cell	A50	s	ll_m3_single
+cell	B50	s	LlMixed
+cell	C50	s	*
+cell	D50	s	single
+cell	E50	s	Double 14
+cell	A51	s	ll_m3_double
+cell	B51	s	LlMixed
+cell	C51	s	*
+cell	D51	s	double
+cell	E51	s	Double 14
+cell	A52	s	ll_m3_cur
+cell	B52	s	LlMixed
+cell	C52	s	*
+cell	D52	s	cur
+cell	E52	s	Currency 14
+cell	A53	s	ll_m3_date
+cell	B53	s	LlMixed
+cell	C53	s	*
+cell	D53	s	date
+cell	E53	s	Double 14
+cell	A54	s	ll_m3_str
+cell	B54	s	LlMixed
+cell	C54	s	*
+cell	D54	s	str
+cell	E54	s	Double 14
+cell	A55	s	ll_m3_empty
+cell	B55	s	LlMixed
+cell	C55	s	*
+cell	D55	s	empty
+cell	E55	s	LongLong 0
+cell	A56	s	ll_m3_null
+cell	B56	s	LlMixed
+cell	C56	s	*
+cell	D56	s	null
+cell	E56	s	Null 
+cell	A57	s	ll_m4_byte
+cell	B57	s	LlMixed
+cell	C57	s	/
+cell	D57	s	byte
+cell	E57	s	Double
+cell	A58	s	ll_m4_bool
+cell	B58	s	LlMixed
+cell	C58	s	/
+cell	D58	s	bool
+cell	E58	s	Double
+cell	A59	s	ll_m4_int
+cell	B59	s	LlMixed
+cell	C59	s	/
+cell	D59	s	int
+cell	E59	s	Double
+cell	A60	s	ll_m4_long
+cell	B60	s	LlMixed
+cell	C60	s	/
+cell	D60	s	long
+cell	E60	s	Double
+cell	A61	s	ll_m4_ll
+cell	B61	s	LlMixed
+cell	C61	s	/
+cell	D61	s	ll
+cell	E61	s	Double
+cell	A62	s	ll_m4_single
+cell	B62	s	LlMixed
+cell	C62	s	/
+cell	D62	s	single
+cell	E62	s	Double
+cell	A63	s	ll_m4_double
+cell	B63	s	LlMixed
+cell	C63	s	/
+cell	D63	s	double
+cell	E63	s	Double
+cell	A64	s	ll_m4_cur
+cell	B64	s	LlMixed
+cell	C64	s	/
+cell	D64	s	cur
+cell	E64	s	Double
+cell	A65	s	ll_m4_date
+cell	B65	s	LlMixed
+cell	C65	s	/
+cell	D65	s	date
+cell	E65	s	Double
+cell	A66	s	ll_m4_str
+cell	B66	s	LlMixed
+cell	C66	s	/
+cell	D66	s	str
+cell	E66	s	Double
+cell	A67	s	ll_m4_empty
+cell	B67	s	LlMixed
+cell	C67	s	/
+cell	D67	s	empty
+cell	E67	s	err 11
+cell	A68	s	ll_m4_null
+cell	B68	s	LlMixed
+cell	C68	s	/
+cell	D68	s	null
+cell	E68	s	Null
+cell	A69	s	ll_m5_byte
+cell	B69	s	LlMixed
+cell	C69	s	\\
+cell	D69	s	byte
+cell	E69	s	LongLong 3
+cell	A70	s	ll_m5_bool
+cell	B70	s	LlMixed
+cell	C70	s	\\
+cell	D70	s	bool
+cell	E70	s	LongLong -7
+cell	A71	s	ll_m5_int
+cell	B71	s	LlMixed
+cell	C71	s	\\
+cell	D71	s	int
+cell	E71	s	LongLong 3
+cell	A72	s	ll_m5_long
+cell	B72	s	LlMixed
+cell	C72	s	\\
+cell	D72	s	long
+cell	E72	s	LongLong 3
+cell	A73	s	ll_m5_ll
+cell	B73	s	LlMixed
+cell	C73	s	\\
+cell	D73	s	ll
+cell	E73	s	LongLong 3
+cell	A74	s	ll_m5_single
+cell	B74	s	LlMixed
+cell	C74	s	\\
+cell	D74	s	single
+cell	E74	s	LongLong 3
+cell	A75	s	ll_m5_double
+cell	B75	s	LlMixed
+cell	C75	s	\\
+cell	D75	s	double
+cell	E75	s	LongLong 3
+cell	A76	s	ll_m5_cur
+cell	B76	s	LlMixed
+cell	C76	s	\\
+cell	D76	s	cur
+cell	E76	s	LongLong 3
+cell	A77	s	ll_m5_date
+cell	B77	s	LlMixed
+cell	C77	s	\\
+cell	D77	s	date
+cell	E77	s	LongLong 3
+cell	A78	s	ll_m5_str
+cell	B78	s	LlMixed
+cell	C78	s	\\
+cell	D78	s	str
+cell	E78	s	LongLong 3
+cell	A79	s	ll_m5_empty
+cell	B79	s	LlMixed
+cell	C79	s	\\
+cell	D79	s	empty
+cell	E79	s	err 11
+cell	A80	s	ll_m5_null
+cell	B80	s	LlMixed
+cell	C80	s	\\
+cell	D80	s	null
+cell	E80	s	Null 
+cell	A81	s	ll_m6_byte
+cell	B81	s	LlMixed
+cell	C81	s	mod
+cell	D81	s	byte
+cell	E81	s	LongLong 1
+cell	A82	s	ll_m6_bool
+cell	B82	s	LlMixed
+cell	C82	s	mod
+cell	D82	s	bool
+cell	E82	s	LongLong 0
+cell	A83	s	ll_m6_int
+cell	B83	s	LlMixed
+cell	C83	s	mod
+cell	D83	s	int
+cell	E83	s	LongLong 1
+cell	A84	s	ll_m6_long
+cell	B84	s	LlMixed
+cell	C84	s	mod
+cell	D84	s	long
+cell	E84	s	LongLong 1
+cell	A85	s	ll_m6_ll
+cell	B85	s	LlMixed
+cell	C85	s	mod
+cell	D85	s	ll
+cell	E85	s	LongLong 1
+cell	A86	s	ll_m6_single
+cell	B86	s	LlMixed
+cell	C86	s	mod
+cell	D86	s	single
+cell	E86	s	LongLong 1
+cell	A87	s	ll_m6_double
+cell	B87	s	LlMixed
+cell	C87	s	mod
+cell	D87	s	double
+cell	E87	s	LongLong 1
+cell	A88	s	ll_m6_cur
+cell	B88	s	LlMixed
+cell	C88	s	mod
+cell	D88	s	cur
+cell	E88	s	LongLong 1
+cell	A89	s	ll_m6_date
+cell	B89	s	LlMixed
+cell	C89	s	mod
+cell	D89	s	date
+cell	E89	s	LongLong 1
+cell	A90	s	ll_m6_str
+cell	B90	s	LlMixed
+cell	C90	s	mod
+cell	D90	s	str
+cell	E90	s	LongLong 1
+cell	A91	s	ll_m6_empty
+cell	B91	s	LlMixed
+cell	C91	s	mod
+cell	D91	s	empty
+cell	E91	s	err 11
+cell	A92	s	ll_m6_null
+cell	B92	s	LlMixed
+cell	C92	s	mod
+cell	D92	s	null
+cell	E92	s	Null 
+cell	A93	s	ll_m7_byte
+cell	B93	s	LlMixed
+cell	C93	s	^
+cell	D93	s	byte
+cell	E93	s	Double 49
+cell	A94	s	ll_m7_bool
+cell	B94	s	LlMixed
+cell	C94	s	^
+cell	D94	s	bool
+cell	E94	s	Double 0.142857142857143
+cell	A95	s	ll_m7_int
+cell	B95	s	LlMixed
+cell	C95	s	^
+cell	D95	s	int
+cell	E95	s	Double 49
+cell	A96	s	ll_m7_long
+cell	B96	s	LlMixed
+cell	C96	s	^
+cell	D96	s	long
+cell	E96	s	Double 49
+cell	A97	s	ll_m7_ll
+cell	B97	s	LlMixed
+cell	C97	s	^
+cell	D97	s	ll
+cell	E97	s	Double 49
+cell	A98	s	ll_m7_single
+cell	B98	s	LlMixed
+cell	C98	s	^
+cell	D98	s	single
+cell	E98	s	Double 49
+cell	A99	s	ll_m7_double
+cell	B99	s	LlMixed
+cell	C99	s	^
+cell	D99	s	double
+cell	E99	s	Double 49
+cell	A100	s	ll_m7_cur
+cell	B100	s	LlMixed
+cell	C100	s	^
+cell	D100	s	cur
+cell	E100	s	Double 49
+cell	A101	s	ll_m7_date
+cell	B101	s	LlMixed
+cell	C101	s	^
+cell	D101	s	date
+cell	E101	s	Double 49
+cell	A102	s	ll_m7_str
+cell	B102	s	LlMixed
+cell	C102	s	^
+cell	D102	s	str
+cell	E102	s	Double 49
+cell	A103	s	ll_m7_empty
+cell	B103	s	LlMixed
+cell	C103	s	^
+cell	D103	s	empty
+cell	E103	s	Double 1
+cell	A104	s	ll_m7_null
+cell	B104	s	LlMixed
+cell	C104	s	^
+cell	D104	s	null
+cell	E104	s	Null 
+cell	A105	s	ll_m8_byte
+cell	B105	s	LlMixed
+cell	C105	s	and
+cell	D105	s	byte
+cell	E105	s	LongLong 2
+cell	A106	s	ll_m8_bool
+cell	B106	s	LlMixed
+cell	C106	s	and
+cell	D106	s	bool
+cell	E106	s	LongLong 7
+cell	A107	s	ll_m8_int
+cell	B107	s	LlMixed
+cell	C107	s	and
+cell	D107	s	int
+cell	E107	s	LongLong 2
+cell	A108	s	ll_m8_long
+cell	B108	s	LlMixed
+cell	C108	s	and
+cell	D108	s	long
+cell	E108	s	LongLong 2
+cell	A109	s	ll_m8_ll
+cell	B109	s	LlMixed
+cell	C109	s	and
+cell	D109	s	ll
+cell	E109	s	LongLong 2
+cell	A110	s	ll_m8_single
+cell	B110	s	LlMixed
+cell	C110	s	and
+cell	D110	s	single
+cell	E110	s	LongLong 2
+cell	A111	s	ll_m8_double
+cell	B111	s	LlMixed
+cell	C111	s	and
+cell	D111	s	double
+cell	E111	s	LongLong 2
+cell	A112	s	ll_m8_cur
+cell	B112	s	LlMixed
+cell	C112	s	and
+cell	D112	s	cur
+cell	E112	s	LongLong 2
+cell	A113	s	ll_m8_date
+cell	B113	s	LlMixed
+cell	C113	s	and
+cell	D113	s	date
+cell	E113	s	LongLong 2
+cell	A114	s	ll_m8_str
+cell	B114	s	LlMixed
+cell	C114	s	and
+cell	D114	s	str
+cell	E114	s	LongLong 2
+cell	A115	s	ll_m8_empty
+cell	B115	s	LlMixed
+cell	C115	s	and
+cell	D115	s	empty
+cell	E115	s	LongLong 0
+cell	A116	s	ll_m8_null
+cell	B116	s	LlMixed
+cell	C116	s	and
+cell	D116	s	null
+cell	E116	s	Null 
+cell	A117	s	ll_m9_byte
+cell	B117	s	LlMixed
+cell	C117	s	or
+cell	D117	s	byte
+cell	E117	s	LongLong 7
+cell	A118	s	ll_m9_bool
+cell	B118	s	LlMixed
+cell	C118	s	or
+cell	D118	s	bool
+cell	E118	s	LongLong -1
+cell	A119	s	ll_m9_int
+cell	B119	s	LlMixed
+cell	C119	s	or
+cell	D119	s	int
+cell	E119	s	LongLong 7
+cell	A120	s	ll_m9_long
+cell	B120	s	LlMixed
+cell	C120	s	or
+cell	D120	s	long
+cell	E120	s	LongLong 7
+cell	A121	s	ll_m9_ll
+cell	B121	s	LlMixed
+cell	C121	s	or
+cell	D121	s	ll
+cell	E121	s	LongLong 7
+cell	A122	s	ll_m9_single
+cell	B122	s	LlMixed
+cell	C122	s	or
+cell	D122	s	single
+cell	E122	s	LongLong 7
+cell	A123	s	ll_m9_double
+cell	B123	s	LlMixed
+cell	C123	s	or
+cell	D123	s	double
+cell	E123	s	LongLong 7
+cell	A124	s	ll_m9_cur
+cell	B124	s	LlMixed
+cell	C124	s	or
+cell	D124	s	cur
+cell	E124	s	LongLong 7
+cell	A125	s	ll_m9_date
+cell	B125	s	LlMixed
+cell	C125	s	or
+cell	D125	s	date
+cell	E125	s	LongLong 7
+cell	A126	s	ll_m9_str
+cell	B126	s	LlMixed
+cell	C126	s	or
+cell	D126	s	str
+cell	E126	s	LongLong 7
+cell	A127	s	ll_m9_empty
+cell	B127	s	LlMixed
+cell	C127	s	or
+cell	D127	s	empty
+cell	E127	s	LongLong 7
+cell	A128	s	ll_m9_null
+cell	B128	s	LlMixed
+cell	C128	s	or
+cell	D128	s	null
+cell	E128	s	LongLong 7
+cell	A129	s	ll_m10_byte
+cell	B129	s	LlMixed
+cell	C129	s	xor
+cell	D129	s	byte
+cell	E129	s	LongLong 5
+cell	A130	s	ll_m10_bool
+cell	B130	s	LlMixed
+cell	C130	s	xor
+cell	D130	s	bool
+cell	E130	s	LongLong -8
+cell	A131	s	ll_m10_int
+cell	B131	s	LlMixed
+cell	C131	s	xor
+cell	D131	s	int
+cell	E131	s	LongLong 5
+cell	A132	s	ll_m10_long
+cell	B132	s	LlMixed
+cell	C132	s	xor
+cell	D132	s	long
+cell	E132	s	LongLong 5
+cell	A133	s	ll_m10_ll
+cell	B133	s	LlMixed
+cell	C133	s	xor
+cell	D133	s	ll
+cell	E133	s	LongLong 5
+cell	A134	s	ll_m10_single
+cell	B134	s	LlMixed
+cell	C134	s	xor
+cell	D134	s	single
+cell	E134	s	LongLong 5
+cell	A135	s	ll_m10_double
+cell	B135	s	LlMixed
+cell	C135	s	xor
+cell	D135	s	double
+cell	E135	s	LongLong 5
+cell	A136	s	ll_m10_cur
+cell	B136	s	LlMixed
+cell	C136	s	xor
+cell	D136	s	cur
+cell	E136	s	LongLong 5
+cell	A137	s	ll_m10_date
+cell	B137	s	LlMixed
+cell	C137	s	xor
+cell	D137	s	date
+cell	E137	s	LongLong 5
+cell	A138	s	ll_m10_str
+cell	B138	s	LlMixed
+cell	C138	s	xor
+cell	D138	s	str
+cell	E138	s	LongLong 5
+cell	A139	s	ll_m10_empty
+cell	B139	s	LlMixed
+cell	C139	s	xor
+cell	D139	s	empty
+cell	E139	s	LongLong 7
+cell	A140	s	ll_m10_null
+cell	B140	s	LlMixed
+cell	C140	s	xor
+cell	D140	s	null
+cell	E140	s	Null 
+cell	A141	s	ll_m11_byte
+cell	B141	s	LlMixed
+cell	C141	s	=
+cell	D141	s	byte
+cell	E141	s	Boolean False
+cell	A142	s	ll_m11_bool
+cell	B142	s	LlMixed
+cell	C142	s	=
+cell	D142	s	bool
+cell	E142	s	Boolean False
+cell	A143	s	ll_m11_int
+cell	B143	s	LlMixed
+cell	C143	s	=
+cell	D143	s	int
+cell	E143	s	Boolean False
+cell	A144	s	ll_m11_long
+cell	B144	s	LlMixed
+cell	C144	s	=
+cell	D144	s	long
+cell	E144	s	Boolean False
+cell	A145	s	ll_m11_ll
+cell	B145	s	LlMixed
+cell	C145	s	=
+cell	D145	s	ll
+cell	E145	s	Boolean False
+cell	A146	s	ll_m11_single
+cell	B146	s	LlMixed
+cell	C146	s	=
+cell	D146	s	single
+cell	E146	s	Boolean False
+cell	A147	s	ll_m11_double
+cell	B147	s	LlMixed
+cell	C147	s	=
+cell	D147	s	double
+cell	E147	s	Boolean False
+cell	A148	s	ll_m11_cur
+cell	B148	s	LlMixed
+cell	C148	s	=
+cell	D148	s	cur
+cell	E148	s	Boolean False
+cell	A149	s	ll_m11_date
+cell	B149	s	LlMixed
+cell	C149	s	=
+cell	D149	s	date
+cell	E149	s	Boolean False
+cell	A150	s	ll_m11_str
+cell	B150	s	LlMixed
+cell	C150	s	=
+cell	D150	s	str
+cell	E150	s	Boolean False
+cell	A151	s	ll_m11_empty
+cell	B151	s	LlMixed
+cell	C151	s	=
+cell	D151	s	empty
+cell	E151	s	Boolean False
+cell	A152	s	ll_m11_null
+cell	B152	s	LlMixed
+cell	C152	s	=
+cell	D152	s	null
+cell	E152	s	Null 
+cell	A153	s	ll_m12_byte
+cell	B153	s	LlMixed
+cell	C153	s	>
+cell	D153	s	byte
+cell	E153	s	Boolean True
+cell	A154	s	ll_m12_bool
+cell	B154	s	LlMixed
+cell	C154	s	>
+cell	D154	s	bool
+cell	E154	s	Boolean True
+cell	A155	s	ll_m12_int
+cell	B155	s	LlMixed
+cell	C155	s	>
+cell	D155	s	int
+cell	E155	s	Boolean True
+cell	A156	s	ll_m12_long
+cell	B156	s	LlMixed
+cell	C156	s	>
+cell	D156	s	long
+cell	E156	s	Boolean True
+cell	A157	s	ll_m12_ll
+cell	B157	s	LlMixed
+cell	C157	s	>
+cell	D157	s	ll
+cell	E157	s	Boolean True
+cell	A158	s	ll_m12_single
+cell	B158	s	LlMixed
+cell	C158	s	>
+cell	D158	s	single
+cell	E158	s	Boolean True
+cell	A159	s	ll_m12_double
+cell	B159	s	LlMixed
+cell	C159	s	>
+cell	D159	s	double
+cell	E159	s	Boolean True
+cell	A160	s	ll_m12_cur
+cell	B160	s	LlMixed
+cell	C160	s	>
+cell	D160	s	cur
+cell	E160	s	Boolean True
+cell	A161	s	ll_m12_date
+cell	B161	s	LlMixed
+cell	C161	s	>
+cell	D161	s	date
+cell	E161	s	Boolean True
+cell	A162	s	ll_m12_str
+cell	B162	s	LlMixed
+cell	C162	s	>
+cell	D162	s	str
+cell	E162	s	Boolean False
+cell	A163	s	ll_m12_empty
+cell	B163	s	LlMixed
+cell	C163	s	>
+cell	D163	s	empty
+cell	E163	s	Boolean True
+cell	A164	s	ll_m12_null
+cell	B164	s	LlMixed
+cell	C164	s	>
+cell	D164	s	null
+cell	E164	s	Null 
+cell	A165	s	ll_m13_byte
+cell	B165	s	LlMixed
+cell	C165	s	&
+cell	D165	s	byte
+cell	E165	s	String 72
+cell	A166	s	ll_m13_bool
+cell	B166	s	LlMixed
+cell	C166	s	&
+cell	D166	s	bool
+cell	E166	s	String 7True
+cell	A167	s	ll_m13_int
+cell	B167	s	LlMixed
+cell	C167	s	&
+cell	D167	s	int
+cell	E167	s	String 72
+cell	A168	s	ll_m13_long
+cell	B168	s	LlMixed
+cell	C168	s	&
+cell	D168	s	long
+cell	E168	s	String 72
+cell	A169	s	ll_m13_ll
+cell	B169	s	LlMixed
+cell	C169	s	&
+cell	D169	s	ll
+cell	E169	s	String 72
+cell	A170	s	ll_m13_single
+cell	B170	s	LlMixed
+cell	C170	s	&
+cell	D170	s	single
+cell	E170	s	String 72
+cell	A171	s	ll_m13_double
+cell	B171	s	LlMixed
+cell	C171	s	&
+cell	D171	s	double
+cell	E171	s	String 72
+cell	A172	s	ll_m13_cur
+cell	B172	s	LlMixed
+cell	C172	s	&
+cell	D172	s	cur
+cell	E172	s	String 72
+cell	A173	s	ll_m13_date
+cell	B173	s	LlMixed
+cell	C173	s	&
+cell	D173	s	date
+cell	E173	s	String 701/01/1900
+cell	A174	s	ll_m13_str
+cell	B174	s	LlMixed
+cell	C174	s	&
+cell	D174	s	str
+cell	E174	s	String 72
+cell	A175	s	ll_m13_empty
+cell	B175	s	LlMixed
+cell	C175	s	&
+cell	D175	s	empty
+cell	E175	s	String 7
+cell	A176	s	ll_m13_null
+cell	B176	s	LlMixed
+cell	C176	s	&
+cell	D176	s	null
+cell	E176	s	String 7
+cell	A177	s	ll_unary
+cell	B177	s	LlUnary
+cell	C177	s	LongLong -5000000000|LongLong -5000000001|LongLong 5000000000|Integer 1|LongLong 5000000000|LongLong 5000000000|LongLong 5000000000
+cell	A178	s	ll_ov_t
+cell	B178	s	LlOverflow
+cell	C178	b	TRUE
+cell	D178	s	err 6
+cell	A179	s	ll_ov_v
+cell	B179	s	LlOverflow
+cell	C179	b	FALSE
+cell	D179	s	Double 9.22337203685478E+18
+cell	A180	s	ll_lp
+cell	B180	s	LlLongPromotes
+cell	C180	s	Double 2147483648
+cell	A181	s	ll_lit
+cell	B181	s	LlLiteral
+cell	C181	s	LongLong 4294967295|LongLong 9223372036854775807|LongLong 12|FFFFFFFFFFFFFFFF|10
+cell	A182	s	ll_loop
+cell	B182	s	LlLoop
+cell	C182	n	4.0
+cell	D182	s	LongLong 30000000000
+cell	A183	s	ll_f20
+cell	B183	s	LlFactorial
+cell	C183	n	20.0
+cell	D183	s	2432902008176640000
+cell	A184	s	ll_f21
+cell	B184	s	LlFactorial
+cell	C184	n	21.0
+cell	D184	e	#VALUE!
+cell	A185	s	ll_par
+cell	B185	s	LlParam
+cell	C185	n	2.5
+cell	D185	s	LongLong 2
+cell	A186	s	ll_par_t
+cell	B186	s	LlParam
+cell	C186	s	abc
+cell	D186	e	#VALUE!
+cell	A187	s	ll_ret
+cell	B187	s	LlReturn
+cell	C187	n	3000000000.0
+cell	D187	n	6000000000.0
+cell	A188	s	ll_conv
+cell	B188	s	LlConvert
+cell	C188	s	Long 40000|Double 40000|Currency 40000|Boolean True|40,000|True| 40000
+cell	A189	s	ll_dd
+cell	B189	s	LlDateDiff
+cell	C189	s	Double 3914438400|Long 5
+cell	A190	s	ll_hex
+cell	B190	s	LlHexType
+cell	C190	s	FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF
+cell	A191	s	ll_key
+cell	B191	s	LlKey
+cell	C191	s	err 5
+case	ll_show_5	D2	LlShow(C2)	s	LongLong 5 20 8
+case	ll_show_2.5	D3	LlShow(C3)	s	LongLong 2 20 8
+case	ll_show_3.5	D4	LlShow(C4)	s	LongLong 4 20 8
+case	ll_show_-7	D5	LlShow(C5)	s	LongLong -7 20 8
+case	ll_show_5000000000	D6	LlShow(C6)	s	LongLong 5000000000 20 8
+case	ll_c1	D7	LlCLngLng(C7)	s	LongLong 5
+case	ll_c2	D8	LlCLngLng(C8)	s	LongLong 2
+case	ll_c3	D9	LlCLngLng(C9)	s	LongLong -2
+case	ll_c4	D10	LlCLngLng(C10)	s	LongLong 1000000000000000000
+case	ll_c5	D11	LlCLngLng(C11)	s	err 6
+case	ll_c6	D12	LlCLngLng(C12)	s	LongLong 12
+case	ll_c7	D13	LlCLngLng(C13)	s	LongLong 5000000000
+case	ll_c8	D14	LlCLngLng(C14)	s	LongLong 9007199254740993
+case	ll_c9	D15	LlCLngLng(C15)	s	err 13
+case	ll_c10	D16	LlCLngLng(C16)	s	err 13
+case	ll_c11	D17	LlCLngLng(C17)	s	LongLong -1
+case	ll_c12	D18	LlCLngLng(C18)	s	LongLong 0
+case	ll_c13	D19	LlCLngLng(C19)	s	LongLong 2042
+case	ll_ptr	D20	LlCLngPtr(C20)	s	LongLong 3
+case	ll_m1_byte	E21	LlMixed(C21,D21)	s	LongLong 9
+case	ll_m1_bool	E22	LlMixed(C22,D22)	s	LongLong 6
+case	ll_m1_int	E23	LlMixed(C23,D23)	s	LongLong 9
+case	ll_m1_long	E24	LlMixed(C24,D24)	s	LongLong 9
+case	ll_m1_ll	E25	LlMixed(C25,D25)	s	LongLong 9
+case	ll_m1_single	E26	LlMixed(C26,D26)	s	Double 9
+case	ll_m1_double	E27	LlMixed(C27,D27)	s	Double 9
+case	ll_m1_cur	E28	LlMixed(C28,D28)	s	Currency 9
+case	ll_m1_date	E29	LlMixed(C29,D29)	s	Date 08/01/1900
+case	ll_m1_str	E30	LlMixed(C30,D30)	s	Double 9
+case	ll_m1_empty	E31	LlMixed(C31,D31)	s	LongLong 7
+case	ll_m1_null	E32	LlMixed(C32,D32)	s	Null 
+case	ll_m2_byte	E33	LlMixed(C33,D33)	s	LongLong -5
+case	ll_m2_bool	E34	LlMixed(C34,D34)	s	LongLong -8
+case	ll_m2_int	E35	LlMixed(C35,D35)	s	LongLong -5
+case	ll_m2_long	E36	LlMixed(C36,D36)	s	LongLong -5
+case	ll_m2_ll	E37	LlMixed(C37,D37)	s	LongLong -5
+case	ll_m2_single	E38	LlMixed(C38,D38)	s	Double -5
+case	ll_m2_double	E39	LlMixed(C39,D39)	s	Double -5
+case	ll_m2_cur	E40	LlMixed(C40,D40)	s	Currency -5
+case	ll_m2_date	E41	LlMixed(C41,D41)	s	Date 25/12/1899
+case	ll_m2_str	E42	LlMixed(C42,D42)	s	Double -5
+case	ll_m2_empty	E43	LlMixed(C43,D43)	s	LongLong -7
+case	ll_m2_null	E44	LlMixed(C44,D44)	s	Null 
+case	ll_m3_byte	E45	LlMixed(C45,D45)	s	LongLong 14
+case	ll_m3_bool	E46	LlMixed(C46,D46)	s	LongLong -7
+case	ll_m3_int	E47	LlMixed(C47,D47)	s	LongLong 14
+case	ll_m3_long	E48	LlMixed(C48,D48)	s	LongLong 14
+case	ll_m3_ll	E49	LlMixed(C49,D49)	s	LongLong 14
+case	ll_m3_single	E50	LlMixed(C50,D50)	s	Double 14
+case	ll_m3_double	E51	LlMixed(C51,D51)	s	Double 14
+case	ll_m3_cur	E52	LlMixed(C52,D52)	s	Currency 14
+case	ll_m3_date	E53	LlMixed(C53,D53)	s	Double 14
+case	ll_m3_str	E54	LlMixed(C54,D54)	s	Double 14
+case	ll_m3_empty	E55	LlMixed(C55,D55)	s	LongLong 0
+case	ll_m3_null	E56	LlMixed(C56,D56)	s	Null 
+case	ll_m4_byte	E57	LlMixed(C57,D57)	s	Double
+case	ll_m4_bool	E58	LlMixed(C58,D58)	s	Double
+case	ll_m4_int	E59	LlMixed(C59,D59)	s	Double
+case	ll_m4_long	E60	LlMixed(C60,D60)	s	Double
+case	ll_m4_ll	E61	LlMixed(C61,D61)	s	Double
+case	ll_m4_single	E62	LlMixed(C62,D62)	s	Double
+case	ll_m4_double	E63	LlMixed(C63,D63)	s	Double
+case	ll_m4_cur	E64	LlMixed(C64,D64)	s	Double
+case	ll_m4_date	E65	LlMixed(C65,D65)	s	Double
+case	ll_m4_str	E66	LlMixed(C66,D66)	s	Double
+case	ll_m4_empty	E67	LlMixed(C67,D67)	s	err 11
+case	ll_m4_null	E68	LlMixed(C68,D68)	s	Null
+case	ll_m5_byte	E69	LlMixed(C69,D69)	s	LongLong 3
+case	ll_m5_bool	E70	LlMixed(C70,D70)	s	LongLong -7
+case	ll_m5_int	E71	LlMixed(C71,D71)	s	LongLong 3
+case	ll_m5_long	E72	LlMixed(C72,D72)	s	LongLong 3
+case	ll_m5_ll	E73	LlMixed(C73,D73)	s	LongLong 3
+case	ll_m5_single	E74	LlMixed(C74,D74)	s	LongLong 3
+case	ll_m5_double	E75	LlMixed(C75,D75)	s	LongLong 3
+case	ll_m5_cur	E76	LlMixed(C76,D76)	s	LongLong 3
+case	ll_m5_date	E77	LlMixed(C77,D77)	s	LongLong 3
+case	ll_m5_str	E78	LlMixed(C78,D78)	s	LongLong 3
+case	ll_m5_empty	E79	LlMixed(C79,D79)	s	err 11
+case	ll_m5_null	E80	LlMixed(C80,D80)	s	Null 
+case	ll_m6_byte	E81	LlMixed(C81,D81)	s	LongLong 1
+case	ll_m6_bool	E82	LlMixed(C82,D82)	s	LongLong 0
+case	ll_m6_int	E83	LlMixed(C83,D83)	s	LongLong 1
+case	ll_m6_long	E84	LlMixed(C84,D84)	s	LongLong 1
+case	ll_m6_ll	E85	LlMixed(C85,D85)	s	LongLong 1
+case	ll_m6_single	E86	LlMixed(C86,D86)	s	LongLong 1
+case	ll_m6_double	E87	LlMixed(C87,D87)	s	LongLong 1
+case	ll_m6_cur	E88	LlMixed(C88,D88)	s	LongLong 1
+case	ll_m6_date	E89	LlMixed(C89,D89)	s	LongLong 1
+case	ll_m6_str	E90	LlMixed(C90,D90)	s	LongLong 1
+case	ll_m6_empty	E91	LlMixed(C91,D91)	s	err 11
+case	ll_m6_null	E92	LlMixed(C92,D92)	s	Null 
+case	ll_m7_byte	E93	LlMixed(C93,D93)	s	Double 49
+case	ll_m7_bool	E94	LlMixed(C94,D94)	s	Double 0.142857142857143
+case	ll_m7_int	E95	LlMixed(C95,D95)	s	Double 49
+case	ll_m7_long	E96	LlMixed(C96,D96)	s	Double 49
+case	ll_m7_ll	E97	LlMixed(C97,D97)	s	Double 49
+case	ll_m7_single	E98	LlMixed(C98,D98)	s	Double 49
+case	ll_m7_double	E99	LlMixed(C99,D99)	s	Double 49
+case	ll_m7_cur	E100	LlMixed(C100,D100)	s	Double 49
+case	ll_m7_date	E101	LlMixed(C101,D101)	s	Double 49
+case	ll_m7_str	E102	LlMixed(C102,D102)	s	Double 49
+case	ll_m7_empty	E103	LlMixed(C103,D103)	s	Double 1
+case	ll_m7_null	E104	LlMixed(C104,D104)	s	Null 
+case	ll_m8_byte	E105	LlMixed(C105,D105)	s	LongLong 2
+case	ll_m8_bool	E106	LlMixed(C106,D106)	s	LongLong 7
+case	ll_m8_int	E107	LlMixed(C107,D107)	s	LongLong 2
+case	ll_m8_long	E108	LlMixed(C108,D108)	s	LongLong 2
+case	ll_m8_ll	E109	LlMixed(C109,D109)	s	LongLong 2
+case	ll_m8_single	E110	LlMixed(C110,D110)	s	LongLong 2
+case	ll_m8_double	E111	LlMixed(C111,D111)	s	LongLong 2
+case	ll_m8_cur	E112	LlMixed(C112,D112)	s	LongLong 2
+case	ll_m8_date	E113	LlMixed(C113,D113)	s	LongLong 2
+case	ll_m8_str	E114	LlMixed(C114,D114)	s	LongLong 2
+case	ll_m8_empty	E115	LlMixed(C115,D115)	s	LongLong 0
+case	ll_m8_null	E116	LlMixed(C116,D116)	s	Null 
+case	ll_m9_byte	E117	LlMixed(C117,D117)	s	LongLong 7
+case	ll_m9_bool	E118	LlMixed(C118,D118)	s	LongLong -1
+case	ll_m9_int	E119	LlMixed(C119,D119)	s	LongLong 7
+case	ll_m9_long	E120	LlMixed(C120,D120)	s	LongLong 7
+case	ll_m9_ll	E121	LlMixed(C121,D121)	s	LongLong 7
+case	ll_m9_single	E122	LlMixed(C122,D122)	s	LongLong 7
+case	ll_m9_double	E123	LlMixed(C123,D123)	s	LongLong 7
+case	ll_m9_cur	E124	LlMixed(C124,D124)	s	LongLong 7
+case	ll_m9_date	E125	LlMixed(C125,D125)	s	LongLong 7
+case	ll_m9_str	E126	LlMixed(C126,D126)	s	LongLong 7
+case	ll_m9_empty	E127	LlMixed(C127,D127)	s	LongLong 7
+case	ll_m9_null	E128	LlMixed(C128,D128)	s	LongLong 7
+case	ll_m10_byte	E129	LlMixed(C129,D129)	s	LongLong 5
+case	ll_m10_bool	E130	LlMixed(C130,D130)	s	LongLong -8
+case	ll_m10_int	E131	LlMixed(C131,D131)	s	LongLong 5
+case	ll_m10_long	E132	LlMixed(C132,D132)	s	LongLong 5
+case	ll_m10_ll	E133	LlMixed(C133,D133)	s	LongLong 5
+case	ll_m10_single	E134	LlMixed(C134,D134)	s	LongLong 5
+case	ll_m10_double	E135	LlMixed(C135,D135)	s	LongLong 5
+case	ll_m10_cur	E136	LlMixed(C136,D136)	s	LongLong 5
+case	ll_m10_date	E137	LlMixed(C137,D137)	s	LongLong 5
+case	ll_m10_str	E138	LlMixed(C138,D138)	s	LongLong 5
+case	ll_m10_empty	E139	LlMixed(C139,D139)	s	LongLong 7
+case	ll_m10_null	E140	LlMixed(C140,D140)	s	Null 
+case	ll_m11_byte	E141	LlMixed(C141,D141)	s	Boolean False
+case	ll_m11_bool	E142	LlMixed(C142,D142)	s	Boolean False
+case	ll_m11_int	E143	LlMixed(C143,D143)	s	Boolean False
+case	ll_m11_long	E144	LlMixed(C144,D144)	s	Boolean False
+case	ll_m11_ll	E145	LlMixed(C145,D145)	s	Boolean False
+case	ll_m11_single	E146	LlMixed(C146,D146)	s	Boolean False
+case	ll_m11_double	E147	LlMixed(C147,D147)	s	Boolean False
+case	ll_m11_cur	E148	LlMixed(C148,D148)	s	Boolean False
+case	ll_m11_date	E149	LlMixed(C149,D149)	s	Boolean False
+case	ll_m11_str	E150	LlMixed(C150,D150)	s	Boolean False
+case	ll_m11_empty	E151	LlMixed(C151,D151)	s	Boolean False
+case	ll_m11_null	E152	LlMixed(C152,D152)	s	Null 
+case	ll_m12_byte	E153	LlMixed(C153,D153)	s	Boolean True
+case	ll_m12_bool	E154	LlMixed(C154,D154)	s	Boolean True
+case	ll_m12_int	E155	LlMixed(C155,D155)	s	Boolean True
+case	ll_m12_long	E156	LlMixed(C156,D156)	s	Boolean True
+case	ll_m12_ll	E157	LlMixed(C157,D157)	s	Boolean True
+case	ll_m12_single	E158	LlMixed(C158,D158)	s	Boolean True
+case	ll_m12_double	E159	LlMixed(C159,D159)	s	Boolean True
+case	ll_m12_cur	E160	LlMixed(C160,D160)	s	Boolean True
+case	ll_m12_date	E161	LlMixed(C161,D161)	s	Boolean True
+case	ll_m12_str	E162	LlMixed(C162,D162)	s	Boolean False
+case	ll_m12_empty	E163	LlMixed(C163,D163)	s	Boolean True
+case	ll_m12_null	E164	LlMixed(C164,D164)	s	Null 
+case	ll_m13_byte	E165	LlMixed(C165,D165)	s	String 72
+case	ll_m13_bool	E166	LlMixed(C166,D166)	s	String 7True
+case	ll_m13_int	E167	LlMixed(C167,D167)	s	String 72
+case	ll_m13_long	E168	LlMixed(C168,D168)	s	String 72
+case	ll_m13_ll	E169	LlMixed(C169,D169)	s	String 72
+case	ll_m13_single	E170	LlMixed(C170,D170)	s	String 72
+case	ll_m13_double	E171	LlMixed(C171,D171)	s	String 72
+case	ll_m13_cur	E172	LlMixed(C172,D172)	s	String 72
+case	ll_m13_date	E173	LlMixed(C173,D173)	s	String 701/01/1900
+case	ll_m13_str	E174	LlMixed(C174,D174)	s	String 72
+case	ll_m13_empty	E175	LlMixed(C175,D175)	s	String 7
+case	ll_m13_null	E176	LlMixed(C176,D176)	s	String 7
+case	ll_unary	C177	LlUnary()	s	LongLong -5000000000|LongLong -5000000001|LongLong 5000000000|Integer 1|LongLong 5000000000|LongLong 5000000000|LongLong 5000000000
+case	ll_ov_t	D178	LlOverflow(C178)	s	err 6
+case	ll_ov_v	D179	LlOverflow(C179)	s	Double 9.22337203685478E+18
+case	ll_lp	C180	LlLongPromotes()	s	Double 2147483648
+case	ll_lit	C181	LlLiteral()	s	LongLong 4294967295|LongLong 9223372036854775807|LongLong 12|FFFFFFFFFFFFFFFF|10
+case	ll_loop	D182	LlLoop(C182)	s	LongLong 30000000000
+case	ll_f20	D183	LlFactorial(C183)	s	2432902008176640000
+case	ll_f21	D184	LlFactorial(C184)	e	#VALUE!
+case	ll_par	D185	LlParam(C185)	s	LongLong 2
+case	ll_par_t	D186	LlParam(C186)	e	#VALUE!
+case	ll_ret	D187	LlReturn(C187)	n	6000000000.0
+case	ll_conv	C188	LlConvert()	s	Long 40000|Double 40000|Currency 40000|Boolean True|40,000|True| 40000
+case	ll_dd	C189	LlDateDiff()	s	Double 3914438400|Long 5
+case	ll_hex	C190	LlHexType()	s	FFFFFFFFFFFFFFFF FFFFFFFFFFFFFFFF
+case	ll_key	C191	LlKey()	s	err 5

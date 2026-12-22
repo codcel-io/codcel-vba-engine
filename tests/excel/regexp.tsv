@@ -1,0 +1,1975 @@
+# Excel's saved results for the regexp VBA test workbook. Generated; don't edit.
+sheet	regexp	319	20
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	re_all_1
+cell	B2	s	re_all
+cell	C2	s	\\d+
+cell	D2	s	a12b345
+cell	E2	s	=1:2:12;4:3:345;
+cell	T2	s	abc
+cell	A3	s	re_all_2
+cell	B3	s	re_all
+cell	C3	s	\\d+
+cell	D3	s	a12b345
+cell	E3	s	
+cell	F3	s	=1:2:12;
+cell	T3	s	a1b2
+cell	A4	s	re_all_3
+cell	B4	s	re_all
+cell	C4	s	(\\w)(\\d)?
+cell	D4	s	a1b
+cell	E4	s	=0:2:a1(a,1);2:1:b(b,~);
+cell	A5	s	re_all_4
+cell	B5	s	re_all
+cell	C5	s	(a)|(b)
+cell	D5	s	ab
+cell	E5	s	=0:1:a(a,~);1:1:b(~,b);
+cell	A6	s	re_all_5
+cell	B6	s	re_all
+cell	C6	s	A
+cell	D6	s	aAa
+cell	E6	s	gi
+cell	F6	s	=0:1:a;1:1:A;2:1:a;
+cell	A7	s	re_all_6
+cell	B7	s	re_all
+cell	C7	s	^b
+cell	D7	s	a<n>b<r>b<r><n>b
+cell	E7	s	=
+cell	A8	s	re_all_7
+cell	B8	s	re_all
+cell	C8	s	^b
+cell	D8	s	a<n>b<r>b<r><n>b
+cell	E8	s	gm
+cell	F8	s	=2:1:b;4:1:b;7:1:b;
+cell	A9	s	re_all_8
+cell	B9	s	re_all
+cell	C9	s	a$
+cell	D9	s	a<n>a<r>a
+cell	E9	s	gm
+cell	F9	s	=0:1:a;2:1:a;4:1:a;
+cell	A10	s	re_all_9
+cell	B10	s	re_all
+cell	C10	s	a$
+cell	D10	s	a<n>a
+cell	E10	s	g
+cell	F10	s	=2:1:a;
+cell	A11	s	re_all_10
+cell	B11	s	re_all
+cell	C11	s	.
+cell	D11	s	a<n><r>{x2028}{x2029}{x85}b
+cell	E11	s	=0:1:a;2:1:{xD};3:1:{x2028};4:1:{x2029};5:1:{x85};6:1:b;
+cell	A12	s	re_all_11
+cell	B12	s	re_all
+cell	C12	s	\\s
+cell	D12	s	a <t>{xA0}{x2003}{xB}{xC}{x3000}{xFEFF}{x1680}{x85}{x2028}b
+cell	E12	s	=1:1: ;2:1:{x9};5:1:{xB};6:1:{xC};
+cell	A13	s	re_all_12
+cell	B13	s	re_all
+cell	C13	s	\\S+
+cell	D13	s	a{xA0}b{x3000}c
+cell	E13	s	=0:5:a{xA0}b{x3000}c;
+cell	A14	s	re_all_13
+cell	B14	s	re_all
+cell	C14	s	\\w+
+cell	D14	s	caf{xE9} na_1
+cell	E14	s	=0:3:caf;5:4:na_1;
+cell	A15	s	re_all_14
+cell	B15	s	re_all
+cell	C15	s	\\W
+cell	D15	s	{xE9}a_{x416}
+cell	E15	s	=0:1:{xE9};3:1:{x416};
+cell	A16	s	re_all_15
+cell	B16	s	re_all
+cell	C16	s	\\b\\w
+cell	D16	s	the cat{xE9}s
+cell	E16	s	=0:1:t;4:1:c;8:1:s;
+cell	A17	s	re_all_16
+cell	B17	s	re_all
+cell	C17	s	\\B\\w
+cell	D17	s	the
+cell	E17	s	=1:1:h;2:1:e;
+cell	A18	s	re_all_17
+cell	B18	s	re_all
+cell	C18	s	\\d
+cell	D18	s	1{x663}2
+cell	E18	s	=0:1:1;2:1:2;
+cell	A19	s	re_all_18
+cell	B19	s	re_all
+cell	C19	s	
+cell	D19	s	ab
+cell	E19	s	=0:0:;1:0:;2:0:;
+cell	A20	s	re_all_19
+cell	B20	s	re_all
+cell	C20	s	a*
+cell	D20	s	baac
+cell	E20	s	=0:0:;1:2:aa;3:0:;4:0:;
+cell	A21	s	re_all_20
+cell	B21	s	re_all
+cell	C21	s	a*?
+cell	D21	s	aab
+cell	E21	s	=0:0:;1:0:;2:0:;3:0:;
+cell	A22	s	re_all_21
+cell	B22	s	re_all
+cell	C22	s	(a*)*
+cell	D22	s	aab
+cell	E22	s	=0:2:aa();2:0:();3:0:();
+cell	A23	s	re_all_22
+cell	B23	s	re_all
+cell	C23	s	(a*)+
+cell	D23	s	b
+cell	E23	s	=0:0:();1:0:();
+cell	A24	s	re_all_23
+cell	B24	s	re_all
+cell	C24	s	(?:a|ab)(c|bcd)
+cell	D24	s	abcd
+cell	E24	s	=0:4:abcd(bcd);
+cell	A25	s	re_all_24
+cell	B25	s	re_all
+cell	C25	s	x*
+cell	D25	s	a{x1F}b
+cell	E25	s	=0:0:;1:0:;2:0:;3:0:;
+cell	A26	s	re_all_25
+cell	B26	s	re_all
+cell	C26	s	a{2}
+cell	D26	s	aaaaa
+cell	E26	s	=0:2:aa;2:2:aa;
+cell	A27	s	re_all_26
+cell	B27	s	re_all
+cell	C27	s	a{2,}
+cell	D27	s	aaaa a
+cell	E27	s	=0:4:aaaa;
+cell	A28	s	re_all_27
+cell	B28	s	re_all
+cell	C28	s	a{1,2}?
+cell	D28	s	aaa
+cell	E28	s	=0:1:a;1:1:a;2:1:a;
+cell	A29	s	re_all_28
+cell	B29	s	re_all
+cell	C29	s	a{,2}
+cell	D29	s	a{,2}a
+cell	E29	s	=0:5:a{,2};
+cell	A30	s	re_all_29
+cell	B30	s	re_all
+cell	C30	s	a{
+cell	D30	s	a{
+cell	E30	s	=0:2:a{;
+cell	A31	s	re_all_30
+cell	B31	s	re_all
+cell	C31	s	a{x
+cell	D31	s	a{x
+cell	E31	s	=0:3:a{x;
+cell	A32	s	re_all_31
+cell	B32	s	re_all
+cell	C32	s	{1}
+cell	D32	s	{1}
+cell	E32	s	error 5018
+cell	A33	s	re_all_32
+cell	B33	s	re_all
+cell	C33	s	a}
+cell	D33	s	a}
+cell	E33	s	=0:2:a};
+cell	A34	s	re_all_33
+cell	B34	s	re_all
+cell	C34	s	]
+cell	D34	s	]
+cell	E34	s	=0:1:];
+cell	A35	s	re_all_34
+cell	B35	s	re_all
+cell	C35	s	[]
+cell	D35	s	a]
+cell	E35	s	error 5019
+cell	A36	s	re_all_35
+cell	B36	s	re_all
+cell	C36	s	[^]
+cell	D36	s	a]
+cell	E36	s	error 5019
+cell	A37	s	re_all_36
+cell	B37	s	re_all
+cell	C37	s	[]a]
+cell	D37	s	a]
+cell	E37	s	=0:1:a;1:1:];
+cell	A38	s	re_all_37
+cell	B38	s	re_all
+cell	C38	s	[^]a]
+cell	D38	s	ba]
+cell	E38	s	=0:1:b;
+cell	A39	s	re_all_38
+cell	B39	s	re_all
+cell	C39	s	[a-]+
+cell	D39	s	a-b
+cell	E39	s	=0:2:a-;
+cell	A40	s	re_all_39
+cell	B40	s	re_all
+cell	C40	s	[\\w-]+
+cell	D40	s	a-b c
+cell	E40	s	=0:3:a-b;4:1:c;
+cell	A41	s	re_all_40
+cell	B41	s	re_all
+cell	C41	s	[\\w-z]+
+cell	D41	s	a-b z
+cell	E41	s	=0:3:a-b;4:1:z;
+cell	A42	s	re_all_41
+cell	B42	s	re_all
+cell	C42	s	[z-a]
+cell	D42	s	m
+cell	E42	s	error 5021
+cell	A43	s	re_all_42
+cell	B43	s	re_all
+cell	C43	s	[\\d-x]+
+cell	D43	s	1-x2
+cell	E43	s	=0:4:1-x2;
+cell	A44	s	re_all_43
+cell	B44	s	re_all
+cell	C44	s	[\\b]
+cell	D44	s	a{x8}b
+cell	E44	s	=1:1:{x8};
+cell	A45	s	re_all_44
+cell	B45	s	re_all
+cell	C45	s	[\\B]
+cell	D45	s	aB
+cell	E45	s	=1:1:B;
+cell	A46	s	re_all_45
+cell	B46	s	re_all
+cell	C46	s	\\c
+cell	D46	s	a\\c
+cell	E46	s	=
+cell	A47	s	re_all_46
+cell	B47	s	re_all
+cell	C47	s	\\cA
+cell	D47	s	a{x1}
+cell	E47	s	=1:1:{x1};
+cell	A48	s	re_all_47
+cell	B48	s	re_all
+cell	C48	s	[\\cA]
+cell	D48	s	{x1}c
+cell	E48	s	=0:1:{x1};
+cell	A49	s	re_all_48
+cell	B49	s	re_all
+cell	C49	s	\\0
+cell	D49	s	a0{x0}
+cell	E49	s	=2:1:{x0};
+cell	A50	s	re_all_49
+cell	B50	s	re_all
+cell	C50	s	\\x41\\u0042
+cell	D50	s	ABx41
+cell	E50	s	=0:2:AB;
+cell	A51	s	re_all_50
+cell	B51	s	re_all
+cell	C51	s	\\x4
+cell	D51	s	x4
+cell	E51	s	=0:2:x4;
+cell	A52	s	re_all_51
+cell	B52	s	re_all
+cell	C52	s	\\u004
+cell	D52	s	u004
+cell	E52	s	=0:4:u004;
+cell	A53	s	re_all_52
+cell	B53	s	re_all
+cell	C53	s	\\101
+cell	D53	s	A101
+cell	E53	s	=0:1:A;
+cell	A54	s	re_all_53
+cell	B54	s	re_all
+cell	C54	s	\\8
+cell	D54	s	8
+cell	E54	s	=0:1:8;
+cell	A55	s	re_all_54
+cell	B55	s	re_all
+cell	C55	s	(a)\\1
+cell	D55	s	aa a1
+cell	E55	s	=0:2:aa(a);
+cell	A56	s	re_all_55
+cell	B56	s	re_all
+cell	C56	s	\\1(a)
+cell	D56	s	aa
+cell	E56	s	=
+cell	A57	s	re_all_56
+cell	B57	s	re_all
+cell	C57	s	(a)\\2
+cell	D57	s	a{x2}a2
+cell	E57	s	=0:2:a{x2}(a);
+cell	A58	s	re_all_57
+cell	B58	s	re_all
+cell	C58	s	(?:(a)|b)\\1
+cell	D58	s	aab
+cell	E58	s	=0:2:aa(a);2:1:b(~);
+cell	A59	s	re_all_58
+cell	B59	s	re_all
+cell	C59	s	\\k
+cell	D59	s	k
+cell	E59	s	=0:1:k;
+cell	A60	s	re_all_59
+cell	B60	s	re_all
+cell	C60	s	\\-\\/\\_\\@
+cell	D60	s	-/_@
+cell	E60	s	=0:4:-/_@;
+cell	A61	s	re_all_60
+cell	B61	s	re_all
+cell	C61	s	\\e
+cell	D61	s	e
+cell	E61	s	=0:1:e;
+cell	A62	s	re_all_61
+cell	B62	s	re_all
+cell	C62	s	\\p{L}
+cell	D62	s	p{L}a
+cell	E62	s	=0:4:p{L};
+cell	A63	s	re_all_62
+cell	B63	s	re_all
+cell	C63	s	(?=a)a
+cell	D63	s	ba
+cell	E63	s	=1:1:a;
+cell	A64	s	re_all_63
+cell	B64	s	re_all
+cell	C64	s	a(?=b)
+cell	D64	s	abac
+cell	E64	s	=0:1:a;
+cell	A65	s	re_all_64
+cell	B65	s	re_all
+cell	C65	s	a(?!b)
+cell	D65	s	abac
+cell	E65	s	=2:1:a;
+cell	A66	s	re_all_65
+cell	B66	s	re_all
+cell	C66	s	(?=(a+))a*b
+cell	D66	s	baaabac
+cell	E66	s	=1:4:aaab(aaa);
+cell	A67	s	re_all_66
+cell	B67	s	re_all
+cell	C67	s	(?!(a))b
+cell	D67	s	b
+cell	E67	s	=0:1:b(~);
+cell	A68	s	re_all_67
+cell	B68	s	re_all
+cell	C68	s	(?<=a)b
+cell	D68	s	ab
+cell	E68	s	error 5017
+cell	A69	s	re_all_68
+cell	B69	s	re_all
+cell	C69	s	(?<!a)b
+cell	D69	s	cb
+cell	E69	s	error 5017
+cell	A70	s	re_all_69
+cell	B70	s	re_all
+cell	C70	s	(?<n>a)
+cell	D70	s	a
+cell	E70	s	error 5017
+cell	A71	s	re_all_70
+cell	B71	s	re_all
+cell	C71	s	(?i)a
+cell	D71	s	A
+cell	E71	s	error 5017
+cell	A72	s	re_all_71
+cell	B72	s	re_all
+cell	C72	s	(?i:a)
+cell	D72	s	A
+cell	E72	s	error 5017
+cell	A73	s	re_all_72
+cell	B73	s	re_all
+cell	C73	s	(?#x)a
+cell	D73	s	a
+cell	E73	s	error 5017
+cell	A74	s	re_all_73
+cell	B74	s	re_all
+cell	C74	s	(?>a)
+cell	D74	s	a
+cell	E74	s	error 5017
+cell	A75	s	re_all_74
+cell	B75	s	re_all
+cell	C75	s	(?P<n>a)
+cell	D75	s	a
+cell	E75	s	error 5017
+cell	A76	s	re_all_75
+cell	B76	s	re_all
+cell	C76	s	(?
+cell	D76	s	a
+cell	E76	s	error 5017
+cell	A77	s	re_all_76
+cell	B77	s	re_all
+cell	C77	s	(?:
+cell	D77	s	a
+cell	E77	s	error 5020
+cell	A78	s	re_all_77
+cell	B78	s	re_all
+cell	C78	s	(
+cell	D78	s	a
+cell	E78	s	error 5020
+cell	A79	s	re_all_78
+cell	B79	s	re_all
+cell	C79	s	)
+cell	D79	s	a
+cell	E79	s	error 5017
+cell	A80	s	re_all_79
+cell	B80	s	re_all
+cell	C80	s	(a
+cell	D80	s	a
+cell	E80	s	error 5020
+cell	A81	s	re_all_80
+cell	B81	s	re_all
+cell	C81	s	a)
+cell	D81	s	a
+cell	E81	s	error 5017
+cell	A82	s	re_all_81
+cell	B82	s	re_all
+cell	C82	s	[a
+cell	D82	s	a
+cell	E82	s	error 5019
+cell	A83	s	re_all_82
+cell	B83	s	re_all
+cell	C83	s	*
+cell	D83	s	a
+cell	E83	s	error 5018
+cell	A84	s	re_all_83
+cell	B84	s	re_all
+cell	C84	s	+a
+cell	D84	s	a
+cell	E84	s	error 5018
+cell	A85	s	re_all_84
+cell	B85	s	re_all
+cell	C85	s	?
+cell	D85	s	a
+cell	E85	s	error 5018
+cell	A86	s	re_all_85
+cell	B86	s	re_all
+cell	C86	s	a**
+cell	D86	s	a
+cell	E86	s	error 5018
+cell	A87	s	re_all_86
+cell	B87	s	re_all
+cell	C87	s	a+*
+cell	D87	s	a
+cell	E87	s	error 5018
+cell	A88	s	re_all_87
+cell	B88	s	re_all
+cell	C88	s	a??
+cell	D88	s	a
+cell	E88	s	=0:0:;1:0:;
+cell	A89	s	re_all_88
+cell	B89	s	re_all
+cell	C89	s	a???
+cell	D89	s	a
+cell	E89	s	error 5018
+cell	A90	s	re_all_89
+cell	B90	s	re_all
+cell	C90	s	a*+
+cell	D90	s	a
+cell	E90	s	error 5018
+cell	A91	s	re_all_90
+cell	B91	s	re_all
+cell	C91	s	a{2}{3}
+cell	D91	s	aaaaaa
+cell	E91	s	error 5018
+cell	A92	s	re_all_91
+cell	B92	s	re_all
+cell	C92	s	a{2}?
+cell	D92	s	aaaa
+cell	E92	s	=0:2:aa;2:2:aa;
+cell	A93	s	re_all_92
+cell	B93	s	re_all
+cell	C93	s	a{3,2}
+cell	D93	s	a
+cell	E93	s	error 5017
+cell	A94	s	re_all_93
+cell	B94	s	re_all
+cell	C94	s	a|*
+cell	D94	s	a
+cell	E94	s	error 5018
+cell	A95	s	re_all_94
+cell	B95	s	re_all
+cell	C95	s	(*)
+cell	D95	s	a
+cell	E95	s	error 5018
+cell	A96	s	re_all_95
+cell	B96	s	re_all
+cell	C96	s	|a
+cell	D96	s	ba
+cell	E96	s	=0:0:;1:0:;2:0:;
+cell	A97	s	re_all_96
+cell	B97	s	re_all
+cell	C97	s	a|
+cell	D97	s	ba
+cell	E97	s	=0:0:;1:1:a;2:0:;
+cell	A98	s	re_all_97
+cell	B98	s	re_all
+cell	C98	s	()
+cell	D98	s	a
+cell	E98	s	=0:0:();1:0:();
+cell	A99	s	re_all_98
+cell	B99	s	re_all
+cell	C99	s	(|a)
+cell	D99	s	a
+cell	E99	s	=0:0:();1:0:();
+cell	A100	s	re_all_99
+cell	B100	s	re_all
+cell	C100	s	^*
+cell	D100	s	a
+cell	E100	s	error 5018
+cell	A101	s	re_all_100
+cell	B101	s	re_all
+cell	C101	s	$*
+cell	D101	s	a
+cell	E101	s	error 5018
+cell	A102	s	re_all_101
+cell	B102	s	re_all
+cell	C102	s	\\b*
+cell	D102	s	a
+cell	E102	s	error 5018
+cell	A103	s	re_all_102
+cell	B103	s	re_all
+cell	C103	s	(?=a)*
+cell	D103	s	a
+cell	E103	s	=0:0:;1:0:;
+cell	A104	s	re_all_103
+cell	B104	s	re_all
+cell	C104	s	^+a
+cell	D104	s	a
+cell	E104	s	error 5018
+cell	A105	s	re_all_104
+cell	B105	s	re_all
+cell	C105	s	\\
+cell	D105	s	a
+cell	E105	s	error 5017
+cell	A106	s	re_all_105
+cell	B106	s	re_all
+cell	C106	s	a\\
+cell	D106	s	a
+cell	E106	s	error 5017
+cell	A107	s	re_all_106
+cell	B107	s	re_all
+cell	C107	s	[[:alpha:]]
+cell	D107	s	a:]
+cell	E107	s	=1:2::];
+cell	A108	s	re_all_107
+cell	B108	s	re_all
+cell	C108	s	[a-c-e]
+cell	D108	s	a-ce
+cell	E108	s	=0:1:a;1:1:-;2:1:c;3:1:e;
+cell	A109	s	re_all_108
+cell	B109	s	re_all
+cell	C109	s	[a^]+
+cell	D109	s	a^b
+cell	E109	s	=0:2:a^;
+cell	A110	s	re_all_109
+cell	B110	s	re_all
+cell	C110	s	[.*+?]+
+cell	D110	s	a.*b
+cell	E110	s	=1:2:.*;
+cell	A111	s	re_all_110
+cell	B111	s	re_all
+cell	C111	s	[\\]]
+cell	D111	s	a]
+cell	E111	s	=1:1:];
+cell	A112	s	re_all_111
+cell	B112	s	re_all
+cell	C112	s	[^\\n]+
+cell	D112	s	a<n>b
+cell	E112	s	=0:1:a;2:1:b;
+cell	A113	s	re_all_112
+cell	B113	s	re_all
+cell	C113	s	[^\\W]+
+cell	D113	s	a b
+cell	E113	s	=0:1:a;2:1:b;
+cell	A114	s	re_all_113
+cell	B114	s	re_all
+cell	C114	s	\\t|\\n|\\r|\\f|\\v
+cell	D114	s	a<t><n><r>{xC}{xB}
+cell	E114	s	=1:1:{x9};2:1:{xA};3:1:{xD};4:1:{xC};5:1:{xB};
+cell	A115	s	re_all_114
+cell	B115	s	re_all
+cell	C115	s	[\\s\\S]
+cell	D115	s	a<n>
+cell	E115	s	=0:1:a;1:1:{xA};
+cell	A116	s	re_all_115
+cell	B116	s	re_all
+cell	C116	s	[\\d\\D]+
+cell	D116	s	a1<n>
+cell	E116	s	=0:3:a1{xA};
+cell	A117	s	re_all_116
+cell	B117	s	re_all
+cell	C117	s	{x416}
+cell	D117	s	{x436}{x416}
+cell	E117	s	gi
+cell	F117	s	=0:1:{x436};1:1:{x416};
+cell	A118	s	re_all_117
+cell	B118	s	re_all
+cell	C118	s	{xDF}
+cell	D118	s	SS{x1E9E}
+cell	E118	s	gi
+cell	F118	s	=
+cell	A119	s	re_all_118
+cell	B119	s	re_all
+cell	C119	s	{x131}
+cell	D119	s	iI{x130}{x131}
+cell	E119	s	gi
+cell	F119	s	=3:1:{x131};
+cell	A120	s	re_all_119
+cell	B120	s	re_all
+cell	C120	s	[a-z]+
+cell	D120	s	ABc{x212A}
+cell	E120	s	gi
+cell	F120	s	=0:3:ABc;
+cell	A121	s	re_all_120
+cell	B121	s	re_all
+cell	C121	s	k
+cell	D121	s	K{x212A}
+cell	E121	s	gi
+cell	F121	s	=0:1:K;
+cell	A122	s	re_all_121
+cell	B122	s	re_all
+cell	C122	s	{xE9}
+cell	D122	s	{xC9}
+cell	E122	s	gi
+cell	F122	s	=0:1:{xC9};
+cell	A123	s	re_all_122
+cell	B123	s	re_all
+cell	C123	s	{x3C3}
+cell	D123	s	{x3A3}{x3C2}
+cell	E123	s	gi
+cell	F123	s	=0:1:{x3A3};
+cell	A124	s	re_all_123
+cell	B124	s	re_all
+cell	C124	s	[^a]
+cell	D124	s	Ab
+cell	E124	s	gi
+cell	F124	s	=1:1:b;
+cell	A125	s	re_all_124
+cell	B125	s	re_all
+cell	C125	s	[Z-a]
+cell	D125	s	_z
+cell	E125	s	gi
+cell	F125	s	=0:1:_;1:1:z;
+cell	A126	s	re_all_125
+cell	B126	s	re_all
+cell	C126	s	\\w
+cell	D126	s	{x17F}{x212A}
+cell	E126	s	gi
+cell	F126	s	=
+cell	A127	s	re_all_126
+cell	B127	s	re_all
+cell	C127	s	.
+cell	D127	s	{xD83D}{xDE00}
+cell	E127	s	=0:1:{xD83D};1:1:{xDE00};
+cell	A128	s	re_all_127
+cell	B128	s	re_all
+cell	C128	s	{xD83D}{xDE00}
+cell	D128	s	a{xD83D}{xDE00}
+cell	E128	s	=1:2:{xD83D}{xDE00};
+cell	A129	s	re_all_128
+cell	B129	s	re_all
+cell	C129	s	[{xD83D}{xDE00}]
+cell	D129	s	{xD83D}{xDE00}
+cell	E129	s	=0:1:{xD83D};1:1:{xDE00};
+cell	A130	s	re_all_129
+cell	B130	s	re_all
+cell	C130	s	^.$
+cell	D130	s	{xD83D}{xDE00}
+cell	E130	s	=
+cell	A131	s	re_all_130
+cell	B131	s	re_all
+cell	C131	s	^([\\w.+-]+)@([\\w-]+\\.)+([A-Za-z]{2,})$
+cell	D131	s	jo.doe+x@mail.example.co.uk
+cell	E131	s	
+cell	F131	s	=0:27:jo.doe+x@mail.example.co.uk(jo.doe+x,co.,uk);
+cell	A132	s	re_all_131
+cell	B132	s	re_all
+cell	C132	s	(\\d{1,3}(?:,\\d{3})*|\\d+)(\\.\\d{2})?
+cell	D132	s	1,234.50 and 99
+cell	E132	s	=0:8:1,234.50(1,234,.50);13:2:99(99,~);
+cell	A133	s	re_all_132
+cell	B133	s	re_all
+cell	C133	s	<(\\w+)[^>]*>(.*?)</\\1>
+cell	D133	s	<b>x</b><i a="1">y</i>
+cell	E133	s	=0:8:<b>x</b>(b,x);8:14:<i a="1">y</i>(i,y);
+cell	A134	s	re_all_133
+cell	B134	s	re_all
+cell	C134	s	"([^"\\\\]|\\\\.)*"
+cell	D134	s	a "q\\"r" b
+cell	E134	s	=2:6:"q\\"r"(r);
+cell	A135	s	re_replace_134
+cell	B135	s	re_replace
+cell	C135	s	a
+cell	D135	s	banana
+cell	E135	s	o
+cell	F135	s	=bonono
+cell	A136	s	re_replace_135
+cell	B136	s	re_replace
+cell	C136	s	a
+cell	D136	s	banana
+cell	E136	s	o
+cell	F136	s	
+cell	G136	s	=bonana
+cell	A137	s	re_replace_136
+cell	B137	s	re_replace
+cell	C137	s	(\\w+) (\\w+)
+cell	D137	s	John Smith
+cell	E137	s	$2, $1
+cell	F137	s	=Smith, John
+cell	A138	s	re_replace_137
+cell	B138	s	re_replace
+cell	C138	s	(a)
+cell	D138	s	a
+cell	E138	s	$$1
+cell	F138	s	=$1
+cell	A139	s	re_replace_138
+cell	B139	s	re_replace
+cell	C139	s	(a)
+cell	D139	s	a
+cell	E139	s	$0
+cell	F139	s	=$0
+cell	A140	s	re_replace_139
+cell	B140	s	re_replace
+cell	C140	s	(a)
+cell	D140	s	a
+cell	E140	s	$2
+cell	F140	s	=$2
+cell	A141	s	re_replace_140
+cell	B141	s	re_replace
+cell	C141	s	(a)
+cell	D141	s	a
+cell	E141	s	$01
+cell	F141	s	=a
+cell	A142	s	re_replace_141
+cell	B142	s	re_replace
+cell	C142	s	(a)
+cell	D142	s	a
+cell	E142	s	$10
+cell	F142	s	=a0
+cell	A143	s	re_replace_142
+cell	B143	s	re_replace
+cell	C143	s	(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)
+cell	D143	s	abcdefghij
+cell	E143	s	$10$1
+cell	F143	s	=ja
+cell	A144	s	re_replace_143
+cell	B144	s	re_replace
+cell	C144	s	b
+cell	D144	s	abc
+cell	E144	s	[$&]
+cell	F144	s	=a[b]c
+cell	A145	s	re_replace_144
+cell	B145	s	re_replace
+cell	C145	s	b
+cell	D145	s	abc
+cell	E145	s	[$`]
+cell	F145	s	=a[a]c
+cell	A146	s	re_replace_145
+cell	B146	s	re_replace
+cell	C146	s	b
+cell	D146	s	abc
+cell	E146	s	[$']
+cell	F146	s	=a[c]c
+cell	A147	s	re_replace_146
+cell	B147	s	re_replace
+cell	C147	s	b
+cell	D147	s	abc
+cell	E147	s	[$_]
+cell	F147	s	=a[abc]c
+cell	A148	s	re_replace_147
+cell	B148	s	re_replace
+cell	C148	s	b
+cell	D148	s	abc
+cell	E148	s	[$+]
+cell	F148	s	=a[b]c
+cell	A149	s	re_replace_148
+cell	B149	s	re_replace
+cell	C149	s	b
+cell	D149	s	abc
+cell	E149	s	$
+cell	F149	s	=a$c
+cell	A150	s	re_replace_149
+cell	B150	s	re_replace
+cell	C150	s	b
+cell	D150	s	abc
+cell	E150	s	$x
+cell	F150	s	=a$xc
+cell	A151	s	re_replace_150
+cell	B151	s	re_replace
+cell	C151	s	b
+cell	D151	s	abc
+cell	E151	s	a$$b$$$
+cell	F151	s	=aa$b$$c
+cell	A152	s	re_replace_151
+cell	B152	s	re_replace
+cell	C152	s	b
+cell	D152	s	abc
+cell	E152	s	\\$1\\n
+cell	F152	s	=a\\$1\\nc
+cell	A153	s	re_replace_152
+cell	B153	s	re_replace
+cell	C153	s	(b)|(x)
+cell	D153	s	abc
+cell	E153	s	[$2]
+cell	F153	s	=a[]c
+cell	A154	s	re_replace_153
+cell	B154	s	re_replace
+cell	C154	s	
+cell	D154	s	abc
+cell	E154	s	-
+cell	F154	s	=-a-b-c-
+cell	A155	s	re_replace_154
+cell	B155	s	re_replace
+cell	C155	s	x*
+cell	D155	s	abc
+cell	E155	s	-
+cell	F155	s	=-a-b-c-
+cell	A156	s	re_replace_155
+cell	B156	s	re_replace
+cell	C156	s	\\b
+cell	D156	s	ab cd
+cell	E156	s	|
+cell	F156	s	=|ab| |cd|
+cell	A157	s	re_replace_156
+cell	B157	s	re_replace
+cell	C157	s	$
+cell	D157	s	a<n>b
+cell	E157	s	!
+cell	F157	s	gm
+cell	G157	s	=a!{xA}b!
+cell	A158	s	re_replace_157
+cell	B158	s	re_replace
+cell	C158	s	^
+cell	D158	s	a<n>b<r><n>c
+cell	E158	s	> 
+cell	F158	s	gm
+cell	G158	s	=> a{xA}> b{xD}> {xA}> c
+cell	A159	s	re_replace_158
+cell	B159	s	re_replace
+cell	C159	s	\\s+
+cell	D159	s	 a  b 
+cell	E159	s	
+cell	F159	s	=ab
+cell	A160	s	re_replace_159
+cell	B160	s	re_replace
+cell	C160	s	[
+cell	D160	s	a
+cell	E160	s	b
+cell	F160	s	error 5019
+cell	A161	s	re_replace_160
+cell	B161	s	re_replace
+cell	C161	s	(b)
+cell	D161	s	abc
+cell	E161	s	${1}
+cell	F161	s	=a${1}c
+cell	A162	s	re_replace_161
+cell	B162	s	re_replace
+cell	C162	s	(b)
+cell	D162	s	abc
+cell	E162	s	$<n>
+cell	F162	s	=a${xA}c
+cell	A163	s	re_replace_162
+cell	B163	s	re_replace
+cell	C163	s	(b)
+cell	D163	s	abc
+cell	E163	s	$1$1
+cell	F163	s	=abbc
+cell	A164	s	re_replace_163
+cell	B164	s	re_replace
+cell	C164	s	a
+cell	D164	s	A
+cell	E164	s	b
+cell	F164	s	gi
+cell	G164	s	=b
+cell	A165	s	re_replace_164
+cell	B165	s	re_replace
+cell	C165	s	(b)
+cell	D165	s	abc
+cell	E165	s	$001
+cell	F165	s	=a$001c
+cell	A166	s	re_all_165
+cell	B166	s	re_all
+cell	C166	s	(?:(a)|b)*
+cell	D166	s	ab
+cell	E166	s	=0:2:ab(a);2:0:(~);
+cell	A167	s	re_all_166
+cell	B167	s	re_all
+cell	C167	s	(?:(a)|(b)|c)*
+cell	D167	s	abc
+cell	E167	s	=0:3:abc(a,b);3:0:(~,~);
+cell	A168	s	re_all_167
+cell	B168	s	re_all
+cell	C168	s	(a\\1)
+cell	D168	s	aa
+cell	E168	s	=0:1:a(a);1:1:a(a);
+cell	A169	s	re_all_168
+cell	B169	s	re_all
+cell	C169	s	(a)\\1
+cell	D169	s	aA
+cell	E169	s	gi
+cell	F169	s	=0:2:aA(a);
+cell	A170	s	re_all_169
+cell	B170	s	re_all
+cell	C170	s	((a)|b)*
+cell	D170	s	ab
+cell	E170	s	=0:2:ab(b,a);2:0:(~,~);
+cell	A171	s	re_all_170
+cell	B171	s	re_all
+cell	C171	s	(?:(a)|b)+\\1
+cell	D171	s	aba
+cell	E171	s	=0:3:aba(a);
+cell	A172	s	re_all_171
+cell	B172	s	re_all
+cell	C172	s	\\10
+cell	D172	s	{x8}
+cell	E172	s	=0:1:{x8};
+cell	A173	s	re_all_172
+cell	B173	s	re_all
+cell	C173	s	\\07
+cell	D173	s	{x7}
+cell	E173	s	=0:1:{x7};
+cell	A174	s	re_all_173
+cell	B174	s	re_all
+cell	C174	s	\\00
+cell	D174	s	{x0}
+cell	E174	s	=0:1:{x0};
+cell	A175	s	re_all_174
+cell	B175	s	re_all
+cell	C175	s	\\377
+cell	D175	s	{xFF}
+cell	E175	s	=0:1:{xFF};
+cell	A176	s	re_all_175
+cell	B176	s	re_all
+cell	C176	s	\\400
+cell	D176	s	{x20}0
+cell	E176	s	=0:2: 0;
+cell	A177	s	re_all_176
+cell	B177	s	re_all
+cell	C177	s	\\18
+cell	D177	s	{x1}8
+cell	E177	s	=0:2:{x1}8;
+cell	A178	s	re_all_177
+cell	B178	s	re_all
+cell	C178	s	(a)\\10
+cell	D178	s	a{x8}aa0
+cell	E178	s	=2:3:aa0(a);
+cell	A179	s	re_all_178
+cell	B179	s	re_all
+cell	C179	s	[\\1]
+cell	D179	s	{x1}1
+cell	E179	s	=0:1:{x1};
+cell	A180	s	re_all_179
+cell	B180	s	re_all
+cell	C180	s	[\\101]
+cell	D180	s	A
+cell	E180	s	=0:1:A;
+cell	A181	s	re_all_180
+cell	B181	s	re_all
+cell	C181	s	[\\8]
+cell	D181	s	8
+cell	E181	s	=0:1:8;
+cell	A182	s	re_all_181
+cell	B182	s	re_all
+cell	C182	s	\\9
+cell	D182	s	9
+cell	E182	s	=0:1:9;
+cell	A183	s	re_all_182
+cell	B183	s	re_all
+cell	C183	s	\\012
+cell	D183	s	{xA}
+cell	E183	s	=0:1:{xA};
+cell	A184	s	re_all_183
+cell	B184	s	re_all
+cell	C184	s	(a)(b)\\12
+cell	D184	s	ab{xA}aba2
+cell	E184	s	=3:4:aba2(a,b);
+cell	A185	s	re_all_184
+cell	B185	s	re_all
+cell	C185	s	\\1
+cell	D185	s	{x1}
+cell	E185	s	=0:1:{x1};
+cell	A186	s	re_all_185
+cell	B186	s	re_all
+cell	C186	s	\\c1
+cell	D186	s	{x11}c1
+cell	E186	s	=
+cell	A187	s	re_all_186
+cell	B187	s	re_all
+cell	C187	s	\\ca
+cell	D187	s	{x1}
+cell	E187	s	=0:1:{x1};
+cell	A188	s	re_all_187
+cell	B188	s	re_all
+cell	C188	s	[\\c]
+cell	D188	s	\\c
+cell	E188	s	=
+cell	A189	s	re_all_188
+cell	B189	s	re_all
+cell	C189	s	[\\c1]
+cell	D189	s	{x11}\\c1
+cell	E189	s	=3:1:1;
+cell	A190	s	re_all_189
+cell	B190	s	re_all
+cell	C190	s	\\c
+cell	D190	s	\\c
+cell	E190	s	=
+cell	A191	s	re_all_190
+cell	B191	s	re_all
+cell	C191	s	\\c*
+cell	D191	s	\\c{xA}
+cell	E191	s	=0:0:;1:0:;2:0:;3:0:;
+cell	A192	s	re_all_191
+cell	B192	s	re_all
+cell	C192	s	[a-\\d]+
+cell	D192	s	a-5b
+cell	E192	s	error 5021
+cell	A193	s	re_all_192
+cell	B193	s	re_all
+cell	C193	s	[\\d-\\w]+
+cell	D193	s	a-5b
+cell	E193	s	=0:4:a-5b;
+cell	A194	s	re_all_193
+cell	B194	s	re_all
+cell	C194	s	[a\\-z]+
+cell	D194	s	a-mz
+cell	E194	s	=0:2:a-;3:1:z;
+cell	A195	s	re_all_194
+cell	B195	s	re_all
+cell	C195	s	[\\s]
+cell	D195	s	{xA0} 
+cell	E195	s	=1:1: ;
+cell	A196	s	re_all_195
+cell	B196	s	re_all
+cell	C196	s	[^\\s]
+cell	D196	s	{xA0} 
+cell	E196	s	=0:1:{xA0};
+cell	A197	s	re_all_196
+cell	B197	s	re_all
+cell	C197	s	[^\\S]
+cell	D197	s	{xA0} 
+cell	E197	s	=1:1: ;
+cell	A198	s	re_all_197
+cell	B198	s	re_all
+cell	C198	s	\\S
+cell	D198	s	{xA0} 
+cell	E198	s	=0:1:{xA0};
+cell	A199	s	re_all_198
+cell	B199	s	re_all
+cell	C199	s	\\v\\f
+cell	D199	s	{xB}{xC}
+cell	E199	s	=0:2:{xB}{xC};
+cell	A200	s	re_all_199
+cell	B200	s	re_all
+cell	C200	s	a{2
+cell	D200	s	a{2
+cell	E200	s	=0:3:a{2;
+cell	A201	s	re_all_200
+cell	B201	s	re_all
+cell	C201	s	a{2,
+cell	D201	s	a{2,
+cell	E201	s	=0:4:a{2,;
+cell	A202	s	re_all_201
+cell	B202	s	re_all
+cell	C202	s	a{2,3
+cell	D202	s	a{2,3aa
+cell	E202	s	=0:5:a{2,3;
+cell	A203	s	re_all_202
+cell	B203	s	re_all
+cell	C203	s	a{0}
+cell	D203	s	a
+cell	E203	s	=0:0:;1:0:;
+cell	A204	s	re_all_203
+cell	B204	s	re_all
+cell	C204	s	(a){0}b
+cell	D204	s	ab
+cell	E204	s	=1:1:b(~);
+cell	A205	s	re_all_204
+cell	B205	s	re_all
+cell	C205	s	a{ 2}
+cell	D205	s	a{ 2}
+cell	E205	s	=0:5:a{ 2};
+cell	A206	s	re_all_205
+cell	B206	s	re_all
+cell	C206	s	a{2 }
+cell	D206	s	a{2 }
+cell	E206	s	=0:5:a{2 };
+cell	A207	s	re_all_206
+cell	B207	s	re_all
+cell	C207	s	(?=a){2}
+cell	D207	s	a
+cell	E207	s	=
+cell	A208	s	re_all_207
+cell	B208	s	re_all
+cell	C208	s	(?!a)*
+cell	D208	s	b
+cell	E208	s	=0:0:;1:0:;
+cell	A209	s	re_all_208
+cell	B209	s	re_all
+cell	C209	s	{
+cell	D209	s	{
+cell	E209	s	=0:1:{;
+cell	A210	s	re_all_209
+cell	B210	s	re_all
+cell	C210	s	{a
+cell	D210	s	{a
+cell	E210	s	=0:2:{a;
+cell	A211	s	re_all_210
+cell	B211	s	re_all
+cell	C211	s	a{a}
+cell	D211	s	a{a}
+cell	E211	s	=0:4:a{a};
+cell	A212	s	re_all_211
+cell	B212	s	re_all
+cell	C212	s	a{,}
+cell	D212	s	a{,}
+cell	E212	s	=0:4:a{,};
+cell	A213	s	re_all_212
+cell	B213	s	re_all
+cell	C213	s	{,2}
+cell	D213	s	{,2}
+cell	E213	s	=0:4:{,2};
+cell	A214	s	re_all_213
+cell	B214	s	re_all
+cell	C214	s	{2
+cell	D214	s	{2
+cell	E214	s	=0:2:{2;
+cell	A215	s	re_all_214
+cell	B215	s	re_all
+cell	C215	s	(a{2}){2}
+cell	D215	s	aaaa
+cell	E215	s	=0:4:aaaa(aa);
+cell	A216	s	re_all_215
+cell	B216	s	re_all
+cell	C216	s	a{2,3}{
+cell	D216	s	aa{
+cell	E216	s	=0:3:aa{;
+cell	A217	s	re_all_216
+cell	B217	s	re_all
+cell	C217	s	a|{2}
+cell	D217	s	a
+cell	E217	s	error 5018
+cell	A218	s	re_all_217
+cell	B218	s	re_all
+cell	C218	s	a{02}
+cell	D218	s	aa
+cell	E218	s	=0:2:aa;
+cell	A219	s	re_all_218
+cell	B219	s	re_all
+cell	C219	s	a{65536}
+cell	D219	s	a
+cell	E219	s	=
+cell	A220	s	re_all_219
+cell	B220	s	re_all
+cell	C220	s	a{99999999999}
+cell	D220	s	a
+cell	E220	s	=
+cell	A221	s	re_all_220
+cell	B221	s	re_all
+cell	C221	s	^{2}
+cell	D221	s	a
+cell	E221	s	error 5018
+cell	A222	s	re_all_221
+cell	B222	s	re_all
+cell	C222	s	\\x4G
+cell	D222	s	x4G
+cell	E222	s	=0:3:x4G;
+cell	A223	s	re_all_222
+cell	B223	s	re_all
+cell	C223	s	\\u00
+cell	D223	s	u00
+cell	E223	s	=0:3:u00;
+cell	A224	s	re_all_223
+cell	B224	s	re_all
+cell	C224	s	\\ 
+cell	D224	s	 
+cell	E224	s	=0:1: ;
+cell	A225	s	re_all_224
+cell	B225	s	re_all
+cell	C225	s	a|b|
+cell	D225	s	ab
+cell	E225	s	=0:1:a;1:1:b;2:0:;
+cell	A226	s	re_all_225
+cell	B226	s	re_all
+cell	C226	s	(?:)
+cell	D226	s	a
+cell	E226	s	=0:0:;1:0:;
+cell	A227	s	re_all_226
+cell	B227	s	re_all
+cell	C227	s	(?:a
+cell	D227	s	a
+cell	E227	s	error 5020
+cell	A228	s	re_all_227
+cell	B228	s	re_all
+cell	C228	s	(?!
+cell	D228	s	a
+cell	E228	s	error 5020
+cell	A229	s	re_all_228
+cell	B229	s	re_all
+cell	C229	s	(?=
+cell	D229	s	a
+cell	E229	s	error 5020
+cell	A230	s	re_all_229
+cell	B230	s	re_all
+cell	C230	s	(?=a
+cell	D230	s	a
+cell	E230	s	error 5020
+cell	A231	s	re_all_230
+cell	B231	s	re_all
+cell	C231	s	(?!)
+cell	D231	s	a
+cell	E231	s	=
+cell	A232	s	re_all_231
+cell	B232	s	re_all
+cell	C232	s	(?=)
+cell	D232	s	a
+cell	E232	s	=0:0:;1:0:;
+cell	A233	s	re_all_232
+cell	B233	s	re_all
+cell	C233	s	(?a)
+cell	D233	s	a
+cell	E233	s	error 5017
+cell	A234	s	re_all_233
+cell	B234	s	re_all
+cell	C234	s	(?*a)
+cell	D234	s	a
+cell	E234	s	error 5017
+cell	A235	s	re_all_234
+cell	B235	s	re_all
+cell	C235	s	((a)
+cell	D235	s	a
+cell	E235	s	error 5020
+cell	A236	s	re_all_235
+cell	B236	s	re_all
+cell	C236	s	(a))
+cell	D236	s	a
+cell	E236	s	error 5017
+cell	A237	s	re_all_236
+cell	B237	s	re_all
+cell	C237	s	[
+cell	D237	s	a
+cell	E237	s	error 5019
+cell	A238	s	re_all_237
+cell	B238	s	re_all
+cell	C238	s	[]
+cell	D238	s	a
+cell	E238	s	error 5019
+cell	A239	s	re_all_238
+cell	B239	s	re_all
+cell	C239	s	[^
+cell	D239	s	a
+cell	E239	s	error 5019
+cell	A240	s	re_all_239
+cell	B240	s	re_all
+cell	C240	s	[a-
+cell	D240	s	a
+cell	E240	s	error 5019
+cell	A241	s	re_all_240
+cell	B241	s	re_all
+cell	C241	s	[a-]
+cell	D241	s	-
+cell	E241	s	=0:1:-;
+cell	A242	s	re_all_241
+cell	B242	s	re_all
+cell	C242	s	[-a]
+cell	D242	s	-
+cell	E242	s	=0:1:-;
+cell	A243	s	re_all_242
+cell	B243	s	re_all
+cell	C243	s	[a-b-c]
+cell	D243	s	-c
+cell	E243	s	=0:1:-;1:1:c;
+cell	A244	s	re_all_243
+cell	B244	s	re_all
+cell	C244	s	[\\x41-\\x43]+
+cell	D244	s	ABCD
+cell	E244	s	=0:3:ABC;
+cell	A245	s	re_all_244
+cell	B245	s	re_all
+cell	C245	s	[--/]+
+cell	D245	s	-./0
+cell	E245	s	=0:3:-./;
+cell	A246	s	re_all_245
+cell	B246	s	re_all
+cell	C246	s	[\\
+cell	D246	s	a
+cell	E246	s	error 5017
+cell	A247	s	re_all_246
+cell	B247	s	re_all
+cell	C247	s	[\\]
+cell	D247	s	a
+cell	E247	s	error 5019
+cell	A248	s	re_all_247
+cell	B248	s	re_all
+cell	C248	s	$
+cell	D248	s	a<r><n>
+cell	E248	s	gm
+cell	F248	s	=1:0:;2:0:;3:0:;
+cell	A249	s	re_all_248
+cell	B249	s	re_all
+cell	C249	s	$
+cell	D249	s	a<n>
+cell	E249	s	=2:0:;
+cell	A250	s	re_all_249
+cell	B250	s	re_all
+cell	C250	s	^
+cell	D250	s	<r><n>a
+cell	E250	s	gm
+cell	F250	s	=0:0:;1:0:;2:0:;
+cell	A251	s	re_all_250
+cell	B251	s	re_all
+cell	C251	s	$^
+cell	D251	s	
+cell	E251	s	g
+cell	F251	s	=0:0:;
+cell	A252	s	re_all_251
+cell	B252	s	re_all
+cell	C252	s	a$b
+cell	D252	s	a<n>b
+cell	E252	s	gm
+cell	F252	s	=
+cell	A253	s	re_all_252
+cell	B253	s	re_all
+cell	C253	s	a.b
+cell	D253	s	a{xB}b
+cell	E253	s	=0:3:a{xB}b;
+cell	A254	s	re_all_253
+cell	B254	s	re_all
+cell	C254	s	(a+?)(a*)
+cell	D254	s	aaa
+cell	E254	s	=0:3:aaa(a,aa);
+cell	A255	s	re_all_254
+cell	B255	s	re_all
+cell	C255	s	(a+)+b
+cell	D255	s	aaab
+cell	E255	s	=0:4:aaab(aaa);
+cell	A256	s	re_all_255
+cell	B256	s	re_all
+cell	C256	s	(?:a?)*?b
+cell	D256	s	aab
+cell	E256	s	=0:3:aab;
+cell	A257	s	re_all_256
+cell	B257	s	re_all
+cell	C257	s	(a?)*?b
+cell	D257	s	aab
+cell	E257	s	=0:3:aab(a);
+cell	A258	s	re_all_257
+cell	B258	s	re_all
+cell	C258	s	(a?){3}
+cell	D258	s	a
+cell	E258	s	=0:1:a();1:0:();
+cell	A259	s	re_all_258
+cell	B259	s	re_all
+cell	C259	s	(a|ab)(c|bcd)(d*)
+cell	D259	s	abcd
+cell	E259	s	=0:4:abcd(a,bcd,);
+cell	A260	s	re_all_259
+cell	B260	s	re_all
+cell	C260	s	(z)((a+)?(b+)?(c))*
+cell	D260	s	zaacbbbcac
+cell	E260	s	=0:10:zaacbbbcac(z,ac,a,bbb,c);
+cell	A261	s	re_all_260
+cell	B261	s	re_all
+cell	C261	s	(?=(a))\\1
+cell	D261	s	aa
+cell	E261	s	=0:1:a(a);1:1:a(a);
+cell	A262	s	re_all_261
+cell	B262	s	re_all
+cell	C262	s	(?!(a)b)a
+cell	D262	s	aab
+cell	E262	s	=0:1:a(~);
+cell	A263	s	re_all_262
+cell	B263	s	re_all
+cell	C263	s	(.)(?=\\1)
+cell	D263	s	aabb
+cell	E263	s	=0:1:a(a);2:1:b(b);
+cell	A264	s	re_all_263
+cell	B264	s	re_all
+cell	C264	s	{x410}
+cell	D264	s	{x430}{x410}
+cell	E264	s	gi
+cell	F264	s	=0:1:{x430};1:1:{x410};
+cell	A265	s	re_all_264
+cell	B265	s	re_all
+cell	C265	s	{x391}
+cell	D265	s	{x3B1}
+cell	E265	s	gi
+cell	F265	s	=0:1:{x3B1};
+cell	A266	s	re_all_265
+cell	B266	s	re_all
+cell	C266	s	[{xE0}-{xF6}]
+cell	D266	s	{xC9}{xE9}
+cell	E266	s	gi
+cell	F266	s	=0:1:{xC9};1:1:{xE9};
+cell	A267	s	re_all_266
+cell	B267	s	re_all
+cell	C267	s	[^{xE9}]
+cell	D267	s	{xC9}{xE9}x
+cell	E267	s	gi
+cell	F267	s	=2:1:x;
+cell	A268	s	re_all_267
+cell	B268	s	re_all
+cell	C268	s	{xFF}
+cell	D268	s	{x178}{xFF}
+cell	E268	s	gi
+cell	F268	s	=0:1:{x178};1:1:{xFF};
+cell	A269	s	re_all_268
+cell	B269	s	re_all
+cell	C269	s	{x101}
+cell	D269	s	{x100}
+cell	E269	s	gi
+cell	F269	s	=0:1:{x100};
+cell	A270	s	re_all_269
+cell	B270	s	re_all
+cell	C270	s	{x1C5}
+cell	D270	s	{x1C4}{x1C5}{x1C6}
+cell	E270	s	gi
+cell	F270	s	=0:1:{x1C4};1:1:{x1C5};2:1:{x1C6};
+cell	A271	s	re_all_270
+cell	B271	s	re_all
+cell	C271	s	{x212B}
+cell	D271	s	{xE5}{xC5}
+cell	E271	s	gi
+cell	F271	s	=
+cell	A272	s	re_all_271
+cell	B272	s	re_all
+cell	C272	s	{x2170}
+cell	D272	s	{x2160}
+cell	E272	s	gi
+cell	F272	s	=0:1:{x2160};
+cell	A273	s	re_all_272
+cell	B273	s	re_all
+cell	C273	s	{x24D0}
+cell	D273	s	{x24B6}
+cell	E273	s	gi
+cell	F273	s	=0:1:{x24B6};
+cell	A274	s	re_all_273
+cell	B274	s	re_all
+cell	C274	s	{xFF41}
+cell	D274	s	{xFF21}
+cell	E274	s	gi
+cell	F274	s	=0:1:{xFF21};
+cell	A275	s	re_all_274
+cell	B275	s	re_all
+cell	C275	s	{x10D0}
+cell	D275	s	{x1C90}
+cell	E275	s	gi
+cell	F275	s	=
+cell	A276	s	re_all_275
+cell	B276	s	re_all
+cell	C276	s	({xE9})\\1
+cell	D276	s	{xE9}{xC9}
+cell	E276	s	gi
+cell	F276	s	=0:2:{xE9}{xC9}({xE9});
+cell	A277	s	re_all_276
+cell	B277	s	re_all
+cell	C277	s	{xB5}
+cell	D277	s	{x3BC}{x39C}{xB5}
+cell	E277	s	gi
+cell	F277	s	=2:1:{xB5};
+cell	A278	s	re_all_277
+cell	B278	s	re_all
+cell	C278	s	{x390}
+cell	D278	s	{x1FD3}
+cell	E278	s	gi
+cell	F278	s	=
+cell	A279	s	re_all_278
+cell	B279	s	re_all
+cell	C279	s	[@-{x5B}]
+cell	D279	s	`a{x7B}
+cell	E279	s	gi
+cell	F279	s	=1:1:a;
+cell	A280	s	re_all_279
+cell	B280	s	re_all
+cell	C280	s	s
+cell	D280	s	{x17F}S
+cell	E280	s	gi
+cell	F280	s	=1:1:S;
+cell	A281	s	re_replace_280
+cell	B281	s	re_replace
+cell	C281	s	(a)(b)?
+cell	D281	s	ac
+cell	E281	s	[$2$1]
+cell	F281	s	=[a]c
+cell	A282	s	re_replace_281
+cell	B282	s	re_replace
+cell	C282	s	(a)
+cell	D282	s	a
+cell	E282	s	$100
+cell	F282	s	=a00
+cell	A283	s	re_replace_282
+cell	B283	s	re_replace
+cell	C283	s	(a)
+cell	D283	s	a
+cell	E283	s	$1$
+cell	F283	s	=a$
+cell	A284	s	re_replace_283
+cell	B284	s	re_replace
+cell	C284	s	(a)
+cell	D284	s	a
+cell	E284	s	$+$+
+cell	F284	s	=aa
+cell	A285	s	re_replace_284
+cell	B285	s	re_replace
+cell	C285	s	a
+cell	D285	s	ba
+cell	E285	s	$`$`
+cell	F285	s	=bbb
+cell	A286	s	re_replace_285
+cell	B286	s	re_replace
+cell	C286	s	(a)(x)?
+cell	D286	s	a
+cell	E286	s	[$+]
+cell	F286	s	=[]
+cell	A287	s	re_replace_286
+cell	B287	s	re_replace
+cell	C287	s	{xE9}
+cell	D287	s	caf{xE9}
+cell	E287	s	e
+cell	F287	s	=cafe
+cell	A288	s	re_replace_287
+cell	B288	s	re_replace
+cell	C288	s	a
+cell	D288	s	aa
+cell	E288	s	$_$_
+cell	F288	s	=aaaaaaaa
+cell	A289	s	re_replace_288
+cell	B289	s	re_replace
+cell	C289	s	(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)(k)
+cell	D289	s	abcdefghijk
+cell	E289	s	$11-$12
+cell	F289	s	=k-a2
+cell	A290	s	re_replace_289
+cell	B290	s	re_replace
+cell	C290	s	(b)
+cell	D290	s	abc
+cell	E290	s	$09
+cell	F290	s	=a$09c
+cell	A291	s	re_replace_290
+cell	B291	s	re_replace
+cell	C291	s	(b)
+cell	D291	s	abc
+cell	E291	s	$00
+cell	F291	s	=a$00c
+cell	A292	s	re_replace_291
+cell	B292	s	re_replace
+cell	C292	s	.
+cell	D292	s	ab
+cell	E292	s	$&$&
+cell	F292	s	
+cell	G292	s	=aab
+cell	A293	s	re_replace_292
+cell	B293	s	re_replace
+cell	C293	s	(b)
+cell	D293	s	abc
+cell	E293	s	$1a
+cell	F293	s	=abac
+cell	A294	s	re_test_293
+cell	B294	s	re_test
+cell	C294	s	a
+cell	D294	s	cat
+cell	E294	b	TRUE
+cell	A295	s	re_test_294
+cell	B295	s	re_test
+cell	C295	s	^a
+cell	D295	s	cat
+cell	E295	b	FALSE
+cell	A296	s	re_test_295
+cell	B296	s	re_test
+cell	C296	s	
+cell	D296	s	x
+cell	E296	b	TRUE
+cell	A297	s	re_test_296
+cell	B297	s	re_test
+cell	C297	s	A
+cell	D297	s	cat
+cell	E297	s	i
+cell	F297	b	TRUE
+cell	A298	s	re_test_297
+cell	B298	s	re_test
+cell	C298	s	[
+cell	D298	s	x
+cell	E298	s	error 5019
+cell	A299	s	re_test_298
+cell	B299	s	re_test
+cell	C299	s	^\\d{4}-\\d{2}-\\d{2}$
+cell	D299	s	2026-12-22
+cell	E299	b	TRUE
+cell	A300	s	re_test_299
+cell	B300	s	re_test
+cell	C300	s	a.c
+cell	D300	s	a<n>c
+cell	E300	b	FALSE
+cell	A301	s	re_test_300
+cell	B301	s	re_test
+cell	C301	s	b$
+cell	D301	s	ab<n>
+cell	E301	b	FALSE
+cell	A302	s	re_test_301
+cell	B302	s	re_test
+cell	C302	s	^b
+cell	D302	s	a<n>b
+cell	E302	s	m
+cell	F302	b	TRUE
+cell	A303	s	rx_defaults
+cell	B303	s	rx_defaults
+cell	C303	s	[]FalseFalseFalseRegExpTrue1
+cell	A304	s	rx_types
+cell	B304	s	rx_types
+cell	C304	s	MatchCollectionMatchSubMatchesLongLongStringStringEmptyLong
+cell	A305	s	rx_default_members
+cell	B305	s	rx_default_members
+cell	C305	s	3412StringTrue2431213
+cell	A306	s	rx_errors
+cell	B306	s	rx_errors
+cell	C306	s	5,5,13,5,438,438,450,13,13,450,438,450
+cell	A307	s	rx_error_text
+cell	B307	s	rx_error_text
+cell	C307	s	5020VBAProjectApplication-defined or object-defined error/Application-defined or object-defined error/Application-defined or object-defined error/Application-defined or object-defined error/5017Application-defined or object-defined error
+cell	A308	s	rx_pattern_bad
+cell	B308	s	rx_pattern_bad
+cell	C308	s	0(
+cell	A309	s	rx_convert
+cell	B309	s	rx_convert
+cell	C309	s	True12TrueTrue55String
+cell	A310	s	rx_each
+cell	B310	s	rx_each
+cell	C310	s	a.1.a10b.2.b23
+cell	A311	s	rx_none
+cell	B311	s	rx_none
+cell	C311	s	n0
+cell	A312	s	rx_with
+cell	B312	s	rx_with
+cell	C312	s	10-20 and 3-4
+cell	D312	s	2020-10 and 4-3
+cell	A313	s	rx_range
+cell	B313	s	rx_range
+cell	C313	s	range T2
+cell	D313	s	Trueaxc2
+cell	A314	s	rx_same
+cell	B314	s	rx_same
+cell	C314	s	bTrueFalseTrueTrue9
+cell	A315	s	rx_static
+cell	B315	s	rx_static
+cell	C315	s	a1b2c3
+cell	D315	s	123
+cell	A316	s	rx_kept
+cell	B316	s	rx_kept
+cell	C316	s	2a0
+cell	A317	s	rx_keys
+cell	B317	s	rx_keys
+cell	C317	s	to,be,or,not2or6
+cell	A318	s	rx_result
+cell	B318	s	rx_result
+cell	C318	s	b
+cell	A319	s	RxTestCell
+cell	B319	s	RxTestCell
+cell	C319	s	abc123
+cell	D319	s	^[a-z]+[0-9]+$
+cell	E319	b	TRUE
+case	re_all_1	E2	re_all(C2,D2)	s	=1:2:12;4:3:345;
+case	re_all_2	F3	re_all(C3,D3,E3)	s	=1:2:12;
+case	re_all_3	E4	re_all(C4,D4)	s	=0:2:a1(a,1);2:1:b(b,~);
+case	re_all_4	E5	re_all(C5,D5)	s	=0:1:a(a,~);1:1:b(~,b);
+case	re_all_5	F6	re_all(C6,D6,E6)	s	=0:1:a;1:1:A;2:1:a;
+case	re_all_6	E7	re_all(C7,D7)	s	=
+case	re_all_7	F8	re_all(C8,D8,E8)	s	=2:1:b;4:1:b;7:1:b;
+case	re_all_8	F9	re_all(C9,D9,E9)	s	=0:1:a;2:1:a;4:1:a;
+case	re_all_9	F10	re_all(C10,D10,E10)	s	=2:1:a;
+case	re_all_10	E11	re_all(C11,D11)	s	=0:1:a;2:1:{xD};3:1:{x2028};4:1:{x2029};5:1:{x85};6:1:b;
+case	re_all_11	E12	re_all(C12,D12)	s	=1:1: ;2:1:{x9};5:1:{xB};6:1:{xC};
+case	re_all_12	E13	re_all(C13,D13)	s	=0:5:a{xA0}b{x3000}c;
+case	re_all_13	E14	re_all(C14,D14)	s	=0:3:caf;5:4:na_1;
+case	re_all_14	E15	re_all(C15,D15)	s	=0:1:{xE9};3:1:{x416};
+case	re_all_15	E16	re_all(C16,D16)	s	=0:1:t;4:1:c;8:1:s;
+case	re_all_16	E17	re_all(C17,D17)	s	=1:1:h;2:1:e;
+case	re_all_17	E18	re_all(C18,D18)	s	=0:1:1;2:1:2;
+case	re_all_18	E19	re_all(C19,D19)	s	=0:0:;1:0:;2:0:;
+case	re_all_19	E20	re_all(C20,D20)	s	=0:0:;1:2:aa;3:0:;4:0:;
+case	re_all_20	E21	re_all(C21,D21)	s	=0:0:;1:0:;2:0:;3:0:;
+case	re_all_21	E22	re_all(C22,D22)	s	=0:2:aa();2:0:();3:0:();
+case	re_all_22	E23	re_all(C23,D23)	s	=0:0:();1:0:();
+case	re_all_23	E24	re_all(C24,D24)	s	=0:4:abcd(bcd);
+case	re_all_24	E25	re_all(C25,D25)	s	=0:0:;1:0:;2:0:;3:0:;
+case	re_all_25	E26	re_all(C26,D26)	s	=0:2:aa;2:2:aa;
+case	re_all_26	E27	re_all(C27,D27)	s	=0:4:aaaa;
+case	re_all_27	E28	re_all(C28,D28)	s	=0:1:a;1:1:a;2:1:a;
+case	re_all_28	E29	re_all(C29,D29)	s	=0:5:a{,2};
+case	re_all_29	E30	re_all(C30,D30)	s	=0:2:a{;
+case	re_all_30	E31	re_all(C31,D31)	s	=0:3:a{x;
+case	re_all_31	E32	re_all(C32,D32)	s	error 5018
+case	re_all_32	E33	re_all(C33,D33)	s	=0:2:a};
+case	re_all_33	E34	re_all(C34,D34)	s	=0:1:];
+case	re_all_34	E35	re_all(C35,D35)	s	error 5019
+case	re_all_35	E36	re_all(C36,D36)	s	error 5019
+case	re_all_36	E37	re_all(C37,D37)	s	=0:1:a;1:1:];
+case	re_all_37	E38	re_all(C38,D38)	s	=0:1:b;
+case	re_all_38	E39	re_all(C39,D39)	s	=0:2:a-;
+case	re_all_39	E40	re_all(C40,D40)	s	=0:3:a-b;4:1:c;
+case	re_all_40	E41	re_all(C41,D41)	s	=0:3:a-b;4:1:z;
+case	re_all_41	E42	re_all(C42,D42)	s	error 5021
+case	re_all_42	E43	re_all(C43,D43)	s	=0:4:1-x2;
+case	re_all_43	E44	re_all(C44,D44)	s	=1:1:{x8};
+case	re_all_44	E45	re_all(C45,D45)	s	=1:1:B;
+case	re_all_45	E46	re_all(C46,D46)	s	=
+case	re_all_46	E47	re_all(C47,D47)	s	=1:1:{x1};
+case	re_all_47	E48	re_all(C48,D48)	s	=0:1:{x1};
+case	re_all_48	E49	re_all(C49,D49)	s	=2:1:{x0};
+case	re_all_49	E50	re_all(C50,D50)	s	=0:2:AB;
+case	re_all_50	E51	re_all(C51,D51)	s	=0:2:x4;
+case	re_all_51	E52	re_all(C52,D52)	s	=0:4:u004;
+case	re_all_52	E53	re_all(C53,D53)	s	=0:1:A;
+case	re_all_53	E54	re_all(C54,D54)	s	=0:1:8;
+case	re_all_54	E55	re_all(C55,D55)	s	=0:2:aa(a);
+case	re_all_55	E56	re_all(C56,D56)	s	=
+case	re_all_56	E57	re_all(C57,D57)	s	=0:2:a{x2}(a);
+case	re_all_57	E58	re_all(C58,D58)	s	=0:2:aa(a);2:1:b(~);
+case	re_all_58	E59	re_all(C59,D59)	s	=0:1:k;
+case	re_all_59	E60	re_all(C60,D60)	s	=0:4:-/_@;
+case	re_all_60	E61	re_all(C61,D61)	s	=0:1:e;
+case	re_all_61	E62	re_all(C62,D62)	s	=0:4:p{L};
+case	re_all_62	E63	re_all(C63,D63)	s	=1:1:a;
+case	re_all_63	E64	re_all(C64,D64)	s	=0:1:a;
+case	re_all_64	E65	re_all(C65,D65)	s	=2:1:a;
+case	re_all_65	E66	re_all(C66,D66)	s	=1:4:aaab(aaa);
+case	re_all_66	E67	re_all(C67,D67)	s	=0:1:b(~);
+case	re_all_67	E68	re_all(C68,D68)	s	error 5017
+case	re_all_68	E69	re_all(C69,D69)	s	error 5017
+case	re_all_69	E70	re_all(C70,D70)	s	error 5017
+case	re_all_70	E71	re_all(C71,D71)	s	error 5017
+case	re_all_71	E72	re_all(C72,D72)	s	error 5017
+case	re_all_72	E73	re_all(C73,D73)	s	error 5017
+case	re_all_73	E74	re_all(C74,D74)	s	error 5017
+case	re_all_74	E75	re_all(C75,D75)	s	error 5017
+case	re_all_75	E76	re_all(C76,D76)	s	error 5017
+case	re_all_76	E77	re_all(C77,D77)	s	error 5020
+case	re_all_77	E78	re_all(C78,D78)	s	error 5020
+case	re_all_78	E79	re_all(C79,D79)	s	error 5017
+case	re_all_79	E80	re_all(C80,D80)	s	error 5020
+case	re_all_80	E81	re_all(C81,D81)	s	error 5017
+case	re_all_81	E82	re_all(C82,D82)	s	error 5019
+case	re_all_82	E83	re_all(C83,D83)	s	error 5018
+case	re_all_83	E84	re_all(C84,D84)	s	error 5018
+case	re_all_84	E85	re_all(C85,D85)	s	error 5018
+case	re_all_85	E86	re_all(C86,D86)	s	error 5018
+case	re_all_86	E87	re_all(C87,D87)	s	error 5018
+case	re_all_87	E88	re_all(C88,D88)	s	=0:0:;1:0:;
+case	re_all_88	E89	re_all(C89,D89)	s	error 5018
+case	re_all_89	E90	re_all(C90,D90)	s	error 5018
+case	re_all_90	E91	re_all(C91,D91)	s	error 5018
+case	re_all_91	E92	re_all(C92,D92)	s	=0:2:aa;2:2:aa;
+case	re_all_92	E93	re_all(C93,D93)	s	error 5017
+case	re_all_93	E94	re_all(C94,D94)	s	error 5018
+case	re_all_94	E95	re_all(C95,D95)	s	error 5018
+case	re_all_95	E96	re_all(C96,D96)	s	=0:0:;1:0:;2:0:;
+case	re_all_96	E97	re_all(C97,D97)	s	=0:0:;1:1:a;2:0:;
+case	re_all_97	E98	re_all(C98,D98)	s	=0:0:();1:0:();
+case	re_all_98	E99	re_all(C99,D99)	s	=0:0:();1:0:();
+case	re_all_99	E100	re_all(C100,D100)	s	error 5018
+case	re_all_100	E101	re_all(C101,D101)	s	error 5018
+case	re_all_101	E102	re_all(C102,D102)	s	error 5018
+case	re_all_102	E103	re_all(C103,D103)	s	=0:0:;1:0:;
+case	re_all_103	E104	re_all(C104,D104)	s	error 5018
+case	re_all_104	E105	re_all(C105,D105)	s	error 5017
+case	re_all_105	E106	re_all(C106,D106)	s	error 5017
+case	re_all_106	E107	re_all(C107,D107)	s	=1:2::];
+case	re_all_107	E108	re_all(C108,D108)	s	=0:1:a;1:1:-;2:1:c;3:1:e;
+case	re_all_108	E109	re_all(C109,D109)	s	=0:2:a^;
+case	re_all_109	E110	re_all(C110,D110)	s	=1:2:.*;
+case	re_all_110	E111	re_all(C111,D111)	s	=1:1:];
+case	re_all_111	E112	re_all(C112,D112)	s	=0:1:a;2:1:b;
+case	re_all_112	E113	re_all(C113,D113)	s	=0:1:a;2:1:b;
+case	re_all_113	E114	re_all(C114,D114)	s	=1:1:{x9};2:1:{xA};3:1:{xD};4:1:{xC};5:1:{xB};
+case	re_all_114	E115	re_all(C115,D115)	s	=0:1:a;1:1:{xA};
+case	re_all_115	E116	re_all(C116,D116)	s	=0:3:a1{xA};
+case	re_all_116	F117	re_all(C117,D117,E117)	s	=0:1:{x436};1:1:{x416};
+case	re_all_117	F118	re_all(C118,D118,E118)	s	=
+case	re_all_118	F119	re_all(C119,D119,E119)	s	=3:1:{x131};
+case	re_all_119	F120	re_all(C120,D120,E120)	s	=0:3:ABc;
+case	re_all_120	F121	re_all(C121,D121,E121)	s	=0:1:K;
+case	re_all_121	F122	re_all(C122,D122,E122)	s	=0:1:{xC9};
+case	re_all_122	F123	re_all(C123,D123,E123)	s	=0:1:{x3A3};
+case	re_all_123	F124	re_all(C124,D124,E124)	s	=1:1:b;
+case	re_all_124	F125	re_all(C125,D125,E125)	s	=0:1:_;1:1:z;
+case	re_all_125	F126	re_all(C126,D126,E126)	s	=
+case	re_all_126	E127	re_all(C127,D127)	s	=0:1:{xD83D};1:1:{xDE00};
+case	re_all_127	E128	re_all(C128,D128)	s	=1:2:{xD83D}{xDE00};
+case	re_all_128	E129	re_all(C129,D129)	s	=0:1:{xD83D};1:1:{xDE00};
+case	re_all_129	E130	re_all(C130,D130)	s	=
+case	re_all_130	F131	re_all(C131,D131,E131)	s	=0:27:jo.doe+x@mail.example.co.uk(jo.doe+x,co.,uk);
+case	re_all_131	E132	re_all(C132,D132)	s	=0:8:1,234.50(1,234,.50);13:2:99(99,~);
+case	re_all_132	E133	re_all(C133,D133)	s	=0:8:<b>x</b>(b,x);8:14:<i a="1">y</i>(i,y);
+case	re_all_133	E134	re_all(C134,D134)	s	=2:6:"q\\"r"(r);
+case	re_replace_134	F135	re_replace(C135,D135,E135)	s	=bonono
+case	re_replace_135	G136	re_replace(C136,D136,E136,F136)	s	=bonana
+case	re_replace_136	F137	re_replace(C137,D137,E137)	s	=Smith, John
+case	re_replace_137	F138	re_replace(C138,D138,E138)	s	=$1
+case	re_replace_138	F139	re_replace(C139,D139,E139)	s	=$0
+case	re_replace_139	F140	re_replace(C140,D140,E140)	s	=$2
+case	re_replace_140	F141	re_replace(C141,D141,E141)	s	=a
+case	re_replace_141	F142	re_replace(C142,D142,E142)	s	=a0
+case	re_replace_142	F143	re_replace(C143,D143,E143)	s	=ja
+case	re_replace_143	F144	re_replace(C144,D144,E144)	s	=a[b]c
+case	re_replace_144	F145	re_replace(C145,D145,E145)	s	=a[a]c
+case	re_replace_145	F146	re_replace(C146,D146,E146)	s	=a[c]c
+case	re_replace_146	F147	re_replace(C147,D147,E147)	s	=a[abc]c
+case	re_replace_147	F148	re_replace(C148,D148,E148)	s	=a[b]c
+case	re_replace_148	F149	re_replace(C149,D149,E149)	s	=a$c
+case	re_replace_149	F150	re_replace(C150,D150,E150)	s	=a$xc
+case	re_replace_150	F151	re_replace(C151,D151,E151)	s	=aa$b$$c
+case	re_replace_151	F152	re_replace(C152,D152,E152)	s	=a\\$1\\nc
+case	re_replace_152	F153	re_replace(C153,D153,E153)	s	=a[]c
+case	re_replace_153	F154	re_replace(C154,D154,E154)	s	=-a-b-c-
+case	re_replace_154	F155	re_replace(C155,D155,E155)	s	=-a-b-c-
+case	re_replace_155	F156	re_replace(C156,D156,E156)	s	=|ab| |cd|
+case	re_replace_156	G157	re_replace(C157,D157,E157,F157)	s	=a!{xA}b!
+case	re_replace_157	G158	re_replace(C158,D158,E158,F158)	s	=> a{xA}> b{xD}> {xA}> c
+case	re_replace_158	F159	re_replace(C159,D159,E159)	s	=ab
+case	re_replace_159	F160	re_replace(C160,D160,E160)	s	error 5019
+case	re_replace_160	F161	re_replace(C161,D161,E161)	s	=a${1}c
+case	re_replace_161	F162	re_replace(C162,D162,E162)	s	=a${xA}c
+case	re_replace_162	F163	re_replace(C163,D163,E163)	s	=abbc
+case	re_replace_163	G164	re_replace(C164,D164,E164,F164)	s	=b
+case	re_replace_164	F165	re_replace(C165,D165,E165)	s	=a$001c
+case	re_all_165	E166	re_all(C166,D166)	s	=0:2:ab(a);2:0:(~);
+case	re_all_166	E167	re_all(C167,D167)	s	=0:3:abc(a,b);3:0:(~,~);
+case	re_all_167	E168	re_all(C168,D168)	s	=0:1:a(a);1:1:a(a);
+case	re_all_168	F169	re_all(C169,D169,E169)	s	=0:2:aA(a);
+case	re_all_169	E170	re_all(C170,D170)	s	=0:2:ab(b,a);2:0:(~,~);
+case	re_all_170	E171	re_all(C171,D171)	s	=0:3:aba(a);
+case	re_all_171	E172	re_all(C172,D172)	s	=0:1:{x8};
+case	re_all_172	E173	re_all(C173,D173)	s	=0:1:{x7};
+case	re_all_173	E174	re_all(C174,D174)	s	=0:1:{x0};
+case	re_all_174	E175	re_all(C175,D175)	s	=0:1:{xFF};
+case	re_all_175	E176	re_all(C176,D176)	s	=0:2: 0;
+case	re_all_176	E177	re_all(C177,D177)	s	=0:2:{x1}8;
+case	re_all_177	E178	re_all(C178,D178)	s	=2:3:aa0(a);
+case	re_all_178	E179	re_all(C179,D179)	s	=0:1:{x1};
+case	re_all_179	E180	re_all(C180,D180)	s	=0:1:A;
+case	re_all_180	E181	re_all(C181,D181)	s	=0:1:8;
+case	re_all_181	E182	re_all(C182,D182)	s	=0:1:9;
+case	re_all_182	E183	re_all(C183,D183)	s	=0:1:{xA};
+case	re_all_183	E184	re_all(C184,D184)	s	=3:4:aba2(a,b);
+case	re_all_184	E185	re_all(C185,D185)	s	=0:1:{x1};
+case	re_all_185	E186	re_all(C186,D186)	s	=
+case	re_all_186	E187	re_all(C187,D187)	s	=0:1:{x1};
+case	re_all_187	E188	re_all(C188,D188)	s	=
+case	re_all_188	E189	re_all(C189,D189)	s	=3:1:1;
+case	re_all_189	E190	re_all(C190,D190)	s	=
+case	re_all_190	E191	re_all(C191,D191)	s	=0:0:;1:0:;2:0:;3:0:;
+case	re_all_191	E192	re_all(C192,D192)	s	error 5021
+case	re_all_192	E193	re_all(C193,D193)	s	=0:4:a-5b;
+case	re_all_193	E194	re_all(C194,D194)	s	=0:2:a-;3:1:z;
+case	re_all_194	E195	re_all(C195,D195)	s	=1:1: ;
+case	re_all_195	E196	re_all(C196,D196)	s	=0:1:{xA0};
+case	re_all_196	E197	re_all(C197,D197)	s	=1:1: ;
+case	re_all_197	E198	re_all(C198,D198)	s	=0:1:{xA0};
+case	re_all_198	E199	re_all(C199,D199)	s	=0:2:{xB}{xC};
+case	re_all_199	E200	re_all(C200,D200)	s	=0:3:a{2;
+case	re_all_200	E201	re_all(C201,D201)	s	=0:4:a{2,;
+case	re_all_201	E202	re_all(C202,D202)	s	=0:5:a{2,3;
+case	re_all_202	E203	re_all(C203,D203)	s	=0:0:;1:0:;
+case	re_all_203	E204	re_all(C204,D204)	s	=1:1:b(~);
+case	re_all_204	E205	re_all(C205,D205)	s	=0:5:a{ 2};
+case	re_all_205	E206	re_all(C206,D206)	s	=0:5:a{2 };
+case	re_all_206	E207	re_all(C207,D207)	s	=
+case	re_all_207	E208	re_all(C208,D208)	s	=0:0:;1:0:;
+case	re_all_208	E209	re_all(C209,D209)	s	=0:1:{;
+case	re_all_209	E210	re_all(C210,D210)	s	=0:2:{a;
+case	re_all_210	E211	re_all(C211,D211)	s	=0:4:a{a};
+case	re_all_211	E212	re_all(C212,D212)	s	=0:4:a{,};
+case	re_all_212	E213	re_all(C213,D213)	s	=0:4:{,2};
+case	re_all_213	E214	re_all(C214,D214)	s	=0:2:{2;
+case	re_all_214	E215	re_all(C215,D215)	s	=0:4:aaaa(aa);
+case	re_all_215	E216	re_all(C216,D216)	s	=0:3:aa{;
+case	re_all_216	E217	re_all(C217,D217)	s	error 5018
+case	re_all_217	E218	re_all(C218,D218)	s	=0:2:aa;
+case	re_all_218	E219	re_all(C219,D219)	s	=
+case	re_all_219	E220	re_all(C220,D220)	s	=
+case	re_all_220	E221	re_all(C221,D221)	s	error 5018
+case	re_all_221	E222	re_all(C222,D222)	s	=0:3:x4G;
+case	re_all_222	E223	re_all(C223,D223)	s	=0:3:u00;
+case	re_all_223	E224	re_all(C224,D224)	s	=0:1: ;
+case	re_all_224	E225	re_all(C225,D225)	s	=0:1:a;1:1:b;2:0:;
+case	re_all_225	E226	re_all(C226,D226)	s	=0:0:;1:0:;
+case	re_all_226	E227	re_all(C227,D227)	s	error 5020
+case	re_all_227	E228	re_all(C228,D228)	s	error 5020
+case	re_all_228	E229	re_all(C229,D229)	s	error 5020
+case	re_all_229	E230	re_all(C230,D230)	s	error 5020
+case	re_all_230	E231	re_all(C231,D231)	s	=
+case	re_all_231	E232	re_all(C232,D232)	s	=0:0:;1:0:;
+case	re_all_232	E233	re_all(C233,D233)	s	error 5017
+case	re_all_233	E234	re_all(C234,D234)	s	error 5017
+case	re_all_234	E235	re_all(C235,D235)	s	error 5020
+case	re_all_235	E236	re_all(C236,D236)	s	error 5017
+case	re_all_236	E237	re_all(C237,D237)	s	error 5019
+case	re_all_237	E238	re_all(C238,D238)	s	error 5019
+case	re_all_238	E239	re_all(C239,D239)	s	error 5019
+case	re_all_239	E240	re_all(C240,D240)	s	error 5019
+case	re_all_240	E241	re_all(C241,D241)	s	=0:1:-;
+case	re_all_241	E242	re_all(C242,D242)	s	=0:1:-;
+case	re_all_242	E243	re_all(C243,D243)	s	=0:1:-;1:1:c;
+case	re_all_243	E244	re_all(C244,D244)	s	=0:3:ABC;
+case	re_all_244	E245	re_all(C245,D245)	s	=0:3:-./;
+case	re_all_245	E246	re_all(C246,D246)	s	error 5017
+case	re_all_246	E247	re_all(C247,D247)	s	error 5019
+case	re_all_247	F248	re_all(C248,D248,E248)	s	=1:0:;2:0:;3:0:;
+case	re_all_248	E249	re_all(C249,D249)	s	=2:0:;
+case	re_all_249	F250	re_all(C250,D250,E250)	s	=0:0:;1:0:;2:0:;
+case	re_all_250	F251	re_all(C251,D251,E251)	s	=0:0:;
+case	re_all_251	F252	re_all(C252,D252,E252)	s	=
+case	re_all_252	E253	re_all(C253,D253)	s	=0:3:a{xB}b;
+case	re_all_253	E254	re_all(C254,D254)	s	=0:3:aaa(a,aa);
+case	re_all_254	E255	re_all(C255,D255)	s	=0:4:aaab(aaa);
+case	re_all_255	E256	re_all(C256,D256)	s	=0:3:aab;
+case	re_all_256	E257	re_all(C257,D257)	s	=0:3:aab(a);
+case	re_all_257	E258	re_all(C258,D258)	s	=0:1:a();1:0:();
+case	re_all_258	E259	re_all(C259,D259)	s	=0:4:abcd(a,bcd,);
+case	re_all_259	E260	re_all(C260,D260)	s	=0:10:zaacbbbcac(z,ac,a,bbb,c);
+case	re_all_260	E261	re_all(C261,D261)	s	=0:1:a(a);1:1:a(a);
+case	re_all_261	E262	re_all(C262,D262)	s	=0:1:a(~);
+case	re_all_262	E263	re_all(C263,D263)	s	=0:1:a(a);2:1:b(b);
+case	re_all_263	F264	re_all(C264,D264,E264)	s	=0:1:{x430};1:1:{x410};
+case	re_all_264	F265	re_all(C265,D265,E265)	s	=0:1:{x3B1};
+case	re_all_265	F266	re_all(C266,D266,E266)	s	=0:1:{xC9};1:1:{xE9};
+case	re_all_266	F267	re_all(C267,D267,E267)	s	=2:1:x;
+case	re_all_267	F268	re_all(C268,D268,E268)	s	=0:1:{x178};1:1:{xFF};
+case	re_all_268	F269	re_all(C269,D269,E269)	s	=0:1:{x100};
+case	re_all_269	F270	re_all(C270,D270,E270)	s	=0:1:{x1C4};1:1:{x1C5};2:1:{x1C6};
+case	re_all_270	F271	re_all(C271,D271,E271)	s	=
+case	re_all_271	F272	re_all(C272,D272,E272)	s	=0:1:{x2160};
+case	re_all_272	F273	re_all(C273,D273,E273)	s	=0:1:{x24B6};
+case	re_all_273	F274	re_all(C274,D274,E274)	s	=0:1:{xFF21};
+case	re_all_274	F275	re_all(C275,D275,E275)	s	=
+case	re_all_275	F276	re_all(C276,D276,E276)	s	=0:2:{xE9}{xC9}({xE9});
+case	re_all_276	F277	re_all(C277,D277,E277)	s	=2:1:{xB5};
+case	re_all_277	F278	re_all(C278,D278,E278)	s	=
+case	re_all_278	F279	re_all(C279,D279,E279)	s	=1:1:a;
+case	re_all_279	F280	re_all(C280,D280,E280)	s	=1:1:S;
+case	re_replace_280	F281	re_replace(C281,D281,E281)	s	=[a]c
+case	re_replace_281	F282	re_replace(C282,D282,E282)	s	=a00
+case	re_replace_282	F283	re_replace(C283,D283,E283)	s	=a$
+case	re_replace_283	F284	re_replace(C284,D284,E284)	s	=aa
+case	re_replace_284	F285	re_replace(C285,D285,E285)	s	=bbb
+case	re_replace_285	F286	re_replace(C286,D286,E286)	s	=[]
+case	re_replace_286	F287	re_replace(C287,D287,E287)	s	=cafe
+case	re_replace_287	F288	re_replace(C288,D288,E288)	s	=aaaaaaaa
+case	re_replace_288	F289	re_replace(C289,D289,E289)	s	=k-a2
+case	re_replace_289	F290	re_replace(C290,D290,E290)	s	=a$09c
+case	re_replace_290	F291	re_replace(C291,D291,E291)	s	=a$00c
+case	re_replace_291	G292	re_replace(C292,D292,E292,F292)	s	=aab
+case	re_replace_292	F293	re_replace(C293,D293,E293)	s	=abac
+case	re_test_293	E294	re_test(C294,D294)	b	TRUE
+case	re_test_294	E295	re_test(C295,D295)	b	FALSE
+case	re_test_295	E296	re_test(C296,D296)	b	TRUE
+case	re_test_296	F297	re_test(C297,D297,E297)	b	TRUE
+case	re_test_297	E298	re_test(C298,D298)	s	error 5019
+case	re_test_298	E299	re_test(C299,D299)	b	TRUE
+case	re_test_299	E300	re_test(C300,D300)	b	FALSE
+case	re_test_300	E301	re_test(C301,D301)	b	FALSE
+case	re_test_301	F302	re_test(C302,D302,E302)	b	TRUE
+case	rx_defaults	C303	rx_defaults()	s	[]FalseFalseFalseRegExpTrue1
+case	rx_types	C304	rx_types()	s	MatchCollectionMatchSubMatchesLongLongStringStringEmptyLong
+case	rx_default_members	C305	rx_default_members()	s	3412StringTrue2431213
+case	rx_errors	C306	rx_errors()	s	5,5,13,5,438,438,450,13,13,450,438,450
+case	rx_error_text	C307	rx_error_text()	s	5020VBAProjectApplication-defined or object-defined error/Application-defined or object-defined error/Application-defined or object-defined error/Application-defined or object-defined error/5017Application-defined or object-defined error
+case	rx_pattern_bad	C308	rx_pattern_bad()	s	0(
+case	rx_convert	C309	rx_convert()	s	True12TrueTrue55String
+case	rx_each	C310	rx_each()	s	a.1.a10b.2.b23
+case	rx_none	C311	rx_none()	s	n0
+case	rx_with	D312	rx_with(C312)	s	2020-10 and 4-3
+case	rx_range	D313	rx_range(T2)	s	Trueaxc2
+case	rx_same	C314	rx_same()	s	bTrueFalseTrueTrue9
+case	rx_static	D315	rx_static(C315)	s	123
+case	rx_kept	C316	rx_kept()	s	2a0
+case	rx_keys	C317	rx_keys()	s	to,be,or,not2or6
+case	rx_result	C318	rx_result()	s	b
+case	RxTestCell	E319	RxTestCell(C319,D319)	b	TRUE

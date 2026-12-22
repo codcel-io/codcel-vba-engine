@@ -90,7 +90,7 @@ pub fn from_value(value: &Value) -> Variant {
 /// [`convert_argument`].
 pub fn range(values: &[Vec<Value>], origin: (u32, u32), sheet: Option<Arc<dyn Sheet>>) -> Variant {
     let values = values.iter().map(|row| row.iter().map(from_value).collect()).collect();
-    Variant::Object(Object::Range(Range { values, origin: Some(origin), sheet, size: None }))
+    Variant::Object(Object::Range(Range { values, origin: Some(origin), sheet, ..Range::default() }))
 }
 
 /// A cell of a worksheet, as a generated project lists it for
@@ -313,6 +313,57 @@ pub fn calculated_sheet(
     sheet_with(name, cells, inputs, FormulaSource::Calculated(formulas.clone()))
 }
 
+/// A sheet whose cells converted code can't read (a table's: its rows live in
+/// the table engine), for its name and its place among the sheets.
+pub fn table_sheet(name: &'static str) -> Arc<dyn Sheet> {
+    Arc::new(TableSheet(name))
+}
+
+struct TableSheet(&'static str);
+
+impl Sheet for TableSheet {
+    fn cell(&self, _: u32, _: u32) -> VbaResult<Variant> {
+        Err(VbaError::with_description(1004, format!("The cells of {}, a table's sheet, can't be read by converted VBA", self.0)))
+    }
+
+    fn name(&self) -> &str {
+        self.0
+    }
+}
+
+/// `sheet` with the range its file says is used (first row and column, last
+/// row and column), for `UsedRange`.
+pub fn with_used_range(sheet: Arc<dyn Sheet>, used: (u32, u32, u32, u32)) -> Arc<dyn Sheet> {
+    Arc::new(UsedSheet { sheet, used })
+}
+
+struct UsedSheet {
+    sheet: Arc<dyn Sheet>,
+    used: (u32, u32, u32, u32),
+}
+
+impl Sheet for UsedSheet {
+    fn cell(&self, row: u32, column: u32) -> VbaResult<Variant> {
+        self.sheet.cell(row, column)
+    }
+
+    fn name(&self) -> &str {
+        self.sheet.name()
+    }
+
+    fn extent(&self) -> Option<(u32, u32)> {
+        self.sheet.extent()
+    }
+
+    fn is_blank(&self, row: u32, column: u32) -> bool {
+        self.sheet.is_blank(row, column)
+    }
+
+    fn used_range(&self) -> Option<(u32, u32, u32, u32)> {
+        Some(self.used)
+    }
+}
+
 /// An argument for a parameter declared with a type (`ByVal n As Integer`).
 /// Excel converts the cell before the call: `#NUM!` when the number doesn't
 /// fit, `#VALUE!` when it can't be converted (text, an error cell).
@@ -354,10 +405,24 @@ pub fn entry_argument(variant: Variant, declared: Option<VbaType>, optional: boo
 /// as the caller's locale writes it ([`crate::vba_string`]).
 pub fn to_value(result: VbaResult<Variant>) -> Value {
     match result {
-        Ok(Variant::String(s)) => Value::String(s.to_shown_string()),
+        Ok(Variant::String(s)) => Value::String(shown_in_cell(&s)),
+        // An object of a class module, or a RegExp's match: its default member's value.
+        Ok(object @ Variant::Object(crate::variant::Object::Instance(_) | crate::variant::Object::Match(_))) => match object.default_value() {
+            Variant::Object(_) => Value::Error(ExcelError::Value),
+            value => to_value(Ok(value)),
+        },
         Ok(variant) => cell_value(&variant, true),
         Err(_) => Value::Error(ExcelError::Value),
     }
+}
+
+/// The text a cell gets: up to the first NUL, as Excel cuts it.
+fn shown_in_cell(s: &crate::vba_string::VbaString) -> String {
+    let mut text = s.to_shown_string();
+    if let Some(end) = text.find('\0') {
+        text.truncate(end);
+    }
+    text
 }
 
 /// A single value as the engine holds it (an array or Range is `#VALUE!`).
@@ -378,6 +443,7 @@ fn cell_value(variant: &Variant, top: bool) -> Value {
         Variant::Byte(n) => Value::F64(f64::from(*n)),
         Variant::Integer(n) => Value::F64(f64::from(*n)),
         Variant::Long(n) => Value::F64(f64::from(*n)),
+        Variant::LongLong(n) => Value::F64(*n as f64),
         Variant::Single(n) => Value::F64(f64::from(*n)),
         Variant::Double(n) | Variant::Date(n) => Value::F64(*n),
         Variant::Currency(c) => Value::F64(c.to_f64()),
@@ -385,9 +451,10 @@ fn cell_value(variant: &Variant, top: bool) -> Value {
         Variant::Error(number) => Value::Error(excel_error(*number)),
         Variant::Missing | Variant::Object(Object::Nothing) => Value::Error(ExcelError::Value),
         Variant::Array(array) if top => array_value(array),
-        Variant::Object(Object::Range(range)) if top => match range.value() {
-            Variant::Array(array) => array_value(&array),
-            single => cell_value(&single, false),
+        Variant::Object(Object::Range(range)) if top => match range.loaded().map(|r| r.value()) {
+            Ok(Variant::Array(array)) => array_value(&array),
+            Ok(single) => cell_value(&single, false),
+            Err(_) => Value::Error(ExcelError::Value),
         },
         Variant::Array(_) | Variant::Object(_) | Variant::Record(_) => Value::Error(ExcelError::Value),
     }
@@ -396,7 +463,7 @@ fn cell_value(variant: &Variant, top: bool) -> Value {
 fn array_value(array: &Array) -> Value {
     // Only a function's result is an array here, so its text is the caller's.
     let cell = |v: &Variant| match v {
-        Variant::String(s) => Value::String(s.to_shown_string()),
+        Variant::String(s) => Value::String(shown_in_cell(s)),
         other => cell_value(other, false),
     };
     match array.bounds.as_slice() {
@@ -492,7 +559,7 @@ mod tests {
     fn a_block_asks_for_all_its_formula_cells_at_once() {
         let formulas = FormulaCells::default();
         let sheet = calculated_sheet("Data", CELLS, vec![], &formulas);
-        let start = Range { values: vec![], origin: Some((1, 1)), sheet: Some(sheet), size: None };
+        let start = Range { values: vec![], origin: Some((1, 1)), sheet: Some(sheet), ..Range::default() };
         assert!(matches!(start.block(1, 1, 2, 2), Err(e) if e.is_pending()));
         assert_eq!(formulas.take_wanted(), vec![("Data", 1, 2), ("Data", 2, 2)]);
         formulas.give("Data", 1, 2, Some(&Value::F64(60.0)));

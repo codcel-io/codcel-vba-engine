@@ -27,7 +27,7 @@ This crate is the runtime only. It does not read or convert VBA source; Codcel d
 |---|---|
 | Values | `Variant` with VBA's types: Boolean, Byte, Integer, Long, Single, Double, Currency, Date, String, Empty, Null, error values, arrays and objects |
 | Operators | Arithmetic, text, comparison and logical operators, and `Like`, with VBA's type promotion and overflow |
-| Built-in functions | 100 functions: text, `Format`, conversion, maths, dates, arrays and financial |
+| Built-in functions | 121 functions: text, `Format`, conversion, maths, dates, arrays and financial |
 | Worksheet functions | 378 members of `WorksheetFunction`, calculated by [codcel-calculation-engine](https://github.com/codcel-io/codcel-calculation-engine) |
 | Objects | `Range`, `Worksheet`, `Scripting.Dictionary` and `Collection` |
 | Errors | VBA run-time errors with their numbers, as a Rust `Result` |

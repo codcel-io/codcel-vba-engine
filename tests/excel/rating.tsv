@@ -1,0 +1,257 @@
+# Excel's saved results for the rating VBA test workbook. Generated; don't edit.
+sheet	rating	24	26
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	comp_35
+cell	B2	s	RatePremium
+cell	C2	d	33309.0
+cell	D2	d	46174.0
+cell	E2	n	12500.0
+cell	F2	s	COMP
+cell	G2	s	B
+cell	H2	n	0.0
+cell	I2	s	range T2:U6
+cell	J2	s	range W2:X5
+cell	K2	n	882.0
+cell	T2	n	17.0
+cell	U2	n	0.16
+cell	W2	s	A
+cell	X2	n	0.85
+cell	Z2	n	420.5
+cell	A3	s	comp_claims
+cell	B3	s	RatePremium
+cell	C3	d	33309.0
+cell	D3	d	46174.0
+cell	E3	n	12500.0
+cell	F3	s	COMP
+cell	G3	s	B
+cell	H3	n	1.0
+cell	I3	s	range T2:U6
+cell	J3	s	range W2:X5
+cell	K3	n	1127.0
+cell	T3	n	21.0
+cell	U3	n	0.11
+cell	W3	s	B
+cell	X3	n	1.0
+cell	A4	s	comp_claims_3
+cell	B4	s	RatePremium
+cell	C4	d	33309.0
+cell	D4	d	46174.0
+cell	E4	n	12500.0
+cell	F4	s	COMP
+cell	G4	s	B
+cell	H4	n	3.0
+cell	I4	s	range T2:U6
+cell	J4	s	range W2:X5
+cell	K4	n	1904.63
+cell	T4	n	25.0
+cell	U4	n	0.07
+cell	W4	s	C
+cell	X4	n	1.2
+cell	Z4	s	n/a
+cell	A5	s	tp_young
+cell	B5	s	RatePremium
+cell	C5	d	39600.0
+cell	D5	d	46174.0
+cell	E5	n	4200.0
+cell	F5	s	TP
+cell	G5	s	LON
+cell	H5	n	0.0
+cell	I5	s	range T2:U6
+cell	J5	s	range W2:X5
+cell	K5	n	629.96
+cell	T5	n	40.0
+cell	U5	n	0.05
+cell	W5	s	LON
+cell	X5	n	1.55
+cell	Z5	n	980.25
+cell	A6	s	birthday_tomorrow_25
+cell	B6	s	RatePremium
+cell	C6	d	37044.0
+cell	D6	d	46174.0
+cell	E6	n	9000.0
+cell	F6	s	TPFT
+cell	G6	s	C
+cell	H6	n	0.0
+cell	I6	s	range T2:U6
+cell	J6	s	range W2:X5
+cell	K6	n	898.13
+cell	T6	n	70.0
+cell	U6	n	0.065
+cell	Z6	n	310.0
+cell	A7	s	birthday_today_25
+cell	B7	s	RatePremium
+cell	C7	d	37043.0
+cell	D7	d	46174.0
+cell	E7	n	9000.0
+cell	F7	s	TPFT
+cell	G7	s	C
+cell	H7	n	0.0
+cell	I7	s	range T2:U6
+cell	J7	s	range W2:X5
+cell	K7	n	571.54
+cell	A8	s	area_lower_case
+cell	B8	s	RatePremium
+cell	C8	d	29221.0
+cell	D8	d	46174.0
+cell	E8	n	22000.0
+cell	F8	s	comp
+cell	G8	s	lon
+cell	H8	n	0.0
+cell	I8	s	range T2:U6
+cell	J8	s	range W2:X5
+cell	K8	n	1718.64
+cell	A9	s	cover_spaces
+cell	B9	s	RatePremium
+cell	C9	d	29221.0
+cell	D9	d	46174.0
+cell	E9	n	22000.0
+cell	F9	s	 Comp 
+cell	G9	s	A
+cell	H9	n	0.0
+cell	I9	s	range T2:U6
+cell	J9	s	range W2:X5
+cell	K9	n	942.48
+cell	A10	s	minimum
+cell	B10	s	RatePremium
+cell	C10	d	25569.0
+cell	D10	d	46174.0
+cell	E10	n	900.0
+cell	F10	s	TP
+cell	G10	s	A
+cell	H10	n	0.0
+cell	I10	s	range T2:U6
+cell	J10	s	range W2:X5
+cell	K10	n	168.0
+cell	A11	s	senior
+cell	B11	s	RatePremium
+cell	C11	d	18322.0
+cell	D11	d	46174.0
+cell	E11	n	15000.0
+cell	F11	s	COMP
+cell	G11	s	C
+cell	H11	n	2.0
+cell	I11	s	range T2:U6
+cell	J11	s	range W2:X5
+cell	K11	n	1959.05
+cell	A12	s	leap_day
+cell	B12	s	RatePremium
+cell	C12	d	38046.0
+cell	D12	d	45716.0
+cell	E12	n	8000.0
+cell	F12	s	COMP
+cell	G12	s	B
+cell	H12	n	0.0
+cell	I12	s	range T2:U6
+cell	J12	s	range W2:X5
+cell	K12	n	1290.24
+cell	A13	s	under_17
+cell	B13	s	RatePremium
+cell	C13	d	40179.0
+cell	D13	d	46174.0
+cell	E13	n	9000.0
+cell	F13	s	COMP
+cell	G13	s	B
+cell	H13	n	0.0
+cell	I13	s	range T2:U6
+cell	J13	s	range W2:X5
+cell	K13	e	#N/A
+cell	A14	s	unknown_cover
+cell	B14	s	RatePremium
+cell	C14	d	29221.0
+cell	D14	d	46174.0
+cell	E14	n	9000.0
+cell	F14	s	GOLD
+cell	G14	s	B
+cell	H14	n	0.0
+cell	I14	s	range T2:U6
+cell	J14	s	range W2:X5
+cell	K14	s	Error 513: Unknown cover GOLD
+cell	A15	s	unknown_area
+cell	B15	s	RatePremium
+cell	C15	d	29221.0
+cell	D15	d	46174.0
+cell	E15	n	9000.0
+cell	F15	s	COMP
+cell	G15	s	Z
+cell	H15	n	0.0
+cell	I15	s	range T2:U6
+cell	J15	s	range W2:X5
+cell	K15	s	Error 515: Unknown area Z
+cell	A16	s	no_band
+cell	B16	s	RatePremium
+cell	C16	d	39083.0
+cell	D16	d	46174.0
+cell	E16	n	9000.0
+cell	F16	s	COMP
+cell	G16	s	B
+cell	H16	n	0.0
+cell	I16	s	range T3:U6
+cell	J16	s	range W2:X5
+cell	K16	s	Error 514: No rate for age 19
+cell	A17	s	age_before
+cell	B17	s	RateAge
+cell	C17	d	33238.0
+cell	D17	d	46386.0
+cell	E17	n	35.0
+cell	A18	s	age_on
+cell	B18	s	RateAge
+cell	C18	d	33238.0
+cell	D18	d	46387.0
+cell	E18	n	36.0
+cell	A19	s	age_leap
+cell	B19	s	RateAge
+cell	C19	d	38046.0
+cell	D19	d	45717.0
+cell	E19	n	21.0
+cell	A20	s	prorata_half
+cell	B20	s	RateProRata
+cell	C20	n	500.0
+cell	D20	d	46023.0
+cell	E20	d	46203.0
+cell	F20	n	247.95
+cell	A21	s	prorata_day
+cell	B21	s	RateProRata
+cell	C21	n	500.0
+cell	D21	d	46023.0
+cell	E21	d	46023.0
+cell	F21	n	1.37
+cell	A22	s	prorata_wrong
+cell	B22	s	RateProRata
+cell	C22	n	500.0
+cell	D22	d	46024.0
+cell	E22	d	46023.0
+cell	F22	e	#NUM!
+cell	A23	s	fleet_default
+cell	B23	s	RateFleet
+cell	C23	s	range Z2:Z6
+cell	D23	n	1637.7
+cell	A24	s	fleet_discount
+cell	B24	s	RateFleet
+cell	C24	s	range Z2:Z6
+cell	D24	n	0.25
+cell	E24	n	1528.12
+case	comp_35	K2	RatePremium(C2,D2,E2,F2,G2,H2,T2:U6,W2:X5)	n	882.0
+case	comp_claims	K3	RatePremium(C3,D3,E3,F3,G3,H3,T2:U6,W2:X5)	n	1127.0
+case	comp_claims_3	K4	RatePremium(C4,D4,E4,F4,G4,H4,T2:U6,W2:X5)	n	1904.63
+case	tp_young	K5	RatePremium(C5,D5,E5,F5,G5,H5,T2:U6,W2:X5)	n	629.96
+case	birthday_tomorrow_25	K6	RatePremium(C6,D6,E6,F6,G6,H6,T2:U6,W2:X5)	n	898.13
+case	birthday_today_25	K7	RatePremium(C7,D7,E7,F7,G7,H7,T2:U6,W2:X5)	n	571.54
+case	area_lower_case	K8	RatePremium(C8,D8,E8,F8,G8,H8,T2:U6,W2:X5)	n	1718.64
+case	cover_spaces	K9	RatePremium(C9,D9,E9,F9,G9,H9,T2:U6,W2:X5)	n	942.48
+case	minimum	K10	RatePremium(C10,D10,E10,F10,G10,H10,T2:U6,W2:X5)	n	168.0
+case	senior	K11	RatePremium(C11,D11,E11,F11,G11,H11,T2:U6,W2:X5)	n	1959.05
+case	leap_day	K12	RatePremium(C12,D12,E12,F12,G12,H12,T2:U6,W2:X5)	n	1290.24
+case	under_17	K13	RatePremium(C13,D13,E13,F13,G13,H13,T2:U6,W2:X5)	e	#N/A
+case	unknown_cover	K14	RatePremium(C14,D14,E14,F14,G14,H14,T2:U6,W2:X5)	s	Error 513: Unknown cover GOLD
+case	unknown_area	K15	RatePremium(C15,D15,E15,F15,G15,H15,T2:U6,W2:X5)	s	Error 515: Unknown area Z
+case	no_band	K16	RatePremium(C16,D16,E16,F16,G16,H16,T3:U6,W2:X5)	s	Error 514: No rate for age 19
+case	age_before	E17	RateAge(C17,D17)	n	35.0
+case	age_on	E18	RateAge(C18,D18)	n	36.0
+case	age_leap	E19	RateAge(C19,D19)	n	21.0
+case	prorata_half	F20	RateProRata(C20,D20,E20)	n	247.95
+case	prorata_day	F21	RateProRata(C21,D21,E21)	n	1.37
+case	prorata_wrong	F22	RateProRata(C22,D22,E22)	e	#NUM!
+case	fleet_default	D23	RateFleet(Z2:Z6)	n	1637.7
+case	fleet_discount	E24	RateFleet(Z2:Z6,D24)	n	1528.12

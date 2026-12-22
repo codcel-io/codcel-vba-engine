@@ -1,0 +1,54 @@
+# Excel's saved results for the sheet-code-names VBA test workbook. Generated; don't edit.
+sheet	sheet-code-names	11	5
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	code_cell
+cell	B2	s	code_cell
+cell	C2	n	1.5
+cell	A3	s	code_cells
+cell	B3	s	code_cells
+cell	C3	n	3.0
+cell	D3	n	3.0
+cell	E3	n	4.0
+cell	A4	s	code_name
+cell	B4	s	code_name
+cell	C4	s	Tax rates2Tax rates
+cell	A5	s	code_same
+cell	B5	s	code_same
+cell	C5	b	TRUE
+cell	A6	s	code_with
+cell	B6	s	code_with
+cell	C6	n	5.5
+cell	A7	s	code_set
+cell	B7	s	code_set
+cell	C7	s	4$B$2:$C$3
+cell	A8	s	code_sum
+cell	B8	s	code_sum
+cell	C8	n	7.5
+cell	A9	s	code_other
+cell	B9	s	code_other
+cell	C9	s	dx
+cell	A10	s	code_type
+cell	B10	s	code_type
+cell	C10	s	Worksheet
+cell	A11	s	code_local
+cell	B11	s	code_local
+cell	C11	n	6.0
+sheet	Tax rates	3	3
+cell	B2	n	1.5
+cell	C2	n	2.0
+cell	B3	s	x
+cell	C3	n	4.0
+sheet	Data	1	1
+cell	A1	s	d
+case	code_cell	C2	code_cell()	n	1.5
+case	code_cells	E3	code_cells(C3,D3)	n	4.0
+case	code_name	C4	code_name()	s	Tax rates2Tax rates
+case	code_same	C5	code_same()	b	TRUE
+case	code_with	C6	code_with()	n	5.5
+case	code_set	C7	code_set()	s	4$B$2:$C$3
+case	code_sum	C8	code_sum()	n	7.5
+case	code_other	C9	code_other()	s	dx
+case	code_type	C10	code_type()	s	Worksheet
+case	code_local	C11	code_local()	n	6.0

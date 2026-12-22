@@ -48,6 +48,17 @@ pub fn call(name: &str, args: &[Variant], form: Form) -> VbaResult<Variant> {
     // Arguments left out at the end (a missing Optional passed on) are left out.
     let given = args.iter().rposition(|a| !matches!(a, Variant::Missing)).map_or(0, |i| i + 1);
     let args = &args[..given];
+    let unread = |a: &Variant| matches!(a, Variant::Object(Object::Range(r)) if r.unread);
+    if args.iter().any(unread) {
+        let loaded: VbaResult<Vec<Variant>> = args
+            .iter()
+            .map(|a| match a {
+                Variant::Object(Object::Range(r)) => Ok(Variant::Object(Object::Range(r.loaded()?.into_owned()))),
+                other => Ok(other.clone()),
+            })
+            .collect();
+        return call(name, &loaded?, form);
+    }
     match evaluate(name, args)? {
         // A whole column holds its cells only down to the sheet's last used
         // one: the rest are blank, which COUNTBLANK counts.
@@ -268,7 +279,7 @@ fn single(value: &Variant) -> Variant {
 fn is_number(value: &Variant) -> bool {
     matches!(
         value,
-        Variant::Byte(_) | Variant::Integer(_) | Variant::Long(_) | Variant::Single(_) | Variant::Double(_) | Variant::Currency(_) | Variant::Date(_)
+        Variant::Byte(_) | Variant::Integer(_) | Variant::Long(_) | Variant::LongLong(_) | Variant::Single(_) | Variant::Double(_) | Variant::Currency(_) | Variant::Date(_)
     )
 }
 
@@ -331,6 +342,7 @@ fn numbers(args: &[Variant]) -> Result<Vec<f64>, ExcelError> {
                         Variant::Currency(c) => out.push(c.to_f64()),
                         Variant::Integer(n) => out.push(f64::from(n)),
                         Variant::Long(n) => out.push(f64::from(n)),
+                        Variant::LongLong(n) => out.push(n as f64),
                         Variant::Single(n) => out.push(f64::from(n)),
                         Variant::Byte(n) => out.push(f64::from(n)),
                         _ => {}

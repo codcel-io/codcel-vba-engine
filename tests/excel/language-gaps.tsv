@@ -1,0 +1,185 @@
+# Excel's saved results for the language-gaps VBA test workbook. Generated; don't edit.
+sheet	language-gaps	37	21
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	lg_fc
+cell	B2	s	LgFixedConst
+cell	C2	s	abcdef
+cell	D2	s	[abcd][abcdef  ]48
+cell	T2	n	7.0
+cell	U2	n	8.0
+cell	A3	s	lg_fc2
+cell	B3	s	LgFixedConst
+cell	C3	s	ab
+cell	D3	s	[ab  ][ab      ]48
+cell	A4	s	lg_ff
+cell	B4	s	LgFixedField
+cell	C4	s	xyzuvw
+cell	D4	s	[xyzu][xy]20
+cell	A5	s	lg_fa
+cell	B5	s	LgFixedArray
+cell	C5	s	abcdef
+cell	D5	s	[abc]30[z  ]
+cell	A6	s	lg_fd
+cell	B6	s	LgFixedDynamic
+cell	C6	s	q
+cell	D6	s	[q ]20
+cell	A7	s	lg_mc
+cell	B7	s	LgModuleCounter
+cell	C7	n	5.0
+cell	D7	s	15 6
+cell	A8	s	lg_mc0
+cell	B8	s	LgModuleCounter
+cell	C8	n	0.0
+cell	D8	s	0 1
+cell	A9	s	lg_sc
+cell	B9	s	LgStaticCounter
+cell	C9	n	4.0
+cell	D9	s	10 0
+cell	A10	s	lg_sc_exit
+cell	B10	s	LgStaticCounter
+cell	C10	n	60.0
+cell	D10	s	119 59
+cell	A11	s	lg_each
+cell	B11	s	LgModuleEach
+cell	C11	s	abc
+cell	A12	s	lg_midm
+cell	B12	s	LgMidModule
+cell	C12	s	abcdef
+cell	D12	s	aXYdef
+cell	A13	s	lg_mide
+cell	B13	s	LgMidElement
+cell	C13	s	abcdef
+cell	D13	s	aXYdef|Qbcd
+cell	A14	s	lg_bang
+cell	B14	s	LgBang
+cell	C14	n	3.0
+cell	D14	s	52item
+cell	A15	s	lg_og0
+cell	B15	s	LgOnGoTo
+cell	C15	n	0.0
+cell	D15	s	none
+cell	A16	s	lg_og1
+cell	B16	s	LgOnGoTo
+cell	C16	n	1.0
+cell	D16	s	one
+cell	A17	s	lg_og2
+cell	B17	s	LgOnGoTo
+cell	C17	n	2.0
+cell	D17	s	two
+cell	A18	s	lg_og25
+cell	B18	s	LgOnGoTo
+cell	C18	n	2.5
+cell	D18	s	two
+cell	A19	s	lg_og3
+cell	B19	s	LgOnGoTo
+cell	C19	n	3.0
+cell	D19	s	three
+cell	A20	s	lg_og4
+cell	B20	s	LgOnGoTo
+cell	C20	n	4.0
+cell	D20	s	none
+cell	A21	s	lg_oge_neg
+cell	B21	s	LgOnGoToErr
+cell	C21	n	-1.0
+cell	D21	s	err 5
+cell	A22	s	lg_oge_255
+cell	B22	s	LgOnGoToErr
+cell	C22	n	255.0
+cell	D22	s	none
+cell	A23	s	lg_oge_256
+cell	B23	s	LgOnGoToErr
+cell	C23	n	256.0
+cell	D23	s	err 5
+cell	A24	s	lg_gs1
+cell	B24	s	LgOnGoSub
+cell	C24	n	1.0
+cell	D24	s	one back
+cell	A25	s	lg_gs2
+cell	B25	s	LgOnGoSub
+cell	C25	n	2.0
+cell	D25	s	two back
+cell	A26	s	lg_gs3
+cell	B26	s	LgOnGoSub
+cell	C26	n	3.0
+cell	D26	s	back
+cell	A27	s	lg_oa
+cell	B27	s	LgObjectArray
+cell	C27	s	range T2:U2
+cell	D27	s	2 7 5 True
+cell	A28	s	lg_prop
+cell	B28	s	LgProperty
+cell	C28	n	4.0
+cell	D28	s	8 5 15
+cell	A29	s	lg_def
+cell	B29	s	LgDefType
+cell	C29	s	Long2 String Double Integer
+cell	A30	s	lg_defp
+cell	B30	s	LgDefParam
+cell	C30	n	2.0
+cell	D30	n	3.0
+cell	E30	s	Long Range
+cell	A31	s	lg_qual
+cell	B31	s	LgQualified
+cell	C31	n	3.0
+cell	D31	s	6 4 3
+cell	A32	s	lg_len
+cell	B32	s	LgLenTyped
+cell	C32	s	12244888534
+cell	A33	s	lg_lenp
+cell	B33	s	LgLenParam
+cell	C33	n	123.0
+cell	D33	n	2.0
+cell	E33	s	4 8
+cell	A34	s	lg_lenr
+cell	B34	s	LgLenRecord
+cell	C34	s	8 4
+cell	A35	s	lg_or7
+cell	B35	s	LgOrNull
+cell	C35	n	7.0
+cell	D35	s	Long Integer Long Byte Null Long Long
+cell	A36	s	lg_or0
+cell	B36	s	LgOrNull
+cell	C36	n	0.0
+cell	D36	s	Null Null Null Null Long Long Null
+cell	A37	s	lg_or1
+cell	B37	s	LgOrNull
+cell	C37	n	1.0
+cell	D37	s	Long Integer Long Byte Null Long Long
+case	lg_fc	D2	LgFixedConst(C2)	s	[abcd][abcdef  ]48
+case	lg_fc2	D3	LgFixedConst(C3)	s	[ab  ][ab      ]48
+case	lg_ff	D4	LgFixedField(C4)	s	[xyzu][xy]20
+case	lg_fa	D5	LgFixedArray(C5)	s	[abc]30[z  ]
+case	lg_fd	D6	LgFixedDynamic(C6)	s	[q ]20
+case	lg_mc	D7	LgModuleCounter(C7)	s	15 6
+case	lg_mc0	D8	LgModuleCounter(C8)	s	0 1
+case	lg_sc	D9	LgStaticCounter(C9)	s	10 0
+case	lg_sc_exit	D10	LgStaticCounter(C10)	s	119 59
+case	lg_each	C11	LgModuleEach()	s	abc
+case	lg_midm	D12	LgMidModule(C12)	s	aXYdef
+case	lg_mide	D13	LgMidElement(C13)	s	aXYdef|Qbcd
+case	lg_bang	D14	LgBang(C14)	s	52item
+case	lg_og0	D15	LgOnGoTo(C15)	s	none
+case	lg_og1	D16	LgOnGoTo(C16)	s	one
+case	lg_og2	D17	LgOnGoTo(C17)	s	two
+case	lg_og25	D18	LgOnGoTo(C18)	s	two
+case	lg_og3	D19	LgOnGoTo(C19)	s	three
+case	lg_og4	D20	LgOnGoTo(C20)	s	none
+case	lg_oge_neg	D21	LgOnGoToErr(C21)	s	err 5
+case	lg_oge_255	D22	LgOnGoToErr(C22)	s	none
+case	lg_oge_256	D23	LgOnGoToErr(C23)	s	err 5
+case	lg_gs1	D24	LgOnGoSub(C24)	s	one back
+case	lg_gs2	D25	LgOnGoSub(C25)	s	two back
+case	lg_gs3	D26	LgOnGoSub(C26)	s	back
+case	lg_oa	D27	LgObjectArray(T2:U2)	s	2 7 5 True
+case	lg_prop	D28	LgProperty(C28)	s	8 5 15
+case	lg_def	C29	LgDefType()	s	Long2 String Double Integer
+case	lg_defp	E30	LgDefParam(C30,D30)	s	Long Range
+case	lg_qual	D31	LgQualified(C31)	s	6 4 3
+case	lg_len	C32	LgLenTyped()	s	12244888534
+case	lg_lenp	E33	LgLenParam(C33,D33)	s	4 8
+case	lg_lenr	C34	LgLenRecord()	s	8 4
+case	lg_or7	D35	LgOrNull(C35)	s	Long Integer Long Byte Null Long Long
+case	lg_or0	D36	LgOrNull(C36)	s	Null Null Null Null Long Long Null
+case	lg_or1	D37	LgOrNull(C37)	s	Long Integer Long Byte Null Long Long

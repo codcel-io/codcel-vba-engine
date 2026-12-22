@@ -69,7 +69,7 @@ pub fn str_number(x: f64) -> String {
 }
 
 /// A string as a number, the way `CDbl` and implicit conversion read it:
-/// surrounding spaces, a sign, thousands separators, `(5)` for -5, an
+/// surrounding spaces, a sign, the locale's currency symbol, thousands separators, `(5)` for -5, an
 /// exponent (`1e3`, `1D2`), `&H`/`&O` literals. None when it isn't a number
 /// (error 13 to the caller). The separators are the locale's: `"1,5"` is 1.5
 /// in German and 15 in English.
@@ -79,17 +79,17 @@ pub fn parse_number(text: &str, regional: &Regional) -> Option<f64> {
         return None;
     }
     if let Some(inner) = t.strip_prefix('(').and_then(|r| r.strip_suffix(')')) {
+        if inner.contains(['-', '+', '(']) {
+            return None;
+        }
         return parse_number(inner, regional).map(|x| -x);
     }
     if let Some(value) = parse_radix(t, true) {
         return value;
     }
-    let (negative, body) = match t.as_bytes().first() {
-        Some(b'-') => (true, &t[1..]),
-        Some(b'+') => (false, &t[1..]),
-        _ => (false, t),
-    };
-    let body = body.trim_start_matches(' ');
+    // A sign and the currency symbol, each once, before the number or after it.
+    let (mut sign, mut symbol) = (None, false);
+    let body = strip_marks(t, &mut sign, &mut symbol, regional);
     let mut clean = String::new();
     let mut seen_digit = false;
     let mut seen_point = false;
@@ -133,11 +133,29 @@ pub fn parse_number(text: &str, regional: &Regional) -> Option<f64> {
             clean.push_str(&exponent);
         }
     }
-    if chars.next().is_some() {
+    let after: String = chars.collect();
+    if !strip_marks(&after, &mut sign, &mut symbol, regional).is_empty() {
         return None;
     }
     let value: f64 = clean.parse().ok()?;
-    Some(if negative { -value } else { value })
+    Some(if sign == Some('-') { -value } else { value })
+}
+
+/// `text` without the spaces, the sign and the currency symbol it starts with.
+fn strip_marks<'a>(text: &'a str, sign: &mut Option<char>, symbol: &mut bool, regional: &Regional) -> &'a str {
+    let mut text = text;
+    loop {
+        text = text.trim_start_matches([' ', '\u{a0}']);
+        if let (None, Some(c @ ('-' | '+'))) = (*sign, text.chars().next()) {
+            *sign = Some(c);
+            text = &text[1..];
+        } else if let (false, Some(rest)) = (*symbol || regional.currency_symbol.is_empty(), text.strip_prefix(regional.currency_symbol.as_str())) {
+            *symbol = true;
+            text = rest;
+        } else {
+            return text;
+        }
+    }
 }
 
 /// Whether `c` is the thousands separator `group`: any space for a space
@@ -287,18 +305,21 @@ fn tokens(text: &str) -> Option<Vec<Token>> {
     Some(out)
 }
 
-/// Text as a date for `CDate` and implicit conversion: a date in the
-/// locale's order (`15/01/2024`, `15.1.24`, `15 January 2024`) or ISO
-/// (`2024-01-15`), a time (`12:30`, `6:00 PM`), both, or a number. A date
-/// that can't be in the locale's order is read with day and month the other
-/// way round, as VBA does. None when it is none of these (error 13).
+/// Text as a date for `CDate` and implicit conversion: a date or time (see
+/// [`parse_date_only`]) or a number. None when it is neither (error 13).
 pub fn parse_date(text: &str, regional: &Regional) -> Option<f64> {
+    // Before numbers: "15.01.2024" is also a German number with separators,
+    // and VBA reads "1.5" as five past one.
+    parse_date_only(text, regional).or_else(|| parse_number(text.trim(), regional))
+}
+
+/// Text that is a date in the locale's order (`15/01/2024`, `15.1.24`,
+/// `15 January 2024`, `15 Jan`) or ISO (`2024-01-15`), a time (`12:30`,
+/// `6 PM`), or both. A date that can't be in the locale's order is read with
+/// day and month the other way round, as VBA does.
+pub fn parse_date_only(text: &str, regional: &Regional) -> Option<f64> {
     let t = text.trim();
-    // Before numbers: "15.01.2024" is also a German number with separators.
-    if let Some(at) = tokens(t).and_then(|tokens| date_and_time(&tokens, regional)) {
-        return Some(at);
-    }
-    parse_number(t, regional).or_else(|| long_date(t, regional))
+    tokens(t).and_then(|tokens| date_and_time(&tokens, regional)).or_else(|| long_date(t, regional))
 }
 
 /// Text that is exactly the locale's long date. Its words differ too much to
@@ -321,17 +342,27 @@ fn long_date(text: &str, regional: &Regional) -> Option<f64> {
 }
 
 fn date_and_time(tokens: &[Token], regional: &Regional) -> Option<f64> {
+    let seconds = |t: NaiveTime| f64::from(t.num_seconds_from_midnight()) / 86_400.0;
     let Some((date, used)) = date_at_start(tokens, regional) else {
-        return time(tokens, regional).map(|t| f64::from(t.num_seconds_from_midnight()) / 86_400.0);
+        if let Some(at) = time(tokens, regional) {
+            return Some(seconds(at));
+        }
+        // The time first: `5pm 1/2/2020`.
+        let spaces = tokens.iter().enumerate().filter(|(_, t)| matches!(t, Token::Space));
+        return spaces.map(|(i, _)| tokens.split_at(i)).find_map(|(first, rest)| {
+            let at = time(first, regional)?;
+            let (date, used) = date_at_start(rest, regional)?;
+            (used == rest.len()).then(|| date_time_to_serial(date.and_time(at)))
+        });
     };
     let mut rest = &tokens[used..];
     while let Some((first, after)) = rest.split_first() {
         let ignored = match first {
-            Token::Space => true,
-            Token::Mark(c) => matches!(c, ',' | '.'),
-            // ISO's `T`, Bulgarian's `г.` after the year, Hungarian's day name at the end.
-            Token::Word(w) => w == "t" || w == "г" || day_name(w, regional),
-            Token::Number(..) => false,
+            Token::Space | Token::Mark('.') => true,
+            Token::Mark(',') => !after.is_empty(),
+            // Bulgarian's `г.` after the year, Hungarian's day name at the end.
+            Token::Word(w) => w == "г" || day_name(w, regional),
+            Token::Mark(_) | Token::Number(..) => false,
         };
         if !ignored {
             break;
@@ -347,74 +378,120 @@ fn date_at_start(tokens: &[Token], regional: &Regional) -> Option<(NaiveDate, us
     let mut numbers: Vec<(u32, usize)> = Vec::new();
     // The month's name, and how many numbers came before it.
     let mut month: Option<(u32, usize)> = None;
-    let mut marks = 0;
+    // A mark after the last part, which another part must follow.
+    let mut mark = false;
     let mut dots = false;
     let mut used = 0;
-    for token in tokens {
-        used += 1;
+    let has_words = tokens.iter().any(|t| matches!(t, Token::Word(_)));
+    for (i, token) in tokens.iter().enumerate() {
         match token {
             Token::Number(n, digits) => {
-                // Numbers need a separator: "1 2 2024" isn't a date.
-                if month.is_none() && marks < numbers.len() && !tokens.iter().any(|t| matches!(t, Token::Word(_))) {
+                if starts_time(&tokens[i + 1..]) {
+                    break;
+                }
+                // "31Jan" isn't a date.
+                if i > 0 && matches!(tokens[i - 1], Token::Word(_)) {
                     return None;
                 }
                 numbers.push((*n, *digits));
+                mark = false;
             }
-            Token::Word(w) => match month_number(w, regional) {
-                Some(m) if month.is_none() => month = Some((m, numbers.len())),
-                _ if day_name(w, regional) || matches!(w.as_str(), "de" | "den" | "del") => {}
-                _ => return None,
-            },
+            Token::Word(w) => {
+                if i > 0 && matches!(tokens[i - 1], Token::Number(..)) {
+                    return None;
+                }
+                match month_number(w, regional) {
+                    Some(m) if month.is_none() => {
+                        month = Some((m, numbers.len()));
+                        mark = false;
+                    }
+                    _ if day_name(w, regional) || matches!(w.as_str(), "de" | "den" | "del") => {}
+                    _ => return None,
+                }
+            }
             Token::Mark(c) => {
-                let allowed = matches!(c, '/' | '-') || regional.date_separator.contains(*c);
+                // A comma only where it isn't the decimal separator: "1,5" is 1 May in English.
+                let allowed = matches!(c, '/' | '-') || regional.date_separator.contains(*c) || *c == ',' && regional.decimal != ",";
                 // `15. Januar 2024`, `Friday, January 5, 2024`, `sexta-feira, 5 de janeiro`.
-                let in_words = matches!(c, '.' | ',' | '-') && tokens.iter().any(|t| matches!(t, Token::Word(_)));
+                let in_words = matches!(c, '.' | ',' | '-') && has_words;
                 if numbers.is_empty() && month.is_none() && !in_words || !(allowed || in_words) {
                     return None;
                 }
                 dots |= *c == '.';
-                marks = numbers.len();
+                mark = true;
             }
             Token::Space => {}
         }
+        used = i + 1;
         if numbers.len() + usize::from(month.is_some()) == 3 {
             break;
         }
     }
+    if mark {
+        return None;
+    }
+    let ymd = |y: (u32, usize), m: u32, d: u32| NaiveDate::from_ymd_opt(full_year(y), m, d);
+    let this_year = |m: u32, d: u32| NaiveDate::from_ymd_opt(chrono::Datelike::year(&crate::dates::today()), m, d);
+    // Where a time is written with dots too, `10.11.12` is a time: VBA writes
+    // a date's year in full.
+    let time_like = |parts: &[(u32, usize)]| dots && regional.time_separator == "." && parts.iter().all(|p| p.1 <= 2);
     let date = match (month, numbers.as_slice()) {
+        (Some((m, _)), &[a]) => {
+            let year = || ymd(a, m, 1);
+            if a.1 > 2 || a.0 > 31 { year()? } else { this_year(m, a.0).or_else(year)? }
+        }
         (Some((m, before)), &[a, b]) => {
             // `2024 January 15`, else the day is first.
             let (day, year) = if a.1 > 2 && before > 0 { (b, a) } else { (a, b) };
-            NaiveDate::from_ymd_opt(full_year(year), m, day.0)?
+            ymd(year, m, day.0)?
         }
-        (None, &[a, b, c]) => {
-            // Where a time is written with dots too, `10.11.12` is a time: VBA
-            // writes a date's year in full.
-            if dots && regional.time_separator == "." && a.1.max(c.1) <= 2 {
-                return None;
-            }
-            let (year, month, day) = if a.1 > 2 {
-                (a, b, c)
+        (None, parts @ &[a, b]) if !time_like(parts) => {
+            if a.1 > 2 {
+                ymd(a, b.0, 1)?
+            } else if b.1 > 2 {
+                ymd(b, a.0, 1)?
             } else {
-                match regional.date_order {
+                // Day and month of this year in either order, else a month and a year.
+                let (m, d) = if regional.date_order == DateOrder::DayMonthYear { (b, a) } else { (a, b) };
+                let day = this_year(m.0, d.0).or_else(|| this_year(d.0, m.0));
+                day.or_else(|| ymd(b, a.0, 1)).or_else(|| ymd(a, b.0, 1))?
+            }
+        }
+        (None, parts @ &[a, b, c]) if !time_like(parts) => {
+            if a.1 > 2 {
+                ymd(a, b.0, c.0)?
+            } else {
+                let (year, month, day) = match regional.date_order {
                     DateOrder::YearMonthDay if c.1 <= 2 => (a, b, c),
                     DateOrder::MonthDayYear => (c, a, b),
                     DateOrder::DayMonthYear | DateOrder::YearMonthDay => (c, b, a),
-                }
-            };
-            let year = full_year(year);
-            NaiveDate::from_ymd_opt(year, month.0, day.0).or_else(|| NaiveDate::from_ymd_opt(year, day.0, month.0))?
+                };
+                ymd(year, month.0, day.0).or_else(|| ymd(year, day.0, month.0)).or_else(|| ymd(a, b.0, c.0))?
+            }
         }
         _ => return None,
     };
     ((100..=9999).contains(&chrono::Datelike::year(&date))).then_some((date, used))
 }
 
-/// A year of one or two digits is 1930-2029, VBA's default.
-fn full_year((year, digits): (u32, usize)) -> i32 {
-    let century = match (digits, year) {
-        (1 | 2, 0..=29) => 2000,
-        (1 | 2, _) => 1900,
+/// Whether a number before `rest` is an hour: `10:00`, `6 pm`.
+fn starts_time(rest: &[Token]) -> bool {
+    let mut rest = rest.iter().filter(|t| !matches!(t, Token::Space));
+    match rest.next() {
+        Some(Token::Mark(c)) => *c == ':',
+        // Not the date's last number before `PM6:05`, as in Hong Kong.
+        Some(Token::Word(w)) => {
+            matches!(w.as_str(), "am" | "pm" | "a" | "p" | "h") && !matches!((w.as_str(), rest.next()), ("am" | "pm", Some(Token::Number(..))))
+        }
+        _ => false,
+    }
+}
+
+/// A year below 100 is 1950 to 2049 (Excel: "1/1/49" is in 2049, and so is "1/1/0049").
+fn full_year((year, _): (u32, usize)) -> i32 {
+    let century = match year {
+        0..=49 => 2000,
+        50..=99 => 1900,
         _ => 0,
     };
     i32::try_from(year).map_or(i32::MAX, |y| y.saturating_add(century))
@@ -437,7 +514,12 @@ fn month_number(word: &str, regional: &Regional) -> Option<u32> {
     named(&local).or_else(|| named(&ENGLISH_MONTHS)).and_then(|i| u32::try_from(i + 1).ok())
 }
 
+/// A day's name, where the locale's long date has one. (In the UK's it hasn't,
+/// and VBA there doesn't take "Friday 31 January 2020" for a date.)
 fn day_name(word: &str, regional: &Regional) -> bool {
+    if !regional.long_date.contains("ddd") {
+        return false;
+    }
     // "segunda-feira" is two words here.
     let in_name = |name: &String| name.to_lowercase().split('-').any(|part| part == word || word.chars().count() >= 3 && part.starts_with(word));
     regional.day_names.iter().any(in_name)
@@ -448,6 +530,8 @@ fn time(tokens: &[Token], regional: &Regional) -> Option<NaiveTime> {
     let mut numbers: Vec<u32> = Vec::new();
     let mut separated = true;
     let mut pm = None;
+    // Where a dot isn't in dates, `10.30` is a time.
+    let dots = regional.time_separator.contains('.') || !regional.date_separator.contains('.');
     for token in tokens {
         match token {
             Token::Number(n, _) if separated && numbers.len() < 3 => {
@@ -462,7 +546,7 @@ fn time(tokens: &[Token], regional: &Regional) -> Option<NaiveTime> {
                 "h" | "min" | "s" if !separated => separated = true,
                 _ => return None,
             },
-            Token::Mark(c) if !separated && (*c == ':' || regional.time_separator.contains(*c)) => separated = true,
+            Token::Mark(c) if !separated && (*c == ':' || *c == '.' && dots || regional.time_separator.contains(*c)) => separated = true,
             Token::Mark(_) => return None,
             Token::Space => {}
         }
@@ -556,6 +640,8 @@ mod tests {
         assert_eq!(n("de-CH", "1'234.5"), Some(1234.5));
         assert_eq!(n("de-CH", "1\u{2019}234.5"), Some(1234.5));
         assert_eq!(n("de-DE", "1,2,3"), None);
+        assert_eq!([n("en-GB", "-£1,234.50"), n("en-GB", "5 £"), n("de-DE", "1,50 €")], [Some(-1234.5), Some(5.0), Some(1.5)]);
+        assert_eq!([n("en-GB", "$5"), n("en-GB", "£"), n("en-GB", "(-5)"), n("en-GB", "-5-")], [None; 4]);
     }
 
     #[test]
@@ -566,19 +652,19 @@ mod tests {
         for tag in ["en-US", "en-GB", "de-DE", "fr-FR", "sv-SE", "fi-FI"] {
             assert_eq!(d(tag, "2024-01-15"), jan_15, "{tag}");
             assert_eq!(d(tag, "2024-01-15 12:00"), Some(45306.5), "{tag}");
-            assert_eq!(d(tag, "2024-01-15T12:00:00"), Some(45306.5), "{tag}");
+            assert_eq!(d(tag, "2024-01-15T12:00:00"), None, "{tag}");
             assert_eq!(d(tag, "12:00"), Some(0.5), "{tag}");
             assert_eq!(d(tag, "6:00 PM"), Some(0.75), "{tag}");
             assert_eq!(d(tag, "5 January 2024"), jan_5, "{tag}");
             assert_eq!(d(tag, "45296"), jan_5, "{tag}");
-            for bad in ["abc", "", "32/13/2024", "12:", "25:00", "2024-02-30", "13:00 PM", "1/2"] {
+            for bad in ["abc", "", "32/13/2024", "12:", "25:00", "2024-02-30", "13:00 PM", "1/", "13/2024"] {
                 assert_eq!(d(tag, bad), None, "{tag} {bad}");
             }
         }
         assert_eq!(d("en-US", "01/05/2024"), jan_5);
         assert_eq!(d("en-GB", "05/01/2024"), jan_5);
         assert_eq!(d("en-GB", "5/1/24"), jan_5);
-        assert_eq!(d("en-GB", "1/1/30"), Some(10959.0));
+        assert_eq!(d("en-GB", "1/1/30"), Some(47484.0));
         assert_eq!(d("de-DE", "05.01.2024"), jan_5);
         assert_eq!(d("de-DE", "05.01.2024 18:00:00"), Some(45296.75));
         assert_eq!(d("de-DE", "Freitag, 5. Januar 2024"), jan_5);
@@ -588,10 +674,12 @@ mod tests {
         // Only possible the other way round.
         assert_eq!(d("en-US", "15/01/2024"), jan_15);
         assert_eq!(d("en-GB", "01/15/2024"), jan_15);
-        // Numbers, not dates.
-        assert_eq!(d("en-US", "1 2 2024"), None);
+        assert_eq!(d("en-US", "1 5 2024"), jan_5);
+        // The comma is the decimal separator in one, not in the other.
+        assert_eq!((d("de-DE", "1,5"), d("en-GB", "1,234")), (Some(1.5), Some(-608492.0)));
         assert_eq!(d("de-DE", "1.234.567"), Some(1234567.0));
-        assert_eq!(d("en-US", "1.5"), Some(1.5));
+        // A time.
+        assert_eq!(d("en-US", "10.30"), Some(0.4375));
         // Finnish writes both with dots.
         assert_eq!(d("fi-FI", "5.1.2024 18.00.00"), Some(45296.75));
         assert_eq!(d("fi-FI", "12.00.00"), Some(0.5));

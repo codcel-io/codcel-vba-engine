@@ -12,6 +12,7 @@
 //! function returns is in the **caller's** (`value_format`): see
 //! [`crate::vba_string`].
 
+use crate::control::ErrObject;
 use crate::regional::Locales;
 use crate::variant::Sheet;
 use codcel_calculation_engine::value_format::ValueFormat;
@@ -69,11 +70,13 @@ struct Call {
     settings: Settings,
     vba_format: OnceCell<ValueFormat>,
     locales: OnceCell<Rc<Locales>>,
+    /// VBA's `Err`: one for the whole call, whichever procedure uses it.
+    err: RefCell<ErrObject>,
 }
 
 impl Call {
     fn new(settings: Settings) -> Rc<Call> {
-        Rc::new(Call { settings, vba_format: OnceCell::new(), locales: OnceCell::new() })
+        Rc::new(Call { settings, vba_format: OnceCell::new(), locales: OnceCell::new(), err: RefCell::default() })
     }
 }
 
@@ -104,6 +107,11 @@ pub fn current<T>(f: impl FnOnce(&Settings) -> T) -> T {
 pub(crate) fn current_vba_format<T>(f: impl FnOnce(&ValueFormat, bool) -> T) -> T {
     let call = call();
     f(call.vba_format.get_or_init(|| call.settings.vba_format()), call.settings.strict_type_conversion)
+}
+
+/// `f` of the current call's `Err` object.
+pub(crate) fn err<T>(f: impl FnOnce(&mut ErrObject) -> T) -> T {
+    f(&mut call().err.borrow_mut())
 }
 
 /// The current call's regional settings.

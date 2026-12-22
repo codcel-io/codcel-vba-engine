@@ -7,6 +7,30 @@ SPDX-License-Identifier: MIT OR Apache-2.0
 
 ## 0.2.2 (unreleased)
 
+Code converted by this version of Codcel needs this version of the engine.
+
+### Added
+
+- Class modules: objects with fields, methods, properties, default members and
+  `Class_Initialize`, called directly or found at run time (`class`).
+- `VBScript.RegExp`, `MatchCollection`, `Match` and `SubMatches`, following
+  VBScript's own rules, on UTF-16 text, with no new dependency (`regexp`). A
+  search stops after 50 million steps with error 28.
+- `LongLong` and `LongPtr`, with their promotion and overflow.
+- 21 built-in functions: `IsDate`, `DateValue`, `TimeValue`, `MonthName`,
+  `WeekdayName`, `StrReverse`, `StrConv`, `Filter`, `RGB`, `QBColor`,
+  `Partition`, `CLngLng`, `CLngPtr`, `Error` and the byte functions (`LenB`, …).
+- Ranges: `Rows(i)`, `Columns(i)`, `EntireRow`, `EntireColumn`,
+  `CurrentRegion`, `Areas`, `Intersect`, `Union` and `UsedRange`; sheets:
+  `Worksheets.Count`, `Index` and `For Each`.
+- `Err.Source`, and one `Err` for the whole call, as in VBA.
+
+### Fixed
+
+- `For Each` over Nothing is error 424, and an empty Collection's items are
+  error 5, as in VBA.
+- `Asc` and `Chr` use the nearest character Windows-1252 has.
+
 ## 0.2.1 - 2026-12-21
 
 Requires `codcel-calculation-engine` 0.2.1.

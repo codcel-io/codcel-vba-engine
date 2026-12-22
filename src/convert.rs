@@ -24,11 +24,16 @@ pub enum VbaType {
     Byte,
     Integer,
     Long,
+    LongLong,
     Single,
     Double,
     Currency,
     Date,
     String,
+    /// `String * n`, as an array's element type.
+    FixedString(u16),
+    /// Any object type, as an array's element type.
+    Object,
 }
 
 impl VbaType {
@@ -41,6 +46,7 @@ impl VbaType {
             "byte" => Self::Byte,
             "integer" => Self::Integer,
             "long" => Self::Long,
+            "longlong" | "longptr" => Self::LongLong,
             "single" => Self::Single,
             "double" => Self::Double,
             "currency" => Self::Currency,
@@ -58,11 +64,13 @@ impl VbaType {
             Self::Byte => "Byte",
             Self::Integer => "Integer",
             Self::Long => "Long",
+            Self::LongLong => "LongLong",
             Self::Single => "Single",
             Self::Double => "Double",
             Self::Currency => "Currency",
             Self::Date => "Date",
-            Self::String => "String",
+            Self::String | Self::FixedString(_) => "String",
+            Self::Object => "Object",
         }
     }
 
@@ -75,11 +83,13 @@ impl VbaType {
             Self::Byte => BYTE,
             Self::Integer => INTEGER,
             Self::Long => LONG,
+            Self::LongLong => LONG_LONG,
             Self::Single => SINGLE,
             Self::Double => DOUBLE,
             Self::Currency => CURRENCY,
             Self::Date => DATE,
-            Self::String => STRING,
+            Self::String | Self::FixedString(_) => STRING,
+            Self::Object => OBJECT,
         }
     }
 
@@ -91,11 +101,14 @@ impl VbaType {
             Self::Byte => Variant::Byte(0),
             Self::Integer => Variant::Integer(0),
             Self::Long => Variant::Long(0),
+            Self::LongLong => Variant::LongLong(0),
             Self::Single => Variant::Single(0.0),
             Self::Double => Variant::Double(0.0),
             Self::Currency => Variant::Currency(Currency(0)),
             Self::Date => Variant::Date(0.0),
             Self::String => Variant::String(VbaString::new()),
+            Self::FixedString(n) => crate::strings::fixed_initial(usize::from(n)),
+            Self::Object => Variant::Object(crate::variant::Object::Nothing),
         }
     }
 
@@ -103,12 +116,17 @@ impl VbaType {
     /// error 13 when it can't be, error 6 when it doesn't fit. A Variant
     /// takes the value as it is (a Range's value, not the Range).
     pub fn assign(self, value: &Variant) -> VbaResult<Variant> {
-        // A Dictionary's or Collection's default member, `Item`, needs an
-        // argument: `x = d` is error 450.
-        if let Variant::Object(crate::variant::Object::Dictionary(_) | crate::variant::Object::Collection(_)) = value {
-            return Err(VbaError::new(450));
+        if self == Self::Object {
+            return match value {
+                Variant::Object(_) => Ok(value.clone()),
+                _ => Err(VbaError::new(crate::error::OBJECT_REQUIRED)),
+            };
         }
+        // `x = d`: an object without a value of its own is an error.
         let value = value.default_value();
+        if matches!(&value, Variant::Object(object) if object.has_no_value()) {
+            return Err(value.not_a_value());
+        }
         if matches!(value, Variant::Error(_) | Variant::Missing) && self != Self::Variant {
             return Err(VbaError::type_mismatch());
         }
@@ -121,11 +139,14 @@ impl VbaType {
             Self::Byte => Variant::Byte(c_byte(&value)?),
             Self::Integer => Variant::Integer(c_int(&value)?),
             Self::Long => Variant::Long(c_lng(&value)?),
+            Self::LongLong => Variant::LongLong(c_lng_lng(&value)?),
             Self::Single => Variant::Single(c_sng(&value)?),
             Self::Double => Variant::Double(c_dbl(&value)?),
             Self::Currency => Variant::Currency(c_cur(&value)?),
             Self::Date => Variant::Date(c_date(&value)?),
             Self::String => Variant::String(c_str(&value)?),
+            Self::FixedString(n) => crate::strings::fixed(&value, usize::from(n))?,
+            Self::Object => value,
         })
     }
 }
@@ -140,12 +161,17 @@ pub(crate) fn number(value: &Variant, allow_error: bool) -> VbaResult<f64> {
         Variant::Byte(n) => Ok(f64::from(*n)),
         Variant::Integer(n) => Ok(f64::from(*n)),
         Variant::Long(n) => Ok(f64::from(*n)),
+        Variant::LongLong(n) => Ok(*n as f64),
         Variant::Single(n) => Ok(f64::from(*n)),
         Variant::Double(n) | Variant::Date(n) => Ok(*n),
         Variant::Currency(c) => Ok(c.to_f64()),
         Variant::String(s) => text_number(s).ok_or_else(VbaError::type_mismatch),
         Variant::Error(code) if allow_error => Ok(f64::from(*code)),
         Variant::Object(crate::variant::Object::Range(_)) => number(&value.default_value(), allow_error),
+        Variant::Object(object) if object.has_no_value() => match value.default_value() {
+            Variant::Object(_) => Err(value.not_a_value()),
+            value => number(&value, allow_error),
+        },
         Variant::Error(_) | Variant::Missing | Variant::Array(_) | Variant::Object(_) | Variant::Record(_) => {
             Err(VbaError::type_mismatch())
         }
@@ -176,6 +202,34 @@ pub fn c_lng(value: &Variant) -> VbaResult<i32> {
     Ok(whole(c_dbl(value)?, f64::from(i32::MIN), f64::from(i32::MAX))? as i32)
 }
 
+/// `CLngLng(x)` (and `CLngPtr`): rounded half to even, exact for a whole
+/// number of any subtype and for whole numbers in text.
+pub fn c_lng_lng(value: &Variant) -> VbaResult<i64> {
+    match &value.default_value() {
+        Variant::LongLong(n) => Ok(*n),
+        Variant::Currency(c) => {
+            let (whole, rest) = (c.0.div_euclid(Currency::SCALE), c.0.rem_euclid(Currency::SCALE));
+            let up = rest * 2 > Currency::SCALE || (rest * 2 == Currency::SCALE && whole % 2 != 0);
+            Ok(whole + i64::from(up))
+        }
+        Variant::String(s) => match s.to_string_lossy().trim().parse::<i64>() {
+            Ok(n) => Ok(n),
+            Err(_) => long_long(c_dbl(value)?),
+        },
+        other => long_long(c_dbl(other)?),
+    }
+}
+
+/// A Double as a LongLong, rounded half to even; error 6 outside its range.
+fn long_long(x: f64) -> VbaResult<i64> {
+    let rounded = x.round_ties_even();
+    if (-9_223_372_036_854_775_808.0..9_223_372_036_854_775_808.0).contains(&rounded) {
+        Ok(rounded as i64)
+    } else {
+        Err(VbaError::overflow())
+    }
+}
+
 /// `CInt(x)`: rounded half to even.
 pub fn c_int(value: &Variant) -> VbaResult<i16> {
     Ok(whole(c_dbl(value)?, f64::from(i16::MIN), f64::from(i16::MAX))? as i16)
@@ -200,6 +254,7 @@ pub fn c_cur(value: &Variant) -> VbaResult<Currency> {
     let value = &value.default_value();
     match value {
         Variant::Currency(c) => Ok(*c),
+        Variant::LongLong(n) => n.checked_mul(Currency::SCALE).map(Currency).ok_or_else(VbaError::overflow),
         other => Currency::from_f64(c_dbl(other)?),
     }
 }
@@ -257,6 +312,7 @@ pub fn c_str(value: &Variant) -> VbaResult<VbaString> {
         Variant::Byte(n) => n.to_string(),
         Variant::Integer(n) => n.to_string(),
         Variant::Long(n) => n.to_string(),
+        Variant::LongLong(n) => n.to_string(),
         Variant::Single(n) => return Ok(decimal(text::single_to_text(*n))),
         Variant::Double(n) => return Ok(decimal(text::double_to_text(*n))),
         Variant::Currency(c) => return Ok(decimal(text::double_to_text(c.to_f64()))),
@@ -265,6 +321,12 @@ pub fn c_str(value: &Variant) -> VbaResult<VbaString> {
         Variant::Error(code) => format!("Error {code}"),
         Variant::Missing => "Error 448".to_string(),
         Variant::Object(crate::variant::Object::Range(_)) => return c_str(&value.default_value()),
+        Variant::Object(object) if object.has_no_value() => {
+            return match value.default_value() {
+                Variant::Object(_) => Err(value.not_a_value()),
+                value => c_str(&value),
+            }
+        }
         Variant::Array(_) | Variant::Object(_) | Variant::Record(_) => return Err(VbaError::type_mismatch()),
     }))
 }
@@ -287,6 +349,8 @@ pub fn val(value: &Variant) -> VbaResult<f64> {
 pub fn str(value: &Variant) -> VbaResult<VbaString> {
     match value {
         Variant::Boolean(_) | Variant::Date(_) => c_str(value),
+        Variant::LongLong(n) if *n >= 0 => Ok(VbaString::from(format!(" {n}"))),
+        Variant::LongLong(n) => Ok(VbaString::from(n.to_string())),
         other => Ok(VbaString::from(text::str_number(number(other, false)?))),
     }
 }
@@ -300,6 +364,7 @@ pub fn is_numeric(value: &Variant) -> bool {
         | Variant::Byte(_)
         | Variant::Integer(_)
         | Variant::Long(_)
+        | Variant::LongLong(_)
         | Variant::Single(_)
         | Variant::Double(_)
         | Variant::Currency(_) => true,

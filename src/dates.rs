@@ -121,6 +121,65 @@ pub fn weekday(value: &Variant, first_day: Option<&Variant>) -> VbaResult<Varian
     })
 }
 
+/// A Date, or the date in a text; error 13 for a number, 94 for Null.
+fn date_only(value: &Variant) -> VbaResult<f64> {
+    match value.default_value() {
+        Variant::Date(d) => Ok(d),
+        Variant::Null => Err(VbaError::invalid_use_of_null()),
+        other => {
+            let text = c_str(&other)?.to_string_lossy();
+            crate::text::parse_date_only(&text, &crate::regional::Locales::current().vba).ok_or_else(VbaError::type_mismatch)
+        }
+    }
+}
+
+/// `DateValue(d)`: the date, without its time.
+pub fn date_value(value: &Variant) -> VbaResult<Variant> {
+    Ok(Variant::Date(date_only(value)?.trunc()))
+}
+
+/// `TimeValue(d)`: the time, without its date.
+pub fn time_value(value: &Variant) -> VbaResult<Variant> {
+    Ok(Variant::Date(date_only(value)?.fract().abs()))
+}
+
+/// Whether a function's `abbreviate` argument asks for the short name.
+fn abbreviated(value: Option<&Variant>) -> VbaResult<bool> {
+    given(value).map_or(Ok(false), crate::convert::c_bool)
+}
+
+/// `MonthName(month[, abbreviate])`, in the locale's language; error 5
+/// outside 1 to 12.
+pub fn month_name(month: &Variant, abbreviate: Option<&Variant>) -> VbaResult<Variant> {
+    let month = c_lng(month)?;
+    let short = abbreviated(abbreviate)?;
+    let index = usize::try_from(month - 1).ok().filter(|m| *m < 12).ok_or_else(VbaError::invalid_call)?;
+    Ok(Variant::String(crate::regional::Locales::current().text(|regional| {
+        regional.month_names.get(index).map_or(String::new(), |name| crate::format::name(name, short))
+    })))
+}
+
+/// `WeekdayName(weekday[, abbreviate[, firstDayOfWeek]])`: the name of the
+/// day that is `weekday`th in the week. Unlike in `Weekday`, a first day left
+/// out is the locale's: Monday in the UK, Sunday in the US.
+pub fn weekday_name(weekday: &Variant, abbreviate: Option<&Variant>, first_day: Option<&Variant>) -> VbaResult<Variant> {
+    let weekday = c_lng(weekday)?;
+    let short = abbreviated(abbreviate)?;
+    let locales = crate::regional::Locales::current();
+    let first = match given(first_day).map(c_lng).transpose()? {
+        None | Some(0) => locales.vba.first_day,
+        Some(f @ 1..=7) => f as u32,
+        Some(_) => return Err(VbaError::invalid_call()),
+    };
+    if !(1..=7).contains(&weekday) {
+        return Err(VbaError::invalid_call());
+    }
+    let index = (weekday as usize + first as usize - 2) % 7;
+    Ok(Variant::String(locales.text(|regional| {
+        regional.day_names.get(index).map_or(String::new(), |name| crate::format::name(name, short))
+    })))
+}
+
 /// An interval of `DateAdd`, `DateDiff` and `DatePart`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Interval {
@@ -467,6 +526,10 @@ pub fn date_literal(text: &str) -> VbaResult<Variant> {
 
 /// The current wall-clock time, in the timezone of the current settings'
 /// `ValueFormat` (see [`crate::settings`]), as VBA's local time.
+pub(crate) fn today() -> NaiveDate {
+    wall_clock().date()
+}
+
 fn wall_clock() -> chrono::NaiveDateTime {
     crate::settings::current(|s| codcel_calculation_engine::clock::now(&s.value_format)).naive_utc()
 }

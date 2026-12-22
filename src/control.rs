@@ -45,6 +45,53 @@ pub fn raise_with(number: &Variant, description: &Variant) -> VbaError {
     }
 }
 
+/// `Err.Raise number, source, description`: [`raise_with`] with the source
+/// given (left out, it is the project's name).
+pub fn raise_from(number: &Variant, source: &Variant, description: &Variant) -> VbaError {
+    let mut error = raise_with(number, description);
+    if !matches!(source, Variant::Null | Variant::Empty | Variant::Missing) {
+        match c_str(source) {
+            Ok(text) => error.source = Some(text.to_string()),
+            Err(e) => return e,
+        }
+    }
+    error
+}
+
+/// The `Error number` statement: the error to return, error 5 for a number
+/// outside 1 to 65535.
+pub fn error_statement(number: &Variant) -> VbaError {
+    match c_lng(number) {
+        Ok(n) if (1..=65535).contains(&n) => VbaError::new(n),
+        Ok(_) => VbaError::invalid_call(),
+        Err(e) => e,
+    }
+}
+
+/// `Error(number)`: VBA's text for an error number; without one, the text
+/// of the error in `Err` ("" when there is none).
+pub fn error_text(number: Option<&Variant>) -> VbaResult<Variant> {
+    let Some(number) = number.filter(|n| !matches!(n, Variant::Missing)) else {
+        return Ok(err_description());
+    };
+    let n = c_lng(number)?;
+    if n > 65535 {
+        return Err(VbaError::overflow());
+    }
+    Ok(Variant::from(if n == 0 { "" } else { crate::error::description(n) }))
+}
+
+/// `On n GoTo a, b, …`: which label to jump to, from 1; 0 to go on with the
+/// next statement (`n` is 0, or past the last label). Below 0 or above 255
+/// is error 5.
+pub fn on_index(value: &Variant, labels: usize) -> VbaResult<usize> {
+    let n = c_lng(&value.default_value())?;
+    if !(0..=255).contains(&n) {
+        return Err(VbaError::invalid_call());
+    }
+    Ok(if n as usize <= labels { n as usize } else { 0 })
+}
+
 /// A call of a `Declare`'d function (a Windows API or other DLL function),
 /// which converted code can't make: error 453, VBA's "Specified DLL function
 /// not found", raised where the call is reached, so the procedure's `On
@@ -124,6 +171,16 @@ pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
             | (Variant::Object(Object::Dictionary(_)), ObjectType::Dictionary | ObjectType::Object)
             | (Variant::Object(Object::Collection(_)), ObjectType::Collection | ObjectType::Object)
             | (Variant::Object(Object::Worksheet(_)), ObjectType::Worksheet | ObjectType::Object)
+            | (
+                Variant::Object(
+                    Object::Instance(_)
+                        | Object::RegExp(_)
+                        | Object::Matches(_)
+                        | Object::Match(_)
+                        | Object::SubMatches(_)
+                ),
+                ObjectType::Object
+            )
     );
     Variant::Boolean(is)
 }
@@ -139,6 +196,7 @@ pub fn index(value: &Variant, indexes: &[Variant]) -> VbaResult<Variant> {
             _ => Err(VbaError::new(450)),
         },
         Variant::Object(Object::Nothing) => Err(VbaError::new(crate::error::OBJECT_NOT_SET)),
+        Variant::Object(Object::Instance(instance)) => instance.default_member(indexes.to_vec()),
         Variant::Object(_) => crate::objects::call(value, "item", indexes.to_vec(), Vec::new()),
         _ => arrays::get(value, indexes),
     }
@@ -148,17 +206,25 @@ pub fn index(value: &Variant, indexes: &[Variant]) -> VbaResult<Variant> {
 /// a Dictionary's item. A Collection's items can't be assigned (error 438).
 pub fn let_index(target: &mut Variant, indexes: &[Variant], value: &Variant, set: bool) -> VbaResult<()> {
     match target {
+        Variant::Object(Object::Instance(instance)) => instance.assign_default(indexes.to_vec(), value, set),
         Variant::Object(_) => crate::objects::let_member(target, "item", indexes.to_vec(), value, set),
+        _ if set => arrays::set_object(target, indexes, value),
         _ => arrays::set(target, indexes, value),
     }
 }
 
-/// VBA's `Err` object, one per converted procedure with an error handler:
-/// set when the handler catches an error, cleared by `Resume` and `Err.Clear`.
+/// VBA's `Err` object: set when a handler catches an error, cleared by
+/// `Resume`, `On Error`, `Err.Clear` and by leaving a procedure from its
+/// handler. There is one for the whole call of a worksheet function
+/// ([`err_set`] and the functions after it), so a helper called from a
+/// handler sees the error being handled.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct ErrObject {
     number: i32,
     description: String,
+    source: Option<String>,
+    /// `Erl`: the last line number passed before the error.
+    line: i32,
 }
 
 impl ErrObject {
@@ -166,6 +232,8 @@ impl ErrObject {
     pub fn set(&mut self, error: &VbaError) {
         self.number = error.number;
         self.description = error.description.clone();
+        self.source = Some(error.source.clone().unwrap_or_default()).filter(|s| !s.is_empty());
+        self.line = 0;
     }
 
     /// `Err.Clear`.
@@ -182,6 +250,70 @@ impl ErrObject {
     pub fn description(&self) -> Variant {
         Variant::from(self.description.as_str())
     }
+
+    /// `Err.Source`: `project`, the VBA project's name, for an error raised
+    /// without one; "" when there is no error.
+    pub fn source(&self, project: &str) -> Variant {
+        match &self.source {
+            Some(source) => Variant::from(source.as_str()),
+            None if self.number == 0 => Variant::from(""),
+            None => Variant::from(project),
+        }
+    }
+}
+
+/// An `On Error` handler caught `error`; `line` is the last line number the
+/// procedure passed (0 for none), for `Erl`.
+pub fn err_set(error: &VbaError, line: i32) {
+    crate::settings::err(|e| {
+        e.set(error);
+        e.line = line;
+    });
+}
+
+/// `Err.Clear`, and what clears it by itself (`Resume`, `On Error …`).
+pub fn err_clear() {
+    crate::settings::err(ErrObject::clear);
+}
+
+/// `Err.Number` (and `Err` on its own).
+pub fn err_number() -> Variant {
+    crate::settings::err(|e| e.number())
+}
+
+/// `Err.Description`.
+pub fn err_description() -> Variant {
+    crate::settings::err(|e| e.description())
+}
+
+/// `Err.Source`; `project` is the VBA project's name.
+pub fn err_source(project: &str) -> Variant {
+    crate::settings::err(|e| e.source(project))
+}
+
+/// `Erl`, a Long.
+pub fn erl() -> Variant {
+    crate::settings::err(|e| Variant::Long(e.line))
+}
+
+/// `Err.Number = n`, `Err.Description = text`, `Err.Source = text`.
+pub fn err_assign(member: &str, value: &Variant) -> VbaResult<()> {
+    match member {
+        "number" => {
+            let n = c_lng(value)?;
+            crate::settings::err(|e| e.number = n);
+        }
+        "description" => {
+            let text = c_str(value)?.to_string();
+            crate::settings::err(|e| e.description = text);
+        }
+        "source" => {
+            let text = c_str(value)?.to_string();
+            crate::settings::err(|e| e.source = Some(text));
+        }
+        _ => return Err(VbaError::new(438)),
+    }
+    Ok(())
 }
 
 /// Run-time error 20, `Resume` outside an error handler.
@@ -207,6 +339,11 @@ impl Shared {
         let mut guard = self.value.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let value = guard.get_or_insert_with(self.initial);
         f(value)
+    }
+
+    /// The value, leaving none; None when it was never used.
+    pub(crate) fn take(&mut self) -> Option<Variant> {
+        self.value.get_mut().unwrap_or_else(std::sync::PoisonError::into_inner).take()
     }
 
     /// The value (a copy).
@@ -264,17 +401,26 @@ pub fn return_without_gosub() -> VbaError {
 /// The items a `For Each` loop has still to visit, for code that runs the
 /// loop a step at a time (a procedure with an error handler).
 #[derive(Debug, Clone, Default)]
-pub struct Each(std::collections::VecDeque<Variant>);
+pub struct Each(Option<std::collections::VecDeque<Variant>>);
 
 impl Each {
     pub fn new(items: Vec<Variant>) -> Each {
-        Each(items.into())
+        Each(Some(items.into()))
+    }
+
+    /// `Next`: error 92 when `For Each` itself failed and `On Error Resume
+    /// Next` ran the body all the same.
+    pub fn again(&self) -> VbaResult<()> {
+        match self.0 {
+            Some(_) => Ok(()),
+            None => Err(VbaError::new(crate::error::LOOP_NOT_INITIALIZED)),
+        }
     }
 
     /// The next item; None when the loop is done.
     #[allow(clippy::should_implement_trait)]
     pub fn next(&mut self) -> Option<Variant> {
-        self.0.pop_front()
+        self.0.as_mut()?.pop_front()
     }
 }
 
@@ -289,14 +435,16 @@ pub struct ForLoop {
     descending: bool,
 }
 
-/// A loop not started yet, for code that declares it before it runs.
+/// A loop not started yet, for code that declares it before it runs. When
+/// `For` itself fails, `On Error Resume Next` runs the body once with it:
+/// `Next` adds 1 to the counter and finds it past the end, 0.
 impl Default for ForLoop {
     fn default() -> Self {
         ForLoop {
             counter_type: VbaType::Variant,
             start: Variant::Empty,
-            end: Variant::Empty,
-            step: Variant::Empty,
+            end: Variant::Integer(0),
+            step: Variant::Integer(1),
             descending: false,
         }
     }

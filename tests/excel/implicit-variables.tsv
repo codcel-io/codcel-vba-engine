@@ -1,0 +1,41 @@
+# Excel's saved results for the implicit-variables VBA test workbook. Generated; don't edit.
+sheet	implicit-variables	9	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	im_out
+cell	B2	s	ImOutput
+cell	C2	s	x-y
+cell	D2	s	y/x
+cell	A3	s	im_call
+cell	B3	s	ImOutputCall
+cell	C3	s	x-y
+cell	D3	s	y/x
+cell	A4	s	im_named
+cell	B4	s	ImOutputNamed
+cell	C4	s	x-y
+cell	D4	s	y/x
+cell	A5	s	im_array
+cell	B5	s	ImArray
+cell	C5	s	2ab
+cell	A6	s	im_expr
+cell	B6	s	ImExpression
+cell	C6	n	11.0
+cell	A7	s	im_cond
+cell	B7	s	ImCondition
+cell	C7	s	k is 1
+cell	A8	s	im_suffix
+cell	B8	s	ImSuffix
+cell	C8	n	1.5
+cell	D8	s	n=1.5Double
+cell	A9	s	im_never
+cell	B9	s	ImNeverSet
+cell	C9	s	Empty1
+case	im_out	D2	ImOutput(C2)	s	y/x
+case	im_call	D3	ImOutputCall(C3)	s	y/x
+case	im_named	D4	ImOutputNamed(C4)	s	y/x
+case	im_array	C5	ImArray()	s	2ab
+case	im_expr	C6	ImExpression()	n	11.0
+case	im_cond	C7	ImCondition()	s	k is 1
+case	im_suffix	D8	ImSuffix(C8)	s	n=1.5Double
+case	im_never	C9	ImNeverSet()	s	Empty1

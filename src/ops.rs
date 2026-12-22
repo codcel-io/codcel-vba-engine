@@ -33,6 +33,7 @@ enum Kind {
     Byte,
     Integer,
     Long,
+    LongLong,
     Single,
     Double,
     Currency,
@@ -54,13 +55,36 @@ fn operand(value: &Variant) -> VbaResult<Operand> {
         Variant::Byte(n) => Operand::Number(Kind::Byte, f64::from(*n), None),
         Variant::Integer(n) => Operand::Number(Kind::Integer, f64::from(*n), None),
         Variant::Long(n) => Operand::Number(Kind::Long, f64::from(*n), None),
+        Variant::LongLong(n) => Operand::Number(Kind::LongLong, *n as f64, None),
         Variant::Single(n) => Operand::Number(Kind::Single, f64::from(*n), None),
         Variant::Double(n) => Operand::Number(Kind::Double, *n, None),
         Variant::Currency(c) => Operand::Number(Kind::Currency, c.to_f64(), Some(*c)),
         Variant::Date(d) => Operand::Number(Kind::Date, *d, None),
         Variant::String(_) => Operand::Number(Kind::Double, number(&value, false)?, None),
-        _ => return Err(VbaError::type_mismatch()),
+        _ => return Err(value.not_a_value()),
     })
+}
+
+/// The exact value of an operand of a LongLong operation: a whole number.
+fn whole(value: &Variant) -> i64 {
+    match value.default_value() {
+        Variant::Boolean(b) => -i64::from(b),
+        Variant::Byte(n) => i64::from(n),
+        Variant::Integer(n) => i64::from(n),
+        Variant::Long(n) => i64::from(n),
+        Variant::LongLong(n) => n,
+        _ => 0,
+    }
+}
+
+/// The result of a LongLong operation, `exact` when it fits: else a Double
+/// (`x`) when it may widen, error 6 when not.
+fn long_long(exact: Option<i64>, x: f64, promote: Promote) -> VbaResult<Variant> {
+    match (exact, promote) {
+        (Some(n), _) => Ok(Variant::LongLong(n)),
+        (None, Promote::Yes) => Ok(Variant::Double(x)),
+        (None, Promote::No) => Err(VbaError::overflow()),
+    }
 }
 
 /// Fits `x` into `kind`, widening or raising error 6 when it doesn't fit.
@@ -76,6 +100,9 @@ fn fit(kind: Kind, x: f64, promote: Promote) -> VbaResult<Variant> {
         Kind::Integer => overflow(Kind::Long),
         Kind::Long if (f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(&x) => Ok(Variant::Long(x as i32)),
         Kind::Long => overflow(Kind::Double),
+        // Made exactly by the callers (`long_long`); here only for completeness.
+        Kind::LongLong if (-9_223_372_036_854_775_808.0..9_223_372_036_854_775_808.0).contains(&x) => Ok(Variant::LongLong(x as i64)),
+        Kind::LongLong => overflow(Kind::Double),
         Kind::Single if x.is_finite() && x.abs() <= f64::from(f32::MAX) => Ok(Variant::Single(x as f32)),
         Kind::Single => overflow(Kind::Double),
         Kind::Double if x.is_finite() => Ok(Variant::Double(x)),
@@ -103,7 +130,7 @@ fn result_kind(a: Kind, b: Kind, op: Op) -> Kind {
     }
     let (low, high) = if a <= b { (a, b) } else { (b, a) };
     match high {
-        Kind::Single if low == Kind::Long => Kind::Double,
+        Kind::Single if matches!(low, Kind::Long | Kind::LongLong) => Kind::Double,
         _ => high,
     }
 }
@@ -120,6 +147,14 @@ fn arithmetic(a: &Variant, b: &Variant, op: Op, promote: Promote) -> VbaResult<V
         return Ok(Variant::Null);
     };
     let kind = result_kind(ka, kb, op);
+    if kind == Kind::LongLong {
+        let (p, q) = (whole(a), whole(b));
+        return match op {
+            Op::Add => long_long(p.checked_add(q), x + y, promote),
+            Op::Sub => long_long(p.checked_sub(q), x - y, promote),
+            Op::Mul => long_long(p.checked_mul(q), x * y, promote),
+        };
+    }
     if kind == Kind::Currency {
         let (p, q) = (currency_of(x, ca)?.0, currency_of(y, cb)?.0);
         let scaled = match op {
@@ -188,7 +223,8 @@ pub fn div(a: &Variant, b: &Variant) -> VbaResult<Variant> {
 /// An operand of `\`, `Mod` and the logical operators: Byte and Integer keep
 /// their type (a Boolean or Empty is an Integer), anything else is rounded
 /// half to even to a Long (error 6 outside the Long range).
-fn integral(value: &Variant) -> VbaResult<Option<(Kind, i64)>> {
+/// Next to a LongLong (`wide`) it is rounded to a LongLong instead.
+fn integral(value: &Variant, wide: bool) -> VbaResult<Option<(Kind, i64)>> {
     let value = value.default_value();
     Ok(Some(match &value {
         Variant::Null => return Ok(None),
@@ -197,8 +233,13 @@ fn integral(value: &Variant) -> VbaResult<Option<(Kind, i64)>> {
         Variant::Byte(n) => (Kind::Byte, i64::from(*n)),
         Variant::Integer(n) => (Kind::Integer, i64::from(*n)),
         Variant::Long(n) => (Kind::Long, i64::from(*n)),
+        Variant::LongLong(n) => (Kind::LongLong, *n),
         Variant::Error(_) | Variant::Missing | Variant::Array(_) | Variant::Object(_) => {
-            return Err(VbaError::type_mismatch())
+            return Err(value.not_a_value())
+        }
+        other if wide => {
+            number(other, false)?;
+            (Kind::LongLong, crate::convert::c_lng_lng(other)?)
         }
         other => {
             let rounded = number(other, false)?.round_ties_even();
@@ -210,24 +251,37 @@ fn integral(value: &Variant) -> VbaResult<Option<(Kind, i64)>> {
     }))
 }
 
+/// Whether either operand is a LongLong.
+fn wide(a: &Variant, b: &Variant) -> bool {
+    matches!(a.default_value(), Variant::LongLong(_)) || matches!(b.default_value(), Variant::LongLong(_))
+}
+
 /// `a \ b`: both rounded to whole numbers first, then divided, truncating.
 /// Error 11 dividing by zero.
 pub fn int_div(a: &Variant, b: &Variant, promote: Promote) -> VbaResult<Variant> {
-    let (Some((ka, x)), Some((kb, y))) = (integral(a)?, integral(b)?) else { return Ok(Variant::Null) };
+    let wide = wide(a, b);
+    let (Some((ka, x)), Some((kb, y))) = (integral(a, wide)?, integral(b, wide)?) else { return Ok(Variant::Null) };
     if y == 0 {
         return Err(VbaError::division_by_zero());
     }
-    fit(ka.max(kb), (x / y) as f64, promote)
+    match ka.max(kb) {
+        Kind::LongLong => long_long(x.checked_div(y), x as f64 / y as f64, promote),
+        kind => fit(kind, (x / y) as f64, promote),
+    }
 }
 
 /// `a Mod b`: both rounded to whole numbers first; the result has the sign of
 /// `a`. Error 11 for `Mod 0`.
 pub fn modulo(a: &Variant, b: &Variant, promote: Promote) -> VbaResult<Variant> {
-    let (Some((ka, x)), Some((kb, y))) = (integral(a)?, integral(b)?) else { return Ok(Variant::Null) };
+    let wide = wide(a, b);
+    let (Some((ka, x)), Some((kb, y))) = (integral(a, wide)?, integral(b, wide)?) else { return Ok(Variant::Null) };
     if y == 0 {
         return Err(VbaError::division_by_zero());
     }
-    fit(ka.max(kb), (x % y) as f64, promote)
+    match ka.max(kb) {
+        Kind::LongLong => Ok(Variant::LongLong(x.checked_rem(y).unwrap_or(0))),
+        kind => fit(kind, (x % y) as f64, promote),
+    }
 }
 
 /// `a ^ b`, always a Double. Error 5 for a negative base with a fractional
@@ -247,6 +301,7 @@ pub fn neg(a: &Variant, promote: Promote) -> VbaResult<Variant> {
     let value = a.default_value();
     match &value {
         Variant::Currency(c) => c.0.checked_neg().map(|n| Variant::Currency(Currency(n))).ok_or_else(VbaError::overflow),
+        Variant::LongLong(n) => long_long(n.checked_neg(), -(*n as f64), promote),
         _ => match operand(&value)? {
             Operand::Null => Ok(Variant::Null),
             Operand::Number(Kind::Byte, x, _) => fit(Kind::Integer, -x, promote),
@@ -272,10 +327,10 @@ enum Logic {
     Bits(Kind, i64),
 }
 
-fn logic(value: &Variant) -> VbaResult<Logic> {
+fn logic(value: &Variant, wide: bool) -> VbaResult<Logic> {
     Ok(match value.default_value() {
         Variant::Boolean(b) => Logic::Bool(b),
-        other => match integral(&other)? {
+        other => match integral(&other, wide)? {
             None => Logic::Null,
             Some((kind, n)) => Logic::Bits(kind, n),
         },
@@ -290,11 +345,12 @@ fn bits(l: &Logic) -> Option<(Kind, i64)> {
     }
 }
 
-/// The bit pattern `n` as a value of `kind` (Byte, Integer or Long).
+/// The bit pattern `n` as a value of `kind` (Byte, Integer, Long or LongLong).
 fn of_kind(kind: Kind, n: i64) -> Variant {
     match kind {
         Kind::Byte => Variant::Byte(n as u8),
         Kind::Integer => Variant::Integer(n as i16),
+        Kind::LongLong => Variant::LongLong(n),
         _ => Variant::Long(n as i32),
     }
 }
@@ -322,8 +378,9 @@ fn is_false(l: &Logic) -> bool {
     matches!(l, Logic::Bool(false) | Logic::Bits(_, 0))
 }
 
+/// Any number but 0 decides `n Or Null` (Excel: `7 Or Null` is 7).
 fn is_true(l: &Logic) -> bool {
-    matches!(l, Logic::Bool(true)) || matches!(l, Logic::Bits(kind, n) if of_kind(*kind, -1) == of_kind(*kind, *n))
+    matches!(l, Logic::Bool(true)) || matches!(l, Logic::Bits(_, n) if *n != 0)
 }
 
 fn as_variant(l: &Logic) -> Variant {
@@ -335,7 +392,8 @@ fn as_variant(l: &Logic) -> Variant {
 }
 
 fn logical(a: &Variant, b: &Variant, op: LogicOp) -> VbaResult<Variant> {
-    let (x, y) = (logic(a)?, logic(b)?);
+    let wide = wide(a, b);
+    let (x, y) = (logic(a, wide)?, logic(b, wide)?);
     // Null is "unknown": the result is known only when the other side decides it.
     match (&x, &y) {
         (Logic::Null, Logic::Null) => return Ok(Variant::Null),
@@ -345,10 +403,11 @@ fn logical(a: &Variant, b: &Variant, op: LogicOp) -> VbaResult<Variant> {
                 LogicOp::And if is_false(other) => as_variant(other),
                 LogicOp::Or if is_true(other) => as_variant(other),
                 LogicOp::Imp if null_first && is_true(other) => as_variant(other),
-                LogicOp::Imp if !null_first && is_false(other) => match other {
-                    Logic::Bool(_) => Variant::Boolean(true),
-                    Logic::Bits(kind, _) => of_kind(*kind, -1),
-                    Logic::Null => Variant::Null,
+                // `n Imp Null` is `(Not n) Or Null`.
+                LogicOp::Imp if !null_first => match other {
+                    Logic::Bool(false) => Variant::Boolean(true),
+                    Logic::Bits(kind, n) if *n != -1 => of_kind(*kind, !n),
+                    _ => Variant::Null,
                 },
                 _ => Variant::Null,
             });
@@ -390,7 +449,7 @@ pub fn imp(a: &Variant, b: &Variant) -> VbaResult<Variant> {
 
 /// `Not a`: a Boolean negated, a number's bits inverted.
 pub fn not(a: &Variant) -> VbaResult<Variant> {
-    Ok(match logic(a)? {
+    Ok(match logic(a, false)? {
         Logic::Null => Variant::Null,
         Logic::Bool(b) => Variant::Boolean(!b),
         Logic::Bits(kind, n) => of_kind(kind, !n),

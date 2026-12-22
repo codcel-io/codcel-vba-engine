@@ -1,0 +1,1174 @@
+# Excel's saved results for the range-parts VBA test workbook. Generated; don't edit.
+sheet	range-parts	192	23
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	rp_row_1
+cell	B2	s	RpRow
+cell	C2	s	range T2:W5
+cell	D2	n	1.0
+cell	E2	s	T2:W2#1 10
+cell	T2	n	1.0
+cell	U2	n	2.0
+cell	V2	n	3.0
+cell	W2	n	4.0
+cell	A3	s	rp_row_2
+cell	B3	s	RpRow
+cell	C3	s	range T2:W5
+cell	D3	n	4.0
+cell	E3	s	T5:W5#1 58
+cell	T3	n	5.0
+cell	U3	n	6.0
+cell	V3	n	7.0
+cell	W3	n	8.0
+cell	A4	s	rp_row_3
+cell	B4	s	RpRow
+cell	C4	s	range T2:W5
+cell	D4	n	5.0
+cell	E4	s	T6:W6#1 0
+cell	T4	n	9.0
+cell	U4	n	10.0
+cell	V4	n	11.0
+cell	W4	n	12.0
+cell	A5	s	rp_row_4
+cell	B5	s	RpRow
+cell	C5	s	range T2:W5
+cell	D5	n	0.0
+cell	E5	s	T1:W1#1 0
+cell	T5	n	13.0
+cell	U5	n	14.0
+cell	V5	n	15.0
+cell	W5	n	16.0
+cell	A6	s	rp_row_5
+cell	B6	s	RpRow
+cell	C6	s	range T2:W5
+cell	D6	n	-1.0
+cell	E6	s	err 1004
+cell	A7	s	rp_row_6
+cell	B7	s	RpRow
+cell	C7	s	range T2:W5
+cell	D7	s	2:3
+cell	E7	s	err 13
+cell	A8	s	rp_row_7
+cell	B8	s	RpRow
+cell	C8	s	range T2:W5
+cell	D8	s	2
+cell	E8	s	T3:W3#1 26
+cell	A9	s	rp_row_8
+cell	B9	s	RpRow
+cell	C9	s	range T2:W5
+cell	D9	s	3:2
+cell	E9	s	err 13
+cell	A10	s	rp_row_9
+cell	B10	s	RpRow
+cell	C10	s	range T2:W5
+cell	D10	s	A
+cell	E10	s	err 13
+cell	A11	s	rp_row_10
+cell	B11	s	RpRow
+cell	C11	s	range T2:W5
+cell	D11	n	1.5
+cell	E11	s	T3:W3#1 26
+cell	A12	s	rp_row_11
+cell	B12	s	RpRow
+cell	C12	s	range T2:W5
+cell	D12	s	$2:$3
+cell	E12	s	err 13
+cell	A13	s	rp_row_12
+cell	B13	s	RpRow
+cell	C13	s	range T2:W5
+cell	D13	s	
+cell	E13	s	err 13
+cell	A14	s	rp_column_13
+cell	B14	s	RpColumn
+cell	C14	s	range T2:W5
+cell	D14	n	1.0
+cell	E14	s	T2:T5#1 28
+cell	A15	s	rp_column_14
+cell	B15	s	RpColumn
+cell	C15	s	range T2:W5
+cell	D15	n	4.0
+cell	E15	s	W2:W5#1 40
+cell	A16	s	rp_column_15
+cell	B16	s	RpColumn
+cell	C16	s	range T2:W5
+cell	D16	n	5.0
+cell	E16	s	X2:X5#1 0
+cell	A17	s	rp_column_16
+cell	B17	s	RpColumn
+cell	C17	s	range T2:W5
+cell	D17	n	0.0
+cell	E17	s	S2:S5#1 0
+cell	A18	s	rp_column_17
+cell	B18	s	RpColumn
+cell	C18	s	range T2:W5
+cell	D18	s	B
+cell	E18	s	err 13
+cell	A19	s	rp_column_18
+cell	B19	s	RpColumn
+cell	C19	s	range T2:W5
+cell	D19	s	B:C
+cell	E19	s	err 13
+cell	A20	s	rp_column_19
+cell	B20	s	RpColumn
+cell	C20	s	range T2:W5
+cell	D20	s	b:c
+cell	E20	s	err 13
+cell	A21	s	rp_column_20
+cell	B21	s	RpColumn
+cell	C21	s	range T2:W5
+cell	D21	s	$B:$C
+cell	E21	s	err 13
+cell	A22	s	rp_column_21
+cell	B22	s	RpColumn
+cell	C22	s	range T2:W5
+cell	D22	s	2
+cell	E22	s	U2:U5#1 32
+cell	A23	s	rp_column_22
+cell	B23	s	RpColumn
+cell	C23	s	range T2:W5
+cell	D23	s	2:3
+cell	E23	s	err 13
+cell	A24	s	rp_column_23
+cell	B24	s	RpColumn
+cell	C24	s	range T2:W5
+cell	D24	s	ZZZZ
+cell	E24	s	err 13
+cell	A25	s	rp_column_24
+cell	B25	s	RpColumn
+cell	C25	s	range T2:W5
+cell	D25	s	AB
+cell	E25	s	err 13
+cell	A26	s	rp_eachrow_25
+cell	B26	s	RpEachRow
+cell	C26	s	range T2:W5
+cell	D26	s	T2:W2#1=10 T3:W3#1=26 T4:W4#1=42 T5:W5#1=58 
+cell	A27	s	rp_eachcolumn_26
+cell	B27	s	RpEachColumn
+cell	C27	s	range T2:W5
+cell	D27	s	T2:T5#1=13 U2:U5#1=14 V2:V5#1=15 W2:W5#1=16 
+cell	A28	s	rp_eachcellofrow_27
+cell	B28	s	RpEachCellOfRow
+cell	C28	s	range T2:W5
+cell	D28	s	1,2,3,4,;5,6,7,8,;9,10,11,12,;13,14,15,16,;
+cell	A29	s	rp_eachrow_28
+cell	B29	s	RpEachRow
+cell	C29	s	range T2
+cell	D29	s	T2#1=1 
+cell	A30	s	rp_rowness_29
+cell	B30	s	RpRowness
+cell	C30	s	range T2:W5
+cell	D30	n	1.0
+cell	E30	s	T3:W3#1 1x4 T3:W3 T4:W4 1 1
+cell	A31	s	rp_rowness_30
+cell	B31	s	RpRowness
+cell	C31	s	range T2:W5
+cell	D31	n	2.0
+cell	E31	s	T2:W5#4 4x4 T2:W2 T3:W3 1 1
+cell	A32	s	rp_rowness_31
+cell	B32	s	RpRowness
+cell	C32	s	range T2:W5
+cell	D32	n	3.0
+cell	E32	s	T2:W5#4 4x4 T2:T5 U2:U5 1 1
+cell	A33	s	rp_rowness_32
+cell	B33	s	RpRowness
+cell	C33	s	range T2:W5
+cell	D33	n	4.0
+cell	E33	s	T3:W3#4 1x4 T3 U3 1 1
+cell	A34	s	rp_rowness_33
+cell	B34	s	RpRowness
+cell	C34	s	range T2:W5
+cell	D34	n	5.0
+cell	E34	s	T2:W5#4 4x4 T2:T5 U2:U5 1 1
+cell	A35	s	rp_rowness_34
+cell	B35	s	RpRowness
+cell	C35	s	range T2:W5
+cell	D35	n	6.0
+cell	E35	s	T4:W4#1 1x4 T4:W4 T5:W5 1 1
+cell	A36	s	rp_rowness_35
+cell	B36	s	RpRowness
+cell	C36	s	range T2:W5
+cell	D36	n	7.0
+cell	E36	s	T2:W3#2 2x4 T2:W2 T3:W3 1 1
+cell	A37	s	rp_rowness_36
+cell	B37	s	RpRowness
+cell	C37	s	range T2:W5
+cell	D37	n	8.0
+cell	E37	s	T2:W5#4 4x4 T2:W2 T3:W3 1 1
+cell	A38	s	rp_rowness_37
+cell	B38	s	RpRowness
+cell	C38	s	range T2:W5
+cell	D38	n	9.0
+cell	E38	s	2:5#4 4x16384 2:2 3:3 1 1
+cell	A39	s	rp_rowness_38
+cell	B39	s	RpRowness
+cell	C39	s	range T2:W5
+cell	D39	n	10.0
+cell	E39	s	T:W#4 1048576x4 T:T U:U 1 1
+cell	A40	s	rp_rowness_39
+cell	B40	s	RpRowness
+cell	C40	s	range T2:W5
+cell	D40	n	11.0
+cell	E40	s	U4#1 1x1 U4 U5 1 1
+cell	A41	s	rp_rowness_40
+cell	B41	s	RpRowness
+cell	C41	s	range T2:W5
+cell	D41	n	12.0
+cell	E41	s	T2:U3#4 2x2 T2 U2 1 1
+cell	A42	s	rp_rowness_41
+cell	B42	s	RpRowness
+cell	C42	s	range T2:W5
+cell	D42	n	13.0
+cell	E42	s	T3:U4#4 2x2 T3 U3 1 1
+cell	A43	s	rp_rowness_42
+cell	B43	s	RpRowness
+cell	C43	s	range T2:W5
+cell	D43	n	14.0
+cell	E43	s	T3:W3#4 1x4 T3 U3 1 1
+cell	A44	s	rp_rowness_43
+cell	B44	s	RpRowness
+cell	C44	s	range T2:W5
+cell	D44	n	15.0
+cell	E44	s	T3:W4#2 2x4 T3:W3 T4:W4 1 1
+cell	A45	s	rp_rowness_44
+cell	B45	s	RpRowness
+cell	C45	s	range T2:W5
+cell	D45	n	16.0
+cell	E45	s	2:3#32768 2x16384 A2 B2 1 1
+cell	A46	s	rp_rowness_45
+cell	B46	s	RpRowness
+cell	C46	s	range T2:W5
+cell	D46	n	17.0
+cell	E46	s	3:3#1 1x16384 3:3 4:4 1 1
+cell	A47	s	rp_rowness_46
+cell	B47	s	RpRowness
+cell	C47	s	range T2:W5
+cell	D47	n	18.0
+cell	E47	s	B:C#2 1048576x2 B:B C:C 1 1
+cell	A48	s	rp_rowness_47
+cell	B48	s	RpRowness
+cell	C48	s	range T2:W5
+cell	D48	n	19.0
+cell	E48	s	3:3#1 1x16384 3:3 4:4 1 1
+cell	A49	s	rp_rowness_48
+cell	B49	s	RpRowness
+cell	C49	s	range T2:W5
+cell	D49	n	20.0
+cell	E49	s	T:T#1 1048576x1 T:T U:U 1 1
+cell	A50	s	rp_rowness_49
+cell	B50	s	RpRowness
+cell	C50	s	range T2:W5
+cell	D50	n	21.0
+cell	E50	s	T3#1 1x1 T3 T4 1 1
+cell	A51	s	rp_rowness_50
+cell	B51	s	RpRowness
+cell	C51	s	range T2:W5
+cell	D51	n	22.0
+cell	E51	s	B:B#1048576 1048576x1 B1 B2 1 1
+cell	A52	s	rp_rowness_51
+cell	B52	s	RpRowness
+cell	C52	s	range T2:W5
+cell	D52	n	23.0
+cell	E52	s	4:5#2 2x16384 4:4 5:5 1 1
+cell	A53	s	rp_rowness_52
+cell	B53	s	RpRowness
+cell	C53	s	range T2:W5
+cell	D53	n	24.0
+cell	E53	s	C:C#1 1048576x1 C:C D:D 1 1
+cell	A54	s	rp_firstof_53
+cell	B54	s	RpFirstOf
+cell	C54	s	range T2:W5
+cell	D54	n	1.0
+cell	E54	s	T3:W3 
+cell	A55	s	rp_firstof_54
+cell	B55	s	RpFirstOf
+cell	C55	s	range T2:W5
+cell	D55	n	2.0
+cell	E55	s	T2:W2 T3:W3 T4:W4 T5:W5 
+cell	A56	s	rp_firstof_55
+cell	B56	s	RpFirstOf
+cell	C56	s	range T2:W5
+cell	D56	n	3.0
+cell	E56	s	U2:U5 V2:V5 
+cell	A57	s	rp_firstof_56
+cell	B57	s	RpFirstOf
+cell	C57	s	range T2:W5
+cell	D57	n	4.0
+cell	E57	s	T3 U3 V3 W3 
+cell	A58	s	rp_firstof_57
+cell	B58	s	RpFirstOf
+cell	C58	s	range T2:W5
+cell	D58	n	5.0
+cell	E58	s	T4:W4 
+cell	A59	s	rp_firstof_58
+cell	B59	s	RpFirstOf
+cell	C59	s	range T2:W5
+cell	D59	n	6.0
+cell	E59	s	T2:W2 T3:W3 T4:W4 
+cell	A60	s	rp_firstof_59
+cell	B60	s	RpFirstOf
+cell	C60	s	range T2:W5
+cell	D60	n	7.0
+cell	E60	s	T3 U3 V3 W3 
+cell	A61	s	rp_firstof_60
+cell	B61	s	RpFirstOf
+cell	C61	s	range T2:W5
+cell	D61	n	8.0
+cell	E61	s	T2:T5 
+cell	A62	s	rp_cell_61
+cell	B62	s	RpCell
+cell	C62	s	range T2:W5
+cell	D62	n	1.0
+cell	E62	s	T2 1 T3
+cell	A63	s	rp_cell_62
+cell	B63	s	RpCell
+cell	C63	s	range T2:W5
+cell	D63	n	4.0
+cell	E63	s	W2 4 W3
+cell	A64	s	rp_cell_63
+cell	B64	s	RpCell
+cell	C64	s	range T2:W5
+cell	D64	n	5.0
+cell	E64	s	T3 5 T4
+cell	A65	s	rp_cell_64
+cell	B65	s	RpCell
+cell	C65	s	range T2:W5
+cell	D65	n	6.0
+cell	E65	s	U3 6 U4
+cell	A66	s	rp_sheetcell_65
+cell	B66	s	RpSheetCell
+cell	C66	n	1.0
+cell	D66	s	A1 A1
+cell	A67	s	rp_sheetcell_66
+cell	B67	s	RpSheetCell
+cell	C67	n	28.0
+cell	D67	s	AB1 AB1
+cell	A68	s	rp_sheetcell_67
+cell	B68	s	RpSheetCell
+cell	C68	n	16384.0
+cell	D68	s	XFD1 XFD1
+cell	A69	s	rp_sheetcell_68
+cell	B69	s	RpSheetCell
+cell	C69	n	16385.0
+cell	D69	s	A2 A2
+cell	A70	s	rp_entire_69
+cell	B70	s	RpEntire
+cell	C70	s	range T2:W5
+cell	D70	s	2:5#4 T:W#4 2 20 $U$2:$U$5
+cell	A71	s	rp_entire_70
+cell	B71	s	RpEntire
+cell	C71	s	range U3
+cell	D71	s	3:3#1 U:U#1 3 21 $U$3
+cell	A72	s	rp_sumentire_71
+cell	B72	s	RpSumEntire
+cell	C72	s	range T2:U2
+cell	D72	s	60 60
+cell	A73	s	rp_region_72
+cell	B73	s	RpRegion
+cell	C73	s	B2
+cell	D73	s	B2#1
+cell	A74	s	rp_region_73
+cell	B74	s	RpRegion
+cell	C74	s	C3
+cell	D74	s	C3#1
+cell	A75	s	rp_region_74
+cell	B75	s	RpRegion
+cell	C75	s	D4
+cell	D75	s	D4#1
+cell	A76	s	rp_region_75
+cell	B76	s	RpRegion
+cell	C76	s	F2
+cell	D76	s	F2#1
+cell	A77	s	rp_region_76
+cell	B77	s	RpRegion
+cell	C77	s	G3
+cell	D77	s	G3#1
+cell	A78	s	rp_region_77
+cell	B78	s	RpRegion
+cell	C78	s	B7
+cell	D78	s	B7#1
+cell	A79	s	rp_region_78
+cell	B79	s	RpRegion
+cell	C79	s	C8
+cell	D79	s	C8#1
+cell	A80	s	rp_region_79
+cell	B80	s	RpRegion
+cell	C80	s	D9
+cell	D80	s	D9#1
+cell	A81	s	rp_region_80
+cell	B81	s	RpRegion
+cell	C81	s	F8
+cell	D81	s	F8#1
+cell	A82	s	rp_region_81
+cell	B82	s	RpRegion
+cell	C82	s	A1
+cell	D82	s	A1#1
+cell	A83	s	rp_region_82
+cell	B83	s	RpRegion
+cell	C83	s	E5
+cell	D83	s	E5#1
+cell	A84	s	rp_region_83
+cell	B84	s	RpRegion
+cell	C84	s	H1
+cell	D84	s	H1#1
+cell	A85	s	rp_region_84
+cell	B85	s	RpRegion
+cell	C85	s	J20
+cell	D85	s	J20#1
+cell	A86	s	rp_region_85
+cell	B86	s	RpRegion
+cell	C86	s	B2:D4
+cell	D86	s	B2:D4#9
+cell	A87	s	rp_region_86
+cell	B87	s	RpRegion
+cell	C87	s	D3
+cell	D87	s	D3#1
+cell	A88	s	rp_region_87
+cell	B88	s	RpRegion
+cell	C88	s	E3
+cell	D88	s	E3#1
+cell	A89	s	rp_region_88
+cell	B89	s	RpRegion
+cell	C89	s	C7
+cell	D89	s	C7#1
+cell	A90	s	rp_regionof_89
+cell	B90	s	RpRegionOf
+cell	C90	s	range U3
+cell	D90	s	U3#1
+cell	A91	s	rp_intersect_90
+cell	B91	s	RpIntersect
+cell	C91	s	T2:U3
+cell	D91	s	U3:V4
+cell	E91	s	U3#1 U3#1
+cell	A92	s	rp_intersect_91
+cell	B92	s	RpIntersect
+cell	C92	s	T2:U3
+cell	D92	s	V4:W5
+cell	E92	s	Nothing Nothing
+cell	A93	s	rp_intersect_92
+cell	B93	s	RpIntersect
+cell	C93	s	T:T
+cell	D93	s	2:3
+cell	E93	s	T2:T3#2 T2:T3#2
+cell	A94	s	rp_intersect_93
+cell	B94	s	RpIntersect
+cell	C94	s	T2:W5
+cell	D94	s	T2:W5
+cell	E94	s	T2:W5#16 T2:W5#16
+cell	A95	s	rp_intersect_94
+cell	B95	s	RpIntersect
+cell	C95	s	A1:B2
+cell	D95	s	B2:C3
+cell	E95	s	B2#1 B2#1
+cell	A96	s	rp_intersectsheets_95
+cell	B96	s	RpIntersectSheets
+cell	C96	s	err 1004
+cell	A97	s	rp_isinside_96
+cell	B97	s	RpIsInside
+cell	C97	s	range U3
+cell	D97	b	TRUE
+cell	A98	s	rp_isinside_97
+cell	B98	s	RpIsInside
+cell	C98	s	range W5
+cell	D98	b	FALSE
+cell	A99	s	rp_union_98
+cell	B99	s	RpUnion
+cell	C99	s	T2:U3
+cell	D99	s	T4:U5
+cell	E99	s	T2:U5#8 60
+cell	A100	s	rp_union_99
+cell	B100	s	RpUnion
+cell	C100	s	T2:U3
+cell	D100	s	V2:W3
+cell	E100	s	T2:W3#8 36
+cell	A101	s	rp_union_100
+cell	B101	s	RpUnion
+cell	C101	s	T2:U3
+cell	D101	s	U2:V3
+cell	E101	s	T2:V3#6 24
+cell	A102	s	rp_union_101
+cell	B102	s	RpUnion
+cell	C102	s	T2:W5
+cell	D102	s	U3
+cell	E102	s	T2:W5#16 136
+cell	A103	s	rp_union_102
+cell	B103	s	RpUnion
+cell	C103	s	T2:U3
+cell	D103	s	T2:U3
+cell	E103	s	T2:U3#4 14
+cell	A104	s	rp_union_103
+cell	B104	s	RpUnion
+cell	C104	s	T:T
+cell	D104	s	U:U
+cell	E104	s	T:U#2097152 60
+cell	A105	s	rp_sheets_104
+cell	B105	s	RpSheets
+cell	C105	s	1:range-parts 2:Regions 3:Rates B2B2B2 3 3 3 1
+cell	A106	s	rp_sheettotal_105
+cell	B106	s	RpSheetTotal
+cell	C106	s	B2:C4
+cell	D106	n	220.0
+cell	A107	s	rp_lastsheet_106
+cell	B107	s	RpLastSheet
+cell	C107	s	Rates Regions 
+cell	A108	s	rp_thiscell_107
+cell	B108	s	RpThisCell
+cell	C108	s	C108 108 B108
+cell	A109	s	rp_used_108
+cell	B109	s	RpUsed
+cell	C109	s	Rates
+cell	D109	s	B2:C4#6 3 2 2 C4
+cell	A110	s	rp_used_109
+cell	B110	s	RpUsed
+cell	C110	s	Regions
+cell	D110	s	B2:G9#48 8 6 2 G9
+cell	A111	s	rp_with_110
+cell	B111	s	RpWith
+cell	C111	s	range T2:W5
+cell	D111	s	6 7 4 U3
+cell	A112	s	rp_values_111
+cell	B112	s	RpValues
+cell	C112	s	range T2:W5
+cell	D112	s	1x4 7 3 4
+cell	A113	s	rp_nosheet_112
+cell	B113	s	RpNoSheet
+cell	C113	s	T2:U3#2 14
+cell	A114	s	rp_text_1_B
+cell	B114	s	RpTextIndex
+cell	C114	s	range T2:W5
+cell	D114	s	B
+cell	E114	n	1.0
+cell	F114	s	U2:U5#1
+cell	A115	s	rp_text_1_2
+cell	B115	s	RpTextIndex
+cell	C115	s	range T2:W5
+cell	D115	s	2
+cell	E115	n	1.0
+cell	F115	s	err 1004
+cell	A116	s	rp_text_1_BC
+cell	B116	s	RpTextIndex
+cell	C116	s	range T2:W5
+cell	D116	s	B:C
+cell	E116	n	1.0
+cell	F116	s	U2:V5#2
+cell	A117	s	rp_text_2_B
+cell	B117	s	RpTextIndex
+cell	C117	s	range T2:W5
+cell	D117	s	B
+cell	E117	n	2.0
+cell	F117	s	U2:U5#1
+cell	A118	s	rp_text_2_2
+cell	B118	s	RpTextIndex
+cell	C118	s	range T2:W5
+cell	D118	s	2
+cell	E118	n	2.0
+cell	F118	s	err 1004
+cell	A119	s	rp_text_2_BC
+cell	B119	s	RpTextIndex
+cell	C119	s	range T2:W5
+cell	D119	s	B:C
+cell	E119	n	2.0
+cell	F119	s	U2:V5#2
+cell	A120	s	rp_text_3_B
+cell	B120	s	RpTextIndex
+cell	C120	s	range T2:W5
+cell	D120	s	B
+cell	E120	n	3.0
+cell	F120	s	U2:U5#1
+cell	A121	s	rp_text_3_2
+cell	B121	s	RpTextIndex
+cell	C121	s	range T2:W5
+cell	D121	s	2
+cell	E121	n	3.0
+cell	F121	s	err 1004
+cell	A122	s	rp_text_3_BC
+cell	B122	s	RpTextIndex
+cell	C122	s	range T2:W5
+cell	D122	s	B:C
+cell	E122	n	3.0
+cell	F122	s	U2:V5#2
+cell	A123	s	rp_text_4_B
+cell	B123	s	RpTextIndex
+cell	C123	s	range T2:W5
+cell	D123	s	B
+cell	E123	n	4.0
+cell	F123	s	U2:U5#1
+cell	A124	s	rp_text_4_2
+cell	B124	s	RpTextIndex
+cell	C124	s	range T2:W5
+cell	D124	s	2
+cell	E124	n	4.0
+cell	F124	s	err 1004
+cell	A125	s	rp_text_5_B
+cell	B125	s	RpTextIndex
+cell	C125	s	range T2:W5
+cell	D125	s	B
+cell	E125	n	5.0
+cell	F125	s	B:B#1
+cell	A126	s	rp_text_5_2
+cell	B126	s	RpTextIndex
+cell	C126	s	range T2:W5
+cell	D126	s	2
+cell	E126	n	5.0
+cell	F126	s	err 1004
+cell	A127	s	rp_text_5_BC
+cell	B127	s	RpTextIndex
+cell	C127	s	range T2:W5
+cell	D127	s	B:C
+cell	E127	n	5.0
+cell	F127	s	B:C#2
+cell	A128	s	rp_text_6_B
+cell	B128	s	RpTextIndex
+cell	C128	s	range T2:W5
+cell	D128	s	B
+cell	E128	n	6.0
+cell	F128	s	B:B#1
+cell	A129	s	rp_text_6_2
+cell	B129	s	RpTextIndex
+cell	C129	s	range T2:W5
+cell	D129	s	2
+cell	E129	n	6.0
+cell	F129	s	err 1004
+cell	A130	s	rp_text_6_BC
+cell	B130	s	RpTextIndex
+cell	C130	s	range T2:W5
+cell	D130	s	B:C
+cell	E130	n	6.0
+cell	F130	s	B:C#2
+cell	A131	s	rp_text_7_B
+cell	B131	s	RpTextIndex
+cell	C131	s	range T2:W5
+cell	D131	s	B
+cell	E131	n	7.0
+cell	F131	s	B:B#1
+cell	A132	s	rp_text_7_2
+cell	B132	s	RpTextIndex
+cell	C132	s	range T2:W5
+cell	D132	s	2
+cell	E132	n	7.0
+cell	F132	s	err 1004
+cell	A133	s	rp_text_8_B
+cell	B133	s	RpTextIndex
+cell	C133	s	range T2:W5
+cell	D133	s	B
+cell	E133	n	8.0
+cell	F133	s	B:B#1
+cell	A134	s	rp_text_8_2
+cell	B134	s	RpTextIndex
+cell	C134	s	range T2:W5
+cell	D134	s	2
+cell	E134	n	8.0
+cell	F134	s	err 1004
+cell	A135	s	rp_text_9_B
+cell	B135	s	RpTextIndex
+cell	C135	s	range T2:W5
+cell	D135	s	B
+cell	E135	n	9.0
+cell	F135	s	B:B#1
+cell	A136	s	rp_text_9_2
+cell	B136	s	RpTextIndex
+cell	C136	s	range T2:W5
+cell	D136	s	2
+cell	E136	n	9.0
+cell	F136	s	err 1004
+cell	A137	s	rp_text_10_B
+cell	B137	s	RpTextIndex
+cell	C137	s	range T2:W5
+cell	D137	s	B
+cell	E137	n	10.0
+cell	F137	s	err 1004
+cell	A138	s	rp_text_10_2
+cell	B138	s	RpTextIndex
+cell	C138	s	range T2:W5
+cell	D138	s	2
+cell	E138	n	10.0
+cell	F138	s	T3:W3#1
+cell	A139	s	rp_text_10_23
+cell	B139	s	RpTextIndex
+cell	C139	s	range T2:W5
+cell	D139	s	2:3
+cell	E139	n	10.0
+cell	F139	s	T3:W4#2
+cell	A140	s	rp_text_11_B
+cell	B140	s	RpTextIndex
+cell	C140	s	range T2:W5
+cell	D140	s	B
+cell	E140	n	11.0
+cell	F140	s	err 1004
+cell	A141	s	rp_text_11_2
+cell	B141	s	RpTextIndex
+cell	C141	s	range T2:W5
+cell	D141	s	2
+cell	E141	n	11.0
+cell	F141	s	2:2#1
+cell	A142	s	rp_text_11_23
+cell	B142	s	RpTextIndex
+cell	C142	s	range T2:W5
+cell	D142	s	2:3
+cell	E142	n	11.0
+cell	F142	s	2:3#2
+cell	A143	s	rp_text_12_B
+cell	B143	s	RpTextIndex
+cell	C143	s	range T2:W5
+cell	D143	s	B
+cell	E143	n	12.0
+cell	F143	s	B:B#1
+cell	A144	s	rp_text_12_2
+cell	B144	s	RpTextIndex
+cell	C144	s	range T2:W5
+cell	D144	s	2
+cell	E144	n	12.0
+cell	F144	s	err 1004
+cell	A145	s	rp_text_13_B
+cell	B145	s	RpTextIndex
+cell	C145	s	range T2:W5
+cell	D145	s	B
+cell	E145	n	13.0
+cell	F145	s	U2:U5#1
+cell	A146	s	rp_text_13_2
+cell	B146	s	RpTextIndex
+cell	C146	s	range T2:W5
+cell	D146	s	2
+cell	E146	n	13.0
+cell	F146	s	err 1004
+cell	A147	s	rp_text_14_B
+cell	B147	s	RpTextIndex
+cell	C147	s	range T2:W5
+cell	D147	s	B
+cell	E147	n	14.0
+cell	F147	s	B:B#1
+cell	A148	s	rp_text_14_2
+cell	B148	s	RpTextIndex
+cell	C148	s	range T2:W5
+cell	D148	s	2
+cell	E148	n	14.0
+cell	F148	s	err 1004
+cell	A149	s	rp_text_15_B
+cell	B149	s	RpTextIndex
+cell	C149	s	range T2:W5
+cell	D149	s	B
+cell	E149	n	15.0
+cell	F149	s	U2:U5#1
+cell	A150	s	rp_text_15_2
+cell	B150	s	RpTextIndex
+cell	C150	s	range T2:W5
+cell	D150	s	2
+cell	E150	n	15.0
+cell	F150	s	err 1004
+cell	A151	s	rp_text_15_BC
+cell	B151	s	RpTextIndex
+cell	C151	s	range T2:W5
+cell	D151	s	B:C
+cell	E151	n	15.0
+cell	F151	s	U2:U5#1
+cell	A152	s	rp_text_16_B
+cell	B152	s	RpTextIndex
+cell	C152	s	range T2:W5
+cell	D152	s	B
+cell	E152	n	16.0
+cell	F152	s	U2:U5#1
+cell	A153	s	rp_text_16_2
+cell	B153	s	RpTextIndex
+cell	C153	s	range T2:W5
+cell	D153	s	2
+cell	E153	n	16.0
+cell	F153	s	err 1004
+cell	A154	s	rp_literal_1
+cell	B154	s	RpLiteralIndex
+cell	C154	s	range T2:W5
+cell	D154	n	1.0
+cell	E154	s	U2:U5#1 U2:U5
+cell	A155	s	rp_literal_2
+cell	B155	s	RpLiteralIndex
+cell	C155	s	range T2:W5
+cell	D155	n	2.0
+cell	E155	s	U2:V5#2 U2:U5
+cell	A156	s	rp_literal_3
+cell	B156	s	RpLiteralIndex
+cell	C156	s	range T2:W5
+cell	D156	n	3.0
+cell	E156	s	U2:V5#2 U2:U5
+cell	A157	s	rp_literal_4
+cell	B157	s	RpLiteralIndex
+cell	C157	s	range T2:W5
+cell	D157	n	4.0
+cell	E157	s	U2:V5#2 U2:U5
+cell	A158	s	rp_literal_5
+cell	B158	s	RpLiteralIndex
+cell	C158	s	range T2:W5
+cell	D158	n	5.0
+cell	E158	s	err 1004
+cell	A159	s	rp_literal_6
+cell	B159	s	RpLiteralIndex
+cell	C159	s	range T2:W5
+cell	D159	n	6.0
+cell	E159	s	err 13
+cell	A160	s	rp_literal_7
+cell	B160	s	RpLiteralIndex
+cell	C160	s	range T2:W5
+cell	D160	n	7.0
+cell	E160	s	AU2:AU5#1 AU2:AU5
+cell	A161	s	rp_literal_8
+cell	B161	s	RpLiteralIndex
+cell	C161	s	range T2:W5
+cell	D161	n	8.0
+cell	E161	s	T3:W3#1 T3:W3
+cell	A162	s	rp_literal_9
+cell	B162	s	RpLiteralIndex
+cell	C162	s	range T2:W5
+cell	D162	n	9.0
+cell	E162	s	T3:W4#2 T3:W3
+cell	A163	s	rp_literal_10
+cell	B163	s	RpLiteralIndex
+cell	C163	s	range T2:W5
+cell	D163	n	10.0
+cell	E163	s	T3:W4#2 T3:W3
+cell	A164	s	rp_literal_11
+cell	B164	s	RpLiteralIndex
+cell	C164	s	range T2:W5
+cell	D164	n	11.0
+cell	E164	s	err 1004
+cell	A165	s	rp_literal_12
+cell	B165	s	RpLiteralIndex
+cell	C165	s	range T2:W5
+cell	D165	n	12.0
+cell	E165	s	T10:W11#2 T10:W10
+cell	A166	s	rp_literal_13
+cell	B166	s	RpLiteralIndex
+cell	C166	s	range T2:W5
+cell	D166	n	13.0
+cell	E166	s	C:C#1 C:C
+cell	A167	s	rp_literal_14
+cell	B167	s	RpLiteralIndex
+cell	C167	s	range T2:W5
+cell	D167	n	14.0
+cell	E167	s	3:3#1 3:3
+cell	A168	s	rp_literal_15
+cell	B168	s	RpLiteralIndex
+cell	C168	s	range T2:W5
+cell	D168	n	15.0
+cell	E168	s	3:4#2 3:3
+cell	A169	s	rp_literal_16
+cell	B169	s	RpLiteralIndex
+cell	C169	s	range T2:W5
+cell	D169	n	16.0
+cell	E169	s	T:U#2 T:T
+cell	A170	s	rp_literal_17
+cell	B170	s	RpLiteralIndex
+cell	C170	s	range T2:W5
+cell	D170	n	17.0
+cell	E170	s	err 13
+cell	A171	s	rp_literal_18
+cell	B171	s	RpLiteralIndex
+cell	C171	s	range T2:W5
+cell	D171	n	18.0
+cell	E171	s	T2:U3#2 T2:U2
+cell	A172	s	rp_literal_19
+cell	B172	s	RpLiteralIndex
+cell	C172	s	range T2:W5
+cell	D172	n	19.0
+cell	E172	s	err 1004
+cell	A173	s	rp_literal_20
+cell	B173	s	RpLiteralIndex
+cell	C173	s	range T2:W5
+cell	D173	n	20.0
+cell	E173	s	T3:W3#1 T3:W3
+cell	A174	s	rp_literal_21
+cell	B174	s	RpLiteralIndex
+cell	C174	s	range T2:W5
+cell	D174	n	21.0
+cell	E174	s	err 1004
+cell	A175	s	rp_literal_22
+cell	B175	s	RpLiteralIndex
+cell	C175	s	range T2:W5
+cell	D175	n	22.0
+cell	E175	s	err 1004
+cell	A176	s	rp_literal_23
+cell	B176	s	RpLiteralIndex
+cell	C176	s	range T2:W5
+cell	D176	n	23.0
+cell	E176	s	err 1004
+cell	A177	s	rp_literal_24
+cell	B177	s	RpLiteralIndex
+cell	C177	s	range T2:W5
+cell	D177	n	24.0
+cell	E177	s	T3:W3#1 T3:W3
+cell	A178	s	rp_literal_25
+cell	B178	s	RpLiteralIndex
+cell	C178	s	range T2:W5
+cell	D178	n	25.0
+cell	E178	s	err 1004
+cell	A179	s	rp_literal_26
+cell	B179	s	RpLiteralIndex
+cell	C179	s	range T2:W5
+cell	D179	n	26.0
+cell	E179	s	err 1004
+cell	A180	s	rp_literal_27
+cell	B180	s	RpLiteralIndex
+cell	C180	s	range T2:W5
+cell	D180	n	27.0
+cell	E180	s	U2#1 U2
+cell	A181	s	rp_literal_28
+cell	B181	s	RpLiteralIndex
+cell	C181	s	range T2:W5
+cell	D181	n	28.0
+cell	E181	s	T2:W3#8 T2
+cell	A182	s	rp_literal_29
+cell	B182	s	RpLiteralIndex
+cell	C182	s	range T2:W5
+cell	D182	n	29.0
+cell	E182	s	T2:W2#1 T2:W2
+cell	A183	s	rp_literal_30
+cell	B183	s	RpLiteralIndex
+cell	C183	s	range T2:W5
+cell	D183	n	30.0
+cell	E183	s	T2:W2#4 T2
+cell	A184	s	rp_literal_31
+cell	B184	s	RpLiteralIndex
+cell	C184	s	range T2:W5
+cell	D184	n	31.0
+cell	E184	s	U3#1 U3
+cell	A185	s	rp_literal_32
+cell	B185	s	RpLiteralIndex
+cell	C185	s	range T2:W5
+cell	D185	n	32.0
+cell	E185	s	T2:W5#16 T2
+cell	A186	s	rp_all_1
+cell	B186	s	RpAllCells
+cell	C186	n	1.0
+cell	D186	s	err 6
+cell	A187	s	rp_all_2
+cell	B187	s	RpAllCells
+cell	C187	n	2.0
+cell	D187	s	1048576 16384
+cell	A188	s	rp_all_3
+cell	B188	s	RpAllCells
+cell	C188	n	3.0
+cell	D188	s	$1:$1048576 $1:$1048576
+cell	A189	s	rp_all_4
+cell	B189	s	RpAllCells
+cell	C189	n	4.0
+cell	D189	s	U3:V4#4
+cell	A190	s	rp_all_5
+cell	B190	s	RpAllCells
+cell	C190	n	5.0
+cell	D190	s	1048576 16384 1048576
+cell	A191	s	rp_all_6
+cell	B191	s	RpAllCells
+cell	C191	n	6.0
+cell	D191	s	$1:$1048576 $1:$1048576
+cell	A192	s	rp_all_7
+cell	B192	s	RpAllCells
+cell	C192	n	7.0
+cell	D192	s	$U$3$T$3:$U$3
+sheet	Regions	9	7
+cell	B2	n	1.0
+cell	C2	n	2.0
+cell	F2	n	6.0
+cell	G2	n	7.0
+cell	B3	n	3.0
+cell	C3	n	4.0
+cell	F3	n	8.0
+cell	D4	n	5.0
+cell	B7	n	9.0
+cell	C8	n	1.0
+cell	F8	n	3.0
+cell	D9	n	2.0
+sheet	Rates	4	3
+cell	B2	n	10.0
+cell	C2	n	20.0
+cell	B3	n	30.0
+cell	C3	n	40.0
+cell	B4	n	50.0
+cell	C4	n	60.0
+case	rp_row_1	E2	RpRow(T2:W5,D2)	s	T2:W2#1 10
+case	rp_row_2	E3	RpRow(T2:W5,D3)	s	T5:W5#1 58
+case	rp_row_3	E4	RpRow(T2:W5,D4)	s	T6:W6#1 0
+case	rp_row_4	E5	RpRow(T2:W5,D5)	s	T1:W1#1 0
+case	rp_row_5	E6	RpRow(T2:W5,D6)	s	err 1004
+case	rp_row_6	E7	RpRow(T2:W5,D7)	s	err 13
+case	rp_row_7	E8	RpRow(T2:W5,D8)	s	T3:W3#1 26
+case	rp_row_8	E9	RpRow(T2:W5,D9)	s	err 13
+case	rp_row_9	E10	RpRow(T2:W5,D10)	s	err 13
+case	rp_row_10	E11	RpRow(T2:W5,D11)	s	T3:W3#1 26
+case	rp_row_11	E12	RpRow(T2:W5,D12)	s	err 13
+case	rp_row_12	E13	RpRow(T2:W5,D13)	s	err 13
+case	rp_column_13	E14	RpColumn(T2:W5,D14)	s	T2:T5#1 28
+case	rp_column_14	E15	RpColumn(T2:W5,D15)	s	W2:W5#1 40
+case	rp_column_15	E16	RpColumn(T2:W5,D16)	s	X2:X5#1 0
+case	rp_column_16	E17	RpColumn(T2:W5,D17)	s	S2:S5#1 0
+case	rp_column_17	E18	RpColumn(T2:W5,D18)	s	err 13
+case	rp_column_18	E19	RpColumn(T2:W5,D19)	s	err 13
+case	rp_column_19	E20	RpColumn(T2:W5,D20)	s	err 13
+case	rp_column_20	E21	RpColumn(T2:W5,D21)	s	err 13
+case	rp_column_21	E22	RpColumn(T2:W5,D22)	s	U2:U5#1 32
+case	rp_column_22	E23	RpColumn(T2:W5,D23)	s	err 13
+case	rp_column_23	E24	RpColumn(T2:W5,D24)	s	err 13
+case	rp_column_24	E25	RpColumn(T2:W5,D25)	s	err 13
+case	rp_eachrow_25	D26	RpEachRow(T2:W5)	s	T2:W2#1=10 T3:W3#1=26 T4:W4#1=42 T5:W5#1=58 
+case	rp_eachcolumn_26	D27	RpEachColumn(T2:W5)	s	T2:T5#1=13 U2:U5#1=14 V2:V5#1=15 W2:W5#1=16 
+case	rp_eachcellofrow_27	D28	RpEachCellOfRow(T2:W5)	s	1,2,3,4,;5,6,7,8,;9,10,11,12,;13,14,15,16,;
+case	rp_eachrow_28	D29	RpEachRow(T2)	s	T2#1=1 
+case	rp_rowness_29	E30	RpRowness(T2:W5,D30)	s	T3:W3#1 1x4 T3:W3 T4:W4 1 1
+case	rp_rowness_30	E31	RpRowness(T2:W5,D31)	s	T2:W5#4 4x4 T2:W2 T3:W3 1 1
+case	rp_rowness_31	E32	RpRowness(T2:W5,D32)	s	T2:W5#4 4x4 T2:T5 U2:U5 1 1
+case	rp_rowness_32	E33	RpRowness(T2:W5,D33)	s	T3:W3#4 1x4 T3 U3 1 1
+case	rp_rowness_33	E34	RpRowness(T2:W5,D34)	s	T2:W5#4 4x4 T2:T5 U2:U5 1 1
+case	rp_rowness_34	E35	RpRowness(T2:W5,D35)	s	T4:W4#1 1x4 T4:W4 T5:W5 1 1
+case	rp_rowness_35	E36	RpRowness(T2:W5,D36)	s	T2:W3#2 2x4 T2:W2 T3:W3 1 1
+case	rp_rowness_36	E37	RpRowness(T2:W5,D37)	s	T2:W5#4 4x4 T2:W2 T3:W3 1 1
+case	rp_rowness_37	E38	RpRowness(T2:W5,D38)	s	2:5#4 4x16384 2:2 3:3 1 1
+case	rp_rowness_38	E39	RpRowness(T2:W5,D39)	s	T:W#4 1048576x4 T:T U:U 1 1
+case	rp_rowness_39	E40	RpRowness(T2:W5,D40)	s	U4#1 1x1 U4 U5 1 1
+case	rp_rowness_40	E41	RpRowness(T2:W5,D41)	s	T2:U3#4 2x2 T2 U2 1 1
+case	rp_rowness_41	E42	RpRowness(T2:W5,D42)	s	T3:U4#4 2x2 T3 U3 1 1
+case	rp_rowness_42	E43	RpRowness(T2:W5,D43)	s	T3:W3#4 1x4 T3 U3 1 1
+case	rp_rowness_43	E44	RpRowness(T2:W5,D44)	s	T3:W4#2 2x4 T3:W3 T4:W4 1 1
+case	rp_rowness_44	E45	RpRowness(T2:W5,D45)	s	2:3#32768 2x16384 A2 B2 1 1
+case	rp_rowness_45	E46	RpRowness(T2:W5,D46)	s	3:3#1 1x16384 3:3 4:4 1 1
+case	rp_rowness_46	E47	RpRowness(T2:W5,D47)	s	B:C#2 1048576x2 B:B C:C 1 1
+case	rp_rowness_47	E48	RpRowness(T2:W5,D48)	s	3:3#1 1x16384 3:3 4:4 1 1
+case	rp_rowness_48	E49	RpRowness(T2:W5,D49)	s	T:T#1 1048576x1 T:T U:U 1 1
+case	rp_rowness_49	E50	RpRowness(T2:W5,D50)	s	T3#1 1x1 T3 T4 1 1
+case	rp_rowness_50	E51	RpRowness(T2:W5,D51)	s	B:B#1048576 1048576x1 B1 B2 1 1
+case	rp_rowness_51	E52	RpRowness(T2:W5,D52)	s	4:5#2 2x16384 4:4 5:5 1 1
+case	rp_rowness_52	E53	RpRowness(T2:W5,D53)	s	C:C#1 1048576x1 C:C D:D 1 1
+case	rp_firstof_53	E54	RpFirstOf(T2:W5,D54)	s	T3:W3 
+case	rp_firstof_54	E55	RpFirstOf(T2:W5,D55)	s	T2:W2 T3:W3 T4:W4 T5:W5 
+case	rp_firstof_55	E56	RpFirstOf(T2:W5,D56)	s	U2:U5 V2:V5 
+case	rp_firstof_56	E57	RpFirstOf(T2:W5,D57)	s	T3 U3 V3 W3 
+case	rp_firstof_57	E58	RpFirstOf(T2:W5,D58)	s	T4:W4 
+case	rp_firstof_58	E59	RpFirstOf(T2:W5,D59)	s	T2:W2 T3:W3 T4:W4 
+case	rp_firstof_59	E60	RpFirstOf(T2:W5,D60)	s	T3 U3 V3 W3 
+case	rp_firstof_60	E61	RpFirstOf(T2:W5,D61)	s	T2:T5 
+case	rp_cell_61	E62	RpCell(T2:W5,D62)	s	T2 1 T3
+case	rp_cell_62	E63	RpCell(T2:W5,D63)	s	W2 4 W3
+case	rp_cell_63	E64	RpCell(T2:W5,D64)	s	T3 5 T4
+case	rp_cell_64	E65	RpCell(T2:W5,D65)	s	U3 6 U4
+case	rp_sheetcell_65	D66	RpSheetCell(C66)	s	A1 A1
+case	rp_sheetcell_66	D67	RpSheetCell(C67)	s	AB1 AB1
+case	rp_sheetcell_67	D68	RpSheetCell(C68)	s	XFD1 XFD1
+case	rp_sheetcell_68	D69	RpSheetCell(C69)	s	A2 A2
+case	rp_entire_69	D70	RpEntire(T2:W5)	s	2:5#4 T:W#4 2 20 $U$2:$U$5
+case	rp_entire_70	D71	RpEntire(U3)	s	3:3#1 U:U#1 3 21 $U$3
+case	rp_sumentire_71	D72	RpSumEntire(T2:U2)	s	60 60
+case	rp_region_72	D73	RpRegion(C73)	s	B2#1
+case	rp_region_73	D74	RpRegion(C74)	s	C3#1
+case	rp_region_74	D75	RpRegion(C75)	s	D4#1
+case	rp_region_75	D76	RpRegion(C76)	s	F2#1
+case	rp_region_76	D77	RpRegion(C77)	s	G3#1
+case	rp_region_77	D78	RpRegion(C78)	s	B7#1
+case	rp_region_78	D79	RpRegion(C79)	s	C8#1
+case	rp_region_79	D80	RpRegion(C80)	s	D9#1
+case	rp_region_80	D81	RpRegion(C81)	s	F8#1
+case	rp_region_81	D82	RpRegion(C82)	s	A1#1
+case	rp_region_82	D83	RpRegion(C83)	s	E5#1
+case	rp_region_83	D84	RpRegion(C84)	s	H1#1
+case	rp_region_84	D85	RpRegion(C85)	s	J20#1
+case	rp_region_85	D86	RpRegion(C86)	s	B2:D4#9
+case	rp_region_86	D87	RpRegion(C87)	s	D3#1
+case	rp_region_87	D88	RpRegion(C88)	s	E3#1
+case	rp_region_88	D89	RpRegion(C89)	s	C7#1
+case	rp_regionof_89	D90	RpRegionOf(U3)	s	U3#1
+case	rp_intersect_90	E91	RpIntersect(C91,D91)	s	U3#1 U3#1
+case	rp_intersect_91	E92	RpIntersect(C92,D92)	s	Nothing Nothing
+case	rp_intersect_92	E93	RpIntersect(C93,D93)	s	T2:T3#2 T2:T3#2
+case	rp_intersect_93	E94	RpIntersect(C94,D94)	s	T2:W5#16 T2:W5#16
+case	rp_intersect_94	E95	RpIntersect(C95,D95)	s	B2#1 B2#1
+case	rp_intersectsheets_95	C96	RpIntersectSheets()	s	err 1004
+case	rp_isinside_96	D97	RpIsInside(U3)	b	TRUE
+case	rp_isinside_97	D98	RpIsInside(W5)	b	FALSE
+case	rp_union_98	E99	RpUnion(C99,D99)	s	T2:U5#8 60
+case	rp_union_99	E100	RpUnion(C100,D100)	s	T2:W3#8 36
+case	rp_union_100	E101	RpUnion(C101,D101)	s	T2:V3#6 24
+case	rp_union_101	E102	RpUnion(C102,D102)	s	T2:W5#16 136
+case	rp_union_102	E103	RpUnion(C103,D103)	s	T2:U3#4 14
+case	rp_union_103	E104	RpUnion(C104,D104)	s	T:U#2097152 60
+case	rp_sheets_104	C105	RpSheets()	s	1:range-parts 2:Regions 3:Rates B2B2B2 3 3 3 1
+case	rp_sheettotal_105	D106	RpSheetTotal(C106)	n	220.0
+case	rp_lastsheet_106	C107	RpLastSheet()	s	Rates Regions 
+case	rp_thiscell_107	C108	RpThisCell()	s	C108 108 B108
+case	rp_used_108	D109	RpUsed(C109)	s	B2:C4#6 3 2 2 C4
+case	rp_used_109	D110	RpUsed(C110)	s	B2:G9#48 8 6 2 G9
+case	rp_with_110	D111	RpWith(T2:W5)	s	6 7 4 U3
+case	rp_values_111	D112	RpValues(T2:W5)	s	1x4 7 3 4
+case	rp_nosheet_112	C113	RpNoSheet()	s	T2:U3#2 14
+case	rp_text_1_B	F114	RpTextIndex(T2:W5,D114,E114)	s	U2:U5#1
+case	rp_text_1_2	F115	RpTextIndex(T2:W5,D115,E115)	s	err 1004
+case	rp_text_1_BC	F116	RpTextIndex(T2:W5,D116,E116)	s	U2:V5#2
+case	rp_text_2_B	F117	RpTextIndex(T2:W5,D117,E117)	s	U2:U5#1
+case	rp_text_2_2	F118	RpTextIndex(T2:W5,D118,E118)	s	err 1004
+case	rp_text_2_BC	F119	RpTextIndex(T2:W5,D119,E119)	s	U2:V5#2
+case	rp_text_3_B	F120	RpTextIndex(T2:W5,D120,E120)	s	U2:U5#1
+case	rp_text_3_2	F121	RpTextIndex(T2:W5,D121,E121)	s	err 1004
+case	rp_text_3_BC	F122	RpTextIndex(T2:W5,D122,E122)	s	U2:V5#2
+case	rp_text_4_B	F123	RpTextIndex(T2:W5,D123,E123)	s	U2:U5#1
+case	rp_text_4_2	F124	RpTextIndex(T2:W5,D124,E124)	s	err 1004
+case	rp_text_5_B	F125	RpTextIndex(T2:W5,D125,E125)	s	B:B#1
+case	rp_text_5_2	F126	RpTextIndex(T2:W5,D126,E126)	s	err 1004
+case	rp_text_5_BC	F127	RpTextIndex(T2:W5,D127,E127)	s	B:C#2
+case	rp_text_6_B	F128	RpTextIndex(T2:W5,D128,E128)	s	B:B#1
+case	rp_text_6_2	F129	RpTextIndex(T2:W5,D129,E129)	s	err 1004
+case	rp_text_6_BC	F130	RpTextIndex(T2:W5,D130,E130)	s	B:C#2
+case	rp_text_7_B	F131	RpTextIndex(T2:W5,D131,E131)	s	B:B#1
+case	rp_text_7_2	F132	RpTextIndex(T2:W5,D132,E132)	s	err 1004
+case	rp_text_8_B	F133	RpTextIndex(T2:W5,D133,E133)	s	B:B#1
+case	rp_text_8_2	F134	RpTextIndex(T2:W5,D134,E134)	s	err 1004
+case	rp_text_9_B	F135	RpTextIndex(T2:W5,D135,E135)	s	B:B#1
+case	rp_text_9_2	F136	RpTextIndex(T2:W5,D136,E136)	s	err 1004
+case	rp_text_10_B	F137	RpTextIndex(T2:W5,D137,E137)	s	err 1004
+case	rp_text_10_2	F138	RpTextIndex(T2:W5,D138,E138)	s	T3:W3#1
+case	rp_text_10_23	F139	RpTextIndex(T2:W5,D139,E139)	s	T3:W4#2
+case	rp_text_11_B	F140	RpTextIndex(T2:W5,D140,E140)	s	err 1004
+case	rp_text_11_2	F141	RpTextIndex(T2:W5,D141,E141)	s	2:2#1
+case	rp_text_11_23	F142	RpTextIndex(T2:W5,D142,E142)	s	2:3#2
+case	rp_text_12_B	F143	RpTextIndex(T2:W5,D143,E143)	s	B:B#1
+case	rp_text_12_2	F144	RpTextIndex(T2:W5,D144,E144)	s	err 1004
+case	rp_text_13_B	F145	RpTextIndex(T2:W5,D145,E145)	s	U2:U5#1
+case	rp_text_13_2	F146	RpTextIndex(T2:W5,D146,E146)	s	err 1004
+case	rp_text_14_B	F147	RpTextIndex(T2:W5,D147,E147)	s	B:B#1
+case	rp_text_14_2	F148	RpTextIndex(T2:W5,D148,E148)	s	err 1004
+case	rp_text_15_B	F149	RpTextIndex(T2:W5,D149,E149)	s	U2:U5#1
+case	rp_text_15_2	F150	RpTextIndex(T2:W5,D150,E150)	s	err 1004
+case	rp_text_15_BC	F151	RpTextIndex(T2:W5,D151,E151)	s	U2:U5#1
+case	rp_text_16_B	F152	RpTextIndex(T2:W5,D152,E152)	s	U2:U5#1
+case	rp_text_16_2	F153	RpTextIndex(T2:W5,D153,E153)	s	err 1004
+case	rp_literal_1	E154	RpLiteralIndex(T2:W5,D154)	s	U2:U5#1 U2:U5
+case	rp_literal_2	E155	RpLiteralIndex(T2:W5,D155)	s	U2:V5#2 U2:U5
+case	rp_literal_3	E156	RpLiteralIndex(T2:W5,D156)	s	U2:V5#2 U2:U5
+case	rp_literal_4	E157	RpLiteralIndex(T2:W5,D157)	s	U2:V5#2 U2:U5
+case	rp_literal_5	E158	RpLiteralIndex(T2:W5,D158)	s	err 1004
+case	rp_literal_6	E159	RpLiteralIndex(T2:W5,D159)	s	err 13
+case	rp_literal_7	E160	RpLiteralIndex(T2:W5,D160)	s	AU2:AU5#1 AU2:AU5
+case	rp_literal_8	E161	RpLiteralIndex(T2:W5,D161)	s	T3:W3#1 T3:W3
+case	rp_literal_9	E162	RpLiteralIndex(T2:W5,D162)	s	T3:W4#2 T3:W3
+case	rp_literal_10	E163	RpLiteralIndex(T2:W5,D163)	s	T3:W4#2 T3:W3
+case	rp_literal_11	E164	RpLiteralIndex(T2:W5,D164)	s	err 1004
+case	rp_literal_12	E165	RpLiteralIndex(T2:W5,D165)	s	T10:W11#2 T10:W10
+case	rp_literal_13	E166	RpLiteralIndex(T2:W5,D166)	s	C:C#1 C:C
+case	rp_literal_14	E167	RpLiteralIndex(T2:W5,D167)	s	3:3#1 3:3
+case	rp_literal_15	E168	RpLiteralIndex(T2:W5,D168)	s	3:4#2 3:3
+case	rp_literal_16	E169	RpLiteralIndex(T2:W5,D169)	s	T:U#2 T:T
+case	rp_literal_17	E170	RpLiteralIndex(T2:W5,D170)	s	err 13
+case	rp_literal_18	E171	RpLiteralIndex(T2:W5,D171)	s	T2:U3#2 T2:U2
+case	rp_literal_19	E172	RpLiteralIndex(T2:W5,D172)	s	err 1004
+case	rp_literal_20	E173	RpLiteralIndex(T2:W5,D173)	s	T3:W3#1 T3:W3
+case	rp_literal_21	E174	RpLiteralIndex(T2:W5,D174)	s	err 1004
+case	rp_literal_22	E175	RpLiteralIndex(T2:W5,D175)	s	err 1004
+case	rp_literal_23	E176	RpLiteralIndex(T2:W5,D176)	s	err 1004
+case	rp_literal_24	E177	RpLiteralIndex(T2:W5,D177)	s	T3:W3#1 T3:W3
+case	rp_literal_25	E178	RpLiteralIndex(T2:W5,D178)	s	err 1004
+case	rp_literal_26	E179	RpLiteralIndex(T2:W5,D179)	s	err 1004
+case	rp_literal_27	E180	RpLiteralIndex(T2:W5,D180)	s	U2#1 U2
+case	rp_literal_28	E181	RpLiteralIndex(T2:W5,D181)	s	T2:W3#8 T2
+case	rp_literal_29	E182	RpLiteralIndex(T2:W5,D182)	s	T2:W2#1 T2:W2
+case	rp_literal_30	E183	RpLiteralIndex(T2:W5,D183)	s	T2:W2#4 T2
+case	rp_literal_31	E184	RpLiteralIndex(T2:W5,D184)	s	U3#1 U3
+case	rp_literal_32	E185	RpLiteralIndex(T2:W5,D185)	s	T2:W5#16 T2
+case	rp_all_1	D186	RpAllCells(C186)	s	err 6
+case	rp_all_2	D187	RpAllCells(C187)	s	1048576 16384
+case	rp_all_3	D188	RpAllCells(C188)	s	$1:$1048576 $1:$1048576
+case	rp_all_4	D189	RpAllCells(C189)	s	U3:V4#4
+case	rp_all_5	D190	RpAllCells(C190)	s	1048576 16384 1048576
+case	rp_all_6	D191	RpAllCells(C191)	s	$1:$1048576 $1:$1048576
+case	rp_all_7	D192	RpAllCells(C192)	s	$U$3$T$3:$U$3

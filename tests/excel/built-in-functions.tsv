@@ -1,0 +1,1973 @@
+# Excel's saved results for the built-in-functions VBA test workbook. Generated; don't edit.
+sheet	built-in-functions	355	7
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	bf_reverse_1
+cell	B2	s	BfReverse
+cell	C2	s	abc
+cell	D2	s	String:cba|String:yxcba|String:abc
+cell	A3	s	bf_reverse_2
+cell	B3	s	BfReverse
+cell	C3	s	
+cell	D3	s	String:|String:yx|String:
+cell	A4	s	bf_reverse_3
+cell	B4	s	BfReverse
+cell	D4	s	String:|String:yx|String:
+cell	A5	s	bf_reverse_4
+cell	B5	s	BfReverse
+cell	C5	n	12.5
+cell	D5	s	String:5.21|String:yx5.21|String:12.5
+cell	A6	s	bf_reverse_5
+cell	B6	s	BfReverse
+cell	C6	b	TRUE
+cell	D6	s	String:eurT|String:yxeurT|String:True
+cell	A7	s	bf_reverse_6
+cell	B7	s	BfReverse
+cell	C7	e	#N/A
+cell	D7	s	err 13
+cell	A8	s	bf_reversenull_8
+cell	B8	s	BfReverseNull
+cell	C8	s	err 94
+cell	A9	s	bf_strconv_9
+cell	B9	s	BfStrConv
+cell	C9	s	hello world
+cell	D9	n	1.0
+cell	E9	s	String:HELLO WORLD
+cell	A10	s	bf_strconv_10
+cell	B10	s	BfStrConv
+cell	C10	s	hello world
+cell	D10	n	2.0
+cell	E10	s	String:hello world
+cell	A11	s	bf_strconv_11
+cell	B11	s	BfStrConv
+cell	C11	s	hello world
+cell	D11	n	3.0
+cell	E11	s	String:Hello World
+cell	A12	s	bf_strconv_12
+cell	B12	s	BfStrConv
+cell	C12	s	ÉCOLE d'été
+cell	D12	n	1.0
+cell	E12	s	String:ÉCOLE D'ÉTÉ
+cell	A13	s	bf_strconv_13
+cell	B13	s	BfStrConv
+cell	C13	s	ÉCOLE d'été
+cell	D13	n	2.0
+cell	E13	s	String:école d'été
+cell	A14	s	bf_strconv_14
+cell	B14	s	BfStrConv
+cell	C14	s	ÉCOLE d'été
+cell	D14	n	3.0
+cell	E14	s	String:École D'été
+cell	A15	s	bf_strconv_15
+cell	B15	s	BfStrConv
+cell	C15	n	12.0
+cell	D15	n	1.0
+cell	E15	s	String:12
+cell	A16	s	bf_strconv_16
+cell	B16	s	BfStrConv
+cell	C16	n	12.0
+cell	D16	n	2.0
+cell	E16	s	String:12
+cell	A17	s	bf_strconv_17
+cell	B17	s	BfStrConv
+cell	C17	n	12.0
+cell	D17	n	3.0
+cell	E17	s	String:12
+cell	A18	s	bf_strconv_18
+cell	B18	s	BfStrConv
+cell	C18	s	abc
+cell	D18	n	0.0
+cell	E18	s	String:abc
+cell	A19	s	bf_strconv_21
+cell	B19	s	BfStrConv
+cell	C19	s	abc
+cell	D19	n	5.0
+cell	E19	s	err 5
+cell	A20	s	bf_strconv_22
+cell	B20	s	BfStrConv
+cell	C20	s	abc
+cell	D20	n	7.0
+cell	E20	s	err 5
+cell	A21	s	bf_strconv_23
+cell	B21	s	BfStrConv
+cell	C21	s	abc
+cell	D21	n	-1.0
+cell	E21	s	err 5
+cell	A22	s	bf_strconv_24
+cell	B22	s	BfStrConv
+cell	C22	s	abc
+cell	D22	n	4.0
+cell	E22	s	err 5
+cell	A23	s	bf_strconv_25
+cell	B23	s	BfStrConv
+cell	C23	s	abc
+cell	D23	n	8.0
+cell	E23	s	err 5
+cell	A24	s	bf_proper_26
+cell	B24	s	BfProper
+cell	C24	s	o'neill mc-donald
+cell	D24	s	O'neill Mc-donald|O'NEILL MC-DONALD|o'neill mc-donald
+cell	A25	s	bf_proper_27
+cell	B25	s	BfProper
+cell	C25	s	one,two.three;four/five_six
+cell	D25	s	One,two.three;four/five_six|ONE,TWO.THREE;FOUR/FIVE_SIX|one,two.three;four/five_six
+cell	A26	s	bf_proper_28
+cell	B26	s	BfProper
+cell	C26	s	ß straße ﬁn
+cell	D26	s	ß Straße ?n|ß STRAßE ?N|ß straße ?n
+cell	A27	s	bf_proper_29
+cell	B27	s	BfProper
+cell	C27	s	3rd place  x
+cell	D27	s	3rd Place  X|3RD PLACE  X|3rd place  x
+cell	A28	s	bf_filter_31
+cell	B28	s	BfFilter
+cell	C28	s	ab,b,Bc,d
+cell	D28	s	b
+cell	E28	b	TRUE
+cell	F28	n	0.0
+cell	G28	s	String() 0 1 ab,b
+cell	A29	s	bf_filter_32
+cell	B29	s	BfFilter
+cell	C29	s	ab,b,Bc,d
+cell	D29	s	b
+cell	E29	b	FALSE
+cell	F29	n	0.0
+cell	G29	s	String() 0 1 Bc,d
+cell	A30	s	bf_filter_33
+cell	B30	s	BfFilter
+cell	C30	s	ab,b,Bc,d
+cell	D30	s	b
+cell	E30	b	TRUE
+cell	F30	n	1.0
+cell	G30	s	String() 0 2 ab,b,Bc
+cell	A31	s	bf_filter_34
+cell	B31	s	BfFilter
+cell	C31	s	ab,b
+cell	D31	s	z
+cell	E31	b	TRUE
+cell	F31	n	0.0
+cell	G31	s	String() 0 -1 
+cell	A32	s	bf_filter_35
+cell	B32	s	BfFilter
+cell	C32	s	ab,b
+cell	D32	s	
+cell	E32	b	TRUE
+cell	F32	n	0.0
+cell	G32	s	String() 0 1 ab,b
+cell	A33	s	bf_filter_36
+cell	B33	s	BfFilter
+cell	C33	s	ab,b
+cell	D33	s	
+cell	E33	b	FALSE
+cell	F33	n	0.0
+cell	G33	s	String() 0 -1 
+cell	A34	s	bf_filter_37
+cell	B34	s	BfFilter
+cell	C34	s	
+cell	D34	s	b
+cell	E34	b	TRUE
+cell	F34	n	0.0
+cell	G34	s	String() 0 -1 
+cell	A35	s	bf_filter_38
+cell	B35	s	BfFilter
+cell	C35	s	ab,b
+cell	D35	s	b
+cell	E35	b	TRUE
+cell	F35	n	2.0
+cell	G35	s	err 5
+cell	A36	s	bf_filter_39
+cell	B36	s	BfFilter
+cell	C36	s	ab,b
+cell	D36	s	b
+cell	E36	b	TRUE
+cell	F36	n	3.0
+cell	G36	s	String() 0 1 ab,b
+cell	A37	s	bf_filter_40
+cell	B37	s	BfFilter
+cell	C37	s	ab,b
+cell	D37	s	b
+cell	E37	b	TRUE
+cell	F37	n	-1.0
+cell	G37	s	err 5
+cell	A38	s	bf_filterkinds_41
+cell	B38	s	BfFilterKinds
+cell	C38	n	1.0
+cell	D38	s	String() 0 1 ab,b
+cell	A39	s	bf_filterkinds_42
+cell	B39	s	BfFilterKinds
+cell	C39	n	2.0
+cell	D39	s	err 94
+cell	A40	s	bf_filterkinds_43
+cell	B40	s	BfFilterKinds
+cell	C40	n	3.0
+cell	D40	s	err 13
+cell	A41	s	bf_filterkinds_44
+cell	B41	s	BfFilterKinds
+cell	C41	n	4.0
+cell	D41	s	err 13
+cell	A42	s	bf_filterkinds_45
+cell	B42	s	BfFilterKinds
+cell	C42	n	5.0
+cell	D42	s	err 13
+cell	A43	s	bf_filterkinds_46
+cell	B43	s	BfFilterKinds
+cell	C43	n	6.0
+cell	D43	s	String() 0 0 x2
+cell	A44	s	bf_filterkinds_47
+cell	B44	s	BfFilterKinds
+cell	C44	n	7.0
+cell	D44	s	String() 0 2 ,b,
+cell	A45	s	bf_filterkinds_48
+cell	B45	s	BfFilterKinds
+cell	C45	n	8.0
+cell	D45	s	String() 0 -1 
+cell	A46	s	bf_bytes_49
+cell	B46	s	BfBytes
+cell	C46	s	abcdef
+cell	D46	s	Long:12|4:61 62 |2:66 |2:62 |8:63 64 65 66 
+cell	A47	s	bf_bytes_50
+cell	B47	s	BfBytes
+cell	C47	s	é😀
+cell	D47	s	Long:6|4:E9 D83D |2:DE00 |2:D83D |2:DE00 
+cell	A48	s	bf_bytes_51
+cell	B48	s	BfBytes
+cell	C48	s	
+cell	D48	s	Long:0|0:|0:|0:|0:
+cell	A49	s	bf_bytes_52
+cell	B49	s	BfBytes
+cell	C49	s	a
+cell	D49	s	Long:2|2:61 |2:61 |0:|0:
+cell	A50	s	bf_bytesodd_53
+cell	B50	s	BfBytesOdd
+cell	C50	s	abcdef
+cell	D50	s	3 3 3 1 1 2 True
+cell	A51	s	bf_bytesodd_54
+cell	B51	s	BfBytesOdd
+cell	C51	s	ab
+cell	D51	s	3 3 3 1 1 2 True
+cell	A52	s	bf_ascb_55
+cell	B52	s	BfAscB
+cell	C52	s	abcb
+cell	D52	s	Byte:97 Long:3 Long:7 Long:0 Byte:0
+cell	A53	s	bf_ascb_56
+cell	B53	s	BfAscB
+cell	C53	s	é
+cell	D53	s	Byte:233 Long:0 Long:0 Long:0 Byte:0
+cell	A54	s	bf_ascb_57
+cell	B54	s	BfAscB
+cell	C54	s	
+cell	D54	s	err 5
+cell	A55	s	bf_lenb_58
+cell	B55	s	BfLenB
+cell	C55	s	4 8 10 2 6 Null
+cell	A56	s	bf_rgb_59
+cell	B56	s	BfRgb
+cell	C56	n	1.0
+cell	D56	n	2.0
+cell	E56	n	3.0
+cell	F56	s	Long:197121
+cell	A57	s	bf_rgb_60
+cell	B57	s	BfRgb
+cell	C57	n	255.0
+cell	D57	n	255.0
+cell	E57	n	255.0
+cell	F57	s	Long:16777215
+cell	A58	s	bf_rgb_61
+cell	B58	s	BfRgb
+cell	C58	n	300.0
+cell	D58	n	0.0
+cell	E58	n	0.0
+cell	F58	s	Long:255
+cell	A59	s	bf_rgb_62
+cell	B59	s	BfRgb
+cell	C59	n	-1.0
+cell	D59	n	0.0
+cell	E59	n	0.0
+cell	F59	s	err 5
+cell	A60	s	bf_rgb_63
+cell	B60	s	BfRgb
+cell	C60	n	0.5
+cell	D60	n	1.5
+cell	E60	n	2.5
+cell	F60	s	Long:131584
+cell	A61	s	bf_rgb_64
+cell	B61	s	BfRgb
+cell	C61	s	10
+cell	D61	n	0.0
+cell	E61	n	0.0
+cell	F61	s	Long:10
+cell	A62	s	bf_rgb_65
+cell	B62	s	BfRgb
+cell	C62	n	40000.0
+cell	D62	n	0.0
+cell	E62	n	0.0
+cell	F62	s	err 6
+cell	A63	s	bf_qbcolor_66
+cell	B63	s	BfQbColor
+cell	C63	n	0.0
+cell	D63	s	Long:0
+cell	A64	s	bf_qbcolor_67
+cell	B64	s	BfQbColor
+cell	C64	n	1.0
+cell	D64	s	Long:8388608
+cell	A65	s	bf_qbcolor_68
+cell	B65	s	BfQbColor
+cell	C65	n	2.0
+cell	D65	s	Long:32768
+cell	A66	s	bf_qbcolor_69
+cell	B66	s	BfQbColor
+cell	C66	n	3.0
+cell	D66	s	Long:8421376
+cell	A67	s	bf_qbcolor_70
+cell	B67	s	BfQbColor
+cell	C67	n	4.0
+cell	D67	s	Long:128
+cell	A68	s	bf_qbcolor_71
+cell	B68	s	BfQbColor
+cell	C68	n	5.0
+cell	D68	s	Long:8388736
+cell	A69	s	bf_qbcolor_72
+cell	B69	s	BfQbColor
+cell	C69	n	6.0
+cell	D69	s	Long:32896
+cell	A70	s	bf_qbcolor_73
+cell	B70	s	BfQbColor
+cell	C70	n	7.0
+cell	D70	s	Long:12632256
+cell	A71	s	bf_qbcolor_74
+cell	B71	s	BfQbColor
+cell	C71	n	8.0
+cell	D71	s	Long:8421504
+cell	A72	s	bf_qbcolor_75
+cell	B72	s	BfQbColor
+cell	C72	n	9.0
+cell	D72	s	Long:16711680
+cell	A73	s	bf_qbcolor_76
+cell	B73	s	BfQbColor
+cell	C73	n	10.0
+cell	D73	s	Long:65280
+cell	A74	s	bf_qbcolor_77
+cell	B74	s	BfQbColor
+cell	C74	n	11.0
+cell	D74	s	Long:16776960
+cell	A75	s	bf_qbcolor_78
+cell	B75	s	BfQbColor
+cell	C75	n	12.0
+cell	D75	s	Long:255
+cell	A76	s	bf_qbcolor_79
+cell	B76	s	BfQbColor
+cell	C76	n	13.0
+cell	D76	s	Long:16711935
+cell	A77	s	bf_qbcolor_80
+cell	B77	s	BfQbColor
+cell	C77	n	14.0
+cell	D77	s	Long:65535
+cell	A78	s	bf_qbcolor_81
+cell	B78	s	BfQbColor
+cell	C78	n	15.0
+cell	D78	s	Long:16777215
+cell	A79	s	bf_qbcolor_82
+cell	B79	s	BfQbColor
+cell	C79	n	16.0
+cell	D79	s	err 5
+cell	A80	s	bf_qbcolor_83
+cell	B80	s	BfQbColor
+cell	C80	n	-1.0
+cell	D80	s	err 5
+cell	A81	s	bf_qbcolor_84
+cell	B81	s	BfQbColor
+cell	C81	n	1.5
+cell	D81	s	Long:32768
+cell	A82	s	bf_partition_85
+cell	B82	s	BfPartition
+cell	C82	n	5.0
+cell	D82	n	0.0
+cell	E82	n	100.0
+cell	F82	n	10.0
+cell	G82	s	String:  0:  9
+cell	A83	s	bf_partition_86
+cell	B83	s	BfPartition
+cell	C83	n	0.0
+cell	D83	n	0.0
+cell	E83	n	100.0
+cell	F83	n	10.0
+cell	G83	s	String:  0:  9
+cell	A84	s	bf_partition_87
+cell	B84	s	BfPartition
+cell	C84	n	100.0
+cell	D84	n	0.0
+cell	E84	n	100.0
+cell	F84	n	10.0
+cell	G84	s	String:100:100
+cell	A85	s	bf_partition_88
+cell	B85	s	BfPartition
+cell	C85	n	101.0
+cell	D85	n	0.0
+cell	E85	n	100.0
+cell	F85	n	10.0
+cell	G85	s	String:101:   
+cell	A86	s	bf_partition_89
+cell	B86	s	BfPartition
+cell	C86	n	-1.0
+cell	D86	n	0.0
+cell	E86	n	100.0
+cell	F86	n	10.0
+cell	G86	s	String:   : -1
+cell	A87	s	bf_partition_90
+cell	B87	s	BfPartition
+cell	C87	n	5.0
+cell	D87	n	1.0
+cell	E87	n	9.0
+cell	F87	n	3.0
+cell	G87	s	String: 4: 6
+cell	A88	s	bf_partition_91
+cell	B88	s	BfPartition
+cell	C88	n	9.0
+cell	D88	n	1.0
+cell	E88	n	10.0
+cell	F88	n	3.0
+cell	G88	s	String: 7: 9
+cell	A89	s	bf_partition_92
+cell	B89	s	BfPartition
+cell	C89	n	10.0
+cell	D89	n	1.0
+cell	E89	n	10.0
+cell	F89	n	3.0
+cell	G89	s	String:10:10
+cell	A90	s	bf_partition_93
+cell	B90	s	BfPartition
+cell	C90	n	5.0
+cell	D90	n	0.0
+cell	E90	n	10.0
+cell	F90	n	1.0
+cell	G90	s	String: 5: 5
+cell	A91	s	bf_partition_94
+cell	B91	s	BfPartition
+cell	C91	n	5.5
+cell	D91	n	0.0
+cell	E91	n	10.0
+cell	F91	n	5.0
+cell	G91	s	String: 5: 9
+cell	A92	s	bf_partition_95
+cell	B92	s	BfPartition
+cell	C92	n	5.0
+cell	D92	n	10.0
+cell	E92	n	0.0
+cell	F92	n	5.0
+cell	G92	s	err 5
+cell	A93	s	bf_partition_96
+cell	B93	s	BfPartition
+cell	C93	n	5.0
+cell	D93	n	-1.0
+cell	E93	n	10.0
+cell	F93	n	5.0
+cell	G93	s	err 5
+cell	A94	s	bf_partition_97
+cell	B94	s	BfPartition
+cell	C94	n	5.0
+cell	D94	n	0.0
+cell	E94	n	10.0
+cell	F94	n	0.0
+cell	G94	s	err 5
+cell	A95	s	bf_partition_98
+cell	B95	s	BfPartition
+cell	C95	n	5.0
+cell	D95	n	0.0
+cell	E95	n	0.0
+cell	F95	n	5.0
+cell	G95	s	err 5
+cell	A96	s	bf_partition_99
+cell	B96	s	BfPartition
+cell	C96	n	12345.0
+cell	D96	n	10000.0
+cell	E96	n	99999.0
+cell	F96	n	500.0
+cell	G96	s	String: 12000: 12499
+cell	A97	s	bf_partition_100
+cell	B97	s	BfPartition
+cell	C97	n	7.0
+cell	D97	n	0.0
+cell	E97	n	10.0
+cell	F97	n	20.0
+cell	G97	s	String: 0:10
+cell	A98	s	bf_partition_101
+cell	B98	s	BfPartition
+cell	C98	s	5
+cell	D98	n	0.0
+cell	E98	n	10.0
+cell	F98	n	5.0
+cell	G98	s	String: 5: 9
+cell	A99	s	bf_partition_102
+cell	B99	s	BfPartition
+cell	C99	s	x
+cell	D99	n	0.0
+cell	E99	n	10.0
+cell	F99	n	5.0
+cell	G99	s	err 13
+cell	A100	s	bf_partitionnull_103
+cell	B100	s	BfPartitionNull
+cell	C100	s	Null
+cell	A101	s	bf_isdate_104
+cell	B101	s	BfIsDate
+cell	C101	s	31/01/2020
+cell	D101	b	TRUE
+cell	A102	s	bf_isdate_105
+cell	B102	s	BfIsDate
+cell	C102	s	1/31/2020
+cell	D102	b	TRUE
+cell	A103	s	bf_isdate_106
+cell	B103	s	BfIsDate
+cell	C103	s	2020-01-31
+cell	D103	b	TRUE
+cell	A104	s	bf_isdate_107
+cell	B104	s	BfIsDate
+cell	C104	s	31 January 2020
+cell	D104	b	TRUE
+cell	A105	s	bf_isdate_108
+cell	B105	s	BfIsDate
+cell	C105	s	Jan 5, 2021
+cell	D105	b	TRUE
+cell	A106	s	bf_isdate_110
+cell	B106	s	BfIsDate
+cell	C106	s	12:30
+cell	D106	b	TRUE
+cell	A107	s	bf_isdate_111
+cell	B107	s	BfIsDate
+cell	C107	s	6:15 PM
+cell	D107	b	TRUE
+cell	A108	s	bf_isdate_112
+cell	B108	s	BfIsDate
+cell	C108	s	31/01/2020 18:00
+cell	D108	b	TRUE
+cell	A109	s	bf_isdate_113
+cell	B109	s	BfIsDate
+cell	C109	s	32/01/2020
+cell	D109	b	FALSE
+cell	A110	s	bf_isdate_114
+cell	B110	s	BfIsDate
+cell	C110	s	abc
+cell	D110	b	FALSE
+cell	A111	s	bf_isdate_115
+cell	B111	s	BfIsDate
+cell	C111	s	
+cell	D111	b	FALSE
+cell	A112	s	bf_isdate_116
+cell	B112	s	BfIsDate
+cell	C112	s	1.5
+cell	D112	b	TRUE
+cell	A113	s	bf_isdate_117
+cell	B113	s	BfIsDate
+cell	C113	s	2020
+cell	D113	b	FALSE
+cell	A114	s	bf_isdate_118
+cell	B114	s	BfIsDate
+cell	C114	s	Jan 2020
+cell	D114	b	TRUE
+cell	A115	s	bf_isdate_119
+cell	B115	s	BfIsDate
+cell	C115	s	29/02/2021
+cell	D115	b	FALSE
+cell	A116	s	bf_isdate_120
+cell	B116	s	BfIsDate
+cell	C116	s	24:00
+cell	D116	b	FALSE
+cell	A117	s	bf_isdate_121
+cell	B117	s	BfIsDate
+cell	C117	n	45306.0
+cell	D117	b	FALSE
+cell	A118	s	bf_isdate_122
+cell	B118	s	BfIsDate
+cell	C118	b	TRUE
+cell	D118	b	FALSE
+cell	A119	s	bf_isdate_123
+cell	B119	s	BfIsDate
+cell	D119	b	FALSE
+cell	A120	s	bf_isdate_124
+cell	B120	s	BfIsDate
+cell	C120	d	45306.0
+cell	D120	b	TRUE
+cell	A121	s	bf_isdate_125
+cell	B121	s	BfIsDate
+cell	C121	e	#N/A
+cell	D121	b	FALSE
+cell	A122	s	bf_isdatekinds_126
+cell	B122	s	BfIsDateKinds
+cell	C122	s	TrueFalseFalseFalseFalseTrueFalseFalseFalse
+cell	A123	s	bf_datevalue_127
+cell	B123	s	BfDateValue
+cell	C123	s	31/01/2020
+cell	D123	s	Date:43861
+cell	A124	s	bf_timevalue_128
+cell	B124	s	BfTimeValue
+cell	C124	s	31/01/2020
+cell	D124	s	Date:0
+cell	A125	s	bf_datevalue_129
+cell	B125	s	BfDateValue
+cell	C125	s	1/31/2020
+cell	D125	s	Date:43861
+cell	A126	s	bf_timevalue_130
+cell	B126	s	BfTimeValue
+cell	C126	s	1/31/2020
+cell	D126	s	Date:0
+cell	A127	s	bf_datevalue_131
+cell	B127	s	BfDateValue
+cell	C127	s	2020-01-31
+cell	D127	s	Date:43861
+cell	A128	s	bf_timevalue_132
+cell	B128	s	BfTimeValue
+cell	C128	s	2020-01-31
+cell	D128	s	Date:0
+cell	A129	s	bf_datevalue_133
+cell	B129	s	BfDateValue
+cell	C129	s	31 January 2020
+cell	D129	s	Date:43861
+cell	A130	s	bf_timevalue_134
+cell	B130	s	BfTimeValue
+cell	C130	s	31 January 2020
+cell	D130	s	Date:0
+cell	A131	s	bf_datevalue_135
+cell	B131	s	BfDateValue
+cell	C131	s	Jan 5, 2021
+cell	D131	s	Date:44201
+cell	A132	s	bf_timevalue_136
+cell	B132	s	BfTimeValue
+cell	C132	s	Jan 5, 2021
+cell	D132	s	Date:0
+cell	A133	s	bf_datevalue_139
+cell	B133	s	BfDateValue
+cell	C133	s	12:30
+cell	D133	s	Date:0
+cell	A134	s	bf_timevalue_140
+cell	B134	s	BfTimeValue
+cell	C134	s	12:30
+cell	D134	s	Date:0.520833333
+cell	A135	s	bf_datevalue_141
+cell	B135	s	BfDateValue
+cell	C135	s	6:15 PM
+cell	D135	s	Date:0
+cell	A136	s	bf_timevalue_142
+cell	B136	s	BfTimeValue
+cell	C136	s	6:15 PM
+cell	D136	s	Date:0.760416667
+cell	A137	s	bf_datevalue_143
+cell	B137	s	BfDateValue
+cell	C137	s	31/01/2020 18:00
+cell	D137	s	Date:43861
+cell	A138	s	bf_timevalue_144
+cell	B138	s	BfTimeValue
+cell	C138	s	31/01/2020 18:00
+cell	D138	s	Date:0.75
+cell	A139	s	bf_datevalue_145
+cell	B139	s	BfDateValue
+cell	C139	s	32/01/2020
+cell	D139	s	err 13
+cell	A140	s	bf_timevalue_146
+cell	B140	s	BfTimeValue
+cell	C140	s	32/01/2020
+cell	D140	s	err 13
+cell	A141	s	bf_datevalue_147
+cell	B141	s	BfDateValue
+cell	C141	s	abc
+cell	D141	s	err 13
+cell	A142	s	bf_timevalue_148
+cell	B142	s	BfTimeValue
+cell	C142	s	abc
+cell	D142	s	err 13
+cell	A143	s	bf_datevalue_149
+cell	B143	s	BfDateValue
+cell	C143	s	
+cell	D143	s	err 13
+cell	A144	s	bf_timevalue_150
+cell	B144	s	BfTimeValue
+cell	C144	s	
+cell	D144	s	err 13
+cell	A145	s	bf_datevalue_151
+cell	B145	s	BfDateValue
+cell	C145	s	1.5
+cell	D145	s	Date:0
+cell	A146	s	bf_timevalue_152
+cell	B146	s	BfTimeValue
+cell	C146	s	1.5
+cell	D146	s	Date:0.045138889
+cell	A147	s	bf_datevalue_153
+cell	B147	s	BfDateValue
+cell	C147	s	2020
+cell	D147	s	err 13
+cell	A148	s	bf_timevalue_154
+cell	B148	s	BfTimeValue
+cell	C148	s	2020
+cell	D148	s	err 13
+cell	A149	s	bf_datevalue_155
+cell	B149	s	BfDateValue
+cell	C149	s	Jan 2020
+cell	D149	s	Date:43831
+cell	A150	s	bf_timevalue_156
+cell	B150	s	BfTimeValue
+cell	C150	s	Jan 2020
+cell	D150	s	Date:0
+cell	A151	s	bf_datevalue_157
+cell	B151	s	BfDateValue
+cell	C151	s	29/02/2021
+cell	D151	s	err 13
+cell	A152	s	bf_timevalue_158
+cell	B152	s	BfTimeValue
+cell	C152	s	29/02/2021
+cell	D152	s	err 13
+cell	A153	s	bf_datevalue_159
+cell	B153	s	BfDateValue
+cell	C153	s	24:00
+cell	D153	s	err 13
+cell	A154	s	bf_timevalue_160
+cell	B154	s	BfTimeValue
+cell	C154	s	24:00
+cell	D154	s	err 13
+cell	A155	s	bf_datevalue_161
+cell	B155	s	BfDateValue
+cell	C155	n	45306.75
+cell	D155	s	err 13
+cell	A156	s	bf_timevalue_162
+cell	B156	s	BfTimeValue
+cell	C156	n	45306.75
+cell	D156	s	err 13
+cell	A157	s	bf_datevalue_163
+cell	B157	s	BfDateValue
+cell	D157	s	err 13
+cell	A158	s	bf_timevalue_164
+cell	B158	s	BfTimeValue
+cell	D158	s	err 13
+cell	A159	s	bf_datevalue_165
+cell	B159	s	BfDateValue
+cell	C159	d	45306.5
+cell	D159	s	Date:45306
+cell	A160	s	bf_timevalue_166
+cell	B160	s	BfTimeValue
+cell	C160	d	45306.5
+cell	D160	s	Date:0.5
+cell	A161	s	bf_datevalue_167
+cell	B161	s	BfDateValue
+cell	C161	e	#N/A
+cell	D161	s	err 13
+cell	A162	s	bf_timevalue_168
+cell	B162	s	BfTimeValue
+cell	C162	e	#N/A
+cell	D162	s	err 13
+cell	A163	s	bf_monthname_170
+cell	B163	s	BfMonthName
+cell	C163	n	1.0
+cell	D163	s	String:January String:Jan String:January
+cell	A164	s	bf_monthname_171
+cell	B164	s	BfMonthName
+cell	C164	n	9.0
+cell	D164	s	String:September String:Sep String:September
+cell	A165	s	bf_monthname_172
+cell	B165	s	BfMonthName
+cell	C165	n	12.0
+cell	D165	s	String:December String:Dec String:December
+cell	A166	s	bf_monthname_173
+cell	B166	s	BfMonthName
+cell	C166	n	0.0
+cell	D166	s	err 5
+cell	A167	s	bf_monthname_174
+cell	B167	s	BfMonthName
+cell	C167	n	13.0
+cell	D167	s	err 5
+cell	A168	s	bf_monthname_175
+cell	B168	s	BfMonthName
+cell	C168	n	1.5
+cell	D168	s	String:February String:Feb String:February
+cell	A169	s	bf_monthname_176
+cell	B169	s	BfMonthName
+cell	C169	s	3
+cell	D169	s	String:March String:Mar String:March
+cell	A170	s	bf_monthname_177
+cell	B170	s	BfMonthName
+cell	C170	s	x
+cell	D170	s	err 13
+cell	A171	s	bf_weekdayname_178
+cell	B171	s	BfWeekdayName
+cell	C171	n	1.0
+cell	D171	n	1.0
+cell	E171	s	String:Monday String:Mon String:Sunday
+cell	A172	s	bf_weekdayname_179
+cell	B172	s	BfWeekdayName
+cell	C172	n	7.0
+cell	D172	n	1.0
+cell	E172	s	String:Sunday String:Sun String:Saturday
+cell	A173	s	bf_weekdayname_180
+cell	B173	s	BfWeekdayName
+cell	C173	n	1.0
+cell	D173	n	2.0
+cell	E173	s	String:Monday String:Mon String:Monday
+cell	A174	s	bf_weekdayname_181
+cell	B174	s	BfWeekdayName
+cell	C174	n	3.0
+cell	D174	n	0.0
+cell	E174	s	String:Wednesday String:Wed String:Wednesday
+cell	A175	s	bf_weekdayname_182
+cell	B175	s	BfWeekdayName
+cell	C175	n	0.0
+cell	D175	n	1.0
+cell	E175	s	err 5
+cell	A176	s	bf_weekdayname_183
+cell	B176	s	BfWeekdayName
+cell	C176	n	8.0
+cell	D176	n	1.0
+cell	E176	s	err 5
+cell	A177	s	bf_weekdayname_184
+cell	B177	s	BfWeekdayName
+cell	C177	n	2.0
+cell	D177	n	8.0
+cell	E177	s	err 5
+cell	A178	s	bf_weekdayname_185
+cell	B178	s	BfWeekdayName
+cell	C178	n	2.5
+cell	D178	n	3.0
+cell	E178	s	String:Tuesday String:Tue String:Wednesday
+cell	A179	s	bf_named_186
+cell	B179	s	BfNamed
+cell	C179	s	abcabc
+cell	D179	s	a-ca-c|a-cabc|a-ca-c|5|bc|ab|2|1+2|
+cell	A180	s	bf_named_187
+cell	B180	s	BfNamed
+cell	C180	s	xbz
+cell	D180	s	x-z|x-z|x-z|2|bz|xb|1|1+2|
+cell	A181	s	bf_namednumbers_188
+cell	B181	s	BfNamedNumbers
+cell	C181	n	2.345
+cell	D181	s	2.3|2.35|2.345|big|03/02/2020|02/01/2020|2|1|7|FF|xx| |-87.969098|Feb|
+cell	A182	s	bf_namednumbers_189
+cell	B182	s	BfNamedNumbers
+cell	C182	n	0.5
+cell	D182	s	0.5|0.50|0.500|small|03/02/2020|02/01/2020|2|1|7|FF|xx| |-87.969098|Feb|
+cell	A183	s	bf_reads_201
+cell	B183	s	BfReads
+cell	C183	s	1.5
+cell	D183	s	True 0.045139 0 0.045139
+cell	A184	s	bf_reads_202
+cell	B184	s	BfReads
+cell	C184	s	10.30
+cell	D184	s	True 0.4375 0 0.4375
+cell	A185	s	bf_reads_203
+cell	B185	s	BfReads
+cell	C185	s	1.5.20
+cell	D185	s	True 0.04537 0 0.04537
+cell	A186	s	bf_reads_204
+cell	B186	s	BfReads
+cell	C186	s	31.01.2020
+cell	D186	s	False err13 err13 err13
+cell	A187	s	bf_reads_205
+cell	B187	s	BfReads
+cell	C187	s	1.5.2020
+cell	D187	s	False err13 err13 err13
+cell	A188	s	bf_reads_206
+cell	B188	s	BfReads
+cell	C188	s	12.30.15
+cell	D188	s	True 0.521007 0 0.521007
+cell	A189	s	bf_reads_207
+cell	B189	s	BfReads
+cell	C189	s	25.5
+cell	D189	s	False 25.5 err13 err13
+cell	A190	s	bf_reads_209
+cell	B190	s	BfReads
+cell	C190	s	12
+cell	D190	s	False 12 err13 err13
+cell	A191	s	bf_reads_210
+cell	B191	s	BfReads
+cell	C191	s	5.75
+cell	D191	s	False 5.75 err13 err13
+cell	A192	s	bf_reads_211
+cell	B192	s	BfReads
+cell	C192	s	0.5
+cell	D192	s	True 0.003472 0 0.003472
+cell	A193	s	bf_reads_212
+cell	B193	s	BfReads
+cell	C193	s	2020.5
+cell	D193	s	False 2020.5 err13 err13
+cell	A194	s	bf_reads_213
+cell	B194	s	BfReads
+cell	C194	s	1/5/20
+cell	D194	s	True 43952 43952 0
+cell	A195	s	bf_reads_214
+cell	B195	s	BfReads
+cell	C195	s	1-5-2020
+cell	D195	s	True 43952 43952 0
+cell	A196	s	bf_reads_215
+cell	B196	s	BfReads
+cell	C196	s	1 5 2020
+cell	D196	s	True 43952 43952 0
+cell	A197	s	bf_reads_216
+cell	B197	s	BfReads
+cell	C197	s	January 2020
+cell	D197	s	True 43831 43831 0
+cell	A198	s	bf_reads_217
+cell	B198	s	BfReads
+cell	C198	s	2020 January
+cell	D198	s	True 43831 43831 0
+cell	A199	s	bf_reads_218
+cell	B199	s	BfReads
+cell	C199	s	Jan 40
+cell	D199	s	True 51136 51136 0
+cell	A200	s	bf_reads_219
+cell	B200	s	BfReads
+cell	C200	s	40 Jan
+cell	D200	s	True 51136 51136 0
+cell	A201	s	bf_reads_220
+cell	B201	s	BfReads
+cell	C201	s	5 Jan 40
+cell	D201	s	True 51140 51140 0
+cell	A202	s	bf_reads_221
+cell	B202	s	BfReads
+cell	C202	s	13/2020
+cell	D202	s	False err13 err13 err13
+cell	A203	s	bf_reads_222
+cell	B203	s	BfReads
+cell	C203	s	2/2020
+cell	D203	s	True 43862 43862 0
+cell	A204	s	bf_reads_223
+cell	B204	s	BfReads
+cell	C204	s	2020/2
+cell	D204	s	True 43862 43862 0
+cell	A205	s	bf_reads_224
+cell	B205	s	BfReads
+cell	C205	s	1/45
+cell	D205	s	True 52963 52963 0
+cell	A206	s	bf_reads_225
+cell	B206	s	BfReads
+cell	C206	s	10:30:15
+cell	D206	s	True 0.437674 0 0.437674
+cell	A207	s	bf_reads_226
+cell	B207	s	BfReads
+cell	C207	s	10:30 am
+cell	D207	s	True 0.4375 0 0.4375
+cell	A208	s	bf_reads_227
+cell	B208	s	BfReads
+cell	C208	s	6pm
+cell	D208	s	True 0.75 0 0.75
+cell	A209	s	bf_reads_228
+cell	B209	s	BfReads
+cell	C209	s	6 pm
+cell	D209	s	True 0.75 0 0.75
+cell	A210	s	bf_reads_229
+cell	B210	s	BfReads
+cell	C210	s	25:00
+cell	D210	s	False err13 err13 err13
+cell	A211	s	bf_reads_230
+cell	B211	s	BfReads
+cell	C211	s	10:60
+cell	D211	s	False err13 err13 err13
+cell	A212	s	bf_reads_231
+cell	B212	s	BfReads
+cell	C212	s	2020-01-31T10:00:00
+cell	D212	s	False err13 err13 err13
+cell	A213	s	bf_reads_232
+cell	B213	s	BfReads
+cell	C213	s	2020-01-31 10:00
+cell	D213	s	True 43861.416667 43861 0.416667
+cell	A214	s	bf_reads_233
+cell	B214	s	BfReads
+cell	C214	s	Friday 31 January 2020
+cell	D214	s	False err13 err13 err13
+cell	A215	s	bf_reads_234
+cell	B215	s	BfReads
+cell	C215	s	31st January 2020
+cell	D215	s	False err13 err13 err13
+cell	A216	s	bf_reads_235
+cell	B216	s	BfReads
+cell	C216	s	31Jan2020
+cell	D216	s	False err13 err13 err13
+cell	A217	s	bf_reads_236
+cell	B217	s	BfReads
+cell	C217	s	1/2/3
+cell	D217	s	True 37653 37653 0
+cell	A218	s	bf_reads_237
+cell	B218	s	BfReads
+cell	C218	s	1/2/99
+cell	D218	s	True 36192 36192 0
+cell	A219	s	bf_reads_238
+cell	B219	s	BfReads
+cell	C219	s	12/31/99
+cell	D219	s	True 36525 36525 0
+cell	A220	s	bf_reads_239
+cell	B220	s	BfReads
+cell	C220	s	99/12/31
+cell	D220	s	True 36525 36525 0
+cell	A221	s	bf_reads_240
+cell	B221	s	BfReads
+cell	C221	s	1/1/10000
+cell	D221	s	False err13 err13 err13
+cell	A222	s	bf_reads_241
+cell	B222	s	BfReads
+cell	C222	s	1/1/0099
+cell	D222	s	True 36161 36161 0
+cell	A223	s	bf_reads_242
+cell	B223	s	BfReads
+cell	C223	s	$5
+cell	D223	s	False err13 err13 err13
+cell	A224	s	bf_reads_243
+cell	B224	s	BfReads
+cell	C224	s	1e3
+cell	D224	s	False 1000 err13 err13
+cell	A225	s	bf_reads_244
+cell	B225	s	BfReads
+cell	C225	s	-5
+cell	D225	s	False -5 err13 err13
+cell	A226	s	bf_reads_245
+cell	B226	s	BfReads
+cell	C226	s	 1/2/2020 
+cell	D226	s	True 43862 43862 0
+cell	A227	s	bf_thisyear_246
+cell	B227	s	BfThisYear
+cell	C227	s	5 Jan
+cell	D227	n	1.0
+cell	E227	n	5.0
+cell	F227	s	True True True
+cell	A228	s	bf_thisyear_247
+cell	B228	s	BfThisYear
+cell	C228	s	Jan 5
+cell	D228	n	1.0
+cell	E228	n	5.0
+cell	F228	s	True True True
+cell	A229	s	bf_thisyear_248
+cell	B229	s	BfThisYear
+cell	C229	s	1/5
+cell	D229	n	5.0
+cell	E229	n	1.0
+cell	F229	s	True True True
+cell	A230	s	bf_thisyear_249
+cell	B230	s	BfThisYear
+cell	C230	s	5/1
+cell	D230	n	1.0
+cell	E230	n	5.0
+cell	F230	s	True True True
+cell	A231	s	bf_thisyear_250
+cell	B231	s	BfThisYear
+cell	C231	s	1/13
+cell	D231	n	1.0
+cell	E231	n	13.0
+cell	F231	s	True True True
+cell	A232	s	bf_thisyear_251
+cell	B232	s	BfThisYear
+cell	C232	s	13-1
+cell	D232	n	1.0
+cell	E232	n	13.0
+cell	F232	s	True True True
+cell	A233	s	bf_thisyear_252
+cell	B233	s	BfThisYear
+cell	C233	s	5 January 10:00
+cell	D233	n	1.0
+cell	E233	n	5.0
+cell	F233	s	True True False
+cell	A234	s	bf_nulldates_253
+cell	B234	s	BfNullDates
+cell	C234	n	1.0
+cell	D234	s	err 94
+cell	A235	s	bf_nulldates_254
+cell	B235	s	BfNullDates
+cell	C235	n	2.0
+cell	D235	s	err 94
+cell	A236	s	bf_nulldates_255
+cell	B236	s	BfNullDates
+cell	C236	n	3.0
+cell	D236	s	43832 0.75
+cell	A237	s	bf_nulldates_256
+cell	B237	s	BfNullDates
+cell	C237	n	4.0
+cell	D237	s	err 94
+cell	A238	s	bf_nulldates_257
+cell	B238	s	BfNullDates
+cell	C238	n	5.0
+cell	D238	s	err 94
+cell	A239	s	bf_nulldates_258
+cell	B239	s	BfNullDates
+cell	C239	n	6.0
+cell	D239	s	Null
+cell	A240	s	bf_nulldates_259
+cell	B240	s	BfNullDates
+cell	C240	n	7.0
+cell	D240	s	NullNullNull
+cell	A241	s	bf_nulldates_260
+cell	B241	s	BfNullDates
+cell	C241	n	8.0
+cell	D241	s	Monday
+cell	A242	s	bf_nulldates_261
+cell	B242	s	BfNullDates
+cell	C242	n	9.0
+cell	D242	s	String:
+cell	A243	s	bf_nulldates_262
+cell	B243	s	BfNullDates
+cell	C243	n	10.0
+cell	D243	s	err 94
+cell	A244	s	bf_properafter_263
+cell	B244	s	BfProperAfter
+cell	C244	s	0 9 10 11 12 13 32 
+cell	A245	s	bf_ansi_264
+cell	B245	s	BfAnsi
+cell	C245	s	abc
+cell	D245	s	3 1 abc 12:61 0 62 0 63 0 98 9 abc
+cell	A246	s	bf_ansi_265
+cell	B246	s	BfAnsi
+cell	C246	s	é€x
+cell	D246	s	3 1 é€x 12:E9 0 AC 20 78 0 128 9 é€x
+cell	A247	s	bf_ansi_266
+cell	B247	s	BfAnsi
+cell	C247	s	ab
+cell	D247	s	2 1 ab 8:61 0 62 0 98 6 ab
+cell	A248	s	bf_ansicodes_267
+cell	B248	s	BfAnsiCodes
+cell	C248	s	ł
+cell	D248	s	108 2:6C l
+cell	A249	s	bf_ansicodes_268
+cell	B249	s	BfAnsiCodes
+cell	C249	s	Ā
+cell	D249	s	65 2:61 A
+cell	A250	s	bf_ansicodes_269
+cell	B250	s	BfAnsiCodes
+cell	C250	s	ﬁ
+cell	D250	s	63 2:3F ?
+cell	A251	s	bf_ansicodes_270
+cell	B251	s	BfAnsiCodes
+cell	C251	s	Ω
+cell	D251	s	79 2:6F O
+cell	A252	s	bf_ansicodes_271
+cell	B252	s	BfAnsiCodes
+cell	C252	s	α
+cell	D252	s	97 2:61 a
+cell	A253	s	bf_ansicodes_272
+cell	B253	s	BfAnsiCodes
+cell	C253	s	“
+cell	D253	s	147 2:201C “
+cell	A254	s	bf_ansicodes_273
+cell	B254	s	BfAnsiCodes
+cell	C254	s	′
+cell	D254	s	39 2:27 '
+cell	A255	s	bf_ansicodes_274
+cell	B255	s	BfAnsiCodes
+cell	C255	s	─
+cell	D255	s	45 2:2D -
+cell	A256	s	bf_ansicodes_275
+cell	B256	s	BfAnsiCodes
+cell	C256	s	你
+cell	D256	s	63 2:3F ?
+cell	A257	s	bf_ansicodes_276
+cell	B257	s	BfAnsiCodes
+cell	C257	s	😀
+cell	D257	s	63 4:3F 3F ??
+cell	A258	s	bf_ansicodes_277
+cell	B258	s	BfAnsiCodes
+cell	C258	s	Ž
+cell	D258	s	142 2:17E Ž
+cell	A259	s	bf_ansicodes_278
+cell	B259	s	BfAnsiCodes
+cell	C259	s	ő
+cell	D259	s	111 2:6F o
+cell	A260	s	bf_ansicodes_279
+cell	B260	s	BfAnsiCodes
+cell	C260	s	Ａ
+cell	D260	s	65 2:61 A
+cell	A261	s	bf_instrb_280
+cell	B261	s	BfInStrB
+cell	C261	s	abAB
+cell	D261	s	b
+cell	E261	n	1.0
+cell	F261	n	1.0
+cell	G261	s	Long:3
+cell	A262	s	bf_instrb_281
+cell	B262	s	BfInStrB
+cell	C262	s	abAB
+cell	D262	s	B
+cell	E262	n	1.0
+cell	F262	n	1.0
+cell	G262	s	Long:7
+cell	A263	s	bf_instrb_282
+cell	B263	s	BfInStrB
+cell	C263	s	abAB
+cell	D263	s	B
+cell	E263	n	1.0
+cell	F263	n	0.0
+cell	G263	s	Long:7
+cell	A264	s	bf_instrb_283
+cell	B264	s	BfInStrB
+cell	C264	s	abAB
+cell	D264	s	
+cell	E264	n	3.0
+cell	F264	n	0.0
+cell	G264	s	Long:3
+cell	A265	s	bf_instrb_284
+cell	B265	s	BfInStrB
+cell	C265	s	
+cell	D265	s	b
+cell	E265	n	1.0
+cell	F265	n	0.0
+cell	G265	s	Long:0
+cell	A266	s	bf_instrb_285
+cell	B266	s	BfInStrB
+cell	C266	s	ab
+cell	D266	s	b
+cell	E266	n	9.0
+cell	F266	n	0.0
+cell	G266	s	Long:0
+cell	A267	s	bf_instrb_286
+cell	B267	s	BfInStrB
+cell	C267	s	ab
+cell	D267	s	b
+cell	E267	n	0.0
+cell	F267	n	0.0
+cell	G267	s	err 5
+cell	A268	s	bf_instrb_287
+cell	B268	s	BfInStrB
+cell	C268	s	ab
+cell	D268	s	b
+cell	E268	n	1.0
+cell	F268	n	2.0
+cell	G268	s	Long:3
+cell	A269	s	bf_instrb_288
+cell	B269	s	BfInStrB
+cell	C269	s	ab
+cell	D269	s	b
+cell	E269	n	1.0
+cell	F269	n	5.0
+cell	G269	s	Long:3
+cell	A270	s	bf_filter_289
+cell	B270	s	BfFilter
+cell	C270	s	ab,b,Bc
+cell	D270	s	B
+cell	E270	b	TRUE
+cell	F270	n	3.0
+cell	G270	s	String() 0 2 ab,b,Bc
+cell	A271	s	bf_filter_290
+cell	B271	s	BfFilter
+cell	C271	s	ab,b,Bc
+cell	D271	s	B
+cell	E271	b	TRUE
+cell	F271	n	1033.0
+cell	G271	s	String() 0 2 ab,b,Bc
+cell	A272	s	bf_filter_291
+cell	B272	s	BfFilter
+cell	C272	s	ab,b,Bc
+cell	D272	s	b
+cell	E272	b	TRUE
+cell	F272	n	4.0
+cell	G272	s	String() 0 2 ab,b,Bc
+cell	A273	s	bf_partition_292
+cell	B273	s	BfPartition
+cell	C273	n	200.0
+cell	D273	n	0.0
+cell	E273	n	10.0
+cell	F273	n	1.0
+cell	G273	s	String:11:  
+cell	A274	s	bf_partition_293
+cell	B274	s	BfPartition
+cell	C274	n	-5.0
+cell	D274	n	0.0
+cell	E274	n	10.0
+cell	F274	n	1.0
+cell	G274	s	String:  :-1
+cell	A275	s	bf_partition_294
+cell	B275	s	BfPartition
+cell	C275	n	5.0
+cell	D275	n	10.0
+cell	E275	n	20.0
+cell	F275	n	1.0
+cell	G275	s	String:  : 9
+cell	A276	s	bf_partition_295
+cell	B276	s	BfPartition
+cell	C276	n	5.0
+cell	D276	n	2.0
+cell	E276	n	3.0
+cell	F276	n	1.0
+cell	G276	s	String:4: 
+cell	A277	s	bf_partition_296
+cell	B277	s	BfPartition
+cell	C277	n	2.5
+cell	D277	n	0.0
+cell	E277	n	10.0
+cell	F277	n	1.0
+cell	G277	s	String: 2: 2
+cell	A278	s	bf_partition_297
+cell	B278	s	BfPartition
+cell	C278	n	99.0
+cell	D278	n	0.0
+cell	E278	n	99.0
+cell	F278	n	10.0
+cell	G278	s	String: 90: 99
+cell	A279	s	bf_partition_298
+cell	B279	s	BfPartition
+cell	C279	n	100.0
+cell	D279	n	0.0
+cell	E279	n	99.0
+cell	F279	n	10.0
+cell	G279	s	String:100:   
+cell	A280	s	bf_reads_301
+cell	B280	s	BfReads
+cell	C280	s	1,234
+cell	D280	s	True -608492 -608492 0
+cell	A281	s	bf_reads_302
+cell	B281	s	BfReads
+cell	C281	s	12,500
+cell	D281	s	True -511003 -511003 0
+cell	A282	s	bf_reads_303
+cell	B282	s	BfReads
+cell	C282	s	1,234.5
+cell	D282	s	False 1234.5 err13 err13
+cell	A283	s	bf_reads_304
+cell	B283	s	BfReads
+cell	C283	s	1,234,567
+cell	D283	s	False 1234567 err13 err13
+cell	A284	s	bf_reads_305
+cell	B284	s	BfReads
+cell	C284	s	1 234
+cell	D284	s	True -608492 -608492 0
+cell	A285	s	bf_reads_306
+cell	B285	s	BfReads
+cell	C285	s	1,5,20
+cell	D285	s	True 43952 43952 0
+cell	A286	s	bf_reads_307
+cell	B286	s	BfReads
+cell	C286	s	5,75
+cell	D286	s	True 27515 27515 0
+cell	A287	s	bf_reads_309
+cell	B287	s	BfReads
+cell	C287	s	Friday, 31 January 2020
+cell	D287	s	False err13 err13 err13
+cell	A288	s	bf_reads_310
+cell	B288	s	BfReads
+cell	C288	s	Fri 31 Jan 2020
+cell	D288	s	False err13 err13 err13
+cell	A289	s	bf_reads_311
+cell	B289	s	BfReads
+cell	C289	s	31 Jan2020
+cell	D289	s	False err13 err13 err13
+cell	A290	s	bf_reads_312
+cell	B290	s	BfReads
+cell	C290	s	31-Jan-2020
+cell	D290	s	True 43861 43861 0
+cell	A291	s	bf_reads_313
+cell	B291	s	BfReads
+cell	C291	s	Jan-2020
+cell	D291	s	True 43831 43831 0
+cell	A292	s	bf_reads_314
+cell	B292	s	BfReads
+cell	C292	s	31 January, 2020
+cell	D292	s	True 43861 43861 0
+cell	A293	s	bf_reads_315
+cell	B293	s	BfReads
+cell	C293	s	1.234
+cell	D293	s	False 1.234 err13 err13
+cell	A294	s	bf_reads_316
+cell	B294	s	BfReads
+cell	C294	s	12.345
+cell	D294	s	False 12.345 err13 err13
+cell	A295	s	bf_reads_317
+cell	B295	s	BfReads
+cell	C295	s	1.2.3.4
+cell	D295	s	False err13 err13 err13
+cell	A296	s	bf_reads_318
+cell	B296	s	BfReads
+cell	C296	s	1/5/2020 10.30
+cell	D296	s	True 43952.4375 43952 0.4375
+cell	A297	s	bf_reads_319
+cell	B297	s	BfReads
+cell	C297	s	1:5
+cell	D297	s	True 0.045139 0 0.045139
+cell	A298	s	bf_reads_320
+cell	B298	s	BfReads
+cell	C298	s	1:5:7
+cell	D298	s	True 0.04522 0 0.04522
+cell	A299	s	bf_reads_321
+cell	B299	s	BfReads
+cell	C299	s	0:0
+cell	D299	s	True 0 0 0
+cell	A300	s	bf_reads_323
+cell	B300	s	BfReads
+cell	C300	s	1.5 pm
+cell	D300	s	True 0.545139 0 0.545139
+cell	A301	s	bf_reads_324
+cell	B301	s	BfReads
+cell	C301	s	5pm 1/2/2020
+cell	D301	s	True 43862.708333 43862 0.708333
+cell	A302	s	bf_reads_325
+cell	B302	s	BfReads
+cell	C302	s	5/
+cell	D302	s	False err13 err13 err13
+cell	A303	s	bf_reads_326
+cell	B303	s	BfReads
+cell	C303	s	/5
+cell	D303	s	False err13 err13 err13
+cell	A304	s	bf_reads_327
+cell	B304	s	BfReads
+cell	C304	s	£5
+cell	D304	s	False 5 err13 err13
+cell	A305	s	bf_reads_328
+cell	B305	s	BfReads
+cell	C305	s	1/2-2020
+cell	D305	s	True 43862 43862 0
+cell	A306	s	bf_reads_329
+cell	B306	s	BfReads
+cell	C306	s	31 01 2020
+cell	D306	s	True 43861 43861 0
+cell	A307	s	bf_reads_330
+cell	B307	s	BfReads
+cell	C307	s	0/1/2020
+cell	D307	s	False err13 err13 err13
+cell	A308	s	bf_reads_331
+cell	B308	s	BfReads
+cell	C308	s	2/30
+cell	D308	s	True 47515 47515 0
+cell	A309	s	bf_reads_332
+cell	B309	s	BfReads
+cell	C309	s	30/2
+cell	D309	s	True 47515 47515 0
+cell	A310	s	bf_reads_333
+cell	B310	s	BfReads
+cell	C310	s	Jan
+cell	D310	s	False err13 err13 err13
+cell	A311	s	bf_reads_334
+cell	B311	s	BfReads
+cell	C311	s	1/2/2020,
+cell	D311	s	False err13 err13 err13
+cell	A312	s	bf_reads_335
+cell	B312	s	BfReads
+cell	C312	s	2020/31/12
+cell	D312	s	False err13 err13 err13
+cell	A313	s	bf_reads_336
+cell	B313	s	BfReads
+cell	C313	s	31/2020/1
+cell	D313	s	False err13 err13 err13
+cell	A314	s	bf_reads_337
+cell	B314	s	BfReads
+cell	C314	s	2020 1 31
+cell	D314	s	True 43861 43861 0
+cell	A315	s	bf_reads_338
+cell	B315	s	BfReads
+cell	C315	s	1/2/20201
+cell	D315	s	False err13 err13 err13
+cell	A316	s	bf_thisyear_340
+cell	B316	s	BfThisYear
+cell	C316	s	1,5
+cell	D316	n	5.0
+cell	E316	n	1.0
+cell	F316	s	True True True
+cell	A317	s	bf_years_350
+cell	B317	s	BfYears
+cell	C317	n	0.0
+cell	D317	s	2000 2000 2000
+cell	A318	s	bf_years_351
+cell	B318	s	BfYears
+cell	C318	n	29.0
+cell	D318	s	2029 2029 2029
+cell	A319	s	bf_years_352
+cell	B319	s	BfYears
+cell	C319	n	30.0
+cell	D319	s	2030 2030 2030
+cell	A320	s	bf_years_353
+cell	B320	s	BfYears
+cell	C320	n	49.0
+cell	D320	s	2049 2049 2049
+cell	A321	s	bf_years_354
+cell	B321	s	BfYears
+cell	C321	n	50.0
+cell	D321	s	1950 1950 1950
+cell	A322	s	bf_years_355
+cell	B322	s	BfYears
+cell	C322	n	99.0
+cell	D322	s	1999 1999 1999
+cell	A323	s	bf_thisyear_341
+cell	B323	s	BfThisYear
+cell	C323	s	10,30
+cell	D323	n	10.0
+cell	E323	n	30.0
+cell	F323	s	True True True
+cell	A324	s	bf_thisyear_342
+cell	B324	s	BfThisYear
+cell	C324	s	1 5
+cell	D324	n	5.0
+cell	E324	n	1.0
+cell	F324	s	True True True
+cell	A325	s	bf_strconv_360
+cell	B325	s	BfStrConv
+cell	C325	s	ab cd
+cell	D325	n	65.0
+cell	E325	s	err 5
+cell	A326	s	bf_strconv_361
+cell	B326	s	BfStrConv
+cell	C326	s	ab cd
+cell	D326	n	66.0
+cell	E326	s	err 5
+cell	A327	s	bf_strconv_362
+cell	B327	s	BfStrConv
+cell	C327	s	ab cd
+cell	D327	n	67.0
+cell	E327	s	err 5
+cell	A328	s	bf_strconv_363
+cell	B328	s	BfStrConv
+cell	C328	s	ab cd
+cell	D328	n	129.0
+cell	E328	s	err 5
+cell	A329	s	bf_strconv_364
+cell	B329	s	BfStrConv
+cell	C329	s	ab cd
+cell	D329	n	16.0
+cell	E329	s	err 5
+cell	A330	s	bf_strconv_365
+cell	B330	s	BfStrConv
+cell	C330	s	ab cd
+cell	D330	n	32.0
+cell	E330	s	err 5
+cell	A331	s	bf_strconv_366
+cell	B331	s	BfStrConv
+cell	C331	s	ab cd
+cell	D331	n	256.0
+cell	E331	s	err 5
+cell	A332	s	bf_strconv_367
+cell	B332	s	BfStrConv
+cell	C332	s	ab cd
+cell	D332	n	192.0
+cell	E332	s	err 5
+cell	A333	s	bf_strconv_368
+cell	B333	s	BfStrConv
+cell	C333	s	ab cd
+cell	D333	n	10.0
+cell	E333	s	err 5
+cell	A334	s	bf_money_370
+cell	B334	s	BfMoney
+cell	C334	s	£5
+cell	D334	s	True 5
+cell	A335	s	bf_money_371
+cell	B335	s	BfMoney
+cell	C335	s	£1,234.50
+cell	D335	s	True 1234.5
+cell	A336	s	bf_money_372
+cell	B336	s	BfMoney
+cell	C336	s	-£5
+cell	D336	s	True -5
+cell	A337	s	bf_money_373
+cell	B337	s	BfMoney
+cell	C337	s	£-5
+cell	D337	s	True -5
+cell	A338	s	bf_money_374
+cell	B338	s	BfMoney
+cell	C338	s	5£
+cell	D338	s	True 5
+cell	A339	s	bf_money_375
+cell	B339	s	BfMoney
+cell	C339	s	(£5)
+cell	D339	s	True -5
+cell	A340	s	bf_money_376
+cell	B340	s	BfMoney
+cell	C340	s	£ 5
+cell	D340	s	True 5
+cell	A341	s	bf_money_377
+cell	B341	s	BfMoney
+cell	C341	s	$5
+cell	D341	s	False err 13
+cell	A342	s	bf_money_378
+cell	B342	s	BfMoney
+cell	C342	s	5%
+cell	D342	s	False err 13
+cell	A343	s	bf_money_379
+cell	B343	s	BfMoney
+cell	C343	s	£
+cell	D343	s	False err 13
+cell	A344	s	bf_money_380
+cell	B344	s	BfMoney
+cell	C344	s	5-
+cell	D344	s	True -5
+cell	A345	s	bf_money_381
+cell	B345	s	BfMoney
+cell	C345	s	- 5
+cell	D345	s	True -5
+cell	A346	s	bf_money_382
+cell	B346	s	BfMoney
+cell	C346	s	£5e2
+cell	D346	s	True 500
+cell	A347	s	bf_money_383
+cell	B347	s	BfMoney
+cell	C347	s	+£5
+cell	D347	s	True 5
+cell	A348	s	bf_money_384
+cell	B348	s	BfMoney
+cell	C348	s	£.5
+cell	D348	s	True 0.5
+cell	A349	s	bf_money_385
+cell	B349	s	BfMoney
+cell	C349	s	5 £
+cell	D349	s	True 5
+cell	A350	s	bf_money_386
+cell	B350	s	BfMoney
+cell	C350	s	(-5)
+cell	D350	s	False err 13
+cell	A351	s	bf_money_387
+cell	B351	s	BfMoney
+cell	C351	s	5 
+cell	D351	s	True 5
+cell	A352	s	bf_money_388
+cell	B352	s	BfMoney
+cell	C352	s	1e3£
+cell	D352	s	True 1000
+cell	A353	s	bf_nul_390
+cell	B353	s	BfNul
+cell	C353	s	ab
+cell	D353	s	ab
+cell	A354	s	bf_nul_391
+cell	B354	s	BfNulText
+cell	C354	s	ab
+cell	D354	s	ab
+cell	A355	s	bf_nul_392
+cell	B355	s	BfNulArray
+cell	C355	s	ab
+cell	D355	s	ab
+case	bf_reverse_1	D2	BfReverse(C2)	s	String:cba|String:yxcba|String:abc
+case	bf_reverse_2	D3	BfReverse(C3)	s	String:|String:yx|String:
+case	bf_reverse_3	D4	BfReverse(C4)	s	String:|String:yx|String:
+case	bf_reverse_4	D5	BfReverse(C5)	s	String:5.21|String:yx5.21|String:12.5
+case	bf_reverse_5	D6	BfReverse(C6)	s	String:eurT|String:yxeurT|String:True
+case	bf_reverse_6	D7	BfReverse(C7)	s	err 13
+case	bf_reversenull_8	C8	BfReverseNull()	s	err 94
+case	bf_strconv_9	E9	BfStrConv(C9,D9)	s	String:HELLO WORLD
+case	bf_strconv_10	E10	BfStrConv(C10,D10)	s	String:hello world
+case	bf_strconv_11	E11	BfStrConv(C11,D11)	s	String:Hello World
+case	bf_strconv_12	E12	BfStrConv(C12,D12)	s	String:ÉCOLE D'ÉTÉ
+case	bf_strconv_13	E13	BfStrConv(C13,D13)	s	String:école d'été
+case	bf_strconv_14	E14	BfStrConv(C14,D14)	s	String:École D'été
+case	bf_strconv_15	E15	BfStrConv(C15,D15)	s	String:12
+case	bf_strconv_16	E16	BfStrConv(C16,D16)	s	String:12
+case	bf_strconv_17	E17	BfStrConv(C17,D17)	s	String:12
+case	bf_strconv_18	E18	BfStrConv(C18,D18)	s	String:abc
+case	bf_strconv_21	E19	BfStrConv(C19,D19)	s	err 5
+case	bf_strconv_22	E20	BfStrConv(C20,D20)	s	err 5
+case	bf_strconv_23	E21	BfStrConv(C21,D21)	s	err 5
+case	bf_strconv_24	E22	BfStrConv(C22,D22)	s	err 5
+case	bf_strconv_25	E23	BfStrConv(C23,D23)	s	err 5
+case	bf_proper_26	D24	BfProper(C24)	s	O'neill Mc-donald|O'NEILL MC-DONALD|o'neill mc-donald
+case	bf_proper_27	D25	BfProper(C25)	s	One,two.three;four/five_six|ONE,TWO.THREE;FOUR/FIVE_SIX|one,two.three;four/five_six
+case	bf_proper_28	D26	BfProper(C26)	s	ß Straße ?n|ß STRAßE ?N|ß straße ?n
+case	bf_proper_29	D27	BfProper(C27)	s	3rd Place  X|3RD PLACE  X|3rd place  x
+case	bf_filter_31	G28	BfFilter(C28,D28,E28,F28)	s	String() 0 1 ab,b
+case	bf_filter_32	G29	BfFilter(C29,D29,E29,F29)	s	String() 0 1 Bc,d
+case	bf_filter_33	G30	BfFilter(C30,D30,E30,F30)	s	String() 0 2 ab,b,Bc
+case	bf_filter_34	G31	BfFilter(C31,D31,E31,F31)	s	String() 0 -1 
+case	bf_filter_35	G32	BfFilter(C32,D32,E32,F32)	s	String() 0 1 ab,b
+case	bf_filter_36	G33	BfFilter(C33,D33,E33,F33)	s	String() 0 -1 
+case	bf_filter_37	G34	BfFilter(C34,D34,E34,F34)	s	String() 0 -1 
+case	bf_filter_38	G35	BfFilter(C35,D35,E35,F35)	s	err 5
+case	bf_filter_39	G36	BfFilter(C36,D36,E36,F36)	s	String() 0 1 ab,b
+case	bf_filter_40	G37	BfFilter(C37,D37,E37,F37)	s	err 5
+case	bf_filterkinds_41	D38	BfFilterKinds(C38)	s	String() 0 1 ab,b
+case	bf_filterkinds_42	D39	BfFilterKinds(C39)	s	err 94
+case	bf_filterkinds_43	D40	BfFilterKinds(C40)	s	err 13
+case	bf_filterkinds_44	D41	BfFilterKinds(C41)	s	err 13
+case	bf_filterkinds_45	D42	BfFilterKinds(C42)	s	err 13
+case	bf_filterkinds_46	D43	BfFilterKinds(C43)	s	String() 0 0 x2
+case	bf_filterkinds_47	D44	BfFilterKinds(C44)	s	String() 0 2 ,b,
+case	bf_filterkinds_48	D45	BfFilterKinds(C45)	s	String() 0 -1 
+case	bf_bytes_49	D46	BfBytes(C46)	s	Long:12|4:61 62 |2:66 |2:62 |8:63 64 65 66 
+case	bf_bytes_50	D47	BfBytes(C47)	s	Long:6|4:E9 D83D |2:DE00 |2:D83D |2:DE00 
+case	bf_bytes_51	D48	BfBytes(C48)	s	Long:0|0:|0:|0:|0:
+case	bf_bytes_52	D49	BfBytes(C49)	s	Long:2|2:61 |2:61 |0:|0:
+case	bf_bytesodd_53	D50	BfBytesOdd(C50)	s	3 3 3 1 1 2 True
+case	bf_bytesodd_54	D51	BfBytesOdd(C51)	s	3 3 3 1 1 2 True
+case	bf_ascb_55	D52	BfAscB(C52)	s	Byte:97 Long:3 Long:7 Long:0 Byte:0
+case	bf_ascb_56	D53	BfAscB(C53)	s	Byte:233 Long:0 Long:0 Long:0 Byte:0
+case	bf_ascb_57	D54	BfAscB(C54)	s	err 5
+case	bf_lenb_58	C55	BfLenB()	s	4 8 10 2 6 Null
+case	bf_rgb_59	F56	BfRgb(C56,D56,E56)	s	Long:197121
+case	bf_rgb_60	F57	BfRgb(C57,D57,E57)	s	Long:16777215
+case	bf_rgb_61	F58	BfRgb(C58,D58,E58)	s	Long:255
+case	bf_rgb_62	F59	BfRgb(C59,D59,E59)	s	err 5
+case	bf_rgb_63	F60	BfRgb(C60,D60,E60)	s	Long:131584
+case	bf_rgb_64	F61	BfRgb(C61,D61,E61)	s	Long:10
+case	bf_rgb_65	F62	BfRgb(C62,D62,E62)	s	err 6
+case	bf_qbcolor_66	D63	BfQbColor(C63)	s	Long:0
+case	bf_qbcolor_67	D64	BfQbColor(C64)	s	Long:8388608
+case	bf_qbcolor_68	D65	BfQbColor(C65)	s	Long:32768
+case	bf_qbcolor_69	D66	BfQbColor(C66)	s	Long:8421376
+case	bf_qbcolor_70	D67	BfQbColor(C67)	s	Long:128
+case	bf_qbcolor_71	D68	BfQbColor(C68)	s	Long:8388736
+case	bf_qbcolor_72	D69	BfQbColor(C69)	s	Long:32896
+case	bf_qbcolor_73	D70	BfQbColor(C70)	s	Long:12632256
+case	bf_qbcolor_74	D71	BfQbColor(C71)	s	Long:8421504
+case	bf_qbcolor_75	D72	BfQbColor(C72)	s	Long:16711680
+case	bf_qbcolor_76	D73	BfQbColor(C73)	s	Long:65280
+case	bf_qbcolor_77	D74	BfQbColor(C74)	s	Long:16776960
+case	bf_qbcolor_78	D75	BfQbColor(C75)	s	Long:255
+case	bf_qbcolor_79	D76	BfQbColor(C76)	s	Long:16711935
+case	bf_qbcolor_80	D77	BfQbColor(C77)	s	Long:65535
+case	bf_qbcolor_81	D78	BfQbColor(C78)	s	Long:16777215
+case	bf_qbcolor_82	D79	BfQbColor(C79)	s	err 5
+case	bf_qbcolor_83	D80	BfQbColor(C80)	s	err 5
+case	bf_qbcolor_84	D81	BfQbColor(C81)	s	Long:32768
+case	bf_partition_85	G82	BfPartition(C82,D82,E82,F82)	s	String:  0:  9
+case	bf_partition_86	G83	BfPartition(C83,D83,E83,F83)	s	String:  0:  9
+case	bf_partition_87	G84	BfPartition(C84,D84,E84,F84)	s	String:100:100
+case	bf_partition_88	G85	BfPartition(C85,D85,E85,F85)	s	String:101:   
+case	bf_partition_89	G86	BfPartition(C86,D86,E86,F86)	s	String:   : -1
+case	bf_partition_90	G87	BfPartition(C87,D87,E87,F87)	s	String: 4: 6
+case	bf_partition_91	G88	BfPartition(C88,D88,E88,F88)	s	String: 7: 9
+case	bf_partition_92	G89	BfPartition(C89,D89,E89,F89)	s	String:10:10
+case	bf_partition_93	G90	BfPartition(C90,D90,E90,F90)	s	String: 5: 5
+case	bf_partition_94	G91	BfPartition(C91,D91,E91,F91)	s	String: 5: 9
+case	bf_partition_95	G92	BfPartition(C92,D92,E92,F92)	s	err 5
+case	bf_partition_96	G93	BfPartition(C93,D93,E93,F93)	s	err 5
+case	bf_partition_97	G94	BfPartition(C94,D94,E94,F94)	s	err 5
+case	bf_partition_98	G95	BfPartition(C95,D95,E95,F95)	s	err 5
+case	bf_partition_99	G96	BfPartition(C96,D96,E96,F96)	s	String: 12000: 12499
+case	bf_partition_100	G97	BfPartition(C97,D97,E97,F97)	s	String: 0:10
+case	bf_partition_101	G98	BfPartition(C98,D98,E98,F98)	s	String: 5: 9
+case	bf_partition_102	G99	BfPartition(C99,D99,E99,F99)	s	err 13
+case	bf_partitionnull_103	C100	BfPartitionNull()	s	Null
+case	bf_isdate_104	D101	BfIsDate(C101)	b	TRUE
+case	bf_isdate_105	D102	BfIsDate(C102)	b	TRUE
+case	bf_isdate_106	D103	BfIsDate(C103)	b	TRUE
+case	bf_isdate_107	D104	BfIsDate(C104)	b	TRUE
+case	bf_isdate_108	D105	BfIsDate(C105)	b	TRUE
+case	bf_isdate_110	D106	BfIsDate(C106)	b	TRUE
+case	bf_isdate_111	D107	BfIsDate(C107)	b	TRUE
+case	bf_isdate_112	D108	BfIsDate(C108)	b	TRUE
+case	bf_isdate_113	D109	BfIsDate(C109)	b	FALSE
+case	bf_isdate_114	D110	BfIsDate(C110)	b	FALSE
+case	bf_isdate_115	D111	BfIsDate(C111)	b	FALSE
+case	bf_isdate_116	D112	BfIsDate(C112)	b	TRUE
+case	bf_isdate_117	D113	BfIsDate(C113)	b	FALSE
+case	bf_isdate_118	D114	BfIsDate(C114)	b	TRUE
+case	bf_isdate_119	D115	BfIsDate(C115)	b	FALSE
+case	bf_isdate_120	D116	BfIsDate(C116)	b	FALSE
+case	bf_isdate_121	D117	BfIsDate(C117)	b	FALSE
+case	bf_isdate_122	D118	BfIsDate(C118)	b	FALSE
+case	bf_isdate_123	D119	BfIsDate(C119)	b	FALSE
+case	bf_isdate_124	D120	BfIsDate(C120)	b	TRUE
+case	bf_isdate_125	D121	BfIsDate(C121)	b	FALSE
+case	bf_isdatekinds_126	C122	BfIsDateKinds()	s	TrueFalseFalseFalseFalseTrueFalseFalseFalse
+case	bf_datevalue_127	D123	BfDateValue(C123)	s	Date:43861
+case	bf_timevalue_128	D124	BfTimeValue(C124)	s	Date:0
+case	bf_datevalue_129	D125	BfDateValue(C125)	s	Date:43861
+case	bf_timevalue_130	D126	BfTimeValue(C126)	s	Date:0
+case	bf_datevalue_131	D127	BfDateValue(C127)	s	Date:43861
+case	bf_timevalue_132	D128	BfTimeValue(C128)	s	Date:0
+case	bf_datevalue_133	D129	BfDateValue(C129)	s	Date:43861
+case	bf_timevalue_134	D130	BfTimeValue(C130)	s	Date:0
+case	bf_datevalue_135	D131	BfDateValue(C131)	s	Date:44201
+case	bf_timevalue_136	D132	BfTimeValue(C132)	s	Date:0
+case	bf_datevalue_139	D133	BfDateValue(C133)	s	Date:0
+case	bf_timevalue_140	D134	BfTimeValue(C134)	s	Date:0.520833333
+case	bf_datevalue_141	D135	BfDateValue(C135)	s	Date:0
+case	bf_timevalue_142	D136	BfTimeValue(C136)	s	Date:0.760416667
+case	bf_datevalue_143	D137	BfDateValue(C137)	s	Date:43861
+case	bf_timevalue_144	D138	BfTimeValue(C138)	s	Date:0.75
+case	bf_datevalue_145	D139	BfDateValue(C139)	s	err 13
+case	bf_timevalue_146	D140	BfTimeValue(C140)	s	err 13
+case	bf_datevalue_147	D141	BfDateValue(C141)	s	err 13
+case	bf_timevalue_148	D142	BfTimeValue(C142)	s	err 13
+case	bf_datevalue_149	D143	BfDateValue(C143)	s	err 13
+case	bf_timevalue_150	D144	BfTimeValue(C144)	s	err 13
+case	bf_datevalue_151	D145	BfDateValue(C145)	s	Date:0
+case	bf_timevalue_152	D146	BfTimeValue(C146)	s	Date:0.045138889
+case	bf_datevalue_153	D147	BfDateValue(C147)	s	err 13
+case	bf_timevalue_154	D148	BfTimeValue(C148)	s	err 13
+case	bf_datevalue_155	D149	BfDateValue(C149)	s	Date:43831
+case	bf_timevalue_156	D150	BfTimeValue(C150)	s	Date:0
+case	bf_datevalue_157	D151	BfDateValue(C151)	s	err 13
+case	bf_timevalue_158	D152	BfTimeValue(C152)	s	err 13
+case	bf_datevalue_159	D153	BfDateValue(C153)	s	err 13
+case	bf_timevalue_160	D154	BfTimeValue(C154)	s	err 13
+case	bf_datevalue_161	D155	BfDateValue(C155)	s	err 13
+case	bf_timevalue_162	D156	BfTimeValue(C156)	s	err 13
+case	bf_datevalue_163	D157	BfDateValue(C157)	s	err 13
+case	bf_timevalue_164	D158	BfTimeValue(C158)	s	err 13
+case	bf_datevalue_165	D159	BfDateValue(C159)	s	Date:45306
+case	bf_timevalue_166	D160	BfTimeValue(C160)	s	Date:0.5
+case	bf_datevalue_167	D161	BfDateValue(C161)	s	err 13
+case	bf_timevalue_168	D162	BfTimeValue(C162)	s	err 13
+case	bf_monthname_170	D163	BfMonthName(C163)	s	String:January String:Jan String:January
+case	bf_monthname_171	D164	BfMonthName(C164)	s	String:September String:Sep String:September
+case	bf_monthname_172	D165	BfMonthName(C165)	s	String:December String:Dec String:December
+case	bf_monthname_173	D166	BfMonthName(C166)	s	err 5
+case	bf_monthname_174	D167	BfMonthName(C167)	s	err 5
+case	bf_monthname_175	D168	BfMonthName(C168)	s	String:February String:Feb String:February
+case	bf_monthname_176	D169	BfMonthName(C169)	s	String:March String:Mar String:March
+case	bf_monthname_177	D170	BfMonthName(C170)	s	err 13
+case	bf_weekdayname_178	E171	BfWeekdayName(C171,D171)	s	String:Monday String:Mon String:Sunday
+case	bf_weekdayname_179	E172	BfWeekdayName(C172,D172)	s	String:Sunday String:Sun String:Saturday
+case	bf_weekdayname_180	E173	BfWeekdayName(C173,D173)	s	String:Monday String:Mon String:Monday
+case	bf_weekdayname_181	E174	BfWeekdayName(C174,D174)	s	String:Wednesday String:Wed String:Wednesday
+case	bf_weekdayname_182	E175	BfWeekdayName(C175,D175)	s	err 5
+case	bf_weekdayname_183	E176	BfWeekdayName(C176,D176)	s	err 5
+case	bf_weekdayname_184	E177	BfWeekdayName(C177,D177)	s	err 5
+case	bf_weekdayname_185	E178	BfWeekdayName(C178,D178)	s	String:Tuesday String:Tue String:Wednesday
+case	bf_named_186	D179	BfNamed(C179)	s	a-ca-c|a-cabc|a-ca-c|5|bc|ab|2|1+2|
+case	bf_named_187	D180	BfNamed(C180)	s	x-z|x-z|x-z|2|bz|xb|1|1+2|
+case	bf_namednumbers_188	D181	BfNamedNumbers(C181)	s	2.3|2.35|2.345|big|03/02/2020|02/01/2020|2|1|7|FF|xx| |-87.969098|Feb|
+case	bf_namednumbers_189	D182	BfNamedNumbers(C182)	s	0.5|0.50|0.500|small|03/02/2020|02/01/2020|2|1|7|FF|xx| |-87.969098|Feb|
+case	bf_reads_201	D183	BfReads(C183)	s	True 0.045139 0 0.045139
+case	bf_reads_202	D184	BfReads(C184)	s	True 0.4375 0 0.4375
+case	bf_reads_203	D185	BfReads(C185)	s	True 0.04537 0 0.04537
+case	bf_reads_204	D186	BfReads(C186)	s	False err13 err13 err13
+case	bf_reads_205	D187	BfReads(C187)	s	False err13 err13 err13
+case	bf_reads_206	D188	BfReads(C188)	s	True 0.521007 0 0.521007
+case	bf_reads_207	D189	BfReads(C189)	s	False 25.5 err13 err13
+case	bf_reads_209	D190	BfReads(C190)	s	False 12 err13 err13
+case	bf_reads_210	D191	BfReads(C191)	s	False 5.75 err13 err13
+case	bf_reads_211	D192	BfReads(C192)	s	True 0.003472 0 0.003472
+case	bf_reads_212	D193	BfReads(C193)	s	False 2020.5 err13 err13
+case	bf_reads_213	D194	BfReads(C194)	s	True 43952 43952 0
+case	bf_reads_214	D195	BfReads(C195)	s	True 43952 43952 0
+case	bf_reads_215	D196	BfReads(C196)	s	True 43952 43952 0
+case	bf_reads_216	D197	BfReads(C197)	s	True 43831 43831 0
+case	bf_reads_217	D198	BfReads(C198)	s	True 43831 43831 0
+case	bf_reads_218	D199	BfReads(C199)	s	True 51136 51136 0
+case	bf_reads_219	D200	BfReads(C200)	s	True 51136 51136 0
+case	bf_reads_220	D201	BfReads(C201)	s	True 51140 51140 0
+case	bf_reads_221	D202	BfReads(C202)	s	False err13 err13 err13
+case	bf_reads_222	D203	BfReads(C203)	s	True 43862 43862 0
+case	bf_reads_223	D204	BfReads(C204)	s	True 43862 43862 0
+case	bf_reads_224	D205	BfReads(C205)	s	True 52963 52963 0
+case	bf_reads_225	D206	BfReads(C206)	s	True 0.437674 0 0.437674
+case	bf_reads_226	D207	BfReads(C207)	s	True 0.4375 0 0.4375
+case	bf_reads_227	D208	BfReads(C208)	s	True 0.75 0 0.75
+case	bf_reads_228	D209	BfReads(C209)	s	True 0.75 0 0.75
+case	bf_reads_229	D210	BfReads(C210)	s	False err13 err13 err13
+case	bf_reads_230	D211	BfReads(C211)	s	False err13 err13 err13
+case	bf_reads_231	D212	BfReads(C212)	s	False err13 err13 err13
+case	bf_reads_232	D213	BfReads(C213)	s	True 43861.416667 43861 0.416667
+case	bf_reads_233	D214	BfReads(C214)	s	False err13 err13 err13
+case	bf_reads_234	D215	BfReads(C215)	s	False err13 err13 err13
+case	bf_reads_235	D216	BfReads(C216)	s	False err13 err13 err13
+case	bf_reads_236	D217	BfReads(C217)	s	True 37653 37653 0
+case	bf_reads_237	D218	BfReads(C218)	s	True 36192 36192 0
+case	bf_reads_238	D219	BfReads(C219)	s	True 36525 36525 0
+case	bf_reads_239	D220	BfReads(C220)	s	True 36525 36525 0
+case	bf_reads_240	D221	BfReads(C221)	s	False err13 err13 err13
+case	bf_reads_241	D222	BfReads(C222)	s	True 36161 36161 0
+case	bf_reads_242	D223	BfReads(C223)	s	False err13 err13 err13
+case	bf_reads_243	D224	BfReads(C224)	s	False 1000 err13 err13
+case	bf_reads_244	D225	BfReads(C225)	s	False -5 err13 err13
+case	bf_reads_245	D226	BfReads(C226)	s	True 43862 43862 0
+case	bf_thisyear_246	F227	BfThisYear(C227,D227,E227)	s	True True True
+case	bf_thisyear_247	F228	BfThisYear(C228,D228,E228)	s	True True True
+case	bf_thisyear_248	F229	BfThisYear(C229,D229,E229)	s	True True True
+case	bf_thisyear_249	F230	BfThisYear(C230,D230,E230)	s	True True True
+case	bf_thisyear_250	F231	BfThisYear(C231,D231,E231)	s	True True True
+case	bf_thisyear_251	F232	BfThisYear(C232,D232,E232)	s	True True True
+case	bf_thisyear_252	F233	BfThisYear(C233,D233,E233)	s	True True False
+case	bf_nulldates_253	D234	BfNullDates(C234)	s	err 94
+case	bf_nulldates_254	D235	BfNullDates(C235)	s	err 94
+case	bf_nulldates_255	D236	BfNullDates(C236)	s	43832 0.75
+case	bf_nulldates_256	D237	BfNullDates(C237)	s	err 94
+case	bf_nulldates_257	D238	BfNullDates(C238)	s	err 94
+case	bf_nulldates_258	D239	BfNullDates(C239)	s	Null
+case	bf_nulldates_259	D240	BfNullDates(C240)	s	NullNullNull
+case	bf_nulldates_260	D241	BfNullDates(C241)	s	Monday
+case	bf_nulldates_261	D242	BfNullDates(C242)	s	String:
+case	bf_nulldates_262	D243	BfNullDates(C243)	s	err 94
+case	bf_properafter_263	C244	BfProperAfter()	s	0 9 10 11 12 13 32 
+case	bf_ansi_264	D245	BfAnsi(C245)	s	3 1 abc 12:61 0 62 0 63 0 98 9 abc
+case	bf_ansi_265	D246	BfAnsi(C246)	s	3 1 é€x 12:E9 0 AC 20 78 0 128 9 é€x
+case	bf_ansi_266	D247	BfAnsi(C247)	s	2 1 ab 8:61 0 62 0 98 6 ab
+case	bf_ansicodes_267	D248	BfAnsiCodes(C248)	s	108 2:6C l
+case	bf_ansicodes_268	D249	BfAnsiCodes(C249)	s	65 2:61 A
+case	bf_ansicodes_269	D250	BfAnsiCodes(C250)	s	63 2:3F ?
+case	bf_ansicodes_270	D251	BfAnsiCodes(C251)	s	79 2:6F O
+case	bf_ansicodes_271	D252	BfAnsiCodes(C252)	s	97 2:61 a
+case	bf_ansicodes_272	D253	BfAnsiCodes(C253)	s	147 2:201C “
+case	bf_ansicodes_273	D254	BfAnsiCodes(C254)	s	39 2:27 '
+case	bf_ansicodes_274	D255	BfAnsiCodes(C255)	s	45 2:2D -
+case	bf_ansicodes_275	D256	BfAnsiCodes(C256)	s	63 2:3F ?
+case	bf_ansicodes_276	D257	BfAnsiCodes(C257)	s	63 4:3F 3F ??
+case	bf_ansicodes_277	D258	BfAnsiCodes(C258)	s	142 2:17E Ž
+case	bf_ansicodes_278	D259	BfAnsiCodes(C259)	s	111 2:6F o
+case	bf_ansicodes_279	D260	BfAnsiCodes(C260)	s	65 2:61 A
+case	bf_instrb_280	G261	BfInStrB(C261,D261,E261,F261)	s	Long:3
+case	bf_instrb_281	G262	BfInStrB(C262,D262,E262,F262)	s	Long:7
+case	bf_instrb_282	G263	BfInStrB(C263,D263,E263,F263)	s	Long:7
+case	bf_instrb_283	G264	BfInStrB(C264,D264,E264,F264)	s	Long:3
+case	bf_instrb_284	G265	BfInStrB(C265,D265,E265,F265)	s	Long:0
+case	bf_instrb_285	G266	BfInStrB(C266,D266,E266,F266)	s	Long:0
+case	bf_instrb_286	G267	BfInStrB(C267,D267,E267,F267)	s	err 5
+case	bf_instrb_287	G268	BfInStrB(C268,D268,E268,F268)	s	Long:3
+case	bf_instrb_288	G269	BfInStrB(C269,D269,E269,F269)	s	Long:3
+case	bf_filter_289	G270	BfFilter(C270,D270,E270,F270)	s	String() 0 2 ab,b,Bc
+case	bf_filter_290	G271	BfFilter(C271,D271,E271,F271)	s	String() 0 2 ab,b,Bc
+case	bf_filter_291	G272	BfFilter(C272,D272,E272,F272)	s	String() 0 2 ab,b,Bc
+case	bf_partition_292	G273	BfPartition(C273,D273,E273,F273)	s	String:11:  
+case	bf_partition_293	G274	BfPartition(C274,D274,E274,F274)	s	String:  :-1
+case	bf_partition_294	G275	BfPartition(C275,D275,E275,F275)	s	String:  : 9
+case	bf_partition_295	G276	BfPartition(C276,D276,E276,F276)	s	String:4: 
+case	bf_partition_296	G277	BfPartition(C277,D277,E277,F277)	s	String: 2: 2
+case	bf_partition_297	G278	BfPartition(C278,D278,E278,F278)	s	String: 90: 99
+case	bf_partition_298	G279	BfPartition(C279,D279,E279,F279)	s	String:100:   
+case	bf_reads_301	D280	BfReads(C280)	s	True -608492 -608492 0
+case	bf_reads_302	D281	BfReads(C281)	s	True -511003 -511003 0
+case	bf_reads_303	D282	BfReads(C282)	s	False 1234.5 err13 err13
+case	bf_reads_304	D283	BfReads(C283)	s	False 1234567 err13 err13
+case	bf_reads_305	D284	BfReads(C284)	s	True -608492 -608492 0
+case	bf_reads_306	D285	BfReads(C285)	s	True 43952 43952 0
+case	bf_reads_307	D286	BfReads(C286)	s	True 27515 27515 0
+case	bf_reads_309	D287	BfReads(C287)	s	False err13 err13 err13
+case	bf_reads_310	D288	BfReads(C288)	s	False err13 err13 err13
+case	bf_reads_311	D289	BfReads(C289)	s	False err13 err13 err13
+case	bf_reads_312	D290	BfReads(C290)	s	True 43861 43861 0
+case	bf_reads_313	D291	BfReads(C291)	s	True 43831 43831 0
+case	bf_reads_314	D292	BfReads(C292)	s	True 43861 43861 0
+case	bf_reads_315	D293	BfReads(C293)	s	False 1.234 err13 err13
+case	bf_reads_316	D294	BfReads(C294)	s	False 12.345 err13 err13
+case	bf_reads_317	D295	BfReads(C295)	s	False err13 err13 err13
+case	bf_reads_318	D296	BfReads(C296)	s	True 43952.4375 43952 0.4375
+case	bf_reads_319	D297	BfReads(C297)	s	True 0.045139 0 0.045139
+case	bf_reads_320	D298	BfReads(C298)	s	True 0.04522 0 0.04522
+case	bf_reads_321	D299	BfReads(C299)	s	True 0 0 0
+case	bf_reads_323	D300	BfReads(C300)	s	True 0.545139 0 0.545139
+case	bf_reads_324	D301	BfReads(C301)	s	True 43862.708333 43862 0.708333
+case	bf_reads_325	D302	BfReads(C302)	s	False err13 err13 err13
+case	bf_reads_326	D303	BfReads(C303)	s	False err13 err13 err13
+case	bf_reads_327	D304	BfReads(C304)	s	False 5 err13 err13
+case	bf_reads_328	D305	BfReads(C305)	s	True 43862 43862 0
+case	bf_reads_329	D306	BfReads(C306)	s	True 43861 43861 0
+case	bf_reads_330	D307	BfReads(C307)	s	False err13 err13 err13
+case	bf_reads_331	D308	BfReads(C308)	s	True 47515 47515 0
+case	bf_reads_332	D309	BfReads(C309)	s	True 47515 47515 0
+case	bf_reads_333	D310	BfReads(C310)	s	False err13 err13 err13
+case	bf_reads_334	D311	BfReads(C311)	s	False err13 err13 err13
+case	bf_reads_335	D312	BfReads(C312)	s	False err13 err13 err13
+case	bf_reads_336	D313	BfReads(C313)	s	False err13 err13 err13
+case	bf_reads_337	D314	BfReads(C314)	s	True 43861 43861 0
+case	bf_reads_338	D315	BfReads(C315)	s	False err13 err13 err13
+case	bf_thisyear_340	F316	BfThisYear(C316,D316,E316)	s	True True True
+case	bf_years_350	D317	BfYears(C317)	s	2000 2000 2000
+case	bf_years_351	D318	BfYears(C318)	s	2029 2029 2029
+case	bf_years_352	D319	BfYears(C319)	s	2030 2030 2030
+case	bf_years_353	D320	BfYears(C320)	s	2049 2049 2049
+case	bf_years_354	D321	BfYears(C321)	s	1950 1950 1950
+case	bf_years_355	D322	BfYears(C322)	s	1999 1999 1999
+case	bf_thisyear_341	F323	BfThisYear(C323,D323,E323)	s	True True True
+case	bf_thisyear_342	F324	BfThisYear(C324,D324,E324)	s	True True True
+case	bf_strconv_360	E325	BfStrConv(C325,D325)	s	err 5
+case	bf_strconv_361	E326	BfStrConv(C326,D326)	s	err 5
+case	bf_strconv_362	E327	BfStrConv(C327,D327)	s	err 5
+case	bf_strconv_363	E328	BfStrConv(C328,D328)	s	err 5
+case	bf_strconv_364	E329	BfStrConv(C329,D329)	s	err 5
+case	bf_strconv_365	E330	BfStrConv(C330,D330)	s	err 5
+case	bf_strconv_366	E331	BfStrConv(C331,D331)	s	err 5
+case	bf_strconv_367	E332	BfStrConv(C332,D332)	s	err 5
+case	bf_strconv_368	E333	BfStrConv(C333,D333)	s	err 5
+case	bf_money_370	D334	BfMoney(C334)	s	True 5
+case	bf_money_371	D335	BfMoney(C335)	s	True 1234.5
+case	bf_money_372	D336	BfMoney(C336)	s	True -5
+case	bf_money_373	D337	BfMoney(C337)	s	True -5
+case	bf_money_374	D338	BfMoney(C338)	s	True 5
+case	bf_money_375	D339	BfMoney(C339)	s	True -5
+case	bf_money_376	D340	BfMoney(C340)	s	True 5
+case	bf_money_377	D341	BfMoney(C341)	s	False err 13
+case	bf_money_378	D342	BfMoney(C342)	s	False err 13
+case	bf_money_379	D343	BfMoney(C343)	s	False err 13
+case	bf_money_380	D344	BfMoney(C344)	s	True -5
+case	bf_money_381	D345	BfMoney(C345)	s	True -5
+case	bf_money_382	D346	BfMoney(C346)	s	True 500
+case	bf_money_383	D347	BfMoney(C347)	s	True 5
+case	bf_money_384	D348	BfMoney(C348)	s	True 0.5
+case	bf_money_385	D349	BfMoney(C349)	s	True 5
+case	bf_money_386	D350	BfMoney(C350)	s	False err 13
+case	bf_money_387	D351	BfMoney(C351)	s	True 5
+case	bf_money_388	D352	BfMoney(C352)	s	True 1000
+case	bf_nul_390	D353	BfNul(C353)	s	ab
+case	bf_nul_391	D354	BfNulText(C354)	s	ab
+case	bf_nul_392	D355	BfNulArray(C355)	s	ab

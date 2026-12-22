@@ -32,6 +32,8 @@ pub struct VbaString {
     /// In order, without overlaps. None in most strings, so a string stays small.
     #[allow(clippy::box_collection)]
     shown: Option<Box<Vec<Shown>>>,
+    /// A last byte on its own: `LeftB("ab", 3)` ends in half a character.
+    tail: Option<u8>,
 }
 
 impl VbaString {
@@ -40,7 +42,33 @@ impl VbaString {
     }
 
     pub fn from_units(units: Vec<u16>) -> Self {
-        Self { units, shown: None }
+        Self { units, shown: None, tail: None }
+    }
+
+    /// Bytes, two to a character, the low one first.
+    pub fn from_bytes(bytes: &[u8]) -> Self {
+        let (pairs, rest) = bytes.as_chunks::<2>();
+        Self { units: pairs.iter().map(|p| u16::from_le_bytes(*p)).collect(), shown: None, tail: rest.first().copied() }
+    }
+
+    pub fn bytes(&self) -> Vec<u8> {
+        self.units.iter().flat_map(|u| u.to_le_bytes()).chain(self.tail).collect()
+    }
+
+    /// The number of bytes (`LenB`).
+    pub fn byte_len(&self) -> usize {
+        self.units.len() * 2 + usize::from(self.tail.is_some())
+    }
+
+    /// Bytes `from..to` (0-based, clipped to the string).
+    pub fn slice_bytes(&self, from: usize, to: usize) -> VbaString {
+        let to = to.min(self.byte_len());
+        let from = from.min(to);
+        // Whole characters are common, and quicker.
+        if from.is_multiple_of(2) && to.is_multiple_of(2) {
+            return self.slice(from / 2, to / 2);
+        }
+        Self::from_bytes(self.bytes().get(from..to).unwrap_or_default())
     }
 
     /// This text, shown to the caller as `text`.
@@ -50,7 +78,7 @@ impl VbaString {
             return Self::from_units(self.units);
         }
         let shown = Shown { at: 0, len: self.units.len(), units };
-        Self { units: self.units, shown: Some(Box::new(vec![shown])) }
+        Self { units: self.units, shown: Some(Box::new(vec![shown])), tail: None }
     }
 
     /// This text, shown to the caller as it is.
@@ -68,7 +96,7 @@ impl VbaString {
     }
 
     pub fn is_empty(&self) -> bool {
-        self.units.is_empty()
+        self.units.is_empty() && self.tail.is_none()
     }
 
     /// The text, with a lone surrogate as U+FFFD.
@@ -91,7 +119,14 @@ impl VbaString {
     }
 
     pub fn push(&mut self, other: &VbaString) {
+        if self.tail.is_some() {
+            // The rest of `other` moves by half a character.
+            let bytes = [self.bytes(), other.bytes()].concat();
+            *self = Self::from_bytes(&bytes);
+            return;
+        }
         self.push_slice(other, 0, other.len());
+        self.tail = other.tail;
     }
 
     /// Adds units `from..to` of `other` (within it).
@@ -133,7 +168,7 @@ impl VbaString {
         let shown = self.shown.as_ref().map(|shown| {
             Box::new(shown.iter().map(|p| Shown { units: map_units(&p.units, &f), ..p.clone() }).collect())
         });
-        Self { units, shown }
+        Self { units, shown, tail: self.tail }
     }
 
     /// Lower case for `Option Compare Text`, `UCase`/`LCase`.
@@ -144,6 +179,34 @@ impl VbaString {
     pub fn to_upper(&self) -> VbaString {
         self.map_chars(|c| single(c.to_uppercase()))
     }
+
+    /// The first letter of each word in upper case, the others in lower
+    /// (`StrConv`). Only a space, a line end, a tab or a NUL ends a word.
+    pub fn to_proper(&self) -> VbaString {
+        let shown = self.shown.as_ref().map(|shown| {
+            let proper = |p: &Shown| {
+                let starts = p.at == 0 || self.units.get(p.at - 1).is_some_and(|u| ends_word(*u));
+                Shown { units: proper_units(&p.units, starts), ..p.clone() }
+            };
+            Box::new(shown.iter().map(proper).collect())
+        });
+        Self { units: proper_units(&self.units, true), shown, tail: self.tail }
+    }
+}
+
+fn ends_word(unit: u16) -> bool {
+    matches!(unit, 0 | 9..=13 | 32)
+}
+
+fn proper_units(units: &[u16], mut starts: bool) -> Vec<u16> {
+    let mut out = Vec::with_capacity(units.len());
+    for unit in units {
+        let first = starts;
+        let mapped = map_units(&[*unit], &|c| if first { single(c.to_uppercase()) } else { single(c.to_lowercase()) });
+        out.extend(mapped);
+        starts = ends_word(*unit);
+    }
+    out
 }
 
 fn map_units(units: &[u16], f: &impl Fn(char) -> Option<char>) -> Vec<u16> {
@@ -164,7 +227,7 @@ fn map_units(units: &[u16], f: &impl Fn(char) -> Option<char>) -> Vec<u16> {
 /// Strings are equal, ordered and hashed by their units alone.
 impl PartialEq for VbaString {
     fn eq(&self, other: &Self) -> bool {
-        self.units == other.units
+        self.units == other.units && self.tail == other.tail
     }
 }
 
@@ -173,6 +236,7 @@ impl Eq for VbaString {}
 impl Hash for VbaString {
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.units.hash(state);
+        self.tail.hash(state);
     }
 }
 
@@ -184,7 +248,7 @@ fn single(mut mapping: impl Iterator<Item = char>) -> Option<char> {
 /// Binary order: by code unit, as `Option Compare Binary`.
 impl Ord for VbaString {
     fn cmp(&self, other: &Self) -> Ordering {
-        self.units.cmp(&other.units)
+        self.units.cmp(&other.units).then(self.tail.cmp(&other.tail))
     }
 }
 
@@ -234,6 +298,21 @@ mod tests {
         assert_eq!(s.len(), 4);
         let rejoined = s.slice(0, 2).concat(&s.slice(2, 4));
         assert_eq!(rejoined.to_string_lossy(), "a😀b");
+    }
+
+    #[test]
+    fn half_a_character_joins_with_the_next() {
+        let s = VbaString::from("abc");
+        let (first, rest) = (s.slice_bytes(0, 3), s.slice_bytes(3, 99));
+        assert_eq!((first.len(), first.byte_len(), rest.byte_len()), (1, 3, 3));
+        assert_eq!(first.concat(&rest), s);
+        assert_ne!(first, s.slice(0, 1));
+        assert_eq!(s.slice_bytes(2, 4), VbaString::from("b"));
+    }
+
+    #[test]
+    fn words_start_after_a_space() {
+        assert_eq!(VbaString::from("o'NEILL mc-donald\tx").to_proper(), VbaString::from("O'neill Mc-donald\tX"));
     }
 
     #[test]

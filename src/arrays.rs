@@ -135,17 +135,42 @@ pub fn set(target: &mut Variant, index: &[Variant], value: &Variant) -> VbaResul
     }
 }
 
+/// `Set a(i, j, …) = object`: the object itself, not its default value.
+pub fn set_object(target: &mut Variant, index: &[Variant], value: &Variant) -> VbaResult<()> {
+    if !matches!(value, Variant::Object(_)) {
+        return Err(VbaError::new(crate::error::OBJECT_REQUIRED));
+    }
+    match target {
+        Variant::Array(array) if matches!(array.element, VbaType::Variant | VbaType::Object) => {
+            *array.get_mut(&indexes(index)?)? = value.clone();
+            Ok(())
+        }
+        _ => Err(VbaError::type_mismatch()),
+    }
+}
+
+/// After a call that took `x(i)` `ByRef`: the element's new value put back
+/// when `x` holds an array. An item of an object was a copy, as in VBA.
+pub fn put_back(target: &mut Variant, index: &[Variant], value: &Variant) -> VbaResult<()> {
+    match target {
+        Variant::Array(_) if matches!(value, Variant::Object(_)) => set_object(target, index, value),
+        Variant::Array(_) => set(target, index, value),
+        _ => Ok(()),
+    }
+}
+
 /// The items `For Each item In x` visits, as copies: an array's items first
 /// index fastest, a Range's cells row by row (as one-cell Ranges), a
-/// dictionary's keys, a collection's items. Nothing is error 91, anything
+/// dictionary's keys, a collection's items. Nothing is error 424, anything
 /// else error 13.
 pub fn for_each(value: &Variant) -> VbaResult<Vec<Variant>> {
     match value {
         Variant::Array(array) => Ok(array.items.clone()),
         Variant::Object(Object::Range(range)) => {
-            Ok(range.cells().into_iter().map(|cell| Variant::Object(Object::Range(cell))).collect())
+            Ok(range.items()?.into_iter().map(|cell| Variant::Object(Object::Range(cell))).collect())
         }
-        Variant::Object(Object::Nothing) => Err(VbaError::new(crate::error::OBJECT_NOT_SET)),
+        Variant::Object(Object::Nothing) => Err(VbaError::new(crate::error::OBJECT_REQUIRED)),
+        Variant::Object(Object::Instance(instance)) => instance.items(),
         Variant::Object(object) => crate::objects::for_each(object).ok_or_else(VbaError::type_mismatch),
         _ => Err(VbaError::type_mismatch()),
     }

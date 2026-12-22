@@ -44,6 +44,23 @@ pub struct Regional {
     pub date_order: DateOrder,
     pub month_names: [String; 12],
     pub day_names: [String; 7],
+    /// The first day of the week, from 1 (Sunday) to 7.
+    pub first_day: u32,
+}
+
+/// The regions whose week starts on Sunday or Saturday (Unicode CLDR); in
+/// the others it starts on Monday.
+const SUNDAY_FIRST: &str = "AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN JM JP KE KH KR LA MH MM MO MT MX MZ \
+NI NP PA PE PH PK PR PT PY SA SG SV TH TT TW UM US VE VI WS YE ZA ZW";
+const SATURDAY_FIRST: &str = "AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY";
+
+fn first_day(region: &str) -> u32 {
+    let listed = |regions: &str| regions.split(' ').any(|r| r.eq_ignore_ascii_case(region));
+    match () {
+        () if listed(SUNDAY_FIRST) => 1,
+        () if listed(SATURDAY_FIRST) => 7,
+        () => 2,
+    }
 }
 
 impl Regional {
@@ -95,6 +112,7 @@ impl Regional {
             date_order,
             month_names: dates.months.map(String::from),
             day_names: dates.day_names.map(String::from),
+            first_day: first_day(&format.region),
         }
     }
 
