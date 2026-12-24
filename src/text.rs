@@ -101,7 +101,8 @@ pub fn parse_number(text: &str, regional: &Regional) -> Option<f64> {
         } else if !seen_point && regional.decimal.starts_with(c) {
             seen_point = true;
             clean.push('.');
-        } else if seen_point || !seen_digit || !is_group(c, &regional.group) {
+        } else if !seen_digit || !(is_group(c, &regional.group) || is_group(c, &regional.currency_group)) {
+            // After the decimal separator too: "1.234,5" is 1.2345 in English.
             break;
         }
         chars.next();
@@ -405,15 +406,15 @@ fn date_at_start(tokens: &[Token], regional: &Regional) -> Option<(NaiveDate, us
                         month = Some((m, numbers.len()));
                         mark = false;
                     }
-                    _ if day_name(w, regional) || matches!(w.as_str(), "de" | "den" | "del") => {}
+                    _ if day_name(w, regional) => {}
                     _ => return None,
                 }
             }
             Token::Mark(c) => {
-                // A comma only where it isn't the decimal separator: "1,5" is 1 May in English.
-                let allowed = matches!(c, '/' | '-') || regional.date_separator.contains(*c) || *c == ',' && regional.decimal != ",";
-                // `15. Januar 2024`, `Friday, January 5, 2024`, `sexta-feira, 5 de janeiro`.
-                let in_words = matches!(c, '.' | ',' | '-') && has_words;
+                // "1,5" is a date everywhere, even where the comma is the decimal separator.
+                let allowed = matches!(c, '/' | '-' | ',') || regional.date_separator.contains(*c);
+                // `Friday, January 5, 2024`. (`15. Januar 2024` only where dates have dots.)
+                let in_words = matches!(c, ',' | '-') && has_words;
                 if numbers.is_empty() && month.is_none() && !in_words || !(allowed || in_words) {
                     return None;
                 }
@@ -441,9 +442,11 @@ fn date_at_start(tokens: &[Token], regional: &Regional) -> Option<(NaiveDate, us
             if a.1 > 2 || a.0 > 31 { year()? } else { this_year(m, a.0).or_else(year)? }
         }
         (Some((m, before)), &[a, b]) => {
-            // `2024 January 15`, else the day is first.
-            let (day, year) = if a.1 > 2 && before > 0 { (b, a) } else { (a, b) };
-            ymd(year, m, day.0)?
+            // `2024 January 15`, else the day is first; where dates start with
+            // the year, `05-Jan-24` is in 2005.
+            let year_first = before == 1 && regional.date_order == DateOrder::YearMonthDay && b.1 <= 2;
+            let (day, year) = if a.1 > 2 && before > 0 || year_first { (b, a) } else { (a, b) };
+            ymd(year, m, day.0).or_else(|| ymd(day, m, year.0))?
         }
         (None, parts @ &[a, b]) if !time_like(parts) => {
             if a.1 > 2 {
@@ -463,10 +466,12 @@ fn date_at_start(tokens: &[Token], regional: &Regional) -> Option<(NaiveDate, us
             } else {
                 let (year, month, day) = match regional.date_order {
                     DateOrder::YearMonthDay if c.1 <= 2 => (a, b, c),
-                    DateOrder::MonthDayYear => (c, a, b),
-                    DateOrder::DayMonthYear | DateOrder::YearMonthDay => (c, b, a),
+                    // Where dates start with the year, one that ends with it has the month first.
+                    DateOrder::MonthDayYear | DateOrder::YearMonthDay => (c, a, b),
+                    DateOrder::DayMonthYear => (c, b, a),
                 };
-                ymd(year, month.0, day.0).or_else(|| ymd(year, day.0, month.0)).or_else(|| ymd(a, b.0, c.0))?
+                let swapped = ymd(year, month.0, day.0).or_else(|| ymd(year, day.0, month.0));
+                swapped.or_else(|| ymd(a, b.0, c.0)).or_else(|| ymd(c, a.0, b.0))?
             }
         }
         _ => return None,
@@ -497,21 +502,13 @@ fn full_year((year, _): (u32, usize)) -> i32 {
     i32::try_from(year).map_or(i32::MAX, |y| y.saturating_add(century))
 }
 
-const ENGLISH_MONTHS: [&str; 12] = [
-    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
-    "december",
-];
-
 /// The month a word names, in full or cut to three letters or more, in the
-/// locale's language or English.
+/// locale's language only: VBA in German doesn't read "5 January 2024".
 fn month_number(word: &str, regional: &Regional) -> Option<u32> {
     let local: Vec<String> = regional.month_names.iter().map(|m| m.to_lowercase()).collect();
-    let local: Vec<&str> = local.iter().map(String::as_str).collect();
-    let named = |names: &[&str]| {
-        let cut = |name: &&str| word.chars().count() >= 3 && name.starts_with(word);
-        names.iter().position(|name| *name == word).or_else(|| names.iter().position(cut))
-    };
-    named(&local).or_else(|| named(&ENGLISH_MONTHS)).and_then(|i| u32::try_from(i + 1).ok())
+    let cut = |name: &String| word.chars().count() >= 3 && name.starts_with(word);
+    let found = local.iter().position(|name| name == word).or_else(|| local.iter().position(cut))?;
+    u32::try_from(found + 1).ok()
 }
 
 /// A day's name, where the locale's long date has one. (In the UK's it hasn't,
@@ -634,6 +631,7 @@ mod tests {
         assert_eq!(n("de-DE", "1.234,5"), Some(1234.5));
         assert_eq!(n("de-DE", "1.5"), Some(15.0));
         assert_eq!(n("en-GB", "1,5"), Some(15.0));
+        assert_eq!((n("en-GB", "1.234,5"), n("de-DE", "1,234.5")), (Some(1.2345), Some(1.2345)));
         for space in [' ', '\u{a0}', '\u{202f}'] {
             assert_eq!(n("fr-FR", &format!("1{space}234,5")), Some(1234.5));
         }
@@ -655,7 +653,8 @@ mod tests {
             assert_eq!(d(tag, "2024-01-15T12:00:00"), None, "{tag}");
             assert_eq!(d(tag, "12:00"), Some(0.5), "{tag}");
             assert_eq!(d(tag, "6:00 PM"), Some(0.75), "{tag}");
-            assert_eq!(d(tag, "5 January 2024"), jan_5, "{tag}");
+            let english = if tag.starts_with("en") { jan_5 } else { None };
+            assert_eq!(d(tag, "5 January 2024"), english, "{tag}");
             assert_eq!(d(tag, "45296"), jan_5, "{tag}");
             for bad in ["abc", "", "32/13/2024", "12:", "25:00", "2024-02-30", "13:00 PM", "1/", "13/2024"] {
                 assert_eq!(d(tag, bad), None, "{tag} {bad}");
@@ -675,8 +674,9 @@ mod tests {
         assert_eq!(d("en-US", "15/01/2024"), jan_15);
         assert_eq!(d("en-GB", "01/15/2024"), jan_15);
         assert_eq!(d("en-US", "1 5 2024"), jan_5);
-        // The comma is the decimal separator in one, not in the other.
-        assert_eq!((d("de-DE", "1,5"), d("en-GB", "1,234")), (Some(1.5), Some(-608492.0)));
+        // A comma is between a date's parts in every locale.
+        assert_eq!((d("de-DE", "1,5"), d("en-GB", "1,234")), (d("en-GB", "1/5"), Some(-608492.0)));
+        assert_eq!([d("en-GB", "5. Januar 2024"), d("pt-PT", "5 de janeiro de 2024")], [None; 2]);
         assert_eq!(d("de-DE", "1.234.567"), Some(1234567.0));
         // A time.
         assert_eq!(d("en-US", "10.30"), Some(0.4375));

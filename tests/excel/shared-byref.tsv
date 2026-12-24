@@ -1,0 +1,105 @@
+# Excel's saved results for the shared-byref VBA test workbook. Generated; don't edit.
+sheet	shared-byref	21	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	add_self
+cell	B2	s	SbAddSelf
+cell	C2	n	5.0
+cell	D2	n	10.0
+cell	A3	s	add_self_half
+cell	B3	s	SbAddSelf
+cell	C3	n	-1.5
+cell	D3	n	-3.0
+cell	A4	s	both_names
+cell	B4	s	SbBothNames
+cell	C4	n	5.0
+cell	D4	n	13.0
+cell	A5	s	through
+cell	B5	s	SbThrough
+cell	C5	n	3.0
+cell	D5	n	9.5
+cell	A6	s	two_names
+cell	B6	s	SbTwoNames
+cell	C6	n	2.0
+cell	D6	n	33.0
+cell	A7	s	variant_parameter
+cell	B7	s	SbVariantParameter
+cell	C7	n	3.0
+cell	D7	s	Integer 10
+cell	A8	s	variant_variable
+cell	B8	s	SbVariantVariable
+cell	C8	n	1.0
+cell	D8	s	set!
+cell	A9	s	count_below
+cell	B9	s	SbCountBelow
+cell	C9	n	2.0
+cell	D9	n	2.0
+cell	A10	s	count_below_first
+cell	B10	s	SbCountBelow
+cell	C10	n	1.0
+cell	D10	n	0.0
+cell	A11	s	fail_local
+cell	B11	s	SbFailLocal
+cell	C11	n	4.0
+cell	D11	n	5.0
+cell	A12	s	fail_element
+cell	B12	s	SbFailElement
+cell	C12	n	4.0
+cell	D12	n	5.0
+cell	A13	s	fail_field
+cell	B13	s	SbFailField
+cell	C13	n	4.0
+cell	D13	s	5 1000
+cell	A14	s	fail_shared
+cell	B14	s	SbFailShared
+cell	C14	n	4.0
+cell	D14	n	5.0
+cell	A15	s	default_uses_holder
+cell	B15	s	SbDefaultUsesHolder
+cell	C15	n	3.0
+cell	D15	n	13.0
+cell	A16	s	default_let_uses_holder
+cell	B16	s	SbDefaultLetUsesHolder
+cell	C16	n	3.0
+cell	D16	n	15.0
+cell	A17	s	element_from_object
+cell	B17	s	SbElementFromObject
+cell	C17	n	1.0
+cell	D17	n	14.0
+cell	A18	s	unused_field
+cell	B18	s	SbUnusedField
+cell	C18	n	4.0
+cell	D18	n	8.0
+cell	A19	s	late_parameter
+cell	B19	s	SbLateParameter
+cell	C19	n	4.0
+cell	D19	s	4 True
+cell	A20	s	field_by_ref
+cell	B20	s	SbFieldByRef
+cell	C20	n	4.0
+cell	D20	n	9.0
+cell	A21	s	text
+cell	B21	s	SbText
+cell	C21	s	a
+cell	D21	s	abc|abc|abc
+case	add_self	D2	SbAddSelf(C2)	n	10.0
+case	add_self_half	D3	SbAddSelf(C3)	n	-3.0
+case	both_names	D4	SbBothNames(C4)	n	13.0
+case	through	D5	SbThrough(C5)	n	9.5
+case	two_names	D6	SbTwoNames(C6)	n	33.0
+case	variant_parameter	D7	SbVariantParameter(C7)	s	Integer 10
+case	variant_variable	D8	SbVariantVariable(C8)	s	set!
+case	count_below	D9	SbCountBelow(C9)	n	2.0
+case	count_below_first	D10	SbCountBelow(C10)	n	0.0
+case	fail_local	D11	SbFailLocal(C11)	n	5.0
+case	fail_element	D12	SbFailElement(C12)	n	5.0
+case	fail_field	D13	SbFailField(C13)	s	5 1000
+case	fail_shared	D14	SbFailShared(C14)	n	5.0
+case	default_uses_holder	D15	SbDefaultUsesHolder(C15)	n	13.0
+case	default_let_uses_holder	D16	SbDefaultLetUsesHolder(C16)	n	15.0
+case	element_from_object	D17	SbElementFromObject(C17)	n	14.0
+case	unused_field	D18	SbUnusedField(C18)	n	8.0
+case	late_parameter	D19	SbLateParameter(C19)	s	4 True
+case	field_by_ref	D20	SbFieldByRef(C20)	n	9.0
+case	text	D21	SbText(C21)	s	abc|abc|abc

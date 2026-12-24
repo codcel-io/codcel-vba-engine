@@ -155,6 +155,12 @@ impl FormulaCells {
         self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
+    /// Runs the function once. When it reads a cell it wasn't given, what it
+    /// changed in module-level variables is undone, as it runs again.
+    pub fn run<T>(&self, function: impl FnOnce() -> T) -> T {
+        crate::journal::watch(function)
+    }
+
     /// The cells read and not given since the last call: (sheet, row, column).
     pub fn take_wanted(&self) -> Vec<(&'static str, u32, u32)> {
         std::mem::take(&mut self.lock().wanted).into_iter().collect()
@@ -172,6 +178,7 @@ impl FormulaCells {
         let found = formulas.given.get(&(sheet, row, column)).cloned();
         if found.is_none() {
             formulas.wanted.insert((sheet, row, column));
+            crate::journal::missing();
         }
         found
     }

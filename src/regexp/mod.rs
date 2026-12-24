@@ -15,7 +15,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 #[derive(Clone, Default)]
 pub struct RegExp(Arc<Mutex<Settings>>);
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct Settings {
     pattern: VbaString,
     global: bool,
@@ -177,6 +177,7 @@ impl RegExp {
     }
 
     pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
+        crate::journal::changing(&self.0, &self.lock());
         match member {
             "pattern" => {
                 let pattern = text(value)?;

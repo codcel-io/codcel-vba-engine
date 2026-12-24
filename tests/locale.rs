@@ -1,8 +1,8 @@
 //! Numbers and dates in text, in the workbook's and the caller's locale.
 //!
-//! The expected text follows VBA's documented rules and the engine's CLDR
-//! table; only English (UK) has been compared with Excel (the corpus area
-//! `format-functions`). The other locales are not compared with Excel yet.
+//! The expected text follows VBA's rules and the engine's CLDR table. Seven
+//! locales are compared with Excel in `codcel-vba/corpus-tests`
+//! (`tests/locale_text.rs`), which lists where the table differs from Windows.
 
 #![allow(clippy::unwrap_used)]
 
@@ -56,8 +56,8 @@ fn text_follows_the_locale() {
         ("en-US", "1234.5", "1,234.50", "1/15/2024", "15/01/2024", "1/5/2024 6:05:00 PM"),
         ("en-GB", "1234.5", "1,234.50", "15/01/2024", "15/01/2024", "05/01/2024 18:05:00"),
         ("de-DE", "1234,5", "1.234,50", "15.01.2024", "15.01.2024", "05.01.2024 18:05:00"),
-        ("fr-FR", "1234,5", "1 234,50", "15/01/2024", "15/01/2024", "05/01/2024 18:05:00"),
-        ("pt-PT", "1234,5", "1.234,50", "15/01/2024", "15/01/2024", "05/01/2024 18:05:00"),
+        ("fr-FR", "1234,5", "1\u{202f}234,50", "15/01/2024", "15/01/2024", "05/01/2024 18:05:00"),
+        ("pt-PT", "1234,5", "1\u{a0}234,50", "15/01/2024", "15/01/2024", "05/01/2024 18:05:00"),
         ("de-CH", "1234.5", "1'234.50", "15.01.2024", "15.01.2024", "05.01.2024 18:05:00"),
         ("sv-SE", "1234,5", "1 234,50", "2024-01-15", "15-01-2024", "2024-01-05 18:05:00"),
     ];

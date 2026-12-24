@@ -27,12 +27,15 @@ pub enum DateOrder {
 pub struct Regional {
     pub decimal: String,
     pub group: String,
+    /// `FormatCurrency`'s thousands separator, which VBA also reads in
+    /// numbers: a dot in Austria, where everything else, `Format(x,
+    /// "Currency")` included, has a no-break space.
+    pub currency_group: String,
     pub currency_symbol: String,
     /// Whether the symbol comes before the number (`£1.00`) or after
     /// (`1,00 €`).
     pub currency_before: bool,
-    /// The text between the symbol and the number (a no-break space in
-    /// `1,00 €`).
+    /// The text between the symbol and the number (a space in `1,00 €`).
     pub currency_space: String,
     pub short_date: String,
     pub long_date: String,
@@ -88,19 +91,18 @@ impl Regional {
         let currency_before = pattern
             .find('¤')
             .is_some_and(|at| at < pattern.find(['#', '0']).unwrap_or(0));
-        let currency_space = if pattern.contains("¤\u{a0}") || pattern.contains("\u{a0}¤") {
-            "\u{a0}".to_string()
-        } else if pattern.contains("¤ ") || pattern.contains(" ¤") {
-            " ".to_string()
-        } else {
-            String::new()
-        };
+        // Windows writes a plain space where CLDR has a no-break one.
+        let spaced = ["¤\u{a0}", "\u{a0}¤", "¤ ", " ¤"].iter().any(|s| pattern.contains(s));
+        let currency_space = if spaced { " ".to_string() } else { String::new() };
+        let austrian = format.region.eq_ignore_ascii_case("AT") && format.thousands_separator == "\u{a0}";
+        let currency_group = if austrian { ".".to_string() } else { format.thousands_separator.clone() };
         let date_separator = separator(&short_date, "/");
         let time_separator = separator(&long_time, ":");
         let date_order = date_order(&short_date);
         Regional {
             decimal: format.decimal_separator.clone(),
             group: format.thousands_separator.clone(),
+            currency_group,
             currency_symbol: format.currency_symbol.clone(),
             currency_before,
             currency_space,
@@ -118,13 +120,22 @@ impl Regional {
 
     /// `text`, written with `.` and `,`, in this locale's separators.
     pub fn localise_number(&self, text: &str) -> String {
-        if self.decimal == "." && self.group == "," {
+        self.localise(text, &self.group)
+    }
+
+    /// [`localise_number`](Self::localise_number) for `FormatCurrency`.
+    pub fn localise_currency(&self, text: &str) -> String {
+        self.localise(text, &self.currency_group)
+    }
+
+    fn localise(&self, text: &str, group: &str) -> String {
+        if self.decimal == "." && group == "," {
             return text.to_string();
         }
         text.chars()
             .map(|c| match c {
                 '.' => self.decimal.clone(),
-                ',' => self.group.clone(),
+                ',' => group.to_string(),
                 other => other.to_string(),
             })
             .collect()
@@ -244,7 +255,7 @@ mod tests {
         let de = tag("de", "");
         assert_eq!(de.short_date, "dd.mm.yyyy");
         assert!(!de.currency_before);
-        assert_eq!(de.currency_space, "\u{a0}");
+        assert_eq!(de.currency_space, " ");
     }
 
     #[test]

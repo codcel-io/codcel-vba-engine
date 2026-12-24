@@ -24,14 +24,13 @@ use codcel_calculation_engine::lookup_and_reference::codcel_h_lookup::codcel_h_l
 use codcel_calculation_engine::lookup_and_reference::codcel_index::codcel_index;
 use codcel_calculation_engine::lookup_and_reference::codcel_lookup::codcel_lookup;
 use codcel_calculation_engine::lookup_and_reference::codcel_v_lookup::codcel_v_lookup;
-use codcel_calculation_engine::lookup_and_reference::lookup_match::LookupMatcher;
+use codcel_calculation_engine::lookup_and_reference::lookup_match::{approximate_order, approximate_position, LookupMatcher};
 use codcel_calculation_engine::maths::codcel_power::codcel_power;
 use codcel_calculation_engine::maths::codcel_round::codcel_round;
 use codcel_calculation_engine::maths::codcel_sum::codcel_sum;
 use codcel_calculation_engine::statistical::codcel_average::codcel_average;
 use codcel_calculation_engine::statistical::codcel_max::codcel_max;
 use codcel_calculation_engine::value::Value;
-use std::cmp::Ordering;
 use std::error::Error;
 
 /// How the function was called.
@@ -257,6 +256,12 @@ fn ifs(name: &str, args: &[Variant]) -> Result<Variant, ExcelError> {
     if args.len() < first + 2 || !(args.len() - first).is_multiple_of(2) {
         return Err(ExcelError::Value);
     }
+    // Excel: ranges of different sizes are an error. Whole columns have the same size.
+    let mut sizes = (0..first).chain((first..args.len()).step_by(2)).map(|i| size_of(args, i));
+    let size = sizes.next();
+    if sizes.any(|other| Some(other) != size) {
+        return Err(ExcelError::Value);
+    }
     let criteria: Vec<Value> = (first..args.len())
         .map(|i| if (i - first) % 2 == 0 { area_arg(args, i) } else { value_arg(args, i) })
         .collect();
@@ -266,6 +271,17 @@ fn ifs(name: &str, args: &[Variant]) -> Result<Variant, ExcelError> {
         "averageifs" => condition_base::average_ifs(area_arg(args, 0), criteria, strict, vf),
         _ => condition_base::count_ifs(criteria, vf),
     }))
+}
+
+/// The rows and columns of a range parameter.
+fn size_of(args: &[Variant], i: usize) -> (usize, usize) {
+    if let Some(Variant::Object(Object::Range(range))) = args.get(i) {
+        if let Some(size) = range.size {
+            return size;
+        }
+    }
+    let cells = args.get(i).map(table).unwrap_or_default();
+    (cells.len(), cells.first().map_or(0, Vec::len))
 }
 
 /// A value argument: a Range's top-left cell, anything else as it is.
@@ -302,17 +318,17 @@ fn hlookup(key: &Variant, range: &Variant, row: &Variant, approximate: Option<&V
     let index = match whole(row) {
         Ok(index) if index >= 1 => index,
         index => {
-            engine(codcel_h_lookup(key, table(range), 1, approximate))?;
+            engine(codcel_h_lookup(key, searched(range), 1, approximate))?;
             return Err(if index.is_ok() { ExcelError::Value } else { ExcelError::Ref });
         }
     };
-    engine(codcel_h_lookup(key, table(range), index, approximate)).map(from_engine)
+    engine(codcel_h_lookup(key, searched(range), index, approximate)).map(from_engine)
 }
 
 /// Excel's `LOOKUP(key, vector[, result])`.
 fn lookup(key: &Variant, vector: &Variant, result: Option<&Variant>) -> Result<Variant, ExcelError> {
     let key = to_cell_value(&key.default_value());
-    let flat = |v: &Variant| table(v).into_iter().flatten().collect::<Vec<Value>>();
+    let flat = |v: &Variant| searched(v).into_iter().flatten().collect::<Vec<Value>>();
     engine(codcel_lookup(key, flat(vector), given(result).map(flat))).map(from_engine)
 }
 
@@ -413,6 +429,29 @@ fn table(value: &Variant) -> Vec<Vec<Value>> {
     }
 }
 
+/// The cells a lookup searches. Excel halves a range to search it, so which cell it finds in one
+/// that is not sorted depends on its length, and a whole column holds only its first cells (see
+/// `Range::size`). It gets as many blank cells as it takes to find the same.
+fn searched(value: &Variant) -> Vec<Vec<Value>> {
+    let mut cells = table(value);
+    let Variant::Object(Object::Range(range)) = value else { return cells };
+    let Some((rows, columns)) = range.size else { return cells };
+    let held = cells.first().map_or(0, Vec::len);
+    let columns = searched_length(columns, held);
+    cells.iter_mut().for_each(|row| row.resize(columns.max(row.len()), Value::None));
+    cells.resize(searched_length(rows, cells.len()).max(cells.len()), vec![Value::None; columns]);
+    cells
+}
+
+/// The length at which the middle of `length` cells is one of the first `held`, after halving the
+/// blank ones away.
+fn searched_length(mut length: usize, held: usize) -> usize {
+    while held > 0 && length > held && (length - 1) / 2 >= held {
+        length = (length - 1) / 2;
+    }
+    length
+}
+
 /// An engine value as a VBA result: a range of several cells is a 1-based 2-D
 /// array.
 fn from_engine(value: Value) -> Variant {
@@ -459,28 +498,17 @@ fn vlookup(key: &Variant, range: &Variant, column: &Variant, approximate: Option
     let index = match whole(column) {
         Ok(index) if index >= 1 => index,
         index => {
-            engine(codcel_v_lookup(key, table(range), 1, approximate))?;
+            engine(codcel_v_lookup(key, searched(range), 1, approximate))?;
             return Err(if index.is_ok() { ExcelError::Value } else { ExcelError::Ref });
         }
     };
-    engine(codcel_v_lookup(key, table(range), index, approximate)).map(from_engine)
+    engine(codcel_v_lookup(key, searched(range), index, approximate)).map(from_engine)
 }
 
 /// Excel's `INDEX(array, row[, column])`.
 fn index(array: &Variant, row: &Variant, column: Option<&Variant>) -> Result<Variant, ExcelError> {
     let column = given(column).map(whole).transpose()?;
     engine(codcel_index(table(array), whole(row)?, column)).map(from_engine)
-}
-
-/// How Excel orders two lookup values of the same kind; None across kinds
-/// (a number never matches text, `MATCH("4", {4})` is `#N/A`).
-fn excel_order(a: &Value, b: &Value) -> Option<Ordering> {
-    match (a, b) {
-        (Value::F64(x), Value::F64(y)) => x.partial_cmp(y),
-        (Value::String(x), Value::String(y)) => Some(x.to_lowercase().cmp(&y.to_lowercase())),
-        (Value::Bool(x), Value::Bool(y)) => Some(x.cmp(y)),
-        _ => None,
-    }
 }
 
 /// Excel's `MATCH(key, array[, type])`: the 1-based position (a Double), or
@@ -495,24 +523,12 @@ fn lookup_position(key: &Variant, array: &Variant, match_type: Option<&Variant>)
         // #REF! in Excel).
         Some(v) => whole(v).map_err(|_| ExcelError::Ref)?.signum(),
     };
-    let values: Vec<Value> = table(array).into_iter().flatten().collect();
+    let values: Vec<Value> = searched(array).into_iter().flatten().collect();
     let found = if kind == 0 {
         let matcher = engine(LookupMatcher::new(&key))?;
         values.iter().position(|v| matcher.matches(v))
     } else {
-        let mut best = None;
-        for (i, v) in values.iter().enumerate() {
-            match excel_order(v, &key) {
-                Some(Ordering::Equal) => {
-                    best = Some(i);
-                    break;
-                }
-                Some(o) if (kind == 1 && o == Ordering::Less) || (kind == -1 && o == Ordering::Greater) => best = Some(i),
-                Some(_) => break,
-                None => {}
-            }
-        }
-        best
+        approximate_position(values.len(), values.len(), kind < 0, |i| approximate_order(values.get(i)?, &key))
     };
     found.map(|i| Variant::Double((i + 1) as f64)).ok_or(ExcelError::Na)
 }
@@ -540,6 +556,38 @@ mod tests {
         assert_eq!(call("Sum", std::slice::from_ref(&r), Form::Application), Ok(Variant::Error(2042)));
         assert_eq!(call("Sum", &[r], Form::WorksheetFunction).map_err(|e| e.number), Err(1004));
         assert_eq!(call("Mod", &[], Form::WorksheetFunction).map_err(|e| e.number), Err(438));
+    }
+
+    /// Excel's results for `Range("B:B")` and the like (codcel-tests/approximate-lookups).
+    #[test]
+    fn a_whole_column_is_searched_to_its_full_length() {
+        let held = |rows: Vec<Vec<Variant>>, size| Variant::Object(Object::Range(Range { size: Some(size), ..Range::new(rows) }));
+        let any = [40.0, 10.0, 20.0, 60.0, 5.0, 30.0, 80.0, 15.0, 25.0, 50.0];
+        let column = |size| {
+            let heading = vec!["Any".into(), "Row".into()];
+            let rows = any.iter().zip(1..).map(|(n, i)| vec![(*n).into(), format!("r{i}").as_str().into()]);
+            held(std::iter::once(heading).chain(rows).collect(), size)
+        };
+        let form = Form::WorksheetFunction;
+        let keys: Vec<Vec<Variant>> = std::iter::once("Any".into()).chain(any.map(Variant::from)).map(|cell| vec![cell]).collect();
+        let whole = held(keys.clone(), (1_048_576, 1));
+        assert_eq!(call("Match", &[35.0.into(), whole], form), Ok(Variant::Double(7.0)));
+        let used = call("Match", &[35.0.into(), range(keys)], form);
+        assert_ne!(used, Ok(Variant::Double(7.0)), "the used cells alone give another row");
+        let found = call("VLookup", &[35.0.into(), column((1_048_576, 2)), 2.0.into()], form);
+        assert_eq!(found, Ok("r6".into()));
+        let wide: Vec<Variant> = vec![40.0.into(), 10.0.into(), 60.0.into(), 5.0.into(), Variant::Empty, 30.0.into(), 80.0.into(), 20.0.into()];
+        let row = held(vec![wide], (1, 16_384));
+        assert_eq!(call("Match", &[35.0.into(), row], form), Ok(Variant::Double(8.0)));
+    }
+
+    #[test]
+    fn a_searched_length_keeps_the_cells_that_are_held() {
+        assert_eq!(searched_length(1_048_576, 11), 15);
+        assert_eq!(searched_length(16_384, 8), 15);
+        assert_eq!(searched_length(16_384, 7), 7);
+        assert_eq!(searched_length(12, 11), 12);
+        assert_eq!(searched_length(5, 0), 5);
     }
 
     #[test]
@@ -613,6 +661,7 @@ mod table_tests {
         // Criteria pairs.
         assert_eq!(number(call("SumIfs", &[b.clone(), a.clone(), ">1".into()], wf)), 4.0);
         assert_eq!(number(call("CountIfs", &[r, ">1".into(), column(&[d(1.0), d(1.0), d(1.0), d(1.0)]), "1".into()], wf)), 3.0);
+        assert_eq!(call("SumIfs", &[column(&[d(1.0)]), column(&[d(1.0), d(2.0)]), ">1".into()], wf).map_err(|e| e.number), Err(1004));
         let z = number(call("Norm_S_Inv", &[d(0.975)], wf));
         assert!((z - 1.959_963_985).abs() < 1e-8, "{z}");
     }

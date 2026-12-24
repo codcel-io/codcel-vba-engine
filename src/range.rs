@@ -560,9 +560,9 @@ pub fn worksheet(index: &Variant) -> VbaResult<Variant> {
     let index = index.default_value();
     let sheet = match &index {
         Variant::String(name) => {
-            let name = name.to_string();
+            let name = name.to_string().to_lowercase();
             let caller = workbook.caller.iter().map(|(sheet, _, _)| sheet);
-            workbook.sheets.iter().chain(caller).find(|s| s.name().eq_ignore_ascii_case(&name)).cloned()
+            workbook.sheets.iter().chain(caller).find(|s| s.name().to_lowercase() == name).cloned()
         }
         other => {
             let n = c_lng(other)?;
@@ -659,13 +659,17 @@ fn named_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> Vba
         Variant::Object(Object::Range(r)) => r.sheet.as_ref().map(|s| s.name().to_string()),
         _ => None,
     };
-    let find = |wanted: &str| workbook.names.iter().find(|(name, _, _)| name.eq_ignore_ascii_case(wanted));
+    let find = |wanted: &str| {
+        let wanted = wanted.to_lowercase();
+        workbook.names.iter().find(|(name, _, _)| name.to_lowercase() == wanted)
+    };
     let local = own_sheet.as_ref().and_then(|sheet| find(&format!("{sheet}!{text}")));
     let Some((_, sheet_name, address)) = local.or_else(|| find(&text)) else {
         return Err(VbaError::with_description(1004, not_an_address(&text)));
     };
     let caller = workbook.caller.iter().map(|(sheet, _, _)| sheet);
-    let sheet = workbook.sheets.iter().chain(caller).find(|s| s.name().eq_ignore_ascii_case(sheet_name)).cloned();
+    let sheet_name = sheet_name.to_lowercase();
+    let sheet = workbook.sheets.iter().chain(caller).find(|s| s.name().to_lowercase() == sheet_name).cloned();
     let Some(sheet) = sheet else {
         let why = format!("The name {text} is on the sheet {sheet_name}, which the function wasn't given");
         return Err(VbaError::with_description(1004, why));

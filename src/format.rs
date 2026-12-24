@@ -111,7 +111,7 @@ fn format_value(value: &Variant, fmt: &str, weeks: Weeks) -> VbaResult<VbaString
         let sections = split_sections(named.as_deref().unwrap_or(fmt));
         match kind {
             Kind::Date => format_date(number, sections.first().copied().unwrap_or(""), regional, weeks),
-            _ if currency => currency_text(number, 2, true, false, true, regional),
+            _ if currency => currency_text(&regional.localise_number(&plain_number(number, 2, true, true)), number, false, regional),
             _ => format_number(number, &sections, &regional.decimal, &regional.group),
         }
     }))
@@ -240,15 +240,8 @@ fn signed(x: f64, magnitude: String, parens: bool) -> String {
     }
 }
 
-fn currency_text(
-    x: f64,
-    decimals: usize,
-    leading: bool,
-    parens: bool,
-    group: bool,
-    regional: &Regional,
-) -> String {
-    let number = regional.localise_number(&plain_number(x, decimals, leading, group));
+/// `number`, the text of `x`'s magnitude, with the currency symbol and sign.
+fn currency_text(number: &str, x: f64, parens: bool, regional: &Regional) -> String {
     let body = if regional.currency_before {
         format!(
             "{}{}{number}",
@@ -330,7 +323,7 @@ pub fn format_currency(
     let Some(x) = format_operand(value)? else {
         return Ok(empty_text());
     };
-    let text = Locales::current().text(|r| currency_text(x, d, lead, paren, grp, r));
+    let text = Locales::current().text(|r| currency_text(&r.localise_currency(&plain_number(x, d, lead, grp)), x, paren, r));
     Ok(Variant::String(text))
 }
 
@@ -962,7 +955,7 @@ mod tests {
         let de = with_locale("de", "", "€", || {
             text_of(format_currency(&(-1234.5).into(), None, None, None, None))
         });
-        assert_eq!(de, "-1.234,50\u{a0}€");
+        assert_eq!(de, "-1.234,50 €");
     }
 
     #[test]

@@ -1,0 +1,76 @@
+# Excel's saved results for the state-formula-cells VBA test workbook. Generated; don't edit.
+sheet	state-formula-cells	10	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	cached_1
+cell	B2	s	SfCached
+cell	C2	s	k3
+cell	D2	n	4.5
+cell	A3	s	cached_2
+cell	B3	s	SfCached
+cell	C3	s	k6
+cell	D3	n	9.0
+cell	A4	s	cached_none
+cell	B4	s	SfCached
+cell	C4	s	x
+cell	D4	s	none of 5
+cell	A5	s	loaded_1
+cell	B5	s	SfLoaded
+cell	C5	n	2.0
+cell	D5	n	5.0
+cell	A6	s	loaded_2
+cell	B6	s	SfLoaded
+cell	C6	n	6.0
+cell	D6	n	15.0
+cell	A7	s	static_1
+cell	B7	s	SfStatic
+cell	C7	n	1.0
+cell	D7	n	70.0
+cell	A8	s	static_2
+cell	B8	s	SfStatic
+cell	C8	n	2.0
+cell	D8	n	140.0
+cell	A9	s	handled_1
+cell	B9	s	SfHandled
+cell	C9	n	1.0
+cell	D9	s	5:9
+cell	A10	s	handled_2
+cell	B10	s	SfHandled
+cell	C10	n	5.0
+cell	D10	s	5:27
+sheet	Data	6	5
+cell	A2	s	k2
+cell	B2	n	3.0
+cell	C2	n	5.0
+cell	D2	n	7.0
+cell	E2	n	9.0
+cell	A3	s	k3
+cell	B3	n	4.5
+cell	C3	n	7.5
+cell	D3	n	10.5
+cell	E3	n	13.5
+cell	A4	s	k4
+cell	B4	n	6.0
+cell	C4	n	10.0
+cell	D4	n	14.0
+cell	E4	n	18.0
+cell	A5	s	k5
+cell	B5	n	7.5
+cell	C5	n	12.5
+cell	D5	n	17.5
+cell	E5	n	22.5
+cell	A6	s	k6
+cell	B6	n	9.0
+cell	C6	n	15.0
+cell	D6	n	21.0
+cell	E6	n	27.0
+case	cached_1	D2	SfCached(C2)	n	4.5
+case	cached_2	D3	SfCached(C3)	n	9.0
+case	cached_none	D4	SfCached(C4)	s	none of 5
+case	loaded_1	D5	SfLoaded(C5)	n	5.0
+case	loaded_2	D6	SfLoaded(C6)	n	15.0
+case	static_1	D7	SfStatic(C7)	n	70.0
+case	static_2	D8	SfStatic(C8)	n	140.0
+case	handled_1	D9	SfHandled(C9)	s	5:9
+case	handled_2	D10	SfHandled(C10)	s	5:27

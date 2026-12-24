@@ -24,11 +24,29 @@ Code converted by this version of Codcel needs this version of the engine.
   `CurrentRegion`, `Areas`, `Intersect`, `Union` and `UsedRange`; sheets:
   `Worksheets.Count`, `Index` and `For Each`.
 - `Err.Source`, and one `Err` for the whole call, as in VBA.
+- `FormulaCells::run`: a call that has to run again, for a formula cell it
+  read, leaves module-level and `Static` variables, and the objects in them, as
+  it found them.
+- `Shared::index` and `Shared::let_index`.
 
 ### Fixed
 
+- `WorksheetFunction.Match`, `VLookup`, `HLookup` and `Lookup` without an exact match give
+  Excel's result in a range that is not sorted, also in a whole column or row
+  (`Range("B:B")`).
+- `WorksheetFunction.SumIfs`, `CountIfs` and `AverageIfs` fail for ranges of
+  different sizes, as in Excel.
 - `For Each` over Nothing is error 424, and an empty Collection's items are
   error 5, as in VBA.
+- A module-level object's default member can use the variable it is in; it used
+  to wait for itself.
+- Sheet names and workbook names ignore case for accented letters too.
+- Text in other locales, checked against Excel in seven: `CDate` reads month
+  names in the locale's language only, a comma between a date's parts in every
+  locale, and `05/01/2024` as month first where dates start with the year;
+  `CDbl` ignores thousands separators after the decimal one; currency has a
+  plain space, not a no-break one. `FormatCurrency` has a dot between
+  thousands in Austria, which is also read in numbers.
 - `Asc` and `Chr` use the nearest character Windows-1252 has.
 
 ## 0.2.1 - 2026-12-21

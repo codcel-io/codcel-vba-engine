@@ -1,0 +1,87 @@
+# Excel's saved results for the host-objects VBA test workbook. Generated; don't edit.
+sheet	host-objects	16	20
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	with
+cell	B2	s	HoWith
+cell	C2	s	range T2:T4
+cell	D2	n	9.0
+cell	T2	n	3.0
+cell	A3	s	with_application
+cell	B3	s	HoWithApplication
+cell	C3	s	range T2:T4
+cell	D3	s	6|3
+cell	T3	n	1.0
+cell	A4	s	nested
+cell	B4	s	HoNested
+cell	C4	s	range T2:T4
+cell	D4	s	6|3|2
+cell	T4	n	2.0
+cell	A5	s	variable
+cell	B5	s	HoVariable
+cell	C5	s	range T2:T4
+cell	D5	n	8.35
+cell	A6	s	object
+cell	B6	s	HoObject
+cell	C6	s	range T2:T4
+cell	D6	s	2|3
+cell	A7	s	with_variable
+cell	B7	s	HoWithVariable
+cell	C7	s	range T2:T4
+cell	D7	n	5.0
+cell	A8	s	errors
+cell	B8	s	HoErrors
+cell	C8	n	9.0
+cell	D8	s	range T2:T4
+cell	E8	s	1004|True
+cell	A9	s	redim
+cell	B9	s	HoReDim
+cell	C9	n	3.0
+cell	D9	s	4.5|0|4
+cell	A10	s	redim_with
+cell	B10	s	HoReDimWith
+cell	C10	n	4.0
+cell	D10	s	0|4.5|2
+cell	A11	s	redim_nested
+cell	B11	s	HoReDimNested
+cell	C11	n	2.0
+cell	D11	n	15.0
+cell	A12	s	redim_shared
+cell	B12	s	HoReDimShared
+cell	C12	n	2.0
+cell	D12	s	3|4
+cell	A13	s	redim_object
+cell	B13	s	HoReDimObject
+cell	C13	n	5.0
+cell	D13	s	10|2
+cell	A14	s	erase
+cell	B14	s	HoErase
+cell	C14	n	2.0
+cell	D14	s	9|9
+cell	A15	s	sheet_in_text
+cell	B15	s	HoSheetInText
+cell	C15	s	12|2
+cell	A16	s	accents
+cell	B16	s	HoAccents
+cell	C16	s	seen seen 
+sheet	Data	3	2
+cell	B2	n	12.0
+cell	B3	n	13.0
+sheet	Übersicht	1	1
+cell	A1	s	seen 
+case	with	D2	HoWith(T2:T4)	n	9.0
+case	with_application	D3	HoWithApplication(T2:T4)	s	6|3
+case	nested	D4	HoNested(T2:T4)	s	6|3|2
+case	variable	D5	HoVariable(T2:T4)	n	8.35
+case	object	D6	HoObject(T2:T4)	s	2|3
+case	with_variable	D7	HoWithVariable(T2:T4)	n	5.0
+case	errors	E8	HoErrors(C8,T2:T4)	s	1004|True
+case	redim	D9	HoReDim(C9)	s	4.5|0|4
+case	redim_with	D10	HoReDimWith(C10)	s	0|4.5|2
+case	redim_nested	D11	HoReDimNested(C11)	n	15.0
+case	redim_shared	D12	HoReDimShared(C12)	s	3|4
+case	redim_object	D13	HoReDimObject(C13)	s	10|2
+case	erase	D14	HoErase(C14)	s	9|9
+case	sheet_in_text	C15	HoSheetInText()	s	12|2
+case	accents	C16	HoAccents()	s	seen seen 

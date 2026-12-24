@@ -24,6 +24,7 @@ pub mod error;
 pub mod financial;
 pub mod format;
 pub mod info;
+mod journal;
 pub mod math;
 pub mod objects;
 pub mod ops;

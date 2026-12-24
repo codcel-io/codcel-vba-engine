@@ -31,6 +31,7 @@
 use crate::class::Args;
 use crate::convert::{c_lng, VbaType};
 use crate::error::{VbaError, VbaResult, OBJECT_NOT_SET, OBJECT_REQUIRED};
+use crate::journal::changing;
 use crate::range;
 use crate::variant::{Array, Object, Variant};
 use crate::vba_string::VbaString;
@@ -150,7 +151,7 @@ impl std::hash::Hash for Key {
 
 static UNIQUE: AtomicU64 = AtomicU64::new(0);
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct DictionaryData {
     /// `CompareMode` as set: 0 binary, 1 text, 2 database (text).
     mode: i32,
@@ -236,7 +237,7 @@ impl DictionaryData {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct CollectionData {
     next: u64,
     /// Item ids in order.
@@ -428,6 +429,9 @@ pub fn call(target: &Variant, member: &str, args: Vec<Variant>, named: Vec<(&str
 
 fn dictionary(d: &Dictionary, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
     let mut data = lock(&d.0);
+    if matches!(member, "add" | "remove" | "removeall") {
+        changing(&d.0, &data);
+    }
     match member {
         "add" => {
             let mut slots = bind(&["key", "item"], args, named)?;
@@ -450,6 +454,7 @@ fn dictionary(d: &Dictionary, member: &str, args: Vec<Variant>, named: Vec<(&str
             match data.position(&key)? {
                 Some(at) => Ok(data.entries[at].as_ref().map(|(_, item)| item.clone()).unwrap_or_default()),
                 None => {
+                    changing(&d.0, &data);
                     data.add(key, Variant::Empty)?;
                     Ok(Variant::Empty)
                 }
@@ -482,6 +487,9 @@ fn dictionary(d: &Dictionary, member: &str, args: Vec<Variant>, named: Vec<(&str
 
 fn collection(c: &Collection, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
     let mut data = lock(&c.0);
+    if matches!(member, "add" | "remove") {
+        changing(&c.0, &data);
+    }
     match member {
         "add" => {
             let mut slots = bind(&["item", "key", "before", "after"], args, named)?;
@@ -520,6 +528,7 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         Object::Instance(instance) => (instance.class().assign)(instance, &member, Args::new(args), &value, set),
         Object::Dictionary(d) => {
             let mut data = lock(&d.0);
+            changing(&d.0, &data);
             match (member.as_str(), args.as_slice()) {
                 ("item", [key]) => match data.position(key)? {
                     Some(at) => {

@@ -9,6 +9,7 @@ use crate::ops::{self, Promote};
 use crate::range;
 use crate::variant::{Object, Variant};
 use std::cmp::Ordering;
+use std::sync::{Arc, Mutex, PoisonError};
 
 /// The condition of `If`, `ElseIf`, `Do While`, `Case`…: Null counts as
 /// False; an error value is error 13; anything else as `CBool` reads it
@@ -327,51 +328,100 @@ pub fn resume_without_error() -> VbaError {
 /// Its lock covers one read or write; [`exclusive`] covers a whole call.
 pub struct Shared {
     initial: fn() -> Variant,
-    value: std::sync::Mutex<Option<Variant>>,
+    /// Made on first use: in an `Arc`, for [`crate::journal`] to put it back.
+    value: std::sync::OnceLock<Arc<Mutex<Variant>>>,
 }
 
 impl Shared {
     pub const fn new(initial: fn() -> Variant) -> Shared {
-        Shared { initial, value: std::sync::Mutex::new(None) }
+        Shared { initial, value: std::sync::OnceLock::new() }
     }
 
-    fn lock<T>(&self, f: impl FnOnce(&mut Variant) -> T) -> T {
-        let mut guard = self.value.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let value = guard.get_or_insert_with(self.initial);
-        f(value)
+    fn cell(&self) -> &Arc<Mutex<Variant>> {
+        self.value.get_or_init(|| Arc::new(Mutex::new((self.initial)())))
     }
 
     /// The value, leaving none; None when it was never used.
     pub(crate) fn take(&mut self) -> Option<Variant> {
-        self.value.get_mut().unwrap_or_else(std::sync::PoisonError::into_inner).take()
+        let value = Arc::into_inner(self.value.take()?)?;
+        Some(value.into_inner().unwrap_or_else(PoisonError::into_inner))
     }
 
     /// The value (a copy).
     pub fn get(&self) -> Variant {
-        self.lock(|v| v.clone())
+        self.read(Variant::clone)
     }
 
     /// `x = value`.
     pub fn set(&self, value: Variant) {
-        self.lock(|v| *v = value);
+        // The old value is dropped once the lock is released.
+        drop(self.write(|v| std::mem::replace(v, value)));
     }
 
     /// Reads part of the value (`a(i)`) without copying all of it.
     pub fn read<T>(&self, f: impl FnOnce(&Variant) -> T) -> T {
-        self.lock(|v| f(v))
+        f(&self.cell().lock().unwrap_or_else(PoisonError::into_inner))
     }
 
     /// Changes the value in place (`a(i) = x`, `ReDim`, `Erase`).
     pub fn write<T>(&self, f: impl FnOnce(&mut Variant) -> T) -> T {
-        self.lock(f)
+        let cell = self.cell();
+        let mut value = cell.lock().unwrap_or_else(PoisonError::into_inner);
+        crate::journal::changing(cell, &value);
+        f(&mut value)
     }
+
+    /// The object the variable holds, None for any other value. Its members
+    /// are called with the variable unlocked: a class module's may use it.
+    fn object(&self) -> Option<Variant> {
+        self.read(|v| matches!(v, Variant::Object(_)).then(|| v.clone()))
+    }
+
+    /// `x(i, …)`: [`index`].
+    pub fn index(&self, indexes: &[Variant]) -> VbaResult<Variant> {
+        match self.object() {
+            Some(object) => index(&object, indexes),
+            None => {
+                let indexes = settled(indexes)?;
+                self.read(|v| index(v, &indexes))
+            }
+        }
+    }
+
+    /// `x(i, …) = value`: [`let_index`].
+    pub fn let_index(&self, indexes: &[Variant], value: &Variant, set: bool) -> VbaResult<()> {
+        if let Some(mut object) = self.object() {
+            return let_index(&mut object, indexes, value, set);
+        }
+        let indexes = settled(indexes)?;
+        if set {
+            return self.write(|v| let_index(v, &indexes, value, true));
+        }
+        let value = settled(std::slice::from_ref(value))?;
+        self.write(|v| let_index(v, &indexes, &value[0], false))
+    }
+}
+
+/// `values` with the class modules' objects among them read: their default
+/// members run VBA, which mustn't happen while a [`Shared`] is locked.
+fn settled(values: &[Variant]) -> VbaResult<std::borrow::Cow<'_, [Variant]>> {
+    let is_instance = |v: &Variant| matches!(v, Variant::Object(Object::Instance(_)));
+    if !values.iter().any(is_instance) {
+        return Ok(values.into());
+    }
+    let value = |v: &Variant| match v {
+        Variant::Object(Object::Instance(instance)) => instance.default_value(),
+        v => Ok(v.clone()),
+    };
+    values.iter().map(value).collect::<VbaResult<Vec<_>>>().map(Into::into)
 }
 
 /// Runs `f`, a call of a converted function that uses [`Shared`] variables,
 /// while no other thread runs one. Excel runs VBA one call at a time, so VBA
 /// expects nothing else to change its variables during a call (`If Not loaded
 /// Then Load`, then reading what `Load` filled). A call inside `f` on the same
-/// thread runs as part of it.
+/// thread runs as part of it. A call that has to run again, for a formula cell
+/// it read, leaves the variables as it found them ([`crate::journal`]).
 pub fn exclusive<T>(f: impl FnOnce() -> T) -> T {
     static RUNNING: std::sync::Mutex<()> = std::sync::Mutex::new(());
     thread_local! {
@@ -387,10 +437,10 @@ pub fn exclusive<T>(f: impl FnOnce() -> T) -> T {
     if HELD.with(|held| held.get()) {
         return f();
     }
-    let _running = RUNNING.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _running = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
     HELD.with(|held| held.set(true));
     let _release = Release;
-    f()
+    crate::journal::run(f)
 }
 
 /// Run-time error 3, `Return` without a `GoSub`.
