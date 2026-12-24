@@ -139,6 +139,37 @@ pub trait Sheet: Send + Sync {
     fn used_range(&self) -> Option<(u32, u32, u32, u32)> {
         None
     }
+
+    /// The cells `WorksheetFunction.Subtotal` and `Aggregate` leave out; None
+    /// when there are none, or they are not known.
+    fn left_out(&self) -> Option<LeftOut> {
+        None
+    }
+}
+
+/// The cells of a sheet that `Subtotal` and `Aggregate` leave out of their
+/// ranges, as Excel does. Rows and columns are from 1.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct LeftOut {
+    /// The hidden rows, as sorted runs: (first, last).
+    pub hidden: &'static [(u32, u32)],
+    /// The sheet has an active filter: function numbers 1 to 11 leave its
+    /// hidden rows out too.
+    pub filtered: bool,
+    /// The cells whose formula has a SUBTOTAL or an AGGREGATE: (row, column),
+    /// sorted.
+    pub totals: &'static [(u32, u32)],
+}
+
+impl LeftOut {
+    pub(crate) fn is_hidden(&self, row: u32) -> bool {
+        let next = self.hidden.partition_point(|(first, _)| *first <= row);
+        next > 0 && self.hidden[next - 1].1 >= row
+    }
+
+    pub(crate) fn is_total(&self, row: u32, column: u32) -> bool {
+        self.totals.binary_search(&(row, column)).is_ok()
+    }
 }
 
 /// What a Range counts and lists: its cells, or whole rows or columns

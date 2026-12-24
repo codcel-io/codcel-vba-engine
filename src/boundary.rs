@@ -7,7 +7,7 @@
 
 use crate::convert::VbaType;
 use crate::error::{VbaError, VbaResult, OVERFLOW, PENDING};
-use crate::variant::{Array, Object, Range, Sheet, Variant};
+use crate::variant::{Array, LeftOut, Object, Range, Sheet, Variant};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, Mutex};
 use codcel_calculation_engine::date_system::DateSemantics;
@@ -368,6 +368,47 @@ impl Sheet for UsedSheet {
 
     fn used_range(&self) -> Option<(u32, u32, u32, u32)> {
         Some(self.used)
+    }
+
+    fn left_out(&self) -> Option<LeftOut> {
+        self.sheet.left_out()
+    }
+}
+
+/// `sheet` with the cells `WorksheetFunction.Subtotal` and `Aggregate` leave
+/// out: its rows hidden when the workbook was saved, and its own totals.
+pub fn with_left_out(sheet: Arc<dyn Sheet>, left_out: LeftOut) -> Arc<dyn Sheet> {
+    Arc::new(TotalledSheet { sheet, left_out })
+}
+
+struct TotalledSheet {
+    sheet: Arc<dyn Sheet>,
+    left_out: LeftOut,
+}
+
+impl Sheet for TotalledSheet {
+    fn cell(&self, row: u32, column: u32) -> VbaResult<Variant> {
+        self.sheet.cell(row, column)
+    }
+
+    fn name(&self) -> &str {
+        self.sheet.name()
+    }
+
+    fn extent(&self) -> Option<(u32, u32)> {
+        self.sheet.extent()
+    }
+
+    fn is_blank(&self, row: u32, column: u32) -> bool {
+        self.sheet.is_blank(row, column)
+    }
+
+    fn used_range(&self) -> Option<(u32, u32, u32, u32)> {
+        self.sheet.used_range()
+    }
+
+    fn left_out(&self) -> Option<LeftOut> {
+        Some(self.left_out)
     }
 }
 

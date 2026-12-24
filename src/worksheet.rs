@@ -17,7 +17,7 @@
 use crate::boundary::{error_number, excel_error, to_cell_value};
 use crate::convert::c_lng;
 use crate::error::{VbaError, VbaResult};
-use crate::variant::{Array, Object, Variant};
+use crate::variant::{Array, Object, Range, Variant};
 use codcel_calculation_engine::condition_base;
 use codcel_calculation_engine::excel_error::ExcelError;
 use codcel_calculation_engine::lookup_and_reference::codcel_h_lookup::codcel_h_lookup;
@@ -134,11 +134,51 @@ fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelErro
             Variant::Error(NA) => single(&arg(1)),
             value => value,
         }),
+        total @ ("subtotal" | "aggregate") => match generated(total, &counted_cells(total, args)) {
+            Some(result) => result,
+            None => return Err(VbaError::new(438)),
+        },
         other => match generated(other, args) {
             Some(result) => result,
             None => return Err(VbaError::new(438)),
         },
     })
+}
+
+/// The arguments of `Subtotal` or `Aggregate` without the cells Excel leaves
+/// out of their Ranges, as far as the Ranges' sheets know them (see
+/// [`crate::variant::LeftOut`]): hidden rows, and cells whose own formula is a
+/// total. An array counts every value.
+fn counted_cells(name: &str, args: &[Variant]) -> Vec<Variant> {
+    let number = |i: usize| args.get(i).and_then(|v| scalar(&single(v)).ok()).map(|n| n.trunc() as i64);
+    // Whether hidden rows are left out: always, or only on a sheet with a filter.
+    let (hidden, filtered, totals, ranges) = if name == "subtotal" {
+        (matches!(number(0), Some(101..=111)), matches!(number(0), Some(1..=11)), true, 1..args.len())
+    } else {
+        let option = number(1);
+        // LARGE and those after it take one range and then a number.
+        let end = if number(0).is_some_and(|function| function >= 14) { args.len().min(3) } else { args.len() };
+        (matches!(option, Some(1 | 3 | 5 | 7)), false, matches!(option, Some(0..=3)), 2..end)
+    };
+    let counted = |range: &Range| {
+        let (Some((top, left)), Some(left_out)) = (range.origin, range.sheet.as_ref().and_then(|s| s.left_out())) else { return None };
+        let hidden = hidden || (filtered && left_out.filtered);
+        let mut cells = Vec::new();
+        for (row, line) in (top..).zip(&range.values) {
+            if hidden && left_out.is_hidden(row) {
+                continue;
+            }
+            cells.extend((left..).zip(line).filter(|(column, _)| !(totals && left_out.is_total(row, *column))).map(|(_, cell)| cell.clone()));
+        }
+        Some(Variant::Object(Object::Range(Range::new(vec![cells]))))
+    };
+    args.iter()
+        .enumerate()
+        .map(|(i, arg)| match arg {
+            Variant::Object(Object::Range(range)) if ranges.contains(&i) => counted(range).unwrap_or_else(|| arg.clone()),
+            _ => arg.clone(),
+        })
+        .collect()
 }
 
 /// `#N/A`'s error number.
@@ -672,6 +712,31 @@ mod table_tests {
         // engine gives #VALUE!, for formulas too: an engine issue.)
         assert!(matches!(call("Norm_S_Inv", &[d(2.0)], Form::Application), Ok(Variant::Error(_))));
         assert_eq!(call("Norm_S_Inv", &[d(2.0)], Form::WorksheetFunction).map_err(|e| e.number), Err(1004));
+    }
+
+    #[test]
+    fn totals_leave_out_hidden_rows_and_other_totals() {
+        // B2:B7 is 1, 2, 4, 8, 16, 32. Rows 3 and 4 are hidden, and B6 is a total.
+        let on = |left_out: crate::LeftOut| {
+            let sheet = crate::boundary::with_left_out(crate::boundary::table_sheet("Data"), left_out);
+            let values = (0..6).map(|i| vec![d(f64::from(1 << i))]).collect();
+            Variant::Object(Object::Range(Range { origin: Some((2, 2)), sheet: Some(sheet), ..Range::new(values) }))
+        };
+        let by_hand = on(crate::LeftOut { hidden: &[(3, 4)], filtered: false, totals: &[(6, 2)] });
+        let by_filter = on(crate::LeftOut { hidden: &[(3, 4)], filtered: true, totals: &[] });
+        let sub = |code: f64, r: &Variant| number(call("Subtotal", &[d(code), r.clone()], Form::Application));
+        assert_eq!([sub(9.0, &by_hand), sub(109.0, &by_hand), sub(9.0, &by_filter), sub(109.0, &by_filter)], [47.0, 41.0, 57.0, 57.0]);
+        let sum = |option: i32| number(call("Aggregate", &[d(9.0), d(f64::from(option)), by_hand.clone()], Form::Application));
+        assert_eq!((0..8).map(sum).collect::<Vec<_>>(), [47.0, 41.0, 47.0, 41.0, 63.0, 57.0, 63.0, 57.0]);
+        // SMALL's k is a cell of a hidden row.
+        let k = match call("Index", &[by_hand.clone(), d(2.0)], Form::Application) { Ok(v) => v, Err(e) => panic!("{e:?}") };
+        assert_eq!(number(call("Aggregate", &[d(15.0), d(5.0), by_hand.clone(), k], Form::Application)), 8.0);
+        // Nothing is left of a range with every row hidden.
+        let none = on(crate::LeftOut { hidden: &[(2, 7)], filtered: false, totals: &[] });
+        assert_eq!(sub(109.0, &none), 0.0);
+        assert_eq!(call("Subtotal", &[d(101.0), none], Form::Application), Ok(Variant::Error(2007)));
+        // Other functions count every cell.
+        assert_eq!(number(call("Sum", &[by_hand], Form::Application)), 63.0);
     }
 
     #[test]

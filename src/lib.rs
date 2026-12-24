@@ -45,5 +45,5 @@ pub use convert::VbaType;
 pub use error::{VbaError, VbaResult};
 pub use ops::Promote;
 pub use settings::{Settings, Workbook};
-pub use variant::{Array, Currency, Object, Range, RangeUnit, Sheet, Variant, Worksheet};
+pub use variant::{Array, Currency, LeftOut, Object, Range, RangeUnit, Sheet, Variant, Worksheet};
 pub use vba_string::VbaString;

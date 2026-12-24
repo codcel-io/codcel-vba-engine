@@ -29,8 +29,12 @@ Code converted by this version of Codcel needs this version of the engine.
   it found them.
 - `Shared::index` and `Shared::let_index`.
 
+- `LeftOut` and `boundary::with_left_out`: the hidden rows and totals of a sheet.
+
 ### Fixed
 
+- `WorksheetFunction.Subtotal` and `Aggregate` leave out hidden rows and cells
+  that are totals themselves, as in Excel, when the Range's sheet knows them.
 - `WorksheetFunction.Match`, `VLookup`, `HLookup` and `Lookup` without an exact match give
   Excel's result in a range that is not sorted, also in a whole column or row
   (`Range("B:B")`).
