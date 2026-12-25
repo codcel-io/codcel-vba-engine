@@ -68,6 +68,11 @@ Code converted by this version of Codcel needs this version of the engine.
   `PasteSpecial`, the fill methods with `AutoFill`'s series, `Sort`, a sheet's `Sort`
   object, `RemoveDuplicates` and `Merge`, with Excel's text order. Formats are accepted
   and not kept, other than number formats.
+- Manual calculation in macros (`live::set_calculation`, `live::calculate`): formula cells
+  keep the values of the last calculation, and a sheet's or a Range's `Calculate` calculates
+  only its own.
+- Events in macros (`live::Handler`): the workbook's event procedures run when a macro
+  changes or selects cells or activates a sheet, unless `Application.EnableEvents` is False.
 - The .NET collections `ArrayList`, `SortedList`, `Hashtable`, `Queue` and
   `Stack` (`net`), and `FileSystemObject`'s path functions (`paths`).
 

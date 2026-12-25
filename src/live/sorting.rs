@@ -102,7 +102,7 @@ impl LiveWorkbook {
         let value = |at| {
             Ok(match self.held(sheet, at, true)?.content {
                 Content::Value(value) => value,
-                Content::Formula(_) => Variant::Empty,
+                Content::Formula(..) => Variant::Empty,
             })
         };
         (area.0..=area.2).map(|row| (area.1..=area.3).map(|column| value((row, column))).collect()).collect()
@@ -179,10 +179,10 @@ impl LiveWorkbook {
     }
 
     /// `RemoveDuplicates`: the first of the rows that are the same in `columns` stays, and the
-    /// others move up. No columns: nothing.
-    pub(super) fn remove_duplicates(&self, sheet: usize, area: Area, columns: &[i32], header: i32) -> VbaResult<()> {
+    /// others move up. No columns: nothing. Gives the cells Excel says it changed, if any.
+    pub(super) fn remove_duplicates(&self, sheet: usize, area: Area, columns: &[i32], header: i32) -> VbaResult<Option<Area>> {
         if columns.is_empty() {
-            return Ok(());
+            return Ok(None);
         }
         let area = self.table(sheet, area)?;
         let width = (area.3 - area.1 + 1) as usize;
@@ -211,7 +211,12 @@ impl LiveWorkbook {
                 });
             }
         }
-        self.put(sheet, puts)
+        if puts.is_empty() {
+            return Ok(None);
+        }
+        let last = self.last(sheet);
+        self.put(sheet, puts)?;
+        Ok(Some((area.0, area.1, area.2.min(last.0).max(area.0), area.3.min(last.1).max(area.1))))
     }
 }
 

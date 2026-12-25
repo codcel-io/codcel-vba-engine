@@ -7,15 +7,17 @@ use crate::entry::{number_in, Look};
 use crate::error::{VbaError, VbaResult};
 use crate::range::column_letters;
 use crate::variant::{Variant, MAX_COLUMNS, MAX_ROWS};
+use codcel_calculation_engine::value::Value;
 
 const LAST_ROW: u32 = MAX_ROWS as u32;
 const LAST_COLUMN: u32 = MAX_COLUMNS as u32;
 
-/// What a cell holds: a value, Empty for none, or a formula in R1C1 form, without `=`.
+/// What a cell holds: a value, Empty for none, or a formula in R1C1 form, without `=`, with the
+/// value it brings while the calculation is manual.
 #[derive(Debug, Clone, PartialEq)]
 pub(super) enum Content {
     Value(Variant),
-    Formula(String),
+    Formula(String, Option<Value>),
 }
 
 impl Content {
@@ -183,7 +185,8 @@ impl LiveWorkbook {
                 let formula = self.facts.r1c1(name, at.0, at.1).ok_or_else(|| {
                     failed(&format!("Codcel can't copy or move the formula of {name}!{}{}", column_letters(at.1), at.0))
                 })?;
-                return Ok(Held { content: Content::Formula(formula), look });
+                let brings = if self.is_manual() { Some(self.shown((sheet, at))?) } else { None };
+                return Ok(Held { content: Content::Formula(formula, brings), look });
             }
             (true, true) => match self.read(sheet, at)? {
                 value if values || matches!(value, Variant::Error(_)) => value,
@@ -202,7 +205,7 @@ impl LiveWorkbook {
     /// Makes the changes, or none when one of them can't be made.
     pub(super) fn put(&self, sheet: usize, puts: Vec<Put>) -> VbaResult<()> {
         self.open(sheet)?;
-        let mut changes = Vec::with_capacity(puts.len());
+        let (mut changes, mut brought) = (Vec::with_capacity(puts.len()), Vec::new());
         for mut put in puts {
             let at = put.at;
             let same = {
@@ -211,14 +214,15 @@ impl LiveWorkbook {
                 match &put.content {
                     None => true,
                     Some(_) if cells.unreadable.contains(&at) => false,
-                    Some(Content::Formula(_)) => cells.formulas.contains(&at),
+                    Some(Content::Formula(..)) => cells.formulas.contains(&at),
                     Some(Content::Value(value)) => {
                         !cells.formulas.contains(&at) && cells.values.get(&at).unwrap_or(&Variant::Empty) == value
                     }
                 }
             };
-            if let Some(Content::Formula(formula)) = &put.content {
+            if let Some(Content::Formula(formula, brings)) = &put.content {
                 self.check_formula(sheet, at, formula)?;
+                brought.extend(brings.clone().map(|value| ((sheet, at), value)));
             }
             if same {
                 put.content = None;
@@ -232,6 +236,7 @@ impl LiveWorkbook {
         for put in changes {
             self.set(sheet, put.at, put.content, put.look);
         }
+        self.give(brought);
         Ok(())
     }
 
@@ -314,7 +319,7 @@ impl LiveWorkbook {
                 } else {
                     self.held(source, at, values)?
                 };
-                let is_formula = matches!(cell.content, Content::Formula(_));
+                let is_formula = matches!(cell.content, Content::Formula(..));
                 if is_formula && (from.len() > 1 || how.transpose || operates) {
                     return Err(failed("Codcel can't paste formulas transposed, from several areas or with an operation"));
                 }
@@ -378,13 +383,13 @@ impl LiveWorkbook {
         self.put(sheet, puts)
     }
 
-    /// `AutoFill`: goes on with the cells of `from` in the rest of `to`.
-    pub(super) fn auto_fill(&self, sheet: usize, from: Area, to: Area, kind: i32) -> VbaResult<()> {
+    /// `AutoFill`: goes on with the cells of `from` in the rest of `to`, and gives that.
+    pub(super) fn auto_fill(&self, sheet: usize, from: Area, to: Area, kind: i32) -> VbaResult<Option<Area>> {
         let sides = [from.0 - to.0.min(from.0), from.1 - to.1.min(from.1), to.2.max(from.2) - from.2, to.3.max(from.3) - from.3];
         let inside = within(&to, (from.0, from.1)) && within(&to, (from.2, from.3));
         let grown: Vec<usize> = (0..4).filter(|side| sides[*side] > 0).collect();
         let side = match grown.as_slice() {
-            [] if inside => return Ok(()),
+            [] if inside => return Ok(None),
             [side] if inside => *side,
             _ => return Err(failed("AutoFill method of Range class failed")),
         };
@@ -406,7 +411,13 @@ impl LiveWorkbook {
                 puts.push(Put { at: place(line, item), content, look });
             }
         }
-        self.put(sheet, puts)
+        self.put(sheet, puts)?;
+        Ok(Some(match side {
+            0 => (to.0, from.1, from.0 - 1, from.3),
+            1 => (from.0, to.1, from.2, from.1 - 1),
+            2 => (from.2 + 1, from.1, to.2, from.3),
+            _ => (from.0, from.3 + 1, from.2, to.3),
+        }))
     }
 
     /// `Merge`: the first cell keeps the first value there is, and the others none.
