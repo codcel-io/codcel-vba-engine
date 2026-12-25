@@ -41,6 +41,8 @@ pub struct Workbook {
     /// The workbook's file name: `Rates.xlsm`.
     pub name: String,
     pub caller: Option<(Arc<dyn Sheet>, u32, u32)>,
+    /// The active sheet, for a macro, which no cell calls.
+    pub active: Option<Arc<dyn Sheet>>,
     pub sheets: Vec<Arc<dyn Sheet>>,
     /// Named ranges (`Range("Rates")`): (name, sheet, address). A name local
     /// to one sheet is written `Sheet!Name`, as Excel shows it.

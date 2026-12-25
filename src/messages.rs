@@ -64,6 +64,20 @@ pub fn collect<F: Future>(calculation: F) -> Collect<F> {
     Collect { calculation: Box::pin(calculation), messages: Vec::new() }
 }
 
+/// [`collect`] for code that doesn't wait: what `f` gives, and the messages it shows.
+pub(crate) fn gather<T>(f: impl FnOnce() -> T) -> (T, Vec<String>) {
+    let mut f = Some(f);
+    let mut calculation = collect(std::future::poll_fn(move |_| match f.take() {
+        Some(f) => Poll::Ready(f()),
+        None => Poll::Pending,
+    }));
+    loop {
+        if let Poll::Ready(done) = Pin::new(&mut calculation).poll(&mut Context::from_waker(std::task::Waker::noop())) {
+            return done;
+        }
+    }
+}
+
 /// See [`collect`].
 pub struct Collect<F> {
     calculation: Pin<Box<F>>,

@@ -61,6 +61,9 @@ Code converted by this version of Codcel needs this version of the engine.
   `MaxIfs`, `MinIfs`, `Filter`, `Sort`, `SortBy`, `Unique`, `Sequence`, `RandArray`,
   `Single`, `ArrayToText`, `ValueToText`, `EncodeUrl`, `FindB`, `SearchB` and
   `ReplaceB` (`worksheet_arrays`).
+- Macros (`live`): `LiveWorkbook` holds a workbook's cells while a converted macro changes
+  them, calculates its formula cells as they are read, and gives the cells changed. A value
+  written becomes what Excel makes of it. `control::run_macro` runs one.
 - The .NET collections `ArrayList`, `SortedList`, `Hashtable`, `Queue` and
   `Stack` (`net`), and `FileSystemObject`'s path functions (`paths`).
 

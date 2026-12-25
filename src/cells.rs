@@ -145,6 +145,14 @@ impl CellFacts {
     }
 }
 
+impl CellFacts {
+    /// The number format of a cell as saved; None for a sheet nothing is known of.
+    pub(crate) fn number_format(&self, sheet: &str, row: u32, column: u32) -> Option<String> {
+        let sheet = self.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(sheet))?;
+        Some(sheet.style(row, column).number_format)
+    }
+}
+
 impl SheetCells {
     fn read(&mut self, fields: &[&str]) {
         let text = |i: usize| unescape(fields.get(i).copied().unwrap_or(""));
@@ -295,7 +303,27 @@ fn place(target: &Variant) -> VbaResult<Place<'_>> {
     Ok(Place { range, area, cells: known(&sheet)?, sheet })
 }
 
+/// [`place`], to read how its cells look, which a macro may have changed.
+fn styled(target: &Variant) -> VbaResult<Place<'_>> {
+    let place = place(target)?;
+    if place.sheet.live().is_some_and(|live| live.is_restyled()) {
+        return Err(VbaError::with_description(1004, "Codcel doesn't keep how cells look after a macro changes it"));
+    }
+    Ok(place)
+}
+
 impl Place<'_> {
+    /// Whether a macro has changed the number format of one of the cells.
+    fn is_reformatted(&self) -> bool {
+        self.sheet.live().is_some_and(|live| self.each().iter().any(|(row, column)| live.is_reformatted(*row, *column)))
+    }
+
+    /// The formula of a cell, unless a macro has written over it.
+    fn formula(&self, row: u32, column: u32) -> Option<(&str, bool)> {
+        let gone = self.sheet.live().is_some_and(|live| live.is_overwritten(row, column));
+        if gone { None } else { self.cells.formula(row, column) }
+    }
+
     fn is_one(&self) -> bool {
         (self.area.0, self.area.1) == (self.area.2, self.area.3) && self.range.more.is_empty()
     }
@@ -388,7 +416,7 @@ fn number(n: f64) -> String {
 pub fn formula(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
     let place = place(target)?;
     place.values(|row, column, value| {
-        Variant::from(match place.cells.formula(row, column) {
+        Variant::from(match place.formula(row, column) {
             Some((formula, _)) if r1c1 => format!("={}", relative(formula, row, column)),
             Some((formula, _)) => format!("={formula}"),
             None if place.cells.array_at(row, column).is_some() => String::new(),
@@ -400,14 +428,14 @@ pub fn formula(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
 /// `r.HasFormula`; `r.HasArray` (`array`). Null when some cells do and some don't.
 pub fn has_formula(target: &Variant, array: bool) -> VbaResult<Variant> {
     let place = place(target)?;
-    let has = |row, column| place.cells.formula(row, column).is_some_and(|(_, entered)| entered || !array);
+    let has = |row, column| place.formula(row, column).is_some_and(|(_, entered)| entered || !array);
     Ok(place.same(has).map_or(Variant::Null, Variant::Boolean))
 }
 
 /// `WorksheetFunction.IsFormula(r)`: of the first cell.
 pub fn is_formula(target: &Variant) -> VbaResult<Variant> {
     let place = place(target)?;
-    Ok(Variant::Boolean(place.cells.formula(place.area.0, place.area.1).is_some()))
+    Ok(Variant::Boolean(place.formula(place.area.0, place.area.1).is_some()))
 }
 
 /// A formula's references written from the cell it is in: `A1` in B2 is `R[-1]C[-1]`.
@@ -524,12 +552,16 @@ fn lines(first: &str, last: &str) -> Option<Lines> {
 
 /// `r.NumberFormat`: Null when the cells' differ.
 pub fn number_format(target: &Variant) -> VbaResult<Variant> {
-    Ok(place(target)?.style(|s| s.number_format.clone()))
+    let place = place(target)?;
+    if place.is_reformatted() {
+        return Err(VbaError::with_description(1004, "Codcel doesn't know the number format a macro gave a cell"));
+    }
+    Ok(place.style(|s| s.number_format.clone()))
 }
 
 /// `r.HorizontalAlignment` and the like.
 pub fn look(target: &Variant, member: &str) -> VbaResult<Variant> {
-    let place = place(target)?;
+    let place = styled(target)?;
     Ok(match member {
         "horizontalalignment" => place.style(|s| s.horizontal),
         "verticalalignment" => place.style(|s| s.vertical),
@@ -607,6 +639,9 @@ pub fn text(target: &Variant) -> VbaResult<Variant> {
         return attached.call("text");
     }
     let place = place(target)?;
+    if place.is_reformatted() {
+        return Err(VbaError::with_description(1004, "Codcel doesn't know the text of a cell whose number format a macro changed"));
+    }
     let held = place.range.loaded()?;
     let mut texts = (0..held.rows().max(1).min(held.values.len() + 1)).flat_map(|row| {
         let (held, place) = (&held, &place);
@@ -623,7 +658,7 @@ pub fn text(target: &Variant) -> VbaResult<Variant> {
 /// `r.EntireRow.Hidden`, `r.EntireColumn.Hidden`: of the first row or column.
 /// Error 1004 for cells that aren't whole rows or columns.
 pub fn hidden(target: &Variant) -> VbaResult<Variant> {
-    let place = place(target)?;
+    let place = styled(target)?;
     let (rows, columns) = (place.range.rows() as i64, place.range.columns() as i64);
     let is = |lines: &[(u32, u32)], at: u32| lines.iter().any(|(first, last)| (*first..=*last).contains(&at));
     if columns == MAX_COLUMNS {
@@ -718,7 +753,7 @@ fn listed(items: impl IntoIterator<Item = Attached>) -> VbaResult<Variant> {
 
 /// `r.Comment`: Nothing for a cell without one, and for several cells.
 pub fn comment(target: &Variant) -> VbaResult<Variant> {
-    let place = place(target)?;
+    let place = styled(target)?;
     let cell = (place.area.0, place.area.1);
     let found = place.cells.notes.iter().find(|(at, _)| *at == cell && place.is_one());
     Ok(match found {
@@ -731,7 +766,7 @@ pub fn comment(target: &Variant) -> VbaResult<Variant> {
 
 /// `r.NoteText`: empty for a cell without a comment.
 pub fn note_text(target: &Variant) -> VbaResult<Variant> {
-    let place = place(target)?;
+    let place = styled(target)?;
     let note = place.cells.notes.iter().find(|(at, _)| *at == (place.area.0, place.area.1));
     Ok(Variant::from(note.map_or("", |(_, note)| note.text.as_str())))
 }
@@ -787,7 +822,7 @@ impl Attached {
         match self {
             Attached::Interior(range) | Attached::Font(range) => {
                 let target = Variant::Object(Object::Range(range.clone()));
-                let place = place(&target)?;
+                let place = styled(&target)?;
                 let font = matches!(self, Attached::Font(_));
                 let of = |s: &Style| if font { s.font } else { s.fill };
                 Ok(match member {

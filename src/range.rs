@@ -185,6 +185,7 @@ pub fn end(r: &Variant, direction: &Variant) -> VbaResult<Variant> {
         XL_TO_RIGHT => (0, 1),
         _ => return Err(application_error()),
     };
+    crate::live::check_open(sheet.as_ref())?;
     let (last_row, last_column) = sheet.extent().unwrap_or((MAX_ROWS as u32, MAX_COLUMNS as u32));
     let on_sheet = |r: i64, c: i64| (1..=MAX_ROWS).contains(&r) && (1..=MAX_COLUMNS).contains(&c);
     // Past the last used row or column every cell is blank.
@@ -221,6 +222,9 @@ pub fn end(r: &Variant, direction: &Variant) -> VbaResult<Variant> {
     let origin = Some((r as u32, c as u32));
     // The value only if the sheet gives it (a formula cell's isn't needed for `.Row`).
     let range = Range { origin, sheet: Some(sheet.clone()), ..Range::default() };
+    if sheet.live().is_some() {
+        return Ok(object(Range { size: Some((1, 1)), unread: true, ..range }));
+    }
     Ok(object(match sheet.cell(r as u32, c as u32) {
         Ok(value) => Range { values: vec![vec![value]], ..range },
         Err(_) => Range { size: Some((1, 1)), unread: true, ..range },
@@ -410,7 +414,11 @@ pub fn entire_column(r: &Variant) -> VbaResult<Variant> {
 /// `r.CurrentRegion` in a function called from a cell: the range itself, not
 /// the block around it (Excel's answer; it finds the block only in a macro).
 pub fn current_region(r: &Variant) -> VbaResult<Variant> {
-    range(r)?;
+    let target = range(r)?;
+    if let (Some(sheet), Some(at)) = (target.sheet.as_ref().filter(|s| s.live().is_some_and(|l| !l.is_calculating())), target.origin) {
+        crate::live::check_open(sheet.as_ref())?;
+        return area_of(sheet, crate::live::current_region(sheet.as_ref(), at));
+    }
     all_cells(r)
 }
 
@@ -682,8 +690,11 @@ pub fn caller() -> VbaResult<Variant> {
 /// `ActiveSheet`: the calling cell's sheet. (In Excel it is the sheet active
 /// when the calculation runs, usually the caller's.)
 pub fn active_sheet() -> VbaResult<Variant> {
-    match settings::current(|s| s.workbook.caller.clone()) {
-        Some((sheet, _, _)) => Ok(Variant::Object(Object::Worksheet(Worksheet { sheet }))),
+    match settings::current(|s| s.workbook.caller.as_ref().map(|(sheet, _, _)| sheet.clone()).or_else(|| {
+        let first = s.workbook.active.as_ref()?;
+        first.live().map_or_else(|| Some(first.clone()), |live| live.active())
+    })) {
+        Some(sheet) => Ok(Variant::Object(Object::Worksheet(Worksheet { sheet }))),
         None => Err(VbaError::with_description(1004, "No active sheet: the function isn't called from a cell")),
     }
 }
@@ -807,6 +818,12 @@ pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) ->
         (top, left)
     };
     Ok(object(base.block(row, column, bottom - top + 1, right - left + 1)?))
+}
+
+/// `B2` as its row and column; None for anything else.
+pub(crate) fn cell_address(text: &str) -> Option<(u32, u32)> {
+    let (first, last) = parse_address(text)?;
+    (first == last).then(|| u32::try_from(first.0).ok().zip(u32::try_from(first.1).ok())).flatten()
 }
 
 fn not_an_address(text: &str) -> String {

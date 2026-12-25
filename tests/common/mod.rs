@@ -128,6 +128,7 @@ pub fn workbook_of(args: &Args) -> codcel_vba_engine::Workbook {
         names: (*args.names).clone(),
         facts: args.facts.clone(),
         evaluated: (*args.evaluated).clone(),
+        ..Default::default()
     }
 }
 

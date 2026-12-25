@@ -437,12 +437,21 @@ fn call_with(
                 let i = required(&mut slots[0])?;
                 range::item(target, &i, slots[1].as_ref())
             }
+            "clear" | "clearcontents" | "clearformats" | "select" | "activate" if args.is_empty() && named.is_empty() => {
+                let Object::Range(range) = object(target)? else { return Err(VbaError::new(NO_SUCH_MEMBER)) };
+                crate::live::assign(range, &member, &Variant::Empty).unwrap_or(Err(VbaError::new(NO_SUCH_MEMBER)))?;
+                Ok(Variant::Empty)
+            }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
         Object::Worksheet(_) => match member.as_str() {
             "name" => {
                 no_arguments(args, named)?;
                 range::name(target)
+            }
+            "select" | "activate" if args.is_empty() && named.is_empty() => {
+                let_member(target, &member, args, &Variant::Empty, false)?;
+                Ok(Variant::Empty)
             }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
@@ -573,6 +582,15 @@ fn collection(c: &Collection, member: &str, args: Vec<Variant>, named: Vec<(&str
 /// k2`, `d.CompareMode = vbTextCompare`); `set` for `Set … = object`.
 pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Variant, set: bool) -> VbaResult<()> {
     let member = member.to_ascii_lowercase();
+    if let Object::Range(range) = object(target)? {
+        // `o(2) = x`: a cell of the Range.
+        if let ("item", [row, rest @ ..]) = (member.as_str(), args.as_slice()) {
+            return let_member(&range::item(target, row, rest.first())?, "value", Vec::new(), value, set);
+        }
+        if let Some(done) = crate::live::assign(range, &member, value) {
+            return done;
+        }
+    }
     // `x = obj` takes the object's value; `Set x = obj` the object.
     let value = if set { value.clone() } else { VbaType::Variant.assign(value)? };
     match object(target)? {
@@ -625,11 +643,19 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         Object::Collection(_) => Err(VbaError::new(NO_PROPERTY_LET)),
         Object::Range(_) => change_cell(&member),
         // As `r.Interior.Color = 1` and `r.Font.Bold = True`.
-        Object::Attached(attached) => match **attached {
+        Object::Attached(attached) => match &**attached {
+            crate::cells::Attached::Interior(range) | crate::cells::Attached::Font(range)
+                if range.sheet.as_ref().is_some_and(|s| s.live().is_some()) =>
+            {
+                crate::live::assign(range, "font", &Variant::Empty).unwrap_or(Err(range::application_error()))
+            }
             crate::cells::Attached::Interior(_) => change_cell("interior"),
             crate::cells::Attached::Font(_) => change_cell("font"),
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
+        Object::Worksheet(on) if on.sheet.live().is_some_and(|live| !live.is_calculating()) => {
+            on.sheet.live().map_or(Ok(()), |live| live.change_sheet(&member))
+        }
         Object::Worksheet(_) if matches!(member.as_str(), "name" | "tab" | "select" | "activate" | "calculate") => Ok(()),
         Object::Worksheet(_) | Object::Application | Object::WorksheetFunction | Object::List(_) | Object::Name(_) | Object::FileSystem => Err(VbaError::new(NO_SUCH_MEMBER)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),

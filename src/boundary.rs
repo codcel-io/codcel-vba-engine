@@ -133,7 +133,7 @@ pub enum SheetCell {
 }
 
 impl SheetCell {
-    fn variant(&self) -> Variant {
+    pub(crate) fn variant(&self) -> Variant {
         match *self {
             SheetCell::Number(n) => Variant::Double(n),
             SheetCell::Text(s) => Variant::from(s),

@@ -57,21 +57,30 @@ pub(crate) fn missing() {
 /// Runs `f`, a call that may change shared values, and undoes what it changed
 /// when it has to run again. The caller keeps other threads' calls out.
 pub(crate) fn run<T>(f: impl FnOnce() -> T) -> T {
-    /// Ends the journal, by a panic too.
-    struct End;
+    /// Ends the journal, by a panic too, and goes back to the one of the call
+    /// this one is part of.
+    struct End(Option<Journal>);
     impl Drop for End {
         fn drop(&mut self) {
-            let journal = JOURNAL.with(|j| j.borrow_mut().take());
-            if let Some(journal) = journal.filter(|_| MISSING.get()) {
-                journal.undo.into_iter().for_each(|undo| undo());
+            let outer = self.0.take();
+            let Some(mut journal) = JOURNAL.with(|j| std::mem::replace(&mut *j.borrow_mut(), outer)) else { return };
+            if MISSING.get() {
+                journal.undo.into_iter().rev().for_each(|undo| undo());
+                return;
             }
+            // The outer call may have to undo what this one keeps.
+            JOURNAL.with(|j| {
+                if let Some(outer) = j.borrow_mut().as_mut() {
+                    outer.saved.extend(journal.saved);
+                    outer.undo.append(&mut journal.undo);
+                }
+            });
         }
     }
     if !WATCHED.get() {
         return f();
     }
-    JOURNAL.with(|j| *j.borrow_mut() = Some(Journal::default()));
-    let _end = End;
+    let _end = End(JOURNAL.with(|j| j.borrow_mut().replace(Journal::default())));
     f()
 }
 

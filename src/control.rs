@@ -577,12 +577,27 @@ pub fn exclusive<T>(f: impl FnOnce() -> T) -> T {
         }
     }
     if HELD.with(|held| held.get()) {
-        return f();
+        // A function called from a formula cell that a macro reads.
+        return crate::journal::run(f);
     }
     let _running = RUNNING.lock().unwrap_or_else(PoisonError::into_inner);
     HELD.with(|held| held.set(true));
     let _release = Release;
     crate::journal::run(f)
+}
+
+/// Runs a macro: its module-level and `Static` variables start as at the start
+/// of the session, and nothing is left of them for the next. `End` only stops it.
+pub fn run_macro(f: impl FnOnce() -> VbaResult<Variant>) -> VbaResult<()> {
+    exclusive(|| {
+        ENDS.fetch_add(1, Atomic::SeqCst);
+        let result = f();
+        ENDS.fetch_add(1, Atomic::SeqCst);
+        match result {
+            Err(e) if e.number != crate::error::ENDED => Err(e),
+            _ => Ok(()),
+        }
+    })
 }
 
 /// Run-time error 3, `Return` without a `GoSub`.

@@ -161,6 +161,12 @@ pub trait Sheet: Send + Sync {
     fn left_out(&self) -> Option<LeftOut> {
         None
     }
+
+    /// The sheet itself, when it is one whose cells a macro changes: its Ranges
+    /// then read their cells each time.
+    fn live(&self) -> Option<&crate::live::LiveSheet> {
+        None
+    }
 }
 
 /// The cells of a sheet that `Subtotal` and `Aggregate` leave out of their
@@ -306,8 +312,13 @@ impl Range {
         if !self.unread {
             return Ok(std::borrow::Cow::Borrowed(self));
         }
-        let read = self.block(1, 1, self.rows() as i64, self.columns() as i64)?;
+        let read = self.read_block(1, 1, self.rows() as i64, self.columns() as i64)?;
         Ok(std::borrow::Cow::Owned(Range { unit: self.unit, ..read }))
+    }
+
+    /// Whether the Range is on a sheet whose cells a macro changes.
+    fn is_live(&self) -> bool {
+        self.origin.is_some() && self.sheet.as_ref().is_some_and(|s| s.live().is_some())
     }
 
     /// As [`Range::block`], without reading the cells.
@@ -338,25 +349,32 @@ impl Range {
         if !(1..=MAX_ROWS).contains(&absolute_row) || !(1..=MAX_COLUMNS).contains(&absolute_column) {
             return Err(VbaError::with_description(1004, "Application-defined or object-defined error"));
         }
-        let inside = (row >= 1 && column >= 1)
-            .then(|| self.values.get((row - 1) as usize).and_then(|r| r.get((column - 1) as usize)))
-            .flatten();
-        let value = match (inside, &self.sheet) {
-            (Some(value), _) => value.clone(),
-            (None, Some(sheet)) => sheet.cell(absolute_row as u32, absolute_column as u32)?,
-            (None, None) => {
-                return Err(VbaError::with_description(
-                    1004,
-                    "A cell outside the range passed to the function (the sheet's other cells aren't available)",
-                ))
-            }
-        };
+        if self.is_live() {
+            return self.block_unread(row, column, 1, 1);
+        }
         Ok(Range {
-            values: vec![vec![value]],
+            values: vec![vec![self.value_at(row, column)?]],
             origin: self.origin.map(|_| (absolute_row as u32, absolute_column as u32)),
             sheet: self.sheet.clone(),
             ..Range::default()
         })
+    }
+
+    /// The value of a cell on the sheet, relative to the top-left one: one the
+    /// Range holds, else the sheet's.
+    fn value_at(&self, row: i64, column: i64) -> VbaResult<Variant> {
+        let (top, left) = self.origin.unwrap_or((1, 1));
+        let inside = (row >= 1 && column >= 1)
+            .then(|| self.values.get((row - 1) as usize).and_then(|r| r.get((column - 1) as usize)))
+            .flatten();
+        match (inside, &self.sheet) {
+            (Some(value), _) => Ok(value.clone()),
+            (None, Some(sheet)) => sheet.cell((i64::from(top) + row - 1) as u32, (i64::from(left) + column - 1) as u32),
+            (None, None) => Err(VbaError::with_description(
+                1004,
+                "A cell outside the range passed to the function (the sheet's other cells aren't available)",
+            )),
+        }
     }
 
     /// The range `rows` × `columns` cells big whose top-left cell is the
@@ -366,6 +384,14 @@ impl Range {
     /// column, `Offset` of one): the Range keeps its size and those cells are
     /// blank.
     pub fn block(&self, row: i64, column: i64, rows: i64, columns: i64) -> VbaResult<Range> {
+        if self.is_live() {
+            self.block_unread(row, column, rows, columns)
+        } else {
+            self.read_block(row, column, rows, columns)
+        }
+    }
+
+    fn read_block(&self, row: i64, column: i64, rows: i64, columns: i64) -> VbaResult<Range> {
         let (top, left) = self.origin.unwrap_or((1, 1));
         let origin = (i64::from(top) + row - 1, i64::from(left) + column - 1);
         let (mut read_rows, mut read_columns) = (rows.max(0), columns.max(0));
@@ -389,8 +415,9 @@ impl Range {
         for r in 0..read_rows {
             let mut line = Vec::with_capacity(read_columns as usize);
             for c in 0..read_columns {
-                match self.cell(row + r, column + c) {
-                    Ok(cell) => line.push(cell.values.into_iter().flatten().next().unwrap_or_default()),
+                // A cell off the sheet is an error.
+                match self.block_unread(row + r, column + c, 1, 1).and_then(|_| self.value_at(row + r, column + c)) {
+                    Ok(value) => line.push(value),
                     Err(e) if e.is_pending() => {
                         pending.get_or_insert(e);
                         line.push(Variant::Empty);

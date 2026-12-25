@@ -93,6 +93,9 @@ pub fn find(target: &Variant, what: &Variant, options: &Options<'_>) -> VbaResul
 /// finds nothing.
 pub fn find_again(target: &Variant) -> VbaResult<Variant> {
     match target {
+        Variant::Object(Object::Range(r)) if r.sheet.as_ref().is_some_and(|s| s.live().is_some()) => {
+            Err(crate::error::VbaError::with_description(1004, "Codcel can't go on with a search: use Find with After"))
+        }
         Variant::Object(Object::Range(_)) => Ok(Variant::Object(Object::Nothing)),
         _ => Err(crate::range::not_a_range(target)),
     }
