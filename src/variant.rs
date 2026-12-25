@@ -84,6 +84,8 @@ pub enum Object {
     Attached(Box<crate::cells::Attached>),
     /// `ws.Sort` in a macro, and its `SortFields` ([`crate::live`]).
     Sort(crate::live::SheetSort),
+    /// `ws.Shapes` in a macro, or one of them ([`crate::live`]).
+    Shape(crate::live::Shape),
 }
 
 impl Object {
@@ -677,6 +679,7 @@ impl Variant {
             Variant::Object(Object::FileSystem) => "FileSystemObject",
             Variant::Object(Object::Attached(attached)) => attached.type_name(),
             Variant::Object(Object::Sort(sort)) => sort.type_name(),
+            Variant::Object(Object::Shape(shape)) => shape.type_name(),
         }
     }
 
@@ -709,7 +712,7 @@ impl Variant {
             Variant::Object(Object::Instance(instance)) => {
                 instance.default_value().err().unwrap_or_else(VbaError::type_mismatch)
             }
-            Variant::Object(Object::RegExp(_) | Object::WorksheetFunction | Object::Attached(_) | Object::Sort(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
+            Variant::Object(Object::RegExp(_) | Object::WorksheetFunction | Object::Attached(_) | Object::Sort(_) | Object::Shape(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
             Variant::Object(
                 Object::Dictionary(_) | Object::Collection(_) | Object::Matches(_) | Object::SubMatches(_),
             ) => VbaError::new(crate::objects::WRONG_ARGUMENTS),

@@ -73,6 +73,8 @@ Code converted by this version of Codcel needs this version of the engine.
   only its own.
 - Events in macros (`live::Handler`): the workbook's event procedures run when a macro
   changes or selects cells or activates a sheet, unless `Application.EnableEvents` is False.
+- Buttons in macros (`Workbook::clicked`, `live::SavedShape`): `Application.Caller` is the name
+  of the button that runs the macro, and `Shapes` gives a shape's name, text and cells.
 - The .NET collections `ArrayList`, `SortedList`, `Hashtable`, `Queue` and
   `Stack` (`net`), and `FileSystemObject`'s path functions (`paths`).
 

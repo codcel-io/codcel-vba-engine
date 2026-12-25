@@ -174,6 +174,7 @@ impl LiveWorkbook {
             }
         }
         self.put(sheet, puts)?;
+        self.state().sheets[sheet].shapes.sorted.push(area);
         let by = headings as u32;
         Ok(if across { (area.0, area.1 + by, area.2, area.3) } else { (area.0 + by, area.1, area.2, area.3) })
     }
@@ -210,6 +211,9 @@ impl LiveWorkbook {
                     None => Put { at, content: Some(Content::Value(Variant::Empty)), look: None },
                 });
             }
+        }
+        if !puts.is_empty() {
+            self.state().sheets[sheet].shapes.sorted.push(area);
         }
         if puts.is_empty() {
             return Ok(None);

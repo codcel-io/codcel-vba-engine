@@ -37,11 +37,14 @@ mod events;
 mod moves;
 mod select;
 mod series;
+mod shapes;
 mod sorting;
 
 pub use calculation::{calculate, calculation, calculation_state, set_calculation, sheet_of};
 pub use events::{enable_events, set_enable_events, set_setting, setting, Handler};
 pub(crate) use select::{sheet_sort, METHODS};
+pub(crate) use shapes::{shapes, COLLECTIONS};
+pub use shapes::{SavedShape, Shape};
 pub use select::{active_cell, cut_copy_mode, end_copy_mode, goto, selection, SheetSort};
 
 use calculation::{Calculation, Manual};
@@ -75,6 +78,8 @@ pub struct SavedSheet {
     /// The cells selected and the active cell among them; none stands for A1.
     pub selected: &'static [Area],
     pub active_cell: (u32, u32),
+    /// Its buttons and other shapes.
+    pub shapes: &'static [SavedShape],
 }
 
 /// Calculates a formula cell of a sheet, by its row and column.
@@ -103,6 +108,7 @@ struct Cells {
     reached: Option<Area>,
     selected: select::Selected,
     sorting: sorting::Sorting,
+    shapes: shapes::Changed,
     /// Whether the macro has merged cells or taken merged ones apart.
     merged: bool,
 }

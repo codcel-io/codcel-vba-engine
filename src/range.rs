@@ -689,7 +689,8 @@ fn external_place(target: &Range) -> VbaResult<String> {
 /// `Application.Caller`: the cell whose formula calls the function. Its
 /// `.Value` is Empty (Excel gives the value the cell had before); its place
 /// and sheet are known, so `.Address`, `.Row` and `.Offset` work. Without a
-/// calling cell (called from VBA) it is error value 2023, as in Excel.
+/// calling cell (called from VBA) it is error value 2023, as in Excel. In a macro that a
+/// button runs it is the button's name.
 pub fn caller() -> VbaResult<Variant> {
     let caller = settings::current(|s| s.workbook.caller.clone());
     Ok(match caller {
@@ -697,7 +698,7 @@ pub fn caller() -> VbaResult<Variant> {
             let values = vec![vec![Variant::Empty]];
             object(Range { values, origin: Some((row, column)), sheet: Some(sheet), ..Range::default() })
         }
-        None => Variant::Error(2023),
+        None => settings::current(|s| s.workbook.clicked.clone()).map_or(Variant::Error(2023), Variant::from),
     })
 }
 
@@ -742,6 +743,7 @@ pub fn name(target: &Variant) -> VbaResult<Variant> {
         Variant::Object(Object::List(list)) => list.name(),
         Variant::Object(Object::Name(name)) => Ok(name.name()),
         Variant::Object(Object::Attached(attached)) => attached.call("name"),
+        Variant::Object(Object::Shape(shape)) => shape.call("name", vec![], vec![]),
         Variant::Object(Object::Worksheet(sheet)) => Ok(Variant::from(sheet.name())),
         _ if is_object(target) => Err(no_such_member()),
         _ => Err(not_a_range(target)),
@@ -753,6 +755,7 @@ pub fn parent(target: &Variant) -> VbaResult<Variant> {
     match target {
         Variant::Object(Object::List(list)) => Ok(list.parent()),
         Variant::Object(Object::Attached(attached)) => attached.call("parent"),
+        Variant::Object(Object::Shape(shape)) => shape.call("parent", vec![], vec![]),
         Variant::Object(Object::Range(range)) => match &range.sheet {
             Some(sheet) => Ok(Variant::Object(Object::Worksheet(Worksheet { sheet: sheet.clone() }))),
             None => Err(VbaError::with_description(1004, "The range's sheet is not known")),

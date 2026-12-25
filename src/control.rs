@@ -271,6 +271,7 @@ pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
                         | Object::FileSystem
                         | Object::Attached(_)
                         | Object::Sort(_)
+                        | Object::Shape(_)
                 ),
                 ObjectType::Object
             )

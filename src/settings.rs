@@ -41,6 +41,8 @@ pub struct Workbook {
     /// The workbook's file name: `Rates.xlsm`.
     pub name: String,
     pub caller: Option<(Arc<dyn Sheet>, u32, u32)>,
+    /// The name of the button that runs the macro, which is then `Application.Caller`.
+    pub clicked: Option<String>,
     /// The active sheet, for a macro, which no cell calls.
     pub active: Option<Arc<dyn Sheet>>,
     pub sheets: Vec<Arc<dyn Sheet>>,

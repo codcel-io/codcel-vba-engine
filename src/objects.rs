@@ -194,7 +194,7 @@ impl DictionaryData {
             Variant::Object(Object::WorksheetFunction) => Key::Object(2),
             Variant::Object(Object::FileSystem) => Key::Object(3),
             Variant::Object(Object::Net(net)) => Key::Object(net.address()),
-            Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_) | Object::Sort(_)) => {
+            Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_) | Object::Sort(_) | Object::Shape(_)) => {
                 Key::Unique(UNIQUE.fetch_add(1, Ordering::Relaxed))
             }
             // Excel: a LongLong can't be a key (error 5).
@@ -445,6 +445,7 @@ fn call_with(
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
         Object::Sort(sort) => sort.call(&member, args, named),
+        Object::Shape(shape) => shape.call(&member, args, named),
         Object::Worksheet(sheet) => match member.as_str() {
             "paste" => {
                 crate::live::paste(sheet.sheet.as_ref(), args, named)?;
@@ -454,6 +455,7 @@ fn call_with(
                 no_arguments(args, named)?;
                 crate::live::sheet_sort(sheet)
             }
+            shapes if crate::live::COLLECTIONS.contains(&shapes) => crate::live::shapes(sheet, shapes, args, named),
             "name" => {
                 no_arguments(args, named)?;
                 range::name(target)
@@ -646,6 +648,7 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         Object::Net(net) => net.assign(&member, &args, value),
         Object::Sort(sort) if args.is_empty() => sort.assign(&member, &value),
         Object::Sort(_) => Err(VbaError::new(WRONG_ARGUMENTS)),
+        Object::Shape(shape) => shape.assign(&member),
         // `c(1) = x`: Item has no Let.
         Object::RegExp(regexp) if args.is_empty() => regexp.assign(&member, &value),
         Object::RegExp(_) | Object::Matches(_) | Object::Match(_) | Object::SubMatches(_) => {
