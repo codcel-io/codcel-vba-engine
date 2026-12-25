@@ -64,6 +64,10 @@ Code converted by this version of Codcel needs this version of the engine.
 - Macros (`live`): `LiveWorkbook` holds a workbook's cells while a converted macro changes
   them, calculates its formula cells as they are read, and gives the cells changed. A value
   written becomes what Excel makes of it. `control::run_macro` runs one.
+- What recorded macros use: `Selection`, `ActiveCell`, `Goto`, `Copy`, `Paste`,
+  `PasteSpecial`, the fill methods with `AutoFill`'s series, `Sort`, a sheet's `Sort`
+  object, `RemoveDuplicates` and `Merge`, with Excel's text order. Formats are accepted
+  and not kept, other than number formats.
 - The .NET collections `ArrayList`, `SortedList`, `Hashtable`, `Queue` and
   `Stack` (`net`), and `FileSystemObject`'s path functions (`paths`).
 

@@ -1,0 +1,437 @@
+//! Cells copied, filled, merged or put in another order. What a cell holds goes with its number
+//! format. A formula can only go where the workbook had the same one when it was saved: the
+//! calculations of the generated project are the formulas of that moment.
+
+use super::{unreadable, within, Area, LiveWorkbook, Place, Range, MOST_CELLS};
+use crate::entry::{number_in, Look};
+use crate::error::{VbaError, VbaResult};
+use crate::range::column_letters;
+use crate::variant::{Variant, MAX_COLUMNS, MAX_ROWS};
+
+const LAST_ROW: u32 = MAX_ROWS as u32;
+const LAST_COLUMN: u32 = MAX_COLUMNS as u32;
+
+/// What a cell holds: a value, Empty for none, or a formula in R1C1 form, without `=`.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) enum Content {
+    Value(Variant),
+    Formula(String),
+}
+
+impl Content {
+    pub(super) fn is_blank(&self) -> bool {
+        *self == Content::Value(Variant::Empty)
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct Held {
+    pub(super) content: Content,
+    pub(super) look: Look,
+}
+
+/// A change of a cell: None for what stays.
+pub(super) struct Put {
+    pub(super) at: Place,
+    pub(super) content: Option<Content>,
+    pub(super) look: Option<Look>,
+}
+
+impl Put {
+    pub(super) fn held(at: Place, held: Held) -> Put {
+        Put { at, content: Some(held.content), look: Some(held.look) }
+    }
+}
+
+/// `Paste:=`, `Operation:=`, `SkipBlanks:=` and `Transpose:=`.
+pub(super) struct Paste {
+    pub(super) kind: i32,
+    pub(super) operation: i32,
+    pub(super) skip_blanks: bool,
+    pub(super) transpose: bool,
+}
+
+pub(super) const PASTE_ALL: i32 = -4104;
+const PASTE_VALUES: i32 = -4163;
+const PASTE_FORMATS: i32 = -4122;
+const PASTE_FORMULAS: i32 = -4123;
+const PASTE_VALUES_AND_FORMATS: i32 = 12;
+const PASTE_FORMULAS_AND_FORMATS: i32 = 11;
+/// All but the borders, all with the source's theme, and all with merged conditional formats.
+const PASTE_ALL_BUT: [i32; 3] = [7, 13, 14];
+/// Comments, validation and column widths, which aren't in the results.
+const PASTE_NOTHING: [i32; 3] = [-4144, 6, 8];
+
+pub(super) const NO_OPERATION: i32 = -4142;
+const ADD: i32 = 2;
+const SUBTRACT: i32 = 3;
+const MULTIPLY: i32 = 4;
+const DIVIDE: i32 = 5;
+
+pub(super) fn failed(text: &str) -> VbaError {
+    VbaError::with_description(1004, text)
+}
+
+/// Formulas are the same whatever their case and the spaces outside their texts.
+pub(super) fn same_formula(a: &str, b: &str) -> bool {
+    let plain = |text: &str| {
+        let mut quoted = false;
+        let mut out = String::new();
+        for c in text.chars() {
+            quoted ^= c == '"';
+            if quoted || !c.is_whitespace() {
+                out.extend(if quoted { vec![c] } else { c.to_lowercase().collect() });
+            }
+        }
+        out
+    };
+    plain(a) == plain(b)
+}
+
+/// The areas of a Range, as places.
+pub(super) fn areas(range: &Range) -> VbaResult<Vec<Area>> {
+    let area = |r: &Range| {
+        let (top, left) = r.origin?;
+        Some((top, left, top + r.rows().max(1) as u32 - 1, left + r.columns().max(1) as u32 - 1))
+    };
+    range.areas().iter().map(area).collect::<Option<_>>().ok_or_else(crate::range::application_error)
+}
+
+pub(super) fn is_one(area: Area) -> bool {
+    (area.0, area.1) == (area.2, area.3)
+}
+
+/// The rows (or columns) of the areas copied: first ones and how many.
+type Runs = Vec<(u32, u32)>;
+
+fn place(runs: &Runs, mut at: u32) -> u32 {
+    for (first, count) in runs {
+        if at < *count {
+            return first + at;
+        }
+        at -= count;
+    }
+    0
+}
+
+/// The rows and columns of areas that can be copied together: those with the same rows or the
+/// same columns.
+pub(super) fn runs(areas: &[Area]) -> VbaResult<(Runs, Runs)> {
+    let rows = |a: &Area| (a.0, a.2 - a.0 + 1);
+    let columns = |a: &Area| (a.1, a.3 - a.1 + 1);
+    let one = |all: &Runs| all.iter().all(|r| *r == all[0]);
+    let (mut down, mut across): (Runs, Runs) = (areas.iter().map(rows).collect(), areas.iter().map(columns).collect());
+    match (one(&down), one(&across)) {
+        (true, _) => {
+            down.truncate(1);
+            across.sort_unstable();
+        }
+        (false, true) => {
+            across.truncate(1);
+            down.sort_unstable();
+        }
+        _ => return Err(failed("This action won't work on multiple selections.")),
+    }
+    Ok((down, across))
+}
+
+/// A number as it is in a cell, whatever its format; a text that is one counts too.
+fn numeric(value: &Variant) -> Option<f64> {
+    match value {
+        Variant::String(text) => number_in(&text.to_string_lossy()),
+        Variant::Boolean(_) | Variant::Error(_) | Variant::Empty => None,
+        other => crate::convert::c_dbl(other).ok(),
+    }
+}
+
+/// What `Operation:=` makes of a target; None when it stays as it is.
+fn operate(operation: i32, source: &Variant, target: &Variant) -> Option<Variant> {
+    let blank = |v: &Variant| *v == Variant::Empty;
+    if blank(source) && blank(target) {
+        return None;
+    }
+    let number = |v: &Variant| if blank(v) { Some(0.0) } else { numeric(v) };
+    let (from, to) = (number(source)?, number(target)?);
+    let result = match operation {
+        ADD => to + from,
+        SUBTRACT => to - from,
+        MULTIPLY => to * from,
+        _ if from == 0.0 => return Some(Variant::Error(2007)),
+        _ => to / from,
+    };
+    Some(if result.is_finite() { Variant::Double(result) } else { Variant::Error(2036) })
+}
+
+impl LiveWorkbook {
+    /// What a cell holds; for a formula with `values` its value, and a value then as a plain number.
+    pub(super) fn held(&self, sheet: usize, at: Place, values: bool) -> VbaResult<Held> {
+        self.open(sheet)?;
+        let name = self.sheets[sheet].name;
+        let (has_formula, look, value) = {
+            let mut state = self.state();
+            let cells = &mut state.sheets[sheet];
+            if cells.unreadable.contains(&at) {
+                return Err(unreadable(name, at));
+            }
+            let look = self.look(cells, sheet, at);
+            (cells.formulas.contains(&at), look, cells.values.get(&at).cloned().unwrap_or_default())
+        };
+        // An error typed into a cell, which the generated code gives as a formula.
+        let typed_error = has_formula && self.facts.is_constant(name, at.0, at.1);
+        let value = match (has_formula, values || typed_error) {
+            (true, false) => {
+                let formula = self.facts.r1c1(name, at.0, at.1).ok_or_else(|| {
+                    failed(&format!("Codcel can't copy or move the formula of {name}!{}{}", column_letters(at.1), at.0))
+                })?;
+                return Ok(Held { content: Content::Formula(formula), look });
+            }
+            (true, true) => match self.read(sheet, at)? {
+                value if values || matches!(value, Variant::Error(_)) => value,
+                _ => return Err(failed(&format!("Codcel can't copy or move the formula of {name}!{}{}", column_letters(at.1), at.0))),
+            },
+            (false, _) => value,
+        };
+        Ok(match value {
+            // The format of a date that isn't known to be one.
+            Variant::Date(n) => Held { content: Content::Value(Variant::Double(n)), look: if look == Look::General { Look::KeptDate } else { look } },
+            Variant::Currency(c) if values => Held { content: Content::Value(Variant::Double(c.to_f64())), look },
+            value => Held { content: Content::Value(value), look },
+        })
+    }
+
+    /// Makes the changes, or none when one of them can't be made.
+    pub(super) fn put(&self, sheet: usize, puts: Vec<Put>) -> VbaResult<()> {
+        self.open(sheet)?;
+        let mut changes = Vec::with_capacity(puts.len());
+        for mut put in puts {
+            let at = put.at;
+            let same = {
+                let state = self.state();
+                let cells = &state.sheets[sheet];
+                match &put.content {
+                    None => true,
+                    Some(_) if cells.unreadable.contains(&at) => false,
+                    Some(Content::Formula(_)) => cells.formulas.contains(&at),
+                    Some(Content::Value(value)) => {
+                        !cells.formulas.contains(&at) && cells.values.get(&at).unwrap_or(&Variant::Empty) == value
+                    }
+                }
+            };
+            if let Some(Content::Formula(formula)) = &put.content {
+                self.check_formula(sheet, at, formula)?;
+            }
+            if same {
+                put.content = None;
+            } else if let Some(content) = &put.content {
+                self.check(sheet, at, content.is_blank())?;
+            }
+            if put.content.is_some() || put.look.is_some() {
+                changes.push(put);
+            }
+        }
+        for put in changes {
+            self.set(sheet, put.at, put.content, put.look);
+        }
+        Ok(())
+    }
+
+    /// An error unless the workbook was saved with this formula in the cell.
+    pub(super) fn check_formula(&self, sheet: usize, at: Place, formula: &str) -> VbaResult<()> {
+        let name = self.sheets[sheet].name;
+        if self.facts.r1c1(name, at.0, at.1).is_some_and(|saved| same_formula(&saved, formula)) {
+            return Ok(());
+        }
+        Err(failed(&format!(
+            "Codcel can't put this formula in {name}!{}{}: a macro can put back only the formula a cell had when the workbook was saved",
+            column_letters(at.1),
+            at.0
+        )))
+    }
+
+    /// The last row and column in use of a sheet, at least 1.
+    pub(super) fn last(&self, sheet: usize) -> Place {
+        let state = self.state();
+        let last = |lines: &std::collections::BTreeMap<u32, usize>| lines.last_key_value().map_or(1, |(line, _)| *line);
+        (last(&state.sheets[sheet].rows), last(&state.sheets[sheet].columns))
+    }
+
+    /// `area` with whole columns and rows only as far as the last cells in use.
+    pub(super) fn in_use(&self, sheet: usize, area: Area) -> Area {
+        let (row, column) = self.last(sheet);
+        let bottom = if (area.0, area.2) == (1, LAST_ROW) { row } else { area.2 };
+        let right = if (area.1, area.3) == (1, LAST_COLUMN) { column } else { area.3 };
+        (area.0, area.1, bottom, right)
+    }
+
+    /// Pastes the cells of `from` on `to`, and gives the area they fill.
+    pub(super) fn paste(&self, (source, from): (usize, &[Area]), (target, to): (usize, Area), how: &Paste) -> VbaResult<Area> {
+        let (down, across) = runs(from)?;
+        let total = |runs: &Runs| runs.iter().map(|(_, count)| count).sum::<u32>();
+        let (mut height, mut width) = (total(&down), total(&across));
+        let whole = (height == LAST_ROW, width == LAST_COLUMN);
+        if how.transpose {
+            (height, width) = (width, height);
+        }
+        // One cell stands for the size of the source, and more for the source repeated.
+        let repeated = |size: u32, cells: u32| if cells == 1 { Some(size) } else { cells.is_multiple_of(size).then_some(cells) };
+        let (rows, columns) =
+            repeated(height, to.2 - to.0 + 1).zip(repeated(width, to.3 - to.1 + 1)).unwrap_or((height, width));
+        if to.0 + rows - 1 > LAST_ROW || to.1 + columns - 1 > LAST_COLUMN || (how.transpose && (whole.0 || whole.1)) {
+            return Err(failed("You can't paste this here because the Copy area and paste area aren't the same size.\n\nSelect just one cell in the paste area or an area that's the same size, and try pasting again."));
+        }
+        let pasted = (to.0, to.1, to.0 + rows - 1, to.1 + columns - 1);
+        let (used, there) = (self.last(source), self.last(target));
+        let height_used = if whole.0 { used.0.max(there.0) } else { height };
+        let width_used = if whole.1 { used.1.max(there.1) } else { width };
+        let (rows, columns) = (if whole.0 { height_used } else { rows }, if whole.1 { width_used } else { columns });
+        if u64::from(rows) * u64::from(columns) > MOST_CELLS {
+            return Err(failed("Codcel can't copy so many cells"));
+        }
+
+        let kind = if PASTE_ALL_BUT.contains(&how.kind) { PASTE_ALL } else { how.kind };
+        let formats = matches!(kind, PASTE_ALL | PASTE_FORMATS | PASTE_VALUES_AND_FORMATS | PASTE_FORMULAS_AND_FORMATS);
+        let values = matches!(kind, PASTE_VALUES | PASTE_VALUES_AND_FORMATS | PASTE_FORMATS);
+        if PASTE_NOTHING.contains(&kind) {
+            return Ok(pasted);
+        }
+        if !formats && !matches!(kind, PASTE_VALUES | PASTE_FORMULAS) {
+            return Err(failed("PasteSpecial method of Range class failed"));
+        }
+        if !matches!(how.operation, NO_OPERATION | ADD | SUBTRACT | MULTIPLY | DIVIDE) {
+            return Err(failed("PasteSpecial method of Range class failed"));
+        }
+        let operates = how.operation != NO_OPERATION && kind != PASTE_FORMATS;
+
+        // All of them before the first change: the target may be among them.
+        let mut held = Vec::with_capacity((height_used * width_used) as usize);
+        for row in 0..height_used {
+            for column in 0..width_used {
+                let (r, c) = if how.transpose { (column, row) } else { (row, column) };
+                let at = (place(&down, r), place(&across, c));
+                let cell = if kind == PASTE_FORMATS {
+                    let look = self.look(&mut self.state().sheets[source], source, at);
+                    Held { content: Content::Value(Variant::Empty), look }
+                } else {
+                    self.held(source, at, values)?
+                };
+                let is_formula = matches!(cell.content, Content::Formula(_));
+                if is_formula && (from.len() > 1 || how.transpose || operates) {
+                    return Err(failed("Codcel can't paste formulas transposed, from several areas or with an operation"));
+                }
+                held.push(cell);
+            }
+        }
+        let mut puts = Vec::with_capacity((rows * columns) as usize);
+        for row in 0..rows {
+            for column in 0..columns {
+                let cell = &held[(row % height_used * width_used + column % width_used) as usize];
+                let at = (to.0 + row, to.1 + column);
+                if how.skip_blanks && cell.content.is_blank() && kind != PASTE_FORMATS {
+                    continue;
+                }
+                let look = formats.then_some(cell.look);
+                let content = match (&cell.content, operates) {
+                    _ if kind == PASTE_FORMATS => None,
+                    (Content::Value(source), true) => {
+                        let Held { content: Content::Value(there), .. } = self.held(target, at, false)? else {
+                            return Err(failed("Codcel can't paste with an operation on a formula"));
+                        };
+                        operate(how.operation, source, &there).map(Content::Value)
+                    }
+                    // Only its number goes, without the look that makes it a date or a currency.
+                    (Content::Value(Variant::Currency(c)), _) if !formats => Some(Content::Value(Variant::Double(c.to_f64()))),
+                    (content, _) => Some(content.clone()),
+                };
+                puts.push(Put { at, content, look });
+            }
+        }
+        self.put(target, puts)?;
+        Ok(pasted)
+    }
+
+    /// `FillDown` and the others: the first row or column in the rest of `area`; the one before
+    /// it in an area of one.
+    pub(super) fn fill(&self, sheet: usize, area: Area, method: &str) -> VbaResult<()> {
+        let (top, left, bottom, right) = self.in_use(sheet, area);
+        let down = matches!(method, "filldown" | "fillup");
+        let (first, last, most) = if down { (top, bottom, LAST_ROW) } else { (left, right, LAST_COLUMN) };
+        let back = matches!(method, "fillup" | "fillleft");
+        let alone = if down { area.0 == area.2 } else { area.1 == area.3 };
+        let (source, targets) = match (back, alone) {
+            (false, true) => (first - 1, first..=last),
+            (true, true) => (last + 1, first..=last),
+            (false, false) => (first, first + 1..=last),
+            (true, false) => (last, first..=last - 1),
+        };
+        if source == 0 || source > most {
+            return Err(crate::range::application_error());
+        }
+        let place = |line: u32, other: u32| if down { (line, other) } else { (other, line) };
+        let mut puts = Vec::new();
+        for other in if down { left..=right } else { top..=bottom } {
+            let held = self.held(sheet, place(source, other), false)?;
+            if puts.len() as u64 + u64::from(last - first) > MOST_CELLS {
+                return Err(failed("Codcel can't fill so many cells"));
+            }
+            puts.extend(targets.clone().map(|line| Put::held(place(line, other), held.clone())));
+        }
+        self.put(sheet, puts)
+    }
+
+    /// `AutoFill`: goes on with the cells of `from` in the rest of `to`.
+    pub(super) fn auto_fill(&self, sheet: usize, from: Area, to: Area, kind: i32) -> VbaResult<()> {
+        let sides = [from.0 - to.0.min(from.0), from.1 - to.1.min(from.1), to.2.max(from.2) - from.2, to.3.max(from.3) - from.3];
+        let inside = within(&to, (from.0, from.1)) && within(&to, (from.2, from.3));
+        let grown: Vec<usize> = (0..4).filter(|side| sides[*side] > 0).collect();
+        let side = match grown.as_slice() {
+            [] if inside => return Ok(()),
+            [side] if inside => *side,
+            _ => return Err(failed("AutoFill method of Range class failed")),
+        };
+        let (down, back) = (side % 2 == 0, side < 2);
+        let (lines, items) = if down { (from.1..=from.3, from.0..=from.2) } else { (from.0..=from.2, from.1..=from.3) };
+        if u64::from(sides[side]) * lines.clone().count() as u64 > MOST_CELLS {
+            return Err(failed("Codcel can't fill so many cells"));
+        }
+        let place = |line: u32, item: u32| if down { (item, line) } else { (line, item) };
+        let held = lines
+            .clone()
+            .map(|line| items.clone().map(|item| self.held(sheet, place(line, item), false)).collect::<VbaResult<Vec<_>>>())
+            .collect::<VbaResult<Vec<_>>>()?;
+        let filled = super::series::extend(&held, kind, sides[side] as usize, back)?;
+        let mut puts = Vec::new();
+        for (line, cells) in lines.zip(filled) {
+            for (by, (content, look)) in (1..).zip(cells) {
+                let item = if back { items.start() - by } else { items.end() + by };
+                puts.push(Put { at: place(line, item), content, look });
+            }
+        }
+        self.put(sheet, puts)
+    }
+
+    /// `Merge`: the first cell keeps the first value there is, and the others none.
+    pub(super) fn merge(&self, sheet: usize, area: Area, across: bool) -> VbaResult<()> {
+        let blocks: Vec<Area> = if across { (area.0..=area.2).map(|row| (row, area.1, row, area.3)).collect() } else { vec![area] };
+        for block in blocks.into_iter().map(|block| self.in_use(sheet, block)) {
+            if (u64::from(block.2 - block.0) + 1) * (u64::from(block.3 - block.1) + 1) > MOST_CELLS {
+                return Err(failed("Codcel can't merge so many cells"));
+            }
+            let (mut kept, mut puts) = (None, Vec::new());
+            for at in (block.0..=block.2).flat_map(|row| (block.1..=block.3).map(move |column| (row, column))) {
+                let is_blank = !self.state().sheets[sheet].is_used(at);
+                if is_blank {
+                    continue;
+                }
+                let held = self.held(sheet, at, false)?;
+                if at != (block.0, block.1) {
+                    puts.push(Put { at, content: Some(Content::Value(Variant::Empty)), look: None });
+                }
+                kept.get_or_insert(held);
+            }
+            puts.extend(kept.map(|held| Put::held((block.0, block.1), held)));
+            self.put(sheet, puts)?;
+        }
+        self.state().sheets[sheet].merged = true;
+        Ok(())
+    }
+}

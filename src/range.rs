@@ -107,12 +107,26 @@ fn size(r: &Range) -> usize {
 
 /// `r.Next`: the cell to the right of its top-left one.
 pub fn next(r: &Variant) -> VbaResult<Variant> {
+    if let Variant::Object(Object::Worksheet(sheet)) = r {
+        return Ok(neighbour(sheet, 1));
+    }
     range(r)?.cell(1, 2).map(object)
 }
 
 /// `r.Previous`: the cell to the left.
 pub fn previous(r: &Variant) -> VbaResult<Variant> {
+    if let Variant::Object(Object::Worksheet(sheet)) = r {
+        return Ok(neighbour(sheet, -1));
+    }
     range(r)?.cell(1, 0).map(object)
+}
+
+/// `ws.Next`, `ws.Previous`: Nothing past the last and the first sheet.
+fn neighbour(sheet: &Worksheet, by: isize) -> Variant {
+    let sheets = settings::current(|s| s.workbook.sheets.clone());
+    let at = sheets.iter().position(|other| other.name() == sheet.name());
+    let next = at.and_then(|at| at.checked_add_signed(by)).and_then(|at| sheets.get(at)).cloned();
+    Variant::Object(next.map_or(Object::Nothing, |sheet| Object::Worksheet(Worksheet { sheet })))
 }
 
 /// `r.Rows.Count`; a sheet's is 1048576 (`ws.Rows.Count`).

@@ -1,0 +1,455 @@
+//! The selected cells of each sheet, and the members of Ranges and sheets that move cells:
+//! `Copy`, `PasteSpecial`, `FillDown`, `Sort`… Each takes its arguments as VBA gives them.
+
+use super::moves::{areas, failed, Paste, NO_OPERATION, PASTE_ALL};
+use super::sorting::{SortKey, Sorting, DESCENDING};
+use super::{Area, LiveSheet, LiveWorkbook, Place};
+use crate::convert::{c_bool, c_lng, c_str};
+use crate::error::{VbaError, VbaResult};
+use crate::objects::{bind, no_arguments, required, NO_SUCH_MEMBER};
+use crate::range::{self, application_error};
+use crate::settings;
+use crate::variant::{Object, Range, Sheet, Variant, Worksheet, MAX_COLUMNS, MAX_ROWS};
+use std::sync::Arc;
+
+/// `xlCopy`.
+const COPYING: i32 = 1;
+
+/// The cells selected on a sheet.
+#[derive(Debug, Clone)]
+pub(super) struct Selected {
+    pub(super) areas: Vec<Area>,
+    pub(super) cell: Place,
+}
+
+impl Default for Selected {
+    fn default() -> Self {
+        Selected { areas: vec![(1, 1, 1, 1)], cell: (1, 1) }
+    }
+}
+
+fn contains(outer: &Area, inner: &Area) -> bool {
+    outer.0 <= inner.0 && outer.1 <= inner.1 && outer.2 >= inner.2 && outer.3 >= inner.3
+}
+
+/// The areas of `sheet` as a Range.
+fn range_of(sheet: &Arc<dyn Sheet>, areas: &[Area]) -> VbaResult<Variant> {
+    let top_left = Worksheet { sheet: sheet.clone() }.top_left();
+    let block = |a: &Area| {
+        top_left.block_unread(i64::from(a.0), i64::from(a.1), i64::from(a.2 - a.0) + 1, i64::from(a.3 - a.1) + 1)
+    };
+    let areas = areas.iter().map(block).collect::<VbaResult<Vec<_>>>()?;
+    Range::of_areas(areas).map(|r| Variant::Object(Object::Range(r))).ok_or_else(application_error)
+}
+
+/// `f` of the sheet active now, in a macro.
+fn on_active<T>(f: impl FnOnce(&Arc<dyn Sheet>, &LiveSheet) -> VbaResult<T>) -> VbaResult<T> {
+    let sheet = settings::current(|s| s.workbook.active.clone()).filter(|s| s.live().is_some_and(|live| !live.is_calculating()));
+    let sheet = sheet.and_then(|s| s.live().and_then(LiveSheet::active));
+    match sheet.as_ref().and_then(|s| Some((s, s.live()?))) {
+        Some((sheet, live)) => f(sheet, live),
+        None => Err(failed("The selection isn't known to a function called from a cell")),
+    }
+}
+
+/// `Selection`: the cells selected on the active sheet.
+pub fn selection() -> VbaResult<Variant> {
+    on_active(|sheet, live| {
+        let areas = live.book.state().sheets[live.at].selected.areas.clone();
+        range_of(sheet, &areas)
+    })
+}
+
+/// `ActiveCell`.
+pub fn active_cell() -> VbaResult<Variant> {
+    on_active(|sheet, live| {
+        let (row, column) = live.book.state().sheets[live.at].selected.cell;
+        range_of(sheet, &[(row, column, row, column)])
+    })
+}
+
+/// `Application.CutCopyMode`: `xlCopy` or 0.
+pub fn cut_copy_mode() -> VbaResult<Variant> {
+    on_active(|_, live| Ok(Variant::Long(if live.book.state().copied.is_some() { COPYING } else { 0 })))
+}
+
+/// `Application.CutCopyMode = False`, and `Calculate`, which ends it too.
+/// Nothing in a function called from a cell.
+pub fn end_copy_mode() -> VbaResult<()> {
+    if let Some(live) = settings::current(|s| s.workbook.active.clone()).as_ref().and_then(|s| s.live()).filter(|live| !live.is_calculating()) {
+        live.book.state().copied = None;
+    }
+    Ok(())
+}
+
+/// `R3C2` or `R1C1:R5C3`.
+fn r1c1_area(text: &str) -> Option<Area> {
+    let cell = |text: &str| -> Option<Place> {
+        let text = text.trim().to_ascii_uppercase();
+        let (row, column) = text.strip_prefix('R')?.split_once('C')?;
+        let digits = |t: &str| t.bytes().all(|b| b.is_ascii_digit()).then(|| t.parse::<u32>().ok()).flatten();
+        let (row, column) = (digits(row)?, digits(column)?);
+        ((1..=MAX_ROWS as u32).contains(&row) && (1..=MAX_COLUMNS as u32).contains(&column)).then_some((row, column))
+    };
+    let (first, last) = text.split_once(':').unwrap_or((text, text));
+    let (a, b) = (cell(first)?, cell(last)?);
+    Some((a.0.min(b.0), a.1.min(b.1), a.0.max(b.0), a.1.max(b.1)))
+}
+
+/// `Application.Goto Reference, Scroll`: a Range, a name, or a place such as `"R3C2"`.
+pub fn goto(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+    let mut slots = bind(&["reference", "scroll"], args, named)?;
+    let reference = slots[0].take().ok_or_else(|| failed("Codcel can't go back to the cells selected before a Goto"))?;
+    let target = match &reference {
+        Variant::Object(Object::Range(_)) => reference,
+        Variant::String(text) => {
+            let text = text.to_string_lossy();
+            let (sheet, place) = text.rsplit_once('!').map_or((None, text.as_str()), |(sheet, place)| (Some(sheet), place));
+            let on = |sheet: Option<&str>| match sheet {
+                Some(name) => range::worksheet(&Variant::from(name.trim_matches('\'').replace("''", "'").as_str())),
+                None => range::active_sheet(),
+            };
+            match r1c1_area(place) {
+                Some(area) => {
+                    let Variant::Object(Object::Worksheet(sheet)) = on(sheet)? else { return Err(application_error()) };
+                    range_of(&sheet.sheet, &[area])?
+                }
+                // `A1` is no reference here.
+                None if range::cell_address(place).is_some() => return Err(failed("Reference isn't valid.")),
+                None => range::sheet_range(&range::active_sheet()?, &reference, None)?,
+            }
+        }
+        _ => return Err(failed("Method 'Goto' of object '_Application' failed")),
+    };
+    let Variant::Object(Object::Range(cells)) = &target else { return Err(application_error()) };
+    let sheet = cells.sheet.clone().ok_or_else(application_error)?;
+    let live = sheet.live().filter(|live| !live.is_calculating()).ok_or_else(application_error)?;
+    live.book.open(live.at)?;
+    live.book.state().active = live.at;
+    live.select(areas(cells)?);
+    Ok(())
+}
+
+/// A whole-number argument, or `default` when left out.
+fn whole(slot: &Option<Variant>, default: i32) -> VbaResult<i32> {
+    slot.as_ref().map_or(Ok(default), |v| c_lng(&v.default_value()))
+}
+
+fn flag(slot: &Option<Variant>, default: bool) -> VbaResult<bool> {
+    slot.as_ref().map_or(Ok(default), |v| c_bool(&v.default_value()))
+}
+
+/// The sheet and the areas of a Range given as an argument, of the same workbook.
+fn given(book: &LiveWorkbook, value: &Variant) -> VbaResult<(usize, Vec<Area>)> {
+    let Variant::Object(Object::Range(range)) = value else { return Err(application_error()) };
+    let at = range.sheet.as_ref().and_then(|s| s.live()).map(|live| live.at).ok_or_else(application_error)?;
+    book.open(at)?;
+    Ok((at, areas(range)?))
+}
+
+fn custom(slot: &Option<Variant>) -> VbaResult<Vec<String>> {
+    match slot {
+        None => Ok(Vec::new()),
+        Some(Variant::String(list)) => Ok(list.to_string_lossy().split(',').map(|word| word.trim().to_string()).filter(|w| !w.is_empty()).collect()),
+        // The number of one of Excel's own lists; 0 and 1 are none.
+        Some(number) if matches!(c_lng(&number.default_value()), Ok(0 | 1)) => Ok(Vec::new()),
+        Some(_) => Err(failed("Codcel can't sort by one of Excel's custom lists: give the list as text")),
+    }
+}
+
+/// The members of a Range that `call` does.
+pub(crate) const METHODS: &[&str] = &[
+    "copy", "pastespecial", "filldown", "fillup", "fillleft", "fillright", "autofill", "sort", "removeduplicates", "merge", "unmerge",
+    "clear", "clearcontents", "clearformats", "clearcomments", "select", "activate", "autofit", "calculate",
+];
+
+impl LiveSheet {
+    pub(super) fn select(&self, areas: Vec<Area>) {
+        let cell = areas.first().map_or((1, 1), |a| (a.0, a.1));
+        self.book.state().sheets[self.at].selected = Selected { areas, cell };
+    }
+
+    /// `r.Activate`: a cell of the selection becomes the active one; others are selected.
+    pub(super) fn activate(&self, areas: Vec<Area>) {
+        let inside = {
+            let mut state = self.book.state();
+            let selected = &mut state.sheets[self.at].selected;
+            let inside = areas.iter().all(|a| selected.areas.iter().any(|s| contains(s, a)));
+            if let (true, Some(first)) = (inside, areas.first()) {
+                selected.cell = (first.0, first.1);
+            }
+            inside
+        };
+        if !inside {
+            self.select(areas);
+        }
+    }
+
+    fn sort_range(&self, range: &Range, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+        let names = [
+            "key1", "order1", "key2", "type", "order2", "key3", "order3", "header", "ordercustom", "matchcase", "orientation",
+            "sortmethod", "dataoption1", "dataoption2", "dataoption3",
+        ];
+        let slots = bind(&names, args, named)?;
+        let [area] = areas(range)?[..] else { return Err(failed("This action won't work on multiple selections.")) };
+        let mut sorting = self.book.state().sheets[self.at].sorting.clone();
+        let first_row = Range { more: Vec::new(), ..range.clone() };
+        let mut keys = Vec::new();
+        for (i, (key, order, option)) in [(0, 1, 12), (2, 4, 13), (5, 6, 14)].into_iter().enumerate() {
+            sorting.orders[i] = whole(&slots[order], sorting.orders[i])?;
+            let Some(key) = &slots[key] else { continue };
+            let (sheet, places) = match key {
+                Variant::Object(_) => given(&self.book, key)?,
+                // A heading, or an address.
+                text => given(&self.book, &self.heading(&first_row, area, text)?)?,
+            };
+            keys.push(SortKey {
+                sheet,
+                area: places[0],
+                descending: sorting.orders[i] == DESCENDING,
+                text_as_numbers: whole(&slots[option], 0)? == 1,
+                custom: Vec::new(),
+            });
+        }
+        if keys.is_empty() {
+            return Err(failed("Sort method of Range class failed"));
+        }
+        keys[0].custom = custom(&slots[8])?;
+        let how = Sorting {
+            header: whole(&slots[7], 2)?,
+            match_case: flag(&slots[9], false)?,
+            orientation: whole(&slots[10], 1)?,
+            ..sorting.clone()
+        };
+        sorting.area = Some(self.book.sort(self.at, area, &keys, &how)?);
+        sorting.fields = keys;
+        self.book.state().sheets[self.at].sorting = sorting;
+        Ok(())
+    }
+
+    /// The cell of the first row of `area` with the text `key`, or the cells it is the address of.
+    fn heading(&self, range: &Range, area: Area, key: &Variant) -> VbaResult<Variant> {
+        let wanted = c_str(&key.default_value())?.to_string_lossy();
+        let width = self.book.in_use(self.at, area).3 - area.1 + 1;
+        for column in 0..width {
+            let value = self.cell(area.0, area.1 + column)?;
+            if matches!(&value, Variant::String(text) if text.to_string_lossy().eq_ignore_ascii_case(&wanted)) {
+                return Ok(Variant::Object(Object::Range(range.cell(1, i64::from(column) + 1)?)));
+            }
+        }
+        let sheet = self.book.sheet_at(self.at).ok_or_else(application_error)?;
+        range::sheet_range(&Variant::Object(Object::Worksheet(Worksheet { sheet })), &Variant::from(wanted.as_str()), None)
+    }
+
+    /// `r.member(args)` for one of [`METHODS`].
+    pub(super) fn call(&self, range: &Range, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+        let book = &self.book;
+        book.open(self.at)?;
+        match member {
+            "copy" => {
+                let mut slots = bind(&["destination"], args, named)?;
+                let from = areas(range)?;
+                super::moves::runs(&from)?;
+                let Some(to) = slots[0].take() else {
+                    book.state().copied = Some((self.at, from));
+                    return Ok(());
+                };
+                let (target, places) = given(book, &to)?;
+                let how = Paste { kind: PASTE_ALL, operation: NO_OPERATION, skip_blanks: false, transpose: false };
+                for place in places {
+                    book.paste((self.at, &from), (target, place), &how)?;
+                }
+                book.state().copied = None;
+                return Ok(());
+            }
+            "pastespecial" => {
+                let slots = bind(&["paste", "operation", "skipblanks", "transpose"], args, named)?;
+                let how = Paste {
+                    kind: whole(&slots[0], PASTE_ALL)?,
+                    operation: whole(&slots[1], NO_OPERATION)?,
+                    skip_blanks: flag(&slots[2], false)?,
+                    transpose: flag(&slots[3], false)?,
+                };
+                return self.paste_copied(&areas(range)?, &how, "PasteSpecial method of Range class failed");
+            }
+            "autofill" => {
+                let mut slots = bind(&["destination", "type"], args, named)?;
+                let (sheet, to) = given(book, &required(&mut slots[0])?)?;
+                match (areas(range)?.as_slice(), to.as_slice()) {
+                    ([from], [to]) if sheet == self.at => book.auto_fill(self.at, *from, *to, whole(&slots[1], 0)?)?,
+                    _ => return Err(failed("AutoFill method of Range class failed")),
+                }
+            }
+            "sort" => self.sort_range(range, args, named)?,
+            "removeduplicates" => {
+                let slots = bind(&["columns", "header"], args, named)?;
+                let columns = match slots[0].as_ref().map(Variant::default_value) {
+                    None => Vec::new(),
+                    Some(Variant::Array(array)) => array.items.iter().map(|c| c_lng(&c.default_value())).collect::<VbaResult<_>>()?,
+                    Some(one) => vec![c_lng(&one)?],
+                };
+                let [area] = areas(range)?[..] else { return Err(failed("This action won't work on multiple selections.")) };
+                book.remove_duplicates(self.at, area, &columns, whole(&slots[1], 2)?)?;
+            }
+            "merge" => {
+                let slots = bind(&["across"], args, named)?;
+                let across = flag(&slots[0], false)?;
+                areas(range)?.into_iter().try_for_each(|area| book.merge(self.at, area, across))?;
+            }
+            _ => {
+                no_arguments(args, named)?;
+                match member {
+                    "filldown" | "fillup" | "fillleft" | "fillright" => {
+                        areas(range)?.into_iter().try_for_each(|area| book.fill(self.at, area, member))?;
+                    }
+                    "unmerge" => book.state().sheets[self.at].merged = true,
+                    _ => return super::assign(range, member, &Variant::Empty).unwrap_or(Err(VbaError::new(NO_SUCH_MEMBER))),
+                }
+            }
+        }
+        book.state().copied = None;
+        Ok(())
+    }
+
+    /// Pastes the cells copied on each of `places`, and selects those.
+    fn paste_copied(&self, places: &[Area], how: &Paste, otherwise: &str) -> VbaResult<()> {
+        let copied = self.book.state().copied.clone();
+        let (source, from) = copied.ok_or_else(|| failed(otherwise))?;
+        let pasted =
+            places.iter().map(|to| self.book.paste((source, &from), (self.at, *to), how)).collect::<VbaResult<Vec<_>>>()?;
+        self.select(pasted);
+        Ok(())
+    }
+
+    /// `ws.Paste Destination`.
+    pub(super) fn paste_sheet(&self, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+        const FAILED: &str = "Paste method of Worksheet class failed";
+        let mut slots = bind(&["destination", "link"], args, named)?;
+        if flag(&slots[1], false)? {
+            return Err(failed("Codcel can't paste a link, which is a formula"));
+        }
+        let how = Paste { kind: PASTE_ALL, operation: NO_OPERATION, skip_blanks: false, transpose: false };
+        let selected = self.book.state().sheets[self.at].selected.clone();
+        match slots[0].take() {
+            None => self.paste_copied(&selected.areas, &how, FAILED),
+            Some(to) => {
+                let (sheet, places) = given(&self.book, &to)?;
+                if sheet != self.at {
+                    return Err(failed(FAILED));
+                }
+                self.paste_copied(&places, &how, FAILED)?;
+                self.book.state().sheets[self.at].selected = selected;
+                Ok(())
+            }
+        }
+    }
+}
+
+/// `ws.Sort`, and with `fields` its `SortFields`.
+#[derive(Clone)]
+pub struct SheetSort {
+    sheet: Arc<dyn Sheet>,
+    fields: bool,
+}
+
+impl std::fmt::Debug for SheetSort {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SheetSort").field("sheet", &self.sheet.name()).field("fields", &self.fields).finish()
+    }
+}
+
+impl PartialEq for SheetSort {
+    fn eq(&self, other: &Self) -> bool {
+        self.fields == other.fields && self.sheet.name() == other.sheet.name()
+    }
+}
+
+/// `ws.Sort` in a macro.
+pub(crate) fn sheet_sort(sheet: &Worksheet) -> VbaResult<Variant> {
+    if !sheet.sheet.live().is_some_and(|live| !live.is_calculating()) {
+        return Err(VbaError::new(NO_SUCH_MEMBER));
+    }
+    Ok(Variant::Object(Object::Sort(SheetSort { sheet: sheet.sheet.clone(), fields: false })))
+}
+
+impl SheetSort {
+    pub(crate) fn type_name(&self) -> &'static str {
+        if self.fields { "SortFields" } else { "Sort" }
+    }
+
+    fn live(&self) -> VbaResult<&LiveSheet> {
+        self.sheet.live().ok_or_else(application_error)
+    }
+
+    pub(crate) fn call(&self, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
+        let live = self.live()?;
+        let sorting = || live.book.state().sheets[live.at].sorting.clone();
+        match (self.fields, member) {
+            (true, "add" | "add2") => {
+                // `Add2` has a `SubField` after them.
+                let mut slots = bind(&["key", "sorton", "order", "customorder", "dataoption", "subfield"], args, named)?;
+                let (sheet, places) = given(&live.book, &required(&mut slots[0])?)?;
+                if whole(&slots[1], 0)? != 0 || slots[5].is_some() {
+                    return Err(failed("Codcel can sort by the values of cells only, not by their colours or icons"));
+                }
+                let key = SortKey {
+                    sheet,
+                    area: places[0],
+                    descending: whole(&slots[2], 1)? == DESCENDING,
+                    text_as_numbers: whole(&slots[4], 0)? == 1,
+                    custom: custom(&slots[3])?,
+                };
+                live.book.state().sheets[live.at].sorting.fields.push(key);
+            }
+            (false, "setrange") => {
+                let mut slots = bind(&["rng"], args, named)?;
+                let (sheet, places) = given(&live.book, &required(&mut slots[0])?)?;
+                if sheet != live.at || places.len() != 1 {
+                    return Err(application_error());
+                }
+                live.book.state().sheets[live.at].sorting.area = Some(places[0]);
+            }
+            _ => {
+                no_arguments(args, named)?;
+                match (self.fields, member) {
+                    // The range goes too: `Apply` does nothing until the next `SetRange`.
+                    (true, "clear") => {
+                        let mut state = live.book.state();
+                        state.sheets[live.at].sorting.fields.clear();
+                        state.sheets[live.at].sorting.area = None;
+                    }
+                    (true, "count") => return Ok(Variant::Long(sorting().fields.len() as i32)),
+                    (false, "sortfields") => return Ok(Variant::Object(Object::Sort(SheetSort { fields: true, ..self.clone() }))),
+                    (false, "header") => return Ok(Variant::Long(sorting().header)),
+                    (false, "matchcase") => return Ok(Variant::Boolean(sorting().match_case)),
+                    (false, "orientation") => return Ok(Variant::Long(sorting().orientation)),
+                    (false, "apply") => {
+                        let sorting = sorting();
+                        if let Some(area) = sorting.area.filter(|_| !sorting.fields.is_empty()) {
+                            live.book.sort(live.at, area, &sorting.fields, &sorting)?;
+                        }
+                        live.book.state().copied = None;
+                    }
+                    _ => return Err(VbaError::new(NO_SUCH_MEMBER)),
+                }
+            }
+        }
+        Ok(Variant::Empty)
+    }
+
+    pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
+        let live = self.live()?;
+        let value = value.default_value();
+        let mut state = live.book.state();
+        let sorting = &mut state.sheets[live.at].sorting;
+        match (self.fields, member) {
+            (false, "header") => sorting.header = c_lng(&value)?,
+            (false, "matchcase") => sorting.match_case = c_bool(&value)?,
+            (false, "orientation") => sorting.orientation = c_lng(&value)?,
+            // How Chinese is sorted.
+            (false, "sortmethod") => {}
+            _ => return Err(VbaError::new(NO_SUCH_MEMBER)),
+        }
+        Ok(())
+    }
+}

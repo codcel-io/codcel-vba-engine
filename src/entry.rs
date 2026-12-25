@@ -57,6 +57,27 @@ impl Look {
         }
     }
 
+    /// Of one of Excel's own styles: None for one that isn't, Some(None) for one without a number
+    /// format.
+    pub(crate) fn of_style(name: &str) -> Option<Option<Look>> {
+        let look = match name.to_lowercase().as_str() {
+            "normal" => Look::General,
+            "percent" => Look::Percent,
+            "currency" | "currency [0]" => Look::Currency,
+            "comma" | "comma [0]" => Look::Kept,
+            "good" | "bad" | "neutral" | "calculation" | "check cell" | "explanatory text" | "followed hyperlink" | "hyperlink" | "input"
+            | "linked cell" | "note" | "output" | "warning text" | "title" | "total" | "heading 1" | "heading 2" | "heading 3"
+            | "heading 4" => return Some(None),
+            other => {
+                let accent = other.split_once("accent").is_some_and(|(before, number)| {
+                    matches!(before, "" | "20% - " | "40% - " | "60% - ") && matches!(number, "1" | "2" | "3" | "4" | "5" | "6")
+                });
+                return accent.then_some(None);
+            }
+        };
+        Some(Some(look))
+    }
+
     fn is_date(self) -> bool {
         matches!(self, Look::Date | Look::KeptDate)
     }
@@ -78,7 +99,7 @@ impl Look {
         match value {
             Variant::Double(n) | Variant::Date(n) if self.is_date() => Variant::Date(*n),
             Variant::Double(n) if self == Look::Currency => Currency::from_f64(*n).map_or(Variant::Double(*n), Variant::Currency),
-            Variant::Date(n) if self != Look::General => Variant::Double(*n),
+            Variant::Date(n) => Variant::Double(*n),
             other => other.clone(),
         }
     }
@@ -188,7 +209,7 @@ fn grouped(n: f64) -> String {
 
 /// Text written to a cell: None when it stays the text it is.
 fn typed(text: &str, look: Look) -> VbaResult<(Option<Variant>, Look)> {
-    if text.is_empty() {
+    if text.is_empty() && look != Look::Text {
         return Ok((Some(Variant::Empty), look));
     }
     if let Some(rest) = text.strip_prefix('\'') {
@@ -198,7 +219,7 @@ fn typed(text: &str, look: Look) -> VbaResult<(Option<Variant>, Look)> {
         return Ok((None, look));
     }
     if is_formula(text) {
-        return Err(VbaError::with_description(1004, "Codcel can't write a formula to a cell: a macro can write values only"));
+        return Err(VbaError::with_description(1004, "Codcel can't write a formula to a cell: a macro can put back only the formula a cell had when the workbook was saved"));
     }
     let constant = match text.to_ascii_uppercase().as_str() {
         "TRUE" => Some(Variant::Boolean(true)),
@@ -230,6 +251,11 @@ pub(crate) fn is_formula(text: &str) -> bool {
         Some('+' | '-' | '@') => chars.next().is_some_and(|c| c.is_ascii_alphabetic()),
         _ => false,
     }
+}
+
+/// The number a text is, typed in a cell; None for any other.
+pub(crate) fn number_in(text: &str) -> Option<f64> {
+    number(text).or_else(|| date_or_time(text, Look::General)).map(|(n, _)| n)
 }
 
 /// A number as typed, and the format it brings: `-1,234.5`, `$5`, `(5)`, `10%`, `1e3`, `1 1/2`.

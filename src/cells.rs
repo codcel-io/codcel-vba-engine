@@ -151,6 +151,29 @@ impl CellFacts {
         let sheet = self.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(sheet))?;
         Some(sheet.style(row, column).number_format)
     }
+
+    fn sheet(&self, name: &str) -> Option<&Arc<SheetCells>> {
+        self.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(name))
+    }
+
+    /// The formula a cell was saved with, in R1C1 form; None for that of an array too.
+    pub(crate) fn r1c1(&self, sheet: &str, row: u32, column: u32) -> Option<String> {
+        let sheet = self.sheet(sheet)?;
+        if sheet.array_at(row, column).is_some() {
+            return None;
+        }
+        sheet.formulas.get(&(row, column)).map(|formula| relative(formula, row, column))
+    }
+
+    /// Whether a cell was saved without a formula, its own or an array's.
+    pub(crate) fn is_constant(&self, sheet: &str, row: u32, column: u32) -> bool {
+        self.sheet(sheet).is_none_or(|s| s.array_at(row, column).is_none() && !s.formulas.contains_key(&(row, column)))
+    }
+
+    /// Whether one of the rows is hidden.
+    pub(crate) fn hides_rows(&self, sheet: &str, first: u32, last: u32) -> bool {
+        self.sheet(sheet).is_some_and(|s| s.hidden_rows.iter().any(|(a, b)| *a <= last && *b >= first))
+    }
 }
 
 impl SheetCells {
@@ -439,7 +462,7 @@ pub fn is_formula(target: &Variant) -> VbaResult<Variant> {
 }
 
 /// A formula's references written from the cell it is in: `A1` in B2 is `R[-1]C[-1]`.
-fn relative(formula: &str, row: u32, column: u32) -> String {
+pub(crate) fn relative(formula: &str, row: u32, column: u32) -> String {
     let chars: Vec<char> = formula.chars().collect();
     let mut out = String::with_capacity(formula.len() + 16);
     let mut at = 0;
@@ -674,16 +697,25 @@ fn merged_at(cells: &SheetCells, row: u32, column: u32) -> Option<Area> {
     cells.merged.iter().find(|a| a.0 <= row && row <= a.2 && a.1 <= column && column <= a.3).copied()
 }
 
+/// [`place`], to read which cells are merged, which a macro may have changed.
+fn merged(target: &Variant) -> VbaResult<Place<'_>> {
+    let place = place(target)?;
+    if place.sheet.live().is_some_and(|live| live.is_merged_since()) {
+        return Err(VbaError::with_description(1004, "Codcel doesn't keep which cells are merged after a macro changes it"));
+    }
+    Ok(place)
+}
+
 /// `r.MergeCells`: Null when some cells are merged and some aren't.
 pub fn merge_cells(target: &Variant) -> VbaResult<Variant> {
-    let place = place(target)?;
+    let place = merged(target)?;
     let merged = place.same(|row, column| merged_at(&place.cells, row, column).is_some());
     Ok(merged.map_or(Variant::Null, Variant::Boolean))
 }
 
 /// `r.MergeArea`: the merged cells a cell is one of, or the cell.
 pub fn merge_area(target: &Variant) -> VbaResult<Variant> {
-    let place = place(target)?;
+    let place = merged(target)?;
     if !place.is_one() {
         return Err(range::application_error());
     }
@@ -695,6 +727,17 @@ pub fn merge_area(target: &Variant) -> VbaResult<Variant> {
 /// from a cell, Excel gives the Range itself.
 pub fn itself(target: &Variant) -> VbaResult<Variant> {
     place(target).map(|_| target.clone())
+}
+
+/// `r.SpecialCells(xlLastCell)`: in a macro the last cell of the sheet's used
+/// range, and as [`itself`] in a function called from a cell.
+pub fn last_cell(target: &Variant) -> VbaResult<Variant> {
+    if !place(target)?.sheet.live().is_some_and(|live| !live.is_calculating()) {
+        return itself(target);
+    }
+    let Variant::Object(Object::Worksheet(on)) = range::parent(target)? else { return Err(range::application_error()) };
+    let (_, _, row, column) = on.sheet.used_range().unwrap_or((1, 1, 1, 1));
+    range::area_of(&on.sheet, (row, column, row, column))
 }
 
 /// `ws.Visible`.

@@ -17,6 +17,7 @@ pub mod arrays;
 pub mod boundary;
 pub mod cells;
 pub mod class;
+mod collate;
 pub mod compare;
 pub mod control;
 pub mod convert;

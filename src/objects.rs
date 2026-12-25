@@ -194,7 +194,7 @@ impl DictionaryData {
             Variant::Object(Object::WorksheetFunction) => Key::Object(2),
             Variant::Object(Object::FileSystem) => Key::Object(3),
             Variant::Object(Object::Net(net)) => Key::Object(net.address()),
-            Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_)) => {
+            Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_) | Object::Sort(_)) => {
                 Key::Unique(UNIQUE.fetch_add(1, Ordering::Relaxed))
             }
             // Excel: a LongLong can't be a key (error 5).
@@ -352,7 +352,7 @@ pub fn or_new_collection(value: Variant) -> Variant {
 /// The arguments of a member call matched to its parameters: positional
 /// ones first, then named ones (`Key:=`). A missing `Optional` passed on
 /// counts as left out.
-fn bind(params: &[&str], args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Vec<Option<Variant>>> {
+pub(crate) fn bind(params: &[&str], args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Vec<Option<Variant>>> {
     if args.len() > params.len() {
         return Err(VbaError::new(WRONG_ARGUMENTS));
     }
@@ -370,7 +370,7 @@ fn bind(params: &[&str], args: Vec<Variant>, named: Vec<(&str, Variant)>) -> Vba
     Ok(slots)
 }
 
-fn required(slot: &mut Option<Variant>) -> VbaResult<Variant> {
+pub(crate) fn required(slot: &mut Option<Variant>) -> VbaResult<Variant> {
     slot.take().ok_or_else(|| VbaError::new(WRONG_ARGUMENTS))
 }
 
@@ -379,7 +379,7 @@ pub(crate) fn no_named(named: &[(&str, Variant)]) -> VbaResult<()> {
     if named.is_empty() { Ok(()) } else { Err(VbaError::new(NAMED_ARGUMENT_NOT_FOUND)) }
 }
 
-fn no_arguments(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+pub(crate) fn no_arguments(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
     if !named.is_empty() {
         return Err(VbaError::new(NAMED_ARGUMENT_NOT_FOUND));
     }
@@ -437,14 +437,23 @@ fn call_with(
                 let i = required(&mut slots[0])?;
                 range::item(target, &i, slots[1].as_ref())
             }
-            "clear" | "clearcontents" | "clearformats" | "select" | "activate" if args.is_empty() && named.is_empty() => {
+            method if crate::live::METHODS.contains(&method) => {
                 let Object::Range(range) = object(target)? else { return Err(VbaError::new(NO_SUCH_MEMBER)) };
-                crate::live::assign(range, &member, &Variant::Empty).unwrap_or(Err(VbaError::new(NO_SUCH_MEMBER)))?;
+                crate::live::call(range, method, args, named)?;
                 Ok(Variant::Empty)
             }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
-        Object::Worksheet(_) => match member.as_str() {
+        Object::Sort(sort) => sort.call(&member, args, named),
+        Object::Worksheet(sheet) => match member.as_str() {
+            "paste" => {
+                crate::live::paste(sheet.sheet.as_ref(), args, named)?;
+                Ok(Variant::Empty)
+            }
+            "sort" => {
+                no_arguments(args, named)?;
+                crate::live::sheet_sort(sheet)
+            }
             "name" => {
                 no_arguments(args, named)?;
                 range::name(target)
@@ -635,6 +644,8 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
             }
         }
         Object::Net(net) => net.assign(&member, &args, value),
+        Object::Sort(sort) if args.is_empty() => sort.assign(&member, &value),
+        Object::Sort(_) => Err(VbaError::new(WRONG_ARGUMENTS)),
         // `c(1) = x`: Item has no Let.
         Object::RegExp(regexp) if args.is_empty() => regexp.assign(&member, &value),
         Object::RegExp(_) | Object::Matches(_) | Object::Match(_) | Object::SubMatches(_) => {
@@ -647,7 +658,13 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
             crate::cells::Attached::Interior(range) | crate::cells::Attached::Font(range)
                 if range.sheet.as_ref().is_some_and(|s| s.live().is_some()) =>
             {
-                crate::live::assign(range, "font", &Variant::Empty).unwrap_or(Err(range::application_error()))
+                let is_color = matches!(member.as_str(), "color" | "colorindex" | "themecolor" | "tintandshade");
+                let part = match &**attached {
+                    crate::cells::Attached::Interior(_) => "interior",
+                    _ if is_color => "fontcolor",
+                    _ => "font",
+                };
+                crate::live::assign(range, part, &Variant::Empty).unwrap_or(Err(range::application_error()))
             }
             crate::cells::Attached::Interior(_) => change_cell("interior"),
             crate::cells::Attached::Font(_) => change_cell("font"),
@@ -668,7 +685,7 @@ fn change_cell(member: &str) -> VbaResult<()> {
     match member {
         "value" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" | "formulaarray"
         | "item" | "interior" | "addcomment" => Err(range::application_error()),
-        "font" | "borders" | "numberformat" | "numberformatlocal" | "columnwidth" | "rowheight" | "hidden"
+        "font" | "fontcolor" | "borders" | "numberformat" | "numberformatlocal" | "columnwidth" | "rowheight" | "hidden"
         | "horizontalalignment" | "verticalalignment" | "wraptext" | "locked" | "indentlevel" | "orientation"
         | "shrinktofit" | "style" | "select" | "activate" | "autofit" | "clearformats" | "clearcomments" | "calculate" => Ok(()),
         _ => Err(VbaError::new(NO_SUCH_MEMBER)),

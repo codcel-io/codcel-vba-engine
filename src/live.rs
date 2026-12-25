@@ -32,6 +32,16 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, Weak};
 use std::task::{Context, Poll, Wake, Waker};
 
+mod moves;
+mod select;
+mod series;
+mod sorting;
+
+pub(crate) use select::{sheet_sort, METHODS};
+pub use select::{active_cell, cut_copy_mode, end_copy_mode, goto, selection, SheetSort};
+
+use moves::{Content, Put};
+
 type AnyError = Box<dyn std::error::Error + Send + Sync>;
 
 /// First row and column, last row and column, from 1.
@@ -56,6 +66,9 @@ pub struct SavedSheet {
     /// Why its cells can't be read or changed ("a table's sheet"), when only its name and place
     /// are known; empty for any other sheet.
     pub closed: &'static str,
+    /// The cells selected and the active cell among them; none stands for A1.
+    pub selected: &'static [Area],
+    pub active_cell: (u32, u32),
 }
 
 /// Calculates a formula cell of a sheet, by its row and column.
@@ -73,6 +86,8 @@ struct Cells {
     unreadable: HashSet<Place>,
     /// The number formats asked for or changed so far.
     looks: HashMap<Place, Look>,
+    /// Those given to many cells at once, the latest last; `looks` goes before them.
+    broad_looks: Vec<(Area, Look)>,
     /// How many cells in use each row and column has.
     rows: BTreeMap<u32, usize>,
     columns: BTreeMap<u32, usize>,
@@ -80,6 +95,10 @@ struct Cells {
     before: BTreeMap<Place, Option<(Variant, Look)>>,
     /// The furthest row and column written to.
     reached: Option<Area>,
+    selected: select::Selected,
+    sorting: sorting::Sorting,
+    /// Whether the macro has merged cells or taken merged ones apart.
+    merged: bool,
 }
 
 impl Cells {
@@ -113,6 +132,8 @@ struct State {
     active: usize,
     /// Whether the macro has changed how a cell looks, which isn't kept.
     restyled: bool,
+    /// The cells copied and their sheet, while `Application.CutCopyMode` is `xlCopy`.
+    copied: Option<(usize, Vec<Area>)>,
 }
 
 pub struct LiveWorkbook {
@@ -165,6 +186,9 @@ impl LiveWorkbook {
         let mut state = State::default();
         for sheet in &sheets {
             let mut cells = Cells::default();
+            if !sheet.selected.is_empty() {
+                cells.selected = select::Selected { areas: sheet.selected.to_vec(), cell: sheet.active_cell };
+            }
             for (row, column, cell) in sheet.cells {
                 let at = (*row, *column);
                 match cell {
@@ -250,6 +274,9 @@ impl LiveWorkbook {
 
     fn look(&self, cells: &mut Cells, sheet: usize, at: Place) -> Look {
         if let Some(look) = cells.looks.get(&at) {
+            return *look;
+        }
+        if let Some((_, look)) = cells.broad_looks.iter().rev().find(|(area, _)| within(area, at)) {
             return *look;
         }
         let look = match self.facts.number_format(self.sheets[sheet].name, at.0, at.1) {
@@ -359,51 +386,106 @@ impl LiveWorkbook {
     /// Changes a cell: `change` gives its value, Empty for none, and its format.
     fn change(&self, sheet: usize, at: Place, change: impl FnOnce(Look) -> VbaResult<(Variant, Look)>) -> VbaResult<()> {
         self.open(sheet)?;
-        let saved = &self.sheets[sheet];
-        let mut state = self.state();
-        let cells = &mut state.sheets[sheet];
-        let look = self.look(cells, sheet, at);
+        let look = self.look(&mut self.state().sheets[sheet], sheet, at);
         let (value, new_look) = change(look)?;
-        let address = || format!("{}!{}{}", saved.name, column_letters(at.1), at.0);
-        let refused = |why: &str| VbaError::with_description(1004, format!("Codcel can't change {}: {why}", address()));
+        self.check(sheet, at, value == Variant::Empty)?;
+        self.set(sheet, at, Some(Content::Value(value)), Some(new_look));
+        Ok(())
+    }
+
+    /// An error for a cell a macro can't change, or not to anything but a `blank` one.
+    fn check(&self, sheet: usize, at: Place, blank: bool) -> VbaResult<()> {
+        let saved = &self.sheets[sheet];
+        let refused = |why: &str| {
+            let address = format!("{}!{}{}", saved.name, column_letters(at.1), at.0);
+            Err(VbaError::with_description(1004, format!("Codcel can't change {address}: {why}")))
+        };
         if saved.cells.binary_search_by(|(r, c, _)| (*r, *c).cmp(&at)).is_ok_and(|i| matches!(saved.cells[i].2, SheetCell::Table(_) | SheetCell::Unreadable)) {
-            return Err(refused("it is in a table or a circular reference"));
+            return refused("it is in a table or a circular reference");
         }
         if !saved.live.iter().any(|area| within(area, at)) {
-            return Err(refused("the formulas were built with the value it was saved with"));
+            return refused("the formulas were built with the value it was saved with");
         }
-        if value != Variant::Empty && saved.missed.iter().any(|area| within(area, at)) {
-            return Err(refused("it is below or to the right of the cells the formulas read"));
+        if !blank && saved.missed.iter().any(|area| within(area, at)) {
+            return refused("it is below or to the right of the cells the formulas read");
         }
-        let before = if cells.formulas.contains(&at) { None } else { Some((cells.values.get(&at).cloned().unwrap_or_default(), look)) };
-        cells.before.entry(at).or_insert(before);
-        let was = cells.is_used(at);
-        cells.formulas.remove(&at);
-        if value == Variant::Empty {
+        Ok(())
+    }
+
+    /// Changes a cell that [`LiveWorkbook::check`] allows: what it holds and its format, None for
+    /// what stays.
+    fn set(&self, sheet: usize, at: Place, content: Option<Content>, look: Option<Look>) {
+        let mut state = self.state();
+        let cells = &mut state.sheets[sheet];
+        let old_look = self.look(cells, sheet, at);
+        if let Some(content) = content {
+            let before = if cells.formulas.contains(&at) { None } else { Some((cells.values.get(&at).cloned().unwrap_or_default(), old_look)) };
+            cells.before.entry(at).or_insert(before);
+            let was = cells.is_used(at);
+            cells.formulas.remove(&at);
             cells.values.remove(&at);
-        } else {
-            cells.values.insert(at, value);
-            let (top, left, bottom, right) = cells.reached.unwrap_or((at.0, at.1, at.0, at.1));
-            cells.reached = Some((top.min(at.0), left.min(at.1), bottom.max(at.0), right.max(at.1)));
+            match content {
+                Content::Value(Variant::Empty) => {}
+                Content::Value(value) => {
+                    cells.values.insert(at, value);
+                    let (top, left, bottom, right) = cells.reached.unwrap_or((at.0, at.1, at.0, at.1));
+                    cells.reached = Some((top.min(at.0), left.min(at.1), bottom.max(at.0), right.max(at.1)));
+                }
+                // The one it was saved with.
+                Content::Formula(_) => {
+                    cells.formulas.insert(at);
+                }
+            }
+            let is = cells.is_used(at);
+            if was != is {
+                cells.count(at, is);
+            }
         }
-        cells.looks.insert(at, new_look);
-        let is = cells.is_used(at);
-        if was != is {
-            cells.count(at, is);
-        }
+        let look = look.unwrap_or(old_look);
+        self.note_look(cells, sheet, at, old_look, look);
+        cells.looks.insert(at, look);
         state.calculated.clear();
         state.input = None;
-        Ok(())
+    }
+
+    /// A number that becomes a date, or a date a number, is a change of its cell.
+    fn note_look(&self, cells: &mut Cells, sheet: usize, at: Place, old: Look, new: Look) {
+        let Some(value) = cells.values.get(&at) else { return };
+        if old.shown(value) != new.shown(value) && self.check(sheet, at, false).is_ok() {
+            let value = value.clone();
+            cells.before.entry(at).or_insert(Some((value, old)));
+        }
+    }
+
+    /// Gives the cells of `area` a number format.
+    fn set_looks(&self, sheet: usize, area: Area, look: Look) {
+        let mut state = self.state();
+        let cells = &mut state.sheets[sheet];
+        let held: Vec<Place> = cells.values.keys().copied().filter(|at| within(&area, *at)).collect();
+        for at in held {
+            let old = self.look(cells, sheet, at);
+            self.note_look(cells, sheet, at, old, look);
+        }
+        cells.looks.retain(|at, _| !within(&area, *at));
+        cells.broad_looks.retain(|(old, _)| !(within(&area, (old.0, old.1)) && within(&area, (old.2, old.3))));
+        cells.broad_looks.push((area, look));
+        // Formulas read a date as one.
+        state.calculated.clear();
+        state.input = None;
     }
 
     /// The cells whose value is no longer the one saved (or the input's), sheet by sheet.
     pub fn changes(&self) -> Vec<ChangedCell> {
-        let state = self.state();
+        let mut state = self.state();
         let mut changes = Vec::new();
-        for (sheet, cells) in self.sheets.iter().zip(&state.sheets) {
-            for (at, before) in &cells.before {
+        for (i, (sheet, cells)) in self.sheets.iter().zip(&mut state.sheets).enumerate() {
+            for (at, before) in &cells.before.clone() {
+                // Its formula was put back.
+                if cells.formulas.contains(at) {
+                    continue;
+                }
                 let value = cells.values.get(at).cloned().unwrap_or_default();
-                let look = cells.looks.get(at).copied().unwrap_or_default();
+                let look = self.look(cells, i, *at);
                 let shown = look.shown(&value);
                 if before.as_ref().is_some_and(|(value, look)| look.shown(value) == shown) {
                     continue;
@@ -424,6 +506,8 @@ impl LiveWorkbook {
             let look = |look: Look| match value {
                 Variant::Date(_) if !matches!(look, Look::Date | Look::KeptDate) => Look::Date,
                 Variant::Currency(_) => Look::Currency,
+                // Its format isn't a date's any more.
+                Variant::Double(_) if look.shown(&value) != value => Look::General,
                 _ => look,
             };
             let held = match &value {
@@ -537,7 +621,8 @@ impl LiveSheet {
     pub(crate) fn change_sheet(&self, member: &str) -> VbaResult<()> {
         match member {
             "select" | "activate" => self.book.state().active = self.at,
-            "tab" | "calculate" => {}
+            "tab" => {}
+            "calculate" => self.book.state().copied = None,
             _ => return Err(VbaError::with_description(1004, format!("Codcel can't change a sheet's {member}"))),
         }
         Ok(())
@@ -545,7 +630,14 @@ impl LiveSheet {
 
     /// Whether the macro has written over the cell's formula.
     pub(crate) fn is_overwritten(&self, row: u32, column: u32) -> bool {
-        matches!(self.book.state().sheets[self.at].before.get(&(row, column)), Some(None))
+        let state = self.book.state();
+        let cells = &state.sheets[self.at];
+        matches!(cells.before.get(&(row, column)), Some(None)) && !cells.formulas.contains(&(row, column))
+    }
+
+    /// Whether the macro has merged cells, or taken merged ones apart.
+    pub(crate) fn is_merged_since(&self) -> bool {
+        self.book.state().sheets[self.at].merged
     }
 
     /// Whether the macro has changed the cell's number format.
@@ -577,10 +669,28 @@ impl LiveSheet {
         Ok(())
     }
 
-    fn write(&self, range: &Range, value: &Variant, value2: bool) -> VbaResult<()> {
+    /// Writes a value to a cell, as if typed. A formula is put back if the cell was saved with it:
+    /// `from` is the cell its references are written from, None for one in R1C1 form.
+    fn write_cell(&self, at: Place, value: &Variant, value2: bool, from: Option<Place>) -> VbaResult<()> {
+        if let Variant::String(text) = value {
+            let text = text.to_string_lossy();
+            let look = self.book.look(&mut self.book.state().sheets[self.at], self.at, at);
+            if is_formula(&text) && look != Look::Text {
+                let formula = sorting::formula_text(&text, from.is_none(), from.unwrap_or(at));
+                return self.book.put(self.at, vec![Put { at, content: Some(Content::Formula(formula)), look: None }]);
+            }
+        }
+        self.book.change(self.at, at, |look| enter(value, look, value2))
+    }
+
+    fn write(&self, range: &Range, value: &Variant, value2: bool, r1c1: bool) -> VbaResult<()> {
         let Variant::Array(array) = value else {
-            let nothing = matches!(value, Variant::Empty | Variant::Null) || matches!(value, Variant::String(s) if s.is_empty());
-            return self.each(range, nothing, |at, _, _| self.book.change(self.at, at, |look| enter(value, look, value2)));
+            // An empty text is one in a cell with the format Text, and nothing in any other.
+            let is_large = (range.rows() * range.columns()) as u64 > MOST_CELLS;
+            let nothing = matches!(value, Variant::Empty | Variant::Null) || (is_large && matches!(value, Variant::String(s) if s.is_empty()));
+            // The references of a formula given to several cells are the first one's.
+            let first = range.origin.filter(|_| !r1c1);
+            return self.each(range, nothing, |at, _, _| self.write_cell(at, value, value2, first));
         };
         // Rows and columns, and how to find an item; a list is a row.
         let (rows, columns) = match array.bounds.as_slice() {
@@ -597,7 +707,7 @@ impl LiveSheet {
             let (row, column) = (if rows == 1 { 0 } else { row }, if columns == 1 { 0 } else { column });
             let item = if row < rows && column < columns { array.items.get(row + column * rows) } else { None };
             let item = item.map_or_else(|| missing.clone(), Variant::default_value);
-            self.book.change(self.at, at, |look| enter(&item, look, value2))
+            self.write_cell(at, &item, value2, (!r1c1).then_some(at))
         })
     }
 
@@ -632,6 +742,19 @@ impl LiveSheet {
     }
 }
 
+/// `range.member(args)` for one of [`METHODS`] in a macro.
+pub(crate) fn call(range: &Range, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+    let sheet = range.sheet.clone().ok_or_else(application_error)?;
+    let live = sheet.live().filter(|live| !live.is_calculating()).ok_or_else(|| VbaError::new(crate::objects::NO_SUCH_MEMBER))?;
+    live.call(range, member, args, named)
+}
+
+/// `ws.Paste` in a macro.
+pub(crate) fn paste(sheet: &dyn Sheet, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+    let live = sheet.live().filter(|live| !live.is_calculating()).ok_or_else(|| VbaError::new(crate::objects::NO_SUCH_MEMBER))?;
+    live.paste_sheet(args, named)
+}
+
 /// `range.member = value` in a macro, and `range.member` for a method. None when the Range isn't on
 /// a sheet of a macro's workbook, or a cell's formula calls the function doing it.
 pub(crate) fn assign(range: &Range, member: &str, value: &Variant) -> Option<VbaResult<()>> {
@@ -652,45 +775,69 @@ pub(crate) fn assign(range: &Range, member: &str, value: &Variant) -> Option<Vba
         Err(e) => return Some(Err(e)),
     };
     let each = |f: &dyn Fn(&Range) -> VbaResult<()>| range.areas().iter().try_for_each(f);
-    // Text that could be a formula is one here, and a value anywhere else.
-    let text = |v: &Variant| matches!(v, Variant::String(s) if is_formula(&s.to_string_lossy()));
+    let each_place = |f: &dyn Fn(Area) -> VbaResult<()>| moves::areas(range)?.into_iter().try_for_each(f);
+    // Excel forgets the cells copied, except where only values, sizes or the selection change.
+    let keeps_copied = matches!(
+        member,
+        "value" | "item" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" | "select" | "activate"
+            | "columnwidth" | "rowheight" | "autofit" | "hidden" | "interior" | "fontcolor" | "formatconditions" | "addcomment"
+    );
+    if !keeps_copied {
+        live.book.state().copied = None;
+    }
     Some(match member {
         "value" | "item" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" => {
-            if text(value) {
-                return Some(Err(VbaError::with_description(1004, "Codcel can't write a formula to a cell: a macro can write values only")));
-            }
-            each(&|area| live.write(area, value, member != "value" && member != "item"))
+            each(&|area| live.write(area, value, member != "value" && member != "item", member.ends_with("r1c1")))
         }
         "clearcontents" => each(&|area| live.clear(area, true, false)),
         "clear" => each(&|area| live.clear(area, true, true)),
         "clearformats" => each(&|area| live.clear(area, false, true)),
         // How cells look doesn't change what is calculated.
-        "interior" | "font" | "borders" | "columnwidth" | "rowheight" | "hidden" | "horizontalalignment" | "verticalalignment"
-        | "wraptext" | "locked" | "indentlevel" | "orientation" | "shrinktofit" | "autofit" | "clearcomments" | "addcomment" => {
+        "interior" | "font" | "fontcolor" | "borders" | "columnwidth" | "rowheight" | "hidden" | "horizontalalignment" | "verticalalignment"
+        | "wraptext" | "locked" | "indentlevel" | "orientation" | "shrinktofit" | "autofit" | "clearcomments" | "addcomment"
+        | "addindent" | "readingorder" | "borderaround" | "formatconditions" => {
             live.book.state().restyled = true;
             Ok(())
         }
         "calculate" => Ok(()),
+        "mergecells" => match crate::convert::c_bool(value) {
+            Ok(true) => each_place(&|area| live.book.merge(live.at, area, false)),
+            Ok(false) => {
+                live.book.state().sheets[live.at].merged = true;
+                Ok(())
+            }
+            Err(e) => Err(e),
+        },
+        "style" => {
+            let style = match crate::convert::c_str(value) {
+                Ok(style) => style.to_string_lossy(),
+                Err(e) => return Some(Err(e)),
+            };
+            live.book.state().restyled = true;
+            match Look::of_style(&style) {
+                Some(Some(look)) => each_place(&|area| {
+                    live.book.set_looks(live.at, area, look);
+                    Ok(())
+                }),
+                Some(None) => Ok(()),
+                None => Err(VbaError::with_description(1004, format!("Codcel doesn't know the number format of the style {style}"))),
+            }
+        }
         // Only cells of the active sheet can be selected.
         "select" | "activate" if live.book.state().active != live.at => {
             let method = if member == "select" { "Select" } else { "Activate" };
             Err(VbaError::with_description(1004, format!("{method} method of Range class failed")))
         }
-        "select" | "activate" => Ok(()),
+        "select" => moves::areas(range).map(|areas| live.select(areas)),
+        "activate" => moves::areas(range).map(|areas| live.activate(areas)),
         "numberformat" | "numberformatlocal" => {
             let format = match crate::convert::c_str(value) {
                 Ok(format) => format.to_string_lossy(),
                 Err(e) => return Some(Err(e)),
             };
-            each(&|area| {
-                live.each(area, true, |at, _, _| {
-                    let mut state = live.book.state();
-                    state.sheets[live.at].looks.insert(at, Look::of(&format));
-                    // Formulas read a date as one.
-                    state.calculated.clear();
-                    state.input = None;
-                    Ok(())
-                })
+            each_place(&|area| {
+                live.book.set_looks(live.at, area, Look::of(&format));
+                Ok(())
             })
         }
         _ => Err(VbaError::with_description(1004, format!("Codcel can't change a Range's {member}"))),
@@ -916,6 +1063,51 @@ mod tests {
     fn write(book: &LiveWorkbook, address: &str, value: &str) -> Result<(), String> {
         let change = ChangedCell { sheet: "Data".into(), address: address.into(), kind: "number".into(), value: value.into() };
         book.apply(&[change])
+    }
+
+    fn change(book: &LiveWorkbook, address: &str, kind: &str, value: &str) {
+        let change = ChangedCell { sheet: "Data".into(), address: address.into(), kind: kind.into(), value: value.into() };
+        book.apply(&[change]).unwrap();
+    }
+
+    fn by_first_column(area: Area) -> sorting::SortKey {
+        sorting::SortKey { sheet: 0, area, descending: false, text_as_numbers: false, custom: Vec::new() }
+    }
+
+    #[test]
+    fn a_sort_guesses_headings_only_where_the_values_show_them() {
+        let book = book();
+        for (address, value) in [("E1", "Pear"), ("E2", "Fig"), ("E3", "Apple")] {
+            change(&book, address, "text", value);
+        }
+        let area = (1, 5, 3, 5);
+        // Excel looks at the formats of a table that is all text.
+        let error = book.sort(0, area, &[by_first_column(area)], &sorting::Sorting::default()).unwrap_err();
+        assert!(error.description.contains("give Header as xlYes or xlNo"), "{}", error.description);
+        assert_eq!(book.read(0, (1, 5)).unwrap(), Variant::from("Pear"));
+        // Text over a number is a heading.
+        change(&book, "E2", "number", "5");
+        change(&book, "E3", "number", "4");
+        assert_eq!(book.sort(0, area, &[by_first_column(area)], &sorting::Sorting::default()).unwrap(), (2, 5, 3, 5));
+        let sorted: Vec<Variant> = (1..=3).map(|row| book.read(0, (row, 5)).unwrap()).collect();
+        assert_eq!(sorted, [Variant::from("Pear"), Variant::Double(4.0), Variant::Double(5.0)]);
+    }
+
+    #[test]
+    fn a_formula_is_not_moved_to_a_cell_that_was_not_saved_with_it() {
+        let book = book();
+        change(&book, "B2", "number", "1");
+        let area = (1, 2, 2, 2);
+        let how = sorting::Sorting { header: 2, ..Default::default() };
+        assert!(book.sort(0, area, &[by_first_column(area)], &how).is_err());
+        // Nothing was changed.
+        assert_eq!(book.read(0, (1, 2)).unwrap(), Variant::Double(20.0));
+        assert_eq!(book.read(0, (2, 2)).unwrap(), Variant::Double(1.0));
+    }
+
+    #[test]
+    fn copy_mode_ends_without_error_outside_a_macro() {
+        assert!(end_copy_mode().is_ok());
     }
 
     #[test]
