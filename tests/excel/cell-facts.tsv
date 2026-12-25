@@ -1,0 +1,1705 @@
+# Excel's saved results for the cell-facts VBA test workbook. Generated; don't edit.
+sheet	cell-facts	248	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	cfformula_f_a1
+cell	B2	s	CfFormula
+cell	C2	s	f_a1
+cell	D2	s	String 5
+cell	A3	s	cfformula_f_b1
+cell	B3	s	CfFormula
+cell	C3	s	f_b1
+cell	D3	s	String text
+cell	A4	s	cfformula_f_c1
+cell	B4	s	CfFormula
+cell	C4	s	f_c1
+cell	D4	s	String =A1*2
+cell	A5	s	cfformula_f_d1
+cell	B5	s	CfFormula
+cell	C5	s	f_d1
+cell	D5	s	String =B1&"!"
+cell	A6	s	cfformula_f_e1
+cell	B6	s	CfFormula
+cell	C6	s	f_e1
+cell	D6	s	String =1/0
+cell	A7	s	cfformula_f_e2
+cell	B7	s	CfFormula
+cell	C7	s	f_e2
+cell	D7	s	String 007
+cell	A8	s	cfformula_f_d2
+cell	B8	s	CfFormula
+cell	C8	s	f_d2
+cell	D8	s	String TRUE
+cell	A9	s	cfformula_f_c3
+cell	B9	s	CfFormula
+cell	C9	s	f_c3
+cell	D9	s	String 
+cell	A10	s	cfformula_f_c2
+cell	B10	s	CfFormula
+cell	C10	s	f_c2
+cell	D10	s	String =DATE(2024,3,5)
+cell	A11	s	cfformula_f_a2
+cell	B11	s	CfFormula
+cell	C11	s	f_a2
+cell	D11	s	String 1234.567
+cell	A12	s	cfformula_f_a6
+cell	B12	s	CfFormula
+cell	C12	s	f_a6
+cell	D12	s	String =SUM(A4:A5)
+cell	A13	s	cfformula_f_b6
+cell	B13	s	CfFormula
+cell	C13	s	f_b6
+cell	D13	s	String =SUM($A$4:B5)
+cell	A14	s	cfformula_f_c6
+cell	B14	s	CfFormula
+cell	C14	s	f_c6
+cell	D14	s	String =Other!B2+1
+cell	A15	s	cfformula_f_a1_c1
+cell	B15	s	CfFormula
+cell	C15	s	f_a1_c1
+cell	D15	s	1-1,1-3:St 5;St text;St =A1*2;/
+cell	A16	s	cfformula_f_a8
+cell	B16	s	CfFormula
+cell	C16	s	f_a8
+cell	D16	s	String merged
+cell	A17	s	cfformula_f_b8
+cell	B17	s	CfFormula
+cell	C17	s	f_b8
+cell	D17	s	String 
+cell	A18	s	cfformula_f_a15
+cell	B18	s	CfFormula
+cell	C18	s	f_a15
+cell	D18	s	String =A12:C12*2
+cell	A19	s	cfformula_f_b15
+cell	B19	s	CfFormula
+cell	C19	s	f_b15
+cell	D19	s	String =A12:C12*2
+cell	A20	s	cfformula_f_a6_b6
+cell	B20	s	CfFormula
+cell	C20	s	f_a6_b6
+cell	D20	s	1-1,1-2:St =SUM(A4:A5);St =SUM($A$4:B5);/
+cell	A21	s	cfformula_f_g1
+cell	B21	s	CfFormula
+cell	C21	s	f_g1
+cell	D21	s	String 45356.75
+cell	A22	s	cfformula_f_i1
+cell	B22	s	CfFormula
+cell	C22	s	f_i1
+cell	D22	s	String 1000000000000000
+cell	A23	s	cfformula_f_j1
+cell	B23	s	CfFormula
+cell	C23	s	f_j1
+cell	D23	s	String 1234567890123
+cell	A24	s	cfformula_f_k1
+cell	B24	s	CfFormula
+cell	C24	s	f_k1
+cell	D24	s	String 0.1
+cell	A25	s	cfformula_r1_a1
+cell	B25	s	CfFormula
+cell	C25	s	r1_a1
+cell	D25	s	String 5
+cell	A26	s	cfformula_r1_c1
+cell	B26	s	CfFormula
+cell	C26	s	r1_c1
+cell	D26	s	String =RC[-2]*2
+cell	A27	s	cfformula_r1_a6
+cell	B27	s	CfFormula
+cell	C27	s	r1_a6
+cell	D27	s	String =SUM(R[-2]C:R[-1]C)
+cell	A28	s	cfformula_r1_b6
+cell	B28	s	CfFormula
+cell	C28	s	r1_b6
+cell	D28	s	String =SUM(R4C1:R[-1]C)
+cell	A29	s	cfformula_r1_c6
+cell	B29	s	CfFormula
+cell	C29	s	r1_c6
+cell	D29	s	String =Other!R[-4]C[-1]+1
+cell	A30	s	cfformula_r1_d6
+cell	B30	s	CfFormula
+cell	C30	s	r1_d6
+cell	D30	s	String =IF(R[-2]C[-3]>0,"yes","no")
+cell	A31	s	cfformula_r1_a15
+cell	B31	s	CfFormula
+cell	C31	s	r1_a15
+cell	D31	s	String =R[-3]C:R[-3]C[2]*2
+cell	A32	s	cfformula_r1_a6_b6
+cell	B32	s	CfFormula
+cell	C32	s	r1_a6_b6
+cell	D32	s	1-1,1-2:St =SUM(R[-2]C:R[-1]C);St =SUM(R4C1:R[-1]C);/
+cell	A33	s	cfformula_has_a1
+cell	B33	s	CfFormula
+cell	C33	s	has_a1
+cell	D33	s	Boolean False
+cell	A34	s	cfformula_has_c1
+cell	B34	s	CfFormula
+cell	C34	s	has_c1
+cell	D34	s	Boolean True
+cell	A35	s	cfformula_has_a1_b1
+cell	B35	s	CfFormula
+cell	C35	s	has_a1_b1
+cell	D35	s	Boolean False
+cell	A36	s	cfformula_has_a1_c1
+cell	B36	s	CfFormula
+cell	C36	s	has_a1_c1
+cell	D36	s	Null
+cell	A37	s	cfformula_has_a6_d6
+cell	B37	s	CfFormula
+cell	C37	s	has_a6_d6
+cell	D37	s	Boolean True
+cell	A38	s	cfformula_has_c3
+cell	B38	s	CfFormula
+cell	C38	s	has_c3
+cell	D38	s	Boolean False
+cell	A39	s	cfformula_has_a15
+cell	B39	s	CfFormula
+cell	C39	s	has_a15
+cell	D39	s	Boolean True
+cell	A40	s	cfformula_arr_a1
+cell	B40	s	CfFormula
+cell	C40	s	arr_a1
+cell	D40	s	Boolean False
+cell	A41	s	cfformula_arr_a15
+cell	B41	s	CfFormula
+cell	C41	s	arr_a15
+cell	D41	s	Boolean True
+cell	A42	s	cfformula_arr_a15_c15
+cell	B42	s	CfFormula
+cell	C42	s	arr_a15_c15
+cell	D42	s	Boolean True
+cell	A43	s	cfformula_arr_a15_d15
+cell	B43	s	CfFormula
+cell	C43	s	arr_a15_d15
+cell	D43	s	Null
+cell	A44	s	cfformula_isformula
+cell	B44	s	CfFormula
+cell	C44	s	isformula
+cell	D44	s	Boolean TrueBoolean False
+cell	A45	s	cfformula_isformula_app
+cell	B45	s	CfFormula
+cell	C45	s	isformula_app
+cell	D45	s	Boolean False
+cell	A46	s	cfformula_len
+cell	B46	s	CfFormula
+cell	C46	s	len
+cell	D46	n	5.0
+cell	A47	s	cfformula_left
+cell	B47	s	CfFormula
+cell	C47	s	left
+cell	D47	b	TRUE
+cell	A48	s	cfformula_loop
+cell	B48	s	CfFormula
+cell	C48	s	loop
+cell	D48	n	4.0
+cell	A49	s	cfformula_array_address
+cell	B49	s	CfFormula
+cell	C49	s	array_address
+cell	D49	s	$B$15
+cell	A50	s	cfformula_array_none
+cell	B50	s	CfFormula
+cell	C50	s	array_none
+cell	D50	s	$B$1
+cell	A51	s	cfformula_isformula_rows
+cell	B51	s	CfFormula
+cell	C51	s	isformula_rows
+cell	D51	s	Boolean TrueBoolean True
+cell	A52	s	cfformula_isformula_value
+cell	B52	s	CfFormula
+cell	C52	s	isformula_value
+cell	D52	s	error value 2015
+cell	A53	s	cfformula_assign
+cell	B53	s	CfFormula
+cell	C53	s	assign
+cell	D53	s	=A1*2String
+cell	A54	s	cfformula_names
+cell	B54	s	CfFormula
+cell	C54	s	names
+cell	D54	n	13.0
+cell	A55	s	cfformula_caller
+cell	B55	s	CfFormula
+cell	C55	s	caller
+cell	D55	s	=CfFormula(C55)
+cell	A56	s	cfformula_caller_has
+cell	B56	s	CfFormula
+cell	C56	s	caller_has
+cell	D56	b	TRUE
+cell	A57	s	cfformula_precedents
+cell	B57	s	CfFormula
+cell	C57	s	precedents
+cell	D57	s	$C$1
+cell	A58	s	cftext_nf_a1
+cell	B58	s	CfText
+cell	C58	s	nf_a1
+cell	D58	s	String General
+cell	A59	s	cftext_nf_a2
+cell	B59	s	CfText
+cell	C59	s	nf_a2
+cell	D59	s	String #,##0.00
+cell	A60	s	cftext_nf_b2
+cell	B60	s	CfText
+cell	C60	s	nf_b2
+cell	D60	s	String 0.0%
+cell	A61	s	cftext_nf_c2
+cell	B61	s	CfText
+cell	C61	s	nf_c2
+cell	D61	s	String dd/mm/yyyy
+cell	A62	s	cftext_nf_a3
+cell	B62	s	CfText
+cell	C62	s	nf_a3
+cell	D62	s	String #,##0.00;[Red](#,##0.00);"nil"
+cell	A63	s	cftext_nf_e2
+cell	B63	s	CfText
+cell	C63	s	nf_e2
+cell	D63	s	String @
+cell	A64	s	cftext_nf_a2_b2
+cell	B64	s	CfText
+cell	C64	s	nf_a2_b2
+cell	D64	s	Null
+cell	A65	s	cftext_nf_a4_a5
+cell	B65	s	CfText
+cell	C65	s	nf_a4_a5
+cell	D65	s	String General
+cell	A66	s	cftext_nf_g1
+cell	B66	s	CfText
+cell	C66	s	nf_g1
+cell	D66	s	String dd mmm yyyy hh:mm
+cell	A67	s	cftext_nf_f20
+cell	B67	s	CfText
+cell	C67	s	nf_f20
+cell	D67	s	String 0.0
+cell	A68	s	cftext_nf_d3
+cell	B68	s	CfText
+cell	C68	s	nf_d3
+cell	D68	s	String 0 "kg"
+cell	A69	s	cftext_t_a1
+cell	B69	s	CfText
+cell	C69	s	t_a1
+cell	D69	s	String 5
+cell	A70	s	cftext_t_b1
+cell	B70	s	CfText
+cell	C70	s	t_b1
+cell	D70	s	String text
+cell	A71	s	cftext_t_c1
+cell	B71	s	CfText
+cell	C71	s	t_c1
+cell	D71	s	String 10
+cell	A72	s	cftext_t_e1
+cell	B72	s	CfText
+cell	C72	s	t_e1
+cell	D72	s	String #DIV/0!
+cell	A73	s	cftext_t_a2
+cell	B73	s	CfText
+cell	C73	s	t_a2
+cell	D73	s	String 1,234.57
+cell	A74	s	cftext_t_b2
+cell	B74	s	CfText
+cell	C74	s	t_b2
+cell	D74	s	String 25.6%
+cell	A75	s	cftext_t_c2
+cell	B75	s	CfText
+cell	C75	s	t_c2
+cell	D75	s	String 05/03/2024
+cell	A76	s	cftext_t_d2
+cell	B76	s	CfText
+cell	C76	s	t_d2
+cell	D76	s	String TRUE
+cell	A77	s	cftext_t_e2
+cell	B77	s	CfText
+cell	C77	s	t_e2
+cell	D77	s	String 007
+cell	A78	s	cftext_t_a3
+cell	B78	s	CfText
+cell	C78	s	t_a3
+cell	D78	s	String (12.50)
+cell	A79	s	cftext_t_b3
+cell	B79	s	CfText
+cell	C79	s	t_b3
+cell	D79	s	String nil
+cell	A80	s	cftext_t_c3
+cell	B80	s	CfText
+cell	C80	s	t_c3
+cell	D80	s	String 
+cell	A81	s	cftext_t_d3
+cell	B81	s	CfText
+cell	C81	s	t_d3
+cell	D81	s	String 3 kg
+cell	A82	s	cftext_t_g1
+cell	B82	s	CfText
+cell	C82	s	t_g1
+cell	D82	s	String 05 Mar 2024 18:00
+cell	A83	s	cftext_t_h1
+cell	B83	s	CfText
+cell	C83	s	t_h1
+cell	D83	s	String  1/2
+cell	A84	s	cftext_t_i1
+cell	B84	s	CfText
+cell	C84	s	t_i1
+cell	D84	s	String 1.00E+15
+cell	A85	s	cftext_t_j1
+cell	B85	s	CfText
+cell	C85	s	t_j1
+cell	D85	s	String 1.23E+12
+cell	A86	s	cftext_t_k1
+cell	B86	s	CfText
+cell	C86	s	t_k1
+cell	D86	s	String 0.1
+cell	A87	s	cftext_t_a1_b1
+cell	B87	s	CfText
+cell	C87	s	t_a1_b1
+cell	D87	s	Null
+cell	A88	s	cftext_t_a4_a5
+cell	B88	s	CfText
+cell	C88	s	t_a4_a5
+cell	D88	s	Null
+cell	A89	s	cftext_t_d20_e21
+cell	B89	s	CfText
+cell	C89	s	t_d20_e21
+cell	D89	s	String 
+cell	A90	s	cftext_t_a8
+cell	B90	s	CfText
+cell	C90	s	t_a8
+cell	D90	s	String merged
+cell	A91	s	cftext_t_b8
+cell	B91	s	CfText
+cell	C91	s	t_b8
+cell	D91	s	String 
+cell	A92	s	cftext_t_a15
+cell	B92	s	CfText
+cell	C92	s	t_a15
+cell	D92	s	String 2
+cell	A93	s	cftext_t_len
+cell	B93	s	CfText
+cell	C93	s	t_len
+cell	D93	n	8.0
+cell	A94	s	cftext_t_join
+cell	B94	s	CfText
+cell	C94	s	t_join
+cell	D94	s	1,234.57|25.6%
+cell	A95	s	cftext_t_loop
+cell	B95	s	CfText
+cell	C95	s	t_loop
+cell	D95	s	1,234.57;25.6%;05/03/2024;TRUE;
+cell	A96	s	cftext_t_general
+cell	B96	s	CfText
+cell	C96	s	t_general
+cell	D96	s	String 0.333333String 1.23E+08String 1.153E+18String 1.23E-05
+cell	A97	s	cftext_f_general
+cell	B97	s	CfText
+cell	C97	s	f_general
+cell	D97	s	=1/3|123456789.123|=2^60
+cell	A98	s	cftext_t_neg
+cell	B98	s	CfText
+cell	C98	s	t_neg
+cell	D98	s	-5.5|-1234567.891
+cell	A99	s	cftext_nf_whole
+cell	B99	s	CfText
+cell	C99	s	nf_whole
+cell	D99	s	Null
+cell	A100	s	cftext_nf_styled_column
+cell	B100	s	CfText
+cell	C100	s	nf_styled_column
+cell	D100	s	String 0.00Null
+cell	A101	s	cftext_nf_styled_row
+cell	B101	s	CfText
+cell	C101	s	nf_styled_row
+cell	D101	s	String 0%String 0%
+cell	A102	s	cftext_t_styled
+cell	B102	s	CfText
+cell	C102	s	t_styled
+cell	D102	s	2.50
+cell	A103	s	cftext_t_hidden
+cell	B103	s	CfText
+cell	C103	s	t_hidden
+cell	D103	s	String String hidString String 5
+cell	A104	s	cftext_t_narrow
+cell	B104	s	CfText
+cell	C104	s	t_narrow
+cell	D104	s	-0.33333|123456.8|-123457|12345678|1.23E+08|-1.2E+07|1.23E-05|1E+08|0.000123|
+cell	A105	s	cftext_t_wide
+cell	B105	s	CfText
+cell	C105	s	t_wide
+cell	D105	s	0.333333333|12345678901|1.23457E+11|-0.333333333|12345678.12|0.000000001|
+cell	A106	s	cftext_t_tight
+cell	B106	s	CfText
+cell	C106	s	t_tight
+cell	D106	s	0.333|123.5|1E+06|
+cell	A107	s	cftext_t_cells
+cell	B107	s	CfText
+cell	C107	s	t_cells
+cell	D107	s	05/03/2024
+cell	A108	s	cfplace_row_hidden
+cell	B108	s	CfPlace
+cell	C108	s	row_hidden
+cell	D108	s	Boolean True
+cell	A109	s	cfplace_row_shown
+cell	B109	s	CfPlace
+cell	C109	s	row_shown
+cell	D109	s	Boolean False
+cell	A110	s	cfplace_rows_mixed
+cell	B110	s	CfPlace
+cell	C110	s	rows_mixed
+cell	D110	s	Boolean False
+cell	A111	s	cfplace_rows_item
+cell	B111	s	CfPlace
+cell	C111	s	rows_item
+cell	D111	s	Boolean True
+cell	A112	s	cfplace_cell_hidden
+cell	B112	s	CfPlace
+cell	C112	s	cell_hidden
+cell	D112	s	error 1004
+cell	A113	s	cfplace_col_hidden
+cell	B113	s	CfPlace
+cell	C113	s	col_hidden
+cell	D113	s	Boolean True
+cell	A114	s	cfplace_col_shown
+cell	B114	s	CfPlace
+cell	C114	s	col_shown
+cell	D114	s	Boolean False
+cell	A115	s	cfplace_cols_mixed
+cell	B115	s	CfPlace
+cell	C115	s	cols_mixed
+cell	D115	s	Boolean False
+cell	A116	s	cfplace_col_letter
+cell	B116	s	CfPlace
+cell	C116	s	col_letter
+cell	D116	s	Boolean True
+cell	A117	s	cfplace_merged
+cell	B117	s	CfPlace
+cell	C117	s	merged
+cell	D117	s	Boolean TrueBoolean TrueBoolean False
+cell	A118	s	cfplace_merged_mixed
+cell	B118	s	CfPlace
+cell	C118	s	merged_mixed
+cell	D118	s	Null
+cell	A119	s	cfplace_merge_area
+cell	B119	s	CfPlace
+cell	C119	s	merge_area
+cell	D119	s	$A$8:$C$8$D$8
+cell	A120	s	cfplace_merge_value
+cell	B120	s	CfPlace
+cell	C120	s	merge_value
+cell	D120	s	merged
+cell	A121	s	cfplace_merge_count
+cell	B121	s	CfPlace
+cell	C121	s	merge_count
+cell	D121	n	3.0
+cell	A122	s	cfplace_merge_multi
+cell	B122	s	CfPlace
+cell	C122	s	merge_multi
+cell	D122	s	error 1004
+cell	A123	s	cfplace_comment
+cell	B123	s	CfPlace
+cell	C123	s	comment
+cell	D123	s	String First note\nsecond line
+cell	A124	s	cfplace_comment_none
+cell	B124	s	CfPlace
+cell	C124	s	comment_none
+cell	D124	b	TRUE
+cell	A125	s	cfplace_comment_missing
+cell	B125	s	CfPlace
+cell	C125	s	comment_missing
+cell	D125	s	error 91
+cell	A126	s	cfplace_comment_len
+cell	B126	s	CfPlace
+cell	C126	s	comment_len
+cell	D126	s	22|11
+cell	A127	s	cfplace_comments_missing
+cell	B127	s	CfPlace
+cell	C127	s	comments_missing
+cell	D127	s	error 1004
+cell	A128	s	cfplace_links_missing
+cell	B128	s	CfPlace
+cell	C128	s	links_missing
+cell	D128	s	error 9
+cell	A129	s	cfplace_links_item
+cell	B129	s	CfPlace
+cell	C129	s	links_item
+cell	D129	s	Data!A1
+cell	A130	s	cfplace_comment_author
+cell	B130	s	CfPlace
+cell	C130	s	comment_author
+cell	D130	b	TRUE
+cell	A131	s	cfplace_comment_multi
+cell	B131	s	CfPlace
+cell	C131	s	comment_multi
+cell	D131	s	error 91
+cell	A132	s	cfplace_note_text
+cell	B132	s	CfPlace
+cell	C132	s	note_text
+cell	D132	s	First note\nsecond line
+cell	A133	s	cfplace_comments_count
+cell	B133	s	CfPlace
+cell	C133	s	comments_count
+cell	D133	n	1.0
+cell	A134	s	cfplace_comments_item
+cell	B134	s	CfPlace
+cell	C134	s	comments_item
+cell	D134	s	$A$10
+cell	A135	s	cfplace_link
+cell	B135	s	CfPlace
+cell	C135	s	link
+cell	D135	s	https://example.com/a
+cell	A136	s	cfplace_link_sub
+cell	B136	s	CfPlace
+cell	C136	s	link_sub
+cell	D136	s	Data!A1|
+cell	A137	s	cfplace_link_count
+cell	B137	s	CfPlace
+cell	C137	s	link_count
+cell	D137	s	20
+cell	A138	s	cfplace_link_none
+cell	B138	s	CfPlace
+cell	C138	s	link_none
+cell	D138	s	error 9
+cell	A139	s	cfplace_link_text
+cell	B139	s	CfPlace
+cell	C139	s	link_text
+cell	D139	s	linked
+cell	A140	s	cfplace_link_range
+cell	B140	s	CfPlace
+cell	C140	s	link_range
+cell	D140	s	$C$10
+cell	A141	s	cfplace_links_sheet
+cell	B141	s	CfPlace
+cell	C141	s	links_sheet
+cell	D141	n	2.0
+cell	A142	s	cfplace_link_name
+cell	B142	s	CfPlace
+cell	C142	s	link_name
+cell	D142	s	https://example.com/a
+cell	A143	s	cfplace_link_sub_name
+cell	B143	s	CfPlace
+cell	C143	s	link_sub_name
+cell	D143	s	Data!A1
+cell	A144	s	cfplace_link_parent
+cell	B144	s	CfPlace
+cell	C144	s	link_parent
+cell	D144	s	$C$10
+cell	A145	s	cfplace_link_vars
+cell	B145	s	CfPlace
+cell	C145	s	link_vars
+cell	D145	s	https://example.com/a10
+cell	A146	s	cfplace_comment_var
+cell	B146	s	CfPlace
+cell	C146	s	comment_var
+cell	D146	s	First note\nsecond lineFalse
+cell	A147	s	cfplace_typenames
+cell	B147	s	CfPlace
+cell	C147	s	typenames
+cell	D147	s	CommentHyperlinkFontInteriorNothing
+cell	A148	s	cfplace_rows_from_hidden
+cell	B148	s	CfPlace
+cell	C148	s	rows_from_hidden
+cell	D148	s	Boolean True
+cell	A149	s	cfplace_cols_from_hidden
+cell	B149	s	CfPlace
+cell	C149	s	cols_from_hidden
+cell	D149	s	Boolean True
+cell	A150	s	cfplace_count_shown
+cell	B150	s	CfPlace
+cell	C150	s	count_shown
+cell	D150	n	10.0
+cell	A151	s	cfplace_link_each
+cell	B151	s	CfPlace
+cell	C151	s	link_each
+cell	D151	s	https://example.com/a;;
+cell	A152	s	cfplace_sp_visible
+cell	B152	s	CfPlace
+cell	C152	s	sp_visible
+cell	D152	s	$A$12:$C$14
+cell	A153	s	cfplace_sp_visible_count
+cell	B153	s	CfPlace
+cell	C153	s	sp_visible_count
+cell	D153	n	9.0
+cell	A154	s	cfplace_sp_formulas
+cell	B154	s	CfPlace
+cell	C154	s	sp_formulas
+cell	D154	s	$A$1:$E$2
+cell	A155	s	cfplace_sp_constants
+cell	B155	s	CfPlace
+cell	C155	s	sp_constants
+cell	D155	s	$A$1:$E$2
+cell	A156	s	cfplace_sp_blanks
+cell	B156	s	CfPlace
+cell	C156	s	sp_blanks
+cell	D156	s	$A$1:$E$3
+cell	A157	s	cfplace_sp_last
+cell	B157	s	CfPlace
+cell	C157	s	sp_last
+cell	D157	s	$A$1
+cell	A158	s	cfplace_sp_text
+cell	B158	s	CfPlace
+cell	C158	s	sp_text
+cell	D158	s	$A$1:$E$2
+cell	A159	s	cfplace_sp_none
+cell	B159	s	CfPlace
+cell	C159	s	sp_none
+cell	D159	s	$A$4:$C$5
+cell	A160	s	cfplace_sp_one
+cell	B160	s	CfPlace
+cell	C160	s	sp_one
+cell	D160	n	1.0
+cell	A161	s	cfplace_sheet_visible
+cell	B161	s	CfPlace
+cell	C161	s	sheet_visible
+cell	D161	s	Long -1
+cell	A162	s	cfplace_locked
+cell	B162	s	CfPlace
+cell	C162	s	locked
+cell	D162	s	Boolean FalseBoolean TrueNull
+cell	A163	s	cflook_fill_a1
+cell	B163	s	CfLook
+cell	C163	s	fill_a1
+cell	D163	s	Double 16777215
+cell	A164	s	cflook_fill_a4
+cell	B164	s	CfLook
+cell	C164	s	fill_a4
+cell	D164	s	Double 255
+cell	A165	s	cflook_fill_b4
+cell	B165	s	CfLook
+cell	C165	s	fill_b4
+cell	D165	s	Double 65535
+cell	A166	s	cflook_fill_c4
+cell	B166	s	CfLook
+cell	C166	s	fill_c4
+cell	D166	s	Double 65535
+cell	A167	s	cflook_fill_d4
+cell	B167	s	CfLook
+cell	C167	s	fill_d4
+cell	D167	s	Double 14791492
+cell	A168	s	cflook_fill_e4
+cell	B168	s	CfLook
+cell	C168	s	fill_e4
+cell	D168	s	Double 12566463
+cell	A169	s	cflook_fill_a5
+cell	B169	s	CfLook
+cell	C169	s	fill_a5
+cell	D169	s	Double 16777215
+cell	A170	s	cflook_fill_a4_b4
+cell	B170	s	CfLook
+cell	C170	s	fill_a4_b4
+cell	D170	s	Double 0
+cell	A171	s	cflook_fill_f21
+cell	B171	s	CfLook
+cell	C171	s	fill_f21
+cell	D171	s	Double 5287936
+cell	A172	s	cflook_fill_f22
+cell	B172	s	CfLook
+cell	C172	s	fill_f22
+cell	D172	s	Double 16777215
+cell	A173	s	cflook_fill_a4_a4
+cell	B173	s	CfLook
+cell	C173	s	fill_a4_a4
+cell	D173	s	Double 255
+cell	A174	s	cflook_fidx_a1
+cell	B174	s	CfLook
+cell	C174	s	fidx_a1
+cell	D174	s	Long -4142
+cell	A175	s	cflook_fidx_a4
+cell	B175	s	CfLook
+cell	C175	s	fidx_a4
+cell	D175	s	Long 3
+cell	A176	s	cflook_fidx_b4
+cell	B176	s	CfLook
+cell	C176	s	fidx_b4
+cell	D176	s	Long 6
+cell	A177	s	cflook_fidx_c4
+cell	B177	s	CfLook
+cell	C177	s	fidx_c4
+cell	D177	s	Long 6
+cell	A178	s	cflook_fidx_d4
+cell	B178	s	CfLook
+cell	C178	s	fidx_d4
+cell	D178	s	Long 42
+cell	A179	s	cflook_fidx_e4
+cell	B179	s	CfLook
+cell	C179	s	fidx_e4
+cell	D179	s	Long 15
+cell	A180	s	cflook_fidx_a5
+cell	B180	s	CfLook
+cell	C180	s	fidx_a5
+cell	D180	s	Long -4105
+cell	A181	s	cflook_fidx_a4_b4
+cell	B181	s	CfLook
+cell	C181	s	fidx_a4_b4
+cell	D181	s	Null
+cell	A182	s	cflook_fidx_f21
+cell	B182	s	CfLook
+cell	C182	s	fidx_f21
+cell	D182	s	Long 14
+cell	A183	s	cflook_fidx_f22
+cell	B183	s	CfLook
+cell	C183	s	fidx_f22
+cell	D183	s	Long -4142
+cell	A184	s	cflook_fidx_a4_a4
+cell	B184	s	CfLook
+cell	C184	s	fidx_a4_a4
+cell	D184	s	Long 3
+cell	A185	s	cflook_fpat_a1
+cell	B185	s	CfLook
+cell	C185	s	fpat_a1
+cell	D185	s	Long -4142
+cell	A186	s	cflook_fpat_a4
+cell	B186	s	CfLook
+cell	C186	s	fpat_a4
+cell	D186	s	Long 1
+cell	A187	s	cflook_fpat_b4
+cell	B187	s	CfLook
+cell	C187	s	fpat_b4
+cell	D187	s	Long 1
+cell	A188	s	cflook_fpat_c4
+cell	B188	s	CfLook
+cell	C188	s	fpat_c4
+cell	D188	s	Long 1
+cell	A189	s	cflook_fpat_d4
+cell	B189	s	CfLook
+cell	C189	s	fpat_d4
+cell	D189	s	Long 1
+cell	A190	s	cflook_fpat_e4
+cell	B190	s	CfLook
+cell	C190	s	fpat_e4
+cell	D190	s	Long 1
+cell	A191	s	cflook_fpat_a5
+cell	B191	s	CfLook
+cell	C191	s	fpat_a5
+cell	D191	s	Long -4124
+cell	A192	s	cflook_fpat_a4_b4
+cell	B192	s	CfLook
+cell	C192	s	fpat_a4_b4
+cell	D192	s	Long 1
+cell	A193	s	cflook_fpat_f21
+cell	B193	s	CfLook
+cell	C193	s	fpat_f21
+cell	D193	s	Long 1
+cell	A194	s	cflook_fpat_f22
+cell	B194	s	CfLook
+cell	C194	s	fpat_f22
+cell	D194	s	Long -4142
+cell	A195	s	cflook_fpat_a4_a4
+cell	B195	s	CfLook
+cell	C195	s	fpat_a4_a4
+cell	D195	s	Long 1
+cell	A196	s	cflook_font_a1
+cell	B196	s	CfLook
+cell	C196	s	font_a1
+cell	D196	s	Double 0
+cell	A197	s	cflook_font_a5
+cell	B197	s	CfLook
+cell	C197	s	font_a5
+cell	D197	s	Double 16711680
+cell	A198	s	cflook_font_b5
+cell	B198	s	CfLook
+cell	C198	s	font_b5
+cell	D198	s	Double 255
+cell	A199	s	cflook_font_c5
+cell	B199	s	CfLook
+cell	C199	s	font_c5
+cell	D199	s	Double 6375440
+cell	A200	s	cflook_font_a5_b5
+cell	B200	s	CfLook
+cell	C200	s	font_a5_b5
+cell	D200	s	Null
+cell	A201	s	cflook_font_b10
+cell	B201	s	CfLook
+cell	C201	s	font_b10
+cell	D201	s	Double 8812614
+cell	A202	s	cflook_font_f21
+cell	B202	s	CfLook
+cell	C202	s	font_f21
+cell	D202	s	Double 0
+cell	A203	s	cflook_fontidx_a1
+cell	B203	s	CfLook
+cell	C203	s	fontidx_a1
+cell	D203	s	Long 1
+cell	A204	s	cflook_fontidx_a5
+cell	B204	s	CfLook
+cell	C204	s	fontidx_a5
+cell	D204	s	Long 5
+cell	A205	s	cflook_fontidx_b5
+cell	B205	s	CfLook
+cell	C205	s	fontidx_b5
+cell	D205	s	Long 3
+cell	A206	s	cflook_fontidx_c5
+cell	B206	s	CfLook
+cell	C206	s	fontidx_c5
+cell	D206	s	Long 49
+cell	A207	s	cflook_fontidx_a5_b5
+cell	B207	s	CfLook
+cell	C207	s	fontidx_a5_b5
+cell	D207	s	Null
+cell	A208	s	cflook_fontidx_b10
+cell	B208	s	CfLook
+cell	C208	s	fontidx_b10
+cell	D208	s	Long 47
+cell	A209	s	cflook_fontidx_f21
+cell	B209	s	CfLook
+cell	C209	s	fontidx_f21
+cell	D209	s	Long 1
+cell	A210	s	cflook_bold_d5
+cell	B210	s	CfLook
+cell	C210	s	bold_d5
+cell	D210	s	Boolean True
+cell	A211	s	cflook_bold_a1
+cell	B211	s	CfLook
+cell	C211	s	bold_a1
+cell	D211	s	Boolean False
+cell	A212	s	cflook_bold_a4_b4
+cell	B212	s	CfLook
+cell	C212	s	bold_a4_b4
+cell	D212	s	Boolean True
+cell	A213	s	cflook_bold_a4_c4
+cell	B213	s	CfLook
+cell	C213	s	bold_a4_c4
+cell	D213	s	Null
+cell	A214	s	cflook_italic_e5
+cell	B214	s	CfLook
+cell	C214	s	italic_e5
+cell	D214	s	Boolean True
+cell	A215	s	cflook_italic_a1
+cell	B215	s	CfLook
+cell	C215	s	italic_a1
+cell	D215	s	Boolean False
+cell	A216	s	cflook_italic_d5_e5
+cell	B216	s	CfLook
+cell	C216	s	italic_d5_e5
+cell	D216	s	Null
+cell	A217	s	cflook_under_f4
+cell	B217	s	CfLook
+cell	C217	s	under_f4
+cell	D217	s	Long 2
+cell	A218	s	cflook_under_a1
+cell	B218	s	CfLook
+cell	C218	s	under_a1
+cell	D218	s	Long -4142
+cell	A219	s	cflook_under_b10
+cell	B219	s	CfLook
+cell	C219	s	under_b10
+cell	D219	s	Long 2
+cell	A220	s	cflook_strike_f5
+cell	B220	s	CfLook
+cell	C220	s	strike_f5
+cell	D220	s	Boolean True
+cell	A221	s	cflook_strike_a1
+cell	B221	s	CfLook
+cell	C221	s	strike_a1
+cell	D221	s	Boolean False
+cell	A222	s	cflook_size_a1
+cell	B222	s	CfLook
+cell	C222	s	size_a1
+cell	D222	s	Double 11
+cell	A223	s	cflook_size_g4
+cell	B223	s	CfLook
+cell	C223	s	size_g4
+cell	D223	s	Double 14
+cell	A224	s	cflook_size_a4_g4
+cell	B224	s	CfLook
+cell	C224	s	size_a4_g4
+cell	D224	s	Null
+cell	A225	s	cflook_fname_a1
+cell	B225	s	CfLook
+cell	C225	s	fname_a1
+cell	D225	s	String Aptos Narrow
+cell	A226	s	cflook_fname_g5
+cell	B226	s	CfLook
+cell	C226	s	fname_g5
+cell	D226	s	String Courier New
+cell	A227	s	cflook_halign_h4
+cell	B227	s	CfLook
+cell	C227	s	halign_h4
+cell	D227	s	Long -4108
+cell	A228	s	cflook_halign_a1
+cell	B228	s	CfLook
+cell	C228	s	halign_a1
+cell	D228	s	Long 1
+cell	A229	s	cflook_wrap_h5
+cell	B229	s	CfLook
+cell	C229	s	wrap_h5
+cell	D229	s	Boolean True
+cell	A230	s	cflook_wrap_a1
+cell	B230	s	CfLook
+cell	C230	s	wrap_a1
+cell	D230	s	Boolean False
+cell	A231	s	cflook_tint_d4
+cell	B231	s	CfLook
+cell	C231	s	tint_d4
+cell	D231	s	Double 0.399975585192419
+cell	A232	s	cflook_tint_a4
+cell	B232	s	CfLook
+cell	C232	s	tint_a4
+cell	D232	s	Double 0
+cell	A233	s	cflook_theme_d4
+cell	B233	s	CfLook
+cell	C233	s	theme_d4
+cell	D233	s	Long 5
+cell	A234	s	cflook_theme_none
+cell	B234	s	CfLook
+cell	C234	s	theme_none
+cell	D234	s	Long 0
+cell	A235	s	cflook_theme_nofill
+cell	B235	s	CfLook
+cell	C235	s	theme_nofill
+cell	D235	s	Long -4142Long -4142Null
+cell	A236	s	cflook_theme_font_none
+cell	B236	s	CfLook
+cell	C236	s	theme_font_none
+cell	D236	s	error 5
+cell	A237	s	cflook_theme_font
+cell	B237	s	CfLook
+cell	C237	s	theme_font
+cell	D237	s	Long 2Long 5
+cell	A238	s	cflook_tint_font
+cell	B238	s	CfLook
+cell	C238	s	tint_font
+cell	D238	s	Double -0.249977111117893
+cell	A239	s	cflook_auto_font
+cell	B239	s	CfLook
+cell	C239	s	auto_font
+cell	D239	s	Double 0Long -4105
+cell	A240	s	cflook_pat_mixed
+cell	B240	s	CfLook
+cell	C240	s	pat_mixed
+cell	D240	s	Null
+cell	A241	s	cflook_valign
+cell	B241	s	CfLook
+cell	C241	s	valign
+cell	D241	s	Long -4107
+cell	A242	s	cflook_pat_index
+cell	B242	s	CfLook
+cell	C242	s	pat_index
+cell	D242	s	Double 16777215
+cell	A243	s	cflook_column_fill
+cell	B243	s	CfLook
+cell	C243	s	column_fill
+cell	D243	s	Double 0Null
+cell	A244	s	cflook_bad_member
+cell	B244	s	CfLook
+cell	C244	s	bad_member
+cell	D244	s	error 438
+cell	A245	s	cflook_count_red
+cell	B245	s	CfLook
+cell	C245	s	count_red
+cell	D245	n	1.0
+cell	A246	s	cflook_rgb
+cell	B246	s	CfLook
+cell	C246	s	rgb
+cell	D246	b	TRUE
+cell	A247	s	cflook_set
+cell	B247	s	CfLook
+cell	C247	s	set
+cell	D247	n	255.0
+cell	A248	s	cflook_with
+cell	B248	s	CfLook
+cell	C248	s	with
+cell	D248	s	TrueFalse11
+sheet	Data	22	18
+cell	A1	n	5.0
+cell	B1	s	text
+cell	C1	n	10.0
+cell	D1	s	text!
+cell	E1	e	#DIV/0!
+cell	G1	d	45356.75
+cell	H1	n	0.5
+cell	I1	n	1000000000000000.0
+cell	J1	n	1234567890123.0
+cell	K1	n	0.1
+cell	N1	n	2.5
+cell	P1	n	-0.3333333333333333
+cell	Q1	n	0.3333333333333333
+cell	R1	n	0.3333333333333333
+cell	A2	n	1234.567
+cell	B2	n	0.256
+cell	C2	d	45356.0
+cell	D2	b	TRUE
+cell	E2	s	007
+cell	P2	n	123456.789
+cell	Q2	n	12345678901.0
+cell	R2	n	123.456
+cell	A3	n	-12.5
+cell	B3	n	0.0
+cell	D3	n	3.0
+cell	P3	n	-123456.789
+cell	Q3	n	123456789012.0
+cell	R3	n	1234567.0
+cell	A4	n	1.0
+cell	B4	n	2.0
+cell	C4	n	3.0
+cell	D4	n	4.0
+cell	E4	n	5.0
+cell	P4	n	12345678.0
+cell	Q4	n	-0.3333333333333333
+cell	A5	n	6.0
+cell	B5	n	7.0
+cell	C5	n	8.0
+cell	D5	n	9.0
+cell	E5	n	10.0
+cell	P5	n	123456789.0
+cell	Q5	n	12345678.12345
+cell	A6	n	7.0
+cell	B6	n	16.0
+cell	C6	n	42.0
+cell	D6	s	yes
+cell	E6	n	5.0
+cell	P6	n	-12345678.0
+cell	Q6	n	1e-9
+cell	P7	n	1.234e-5
+cell	A8	s	merged
+cell	D8	n	1.0
+cell	P8	n	99999999.6
+cell	P9	n	0.0001234567
+cell	A10	s	noted
+cell	B10	s	linked
+cell	C10	s	inside
+cell	D10	s	plain
+cell	A12	n	1.0
+cell	B12	n	2.0
+cell	C12	n	3.0
+cell	D12	n	4.0
+cell	A13	n	5.0
+cell	B13	n	6.0
+cell	C13	n	7.0
+cell	D13	n	8.0
+cell	A14	n	9.0
+cell	B14	n	10.0
+cell	C14	n	11.0
+cell	D14	n	12.0
+cell	A15	n	2.0
+cell	B15	n	4.0
+cell	C15	n	6.0
+cell	A19	n	0.3333333333333333
+cell	B19	n	123456789.123
+cell	C19	n	1.152921504606847e18
+cell	D19	n	1.234e-5
+cell	E19	n	-5.5
+cell	G19	n	-1234567.891234
+cell	L20	n	0.3333333333333333
+cell	L21	s	hid
+cell	L22	d	45356.0
+sheet	Other	2	2
+cell	B2	n	41.0
+about	sheet\tcell-facts\t-1
+about	formula\t2\t4\tCfFormula(C2)
+about	formula\t3\t4\tCfFormula(C3)
+about	formula\t4\t4\tCfFormula(C4)
+about	formula\t5\t4\tCfFormula(C5)
+about	formula\t6\t4\tCfFormula(C6)
+about	formula\t7\t4\tCfFormula(C7)
+about	formula\t8\t4\tCfFormula(C8)
+about	formula\t9\t4\tCfFormula(C9)
+about	formula\t10\t4\tCfFormula(C10)
+about	formula\t11\t4\tCfFormula(C11)
+about	formula\t12\t4\tCfFormula(C12)
+about	formula\t13\t4\tCfFormula(C13)
+about	formula\t14\t4\tCfFormula(C14)
+about	formula\t15\t4\tCfFormula(C15)
+about	formula\t16\t4\tCfFormula(C16)
+about	formula\t17\t4\tCfFormula(C17)
+about	formula\t18\t4\tCfFormula(C18)
+about	formula\t19\t4\tCfFormula(C19)
+about	formula\t20\t4\tCfFormula(C20)
+about	formula\t21\t4\tCfFormula(C21)
+about	formula\t22\t4\tCfFormula(C22)
+about	formula\t23\t4\tCfFormula(C23)
+about	formula\t24\t4\tCfFormula(C24)
+about	formula\t25\t4\tCfFormula(C25)
+about	formula\t26\t4\tCfFormula(C26)
+about	formula\t27\t4\tCfFormula(C27)
+about	formula\t28\t4\tCfFormula(C28)
+about	formula\t29\t4\tCfFormula(C29)
+about	formula\t30\t4\tCfFormula(C30)
+about	formula\t31\t4\tCfFormula(C31)
+about	formula\t32\t4\tCfFormula(C32)
+about	formula\t33\t4\tCfFormula(C33)
+about	formula\t34\t4\tCfFormula(C34)
+about	formula\t35\t4\tCfFormula(C35)
+about	formula\t36\t4\tCfFormula(C36)
+about	formula\t37\t4\tCfFormula(C37)
+about	formula\t38\t4\tCfFormula(C38)
+about	formula\t39\t4\tCfFormula(C39)
+about	formula\t40\t4\tCfFormula(C40)
+about	formula\t41\t4\tCfFormula(C41)
+about	formula\t42\t4\tCfFormula(C42)
+about	formula\t43\t4\tCfFormula(C43)
+about	formula\t44\t4\tCfFormula(C44)
+about	formula\t45\t4\tCfFormula(C45)
+about	formula\t46\t4\tCfFormula(C46)
+about	formula\t47\t4\tCfFormula(C47)
+about	formula\t48\t4\tCfFormula(C48)
+about	formula\t49\t4\tCfFormula(C49)
+about	formula\t50\t4\tCfFormula(C50)
+about	formula\t51\t4\tCfFormula(C51)
+about	formula\t52\t4\tCfFormula(C52)
+about	formula\t53\t4\tCfFormula(C53)
+about	formula\t54\t4\tCfFormula(C54)
+about	formula\t55\t4\tCfFormula(C55)
+about	formula\t56\t4\tCfFormula(C56)
+about	formula\t57\t4\tCfFormula(C57)
+about	formula\t58\t4\tCfText(C58)
+about	formula\t59\t4\tCfText(C59)
+about	formula\t60\t4\tCfText(C60)
+about	formula\t61\t4\tCfText(C61)
+about	formula\t62\t4\tCfText(C62)
+about	formula\t63\t4\tCfText(C63)
+about	formula\t64\t4\tCfText(C64)
+about	formula\t65\t4\tCfText(C65)
+about	formula\t66\t4\tCfText(C66)
+about	formula\t67\t4\tCfText(C67)
+about	formula\t68\t4\tCfText(C68)
+about	formula\t69\t4\tCfText(C69)
+about	formula\t70\t4\tCfText(C70)
+about	formula\t71\t4\tCfText(C71)
+about	formula\t72\t4\tCfText(C72)
+about	formula\t73\t4\tCfText(C73)
+about	formula\t74\t4\tCfText(C74)
+about	formula\t75\t4\tCfText(C75)
+about	formula\t76\t4\tCfText(C76)
+about	formula\t77\t4\tCfText(C77)
+about	formula\t78\t4\tCfText(C78)
+about	formula\t79\t4\tCfText(C79)
+about	formula\t80\t4\tCfText(C80)
+about	formula\t81\t4\tCfText(C81)
+about	formula\t82\t4\tCfText(C82)
+about	formula\t83\t4\tCfText(C83)
+about	formula\t84\t4\tCfText(C84)
+about	formula\t85\t4\tCfText(C85)
+about	formula\t86\t4\tCfText(C86)
+about	formula\t87\t4\tCfText(C87)
+about	formula\t88\t4\tCfText(C88)
+about	formula\t89\t4\tCfText(C89)
+about	formula\t90\t4\tCfText(C90)
+about	formula\t91\t4\tCfText(C91)
+about	formula\t92\t4\tCfText(C92)
+about	formula\t93\t4\tCfText(C93)
+about	formula\t94\t4\tCfText(C94)
+about	formula\t95\t4\tCfText(C95)
+about	formula\t96\t4\tCfText(C96)
+about	formula\t97\t4\tCfText(C97)
+about	formula\t98\t4\tCfText(C98)
+about	formula\t99\t4\tCfText(C99)
+about	formula\t100\t4\tCfText(C100)
+about	formula\t101\t4\tCfText(C101)
+about	formula\t102\t4\tCfText(C102)
+about	formula\t103\t4\tCfText(C103)
+about	formula\t104\t4\tCfText(C104)
+about	formula\t105\t4\tCfText(C105)
+about	formula\t106\t4\tCfText(C106)
+about	formula\t107\t4\tCfText(C107)
+about	formula\t108\t4\tCfPlace(C108)
+about	formula\t109\t4\tCfPlace(C109)
+about	formula\t110\t4\tCfPlace(C110)
+about	formula\t111\t4\tCfPlace(C111)
+about	formula\t112\t4\tCfPlace(C112)
+about	formula\t113\t4\tCfPlace(C113)
+about	formula\t114\t4\tCfPlace(C114)
+about	formula\t115\t4\tCfPlace(C115)
+about	formula\t116\t4\tCfPlace(C116)
+about	formula\t117\t4\tCfPlace(C117)
+about	formula\t118\t4\tCfPlace(C118)
+about	formula\t119\t4\tCfPlace(C119)
+about	formula\t120\t4\tCfPlace(C120)
+about	formula\t121\t4\tCfPlace(C121)
+about	formula\t122\t4\tCfPlace(C122)
+about	formula\t123\t4\tCfPlace(C123)
+about	formula\t124\t4\tCfPlace(C124)
+about	formula\t125\t4\tCfPlace(C125)
+about	formula\t126\t4\tCfPlace(C126)
+about	formula\t127\t4\tCfPlace(C127)
+about	formula\t128\t4\tCfPlace(C128)
+about	formula\t129\t4\tCfPlace(C129)
+about	formula\t130\t4\tCfPlace(C130)
+about	formula\t131\t4\tCfPlace(C131)
+about	formula\t132\t4\tCfPlace(C132)
+about	formula\t133\t4\tCfPlace(C133)
+about	formula\t134\t4\tCfPlace(C134)
+about	formula\t135\t4\tCfPlace(C135)
+about	formula\t136\t4\tCfPlace(C136)
+about	formula\t137\t4\tCfPlace(C137)
+about	formula\t138\t4\tCfPlace(C138)
+about	formula\t139\t4\tCfPlace(C139)
+about	formula\t140\t4\tCfPlace(C140)
+about	formula\t141\t4\tCfPlace(C141)
+about	formula\t142\t4\tCfPlace(C142)
+about	formula\t143\t4\tCfPlace(C143)
+about	formula\t144\t4\tCfPlace(C144)
+about	formula\t145\t4\tCfPlace(C145)
+about	formula\t146\t4\tCfPlace(C146)
+about	formula\t147\t4\tCfPlace(C147)
+about	formula\t148\t4\tCfPlace(C148)
+about	formula\t149\t4\tCfPlace(C149)
+about	formula\t150\t4\tCfPlace(C150)
+about	formula\t151\t4\tCfPlace(C151)
+about	formula\t152\t4\tCfPlace(C152)
+about	formula\t153\t4\tCfPlace(C153)
+about	formula\t154\t4\tCfPlace(C154)
+about	formula\t155\t4\tCfPlace(C155)
+about	formula\t156\t4\tCfPlace(C156)
+about	formula\t157\t4\tCfPlace(C157)
+about	formula\t158\t4\tCfPlace(C158)
+about	formula\t159\t4\tCfPlace(C159)
+about	formula\t160\t4\tCfPlace(C160)
+about	formula\t161\t4\tCfPlace(C161)
+about	formula\t162\t4\tCfPlace(C162)
+about	formula\t163\t4\tCfLook(C163)
+about	formula\t164\t4\tCfLook(C164)
+about	formula\t165\t4\tCfLook(C165)
+about	formula\t166\t4\tCfLook(C166)
+about	formula\t167\t4\tCfLook(C167)
+about	formula\t168\t4\tCfLook(C168)
+about	formula\t169\t4\tCfLook(C169)
+about	formula\t170\t4\tCfLook(C170)
+about	formula\t171\t4\tCfLook(C171)
+about	formula\t172\t4\tCfLook(C172)
+about	formula\t173\t4\tCfLook(C173)
+about	formula\t174\t4\tCfLook(C174)
+about	formula\t175\t4\tCfLook(C175)
+about	formula\t176\t4\tCfLook(C176)
+about	formula\t177\t4\tCfLook(C177)
+about	formula\t178\t4\tCfLook(C178)
+about	formula\t179\t4\tCfLook(C179)
+about	formula\t180\t4\tCfLook(C180)
+about	formula\t181\t4\tCfLook(C181)
+about	formula\t182\t4\tCfLook(C182)
+about	formula\t183\t4\tCfLook(C183)
+about	formula\t184\t4\tCfLook(C184)
+about	formula\t185\t4\tCfLook(C185)
+about	formula\t186\t4\tCfLook(C186)
+about	formula\t187\t4\tCfLook(C187)
+about	formula\t188\t4\tCfLook(C188)
+about	formula\t189\t4\tCfLook(C189)
+about	formula\t190\t4\tCfLook(C190)
+about	formula\t191\t4\tCfLook(C191)
+about	formula\t192\t4\tCfLook(C192)
+about	formula\t193\t4\tCfLook(C193)
+about	formula\t194\t4\tCfLook(C194)
+about	formula\t195\t4\tCfLook(C195)
+about	formula\t196\t4\tCfLook(C196)
+about	formula\t197\t4\tCfLook(C197)
+about	formula\t198\t4\tCfLook(C198)
+about	formula\t199\t4\tCfLook(C199)
+about	formula\t200\t4\tCfLook(C200)
+about	formula\t201\t4\tCfLook(C201)
+about	formula\t202\t4\tCfLook(C202)
+about	formula\t203\t4\tCfLook(C203)
+about	formula\t204\t4\tCfLook(C204)
+about	formula\t205\t4\tCfLook(C205)
+about	formula\t206\t4\tCfLook(C206)
+about	formula\t207\t4\tCfLook(C207)
+about	formula\t208\t4\tCfLook(C208)
+about	formula\t209\t4\tCfLook(C209)
+about	formula\t210\t4\tCfLook(C210)
+about	formula\t211\t4\tCfLook(C211)
+about	formula\t212\t4\tCfLook(C212)
+about	formula\t213\t4\tCfLook(C213)
+about	formula\t214\t4\tCfLook(C214)
+about	formula\t215\t4\tCfLook(C215)
+about	formula\t216\t4\tCfLook(C216)
+about	formula\t217\t4\tCfLook(C217)
+about	formula\t218\t4\tCfLook(C218)
+about	formula\t219\t4\tCfLook(C219)
+about	formula\t220\t4\tCfLook(C220)
+about	formula\t221\t4\tCfLook(C221)
+about	formula\t222\t4\tCfLook(C222)
+about	formula\t223\t4\tCfLook(C223)
+about	formula\t224\t4\tCfLook(C224)
+about	formula\t225\t4\tCfLook(C225)
+about	formula\t226\t4\tCfLook(C226)
+about	formula\t227\t4\tCfLook(C227)
+about	formula\t228\t4\tCfLook(C228)
+about	formula\t229\t4\tCfLook(C229)
+about	formula\t230\t4\tCfLook(C230)
+about	formula\t231\t4\tCfLook(C231)
+about	formula\t232\t4\tCfLook(C232)
+about	formula\t233\t4\tCfLook(C233)
+about	formula\t234\t4\tCfLook(C234)
+about	formula\t235\t4\tCfLook(C235)
+about	formula\t236\t4\tCfLook(C236)
+about	formula\t237\t4\tCfLook(C237)
+about	formula\t238\t4\tCfLook(C238)
+about	formula\t239\t4\tCfLook(C239)
+about	formula\t240\t4\tCfLook(C240)
+about	formula\t241\t4\tCfLook(C241)
+about	formula\t242\t4\tCfLook(C242)
+about	formula\t243\t4\tCfLook(C243)
+about	formula\t244\t4\tCfLook(C244)
+about	formula\t245\t4\tCfLook(C245)
+about	formula\t246\t4\tCfLook(C246)
+about	formula\t247\t4\tCfLook(C247)
+about	formula\t248\t4\tCfLook(C248)
+about	style\t0\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t1\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\ttrue\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t2\t@\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	cells\t1\t1\t1\t3\t1
+about	cells\t2\t3\t248\t3\t2
+about	width\t0\t0\t8.71
+about	width\t1\t1\t23.3828125
+about	width\t2\t2\t9.15234375
+about	sheet\tData\t-1
+about	formula\t1\t3\tA1*2
+about	formula\t1\t4\tB1&"!"
+about	formula\t1\t5\t1/0
+about	formula\t1\t16\t-1/3
+about	formula\t1\t17\t1/3
+about	formula\t1\t18\t1/3
+about	formula\t2\t3\tDATE(2024,3,5)
+about	formula\t2\t16\t123456.789*1
+about	formula\t2\t17\t12345678901*1
+about	formula\t2\t18\t123.456*1
+about	formula\t3\t16\t-123456.789
+about	formula\t3\t17\t123456789012*1
+about	formula\t3\t18\t1234567*1
+about	formula\t4\t16\t12345678*1
+about	formula\t4\t17\t-1/3
+about	formula\t5\t16\t123456789*1
+about	formula\t5\t17\t12345678.12345*1
+about	formula\t6\t1\tSUM(A4:A5)
+about	formula\t6\t2\tSUM($A$4:B5)
+about	formula\t6\t3\tOther!B2+1
+about	formula\t6\t4\tIF(A4>0,"yes","no")
+about	formula\t6\t5\tA1
+about	formula\t6\t16\t-12345678*1
+about	formula\t6\t17\t0.000000001
+about	formula\t7\t16\t0.00001234*1
+about	formula\t8\t16\t99999999.6*1
+about	formula\t9\t16\t0.0001234567*1
+about	formula\t15\t1\tA12:C12*2
+about	formula\t19\t1\t1/3
+about	formula\t19\t3\t2^60
+about	formula\t20\t12\t1/3
+about	formula\t22\t12\tDATE(2024,3,5)
+about	array\t15\t1\t15\t3\tentered
+about	style\t0\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t1\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\ttrue\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t2\t@\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t3\tm/d/yyyy\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t4\t0.00E+00\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t5\t#,##0.00\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t6\t0.0%\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t7\tdd/mm/yyyy\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t8\t#,##0.00;[Red](#,##0.00);"nil"\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t9\t0 "kg"\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t10\t0.000\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t11\tdd mmm yyyy hh:mm\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t12\t# ?/?\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t13\tGeneral\t-\t-\t0\t-4142\t-\t-\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t14\t0.00\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t15\t0%\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t16\t@\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t17\t@\t-\t-\t0\t-4142\t467886\t10\t0\tfalse\tfalse\t2\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t18\t0.0\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t19\tGeneral\tFFFF00\t-\t0\t1\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t20\tGeneral\t44B3E1\t4\t0.3999755851924192\t1\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t21\tGeneral\tBFBFBF\t0\t-0.249977111117893\t1\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t22\tGeneral\t-\t-\t0\t-4124\t0000FF\t-\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t23\tGeneral\t-\t-\t0\t-4142\tFF0000\t-\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t24\tGeneral\t-\t-\t0\t-4142\t104861\t4\t-0.249977111117893\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t25\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\ttrue\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t26\tGeneral\tFF0000\t-\t0\t1\t000000\t1\t0\ttrue\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t27\tGeneral\tFFFF00\t-\t0\t1\t000000\t1\t0\ttrue\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t28\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t2\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t29\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\ttrue\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t30\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t14\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t31\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tCourier New\t1\t-4107\tfalse\ttrue
+about	style\t32\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t-4108\t-4107\tfalse\ttrue
+about	style\t33\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\ttrue\ttrue
+about	style\t34\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\tfalse
+about	style\t35\tGeneral\t00B050\t-\t0\t1\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	cells\t1\t2\t1\t2\t2
+about	cells\t1\t7\t1\t7\t11
+about	cells\t1\t8\t1\t8\t12
+about	cells\t1\t9\t1\t10\t4
+about	cells\t2\t1\t2\t1\t5
+about	cells\t2\t2\t2\t2\t6
+about	cells\t2\t3\t2\t3\t7
+about	cells\t2\t5\t2\t5\t2
+about	cells\t3\t1\t3\t2\t8
+about	cells\t3\t3\t3\t3\t10
+about	cells\t3\t4\t3\t4\t9
+about	cells\t4\t1\t4\t1\t26
+about	cells\t4\t2\t4\t2\t27
+about	cells\t4\t3\t4\t3\t19
+about	cells\t4\t4\t4\t4\t20
+about	cells\t4\t5\t4\t5\t21
+about	cells\t4\t6\t4\t6\t28
+about	cells\t4\t7\t4\t7\t30
+about	cells\t4\t8\t4\t8\t32
+about	cells\t4\t9\t4\t9\t34
+about	cells\t5\t1\t5\t1\t22
+about	cells\t5\t2\t5\t2\t23
+about	cells\t5\t3\t5\t3\t24
+about	cells\t5\t4\t5\t4\t1
+about	cells\t5\t5\t5\t5\t25
+about	cells\t5\t6\t5\t6\t29
+about	cells\t5\t7\t5\t7\t31
+about	cells\t5\t8\t5\t8\t33
+about	cells\t5\t9\t5\t9\t13
+about	cells\t8\t1\t8\t3\t16
+about	cells\t10\t1\t10\t1\t2
+about	cells\t10\t2\t10\t3\t17
+about	cells\t10\t4\t10\t4\t2
+about	cells\t20\t6\t20\t6\t18
+about	cells\t21\t6\t21\t6\t35
+about	cells\t22\t12\t22\t12\t3
+about	rows\t25\t25\t15
+about	columns\t14\t14\t14
+about	width\t0\t0\t8.71
+about	width\t3\t3\t10.07421875
+about	width\t7\t7\t15.69140625
+about	width\t12\t12\t0
+about	width\t14\t14\t9.23046875
+about	width\t17\t17\t30.69140625
+about	width\t18\t18\t5.69140625
+about	hiddenrows\t13\t13
+about	hiddencolumns\t12\t12
+about	merged\t8\t1\t8\t3
+about	note\t10\t1\tAuthor\tFirst note\\nsecond line
+about	link\t10\t2\t10\t2\thttps://example.com/a\t\t
+about	link\t10\t3\t10\t3\t\tData!A1\t
+about	sheet\tOther\t-1
+about	style\t0\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	width\t0\t0\t8.71
+case	cfformula_f_a1	D2	CfFormula(C2)	s	String 5
+case	cfformula_f_b1	D3	CfFormula(C3)	s	String text
+case	cfformula_f_c1	D4	CfFormula(C4)	s	String =A1*2
+case	cfformula_f_d1	D5	CfFormula(C5)	s	String =B1&"!"
+case	cfformula_f_e1	D6	CfFormula(C6)	s	String =1/0
+case	cfformula_f_e2	D7	CfFormula(C7)	s	String 007
+case	cfformula_f_d2	D8	CfFormula(C8)	s	String TRUE
+case	cfformula_f_c3	D9	CfFormula(C9)	s	String 
+case	cfformula_f_c2	D10	CfFormula(C10)	s	String =DATE(2024,3,5)
+case	cfformula_f_a2	D11	CfFormula(C11)	s	String 1234.567
+case	cfformula_f_a6	D12	CfFormula(C12)	s	String =SUM(A4:A5)
+case	cfformula_f_b6	D13	CfFormula(C13)	s	String =SUM($A$4:B5)
+case	cfformula_f_c6	D14	CfFormula(C14)	s	String =Other!B2+1
+case	cfformula_f_a1_c1	D15	CfFormula(C15)	s	1-1,1-3:St 5;St text;St =A1*2;/
+case	cfformula_f_a8	D16	CfFormula(C16)	s	String merged
+case	cfformula_f_b8	D17	CfFormula(C17)	s	String 
+case	cfformula_f_a15	D18	CfFormula(C18)	s	String =A12:C12*2
+case	cfformula_f_b15	D19	CfFormula(C19)	s	String =A12:C12*2
+case	cfformula_f_a6_b6	D20	CfFormula(C20)	s	1-1,1-2:St =SUM(A4:A5);St =SUM($A$4:B5);/
+case	cfformula_f_g1	D21	CfFormula(C21)	s	String 45356.75
+case	cfformula_f_i1	D22	CfFormula(C22)	s	String 1000000000000000
+case	cfformula_f_j1	D23	CfFormula(C23)	s	String 1234567890123
+case	cfformula_f_k1	D24	CfFormula(C24)	s	String 0.1
+case	cfformula_r1_a1	D25	CfFormula(C25)	s	String 5
+case	cfformula_r1_c1	D26	CfFormula(C26)	s	String =RC[-2]*2
+case	cfformula_r1_a6	D27	CfFormula(C27)	s	String =SUM(R[-2]C:R[-1]C)
+case	cfformula_r1_b6	D28	CfFormula(C28)	s	String =SUM(R4C1:R[-1]C)
+case	cfformula_r1_c6	D29	CfFormula(C29)	s	String =Other!R[-4]C[-1]+1
+case	cfformula_r1_d6	D30	CfFormula(C30)	s	String =IF(R[-2]C[-3]>0,"yes","no")
+case	cfformula_r1_a15	D31	CfFormula(C31)	s	String =R[-3]C:R[-3]C[2]*2
+case	cfformula_r1_a6_b6	D32	CfFormula(C32)	s	1-1,1-2:St =SUM(R[-2]C:R[-1]C);St =SUM(R4C1:R[-1]C);/
+case	cfformula_has_a1	D33	CfFormula(C33)	s	Boolean False
+case	cfformula_has_c1	D34	CfFormula(C34)	s	Boolean True
+case	cfformula_has_a1_b1	D35	CfFormula(C35)	s	Boolean False
+case	cfformula_has_a1_c1	D36	CfFormula(C36)	s	Null
+case	cfformula_has_a6_d6	D37	CfFormula(C37)	s	Boolean True
+case	cfformula_has_c3	D38	CfFormula(C38)	s	Boolean False
+case	cfformula_has_a15	D39	CfFormula(C39)	s	Boolean True
+case	cfformula_arr_a1	D40	CfFormula(C40)	s	Boolean False
+case	cfformula_arr_a15	D41	CfFormula(C41)	s	Boolean True
+case	cfformula_arr_a15_c15	D42	CfFormula(C42)	s	Boolean True
+case	cfformula_arr_a15_d15	D43	CfFormula(C43)	s	Null
+case	cfformula_isformula	D44	CfFormula(C44)	s	Boolean TrueBoolean False
+case	cfformula_isformula_app	D45	CfFormula(C45)	s	Boolean False
+case	cfformula_len	D46	CfFormula(C46)	n	5.0
+case	cfformula_left	D47	CfFormula(C47)	b	TRUE
+case	cfformula_loop	D48	CfFormula(C48)	n	4.0
+case	cfformula_array_address	D49	CfFormula(C49)	s	$B$15
+case	cfformula_array_none	D50	CfFormula(C50)	s	$B$1
+case	cfformula_isformula_rows	D51	CfFormula(C51)	s	Boolean TrueBoolean True
+case	cfformula_isformula_value	D52	CfFormula(C52)	s	error value 2015
+case	cfformula_assign	D53	CfFormula(C53)	s	=A1*2String
+case	cfformula_names	D54	CfFormula(C54)	n	13.0
+case	cfformula_caller	D55	CfFormula(C55)	s	=CfFormula(C55)
+case	cfformula_caller_has	D56	CfFormula(C56)	b	TRUE
+case	cfformula_precedents	D57	CfFormula(C57)	s	$C$1
+case	cftext_nf_a1	D58	CfText(C58)	s	String General
+case	cftext_nf_a2	D59	CfText(C59)	s	String #,##0.00
+case	cftext_nf_b2	D60	CfText(C60)	s	String 0.0%
+case	cftext_nf_c2	D61	CfText(C61)	s	String dd/mm/yyyy
+case	cftext_nf_a3	D62	CfText(C62)	s	String #,##0.00;[Red](#,##0.00);"nil"
+case	cftext_nf_e2	D63	CfText(C63)	s	String @
+case	cftext_nf_a2_b2	D64	CfText(C64)	s	Null
+case	cftext_nf_a4_a5	D65	CfText(C65)	s	String General
+case	cftext_nf_g1	D66	CfText(C66)	s	String dd mmm yyyy hh:mm
+case	cftext_nf_f20	D67	CfText(C67)	s	String 0.0
+case	cftext_nf_d3	D68	CfText(C68)	s	String 0 "kg"
+case	cftext_t_a1	D69	CfText(C69)	s	String 5
+case	cftext_t_b1	D70	CfText(C70)	s	String text
+case	cftext_t_c1	D71	CfText(C71)	s	String 10
+case	cftext_t_e1	D72	CfText(C72)	s	String #DIV/0!
+case	cftext_t_a2	D73	CfText(C73)	s	String 1,234.57
+case	cftext_t_b2	D74	CfText(C74)	s	String 25.6%
+case	cftext_t_c2	D75	CfText(C75)	s	String 05/03/2024
+case	cftext_t_d2	D76	CfText(C76)	s	String TRUE
+case	cftext_t_e2	D77	CfText(C77)	s	String 007
+case	cftext_t_a3	D78	CfText(C78)	s	String (12.50)
+case	cftext_t_b3	D79	CfText(C79)	s	String nil
+case	cftext_t_c3	D80	CfText(C80)	s	String 
+case	cftext_t_d3	D81	CfText(C81)	s	String 3 kg
+case	cftext_t_g1	D82	CfText(C82)	s	String 05 Mar 2024 18:00
+case	cftext_t_h1	D83	CfText(C83)	s	String  1/2
+case	cftext_t_i1	D84	CfText(C84)	s	String 1.00E+15
+case	cftext_t_j1	D85	CfText(C85)	s	String 1.23E+12
+case	cftext_t_k1	D86	CfText(C86)	s	String 0.1
+case	cftext_t_a1_b1	D87	CfText(C87)	s	Null
+case	cftext_t_a4_a5	D88	CfText(C88)	s	Null
+case	cftext_t_d20_e21	D89	CfText(C89)	s	String 
+case	cftext_t_a8	D90	CfText(C90)	s	String merged
+case	cftext_t_b8	D91	CfText(C91)	s	String 
+case	cftext_t_a15	D92	CfText(C92)	s	String 2
+case	cftext_t_len	D93	CfText(C93)	n	8.0
+case	cftext_t_join	D94	CfText(C94)	s	1,234.57|25.6%
+case	cftext_t_loop	D95	CfText(C95)	s	1,234.57;25.6%;05/03/2024;TRUE;
+case	cftext_t_general	D96	CfText(C96)	s	String 0.333333String 1.23E+08String 1.153E+18String 1.23E-05
+case	cftext_f_general	D97	CfText(C97)	s	=1/3|123456789.123|=2^60
+case	cftext_t_neg	D98	CfText(C98)	s	-5.5|-1234567.891
+case	cftext_nf_whole	D99	CfText(C99)	s	Null
+case	cftext_nf_styled_column	D100	CfText(C100)	s	String 0.00Null
+case	cftext_nf_styled_row	D101	CfText(C101)	s	String 0%String 0%
+case	cftext_t_styled	D102	CfText(C102)	s	2.50
+case	cftext_t_hidden	D103	CfText(C103)	s	String String hidString String 5
+case	cftext_t_narrow	D104	CfText(C104)	s	-0.33333|123456.8|-123457|12345678|1.23E+08|-1.2E+07|1.23E-05|1E+08|0.000123|
+case	cftext_t_wide	D105	CfText(C105)	s	0.333333333|12345678901|1.23457E+11|-0.333333333|12345678.12|0.000000001|
+case	cftext_t_tight	D106	CfText(C106)	s	0.333|123.5|1E+06|
+case	cftext_t_cells	D107	CfText(C107)	s	05/03/2024
+case	cfplace_row_hidden	D108	CfPlace(C108)	s	Boolean True
+case	cfplace_row_shown	D109	CfPlace(C109)	s	Boolean False
+case	cfplace_rows_mixed	D110	CfPlace(C110)	s	Boolean False
+case	cfplace_rows_item	D111	CfPlace(C111)	s	Boolean True
+case	cfplace_cell_hidden	D112	CfPlace(C112)	s	error 1004
+case	cfplace_col_hidden	D113	CfPlace(C113)	s	Boolean True
+case	cfplace_col_shown	D114	CfPlace(C114)	s	Boolean False
+case	cfplace_cols_mixed	D115	CfPlace(C115)	s	Boolean False
+case	cfplace_col_letter	D116	CfPlace(C116)	s	Boolean True
+case	cfplace_merged	D117	CfPlace(C117)	s	Boolean TrueBoolean TrueBoolean False
+case	cfplace_merged_mixed	D118	CfPlace(C118)	s	Null
+case	cfplace_merge_area	D119	CfPlace(C119)	s	$A$8:$C$8$D$8
+case	cfplace_merge_value	D120	CfPlace(C120)	s	merged
+case	cfplace_merge_count	D121	CfPlace(C121)	n	3.0
+case	cfplace_merge_multi	D122	CfPlace(C122)	s	error 1004
+case	cfplace_comment	D123	CfPlace(C123)	s	String First note\nsecond line
+case	cfplace_comment_none	D124	CfPlace(C124)	b	TRUE
+case	cfplace_comment_missing	D125	CfPlace(C125)	s	error 91
+case	cfplace_comment_len	D126	CfPlace(C126)	s	22|11
+case	cfplace_comments_missing	D127	CfPlace(C127)	s	error 1004
+case	cfplace_links_missing	D128	CfPlace(C128)	s	error 9
+case	cfplace_links_item	D129	CfPlace(C129)	s	Data!A1
+case	cfplace_comment_author	D130	CfPlace(C130)	b	TRUE
+case	cfplace_comment_multi	D131	CfPlace(C131)	s	error 91
+case	cfplace_note_text	D132	CfPlace(C132)	s	First note\nsecond line
+case	cfplace_comments_count	D133	CfPlace(C133)	n	1.0
+case	cfplace_comments_item	D134	CfPlace(C134)	s	$A$10
+case	cfplace_link	D135	CfPlace(C135)	s	https://example.com/a
+case	cfplace_link_sub	D136	CfPlace(C136)	s	Data!A1|
+case	cfplace_link_count	D137	CfPlace(C137)	s	20
+case	cfplace_link_none	D138	CfPlace(C138)	s	error 9
+case	cfplace_link_text	D139	CfPlace(C139)	s	linked
+case	cfplace_link_range	D140	CfPlace(C140)	s	$C$10
+case	cfplace_links_sheet	D141	CfPlace(C141)	n	2.0
+case	cfplace_link_name	D142	CfPlace(C142)	s	https://example.com/a
+case	cfplace_link_sub_name	D143	CfPlace(C143)	s	Data!A1
+case	cfplace_link_parent	D144	CfPlace(C144)	s	$C$10
+case	cfplace_link_vars	D145	CfPlace(C145)	s	https://example.com/a10
+case	cfplace_comment_var	D146	CfPlace(C146)	s	First note\nsecond lineFalse
+case	cfplace_typenames	D147	CfPlace(C147)	s	CommentHyperlinkFontInteriorNothing
+case	cfplace_rows_from_hidden	D148	CfPlace(C148)	s	Boolean True
+case	cfplace_cols_from_hidden	D149	CfPlace(C149)	s	Boolean True
+case	cfplace_count_shown	D150	CfPlace(C150)	n	10.0
+case	cfplace_link_each	D151	CfPlace(C151)	s	https://example.com/a;;
+case	cfplace_sp_visible	D152	CfPlace(C152)	s	$A$12:$C$14
+case	cfplace_sp_visible_count	D153	CfPlace(C153)	n	9.0
+case	cfplace_sp_formulas	D154	CfPlace(C154)	s	$A$1:$E$2
+case	cfplace_sp_constants	D155	CfPlace(C155)	s	$A$1:$E$2
+case	cfplace_sp_blanks	D156	CfPlace(C156)	s	$A$1:$E$3
+case	cfplace_sp_last	D157	CfPlace(C157)	s	$A$1
+case	cfplace_sp_text	D158	CfPlace(C158)	s	$A$1:$E$2
+case	cfplace_sp_none	D159	CfPlace(C159)	s	$A$4:$C$5
+case	cfplace_sp_one	D160	CfPlace(C160)	n	1.0
+case	cfplace_sheet_visible	D161	CfPlace(C161)	s	Long -1
+case	cfplace_locked	D162	CfPlace(C162)	s	Boolean FalseBoolean TrueNull
+case	cflook_fill_a1	D163	CfLook(C163)	s	Double 16777215
+case	cflook_fill_a4	D164	CfLook(C164)	s	Double 255
+case	cflook_fill_b4	D165	CfLook(C165)	s	Double 65535
+case	cflook_fill_c4	D166	CfLook(C166)	s	Double 65535
+case	cflook_fill_d4	D167	CfLook(C167)	s	Double 14791492
+case	cflook_fill_e4	D168	CfLook(C168)	s	Double 12566463
+case	cflook_fill_a5	D169	CfLook(C169)	s	Double 16777215
+case	cflook_fill_a4_b4	D170	CfLook(C170)	s	Double 0
+case	cflook_fill_f21	D171	CfLook(C171)	s	Double 5287936
+case	cflook_fill_f22	D172	CfLook(C172)	s	Double 16777215
+case	cflook_fill_a4_a4	D173	CfLook(C173)	s	Double 255
+case	cflook_fidx_a1	D174	CfLook(C174)	s	Long -4142
+case	cflook_fidx_a4	D175	CfLook(C175)	s	Long 3
+case	cflook_fidx_b4	D176	CfLook(C176)	s	Long 6
+case	cflook_fidx_c4	D177	CfLook(C177)	s	Long 6
+case	cflook_fidx_d4	D178	CfLook(C178)	s	Long 42
+case	cflook_fidx_e4	D179	CfLook(C179)	s	Long 15
+case	cflook_fidx_a5	D180	CfLook(C180)	s	Long -4105
+case	cflook_fidx_a4_b4	D181	CfLook(C181)	s	Null
+case	cflook_fidx_f21	D182	CfLook(C182)	s	Long 14
+case	cflook_fidx_f22	D183	CfLook(C183)	s	Long -4142
+case	cflook_fidx_a4_a4	D184	CfLook(C184)	s	Long 3
+case	cflook_fpat_a1	D185	CfLook(C185)	s	Long -4142
+case	cflook_fpat_a4	D186	CfLook(C186)	s	Long 1
+case	cflook_fpat_b4	D187	CfLook(C187)	s	Long 1
+case	cflook_fpat_c4	D188	CfLook(C188)	s	Long 1
+case	cflook_fpat_d4	D189	CfLook(C189)	s	Long 1
+case	cflook_fpat_e4	D190	CfLook(C190)	s	Long 1
+case	cflook_fpat_a5	D191	CfLook(C191)	s	Long -4124
+case	cflook_fpat_a4_b4	D192	CfLook(C192)	s	Long 1
+case	cflook_fpat_f21	D193	CfLook(C193)	s	Long 1
+case	cflook_fpat_f22	D194	CfLook(C194)	s	Long -4142
+case	cflook_fpat_a4_a4	D195	CfLook(C195)	s	Long 1
+case	cflook_font_a1	D196	CfLook(C196)	s	Double 0
+case	cflook_font_a5	D197	CfLook(C197)	s	Double 16711680
+case	cflook_font_b5	D198	CfLook(C198)	s	Double 255
+case	cflook_font_c5	D199	CfLook(C199)	s	Double 6375440
+case	cflook_font_a5_b5	D200	CfLook(C200)	s	Null
+case	cflook_font_b10	D201	CfLook(C201)	s	Double 8812614
+case	cflook_font_f21	D202	CfLook(C202)	s	Double 0
+case	cflook_fontidx_a1	D203	CfLook(C203)	s	Long 1
+case	cflook_fontidx_a5	D204	CfLook(C204)	s	Long 5
+case	cflook_fontidx_b5	D205	CfLook(C205)	s	Long 3
+case	cflook_fontidx_c5	D206	CfLook(C206)	s	Long 49
+case	cflook_fontidx_a5_b5	D207	CfLook(C207)	s	Null
+case	cflook_fontidx_b10	D208	CfLook(C208)	s	Long 47
+case	cflook_fontidx_f21	D209	CfLook(C209)	s	Long 1
+case	cflook_bold_d5	D210	CfLook(C210)	s	Boolean True
+case	cflook_bold_a1	D211	CfLook(C211)	s	Boolean False
+case	cflook_bold_a4_b4	D212	CfLook(C212)	s	Boolean True
+case	cflook_bold_a4_c4	D213	CfLook(C213)	s	Null
+case	cflook_italic_e5	D214	CfLook(C214)	s	Boolean True
+case	cflook_italic_a1	D215	CfLook(C215)	s	Boolean False
+case	cflook_italic_d5_e5	D216	CfLook(C216)	s	Null
+case	cflook_under_f4	D217	CfLook(C217)	s	Long 2
+case	cflook_under_a1	D218	CfLook(C218)	s	Long -4142
+case	cflook_under_b10	D219	CfLook(C219)	s	Long 2
+case	cflook_strike_f5	D220	CfLook(C220)	s	Boolean True
+case	cflook_strike_a1	D221	CfLook(C221)	s	Boolean False
+case	cflook_size_a1	D222	CfLook(C222)	s	Double 11
+case	cflook_size_g4	D223	CfLook(C223)	s	Double 14
+case	cflook_size_a4_g4	D224	CfLook(C224)	s	Null
+case	cflook_fname_a1	D225	CfLook(C225)	s	String Aptos Narrow
+case	cflook_fname_g5	D226	CfLook(C226)	s	String Courier New
+case	cflook_halign_h4	D227	CfLook(C227)	s	Long -4108
+case	cflook_halign_a1	D228	CfLook(C228)	s	Long 1
+case	cflook_wrap_h5	D229	CfLook(C229)	s	Boolean True
+case	cflook_wrap_a1	D230	CfLook(C230)	s	Boolean False
+case	cflook_tint_d4	D231	CfLook(C231)	s	Double 0.399975585192419
+case	cflook_tint_a4	D232	CfLook(C232)	s	Double 0
+case	cflook_theme_d4	D233	CfLook(C233)	s	Long 5
+case	cflook_theme_none	D234	CfLook(C234)	s	Long 0
+case	cflook_theme_nofill	D235	CfLook(C235)	s	Long -4142Long -4142Null
+case	cflook_theme_font_none	D236	CfLook(C236)	s	error 5
+case	cflook_theme_font	D237	CfLook(C237)	s	Long 2Long 5
+case	cflook_tint_font	D238	CfLook(C238)	s	Double -0.249977111117893
+case	cflook_auto_font	D239	CfLook(C239)	s	Double 0Long -4105
+case	cflook_pat_mixed	D240	CfLook(C240)	s	Null
+case	cflook_valign	D241	CfLook(C241)	s	Long -4107
+case	cflook_pat_index	D242	CfLook(C242)	s	Double 16777215
+case	cflook_column_fill	D243	CfLook(C243)	s	Double 0Null
+case	cflook_bad_member	D244	CfLook(C244)	s	error 438
+case	cflook_count_red	D245	CfLook(C245)	n	1.0
+case	cflook_rgb	D246	CfLook(C246)	b	TRUE
+case	cflook_set	D247	CfLook(C247)	n	255.0
+case	cflook_with	D248	CfLook(C248)	s	TrueFalse11

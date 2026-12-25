@@ -11,6 +11,7 @@
 //! ```text
 //! sheet  <name>  <rows>  <columns>       every sheet, in the workbook's order
 //! cell   <A1>  <kind>  <value>           a cell of the sheet above it
+//! about  <line>                         what the file says of its cells (`cells::CellFacts::read`)
 //! name   <name>  <sheet>  <address>      a defined name (`Sheet!Name` if local)
 //! case   <id>  <A1>  <formula>  <kind>  <value>
 //! ```
@@ -69,6 +70,10 @@ pub struct Args {
     pub sheets: Arc<Vec<Arc<dyn Sheet>>>,
     /// The workbook's names that refer to ranges (`Range("Rates")`).
     pub names: Arc<Vec<(String, String, String)>>,
+    /// The workbook's tables, names and code names, and the formulas given to `Evaluate`.
+    pub facts: Arc<codcel_vba_engine::facts::Facts>,
+    /// By sheet, the values of those formulas.
+    pub evaluated: Arc<Vec<Arc<dyn Sheet>>>,
 }
 
 impl Args {
@@ -117,9 +122,12 @@ impl Sheet for CellSheet {
 pub fn workbook_of(args: &Args) -> codcel_vba_engine::Workbook {
     let caller: Arc<dyn Sheet> = args.sheet.clone();
     codcel_vba_engine::Workbook {
+        name: format!("{}.xlsm", args.sheet.name()),
         caller: Some((caller, args.caller.0, args.caller.1)),
         sheets: (*args.sheets).clone(),
         names: (*args.names).clone(),
+        facts: args.facts.clone(),
+        evaluated: (*args.evaluated).clone(),
     }
 }
 
@@ -152,6 +160,8 @@ pub fn cases(area: &str) -> Vec<Case> {
 pub fn cases_in(area: &str, text: &str) -> Vec<Case> {
     let mut cell_sheets: Vec<CellSheet> = Vec::new();
     let mut names: Vec<(String, String, String)> = Vec::new();
+    let mut facts = codcel_vba_engine::facts::Facts::default();
+    let mut about: Vec<String> = Vec::new();
     // (id, caller, formula, expected)
     let mut raw: Vec<(String, (u32, u32), String, Saved)> = Vec::new();
     for line in text.lines() {
@@ -171,10 +181,26 @@ pub fn cases_in(area: &str, text: &str) -> Vec<Case> {
                 sheet.cells.insert(at, saved(f[2], f[3]));
             }
             "name" => names.push((unescape(f[1]), unescape(f[2]), unescape(f[3]))),
+            "about" => about.push(unescape(f[1])),
+            "defined" => facts.names.push((unescape(f[1]), unescape(f[2]))),
+            "code" => facts.code_names.push((unescape(f[1]), unescape(f[2]))),
+            "table" => {
+                let area: Vec<u32> = f[3].split(',').map(|n| n.parse().unwrap()).collect();
+                facts.tables.push(codcel_vba_engine::tables::Table {
+                    sheet: unescape(f[1]),
+                    name: unescape(f[2]),
+                    area: (area[0], area[1], area[2], area[3]),
+                    headings: f[4] == "true",
+                    totals: f[5] == "true",
+                    empty: f[6] == "true",
+                    columns: f[7..].iter().map(|c| unescape(c)).collect(),
+                });
+            }
             "case" => raw.push((unescape(f[1]), corner(f[2]), unescape(f[3]), saved(f[4], f[5]))),
             other => panic!("{area}: unknown record {other}"),
         }
     }
+    facts.cells = codcel_vba_engine::cells::CellFacts::read(&about.join("\n"));
     let cell_sheets: Vec<Arc<CellSheet>> = cell_sheets.into_iter().map(Arc::new).collect();
     let sheet = cell_sheets
         .iter()
@@ -184,6 +210,20 @@ pub fn cases_in(area: &str, text: &str) -> Vec<Case> {
     let sheets: Arc<Vec<Arc<dyn Sheet>>> =
         Arc::new(cell_sheets.iter().map(|s| s.clone() as Arc<dyn Sheet>).collect());
     let names = Arc::new(names);
+    // The sheet `Evaluated` has each formula given to `Evaluate`, and beside it its value.
+    let mut evaluated: Vec<Arc<dyn Sheet>> = Vec::new();
+    if let Some(sheet) = cell_sheets.iter().find(|s| s.name == "Evaluated") {
+        for row in 0..sheet.extent.0 {
+            let Saved::Text(formula) = sheet.get(row, 0) else { panic!("{area}: Evaluated!A{} isn't text", row + 1) };
+            facts.formulas.push(formula);
+        }
+        let values: HashMap<_, _> = (0..sheet.extent.0).map(|row| ((row, 0), sheet.get(row, 1))).collect();
+        for on in &cell_sheets {
+            let name = format!("Evaluate: {}", on.name);
+            evaluated.push(Arc::new(CellSheet { name, extent: (sheet.extent.0, 1), cells: values.clone() }));
+        }
+    }
+    let (facts, evaluated) = (Arc::new(facts), Arc::new(evaluated));
     let mut cases = Vec::new();
     for (id, (r, column), formula, expected) in raw {
         let Some((function, args)) = formula.split_once('(') else { continue };
@@ -216,6 +256,8 @@ pub fn cases_in(area: &str, text: &str) -> Vec<Case> {
             caller: (r + 1, column + 1),
             sheets: sheets.clone(),
             names: names.clone(),
+            facts: facts.clone(),
+            evaluated: evaluated.clone(),
         };
         cases.push(Case { id, function: function.to_string(), args, formula, expected });
     }

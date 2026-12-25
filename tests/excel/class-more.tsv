@@ -1,0 +1,320 @@
+# Excel's saved results for the class-more VBA test workbook. Generated; don't edit.
+sheet	class-more	64	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	implements_areas
+cell	B2	s	CmImplements
+cell	C2	s	areas
+cell	D2	s	12|9
+cell	A3	s	implements_argument
+cell	B3	s	CmImplements
+cell	C3	s	argument
+cell	D3	n	21.0
+cell	A4	s	implements_own
+cell	B4	s	CmImplements
+cell	C4	s	own
+cell	D4	s	1000|12
+cell	A5	s	implements_late
+cell	B5	s	CmImplements
+cell	C5	s	late
+cell	D5	n	12.0
+cell	A6	s	implements_late_none
+cell	B6	s	CmImplements
+cell	C6	s	late_none
+cell	D6	n	9.0
+cell	A7	s	implements_late_size
+cell	B7	s	CmImplements
+cell	C7	s	late_size
+cell	D7	n	2.0
+cell	A8	s	implements_variant
+cell	B8	s	CmImplements
+cell	C8	s	variant
+cell	D8	s	error 438 VBAProject
+cell	A9	s	implements_let
+cell	B9	s	CmImplements
+cell	C9	s	let
+cell	D9	s	4|48
+cell	A10	s	implements_sub
+cell	B10	s	CmImplements
+cell	C10	s	sub
+cell	D10	s	4|2
+cell	A11	s	implements_sub_both
+cell	B11	s	CmImplements
+cell	C11	s	sub_both
+cell	D11	s	5|7|2
+cell	A12	s	implements_named
+cell	B12	s	CmImplements
+cell	C12	s	named
+cell	D12	s	6|2
+cell	A13	s	implements_named_other
+cell	B13	s	CmImplements
+cell	C13	s	named_other
+cell	D13	s	7|1
+cell	A14	s	implements_field
+cell	B14	s	CmImplements
+cell	C14	s	field
+cell	D14	s	x!square
+cell	A15	s	implements_set
+cell	B15	s	CmImplements
+cell	C15	s	set
+cell	D15	n	9.0
+cell	A16	s	implements_chain
+cell	B16	s	CmImplements
+cell	C16	s	chain
+cell	D16	n	3.0
+cell	A17	s	implements_with
+cell	B17	s	CmImplements
+cell	C17	s	with
+cell	D17	n	75.0
+cell	A18	s	implements_collection
+cell	B18	s	CmImplements
+cell	C18	s	collection
+cell	D18	n	21.0
+cell	A19	s	implements_array
+cell	B19	s	CmImplements
+cell	C19	s	array
+cell	D19	s	12 9 -1 
+cell	A20	s	implements_itself
+cell	B20	s	CmImplements
+cell	C20	s	itself
+cell	D20	s	-1|0|t
+cell	A21	s	implements_typeof
+cell	B21	s	CmImplements
+cell	C21	s	typeof
+cell	D21	s	TrueTrueFalse
+cell	A22	s	implements_typeof_class
+cell	B22	s	CmImplements
+cell	C22	s	typeof_class
+cell	D22	s	TrueTrue
+cell	A23	s	implements_typename
+cell	B23	s	CmImplements
+cell	C23	s	typename
+cell	D23	s	CmCircle|CmSquare
+cell	A24	s	implements_wrong
+cell	B24	s	CmImplements
+cell	C24	s	wrong
+cell	D24	s	error 13 VBAProject
+cell	A25	s	implements_wrong_class
+cell	B25	s	CmImplements
+cell	C25	s	wrong_class
+cell	D25	s	error 13 VBAProject
+cell	A26	s	implements_wrong_other
+cell	B26	s	CmImplements
+cell	C26	s	wrong_other
+cell	D26	s	error 13 VBAProject
+cell	A27	s	implements_nothing
+cell	B27	s	CmImplements
+cell	C27	s	nothing
+cell	D27	s	error 91 VBAProject
+cell	A28	s	implements_same
+cell	B28	s	CmImplements
+cell	C28	s	same
+cell	D28	s	TrueFalse
+cell	A29	s	implements_fails
+cell	B29	s	CmImplements
+cell	C29	s	fails
+cell	D29	s	error 1001 CmSquare
+cell	A30	s	implements_byname
+cell	B30	s	CmImplements
+cell	C30	s	byname
+cell	D30	n	12.0
+cell	A31	s	implements_default_type
+cell	B31	s	CmImplements
+cell	C31	s	default_type
+cell	D31	n	9.0
+cell	A32	s	events_none
+cell	B32	s	CmEvents
+cell	C32	s	none
+cell	D32	s	2
+cell	A33	s	events_one
+cell	B33	s	CmEvents
+cell	C33	s	one
+cell	D33	s	a1 a2 aend 2
+cell	A34	s	events_two
+cell	B34	s	CmEvents
+cell	C34	s	two
+cell	D34	s	a1 b1 a2 b2 aend bend 2
+cell	A35	s	events_cancel
+cell	B35	s	CmEvents
+cell	C35	s	cancel
+cell	D35	s	a1 a2 aend 1
+cell	A36	s	events_cancel_first
+cell	B36	s	CmEvents
+cell	C36	s	cancel_first
+cell	D36	s	a1 b1c aend bend 0
+cell	A37	s	events_cancel_second
+cell	B37	s	CmEvents
+cell	C37	s	cancel_second
+cell	D37	s	a1 b1 aend bend 0
+cell	A38	s	events_fails
+cell	B38	s	CmEvents
+cell	C38	s	fails
+cell	D38	s	a1 b1 a2 b2 a3 b3 aend bend 3
+cell	A39	s	events_let_go
+cell	B39	s	CmEvents
+cell	C39	s	let_go
+cell	D39	s	2
+cell	A40	s	events_gone
+cell	B40	s	CmEvents
+cell	C40	s	gone
+cell	D40	s	2
+cell	A41	s	events_gone_first
+cell	B41	s	CmEvents
+cell	C41	s	gone_first
+cell	D41	s	b1 bend 1
+cell	A42	s	events_again
+cell	B42	s	CmEvents
+cell	C42	s	again
+cell	D42	s	b1 a1 bend aend 1
+cell	A43	s	events_moved
+cell	B43	s	CmEvents
+cell	C43	s	moved
+cell	D43	s	a1 aend 1
+cell	A44	s	events_public
+cell	B44	s	CmEvents
+cell	C44	s	public
+cell	D44	s	other w:hi 0
+cell	A45	s	events_both
+cell	B45	s	CmEvents
+cell	C45	s	both
+cell	D45	s	aw:hi aother w:hi 0
+cell	A46	s	events_read
+cell	B46	s	CmEvents
+cell	C46	s	read
+cell	D46	s	w 0
+cell	A47	s	predeclared_first
+cell	B47	s	CmPredeclared
+cell	C47	s	first
+cell	D47	n	100.0
+cell	A48	s	predeclared_add
+cell	B48	s	CmPredeclared
+cell	C48	s	add
+cell	D48	n	106.0
+cell	A49	s	predeclared_field
+cell	B49	s	CmPredeclared
+cell	C49	s	field
+cell	D49	n	7.0
+cell	A50	s	predeclared_variable
+cell	B50	s	CmPredeclared
+cell	C50	s	variable
+cell	D50	n	3.0
+cell	A51	s	predeclared_new
+cell	B51	s	CmPredeclared
+cell	C51	s	new
+cell	D51	s	100|3
+cell	A52	s	predeclared_create
+cell	B52	s	CmPredeclared
+cell	C52	s	create
+cell	D52	s	100|9
+cell	A53	s	predeclared_same
+cell	B53	s	CmPredeclared
+cell	C53	s	same
+cell	D53	b	TRUE
+cell	A54	s	predeclared_with
+cell	B54	s	CmPredeclared
+cell	C54	s	with
+cell	D54	n	5.0
+cell	A55	s	predeclared_is_nothing
+cell	B55	s	CmPredeclared
+cell	C55	s	is_nothing
+cell	D55	b	FALSE
+cell	A56	s	predeclared_object
+cell	B56	s	CmPredeclared
+cell	C56	s	object
+cell	D56	n	102.0
+cell	A57	s	predeclared_typename
+cell	B57	s	CmPredeclared
+cell	C57	s	typename
+cell	D57	s	CmDefault
+cell	A58	s	predeclared_as_new
+cell	B58	s	CmPredeclared
+cell	C58	s	as_new
+cell	D58	n	100.0
+cell	A59	s	staticsof_one
+cell	B59	s	CmStaticsOf
+cell	C59	s	one
+cell	D59	n	3.0
+cell	A60	s	staticsof_two
+cell	B60	s	CmStaticsOf
+cell	C60	s	two
+cell	D60	s	3|1
+cell	A61	s	staticsof_every
+cell	B61	s	CmStaticsOf
+cell	C61	s	every
+cell	D61	s	9|1
+cell	A62	s	staticsof_items
+cell	B62	s	CmStaticsOf
+cell	C62	s	items
+cell	D62	s	3|30|1|10
+cell	A63	s	staticsof_late
+cell	B63	s	CmStaticsOf
+cell	C63	s	late
+cell	D63	n	2.0
+cell	A64	s	staticsof_new
+cell	B64	s	CmStaticsOf
+cell	C64	s	new
+cell	D64	n	1.0
+case	implements_areas	D2	CmImplements(C2)	s	12|9
+case	implements_argument	D3	CmImplements(C3)	n	21.0
+case	implements_own	D4	CmImplements(C4)	s	1000|12
+case	implements_late	D5	CmImplements(C5)	n	12.0
+case	implements_late_none	D6	CmImplements(C6)	n	9.0
+case	implements_late_size	D7	CmImplements(C7)	n	2.0
+case	implements_variant	D8	CmImplements(C8)	s	error 438 VBAProject
+case	implements_let	D9	CmImplements(C9)	s	4|48
+case	implements_sub	D10	CmImplements(C10)	s	4|2
+case	implements_sub_both	D11	CmImplements(C11)	s	5|7|2
+case	implements_named	D12	CmImplements(C12)	s	6|2
+case	implements_named_other	D13	CmImplements(C13)	s	7|1
+case	implements_field	D14	CmImplements(C14)	s	x!square
+case	implements_set	D15	CmImplements(C15)	n	9.0
+case	implements_chain	D16	CmImplements(C16)	n	3.0
+case	implements_with	D17	CmImplements(C17)	n	75.0
+case	implements_collection	D18	CmImplements(C18)	n	21.0
+case	implements_array	D19	CmImplements(C19)	s	12 9 -1 
+case	implements_itself	D20	CmImplements(C20)	s	-1|0|t
+case	implements_typeof	D21	CmImplements(C21)	s	TrueTrueFalse
+case	implements_typeof_class	D22	CmImplements(C22)	s	TrueTrue
+case	implements_typename	D23	CmImplements(C23)	s	CmCircle|CmSquare
+case	implements_wrong	D24	CmImplements(C24)	s	error 13 VBAProject
+case	implements_wrong_class	D25	CmImplements(C25)	s	error 13 VBAProject
+case	implements_wrong_other	D26	CmImplements(C26)	s	error 13 VBAProject
+case	implements_nothing	D27	CmImplements(C27)	s	error 91 VBAProject
+case	implements_same	D28	CmImplements(C28)	s	TrueFalse
+case	implements_fails	D29	CmImplements(C29)	s	error 1001 CmSquare
+case	implements_byname	D30	CmImplements(C30)	n	12.0
+case	implements_default_type	D31	CmImplements(C31)	n	9.0
+case	events_none	D32	CmEvents(C32)	s	2
+case	events_one	D33	CmEvents(C33)	s	a1 a2 aend 2
+case	events_two	D34	CmEvents(C34)	s	a1 b1 a2 b2 aend bend 2
+case	events_cancel	D35	CmEvents(C35)	s	a1 a2 aend 1
+case	events_cancel_first	D36	CmEvents(C36)	s	a1 b1c aend bend 0
+case	events_cancel_second	D37	CmEvents(C37)	s	a1 b1 aend bend 0
+case	events_fails	D38	CmEvents(C38)	s	a1 b1 a2 b2 a3 b3 aend bend 3
+case	events_let_go	D39	CmEvents(C39)	s	2
+case	events_gone	D40	CmEvents(C40)	s	2
+case	events_gone_first	D41	CmEvents(C41)	s	b1 bend 1
+case	events_again	D42	CmEvents(C42)	s	b1 a1 bend aend 1
+case	events_moved	D43	CmEvents(C43)	s	a1 aend 1
+case	events_public	D44	CmEvents(C44)	s	other w:hi 0
+case	events_both	D45	CmEvents(C45)	s	aw:hi aother w:hi 0
+case	events_read	D46	CmEvents(C46)	s	w 0
+case	predeclared_first	D47	CmPredeclared(C47)	n	100.0
+case	predeclared_add	D48	CmPredeclared(C48)	n	106.0
+case	predeclared_field	D49	CmPredeclared(C49)	n	7.0
+case	predeclared_variable	D50	CmPredeclared(C50)	n	3.0
+case	predeclared_new	D51	CmPredeclared(C51)	s	100|3
+case	predeclared_create	D52	CmPredeclared(C52)	s	100|9
+case	predeclared_same	D53	CmPredeclared(C53)	b	TRUE
+case	predeclared_with	D54	CmPredeclared(C54)	n	5.0
+case	predeclared_is_nothing	D55	CmPredeclared(C55)	b	FALSE
+case	predeclared_object	D56	CmPredeclared(C56)	n	102.0
+case	predeclared_typename	D57	CmPredeclared(C57)	s	CmDefault
+case	predeclared_as_new	D58	CmPredeclared(C58)	n	100.0
+case	staticsof_one	D59	CmStaticsOf(C59)	n	3.0
+case	staticsof_two	D60	CmStaticsOf(C60)	s	3|1
+case	staticsof_every	D61	CmStaticsOf(C61)	s	9|1
+case	staticsof_items	D62	CmStaticsOf(C62)	s	3|30|1|10
+case	staticsof_late	D63	CmStaticsOf(C63)	n	2.0
+case	staticsof_new	D64	CmStaticsOf(C64)	n	1.0

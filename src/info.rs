@@ -25,9 +25,10 @@ pub fn type_name(value: &Variant) -> Variant {
 ///
 /// An object with a default property gives that property's type, as VBA's
 /// documentation says: a Range gives its value's (`vbDouble` for a number
-/// cell, `vbArray + vbVariant` for several cells), not `vbObject`.
+/// cell, `vbArray + vbVariant` for several cells), not `vbObject`. A Long: in
+/// Excel, `TypeName(VarType(x))` is "Long".
 pub fn var_type(value: &Variant) -> Variant {
-    Variant::Integer(value.default_value().var_type() as i16)
+    Variant::Long(value.default_value().var_type())
 }
 
 /// `IsEmpty(x)`: only an uninitialised Variant or a blank cell, not "" or 0.

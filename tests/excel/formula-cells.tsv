@@ -154,6 +154,7 @@ cell	B5	n	40.0
 cell	A6	n	5.0
 cell	B6	n	50.0
 name	Tens	Data	$B$2:$B$6
+defined	Tens	Data!$B$2:$B$6
 case	read_b3	D2	FcRead(C2)	n	20.0
 case	own_result	D3	FcOwnSheet(C3)	n	20.0
 case	own_sheet	D4	FcOwnSheet(C4)	n	43.0

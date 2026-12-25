@@ -1,0 +1,540 @@
+# Excel's saved results for the path-names VBA test workbook. Generated; don't edit.
+sheet	path-names	108	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	fspath_exte_0
+cell	B2	s	FsPath
+cell	C2	s	exte_0
+cell	D2	s	<txt>
+cell	A3	s	fspath_exte_1
+cell	B3	s	FsPath
+cell	C3	s	exte_1
+cell	D3	s	<>
+cell	A4	s	fspath_exte_2
+cell	B4	s	FsPath
+cell	C4	s	exte_2
+cell	D4	s	<>
+cell	A5	s	fspath_exte_3
+cell	B5	s	FsPath
+cell	C5	s	exte_3
+cell	D5	s	<>
+cell	A6	s	fspath_exte_4
+cell	B6	s	FsPath
+cell	C6	s	exte_4
+cell	D6	s	<>
+cell	A7	s	fspath_exte_5
+cell	B7	s	FsPath
+cell	C7	s	exte_5
+cell	D7	s	<c>
+cell	A8	s	fspath_exte_6
+cell	B8	s	FsPath
+cell	C8	s	exte_6
+cell	D8	s	<txt>
+cell	A9	s	fspath_exte_7
+cell	B9	s	FsPath
+cell	C9	s	exte_7
+cell	D9	s	<>
+cell	A10	s	fspath_exte_8
+cell	B10	s	FsPath
+cell	C10	s	exte_8
+cell	D10	s	<>
+cell	A11	s	fspath_exte_9
+cell	B11	s	FsPath
+cell	C11	s	exte_9
+cell	D11	s	<x>
+cell	A12	s	fspath_exte_10
+cell	B12	s	FsPath
+cell	C12	s	exte_10
+cell	D12	s	<>
+cell	A13	s	fspath_exte_11
+cell	B13	s	FsPath
+cell	C13	s	exte_11
+cell	D13	s	<d>
+cell	A14	s	fspath_exte_12
+cell	B14	s	FsPath
+cell	C14	s	exte_12
+cell	D14	s	<txt>
+cell	A15	s	fspath_exte_13
+cell	B15	s	FsPath
+cell	C15	s	exte_13
+cell	D15	s	<>
+cell	A16	s	fspath_exte_14
+cell	B16	s	FsPath
+cell	C16	s	exte_14
+cell	D16	s	<>
+cell	A17	s	fspath_exte_15
+cell	B17	s	FsPath
+cell	C17	s	exte_15
+cell	D17	s	<txt>
+cell	A18	s	fspath_exte_16
+cell	B18	s	FsPath
+cell	C18	s	exte_16
+cell	D18	s	<>
+cell	A19	s	fspath_exte_17
+cell	B19	s	FsPath
+cell	C19	s	exte_17
+cell	D19	s	<>
+cell	A20	s	fspath_exte_18
+cell	B20	s	FsPath
+cell	C20	s	exte_18
+cell	D20	s	<>
+cell	A21	s	fspath_base_0
+cell	B21	s	FsPath
+cell	C21	s	base_0
+cell	D21	s	<b>
+cell	A22	s	fspath_base_1
+cell	B22	s	FsPath
+cell	C22	s	base_1
+cell	D22	s	<b>
+cell	A23	s	fspath_base_2
+cell	B23	s	FsPath
+cell	C23	s	base_2
+cell	D23	s	<a>
+cell	A24	s	fspath_base_3
+cell	B24	s	FsPath
+cell	C24	s	base_3
+cell	D24	s	<>
+cell	A25	s	fspath_base_4
+cell	B25	s	FsPath
+cell	C25	s	base_4
+cell	D25	s	<>
+cell	A26	s	fspath_base_5
+cell	B26	s	FsPath
+cell	C26	s	base_5
+cell	D26	s	<a.b>
+cell	A27	s	fspath_base_6
+cell	B27	s	FsPath
+cell	C27	s	base_6
+cell	D27	s	<>
+cell	A28	s	fspath_base_7
+cell	B28	s	FsPath
+cell	C28	s	base_7
+cell	D28	s	<>
+cell	A29	s	fspath_base_8
+cell	B29	s	FsPath
+cell	C29	s	base_8
+cell	D29	s	<file>
+cell	A30	s	fspath_base_9
+cell	B30	s	FsPath
+cell	C30	s	base_9
+cell	D30	s	<f>
+cell	A31	s	fspath_base_10
+cell	B31	s	FsPath
+cell	C31	s	base_10
+cell	D31	s	<>
+cell	A32	s	fspath_base_11
+cell	B32	s	FsPath
+cell	C32	s	base_11
+cell	D32	s	<c>
+cell	A33	s	fspath_base_12
+cell	B33	s	FsPath
+cell	C33	s	base_12
+cell	D33	s	<a>
+cell	A34	s	fspath_base_13
+cell	B34	s	FsPath
+cell	C34	s	base_13
+cell	D34	s	<b>
+cell	A35	s	fspath_base_14
+cell	B35	s	FsPath
+cell	C35	s	base_14
+cell	D35	s	<c>
+cell	A36	s	fspath_base_15
+cell	B36	s	FsPath
+cell	C36	s	base_15
+cell	D36	s	<b>
+cell	A37	s	fspath_base_16
+cell	B37	s	FsPath
+cell	C37	s	base_16
+cell	D37	s	<a>
+cell	A38	s	fspath_base_17
+cell	B38	s	FsPath
+cell	C38	s	base_17
+cell	D38	s	<name>
+cell	A39	s	fspath_base_18
+cell	B39	s	FsPath
+cell	C39	s	base_18
+cell	D39	s	<a>
+cell	A40	s	fspath_file_0
+cell	B40	s	FsPath
+cell	C40	s	file_0
+cell	D40	s	<b.txt>
+cell	A41	s	fspath_file_1
+cell	B41	s	FsPath
+cell	C41	s	file_1
+cell	D41	s	<b>
+cell	A42	s	fspath_file_2
+cell	B42	s	FsPath
+cell	C42	s	file_2
+cell	D42	s	<a>
+cell	A43	s	fspath_file_3
+cell	B43	s	FsPath
+cell	C43	s	file_3
+cell	D43	s	<>
+cell	A44	s	fspath_file_4
+cell	B44	s	FsPath
+cell	C44	s	file_4
+cell	D44	s	<>
+cell	A45	s	fspath_file_5
+cell	B45	s	FsPath
+cell	C45	s	file_5
+cell	D45	s	<a.b.c>
+cell	A46	s	fspath_file_6
+cell	B46	s	FsPath
+cell	C46	s	file_6
+cell	D46	s	<.txt>
+cell	A47	s	fspath_file_7
+cell	B47	s	FsPath
+cell	C47	s	file_7
+cell	D47	s	<>
+cell	A48	s	fspath_file_8
+cell	B48	s	FsPath
+cell	C48	s	file_8
+cell	D48	s	<file.>
+cell	A49	s	fspath_file_9
+cell	B49	s	FsPath
+cell	C49	s	file_9
+cell	D49	s	<f.x>
+cell	A50	s	fspath_file_10
+cell	B50	s	FsPath
+cell	C50	s	file_10
+cell	D50	s	<>
+cell	A51	s	fspath_file_11
+cell	B51	s	FsPath
+cell	C51	s	file_11
+cell	D51	s	<c.d>
+cell	A52	s	fspath_file_12
+cell	B52	s	FsPath
+cell	C52	s	file_12
+cell	D52	s	<a.txt>
+cell	A53	s	fspath_file_13
+cell	B53	s	FsPath
+cell	C53	s	file_13
+cell	D53	s	<b>
+cell	A54	s	fspath_file_14
+cell	B54	s	FsPath
+cell	C54	s	file_14
+cell	D54	s	<c>
+cell	A55	s	fspath_file_15
+cell	B55	s	FsPath
+cell	C55	s	file_15
+cell	D55	s	<b.txt>
+cell	A56	s	fspath_file_16
+cell	B56	s	FsPath
+cell	C56	s	file_16
+cell	D56	s	<a>
+cell	A57	s	fspath_file_17
+cell	B57	s	FsPath
+cell	C57	s	file_17
+cell	D57	s	<name>
+cell	A58	s	fspath_file_18
+cell	B58	s	FsPath
+cell	C58	s	file_18
+cell	D58	s	<a>
+cell	A59	s	fspath_pare_0
+cell	B59	s	FsPath
+cell	C59	s	pare_0
+cell	D59	s	<C:\\a>
+cell	A60	s	fspath_pare_1
+cell	B60	s	FsPath
+cell	C60	s	pare_1
+cell	D60	s	<C:\\a>
+cell	A61	s	fspath_pare_2
+cell	B61	s	FsPath
+cell	C61	s	pare_2
+cell	D61	s	<C:\\>
+cell	A62	s	fspath_pare_3
+cell	B62	s	FsPath
+cell	C62	s	pare_3
+cell	D62	s	<>
+cell	A63	s	fspath_pare_4
+cell	B63	s	FsPath
+cell	C63	s	pare_4
+cell	D63	s	<>
+cell	A64	s	fspath_pare_5
+cell	B64	s	FsPath
+cell	C64	s	pare_5
+cell	D64	s	<>
+cell	A65	s	fspath_pare_6
+cell	B65	s	FsPath
+cell	C65	s	pare_6
+cell	D65	s	<>
+cell	A66	s	fspath_pare_7
+cell	B66	s	FsPath
+cell	C66	s	pare_7
+cell	D66	s	<>
+cell	A67	s	fspath_pare_8
+cell	B67	s	FsPath
+cell	C67	s	pare_8
+cell	D67	s	<>
+cell	A68	s	fspath_pare_9
+cell	B68	s	FsPath
+cell	C68	s	pare_9
+cell	D68	s	<\\\\srv\\share>
+cell	A69	s	fspath_pare_10
+cell	B69	s	FsPath
+cell	C69	s	pare_10
+cell	D69	s	<>
+cell	A70	s	fspath_pare_11
+cell	B70	s	FsPath
+cell	C70	s	pare_11
+cell	D70	s	<a/b>
+cell	A71	s	fspath_pare_12
+cell	B71	s	FsPath
+cell	C71	s	pare_12
+cell	D71	s	<C:>
+cell	A72	s	fspath_pare_13
+cell	B72	s	FsPath
+cell	C72	s	pare_13
+cell	D72	s	<a>
+cell	A73	s	fspath_pare_14
+cell	B73	s	FsPath
+cell	C73	s	pare_14
+cell	D73	s	<C:\\a.b>
+cell	A74	s	fspath_pare_15
+cell	B74	s	FsPath
+cell	C74	s	pare_15
+cell	D74	s	<C:/a>
+cell	A75	s	fspath_pare_16
+cell	B75	s	FsPath
+cell	C75	s	pare_16
+cell	D75	s	<>
+cell	A76	s	fspath_pare_17
+cell	B76	s	FsPath
+cell	C76	s	pare_17
+cell	D76	s	<>
+cell	A77	s	fspath_pare_18
+cell	B77	s	FsPath
+cell	C77	s	pare_18
+cell	D77	s	<C:\\>
+cell	A78	s	fspath_driv_0
+cell	B78	s	FsPath
+cell	C78	s	driv_0
+cell	D78	s	<C:>
+cell	A79	s	fspath_driv_1
+cell	B79	s	FsPath
+cell	C79	s	driv_1
+cell	D79	s	<C:>
+cell	A80	s	fspath_driv_2
+cell	B80	s	FsPath
+cell	C80	s	driv_2
+cell	D80	s	<C:>
+cell	A81	s	fspath_driv_3
+cell	B81	s	FsPath
+cell	C81	s	driv_3
+cell	D81	s	<C:>
+cell	A82	s	fspath_driv_4
+cell	B82	s	FsPath
+cell	C82	s	driv_4
+cell	D82	s	<C:>
+cell	A83	s	fspath_driv_5
+cell	B83	s	FsPath
+cell	C83	s	driv_5
+cell	D83	s	<>
+cell	A84	s	fspath_driv_6
+cell	B84	s	FsPath
+cell	C84	s	driv_6
+cell	D84	s	<>
+cell	A85	s	fspath_driv_7
+cell	B85	s	FsPath
+cell	C85	s	driv_7
+cell	D85	s	<>
+cell	A86	s	fspath_driv_8
+cell	B86	s	FsPath
+cell	C86	s	driv_8
+cell	D86	s	<>
+cell	A87	s	fspath_driv_9
+cell	B87	s	FsPath
+cell	C87	s	driv_9
+cell	D87	s	<\\\\srv\\share>
+cell	A88	s	fspath_driv_10
+cell	B88	s	FsPath
+cell	C88	s	driv_10
+cell	D88	s	<\\\\srv\\share>
+cell	A89	s	fspath_driv_11
+cell	B89	s	FsPath
+cell	C89	s	driv_11
+cell	D89	s	<>
+cell	A90	s	fspath_driv_12
+cell	B90	s	FsPath
+cell	C90	s	driv_12
+cell	D90	s	<C:>
+cell	A91	s	fspath_driv_13
+cell	B91	s	FsPath
+cell	C91	s	driv_13
+cell	D91	s	<>
+cell	A92	s	fspath_driv_14
+cell	B92	s	FsPath
+cell	C92	s	driv_14
+cell	D92	s	<C:>
+cell	A93	s	fspath_driv_15
+cell	B93	s	FsPath
+cell	C93	s	driv_15
+cell	D93	s	<C:>
+cell	A94	s	fspath_driv_16
+cell	B94	s	FsPath
+cell	C94	s	driv_16
+cell	D94	s	<>
+cell	A95	s	fspath_driv_17
+cell	B95	s	FsPath
+cell	C95	s	driv_17
+cell	D95	s	<>
+cell	A96	s	fspath_driv_18
+cell	B96	s	FsPath
+cell	C96	s	driv_18
+cell	D96	s	<C:>
+cell	A97	s	fspath_build_0
+cell	B97	s	FsPath
+cell	C97	s	build_0
+cell	D97	s	<C:\\a\\b>
+cell	A98	s	fspath_build_1
+cell	B98	s	FsPath
+cell	C98	s	build_1
+cell	D98	s	<C:\\a\\b>
+cell	A99	s	fspath_build_2
+cell	B99	s	FsPath
+cell	C99	s	build_2
+cell	D99	s	<C:\\a\\b>
+cell	A100	s	fspath_build_3
+cell	B100	s	FsPath
+cell	C100	s	build_3
+cell	D100	s	<C:\\a\\b>
+cell	A101	s	fspath_build_4
+cell	B101	s	FsPath
+cell	C101	s	build_4
+cell	D101	s	<b>
+cell	A102	s	fspath_build_5
+cell	B102	s	FsPath
+cell	C102	s	build_5
+cell	D102	s	<a>
+cell	A103	s	fspath_build_6
+cell	B103	s	FsPath
+cell	C103	s	build_6
+cell	D103	s	<C:b>
+cell	A104	s	fspath_build_7
+cell	B104	s	FsPath
+cell	C104	s	build_7
+cell	D104	s	<C:\\b>
+cell	A105	s	fspath_build_8
+cell	B105	s	FsPath
+cell	C105	s	build_8
+cell	D105	s	<a/b>
+cell	A106	s	fspath_build_9
+cell	B106	s	FsPath
+cell	C106	s	build_9
+cell	D106	s	<a/b>
+cell	A107	s	fspath_build_10
+cell	B107	s	FsPath
+cell	C107	s	build_10
+cell	D107	s	<>
+cell	A108	s	fspath_typename
+cell	B108	s	FsPath
+cell	C108	s	typename
+cell	D108	s	FileSystemObject
+case	fspath_exte_0	D2	FsPath(C2)	s	<txt>
+case	fspath_exte_1	D3	FsPath(C3)	s	<>
+case	fspath_exte_2	D4	FsPath(C4)	s	<>
+case	fspath_exte_3	D5	FsPath(C5)	s	<>
+case	fspath_exte_4	D6	FsPath(C6)	s	<>
+case	fspath_exte_5	D7	FsPath(C7)	s	<c>
+case	fspath_exte_6	D8	FsPath(C8)	s	<txt>
+case	fspath_exte_7	D9	FsPath(C9)	s	<>
+case	fspath_exte_8	D10	FsPath(C10)	s	<>
+case	fspath_exte_9	D11	FsPath(C11)	s	<x>
+case	fspath_exte_10	D12	FsPath(C12)	s	<>
+case	fspath_exte_11	D13	FsPath(C13)	s	<d>
+case	fspath_exte_12	D14	FsPath(C14)	s	<txt>
+case	fspath_exte_13	D15	FsPath(C15)	s	<>
+case	fspath_exte_14	D16	FsPath(C16)	s	<>
+case	fspath_exte_15	D17	FsPath(C17)	s	<txt>
+case	fspath_exte_16	D18	FsPath(C18)	s	<>
+case	fspath_exte_17	D19	FsPath(C19)	s	<>
+case	fspath_exte_18	D20	FsPath(C20)	s	<>
+case	fspath_base_0	D21	FsPath(C21)	s	<b>
+case	fspath_base_1	D22	FsPath(C22)	s	<b>
+case	fspath_base_2	D23	FsPath(C23)	s	<a>
+case	fspath_base_3	D24	FsPath(C24)	s	<>
+case	fspath_base_4	D25	FsPath(C25)	s	<>
+case	fspath_base_5	D26	FsPath(C26)	s	<a.b>
+case	fspath_base_6	D27	FsPath(C27)	s	<>
+case	fspath_base_7	D28	FsPath(C28)	s	<>
+case	fspath_base_8	D29	FsPath(C29)	s	<file>
+case	fspath_base_9	D30	FsPath(C30)	s	<f>
+case	fspath_base_10	D31	FsPath(C31)	s	<>
+case	fspath_base_11	D32	FsPath(C32)	s	<c>
+case	fspath_base_12	D33	FsPath(C33)	s	<a>
+case	fspath_base_13	D34	FsPath(C34)	s	<b>
+case	fspath_base_14	D35	FsPath(C35)	s	<c>
+case	fspath_base_15	D36	FsPath(C36)	s	<b>
+case	fspath_base_16	D37	FsPath(C37)	s	<a>
+case	fspath_base_17	D38	FsPath(C38)	s	<name>
+case	fspath_base_18	D39	FsPath(C39)	s	<a>
+case	fspath_file_0	D40	FsPath(C40)	s	<b.txt>
+case	fspath_file_1	D41	FsPath(C41)	s	<b>
+case	fspath_file_2	D42	FsPath(C42)	s	<a>
+case	fspath_file_3	D43	FsPath(C43)	s	<>
+case	fspath_file_4	D44	FsPath(C44)	s	<>
+case	fspath_file_5	D45	FsPath(C45)	s	<a.b.c>
+case	fspath_file_6	D46	FsPath(C46)	s	<.txt>
+case	fspath_file_7	D47	FsPath(C47)	s	<>
+case	fspath_file_8	D48	FsPath(C48)	s	<file.>
+case	fspath_file_9	D49	FsPath(C49)	s	<f.x>
+case	fspath_file_10	D50	FsPath(C50)	s	<>
+case	fspath_file_11	D51	FsPath(C51)	s	<c.d>
+case	fspath_file_12	D52	FsPath(C52)	s	<a.txt>
+case	fspath_file_13	D53	FsPath(C53)	s	<b>
+case	fspath_file_14	D54	FsPath(C54)	s	<c>
+case	fspath_file_15	D55	FsPath(C55)	s	<b.txt>
+case	fspath_file_16	D56	FsPath(C56)	s	<a>
+case	fspath_file_17	D57	FsPath(C57)	s	<name>
+case	fspath_file_18	D58	FsPath(C58)	s	<a>
+case	fspath_pare_0	D59	FsPath(C59)	s	<C:\\a>
+case	fspath_pare_1	D60	FsPath(C60)	s	<C:\\a>
+case	fspath_pare_2	D61	FsPath(C61)	s	<C:\\>
+case	fspath_pare_3	D62	FsPath(C62)	s	<>
+case	fspath_pare_4	D63	FsPath(C63)	s	<>
+case	fspath_pare_5	D64	FsPath(C64)	s	<>
+case	fspath_pare_6	D65	FsPath(C65)	s	<>
+case	fspath_pare_7	D66	FsPath(C66)	s	<>
+case	fspath_pare_8	D67	FsPath(C67)	s	<>
+case	fspath_pare_9	D68	FsPath(C68)	s	<\\\\srv\\share>
+case	fspath_pare_10	D69	FsPath(C69)	s	<>
+case	fspath_pare_11	D70	FsPath(C70)	s	<a/b>
+case	fspath_pare_12	D71	FsPath(C71)	s	<C:>
+case	fspath_pare_13	D72	FsPath(C72)	s	<a>
+case	fspath_pare_14	D73	FsPath(C73)	s	<C:\\a.b>
+case	fspath_pare_15	D74	FsPath(C74)	s	<C:/a>
+case	fspath_pare_16	D75	FsPath(C75)	s	<>
+case	fspath_pare_17	D76	FsPath(C76)	s	<>
+case	fspath_pare_18	D77	FsPath(C77)	s	<C:\\>
+case	fspath_driv_0	D78	FsPath(C78)	s	<C:>
+case	fspath_driv_1	D79	FsPath(C79)	s	<C:>
+case	fspath_driv_2	D80	FsPath(C80)	s	<C:>
+case	fspath_driv_3	D81	FsPath(C81)	s	<C:>
+case	fspath_driv_4	D82	FsPath(C82)	s	<C:>
+case	fspath_driv_5	D83	FsPath(C83)	s	<>
+case	fspath_driv_6	D84	FsPath(C84)	s	<>
+case	fspath_driv_7	D85	FsPath(C85)	s	<>
+case	fspath_driv_8	D86	FsPath(C86)	s	<>
+case	fspath_driv_9	D87	FsPath(C87)	s	<\\\\srv\\share>
+case	fspath_driv_10	D88	FsPath(C88)	s	<\\\\srv\\share>
+case	fspath_driv_11	D89	FsPath(C89)	s	<>
+case	fspath_driv_12	D90	FsPath(C90)	s	<C:>
+case	fspath_driv_13	D91	FsPath(C91)	s	<>
+case	fspath_driv_14	D92	FsPath(C92)	s	<C:>
+case	fspath_driv_15	D93	FsPath(C93)	s	<C:>
+case	fspath_driv_16	D94	FsPath(C94)	s	<>
+case	fspath_driv_17	D95	FsPath(C95)	s	<>
+case	fspath_driv_18	D96	FsPath(C96)	s	<C:>
+case	fspath_build_0	D97	FsPath(C97)	s	<C:\\a\\b>
+case	fspath_build_1	D98	FsPath(C98)	s	<C:\\a\\b>
+case	fspath_build_2	D99	FsPath(C99)	s	<C:\\a\\b>
+case	fspath_build_3	D100	FsPath(C100)	s	<C:\\a\\b>
+case	fspath_build_4	D101	FsPath(C101)	s	<b>
+case	fspath_build_5	D102	FsPath(C102)	s	<a>
+case	fspath_build_6	D103	FsPath(C103)	s	<C:b>
+case	fspath_build_7	D104	FsPath(C104)	s	<C:\\b>
+case	fspath_build_8	D105	FsPath(C105)	s	<a/b>
+case	fspath_build_9	D106	FsPath(C106)	s	<a/b>
+case	fspath_build_10	D107	FsPath(C107)	s	<>
+case	fspath_typename	D108	FsPath(C108)	s	FileSystemObject

@@ -17,11 +17,11 @@
 use crate::boundary::{error_number, excel_error, to_cell_value};
 use crate::convert::c_lng;
 use crate::error::{VbaError, VbaResult};
-use crate::variant::{Array, Object, Range, Variant};
+use crate::variant::{Object, Range, Variant};
+use crate::worksheet_arrays as arrays;
 use codcel_calculation_engine::condition_base;
 use codcel_calculation_engine::excel_error::ExcelError;
 use codcel_calculation_engine::lookup_and_reference::codcel_h_lookup::codcel_h_lookup;
-use codcel_calculation_engine::lookup_and_reference::codcel_index::codcel_index;
 use codcel_calculation_engine::lookup_and_reference::codcel_lookup::codcel_lookup;
 use codcel_calculation_engine::lookup_and_reference::codcel_v_lookup::codcel_v_lookup;
 use codcel_calculation_engine::lookup_and_reference::lookup_match::{approximate_order, approximate_position, LookupMatcher};
@@ -58,7 +58,13 @@ pub fn call(name: &str, args: &[Variant], form: Form) -> VbaResult<Variant> {
             .collect();
         return call(name, &loaded?, form);
     }
-    match evaluate(name, args)? {
+    let several = |a: &Variant| matches!(a, Variant::Object(Object::Range(r)) if !r.more.is_empty());
+    let evaluated = if args.iter().any(several) { evaluate_areas(name, args)? } else { evaluate(name, args)? };
+    match evaluated {
+        // The type of most members' result can't be an array.
+        Ok(Variant::Array(_)) if form == Form::WorksheetFunction && !ANY_RESULT.contains(&name.to_ascii_lowercase().as_str()) => {
+            Err(VbaError::type_mismatch())
+        }
         // A whole column holds its cells only down to the sheet's last used
         // one: the rest are blank, which COUNTBLANK counts.
         Ok(Variant::Double(n)) if name.eq_ignore_ascii_case("CountBlank") => Ok(Variant::Double(n + unheld(args))),
@@ -68,6 +74,69 @@ pub fn call(name: &str, args: &[Variant], form: Form) -> VbaResult<Variant> {
             Form::Application => Ok(Variant::Error(error_number(error))),
         },
     }
+}
+
+/// The members of Excel's `WorksheetFunction` that give a Variant; the others
+/// give a number, text or a Boolean.
+const ANY_RESULT: &[&str] = &[
+    "choose", "dget", "encodeurl", "filter", "filterxml", "frequency", "growth", "hlookup", "iferror", "ifna",
+    "index", "linest", "logest", "lookup", "minverse", "mmult", "mode_mult", "munit", "randarray", "rtd",
+    "sequence", "single", "sort", "sortby", "stockhistory", "transpose", "trend", "unique", "vlookup",
+    "webservice", "xlookup",
+];
+
+/// Functions that take any number of ranges: each area is one of them.
+const EACH_AREA: &[&str] = &[
+    "sum", "average", "min", "max", "count", "counta", "product", "var", "varp", "var_s", "var_p", "stdev", "stdevp",
+    "stdev_s", "stdev_p", "devsq", "avedev", "sumsq", "geomean", "harmean", "skew", "skew_p", "kurt", "median", "mode",
+    "mode_sngl", "and", "or", "xor", "npv", "subtotal", "aggregate",
+];
+
+/// Functions that read a list of numbers from one range: the areas' cells are
+/// one list.
+const ONE_LIST: &[&str] = &[
+    "large", "small", "percentile", "percentile_inc", "percentile_exc", "quartile", "quartile_inc", "quartile_exc",
+    "percentrank", "percentrank_inc", "percentrank_exc", "trimmean", "ztest", "z_test", "rank", "rank_eq", "rank_avg",
+    "frequency", "irr",
+];
+
+/// [`evaluate`] for a call with a Range of several areas, which most
+/// functions fail for.
+fn evaluate_areas(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelError>> {
+    let lower = name.to_ascii_lowercase();
+    let mut given: Vec<Variant> = Vec::with_capacity(args.len());
+    // `Index(r, 2, 1, 2)`: of the second area.
+    if lower == "index" {
+        if let Some(Variant::Object(Object::Range(r))) = args.first() {
+            let wanted = args.get(3).map_or(Ok(1), |n| crate::convert::c_lng(&n.default_value()))?;
+            let areas = r.areas();
+            let Some(area) = usize::try_from(wanted).ok().and_then(|n| areas.get(n.wrapping_sub(1))) else {
+                return Ok(Err(ExcelError::Ref));
+            };
+            given.push(Variant::Object(Object::Range(area.clone())));
+            given.extend(args.iter().skip(1).take(2).cloned());
+            return evaluate(name, &given);
+        }
+    }
+    for arg in args {
+        match arg {
+            Variant::Object(Object::Range(r)) if !r.more.is_empty() => {
+                let areas = r.areas().iter().map(|a| a.loaded().map(|a| a.into_owned())).collect::<VbaResult<Vec<_>>>()?;
+                if EACH_AREA.contains(&lower.as_str()) {
+                    given.extend(areas.into_iter().map(|a| Variant::Object(Object::Range(a))));
+                } else if ONE_LIST.contains(&lower.as_str()) {
+                    let cells = areas.into_iter().flat_map(|a| a.values).flatten().map(|v| vec![v]).collect();
+                    given.push(Variant::Object(Object::Range(Range::new(cells))));
+                } else if matches!(lower.as_str(), "match" | "vlookup" | "hlookup" | "lookup" | "xmatch") {
+                    return Ok(Err(ExcelError::Na));
+                } else {
+                    return Ok(Err(ExcelError::Value));
+                }
+            }
+            other => given.push(other.clone()),
+        }
+    }
+    evaluate(name, &given)
 }
 
 /// The cells of whole columns or rows among `args` that the Ranges don't
@@ -94,7 +163,24 @@ pub fn unable_to_get(function: &str) -> VbaError {
 /// is a VBA error (438 for a function Excel doesn't have).
 fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelError>> {
     let arg = |i: usize| args.get(i).cloned().unwrap_or(Variant::Missing);
-    Ok(match name.to_ascii_lowercase().as_str() {
+    let lower = name.to_ascii_lowercase();
+    if let Some(result) = arrays::call(&lower, args) {
+        return Ok(result);
+    }
+    if matches!(lower.as_str(), "trend" | "growth" | "linest" | "logest") {
+        // As many known x values as y values, along the same line.
+        if let (Some((rows, columns)), Some(x)) = (args.first().map(|_| size_of(args, 0)), given(args.get(1)).map(|_| size_of(args, 1))) {
+            let fits = x == (rows, columns) || (columns == 1 && x.0 == rows) || (rows == 1 && x.1 == columns);
+            if !fits {
+                return Ok(Err(ExcelError::Ref));
+            }
+        }
+    }
+    let one = |args: &[Variant]| evaluate(name, args).unwrap_or(Err(ExcelError::Value));
+    if let Some(result) = arrays::for_each(&lower, args, one) {
+        return Ok(result);
+    }
+    let result = match lower.as_str() {
         "sum" => numbers(args).and_then(|n| engine(codcel_sum(n))).map(Variant::Double),
         "max" => numbers(args).and_then(|n| engine(codcel_max(n))).map(Variant::Double),
         "min" => numbers(args).map(|n| Variant::Double(if n.is_empty() { 0.0 } else { n.into_iter().fold(f64::INFINITY, f64::min) })),
@@ -105,18 +191,19 @@ fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelErro
                 engine(codcel_average(n)).map(Variant::Double)
             }
         }),
-        "count" => Ok(Variant::Double(count(args, |v| matches!(v, Variant::Double(_) | Variant::Date(_) | Variant::Currency(_))) as f64)),
+        "count" => Ok(Variant::Double(count(args, |v| matches!(v, Variant::Double(_) | Variant::Date(_) | Variant::Currency(_) | Variant::Decimal(_))) as f64)),
         "counta" => Ok(Variant::Double(count(args, |v| !matches!(v, Variant::Empty)) as f64)),
         "power" => power(&arg(0), &arg(1)),
-        "round" => scalar(&arg(0)).and_then(|x| {
+        "round" => arrays::each(&arg(0), |x| {
+            let x = scalar(x)?;
             let d = scalar(&arg(1))?.trunc();
             engine(codcel_round(x, d as i32)).map(Variant::Double)
         }),
-        "vlookup" => vlookup(&arg(0), &arg(1), &arg(2), args.get(3)),
-        "match" => lookup_position(&arg(0), &arg(1), args.get(2)),
-        "index" => index(&arg(0), &arg(1), args.get(2)),
-        "hlookup" => hlookup(&arg(0), &arg(1), &arg(2), args.get(3)),
-        "lookup" => lookup(&arg(0), &arg(1), args.get(2)),
+        "vlookup" => arrays::each(&arg(0), |key| vlookup(key, &arg(1), &arg(2), args.get(3))),
+        "match" => arrays::each(&arg(0), |key| lookup_position(key, &arg(1), args.get(2))),
+        "hlookup" => arrays::each(&arg(0), |key| hlookup(key, &arg(1), &arg(2), args.get(3))),
+        "lookup" if args.len() == 2 || !arrays::is_several(&arg(0)) => lookup(&arg(0), &arg(1), args.get(2)),
+        "lookup" => arrays::each(&arg(0), |key| lookup(key, &arg(1), args.get(2))),
         "iserr" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::Error(n) if n != NA))),
         "iserror" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::Error(_)))),
         "isna" => Ok(Variant::Boolean(matches!(single(&arg(0)), Variant::Error(NA)))),
@@ -125,15 +212,21 @@ fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelErro
         "isnontext" => Ok(Variant::Boolean(!matches!(single(&arg(0)), Variant::String(_)))),
         "isnumber" => Ok(Variant::Boolean(is_number(&single(&arg(0))))),
         "iseven" | "isodd" => parity(&arg(0), name.eq_ignore_ascii_case("iseven")),
-        "iferror" => Ok(match single(&arg(0)) {
-            Variant::Error(_) => single(&arg(1)),
-            value => value,
+        "iferror" => arrays::each(&arg(0), |value| match value {
+            Variant::Error(_) => Ok(single(&arg(1))),
+            value => Ok(value.clone()),
         }),
-        "sumifs" | "countifs" | "averageifs" => ifs(&name.to_ascii_lowercase(), args),
-        "ifna" => Ok(match single(&arg(0)) {
-            Variant::Error(NA) => single(&arg(1)),
-            value => value,
+        "sumifs" | "countifs" | "averageifs" | "maxifs" | "minifs" => ifs(&lower, args),
+        "ifna" => arrays::each(&arg(0), |value| match value {
+            Variant::Error(NA) => Ok(single(&arg(1))),
+            value => Ok(value.clone()),
         }),
+        "isformula" => crate::cells::is_formula(&arg(0)).map_err(|_| ExcelError::Value),
+        // Bytes are characters outside the double-byte languages.
+        bytes @ ("findb" | "searchb" | "replaceb") => match generated(&bytes[..bytes.len() - 1], args) {
+            Some(result) => result,
+            None => return Err(VbaError::new(438)),
+        },
         total @ ("subtotal" | "aggregate") => match generated(total, &counted_cells(total, args)) {
             Some(result) => result,
             None => return Err(VbaError::new(438)),
@@ -142,7 +235,16 @@ fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelErro
             Some(result) => result,
             None => return Err(VbaError::new(438)),
         },
-    })
+    };
+    // `Trend` and `Growth` give a row for a row of new or known values.
+    let along_row = matches!(lower.as_str(), "trend" | "growth")
+        && [2, 1, 0].iter().find_map(|i| given(args.get(*i))).is_some_and(|v| table(v).len() == 1);
+    Ok(result.map(|value| match value {
+        Variant::Array(array) if along_row && array.bounds.len() == 2 => arrays::transposed(&Variant::Array(array)),
+        Variant::Array(_) => value,
+        value if arrays::ARRAYS.contains(&lower.as_str()) => arrays::rows_of(vec![vec![value]]),
+        value => value,
+    }))
 }
 
 /// The arguments of `Subtotal` or `Aggregate` without the cells Excel leaves
@@ -309,6 +411,8 @@ fn ifs(name: &str, args: &[Variant]) -> Result<Variant, ExcelError> {
     outcome(crate::settings::current_vba_format(|vf, strict| match name {
         "sumifs" => condition_base::sum_ifs(area_arg(args, 0), criteria, strict, vf),
         "averageifs" => condition_base::average_ifs(area_arg(args, 0), criteria, strict, vf),
+        "maxifs" => condition_base::max_ifs(area_arg(args, 0), criteria, strict, vf),
+        "minifs" => condition_base::min_ifs(area_arg(args, 0), criteria, strict, vf),
         _ => condition_base::count_ifs(criteria, vf),
     }))
 }
@@ -325,7 +429,7 @@ fn size_of(args: &[Variant], i: usize) -> (usize, usize) {
 }
 
 /// A value argument: a Range's top-left cell, anything else as it is.
-fn single(value: &Variant) -> Variant {
+pub(crate) fn single(value: &Variant) -> Variant {
     match value {
         Variant::Object(Object::Range(range)) => range.values.first().and_then(|row| row.first()).cloned().unwrap_or(Variant::Empty),
         other => other.clone(),
@@ -335,7 +439,7 @@ fn single(value: &Variant) -> Variant {
 fn is_number(value: &Variant) -> bool {
     matches!(
         value,
-        Variant::Byte(_) | Variant::Integer(_) | Variant::Long(_) | Variant::LongLong(_) | Variant::Single(_) | Variant::Double(_) | Variant::Currency(_) | Variant::Date(_)
+        Variant::Byte(_) | Variant::Integer(_) | Variant::Long(_) | Variant::LongLong(_) | Variant::Single(_) | Variant::Double(_) | Variant::Currency(_) | Variant::Decimal(_) | Variant::Date(_)
     )
 }
 
@@ -372,7 +476,7 @@ fn lookup(key: &Variant, vector: &Variant, result: Option<&Variant>) -> Result<V
     engine(codcel_lookup(key, flat(vector), given(result).map(flat))).map(from_engine)
 }
 
-fn engine<T>(result: Result<T, Box<dyn Error + Send + Sync>>) -> Result<T, ExcelError> {
+pub(crate) fn engine<T>(result: Result<T, Box<dyn Error + Send + Sync>>) -> Result<T, ExcelError> {
     result.map_err(|e| ExcelError::from_err(e.as_ref()))
 }
 
@@ -396,6 +500,7 @@ fn numbers(args: &[Variant]) -> Result<Vec<f64>, ExcelError> {
                         Variant::Error(n) => return Err(excel_error(n)),
                         Variant::Double(x) | Variant::Date(x) => out.push(x),
                         Variant::Currency(c) => out.push(c.to_f64()),
+                        Variant::Decimal(d) => out.push(d.to_f64()),
                         Variant::Integer(n) => out.push(f64::from(n)),
                         Variant::Long(n) => out.push(f64::from(n)),
                         Variant::LongLong(n) => out.push(n as f64),
@@ -413,7 +518,7 @@ fn numbers(args: &[Variant]) -> Result<Vec<f64>, ExcelError> {
 
 /// One value passed directly, as Excel reads a number: TRUE is 1, Empty 0,
 /// text if it reads as a number; an error value is itself.
-fn scalar(value: &Variant) -> Result<f64, ExcelError> {
+pub(crate) fn scalar(value: &Variant) -> Result<f64, ExcelError> {
     match value.default_value() {
         Variant::Error(n) => Err(excel_error(n)),
         Variant::Boolean(b) => Ok(if b { 1.0 } else { 0.0 }),
@@ -451,7 +556,7 @@ fn power(base: &Variant, exponent: &Variant) -> Result<Variant, ExcelError> {
 
 /// A table argument as rows of engine values: a Range's cells, a 2-D array's
 /// rows, a 1-D array as one row.
-fn table(value: &Variant) -> Vec<Vec<Value>> {
+pub(crate) fn table(value: &Variant) -> Vec<Vec<Value>> {
     match value {
         Variant::Object(Object::Range(range)) => {
             range.values.iter().map(|row| row.iter().map(to_cell_value).collect()).collect()
@@ -472,7 +577,7 @@ fn table(value: &Variant) -> Vec<Vec<Value>> {
 /// The cells a lookup searches. Excel halves a range to search it, so which cell it finds in one
 /// that is not sorted depends on its length, and a whole column holds only its first cells (see
 /// `Range::size`). It gets as many blank cells as it takes to find the same.
-fn searched(value: &Variant) -> Vec<Vec<Value>> {
+pub(crate) fn searched(value: &Variant) -> Vec<Vec<Value>> {
     let mut cells = table(value);
     let Variant::Object(Object::Range(range)) = value else { return cells };
     let Some((rows, columns)) = range.size else { return cells };
@@ -492,21 +597,12 @@ fn searched_length(mut length: usize, held: usize) -> usize {
     length
 }
 
-/// An engine value as a VBA result: a range of several cells is a 1-based 2-D
-/// array.
+/// An engine value as a VBA result: a range of several cells is an array.
 fn from_engine(value: Value) -> Variant {
     match value {
         Value::AreaValue(rows) if rows.len() == 1 && rows[0].len() == 1 => crate::boundary::from_value(&rows[0][0]),
         Value::AreaValue(rows) => {
-            let (r, c) = (rows.len(), rows.first().map_or(0, Vec::len));
-            let mut items = Vec::with_capacity(r * c);
-            for j in 0..c {
-                for row in &rows {
-                    items.push(row.get(j).map_or(Variant::Empty, crate::boundary::from_value));
-                }
-            }
-            let bounds = vec![(1, r as i32), (1, c as i32)];
-            Variant::Array(Box::new(Array { bounds, items, element: crate::convert::VbaType::Variant, fixed: false }))
+            arrays::rows_of(rows.iter().map(|row| row.iter().map(crate::boundary::from_value).collect()).collect())
         }
         // A list (FREQUENCY, TREND, MODE.MULT) is one column, as the transpiler reads it.
         Value::VecValue(items) => from_engine(Value::AreaValue(items.into_iter().map(|v| vec![v]).collect())),
@@ -521,7 +617,7 @@ fn whole(value: &Variant) -> Result<i32, ExcelError> {
     }
 }
 
-fn given(arg: Option<&Variant>) -> Option<&Variant> {
+pub(crate) fn given(arg: Option<&Variant>) -> Option<&Variant> {
     arg.filter(|v| !matches!(v, Variant::Missing))
 }
 
@@ -543,12 +639,6 @@ fn vlookup(key: &Variant, range: &Variant, column: &Variant, approximate: Option
         }
     };
     engine(codcel_v_lookup(key, searched(range), index, approximate)).map(from_engine)
-}
-
-/// Excel's `INDEX(array, row[, column])`.
-fn index(array: &Variant, row: &Variant, column: Option<&Variant>) -> Result<Variant, ExcelError> {
-    let column = given(column).map(whole).transpose()?;
-    engine(codcel_index(table(array), whole(row)?, column)).map(from_engine)
 }
 
 /// Excel's `MATCH(key, array[, type])`: the 1-based position (a Double), or

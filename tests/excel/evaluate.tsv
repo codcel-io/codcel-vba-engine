@@ -1,0 +1,247 @@
+# Excel's saved results for the evaluate VBA test workbook. Generated; don't edit.
+sheet	evaluate	36	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	evof_sum
+cell	B2	s	EvOf
+cell	C2	s	sum
+cell	D2	n	9.0
+cell	A3	s	evof_cell
+cell	B3	s	EvOf
+cell	C3	s	cell
+cell	D3	n	3.0
+cell	A4	s	evof_product
+cell	B4	s	EvOf
+cell	C4	s	product
+cell	D4	n	10.0
+cell	A5	s	evof_text
+cell	B5	s	EvOf
+cell	C5	s	text
+cell	D5	s	X!
+cell	A6	s	evof_name
+cell	B6	s	EvOf
+cell	C6	s	name
+cell	D6	n	0.2
+cell	A7	s	evof_named_range
+cell	B7	s	EvOf
+cell	C7	s	named_range
+cell	D7	n	1.0
+cell	A8	s	evof_named_text
+cell	B8	s	EvOf
+cell	C8	s	named_text
+cell	D8	s	Rates
+cell	A9	s	evof_named_formula
+cell	B9	s	EvOf
+cell	C9	s	named_formula
+cell	D9	n	18.0
+cell	A10	s	evof_table
+cell	B10	s	EvOf
+cell	C10	s	table
+cell	D10	n	0.4
+cell	A11	s	evof_error
+cell	B11	s	EvOf
+cell	C11	s	error
+cell	D11	e	#DIV/0!
+cell	A12	s	evof_number
+cell	B12	s	EvOf
+cell	C12	s	number
+cell	D12	n	14.0
+cell	A13	s	evof_string
+cell	B13	s	EvOf
+cell	C13	s	string
+cell	D13	s	abc
+cell	A14	s	evof_bool
+cell	B14	s	EvOf
+cell	C14	s	bool
+cell	D14	b	TRUE
+cell	A15	s	evof_percent
+cell	B15	s	EvOf
+cell	C15	s	percent
+cell	D15	n	0.5
+cell	A16	s	evof_active
+cell	B16	s	EvOf
+cell	C16	s	active
+cell	D16	s	Id
+cell	A17	s	evof_equals
+cell	B17	s	EvOf
+cell	C17	s	equals
+cell	D17	n	2.0
+cell	A18	s	evof_match
+cell	B18	s	EvOf
+cell	C18	s	match
+cell	D18	n	2.0
+cell	A19	s	evof_blank
+cell	B19	s	EvOf
+cell	C19	s	blank
+cell	D19	n	0.0
+cell	A20	s	evof_blank_sum
+cell	B20	s	EvOf
+cell	C20	s	blank_sum
+cell	D20	n	1.0
+cell	A21	s	evof_date
+cell	B21	s	EvOf
+cell	C21	s	date
+cell	D21	n	45293.0
+cell	A22	s	evof_brackets
+cell	B22	s	EvOf
+cell	C22	s	brackets
+cell	D22	n	9.0
+cell	A23	s	evof_brackets_cell
+cell	B23	s	EvOf
+cell	C23	s	brackets_cell
+cell	D23	n	3.0
+cell	A24	s	evof_brackets_name
+cell	B24	s	EvOf
+cell	C24	s	brackets_name
+cell	D24	n	0.2
+cell	A25	s	evof_brackets_address
+cell	B25	s	EvOf
+cell	C25	s	brackets_address
+cell	D25	s	A1:B2
+cell	A26	s	evof_brackets_table
+cell	B26	s	EvOf
+cell	C26	s	brackets_table
+cell	D26	s	C3:C4
+cell	A27	s	evof_sheet
+cell	B27	s	EvOf
+cell	C27	s	sheet
+cell	D27	n	3.0
+cell	A28	s	evof_sheet_sum
+cell	B28	s	EvOf
+cell	C28	s	sheet_sum
+cell	D28	n	3.0
+cell	A29	s	evof_app
+cell	B29	s	EvOf
+cell	C29	s	app
+cell	D29	n	12.0
+cell	A30	s	evof_typename_cell
+cell	B30	s	EvOf
+cell	C30	s	typename_cell
+cell	D30	s	Range
+cell	A31	s	evof_typename_sum
+cell	B31	s	EvOf
+cell	C31	s	typename_sum
+cell	D31	s	Double
+cell	A32	s	evof_typename_int
+cell	B32	s	EvOf
+cell	C32	s	typename_int
+cell	D32	s	Double
+cell	A33	s	evof_typename_date
+cell	B33	s	EvOf
+cell	C33	s	typename_date
+cell	D33	s	Double
+cell	A34	s	evof_typename_error
+cell	B34	s	EvOf
+cell	C34	s	typename_error
+cell	D34	s	Error
+cell	A35	s	evof_offset
+cell	B35	s	EvOf
+cell	C35	s	offset
+cell	D35	n	4.0
+cell	A36	s	evof_with_const
+cell	B36	s	EvOf
+cell	C36	s	with_const
+cell	D36	n	9.0
+sheet	Data	3	3
+cell	A1	n	1.0
+cell	B1	n	2.0
+cell	C1	s	x
+cell	A2	n	3.0
+cell	B2	n	4.0
+cell	C2	s	y
+cell	A3	n	5.0
+cell	B3	n	6.0
+cell	C3	s	X
+sheet	T	4	3
+cell	B2	s	Name
+cell	C2	s	Rate
+cell	B3	s	Ann
+cell	C3	n	0.1
+cell	B4	s	Bob
+cell	C4	n	0.3
+sheet	Evaluated	19	2
+cell	A1	s	SUM(Data!A1:A3)
+cell	B1	n	9.0
+cell	A2	s	SUMPRODUCT((Data!A1:A3>1)*Data!B1:B3)
+cell	B2	n	10.0
+cell	A3	s	UPPER(Data!C1)&"!"
+cell	B3	s	X!
+cell	A4	s	TaxRate
+cell	B4	n	0.2
+cell	A5	s	Title
+cell	B5	s	Rates
+cell	A6	s	Twice
+cell	B6	n	18.0
+cell	A7	s	SUM(People[Rate])
+cell	B7	n	0.4
+cell	A8	s	1/0
+cell	B8	e	#DIV/0!
+cell	A9	s	2+3*4
+cell	B9	n	14.0
+cell	A10	s	"abc"
+cell	B10	s	abc
+cell	A11	s	1=1
+cell	B11	b	TRUE
+cell	A12	s	50%
+cell	B12	n	0.5
+cell	A13	s	MATCH("y",Data!C1:C3,0)
+cell	B13	n	2.0
+cell	A14	s	Data!F9+1
+cell	B14	n	1.0
+cell	A15	s	DATE(2024,1,2)
+cell	B15	d	45293.0
+cell	A16	s	1+1
+cell	B16	n	2.0
+cell	A17	s	1
+cell	B17	n	1.0
+cell	A18	s	SUM(Data!B1:B3)
+cell	B18	n	12.0
+cell	A19	s	SUM(A1:B1)
+cell	B19	n	3.0
+name	Block	Data	$A$1:$B$3
+name	Data!Own	Data	$C$1
+name	Parts	Data	$A$1,$C$3
+table	T	People	2,2,4,3	true	false	false	Name	Rate
+defined	Block	Data!$A$1:$B$3
+defined	Data!Own	Data!$C$1
+defined	Parts	Data!$A$1,Data!$C$3
+defined	TaxRate	0.2
+defined	Title	"Rates"
+defined	Twice	SUM(Data!$A$1:$A$3)*2
+code	Data	Figures
+case	evof_sum	D2	EvOf(C2)	n	9.0
+case	evof_cell	D3	EvOf(C3)	n	3.0
+case	evof_product	D4	EvOf(C4)	n	10.0
+case	evof_text	D5	EvOf(C5)	s	X!
+case	evof_name	D6	EvOf(C6)	n	0.2
+case	evof_named_range	D7	EvOf(C7)	n	1.0
+case	evof_named_text	D8	EvOf(C8)	s	Rates
+case	evof_named_formula	D9	EvOf(C9)	n	18.0
+case	evof_table	D10	EvOf(C10)	n	0.4
+case	evof_error	D11	EvOf(C11)	e	#DIV/0!
+case	evof_number	D12	EvOf(C12)	n	14.0
+case	evof_string	D13	EvOf(C13)	s	abc
+case	evof_bool	D14	EvOf(C14)	b	TRUE
+case	evof_percent	D15	EvOf(C15)	n	0.5
+case	evof_active	D16	EvOf(C16)	s	Id
+case	evof_equals	D17	EvOf(C17)	n	2.0
+case	evof_match	D18	EvOf(C18)	n	2.0
+case	evof_blank	D19	EvOf(C19)	n	0.0
+case	evof_blank_sum	D20	EvOf(C20)	n	1.0
+case	evof_date	D21	EvOf(C21)	n	45293.0
+case	evof_brackets	D22	EvOf(C22)	n	9.0
+case	evof_brackets_cell	D23	EvOf(C23)	n	3.0
+case	evof_brackets_name	D24	EvOf(C24)	n	0.2
+case	evof_brackets_address	D25	EvOf(C25)	s	A1:B2
+case	evof_brackets_table	D26	EvOf(C26)	s	C3:C4
+case	evof_sheet	D27	EvOf(C27)	n	3.0
+case	evof_sheet_sum	D28	EvOf(C28)	n	3.0
+case	evof_app	D29	EvOf(C29)	n	12.0
+case	evof_typename_cell	D30	EvOf(C30)	s	Range
+case	evof_typename_sum	D31	EvOf(C31)	s	Double
+case	evof_typename_int	D32	EvOf(C32)	s	Double
+case	evof_typename_date	D33	EvOf(C33)	s	Double
+case	evof_typename_error	D34	EvOf(C34)	s	Error
+case	evof_offset	D35	EvOf(C35)	n	4.0
+case	evof_with_const	D36	EvOf(C36)	n	9.0

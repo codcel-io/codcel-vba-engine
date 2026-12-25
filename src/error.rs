@@ -14,6 +14,10 @@ pub struct VbaError {
     pub description: String,
     /// The source `Err.Raise` was given; None for the project's name.
     pub source: Option<String>,
+    /// The help file `Err.Raise` was given; None for VBA's own.
+    pub help_file: Option<String>,
+    /// The help topic `Err.Raise` was given; None for the number's own.
+    pub help_context: Option<i32>,
 }
 
 pub type VbaResult<T> = Result<T, VbaError>;
@@ -45,16 +49,19 @@ pub const ARGUMENT_NOT_OPTIONAL: i32 = 449;
 /// run stops, the cell is calculated, and the function runs again; error
 /// handlers don't catch it.
 pub const PENDING: i32 = i32::MIN;
+/// Not a VBA error: the `End` statement, which stops the function past every
+/// error handler ([`crate::control::end`]).
+pub const ENDED: i32 = i32::MIN + 1;
 
 impl VbaError {
     /// The error `number` with VBA's own description of it.
     pub fn new(number: i32) -> Self {
-        Self { number, description: description(number).to_string(), source: None }
+        Self { number, description: description(number).to_string(), source: None, help_file: None, help_context: None }
     }
 
     /// An error with the caller's description, as `Err.Raise n, , text` gives.
     pub fn with_description(number: i32, description: impl Into<String>) -> Self {
-        Self { number, description: description.into(), source: None }
+        Self { number, description: description.into(), source: None, help_file: None, help_context: None }
     }
 
     pub fn invalid_call() -> Self {
@@ -81,9 +88,9 @@ impl VbaError {
         Self::new(INVALID_USE_OF_NULL)
     }
 
-    /// Whether this is [`PENDING`], which `On Error` doesn't catch.
+    /// Whether this is [`PENDING`] or [`ENDED`], which `On Error` doesn't catch.
     pub fn is_pending(&self) -> bool {
-        self.number == PENDING
+        matches!(self.number, PENDING | ENDED)
     }
 }
 

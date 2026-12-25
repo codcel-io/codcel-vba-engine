@@ -104,6 +104,7 @@ fn format_value(value: &Variant, fmt: &str, weeks: Weeks) -> VbaResult<VbaString
             return Ok(own.shown_as(&format_text(&text.to_shown_string(), &sections)));
         }
     };
+    let exact = exact_text(value);
     Ok(locales.text(|regional| {
         // "Short Date" and the like are another pattern in each locale.
         let named = named(fmt, regional);
@@ -111,8 +112,8 @@ fn format_value(value: &Variant, fmt: &str, weeks: Weeks) -> VbaResult<VbaString
         let sections = split_sections(named.as_deref().unwrap_or(fmt));
         match kind {
             Kind::Date => format_date(number, sections.first().copied().unwrap_or(""), regional, weeks),
-            _ if currency => currency_text(&regional.localise_number(&plain_number(number, 2, true, true)), number, false, regional),
-            _ => format_number(number, &sections, &regional.decimal, &regional.group),
+            _ if currency => currency_text(&regional.localise_number(&plain_number(number, exact.as_deref(), 2, true, true)), number, false, regional),
+            _ => format_number(number, exact.as_deref(), &sections, &regional.decimal, &regional.group),
         }
     }))
 }
@@ -204,7 +205,7 @@ fn decimals(value: Option<&Variant>) -> VbaResult<usize> {
 
 /// `x`'s magnitude with `decimals` decimals, in `.`/`,` form: grouped when
 /// `group`, and "0.5" or ".5" by `leading`.
-fn plain_number(x: f64, decimals: usize, leading: bool, group: bool) -> String {
+fn plain_number(x: f64, exact: Option<&str>, decimals: usize, leading: bool, group: bool) -> String {
     let int = match (group, leading) {
         (true, true) => "#,##0",
         (true, false) => "#,###",
@@ -216,7 +217,7 @@ fn plain_number(x: f64, decimals: usize, leading: bool, group: bool) -> String {
     } else {
         format!("{int}.{}", "0".repeat(decimals))
     };
-    let text = format_number(x.abs(), &[&pattern], ".", ",");
+    let text = format_number(x.abs(), exact, &[&pattern], ".", ",");
     if text.is_empty() {
         "0".to_string()
     } else {
@@ -276,7 +277,7 @@ pub fn format_number_fn(
     let Some(x) = format_operand(value)? else {
         return Ok(empty_text());
     };
-    let magnitude = plain_number(x, d, lead, grp);
+    let magnitude = plain_number(x, exact_text(value).as_deref(), d, lead, grp);
     let text = Locales::current().text(|r| signed(x, r.localise_number(&magnitude), paren));
     Ok(Variant::String(text))
 }
@@ -300,7 +301,8 @@ pub fn format_percent(
         return Ok(empty_text());
     };
     let x = x * 100.0;
-    let magnitude = format!("{}%", plain_number(x, d, lead, grp));
+    let exact = exact_text(value).map(|text| format!("{text}E2"));
+    let magnitude = format!("{}%", plain_number(x, exact.as_deref(), d, lead, grp));
     let text = Locales::current().text(|r| signed(x, r.localise_number(&magnitude), paren));
     Ok(Variant::String(text))
 }
@@ -323,7 +325,8 @@ pub fn format_currency(
     let Some(x) = format_operand(value)? else {
         return Ok(empty_text());
     };
-    let text = Locales::current().text(|r| currency_text(&r.localise_currency(&plain_number(x, d, lead, grp)), x, paren, r));
+    let exact = exact_text(value);
+    let text = Locales::current().text(|r| currency_text(&r.localise_currency(&plain_number(x, exact.as_deref(), d, lead, grp)), x, paren, r));
     Ok(Variant::String(text))
 }
 
@@ -490,10 +493,14 @@ fn pieces(section: &str) -> Vec<Piece> {
 /// `x` (>= 0) with `decimals` decimals, rounded half away from zero on its
 /// 15-significant-digit form: (integer digits, decimal digits).
 fn fixed(x: f64, decimals: usize) -> (String, String) {
-    let plain = double_to_text(x);
+    fixed_text(&double_to_text(x), decimals)
+}
+
+/// [`fixed`] of a number's text.
+fn fixed_text(plain: &str, decimals: usize) -> (String, String) {
     let (mantissa, exponent) = match plain.split_once('E') {
         Some((m, e)) => (m.to_string(), e.parse::<i32>().unwrap_or(0)),
-        None => (plain.clone(), 0),
+        None => (plain.to_string(), 0),
     };
     let (int_part, frac_part) = mantissa.split_once('.').unwrap_or((&mantissa, ""));
     let mut digits: Vec<u8> = format!("{int_part}{frac_part}").bytes().map(|b| b - b'0').collect();
@@ -530,8 +537,17 @@ fn fixed(x: f64, decimals: usize) -> (String, String) {
     (int_digits, frac_digits)
 }
 
-/// `x` in a pattern's section for it, with the separators given.
-fn format_number(x: f64, sections: &[&str], decimal: &str, group: &str) -> String {
+/// A Decimal's magnitude with every digit, which a Double doesn't have.
+fn exact_text(value: &Variant) -> Option<String> {
+    match value.default_value() {
+        Variant::Decimal(d) => Some(d.abs().to_string()),
+        _ => None,
+    }
+}
+
+/// `x` in a pattern's section for it, with the separators given. `exact` is
+/// [`exact_text`].
+fn format_number(x: f64, exact: Option<&str>, sections: &[&str], decimal: &str, group: &str) -> String {
     let (section, value, sign) = if x < 0.0 && sections.len() >= 2 {
         (sections[1], -x, "")
     } else if x == 0.0 && sections.len() >= 3 {
@@ -570,7 +586,15 @@ fn format_number(x: f64, sections: &[&str], decimal: &str, group: &str) -> Strin
             (i, f, e)
         }
         _ => {
-            let (i, f) = fixed(value, frac_slots.len());
+            let (i, f) = match exact {
+                Some(text) => {
+                    // `text` may have an exponent already (`FormatPercent`).
+                    let (digits, e) = text.split_once('E').unwrap_or((text, "0"));
+                    let e = e.parse::<usize>().unwrap_or(0) + 2 * percent;
+                    fixed_text(&format!("{digits}E{e}"), frac_slots.len())
+                },
+                None => fixed(value, frac_slots.len()),
+            };
             (i, f, 0)
         }
     };

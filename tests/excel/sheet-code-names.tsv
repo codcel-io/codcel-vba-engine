@@ -42,6 +42,8 @@ cell	B3	s	x
 cell	C3	n	4.0
 sheet	Data	1	1
 cell	A1	s	d
+code	Tax rates	wsRates
+code	Data	shData
 case	code_cell	C2	code_cell()	n	1.5
 case	code_cells	E3	code_cells(C3,D3)	n	4.0
 case	code_name	C4	code_name()	s	Tax rates2Tax rates

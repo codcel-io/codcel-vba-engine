@@ -1,0 +1,1176 @@
+# Excel's saved results for the worksheet-newer VBA test workbook. Generated; don't edit.
+sheet	worksheet-newer	224	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	nwtext_concat
+cell	B2	s	NwText
+cell	C2	s	concat
+cell	D2	s	String a1TRUE2.5
+cell	A3	s	nwtext_concat_range
+cell	B3	s	NwText
+cell	C3	s	concat_range
+cell	D3	s	String apple5Pear3fig8
+cell	A4	s	nwtext_concat_blank
+cell	B4	s	NwText
+cell	C4	s	concat_blank
+cell	D4	s	String |
+cell	A5	s	nwtext_concat_array
+cell	B5	s	NwText
+cell	C5	s	concat_array
+cell	D5	s	String x2
+cell	A6	s	nwtext_concat_date
+cell	B6	s	NwText
+cell	C6	s	concat_date
+cell	D6	s	String 45356
+cell	A7	s	nwtext_concat_error
+cell	B7	s	NwText
+cell	C7	s	concat_error
+cell	D7	s	error 1004
+cell	A8	s	nwtext_concat_bool
+cell	B8	s	NwText
+cell	C8	s	concat_bool
+cell	D8	s	String TRUE
+cell	A9	s	nwtext_concat_vdate
+cell	B9	s	NwText
+cell	C9	s	concat_vdate
+cell	D9	s	String 3/5/2024
+cell	A10	s	nwtext_join
+cell	B10	s	NwText
+cell	C10	s	join
+cell	D10	s	String apple, Pear, fig, apple, kiwi, FIG, banana
+cell	A11	s	nwtext_join_keep
+cell	B11	s	NwText
+cell	C11	s	join_keep
+cell	D11	s	String apple,Pear,fig,apple,,kiwi,FIG,banana
+cell	A12	s	nwtext_join_items
+cell	B12	s	NwText
+cell	C12	s	join_items
+cell	D12	s	String a-3-TRUE
+cell	A13	s	nwtext_join_items_keep
+cell	B13	s	NwText
+cell	C13	s	join_items_keep
+cell	D13	s	String a--3
+cell	A14	s	nwtext_join_array
+cell	B14	s	NwText
+cell	C14	s	join_array
+cell	D14	s	String 1;2;3
+cell	A15	s	nwtext_join_2d
+cell	B15	s	NwText
+cell	C15	s	join_2d
+cell	D15	s	String 1|2|3|q
+cell	A16	s	nwtext_join_error
+cell	B16	s	NwText
+cell	C16	s	join_error
+cell	D16	s	error 1004
+cell	A17	s	nwtext_join_empty_delim
+cell	B17	s	NwText
+cell	C17	s	join_empty_delim
+cell	D17	s	String applePearfig
+cell	A18	s	nwtext_join_range_delim
+cell	B18	s	NwText
+cell	C18	s	join_range_delim
+cell	D18	s	String 1a2a3
+cell	A19	s	nwtext_join_num_flag
+cell	B19	s	NwText
+cell	C19	s	join_num_flag
+cell	D19	s	String a,,b
+cell	A20	s	nwtext_join_nothing
+cell	B20	s	NwText
+cell	C20	s	join_nothing
+cell	D20	s	String 
+cell	A21	s	nwtext_v2t
+cell	B21	s	NwText
+cell	C21	s	v2t
+cell	D21	s	String a
+cell	A22	s	nwtext_v2t_strict
+cell	B22	s	NwText
+cell	C22	s	v2t_strict
+cell	D22	s	String "a"
+cell	A23	s	nwtext_v2t_num
+cell	B23	s	NwText
+cell	C23	s	v2t_num
+cell	D23	s	String 1.5
+cell	A24	s	nwtext_v2t_bool
+cell	B24	s	NwText
+cell	C24	s	v2t_bool
+cell	D24	s	String TRUE
+cell	A25	s	nwtext_v2t_cell
+cell	B25	s	NwText
+cell	C25	s	v2t_cell
+cell	D25	s	String "apple"
+cell	A26	s	nwtext_v2t_quote
+cell	B26	s	NwText
+cell	C26	s	v2t_quote
+cell	D26	s	String "a""b"
+cell	A27	s	nwtext_v2t_date
+cell	B27	s	NwText
+cell	C27	s	v2t_date
+cell	D27	s	String 45356
+cell	A28	s	nwtext_v2t_err
+cell	B28	s	NwText
+cell	C28	s	v2t_err
+cell	D28	s	String #DIV/0!
+cell	A29	s	nwtext_v2t_bad
+cell	B29	s	NwText
+cell	C29	s	v2t_bad
+cell	D29	s	error 1004
+cell	A30	s	nwtext_a2t
+cell	B30	s	NwText
+cell	C30	s	a2t
+cell	D30	s	String 1, 2, 3, q
+cell	A31	s	nwtext_a2t_strict
+cell	B31	s	NwText
+cell	C31	s	a2t_strict
+cell	D31	s	String {1,2;3,"q"}
+cell	A32	s	nwtext_a2t_mixed
+cell	B32	s	NwText
+cell	C32	s	a2t_mixed
+cell	D32	s	String {#DIV/0!,45356,TRUE,"x",1.5}
+cell	A33	s	nwtext_a2t_mixed0
+cell	B33	s	NwText
+cell	C33	s	a2t_mixed0
+cell	D33	s	String #DIV/0!, 45356, TRUE, x, 1.5
+cell	A34	s	nwtext_a2t_blank
+cell	B34	s	NwText
+cell	C34	s	a2t_blank
+cell	D34	s	String {"apple",2;,7;"kiwi",}
+cell	A35	s	nwtext_a2t_blank0
+cell	B35	s	NwText
+cell	C35	s	a2t_blank0
+cell	D35	s	String apple, 2, , 7, kiwi, 
+cell	A36	s	nwtext_a2t_array
+cell	B36	s	NwText
+cell	C36	s	a2t_array
+cell	D36	s	String {1,"b"}
+cell	A37	s	nwtext_url
+cell	B37	s	NwText
+cell	C37	s	url
+cell	D37	s	String a%20b%26c%3D1%2F2%3Fx
+cell	A38	s	nwtext_url_accent
+cell	B38	s	NwText
+cell	C38	s	url_accent
+cell	D38	s	String caf%C3%A9%20%E2%82%AC
+cell	A39	s	nwtext_url_plain
+cell	B39	s	NwText
+cell	C39	s	url_plain
+cell	D39	s	String AZaz09-_.%7E%21%2A%28%29%27
+cell	A40	s	nwtext_url_number
+cell	B40	s	NwText
+cell	C40	s	url_number
+cell	D40	s	String 1.5
+cell	A41	s	nwtext_findb
+cell	B41	s	NwText
+cell	C41	s	findb
+cell	D41	s	Double 3
+cell	A42	s	nwtext_findb_start
+cell	B42	s	NwText
+cell	C42	s	findb_start
+cell	D42	s	Double 6
+cell	A43	s	nwtext_findb_none
+cell	B43	s	NwText
+cell	C43	s	findb_none
+cell	D43	s	error 1004
+cell	A44	s	nwtext_findb_case
+cell	B44	s	NwText
+cell	C44	s	findb_case
+cell	D44	s	Double 2
+cell	A45	s	nwtext_searchb
+cell	B45	s	NwText
+cell	C45	s	searchb
+cell	D45	s	Double 3
+cell	A46	s	nwtext_searchb_wild
+cell	B46	s	NwText
+cell	C46	s	searchb_wild
+cell	D46	s	Double 3
+cell	A47	s	nwtext_searchb_none
+cell	B47	s	NwText
+cell	C47	s	searchb_none
+cell	D47	s	error 1004
+cell	A48	s	nwtext_replaceb
+cell	B48	s	NwText
+cell	C48	s	replaceb
+cell	D48	s	String aXYef
+cell	A49	s	nwtext_replaceb_accent
+cell	B49	s	NwText
+cell	C49	s	replaceb_accent
+cell	D49	s	String cafes
+cell	A50	s	nwtext_app_join_error
+cell	B50	s	NwText
+cell	C50	s	app_join_error
+cell	D50	s	error value 2007
+cell	A51	s	nwtext_app_concat
+cell	B51	s	NwText
+cell	C51	s	app_concat
+cell	D51	s	String ab
+cell	A52	s	nwtext_app_findb_none
+cell	B52	s	NwText
+cell	C52	s	app_findb_none
+cell	D52	s	error value 2015
+cell	A53	s	nwlookup_x
+cell	B53	s	NwLookup
+cell	C53	s	x
+cell	D53	s	Range 8
+cell	A54	s	nwlookup_x_case
+cell	B54	s	NwLookup
+cell	C54	s	x_case
+cell	D54	s	Range 3
+cell	A55	s	nwlookup_x_missing
+cell	B55	s	NwLookup
+cell	C55	s	x_missing
+cell	D55	s	error 1004
+cell	A56	s	nwlookup_x_default
+cell	B56	s	NwLookup
+cell	C56	s	x_default
+cell	D56	s	String none
+cell	A57	s	nwlookup_x_default_num
+cell	B57	s	NwLookup
+cell	C57	s	x_default_num
+cell	D57	s	Double 0
+cell	A58	s	nwlookup_x_last
+cell	B58	s	NwLookup
+cell	C58	s	x_last
+cell	D58	s	Range 2
+cell	A59	s	nwlookup_x_smaller
+cell	B59	s	NwLookup
+cell	C59	s	x_smaller
+cell	D59	s	Range Pear
+cell	A60	s	nwlookup_x_larger
+cell	B60	s	NwLookup
+cell	C60	s	x_larger
+cell	D60	s	Range apple
+cell	A61	s	nwlookup_x_wild
+cell	B61	s	NwLookup
+cell	C61	s	x_wild
+cell	D61	s	Range 3
+cell	A62	s	nwlookup_x_nowild
+cell	B62	s	NwLookup
+cell	C62	s	x_nowild
+cell	D62	s	String no
+cell	A63	s	nwlookup_x_binary
+cell	B63	s	NwLookup
+cell	C63	s	x_binary
+cell	D63	s	Range kiwi
+cell	A64	s	nwlookup_x_horizontal
+cell	B64	s	NwLookup
+cell	C64	s	x_horizontal
+cell	D64	s	Range c
+cell	A65	s	nwlookup_x_row
+cell	B65	s	NwLookup
+cell	C65	s	x_row
+cell	D65	s	error 13
+cell	A66	s	nwlookup_x_column
+cell	B66	s	NwLookup
+cell	C66	s	x_column
+cell	D66	s	error 13
+cell	A67	s	nwlookup_x_blank
+cell	B67	s	NwLookup
+cell	C67	s	x_blank
+cell	D67	s	Range 
+cell	A68	s	nwlookup_x_array
+cell	B68	s	NwLookup
+cell	C68	s	x_array
+cell	D68	s	String b
+cell	A69	s	nwlookup_x_sizes
+cell	B69	s	NwLookup
+cell	C69	s	x_sizes
+cell	D69	s	error 1004
+cell	A70	s	nwlookup_x_mode_bad
+cell	B70	s	NwLookup
+cell	C70	s	x_mode_bad
+cell	D70	s	error 1004
+cell	A71	s	nwlookup_x_err_cell
+cell	B71	s	NwLookup
+cell	C71	s	x_err_cell
+cell	D71	s	Range x
+cell	A72	s	nwlookup_x_err_value
+cell	B72	s	NwLookup
+cell	C72	s	x_err_value
+cell	D72	s	error value 2007
+cell	A73	s	nwlookup_x_many
+cell	B73	s	NwLookup
+cell	C73	s	x_many
+cell	D73	s	1-3:St N;St N;St -;
+cell	A74	s	nwlookup_m
+cell	B74	s	NwLookup
+cell	C74	s	m
+cell	D74	s	Double 3
+cell	A75	s	nwlookup_m_missing
+cell	B75	s	NwLookup
+cell	C75	s	m_missing
+cell	D75	s	error 1004
+cell	A76	s	nwlookup_m_smaller
+cell	B76	s	NwLookup
+cell	C76	s	m_smaller
+cell	D76	s	Double 2
+cell	A77	s	nwlookup_m_larger
+cell	B77	s	NwLookup
+cell	C77	s	m_larger
+cell	D77	s	Double 1
+cell	A78	s	nwlookup_m_last
+cell	B78	s	NwLookup
+cell	C78	s	m_last
+cell	D78	s	Double 4
+cell	A79	s	nwlookup_m_wild
+cell	B79	s	NwLookup
+cell	C79	s	m_wild
+cell	D79	s	Double 1
+cell	A80	s	nwlookup_m_array
+cell	B80	s	NwLookup
+cell	C80	s	m_array
+cell	D80	s	Double 3
+cell	A81	s	nwlookup_m_type
+cell	B81	s	NwLookup
+cell	C81	s	m_type
+cell	D81	s	error 1004
+cell	A82	s	nwlookup_maxifs
+cell	B82	s	NwLookup
+cell	C82	s	maxifs
+cell	D82	s	Double 8
+cell	A83	s	nwlookup_minifs
+cell	B83	s	NwLookup
+cell	C83	s	minifs
+cell	D83	s	Double 3
+cell	A84	s	nwlookup_maxifs_two
+cell	B84	s	NwLookup
+cell	C84	s	maxifs_two
+cell	D84	s	Double 7
+cell	A85	s	nwlookup_minifs_none
+cell	B85	s	NwLookup
+cell	C85	s	minifs_none
+cell	D85	s	Double 0
+cell	A86	s	nwlookup_maxifs_wild
+cell	B86	s	NwLookup
+cell	C86	s	maxifs_wild
+cell	D86	s	Double 5
+cell	A87	s	nwlookup_maxifs_sizes
+cell	B87	s	NwLookup
+cell	C87	s	maxifs_sizes
+cell	D87	s	error 1004
+cell	A88	s	nwlookup_minifs_num
+cell	B88	s	NwLookup
+cell	C88	s	minifs_num
+cell	D88	s	Double 2
+cell	A89	s	nwlookup_single
+cell	B89	s	NwLookup
+cell	C89	s	single
+cell	D89	s	Range 1
+cell	A90	s	nwlookup_single_value
+cell	B90	s	NwLookup
+cell	C90	s	single_value
+cell	D90	s	Double 5
+cell	A91	s	nwlookup_single_many
+cell	B91	s	NwLookup
+cell	C91	s	single_many
+cell	D91	s	error 1004
+cell	A92	s	nwlookup_single_array
+cell	B92	s	NwLookup
+cell	C92	s	single_array
+cell	D92	s	Double 4
+cell	A93	s	nwlookup_x_typename
+cell	B93	s	NwLookup
+cell	C93	s	x_typename
+cell	D93	s	Range
+cell	A94	s	nwlookup_x_address
+cell	B94	s	NwLookup
+cell	C94	s	x_address
+cell	D94	s	B3
+cell	A95	s	nwlookup_x_row_address
+cell	B95	s	NwLookup
+cell	C95	s	x_row_address
+cell	D95	s	B3:D3
+cell	A96	s	nwlookup_x_set
+cell	B96	s	NwLookup
+cell	C96	s	x_set
+cell	D96	s	N
+cell	A97	s	nwlookup_app_x
+cell	B97	s	NwLookup
+cell	C97	s	app_x
+cell	D97	s	Range 8
+cell	A98	s	nwlookup_app_x_missing
+cell	B98	s	NwLookup
+cell	C98	s	app_x_missing
+cell	D98	s	error value 2042
+cell	A99	s	nwlookup_app_m_missing
+cell	B99	s	NwLookup
+cell	C99	s	app_m_missing
+cell	D99	s	error value 2042
+cell	A100	s	nwlookup_app_err_value
+cell	B100	s	NwLookup
+cell	C100	s	app_err_value
+cell	D100	s	error value 2007
+cell	A101	s	nwarray_sort
+cell	B101	s	NwArray
+cell	C101	s	sort
+cell	D101	s	1-8,1-1:Do 1;/Do 2;/Do 3;/Do 3;/Do 5;/Do 7;/Do 8;/Em ;/
+cell	A102	s	nwarray_sort_desc
+cell	B102	s	NwArray
+cell	C102	s	sort_desc
+cell	D102	s	1-8,1-1:Do 8;/Do 7;/Do 6;/Do 5;/Do 4;/Do 3;/Do 2;/Do 1;/
+cell	A103	s	nwarray_sort_text
+cell	B103	s	NwArray
+cell	C103	s	sort_text
+cell	D103	s	1-8,1-1:St apple;/St apple;/St banana;/St fig;/St FIG;/St kiwi;/St Pear;/Em ;/
+cell	A104	s	nwarray_sort_table
+cell	B104	s	NwArray
+cell	C104	s	sort_table
+cell	D104	s	1-4,1-3:St apple;Do 2;St E;/St Pear;Do 3;St S;/St apple;Do 5;St N;/St fig;Do 8;St N;/
+cell	A105	s	nwarray_sort_columns
+cell	B105	s	NwArray
+cell	C105	s	sort_columns
+cell	D105	s	1-3,1-5:Do 20;Do 40;Do 30;Do 10;Do 50;/St b;St d;St c;St a;St e;/Do 1;Do 1;Do 2;Do 3;Do 3;/
+cell	A106	s	nwarray_sort_mixed
+cell	B106	s	NwArray
+cell	C106	s	sort_mixed
+cell	D106	s	1-2:Do 3;St q;
+cell	A107	s	nwarray_sort_array
+cell	B107	s	NwArray
+cell	C107	s	sort_array
+cell	D107	s	1-3:Do 3;Do 1;Do 2;
+cell	A108	s	nwarray_sort_array_col
+cell	B108	s	NwArray
+cell	C108	s	sort_array_col
+cell	D108	s	1-3:Do 1;Do 2;Do 3;
+cell	A109	s	nwarray_sort_bad
+cell	B109	s	NwArray
+cell	C109	s	sort_bad
+cell	D109	s	error 1004
+cell	A110	s	nwarray_sort_errors
+cell	B110	s	NwArray
+cell	C110	s	sort_errors
+cell	D110	s	1-5:Do 1.5;Do 45356;St x;Bo True;#2007;
+cell	A111	s	nwarray_sortby
+cell	B111	s	NwArray
+cell	C111	s	sortby
+cell	D111	s	1-8,1-1:St FIG;/St apple;/St Pear;/St banana;/St apple;/Em ;/St fig;/St kiwi;/
+cell	A112	s	nwarray_sortby_desc
+cell	B112	s	NwArray
+cell	C112	s	sortby_desc
+cell	D112	s	1-8,1-1:St banana;/St FIG;/St kiwi;/Em ;/St apple;/St fig;/St Pear;/St apple;/
+cell	A113	s	nwarray_sortby_two
+cell	B113	s	NwArray
+cell	C113	s	sortby_two
+cell	D113	s	1-8,1-1:Do 2;/Do 1;/Do 8;/Do 5;/Em ;/Do 7;/Do 3;/Do 3;/
+cell	A114	s	nwarray_sortby_table
+cell	B114	s	NwArray
+cell	C114	s	sortby_table
+cell	D114	s	1-4,1-2:St apple;Do 2;/St Pear;Do 3;/St apple;Do 5;/St fig;Do 8;/
+cell	A115	s	nwarray_sortby_sizes
+cell	B115	s	NwArray
+cell	C115	s	sortby_sizes
+cell	D115	s	error 1004
+cell	A116	s	nwarray_unique
+cell	B116	s	NwArray
+cell	C116	s	unique
+cell	D116	s	1-6,1-1:St apple;/St Pear;/St fig;/Em ;/St kiwi;/St banana;/
+cell	A117	s	nwarray_unique_nums
+cell	B117	s	NwArray
+cell	C117	s	unique_nums
+cell	D117	s	1-7,1-1:Do 5;/Do 3;/Do 8;/Do 2;/Do 7;/Em ;/Do 1;/
+cell	A118	s	nwarray_unique_once
+cell	B118	s	NwArray
+cell	C118	s	unique_once
+cell	D118	s	1-4,1-1:St Pear;/Em ;/St kiwi;/St banana;/
+cell	A119	s	nwarray_unique_cols
+cell	B119	s	NwArray
+cell	C119	s	unique_cols
+cell	D119	s	1-3:Do 3;Do 1;Do 2;
+cell	A120	s	nwarray_unique_row
+cell	B120	s	NwArray
+cell	C120	s	unique_row
+cell	D120	s	1-5:Do 3;Do 1;Do 2;Do 1;Do 3;
+cell	A121	s	nwarray_unique_rows
+cell	B121	s	NwArray
+cell	C121	s	unique_rows
+cell	D121	s	1-7,1-2:Do 5;St N;/Do 3;St S;/Do 8;St N;/Do 2;St E;/Do 7;St S;/Em ;St N;/Do 1;St E;/
+cell	A122	s	nwarray_unique_array
+cell	B122	s	NwArray
+cell	C122	s	unique_array
+cell	D122	s	1-3:Do 1;Do 1;Do 2;
+cell	A123	s	nwarray_unique_array_col
+cell	B123	s	NwArray
+cell	C123	s	unique_array_col
+cell	D123	s	1-2:Do 1;Do 2;
+cell	A124	s	nwarray_unique_one
+cell	B124	s	NwArray
+cell	C124	s	unique_one
+cell	D124	s	1-1:St N;
+cell	A125	s	nwarray_filter
+cell	B125	s	NwArray
+cell	C125	s	filter
+cell	D125	s	String none
+cell	A126	s	nwarray_filter_array
+cell	B126	s	NwArray
+cell	C126	s	filter_array
+cell	D126	s	1-3:Do 10;Do 30;Do 50;
+cell	A127	s	nwarray_filter_nums
+cell	B127	s	NwArray
+cell	C127	s	filter_nums
+cell	D127	s	1-2:St a;St c;
+cell	A128	s	nwarray_filter_none
+cell	B128	s	NwArray
+cell	C128	s	filter_none
+cell	D128	s	error 1004
+cell	A129	s	nwarray_filter_none_text
+cell	B129	s	NwArray
+cell	C129	s	filter_none_text
+cell	D129	s	String none
+cell	A130	s	nwarray_filter_one
+cell	B130	s	NwArray
+cell	C130	s	filter_one
+cell	D130	s	1-1:Do 20;
+cell	A131	s	nwarray_filter_sizes
+cell	B131	s	NwArray
+cell	C131	s	filter_sizes
+cell	D131	s	error 1004
+cell	A132	s	nwarray_seq
+cell	B132	s	NwArray
+cell	C132	s	seq
+cell	D132	s	1-3,1-1:Do 1;/Do 2;/Do 3;/
+cell	A133	s	nwarray_seq_two
+cell	B133	s	NwArray
+cell	C133	s	seq_two
+cell	D133	s	1-2,1-3:Do 1;Do 2;Do 3;/Do 4;Do 5;Do 6;/
+cell	A134	s	nwarray_seq_step
+cell	B134	s	NwArray
+cell	C134	s	seq_step
+cell	D134	s	1-2,1-2:Do 10;Do 7.5;/Do 5;Do 2.5;/
+cell	A135	s	nwarray_seq_row
+cell	B135	s	NwArray
+cell	C135	s	seq_row
+cell	D135	s	1-4:Do 1;Do 2;Do 3;Do 4;
+cell	A136	s	nwarray_seq_one
+cell	B136	s	NwArray
+cell	C136	s	seq_one
+cell	D136	s	1-1:Do 1;
+cell	A137	s	nwarray_seq_zero
+cell	B137	s	NwArray
+cell	C137	s	seq_zero
+cell	D137	s	error 1004
+cell	A138	s	nwarray_seq_frac
+cell	B138	s	NwArray
+cell	C138	s	seq_frac
+cell	D138	s	1-2,1-1:Do 1;/Do 2;/
+cell	A139	s	nwarray_sumifs_many
+cell	B139	s	NwArray
+cell	C139	s	sumifs_many
+cell	D139	s	error 13
+cell	A140	s	nwarray_sumifs_pairs
+cell	B140	s	NwArray
+cell	C140	s	sumifs_pairs
+cell	D140	s	1-2:Do 8;Do 3;
+cell	A141	s	nwarray_sumifs_cross
+cell	B141	s	NwArray
+cell	C141	s	sumifs_cross
+cell	D141	s	1-2,1-2:Do 2;Do 3;/Do 1;Do 1;/
+cell	A142	s	nwarray_rank_many
+cell	B142	s	NwArray
+cell	C142	s	rank_many
+cell	D142	s	1-3,1-1:Do 8;/Do 7;/Do 6;/
+cell	A143	s	nwarray_small_bad
+cell	B143	s	NwArray
+cell	C143	s	small_bad
+cell	D143	s	1-2:Do 3;#2036;
+cell	A144	s	nwarray_growth_row
+cell	B144	s	NwArray
+cell	C144	s	growth_row
+cell	D144	s	error value 2023
+cell	A145	s	nwarray_rand_shape
+cell	B145	s	NwArray
+cell	C145	s	rand_shape
+cell	D145	s	23True
+cell	A146	s	nwarray_rand_default
+cell	B146	s	NwArray
+cell	C146	s	rand_default
+cell	D146	s	1-2,1-1:
+cell	A147	s	nwarray_rand_one
+cell	B147	s	NwArray
+cell	C147	s	rand_one
+cell	D147	s	Variant()
+cell	A148	s	nwarray_nested
+cell	B148	s	NwArray
+cell	C148	s	nested
+cell	D148	n	26.0
+cell	A149	s	nwarray_nested_sort
+cell	B149	s	NwArray
+cell	C149	s	nested_sort
+cell	D149	s	apple,banana,fig,kiwi,Pear
+cell	A150	s	nwarray_index_sort
+cell	B150	s	NwArray
+cell	C150	s	index_sort
+cell	D150	n	3.0
+cell	A151	s	nwarray_for_each
+cell	B151	s	NwArray
+cell	C151	s	for_each
+cell	D151	s	2,3,5,7,8,
+cell	A152	s	nwarray_app_filter_none
+cell	B152	s	NwArray
+cell	C152	s	app_filter_none
+cell	D152	s	error value 2015
+cell	A153	s	nwarray_app_sort_bad
+cell	B153	s	NwArray
+cell	C153	s	app_sort_bad
+cell	D153	s	error value 2015
+cell	A154	s	nwarray_app_seq_zero
+cell	B154	s	NwArray
+cell	C154	s	app_seq_zero
+cell	D154	s	error value 2015
+cell	A155	s	nwnamed_round
+cell	B155	s	NwNamed
+cell	C155	s	round
+cell	D155	n	2.6
+cell	A156	s	nwnamed_swapped
+cell	B156	s	NwNamed
+cell	C156	s	swapped
+cell	D156	n	2.6
+cell	A157	s	nwnamed_mixed
+cell	B157	s	NwNamed
+cell	C157	s	mixed
+cell	D157	n	2.57
+cell	A158	s	nwnamed_vlookup
+cell	B158	s	NwNamed
+cell	C158	s	vlookup
+cell	D158	n	8.0
+cell	A159	s	nwnamed_skipped
+cell	B159	s	NwNamed
+cell	C159	s	skipped
+cell	D159	n	1.0
+cell	A160	s	nwnamed_skipped_middle
+cell	B160	s	NwNamed
+cell	C160	s	skipped_middle
+cell	D160	n	3.0
+cell	A161	s	nwnamed_app
+cell	B161	s	NwNamed
+cell	C161	s	app
+cell	D161	n	2.6
+cell	A162	s	nwnamed_app_match
+cell	B162	s	NwNamed
+cell	C162	s	app_match
+cell	D162	n	3.0
+cell	A163	s	nwnamed_sum
+cell	B163	s	NwNamed
+cell	C163	s	sum
+cell	D163	n	3.0
+cell	A164	s	nwnamed_sum_gap
+cell	B164	s	NwNamed
+cell	C164	s	sum_gap
+cell	D164	n	3.0
+cell	A165	s	nwnamed_case
+cell	B165	s	NwNamed
+cell	C165	s	case
+cell	D165	n	2.6
+cell	A166	s	nwshape_t_column
+cell	B166	s	NwShape
+cell	C166	s	t_column
+cell	D166	s	1-4:Do 5;Do 3;Do 8;Do 2;
+cell	A167	s	nwshape_t_row
+cell	B167	s	NwShape
+cell	C167	s	t_row
+cell	D167	s	1-5,1-1:Do 10;/Do 20;/Do 30;/Do 40;/Do 50;/
+cell	A168	s	nwshape_t_block
+cell	B168	s	NwShape
+cell	C168	s	t_block
+cell	D168	s	1-2,1-2:Do 1;Do 3;/Do 2;St q;/
+cell	A169	s	nwshape_t_array
+cell	B169	s	NwShape
+cell	C169	s	t_array
+cell	D169	s	1-3,1-1:Do 1;/Do 2;/Do 3;/
+cell	A170	s	nwshape_t_cell
+cell	B170	s	NwShape
+cell	C170	s	t_cell
+cell	D170	s	Double 5
+cell	A171	s	nwshape_t_blank
+cell	B171	s	NwShape
+cell	C171	s	t_blank
+cell	D171	s	1-3:St apple;Em ;St kiwi;
+cell	A172	s	nwshape_i_row
+cell	B172	s	NwShape
+cell	C172	s	i_row
+cell	D172	s	error 13
+cell	A173	s	nwshape_i_column
+cell	B173	s	NwShape
+cell	C173	s	i_column
+cell	D173	s	error 13
+cell	A174	s	nwshape_i_cell
+cell	B174	s	NwShape
+cell	C174	s	i_cell
+cell	D174	s	Range Pear
+cell	A175	s	nwshape_i_vector
+cell	B175	s	NwShape
+cell	C175	s	i_vector
+cell	D175	s	Range 8
+cell	A176	s	nwshape_i_array_row
+cell	B176	s	NwShape
+cell	C176	s	i_array_row
+cell	D176	s	Double 8
+cell	A177	s	nwshape_i_all
+cell	B177	s	NwShape
+cell	C177	s	i_all
+cell	D177	s	error 13
+cell	A178	s	nwshape_i_one_col
+cell	B178	s	NwShape
+cell	C178	s	i_one_col
+cell	D178	s	error 13
+cell	A179	s	nwshape_freq
+cell	B179	s	NwShape
+cell	C179	s	freq
+cell	D179	s	1-3,1-1:Do 2;/Do 3;/Do 2;/
+cell	A180	s	nwshape_mmult_row
+cell	B180	s	NwShape
+cell	C180	s	mmult_row
+cell	D180	s	error 1004
+cell	A181	s	nwshape_mmult
+cell	B181	s	NwShape
+cell	C181	s	mmult
+cell	D181	s	1-1:Do 500;
+cell	A182	s	nwshape_munit
+cell	B182	s	NwShape
+cell	C182	s	munit
+cell	D182	s	1-2,1-2:Do 1;Do 0;/Do 0;Do 1;/
+cell	A183	s	nwshape_munit_one
+cell	B183	s	NwShape
+cell	C183	s	munit_one
+cell	D183	s	1-1:Do 1;
+cell	A184	s	nwshape_linest
+cell	B184	s	NwShape
+cell	C184	s	linest
+cell	D184	s	1-2:Do -9.52380952380952E-02;Do 2.92857142857143;
+cell	A185	s	nwshape_trend
+cell	B185	s	NwShape
+cell	C185	s	trend
+cell	D185	s	1-2,1-1:Do 1.92105263157895;/Do 1.44736842105263;/
+cell	A186	s	nwshape_trend_row
+cell	B186	s	NwShape
+cell	C186	s	trend_row
+cell	D186	s	1-2:Do 15;Do 25;
+cell	A187	s	nwshape_mode_mult
+cell	B187	s	NwShape
+cell	C187	s	mode_mult
+cell	D187	s	1-1:Do 3;
+cell	A188	s	nwshape_choose
+cell	B188	s	NwShape
+cell	C188	s	choose
+cell	D188	s	Range 5
+cell	A189	s	nwshape_choose_value
+cell	B189	s	NwShape
+cell	C189	s	choose_value
+cell	D189	s	String x
+cell	A190	s	nwshape_choose_range
+cell	B190	s	NwShape
+cell	C190	s	choose_range
+cell	D190	s	error 13
+cell	A191	s	nwshape_iferror_range
+cell	B191	s	NwShape
+cell	C191	s	iferror_range
+cell	D191	s	1-3,1-1:Do 5;/Do 3;/Do 8;/
+cell	A192	s	nwshape_iferror_cell
+cell	B192	s	NwShape
+cell	C192	s	iferror_cell
+cell	D192	s	Double 5
+cell	A193	s	nwshape_iferror_row
+cell	B193	s	NwShape
+cell	C193	s	iferror_row
+cell	D193	s	1-5:St bad;Do 45356;Bo True;St x;Do 1.5;
+cell	A194	s	nwshape_iferror_array
+cell	B194	s	NwShape
+cell	C194	s	iferror_array
+cell	D194	s	1-2:Do 1;Do 2;
+cell	A195	s	nwshape_lookup
+cell	B195	s	NwShape
+cell	C195	s	lookup
+cell	D195	s	String fig
+cell	A196	s	nwshape_vlookup
+cell	B196	s	NwShape
+cell	C196	s	vlookup
+cell	D196	s	Double 8
+cell	A197	s	nwshape_ifna_row
+cell	B197	s	NwShape
+cell	C197	s	ifna_row
+cell	D197	s	1-2,1-1:#2007;/St na;/
+cell	A198	s	nwshape_let_index
+cell	B198	s	NwShape
+cell	C198	s	let_index
+cell	D198	s	String
+cell	A199	s	nwshape_let_xlookup
+cell	B199	s	NwShape
+cell	C199	s	let_xlookup
+cell	D199	s	Double8
+cell	A200	s	nwshape_let_index_row
+cell	B200	s	NwShape
+cell	C200	s	let_index_row
+cell	D200	s	Variant()3
+cell	A201	s	nwshape_index_equal
+cell	B201	s	NwShape
+cell	C201	s	index_equal
+cell	D201	s	TrueTrueTrue
+cell	A202	s	nwshape_index_sum
+cell	B202	s	NwShape
+cell	C202	s	index_sum
+cell	D202	n	18.0
+cell	A203	s	nwshape_index_isnumber
+cell	B203	s	NwShape
+cell	C203	s	index_isnumber
+cell	D203	s	True5
+cell	A204	s	nwshape_i_typename
+cell	B204	s	NwShape
+cell	C204	s	i_typename
+cell	D204	s	Range
+cell	A205	s	nwshape_i_address
+cell	B205	s	NwShape
+cell	C205	s	i_address
+cell	D205	s	A2
+cell	A206	s	nwshape_i_row_address
+cell	B206	s	NwShape
+cell	C206	s	i_row_address
+cell	D206	s	A2:C2
+cell	A207	s	nwshape_i_set
+cell	B207	s	NwShape
+cell	C207	s	i_set
+cell	D207	n	2.0
+cell	A208	s	nwshape_i_join
+cell	B208	s	NwShape
+cell	C208	s	i_join
+cell	D208	s	error 13
+cell	A209	s	nwshape_t_join
+cell	B209	s	NwShape
+cell	C209	s	t_join
+cell	D209	s	5,3,8,2
+cell	A210	s	nwshape_tt_join
+cell	B210	s	NwShape
+cell	C210	s	tt_join
+cell	D210	s	10,20,30,40,50
+cell	A211	s	nwshape_i_ubound
+cell	B211	s	NwShape
+cell	C211	s	i_ubound
+cell	D211	n	3.0
+cell	A212	s	nwshape_i_value_row
+cell	B212	s	NwShape
+cell	C212	s	i_value_row
+cell	D212	s	Pear,3,S
+cell	A213	s	nwshape_i_value_col
+cell	B213	s	NwShape
+cell	C213	s	i_value_col
+cell	D213	s	41
+cell	A214	s	nwshape_i_pick
+cell	B214	s	NwShape
+cell	C214	s	i_pick
+cell	D214	s	10,30,50
+cell	A215	s	nwshape_i_typename_value
+cell	B215	s	NwShape
+cell	C215	s	i_typename_value
+cell	D215	s	Double
+cell	A216	s	nwshape_m_many
+cell	B216	s	NwShape
+cell	C216	s	m_many
+cell	D216	s	1-2:Do 3;#2042;
+cell	A217	s	nwshape_v_many
+cell	B217	s	NwShape
+cell	C217	s	v_many
+cell	D217	s	1-2:St N;St N;
+cell	A218	s	nwshape_round_many
+cell	B218	s	NwShape
+cell	C218	s	round_many
+cell	D218	s	1-2,1-1:Do 2;/Do 0;/
+cell	A219	s	nwshape_choose_typename
+cell	B219	s	NwShape
+cell	C219	s	choose_typename
+cell	D219	s	Range
+cell	A220	s	nwshape_sumif_many
+cell	B220	s	NwShape
+cell	C220	s	sumif_many
+cell	D220	s	1-2:Do 13;Do 13;
+cell	A221	s	nwshape_countif_many
+cell	B221	s	NwShape
+cell	C221	s	countif_many
+cell	D221	s	1-3,1-1:Do 3;/Do 3;/Do 3;/
+cell	A222	s	nwshape_text_many
+cell	B222	s	NwShape
+cell	C222	s	text_many
+cell	D222	s	1-2:St 10.0;St 20.0;
+cell	A223	s	nwshape_small_many
+cell	B223	s	NwShape
+cell	C223	s	small_many
+cell	D223	s	1-2:Do 1;Do 2;
+cell	A224	s	nwshape_large_sum
+cell	B224	s	NwShape
+cell	C224	s	large_sum
+cell	D224	n	20.0
+sheet	Data	9	10
+cell	A1	s	apple
+cell	B1	n	5.0
+cell	C1	s	N
+cell	D1	n	1.0
+cell	F1	n	10.0
+cell	G1	n	20.0
+cell	H1	n	30.0
+cell	I1	n	40.0
+cell	J1	n	50.0
+cell	A2	s	Pear
+cell	B2	n	3.0
+cell	C2	s	S
+cell	D2	n	2.0
+cell	F2	s	a
+cell	G2	s	b
+cell	H2	s	c
+cell	I2	s	d
+cell	J2	s	e
+cell	A3	s	fig
+cell	B3	n	8.0
+cell	C3	s	N
+cell	D3	n	3.0
+cell	F3	n	3.0
+cell	G3	n	1.0
+cell	H3	n	2.0
+cell	I3	n	1.0
+cell	J3	n	3.0
+cell	A4	s	apple
+cell	B4	n	2.0
+cell	C4	s	E
+cell	D4	n	4.0
+cell	B5	n	7.0
+cell	C5	s	S
+cell	D5	n	5.0
+cell	F5	e	#DIV/0!
+cell	G5	d	45356.0
+cell	H5	b	TRUE
+cell	I5	s	x
+cell	J5	n	1.5
+cell	A6	s	kiwi
+cell	C6	s	N
+cell	D6	n	6.0
+cell	F6	e	#N/A
+cell	A7	s	FIG
+cell	B7	n	1.0
+cell	C7	s	E
+cell	D7	n	7.0
+cell	A8	s	banana
+cell	B8	n	3.0
+cell	C8	s	S
+cell	D8	n	8.0
+cell	F8	n	1.0
+cell	G8	n	2.0
+cell	F9	n	3.0
+cell	G9	s	q
+case	nwtext_concat	D2	NwText(C2)	s	String a1TRUE2.5
+case	nwtext_concat_range	D3	NwText(C3)	s	String apple5Pear3fig8
+case	nwtext_concat_blank	D4	NwText(C4)	s	String |
+case	nwtext_concat_array	D5	NwText(C5)	s	String x2
+case	nwtext_concat_date	D6	NwText(C6)	s	String 45356
+case	nwtext_concat_error	D7	NwText(C7)	s	error 1004
+case	nwtext_concat_bool	D8	NwText(C8)	s	String TRUE
+case	nwtext_concat_vdate	D9	NwText(C9)	s	String 3/5/2024
+case	nwtext_join	D10	NwText(C10)	s	String apple, Pear, fig, apple, kiwi, FIG, banana
+case	nwtext_join_keep	D11	NwText(C11)	s	String apple,Pear,fig,apple,,kiwi,FIG,banana
+case	nwtext_join_items	D12	NwText(C12)	s	String a-3-TRUE
+case	nwtext_join_items_keep	D13	NwText(C13)	s	String a--3
+case	nwtext_join_array	D14	NwText(C14)	s	String 1;2;3
+case	nwtext_join_2d	D15	NwText(C15)	s	String 1|2|3|q
+case	nwtext_join_error	D16	NwText(C16)	s	error 1004
+case	nwtext_join_empty_delim	D17	NwText(C17)	s	String applePearfig
+case	nwtext_join_range_delim	D18	NwText(C18)	s	String 1a2a3
+case	nwtext_join_num_flag	D19	NwText(C19)	s	String a,,b
+case	nwtext_join_nothing	D20	NwText(C20)	s	String 
+case	nwtext_v2t	D21	NwText(C21)	s	String a
+case	nwtext_v2t_strict	D22	NwText(C22)	s	String "a"
+case	nwtext_v2t_num	D23	NwText(C23)	s	String 1.5
+case	nwtext_v2t_bool	D24	NwText(C24)	s	String TRUE
+case	nwtext_v2t_cell	D25	NwText(C25)	s	String "apple"
+case	nwtext_v2t_quote	D26	NwText(C26)	s	String "a""b"
+case	nwtext_v2t_date	D27	NwText(C27)	s	String 45356
+case	nwtext_v2t_err	D28	NwText(C28)	s	String #DIV/0!
+case	nwtext_v2t_bad	D29	NwText(C29)	s	error 1004
+case	nwtext_a2t	D30	NwText(C30)	s	String 1, 2, 3, q
+case	nwtext_a2t_strict	D31	NwText(C31)	s	String {1,2;3,"q"}
+case	nwtext_a2t_mixed	D32	NwText(C32)	s	String {#DIV/0!,45356,TRUE,"x",1.5}
+case	nwtext_a2t_mixed0	D33	NwText(C33)	s	String #DIV/0!, 45356, TRUE, x, 1.5
+case	nwtext_a2t_blank	D34	NwText(C34)	s	String {"apple",2;,7;"kiwi",}
+case	nwtext_a2t_blank0	D35	NwText(C35)	s	String apple, 2, , 7, kiwi, 
+case	nwtext_a2t_array	D36	NwText(C36)	s	String {1,"b"}
+case	nwtext_url	D37	NwText(C37)	s	String a%20b%26c%3D1%2F2%3Fx
+case	nwtext_url_accent	D38	NwText(C38)	s	String caf%C3%A9%20%E2%82%AC
+case	nwtext_url_plain	D39	NwText(C39)	s	String AZaz09-_.%7E%21%2A%28%29%27
+case	nwtext_url_number	D40	NwText(C40)	s	String 1.5
+case	nwtext_findb	D41	NwText(C41)	s	Double 3
+case	nwtext_findb_start	D42	NwText(C42)	s	Double 6
+case	nwtext_findb_none	D43	NwText(C43)	s	error 1004
+case	nwtext_findb_case	D44	NwText(C44)	s	Double 2
+case	nwtext_searchb	D45	NwText(C45)	s	Double 3
+case	nwtext_searchb_wild	D46	NwText(C46)	s	Double 3
+case	nwtext_searchb_none	D47	NwText(C47)	s	error 1004
+case	nwtext_replaceb	D48	NwText(C48)	s	String aXYef
+case	nwtext_replaceb_accent	D49	NwText(C49)	s	String cafes
+case	nwtext_app_join_error	D50	NwText(C50)	s	error value 2007
+case	nwtext_app_concat	D51	NwText(C51)	s	String ab
+case	nwtext_app_findb_none	D52	NwText(C52)	s	error value 2015
+case	nwlookup_x	D53	NwLookup(C53)	s	Range 8
+case	nwlookup_x_case	D54	NwLookup(C54)	s	Range 3
+case	nwlookup_x_missing	D55	NwLookup(C55)	s	error 1004
+case	nwlookup_x_default	D56	NwLookup(C56)	s	String none
+case	nwlookup_x_default_num	D57	NwLookup(C57)	s	Double 0
+case	nwlookup_x_last	D58	NwLookup(C58)	s	Range 2
+case	nwlookup_x_smaller	D59	NwLookup(C59)	s	Range Pear
+case	nwlookup_x_larger	D60	NwLookup(C60)	s	Range apple
+case	nwlookup_x_wild	D61	NwLookup(C61)	s	Range 3
+case	nwlookup_x_nowild	D62	NwLookup(C62)	s	String no
+case	nwlookup_x_binary	D63	NwLookup(C63)	s	Range kiwi
+case	nwlookup_x_horizontal	D64	NwLookup(C64)	s	Range c
+case	nwlookup_x_row	D65	NwLookup(C65)	s	error 13
+case	nwlookup_x_column	D66	NwLookup(C66)	s	error 13
+case	nwlookup_x_blank	D67	NwLookup(C67)	s	Range 
+case	nwlookup_x_array	D68	NwLookup(C68)	s	String b
+case	nwlookup_x_sizes	D69	NwLookup(C69)	s	error 1004
+case	nwlookup_x_mode_bad	D70	NwLookup(C70)	s	error 1004
+case	nwlookup_x_err_cell	D71	NwLookup(C71)	s	Range x
+case	nwlookup_x_err_value	D72	NwLookup(C72)	s	error value 2007
+case	nwlookup_x_many	D73	NwLookup(C73)	s	1-3:St N;St N;St -;
+case	nwlookup_m	D74	NwLookup(C74)	s	Double 3
+case	nwlookup_m_missing	D75	NwLookup(C75)	s	error 1004
+case	nwlookup_m_smaller	D76	NwLookup(C76)	s	Double 2
+case	nwlookup_m_larger	D77	NwLookup(C77)	s	Double 1
+case	nwlookup_m_last	D78	NwLookup(C78)	s	Double 4
+case	nwlookup_m_wild	D79	NwLookup(C79)	s	Double 1
+case	nwlookup_m_array	D80	NwLookup(C80)	s	Double 3
+case	nwlookup_m_type	D81	NwLookup(C81)	s	error 1004
+case	nwlookup_maxifs	D82	NwLookup(C82)	s	Double 8
+case	nwlookup_minifs	D83	NwLookup(C83)	s	Double 3
+case	nwlookup_maxifs_two	D84	NwLookup(C84)	s	Double 7
+case	nwlookup_minifs_none	D85	NwLookup(C85)	s	Double 0
+case	nwlookup_maxifs_wild	D86	NwLookup(C86)	s	Double 5
+case	nwlookup_maxifs_sizes	D87	NwLookup(C87)	s	error 1004
+case	nwlookup_minifs_num	D88	NwLookup(C88)	s	Double 2
+case	nwlookup_single	D89	NwLookup(C89)	s	Range 1
+case	nwlookup_single_value	D90	NwLookup(C90)	s	Double 5
+case	nwlookup_single_many	D91	NwLookup(C91)	s	error 1004
+case	nwlookup_single_array	D92	NwLookup(C92)	s	Double 4
+case	nwlookup_x_typename	D93	NwLookup(C93)	s	Range
+case	nwlookup_x_address	D94	NwLookup(C94)	s	B3
+case	nwlookup_x_row_address	D95	NwLookup(C95)	s	B3:D3
+case	nwlookup_x_set	D96	NwLookup(C96)	s	N
+case	nwlookup_app_x	D97	NwLookup(C97)	s	Range 8
+case	nwlookup_app_x_missing	D98	NwLookup(C98)	s	error value 2042
+case	nwlookup_app_m_missing	D99	NwLookup(C99)	s	error value 2042
+case	nwlookup_app_err_value	D100	NwLookup(C100)	s	error value 2007
+case	nwarray_sort	D101	NwArray(C101)	s	1-8,1-1:Do 1;/Do 2;/Do 3;/Do 3;/Do 5;/Do 7;/Do 8;/Em ;/
+case	nwarray_sort_desc	D102	NwArray(C102)	s	1-8,1-1:Do 8;/Do 7;/Do 6;/Do 5;/Do 4;/Do 3;/Do 2;/Do 1;/
+case	nwarray_sort_text	D103	NwArray(C103)	s	1-8,1-1:St apple;/St apple;/St banana;/St fig;/St FIG;/St kiwi;/St Pear;/Em ;/
+case	nwarray_sort_table	D104	NwArray(C104)	s	1-4,1-3:St apple;Do 2;St E;/St Pear;Do 3;St S;/St apple;Do 5;St N;/St fig;Do 8;St N;/
+case	nwarray_sort_columns	D105	NwArray(C105)	s	1-3,1-5:Do 20;Do 40;Do 30;Do 10;Do 50;/St b;St d;St c;St a;St e;/Do 1;Do 1;Do 2;Do 3;Do 3;/
+case	nwarray_sort_mixed	D106	NwArray(C106)	s	1-2:Do 3;St q;
+case	nwarray_sort_array	D107	NwArray(C107)	s	1-3:Do 3;Do 1;Do 2;
+case	nwarray_sort_array_col	D108	NwArray(C108)	s	1-3:Do 1;Do 2;Do 3;
+case	nwarray_sort_bad	D109	NwArray(C109)	s	error 1004
+case	nwarray_sort_errors	D110	NwArray(C110)	s	1-5:Do 1.5;Do 45356;St x;Bo True;#2007;
+case	nwarray_sortby	D111	NwArray(C111)	s	1-8,1-1:St FIG;/St apple;/St Pear;/St banana;/St apple;/Em ;/St fig;/St kiwi;/
+case	nwarray_sortby_desc	D112	NwArray(C112)	s	1-8,1-1:St banana;/St FIG;/St kiwi;/Em ;/St apple;/St fig;/St Pear;/St apple;/
+case	nwarray_sortby_two	D113	NwArray(C113)	s	1-8,1-1:Do 2;/Do 1;/Do 8;/Do 5;/Em ;/Do 7;/Do 3;/Do 3;/
+case	nwarray_sortby_table	D114	NwArray(C114)	s	1-4,1-2:St apple;Do 2;/St Pear;Do 3;/St apple;Do 5;/St fig;Do 8;/
+case	nwarray_sortby_sizes	D115	NwArray(C115)	s	error 1004
+case	nwarray_unique	D116	NwArray(C116)	s	1-6,1-1:St apple;/St Pear;/St fig;/Em ;/St kiwi;/St banana;/
+case	nwarray_unique_nums	D117	NwArray(C117)	s	1-7,1-1:Do 5;/Do 3;/Do 8;/Do 2;/Do 7;/Em ;/Do 1;/
+case	nwarray_unique_once	D118	NwArray(C118)	s	1-4,1-1:St Pear;/Em ;/St kiwi;/St banana;/
+case	nwarray_unique_cols	D119	NwArray(C119)	s	1-3:Do 3;Do 1;Do 2;
+case	nwarray_unique_row	D120	NwArray(C120)	s	1-5:Do 3;Do 1;Do 2;Do 1;Do 3;
+case	nwarray_unique_rows	D121	NwArray(C121)	s	1-7,1-2:Do 5;St N;/Do 3;St S;/Do 8;St N;/Do 2;St E;/Do 7;St S;/Em ;St N;/Do 1;St E;/
+case	nwarray_unique_array	D122	NwArray(C122)	s	1-3:Do 1;Do 1;Do 2;
+case	nwarray_unique_array_col	D123	NwArray(C123)	s	1-2:Do 1;Do 2;
+case	nwarray_unique_one	D124	NwArray(C124)	s	1-1:St N;
+case	nwarray_filter	D125	NwArray(C125)	s	String none
+case	nwarray_filter_array	D126	NwArray(C126)	s	1-3:Do 10;Do 30;Do 50;
+case	nwarray_filter_nums	D127	NwArray(C127)	s	1-2:St a;St c;
+case	nwarray_filter_none	D128	NwArray(C128)	s	error 1004
+case	nwarray_filter_none_text	D129	NwArray(C129)	s	String none
+case	nwarray_filter_one	D130	NwArray(C130)	s	1-1:Do 20;
+case	nwarray_filter_sizes	D131	NwArray(C131)	s	error 1004
+case	nwarray_seq	D132	NwArray(C132)	s	1-3,1-1:Do 1;/Do 2;/Do 3;/
+case	nwarray_seq_two	D133	NwArray(C133)	s	1-2,1-3:Do 1;Do 2;Do 3;/Do 4;Do 5;Do 6;/
+case	nwarray_seq_step	D134	NwArray(C134)	s	1-2,1-2:Do 10;Do 7.5;/Do 5;Do 2.5;/
+case	nwarray_seq_row	D135	NwArray(C135)	s	1-4:Do 1;Do 2;Do 3;Do 4;
+case	nwarray_seq_one	D136	NwArray(C136)	s	1-1:Do 1;
+case	nwarray_seq_zero	D137	NwArray(C137)	s	error 1004
+case	nwarray_seq_frac	D138	NwArray(C138)	s	1-2,1-1:Do 1;/Do 2;/
+case	nwarray_sumifs_many	D139	NwArray(C139)	s	error 13
+case	nwarray_sumifs_pairs	D140	NwArray(C140)	s	1-2:Do 8;Do 3;
+case	nwarray_sumifs_cross	D141	NwArray(C141)	s	1-2,1-2:Do 2;Do 3;/Do 1;Do 1;/
+case	nwarray_rank_many	D142	NwArray(C142)	s	1-3,1-1:Do 8;/Do 7;/Do 6;/
+case	nwarray_small_bad	D143	NwArray(C143)	s	1-2:Do 3;#2036;
+case	nwarray_growth_row	D144	NwArray(C144)	s	error value 2023
+case	nwarray_rand_shape	D145	NwArray(C145)	s	23True
+case	nwarray_rand_default	D146	NwArray(C146)	s	1-2,1-1:
+case	nwarray_rand_one	D147	NwArray(C147)	s	Variant()
+case	nwarray_nested	D148	NwArray(C148)	n	26.0
+case	nwarray_nested_sort	D149	NwArray(C149)	s	apple,banana,fig,kiwi,Pear
+case	nwarray_index_sort	D150	NwArray(C150)	n	3.0
+case	nwarray_for_each	D151	NwArray(C151)	s	2,3,5,7,8,
+case	nwarray_app_filter_none	D152	NwArray(C152)	s	error value 2015
+case	nwarray_app_sort_bad	D153	NwArray(C153)	s	error value 2015
+case	nwarray_app_seq_zero	D154	NwArray(C154)	s	error value 2015
+case	nwnamed_round	D155	NwNamed(C155)	n	2.6
+case	nwnamed_swapped	D156	NwNamed(C156)	n	2.6
+case	nwnamed_mixed	D157	NwNamed(C157)	n	2.57
+case	nwnamed_vlookup	D158	NwNamed(C158)	n	8.0
+case	nwnamed_skipped	D159	NwNamed(C159)	n	1.0
+case	nwnamed_skipped_middle	D160	NwNamed(C160)	n	3.0
+case	nwnamed_app	D161	NwNamed(C161)	n	2.6
+case	nwnamed_app_match	D162	NwNamed(C162)	n	3.0
+case	nwnamed_sum	D163	NwNamed(C163)	n	3.0
+case	nwnamed_sum_gap	D164	NwNamed(C164)	n	3.0
+case	nwnamed_case	D165	NwNamed(C165)	n	2.6
+case	nwshape_t_column	D166	NwShape(C166)	s	1-4:Do 5;Do 3;Do 8;Do 2;
+case	nwshape_t_row	D167	NwShape(C167)	s	1-5,1-1:Do 10;/Do 20;/Do 30;/Do 40;/Do 50;/
+case	nwshape_t_block	D168	NwShape(C168)	s	1-2,1-2:Do 1;Do 3;/Do 2;St q;/
+case	nwshape_t_array	D169	NwShape(C169)	s	1-3,1-1:Do 1;/Do 2;/Do 3;/
+case	nwshape_t_cell	D170	NwShape(C170)	s	Double 5
+case	nwshape_t_blank	D171	NwShape(C171)	s	1-3:St apple;Em ;St kiwi;
+case	nwshape_i_row	D172	NwShape(C172)	s	error 13
+case	nwshape_i_column	D173	NwShape(C173)	s	error 13
+case	nwshape_i_cell	D174	NwShape(C174)	s	Range Pear
+case	nwshape_i_vector	D175	NwShape(C175)	s	Range 8
+case	nwshape_i_array_row	D176	NwShape(C176)	s	Double 8
+case	nwshape_i_all	D177	NwShape(C177)	s	error 13
+case	nwshape_i_one_col	D178	NwShape(C178)	s	error 13
+case	nwshape_freq	D179	NwShape(C179)	s	1-3,1-1:Do 2;/Do 3;/Do 2;/
+case	nwshape_mmult_row	D180	NwShape(C180)	s	error 1004
+case	nwshape_mmult	D181	NwShape(C181)	s	1-1:Do 500;
+case	nwshape_munit	D182	NwShape(C182)	s	1-2,1-2:Do 1;Do 0;/Do 0;Do 1;/
+case	nwshape_munit_one	D183	NwShape(C183)	s	1-1:Do 1;
+case	nwshape_linest	D184	NwShape(C184)	s	1-2:Do -9.52380952380952E-02;Do 2.92857142857143;
+case	nwshape_trend	D185	NwShape(C185)	s	1-2,1-1:Do 1.92105263157895;/Do 1.44736842105263;/
+case	nwshape_trend_row	D186	NwShape(C186)	s	1-2:Do 15;Do 25;
+case	nwshape_mode_mult	D187	NwShape(C187)	s	1-1:Do 3;
+case	nwshape_choose	D188	NwShape(C188)	s	Range 5
+case	nwshape_choose_value	D189	NwShape(C189)	s	String x
+case	nwshape_choose_range	D190	NwShape(C190)	s	error 13
+case	nwshape_iferror_range	D191	NwShape(C191)	s	1-3,1-1:Do 5;/Do 3;/Do 8;/
+case	nwshape_iferror_cell	D192	NwShape(C192)	s	Double 5
+case	nwshape_iferror_row	D193	NwShape(C193)	s	1-5:St bad;Do 45356;Bo True;St x;Do 1.5;
+case	nwshape_iferror_array	D194	NwShape(C194)	s	1-2:Do 1;Do 2;
+case	nwshape_lookup	D195	NwShape(C195)	s	String fig
+case	nwshape_vlookup	D196	NwShape(C196)	s	Double 8
+case	nwshape_ifna_row	D197	NwShape(C197)	s	1-2,1-1:#2007;/St na;/
+case	nwshape_let_index	D198	NwShape(C198)	s	String
+case	nwshape_let_xlookup	D199	NwShape(C199)	s	Double8
+case	nwshape_let_index_row	D200	NwShape(C200)	s	Variant()3
+case	nwshape_index_equal	D201	NwShape(C201)	s	TrueTrueTrue
+case	nwshape_index_sum	D202	NwShape(C202)	n	18.0
+case	nwshape_index_isnumber	D203	NwShape(C203)	s	True5
+case	nwshape_i_typename	D204	NwShape(C204)	s	Range
+case	nwshape_i_address	D205	NwShape(C205)	s	A2
+case	nwshape_i_row_address	D206	NwShape(C206)	s	A2:C2
+case	nwshape_i_set	D207	NwShape(C207)	n	2.0
+case	nwshape_i_join	D208	NwShape(C208)	s	error 13
+case	nwshape_t_join	D209	NwShape(C209)	s	5,3,8,2
+case	nwshape_tt_join	D210	NwShape(C210)	s	10,20,30,40,50
+case	nwshape_i_ubound	D211	NwShape(C211)	n	3.0
+case	nwshape_i_value_row	D212	NwShape(C212)	s	Pear,3,S
+case	nwshape_i_value_col	D213	NwShape(C213)	s	41
+case	nwshape_i_pick	D214	NwShape(C214)	s	10,30,50
+case	nwshape_i_typename_value	D215	NwShape(C215)	s	Double
+case	nwshape_m_many	D216	NwShape(C216)	s	1-2:Do 3;#2042;
+case	nwshape_v_many	D217	NwShape(C217)	s	1-2:St N;St N;
+case	nwshape_round_many	D218	NwShape(C218)	s	1-2,1-1:Do 2;/Do 0;/
+case	nwshape_choose_typename	D219	NwShape(C219)	s	Range
+case	nwshape_sumif_many	D220	NwShape(C220)	s	1-2:Do 13;Do 13;
+case	nwshape_countif_many	D221	NwShape(C221)	s	1-3,1-1:Do 3;/Do 3;/Do 3;/
+case	nwshape_text_many	D222	NwShape(C222)	s	1-2:St 10.0;St 20.0;
+case	nwshape_small_many	D223	NwShape(C223)	s	1-2:Do 1;Do 2;
+case	nwshape_large_sum	D224	NwShape(C224)	n	20.0

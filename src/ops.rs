@@ -3,7 +3,8 @@
 //!
 //! The result type follows the operands' subtypes (MS-VBAL 5.6.9.3): two
 //! Integers give an Integer, Integer and Single a Single, Long and Single a
-//! Double, anything with Currency a Currency, a Date plus a number a Date.
+//! Double, anything with Currency a Currency, a Date plus a number a Date;
+//! `+ - * /` with a Decimal always give a Decimal.
 //! A Boolean or Empty operand counts as an Integer, a String as a Double
 //! (error 13 if it isn't a number), Null makes the result Null.
 //!
@@ -14,6 +15,7 @@
 //! declared types and passes the right one.
 
 use crate::convert::number;
+use crate::decimal::Decimal;
 use crate::error::{VbaError, VbaResult};
 use crate::variant::{Currency, Variant};
 
@@ -38,6 +40,8 @@ enum Kind {
     Double,
     Currency,
     Date,
+    /// Its `+ - * /` are [`decimal`]'s.
+    Decimal,
 }
 
 /// An arithmetic operand: Null, or a number and the type it counts as.
@@ -60,6 +64,7 @@ fn operand(value: &Variant) -> VbaResult<Operand> {
         Variant::Double(n) => Operand::Number(Kind::Double, *n, None),
         Variant::Currency(c) => Operand::Number(Kind::Currency, c.to_f64(), Some(*c)),
         Variant::Date(d) => Operand::Number(Kind::Date, *d, None),
+        Variant::Decimal(d) => Operand::Number(Kind::Decimal, d.to_f64(), None),
         Variant::String(_) => Operand::Number(Kind::Double, number(&value, false)?, None),
         _ => return Err(value.not_a_value()),
     })
@@ -108,6 +113,7 @@ fn fit(kind: Kind, x: f64, promote: Promote) -> VbaResult<Variant> {
         Kind::Double if x.is_finite() => Ok(Variant::Double(x)),
         Kind::Date if x.is_finite() && (-657_434.0..2_958_466.0).contains(&x) => Ok(Variant::Date(x)),
         Kind::Currency => Currency::from_f64(x).map(Variant::Currency),
+        Kind::Decimal => Decimal::from_f64(x).map(Variant::Decimal),
         Kind::Double | Kind::Date => Err(VbaError::overflow()),
     }
 }
@@ -142,7 +148,27 @@ fn currency_of(x: f64, exact: Option<Currency>) -> VbaResult<Currency> {
     }
 }
 
+/// `f` of both operands as Decimals, when either is one; the result is one too.
+fn decimal(a: &Variant, b: &Variant, f: fn(Decimal, Decimal) -> VbaResult<Decimal>) -> Option<VbaResult<Variant>> {
+    let (a, b) = (a.default_value(), b.default_value());
+    if !matches!(a, Variant::Decimal(_)) && !matches!(b, Variant::Decimal(_)) {
+        return None;
+    }
+    if a.is_null() || b.is_null() {
+        return Some(Ok(Variant::Null));
+    }
+    Some(Decimal::of(&a).and_then(|a| f(a, Decimal::of(&b)?)).map(Variant::Decimal))
+}
+
 fn arithmetic(a: &Variant, b: &Variant, op: Op, promote: Promote) -> VbaResult<Variant> {
+    let exact = match op {
+        Op::Add => Decimal::plus,
+        Op::Sub => Decimal::minus,
+        Op::Mul => Decimal::times,
+    };
+    if let Some(result) = decimal(a, b, exact) {
+        return result;
+    }
     let (Operand::Number(ka, x, ca), Operand::Number(kb, y, cb)) = (operand(a)?, operand(b)?) else {
         return Ok(Variant::Null);
     };
@@ -207,6 +233,9 @@ pub fn mul(a: &Variant, b: &Variant, promote: Promote) -> VbaResult<Variant> {
 /// `a / b`: a Double (a Single for Singles with Bytes or Integers). Error 11
 /// dividing by zero, error 6 for `0 / 0` and a result past the Double range.
 pub fn div(a: &Variant, b: &Variant) -> VbaResult<Variant> {
+    if let Some(result) = decimal(a, b, Decimal::over) {
+        return result;
+    }
     let (Operand::Number(ka, x, _), Operand::Number(kb, y, _)) = (operand(a)?, operand(b)?) else {
         return Ok(Variant::Null);
     };
@@ -300,6 +329,7 @@ pub fn pow(a: &Variant, b: &Variant) -> VbaResult<Variant> {
 pub fn neg(a: &Variant, promote: Promote) -> VbaResult<Variant> {
     let value = a.default_value();
     match &value {
+        Variant::Decimal(d) => Ok(Variant::Decimal(d.negated())),
         Variant::Currency(c) => c.0.checked_neg().map(|n| Variant::Currency(Currency(n))).ok_or_else(VbaError::overflow),
         Variant::LongLong(n) => long_long(n.checked_neg(), -(*n as f64), promote),
         _ => match operand(&value)? {

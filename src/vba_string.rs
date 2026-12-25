@@ -55,6 +55,11 @@ impl VbaString {
         self.units.iter().flat_map(|u| u.to_le_bytes()).chain(self.tail).collect()
     }
 
+    /// The last byte of a text of an odd number of them.
+    pub(crate) fn odd_byte(&self) -> Option<u8> {
+        self.tail
+    }
+
     /// The number of bytes (`LenB`).
     pub fn byte_len(&self) -> usize {
         self.units.len() * 2 + usize::from(self.tail.is_some())

@@ -1,0 +1,34 @@
+# Excel's saved results for the end-statement VBA test workbook. Generated; don't edit.
+sheet	end-statement	7	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	run_plain
+cell	B2	s	EnRun
+cell	C2	s	plain
+cell	D2	e	#VALUE!
+cell	A3	s	run_sub
+cell	B3	s	EnRun
+cell	C3	s	sub
+cell	D3	e	#VALUE!
+cell	A4	s	run_loop
+cell	B4	s	EnRun
+cell	C4	s	loop
+cell	D4	e	#VALUE!
+cell	A5	s	set
+cell	B5	s	EnSet
+cell	C5	n	4.0
+cell	D5	s	4|1|True
+cell	A6	s	set_and_end
+cell	B6	s	EnSetAndEnd
+cell	C6	n	5.0
+cell	D6	e	#VALUE!
+cell	A7	s	state
+cell	B7	s	EnState
+cell	C7	s	x
+case	run_plain	D2	EnRun(C2)	e	#VALUE!
+case	run_sub	D3	EnRun(C3)	e	#VALUE!
+case	run_loop	D4	EnRun(C4)	e	#VALUE!
+case	set	D5	EnSet(C5)	s	4|1|True
+case	set_and_end	D6	EnSetAndEnd(C6)	e	#VALUE!
+case	state	C7	EnState()	s	x

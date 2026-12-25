@@ -1,0 +1,34 @@
+# Excel's saved results for the messages VBA test workbook. Generated; don't edit.
+sheet	messages	6	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	limit_under
+cell	B2	s	MsLimit
+cell	C2	n	50.0
+cell	D2	n	100.0
+cell	E2	n	50.0
+cell	A3	s	limit_equal
+cell	B3	s	MsLimit
+cell	C3	n	100.0
+cell	D3	n	100.0
+cell	E3	n	100.0
+cell	A4	s	negatives_none
+cell	B4	s	MsNegatives
+cell	C4	n	1.0
+cell	D4	n	2.0
+cell	E4	n	0.0
+cell	F4	n	0.0
+cell	A5	s	rate
+cell	B5	s	MsRate
+cell	C5	s	abc
+cell	D5	n	0.3
+cell	A6	s	plain
+cell	B6	s	MsPlain
+cell	C6	n	21.0
+cell	D6	n	42.0
+case	limit_under	E2	MsLimit(C2,D2)	n	50.0
+case	limit_equal	E3	MsLimit(C3,D3)	n	100.0
+case	negatives_none	F4	MsNegatives(C4,D4,E4)	n	0.0
+case	rate	D5	MsRate(C5)	n	0.3
+case	plain	D6	MsPlain(C6)	n	42.0

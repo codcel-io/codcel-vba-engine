@@ -1,0 +1,455 @@
+# Excel's saved results for the net-collections VBA test workbook. Generated; don't edit.
+sheet	net-collections	91	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	netlist_count
+cell	B2	s	NetList
+cell	C2	s	count
+cell	D2	n	3.0
+cell	A3	s	netlist_add_returns
+cell	B3	s	NetList
+cell	C3	s	add_returns
+cell	D3	s	01
+cell	A4	s	netlist_sort
+cell	B4	s	NetList
+cell	C4	s	sort
+cell	D4	s	a;b;c;
+cell	A5	s	netlist_reverse
+cell	B5	s	NetList
+cell	C5	s	reverse
+cell	D5	s	c;a;b;
+cell	A6	s	netlist_join
+cell	B6	s	NetList
+cell	C6	s	join
+cell	D6	s	b,a,c
+cell	A7	s	netlist_bounds
+cell	B7	s	NetList
+cell	C7	s	bounds
+cell	D7	s	02
+cell	A8	s	netlist_item
+cell	B8	s	NetList
+cell	C8	s	item
+cell	D8	s	ac
+cell	A9	s	netlist_out
+cell	B9	s	NetList
+cell	C9	s	out
+cell	D9	s	error -2146233086
+cell	A10	s	netlist_negative
+cell	B10	s	NetList
+cell	C10	s	negative
+cell	D10	s	error -2146233086
+cell	A11	s	netlist_let
+cell	B11	s	NetList
+cell	C11	s	let
+cell	D11	s	b;z;c;
+cell	A12	s	netlist_contains
+cell	B12	s	NetList
+cell	C12	s	contains
+cell	D12	s	TrueFalseFalse
+cell	A13	s	netlist_contains_type
+cell	B13	s	NetList
+cell	C13	s	contains_type
+cell	D13	s	TrueFalseFalseFalse
+cell	A14	s	netlist_remove
+cell	B14	s	NetList
+cell	C14	s	remove
+cell	D14	s	b;c;
+cell	A15	s	netlist_remove_missing
+cell	B15	s	NetList
+cell	C15	s	remove_missing
+cell	D15	n	3.0
+cell	A16	s	netlist_remove_at
+cell	B16	s	NetList
+cell	C16	s	remove_at
+cell	D16	s	a;c;
+cell	A17	s	netlist_remove_at_out
+cell	B17	s	NetList
+cell	C17	s	remove_at_out
+cell	D17	s	error -2146233086
+cell	A18	s	netlist_remove_range
+cell	B18	s	NetList
+cell	C18	s	remove_range
+cell	D18	s	c;
+cell	A19	s	netlist_insert
+cell	B19	s	NetList
+cell	C19	s	insert
+cell	D19	s	b;n;a;c;
+cell	A20	s	netlist_insert_end
+cell	B20	s	NetList
+cell	C20	s	insert_end
+cell	D20	s	b;a;c;n;
+cell	A21	s	netlist_insert_out
+cell	B21	s	NetList
+cell	C21	s	insert_out
+cell	D21	s	error -2146233086
+cell	A22	s	netlist_clear
+cell	B22	s	NetList
+cell	C22	s	clear
+cell	D22	n	0.0
+cell	A23	s	netlist_index_of
+cell	B23	s	NetList
+cell	C23	s	index_of
+cell	D23	s	2-1
+cell	A24	s	netlist_index_of_one
+cell	B24	s	NetList
+cell	C24	s	index_of_one
+cell	D24	s	error 5
+cell	A25	s	netlist_last_index
+cell	B25	s	NetList
+cell	C25	s	last_index
+cell	D25	n	3.0
+cell	A26	s	netlist_sort_numbers
+cell	B26	s	NetList
+cell	C26	s	sort_numbers
+cell	D26	s	9;10;100;
+cell	A27	s	netlist_sort_doubles
+cell	B27	s	NetList
+cell	C27	s	sort_doubles
+cell	D27	s	-2.5;0.5;1.5;
+cell	A28	s	netlist_sort_mixed
+cell	B28	s	NetList
+cell	C28	s	sort_mixed
+cell	D28	s	error -2146233079
+cell	A29	s	netlist_sort_int_double
+cell	B29	s	NetList
+cell	C29	s	sort_int_double
+cell	D29	s	error -2146233079
+cell	A30	s	netlist_sort_case
+cell	B30	s	NetList
+cell	C30	s	sort_case
+cell	D30	s	_;1;a;A;b;B;
+cell	A31	s	netlist_sort_words
+cell	B31	s	NetList
+cell	C31	s	sort_words
+cell	D31	s	co op;coop;co-op;Coop;
+cell	A32	s	netlist_sort_accents
+cell	B32	s	NetList
+cell	C32	s	sort_accents
+cell	D32	s	e;é;f;z;
+cell	A33	s	netlist_sort_dates
+cell	B33	s	NetList
+cell	C33	s	sort_dates
+cell	D33	n	2023.0
+cell	A34	s	netlist_clone
+cell	B34	s	NetList
+cell	C34	s	clone
+cell	D34	s	34
+cell	A35	s	netlist_typename
+cell	B35	s	NetList
+cell	C35	s	typename
+cell	D35	s	ArrayList
+cell	A36	s	netlist_get_range
+cell	B36	s	NetList
+cell	C36	s	get_range
+cell	D36	n	2.0
+cell	A37	s	netlist_add_range
+cell	B37	s	NetList
+cell	C37	s	add_range
+cell	D37	n	6.0
+cell	A38	s	netlist_holds_object
+cell	B38	s	NetList
+cell	C38	s	holds_object
+cell	D38	n	5.0
+cell	A39	s	netlist_index_loop
+cell	B39	s	NetList
+cell	C39	s	index_loop
+cell	D39	s	bac
+cell	A40	s	netlist_default
+cell	B40	s	NetList
+cell	C40	s	default
+cell	D40	s	error 5
+cell	A41	s	netother_s_count
+cell	B41	s	NetOther
+cell	C41	s	s_count
+cell	D41	n	3.0
+cell	A42	s	netother_s_item
+cell	B42	s	NetOther
+cell	C42	s	s_item
+cell	D42	s	13
+cell	A43	s	netother_s_missing
+cell	B43	s	NetOther
+cell	C43	s	s_missing
+cell	D43	b	TRUE
+cell	A44	s	netother_s_let
+cell	B44	s	NetOther
+cell	C44	s	s_let
+cell	D44	s	94
+cell	A45	s	netother_s_duplicate
+cell	B45	s	NetOther
+cell	C45	s	s_duplicate
+cell	D45	s	error -2147024809
+cell	A46	s	netother_s_contains
+cell	B46	s	NetOther
+cell	C46	s	s_contains
+cell	D46	s	TrueFalseTrueTrue
+cell	A47	s	netother_s_remove
+cell	B47	s	NetOther
+cell	C47	s	s_remove
+cell	D47	n	2.0
+cell	A48	s	netother_s_remove_missing
+cell	B48	s	NetOther
+cell	C48	s	s_remove_missing
+cell	D48	n	3.0
+cell	A49	s	netother_s_clear
+cell	B49	s	NetOther
+cell	C49	s	s_clear
+cell	D49	n	0.0
+cell	A50	s	netother_s_typename
+cell	B50	s	NetOther
+cell	C50	s	s_typename
+cell	D50	s	SortedList
+cell	A51	s	netother_s_case
+cell	B51	s	NetOther
+cell	C51	s	s_case
+cell	D51	n	2.0
+cell	A52	s	netother_s_null_value
+cell	B52	s	NetOther
+cell	C52	s	s_null_value
+cell	D52	s	True1
+cell	A53	s	netother_s_by_index
+cell	B53	s	NetOther
+cell	C53	s	s_by_index
+cell	D53	s	a=1;b=2;c=3;
+cell	A54	s	netother_s_index_of
+cell	B54	s	NetOther
+cell	C54	s	s_index_of
+cell	D54	s	12-1
+cell	A55	s	netother_s_remove_at
+cell	B55	s	NetOther
+cell	C55	s	s_remove_at
+cell	D55	s	b
+cell	A56	s	netother_s_set_by_index
+cell	B56	s	NetOther
+cell	C56	s	s_set_by_index
+cell	D56	n	7.0
+cell	A57	s	netother_s_out
+cell	B57	s	NetOther
+cell	C57	s	s_out
+cell	D57	s	error -2146233086
+cell	A58	s	netother_s_numbers
+cell	B58	s	NetOther
+cell	C58	s	s_numbers
+cell	D58	s	y
+cell	A59	s	netother_s_mixed
+cell	B59	s	NetOther
+cell	C59	s	s_mixed
+cell	D59	s	error -2146233079
+cell	A60	s	netother_s_key_list
+cell	B60	s	NetOther
+cell	C60	s	s_key_list
+cell	D60	s	abc
+cell	A61	s	netother_h_count
+cell	B61	s	NetOther
+cell	C61	s	h_count
+cell	D61	n	3.0
+cell	A62	s	netother_h_item
+cell	B62	s	NetOther
+cell	C62	s	h_item
+cell	D62	s	13
+cell	A63	s	netother_h_missing
+cell	B63	s	NetOther
+cell	C63	s	h_missing
+cell	D63	b	TRUE
+cell	A64	s	netother_h_let
+cell	B64	s	NetOther
+cell	C64	s	h_let
+cell	D64	s	94
+cell	A65	s	netother_h_duplicate
+cell	B65	s	NetOther
+cell	C65	s	h_duplicate
+cell	D65	s	error -2147024809
+cell	A66	s	netother_h_contains
+cell	B66	s	NetOther
+cell	C66	s	h_contains
+cell	D66	s	TrueFalseTrueTrue
+cell	A67	s	netother_h_remove
+cell	B67	s	NetOther
+cell	C67	s	h_remove
+cell	D67	n	2.0
+cell	A68	s	netother_h_remove_missing
+cell	B68	s	NetOther
+cell	C68	s	h_remove_missing
+cell	D68	n	3.0
+cell	A69	s	netother_h_clear
+cell	B69	s	NetOther
+cell	C69	s	h_clear
+cell	D69	n	0.0
+cell	A70	s	netother_h_typename
+cell	B70	s	NetOther
+cell	C70	s	h_typename
+cell	D70	s	Hashtable
+cell	A71	s	netother_h_case
+cell	B71	s	NetOther
+cell	C71	s	h_case
+cell	D71	n	2.0
+cell	A72	s	netother_h_null_value
+cell	B72	s	NetOther
+cell	C72	s	h_null_value
+cell	D72	s	True1
+cell	A73	s	netother_q_order
+cell	B73	s	NetOther
+cell	C73	s	q_order
+cell	D73	s	ba
+cell	A74	s	netother_q_peek
+cell	B74	s	NetOther
+cell	C74	s	q_peek
+cell	D74	s	b2
+cell	A75	s	netother_q_empty
+cell	B75	s	NetOther
+cell	C75	s	q_empty
+cell	D75	s	error -2146233079
+cell	A76	s	netother_q_empty_peek
+cell	B76	s	NetOther
+cell	C76	s	q_empty_peek
+cell	D76	s	error -2146233079
+cell	A77	s	netother_q_each
+cell	B77	s	NetOther
+cell	C77	s	q_each
+cell	D77	s	b;a;
+cell	A78	s	netother_q_contains
+cell	B78	s	NetOther
+cell	C78	s	q_contains
+cell	D78	s	TrueFalse
+cell	A79	s	netother_q_array
+cell	B79	s	NetOther
+cell	C79	s	q_array
+cell	D79	s	b,a
+cell	A80	s	netother_q_clear
+cell	B80	s	NetOther
+cell	C80	s	q_clear
+cell	D80	n	0.0
+cell	A81	s	netother_q_typename
+cell	B81	s	NetOther
+cell	C81	s	q_typename
+cell	D81	s	Queue
+cell	A82	s	netother_q_loop
+cell	B82	s	NetOther
+cell	C82	s	q_loop
+cell	D82	s	ba
+cell	A83	s	netother_st_order
+cell	B83	s	NetOther
+cell	C83	s	st_order
+cell	D83	s	ab
+cell	A84	s	netother_st_peek
+cell	B84	s	NetOther
+cell	C84	s	st_peek
+cell	D84	s	a2
+cell	A85	s	netother_st_empty
+cell	B85	s	NetOther
+cell	C85	s	st_empty
+cell	D85	s	error -2146233079
+cell	A86	s	netother_st_empty_peek
+cell	B86	s	NetOther
+cell	C86	s	st_empty_peek
+cell	D86	s	error -2146233079
+cell	A87	s	netother_st_each
+cell	B87	s	NetOther
+cell	C87	s	st_each
+cell	D87	s	a;b;
+cell	A88	s	netother_st_contains
+cell	B88	s	NetOther
+cell	C88	s	st_contains
+cell	D88	s	TrueFalse
+cell	A89	s	netother_st_array
+cell	B89	s	NetOther
+cell	C89	s	st_array
+cell	D89	s	a,b
+cell	A90	s	netother_st_clear
+cell	B90	s	NetOther
+cell	C90	s	st_clear
+cell	D90	n	0.0
+cell	A91	s	netother_st_typename
+cell	B91	s	NetOther
+cell	C91	s	st_typename
+cell	D91	s	Stack
+case	netlist_count	D2	NetList(C2)	n	3.0
+case	netlist_add_returns	D3	NetList(C3)	s	01
+case	netlist_sort	D4	NetList(C4)	s	a;b;c;
+case	netlist_reverse	D5	NetList(C5)	s	c;a;b;
+case	netlist_join	D6	NetList(C6)	s	b,a,c
+case	netlist_bounds	D7	NetList(C7)	s	02
+case	netlist_item	D8	NetList(C8)	s	ac
+case	netlist_out	D9	NetList(C9)	s	error -2146233086
+case	netlist_negative	D10	NetList(C10)	s	error -2146233086
+case	netlist_let	D11	NetList(C11)	s	b;z;c;
+case	netlist_contains	D12	NetList(C12)	s	TrueFalseFalse
+case	netlist_contains_type	D13	NetList(C13)	s	TrueFalseFalseFalse
+case	netlist_remove	D14	NetList(C14)	s	b;c;
+case	netlist_remove_missing	D15	NetList(C15)	n	3.0
+case	netlist_remove_at	D16	NetList(C16)	s	a;c;
+case	netlist_remove_at_out	D17	NetList(C17)	s	error -2146233086
+case	netlist_remove_range	D18	NetList(C18)	s	c;
+case	netlist_insert	D19	NetList(C19)	s	b;n;a;c;
+case	netlist_insert_end	D20	NetList(C20)	s	b;a;c;n;
+case	netlist_insert_out	D21	NetList(C21)	s	error -2146233086
+case	netlist_clear	D22	NetList(C22)	n	0.0
+case	netlist_index_of	D23	NetList(C23)	s	2-1
+case	netlist_index_of_one	D24	NetList(C24)	s	error 5
+case	netlist_last_index	D25	NetList(C25)	n	3.0
+case	netlist_sort_numbers	D26	NetList(C26)	s	9;10;100;
+case	netlist_sort_doubles	D27	NetList(C27)	s	-2.5;0.5;1.5;
+case	netlist_sort_mixed	D28	NetList(C28)	s	error -2146233079
+case	netlist_sort_int_double	D29	NetList(C29)	s	error -2146233079
+case	netlist_sort_case	D30	NetList(C30)	s	_;1;a;A;b;B;
+case	netlist_sort_words	D31	NetList(C31)	s	co op;coop;co-op;Coop;
+case	netlist_sort_accents	D32	NetList(C32)	s	e;é;f;z;
+case	netlist_sort_dates	D33	NetList(C33)	n	2023.0
+case	netlist_clone	D34	NetList(C34)	s	34
+case	netlist_typename	D35	NetList(C35)	s	ArrayList
+case	netlist_get_range	D36	NetList(C36)	n	2.0
+case	netlist_add_range	D37	NetList(C37)	n	6.0
+case	netlist_holds_object	D38	NetList(C38)	n	5.0
+case	netlist_index_loop	D39	NetList(C39)	s	bac
+case	netlist_default	D40	NetList(C40)	s	error 5
+case	netother_s_count	D41	NetOther(C41)	n	3.0
+case	netother_s_item	D42	NetOther(C42)	s	13
+case	netother_s_missing	D43	NetOther(C43)	b	TRUE
+case	netother_s_let	D44	NetOther(C44)	s	94
+case	netother_s_duplicate	D45	NetOther(C45)	s	error -2147024809
+case	netother_s_contains	D46	NetOther(C46)	s	TrueFalseTrueTrue
+case	netother_s_remove	D47	NetOther(C47)	n	2.0
+case	netother_s_remove_missing	D48	NetOther(C48)	n	3.0
+case	netother_s_clear	D49	NetOther(C49)	n	0.0
+case	netother_s_typename	D50	NetOther(C50)	s	SortedList
+case	netother_s_case	D51	NetOther(C51)	n	2.0
+case	netother_s_null_value	D52	NetOther(C52)	s	True1
+case	netother_s_by_index	D53	NetOther(C53)	s	a=1;b=2;c=3;
+case	netother_s_index_of	D54	NetOther(C54)	s	12-1
+case	netother_s_remove_at	D55	NetOther(C55)	s	b
+case	netother_s_set_by_index	D56	NetOther(C56)	n	7.0
+case	netother_s_out	D57	NetOther(C57)	s	error -2146233086
+case	netother_s_numbers	D58	NetOther(C58)	s	y
+case	netother_s_mixed	D59	NetOther(C59)	s	error -2146233079
+case	netother_s_key_list	D60	NetOther(C60)	s	abc
+case	netother_h_count	D61	NetOther(C61)	n	3.0
+case	netother_h_item	D62	NetOther(C62)	s	13
+case	netother_h_missing	D63	NetOther(C63)	b	TRUE
+case	netother_h_let	D64	NetOther(C64)	s	94
+case	netother_h_duplicate	D65	NetOther(C65)	s	error -2147024809
+case	netother_h_contains	D66	NetOther(C66)	s	TrueFalseTrueTrue
+case	netother_h_remove	D67	NetOther(C67)	n	2.0
+case	netother_h_remove_missing	D68	NetOther(C68)	n	3.0
+case	netother_h_clear	D69	NetOther(C69)	n	0.0
+case	netother_h_typename	D70	NetOther(C70)	s	Hashtable
+case	netother_h_case	D71	NetOther(C71)	n	2.0
+case	netother_h_null_value	D72	NetOther(C72)	s	True1
+case	netother_q_order	D73	NetOther(C73)	s	ba
+case	netother_q_peek	D74	NetOther(C74)	s	b2
+case	netother_q_empty	D75	NetOther(C75)	s	error -2146233079
+case	netother_q_empty_peek	D76	NetOther(C76)	s	error -2146233079
+case	netother_q_each	D77	NetOther(C77)	s	b;a;
+case	netother_q_contains	D78	NetOther(C78)	s	TrueFalse
+case	netother_q_array	D79	NetOther(C79)	s	b,a
+case	netother_q_clear	D80	NetOther(C80)	n	0.0
+case	netother_q_typename	D81	NetOther(C81)	s	Queue
+case	netother_q_loop	D82	NetOther(C82)	s	ba
+case	netother_st_order	D83	NetOther(C83)	s	ab
+case	netother_st_peek	D84	NetOther(C84)	s	a2
+case	netother_st_empty	D85	NetOther(C85)	s	error -2146233079
+case	netother_st_empty_peek	D86	NetOther(C86)	s	error -2146233079
+case	netother_st_each	D87	NetOther(C87)	s	a;b;
+case	netother_st_contains	D88	NetOther(C88)	s	TrueFalse
+case	netother_st_array	D89	NetOther(C89)	s	a,b
+case	netother_st_clear	D90	NetOther(C90)	n	0.0
+case	netother_st_typename	D91	NetOther(C91)	s	Stack

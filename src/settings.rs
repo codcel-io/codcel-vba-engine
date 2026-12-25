@@ -38,11 +38,17 @@ pub struct Settings {
 /// the workbook's order when it may name them by number.
 #[derive(Clone, Default)]
 pub struct Workbook {
+    /// The workbook's file name: `Rates.xlsm`.
+    pub name: String,
     pub caller: Option<(Arc<dyn Sheet>, u32, u32)>,
     pub sheets: Vec<Arc<dyn Sheet>>,
     /// Named ranges (`Range("Rates")`): (name, sheet, address). A name local
     /// to one sheet is written `Sheet!Name`, as Excel shows it.
     pub names: Vec<(String, String, String)>,
+    pub facts: Arc<crate::facts::Facts>,
+    /// For each sheet, one named `Evaluate: ` and its name, with the values
+    /// of the formulas given to `Evaluate` ([`crate::facts::Facts::formulas`]).
+    pub evaluated: Vec<Arc<dyn Sheet>>,
 }
 
 impl std::fmt::Debug for Workbook {

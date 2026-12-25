@@ -1,0 +1,2189 @@
+# Excel's saved results for the decimal VBA test workbook. Generated; don't edit.
+sheet	decimal	289	8
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	add_dec_byte
+cell	B2	s	DecOp
+cell	C2	s	+
+cell	D2	s	dec
+cell	E2	s	7.25
+cell	F2	s	byte
+cell	G2	s	3
+cell	H2	s	Decimal|10.25
+cell	A3	s	add_byte_dec
+cell	B3	s	DecOp
+cell	C3	s	+
+cell	D3	s	byte
+cell	E3	s	3
+cell	F3	s	dec
+cell	G3	s	7.25
+cell	H3	s	Decimal|10.25
+cell	A4	s	add_dec_int
+cell	B4	s	DecOp
+cell	C4	s	+
+cell	D4	s	dec
+cell	E4	s	7.25
+cell	F4	s	int
+cell	G4	s	3
+cell	H4	s	Decimal|10.25
+cell	A5	s	add_int_dec
+cell	B5	s	DecOp
+cell	C5	s	+
+cell	D5	s	int
+cell	E5	s	3
+cell	F5	s	dec
+cell	G5	s	7.25
+cell	H5	s	Decimal|10.25
+cell	A6	s	add_dec_lng
+cell	B6	s	DecOp
+cell	C6	s	+
+cell	D6	s	dec
+cell	E6	s	7.25
+cell	F6	s	lng
+cell	G6	s	3
+cell	H6	s	Decimal|10.25
+cell	A7	s	add_lng_dec
+cell	B7	s	DecOp
+cell	C7	s	+
+cell	D7	s	lng
+cell	E7	s	3
+cell	F7	s	dec
+cell	G7	s	7.25
+cell	H7	s	Decimal|10.25
+cell	A8	s	add_dec_lnglng
+cell	B8	s	DecOp
+cell	C8	s	+
+cell	D8	s	dec
+cell	E8	s	7.25
+cell	F8	s	lnglng
+cell	G8	s	3
+cell	H8	s	Decimal|10.25
+cell	A9	s	add_lnglng_dec
+cell	B9	s	DecOp
+cell	C9	s	+
+cell	D9	s	lnglng
+cell	E9	s	3
+cell	F9	s	dec
+cell	G9	s	7.25
+cell	H9	s	Decimal|10.25
+cell	A10	s	add_dec_sng
+cell	B10	s	DecOp
+cell	C10	s	+
+cell	D10	s	dec
+cell	E10	s	7.25
+cell	F10	s	sng
+cell	G10	s	2.5
+cell	H10	s	Decimal|9.75
+cell	A11	s	add_sng_dec
+cell	B11	s	DecOp
+cell	C11	s	+
+cell	D11	s	sng
+cell	E11	s	2.5
+cell	F11	s	dec
+cell	G11	s	7.25
+cell	H11	s	Decimal|9.75
+cell	A12	s	add_dec_dbl
+cell	B12	s	DecOp
+cell	C12	s	+
+cell	D12	s	dec
+cell	E12	s	7.25
+cell	F12	s	dbl
+cell	G12	s	2.5
+cell	H12	s	Decimal|9.75
+cell	A13	s	add_dbl_dec
+cell	B13	s	DecOp
+cell	C13	s	+
+cell	D13	s	dbl
+cell	E13	s	2.5
+cell	F13	s	dec
+cell	G13	s	7.25
+cell	H13	s	Decimal|9.75
+cell	A14	s	add_dec_cur
+cell	B14	s	DecOp
+cell	C14	s	+
+cell	D14	s	dec
+cell	E14	s	7.25
+cell	F14	s	cur
+cell	G14	s	2.5
+cell	H14	s	Decimal|9.75
+cell	A15	s	add_cur_dec
+cell	B15	s	DecOp
+cell	C15	s	+
+cell	D15	s	cur
+cell	E15	s	2.5
+cell	F15	s	dec
+cell	G15	s	7.25
+cell	H15	s	Decimal|9.75
+cell	A16	s	add_dec_date
+cell	B16	s	DecOp
+cell	C16	s	+
+cell	D16	s	dec
+cell	E16	s	7.25
+cell	F16	s	date
+cell	G16	s	2
+cell	H16	s	Decimal|9.25
+cell	A17	s	add_date_dec
+cell	B17	s	DecOp
+cell	C17	s	+
+cell	D17	s	date
+cell	E17	s	2
+cell	F17	s	dec
+cell	G17	s	7.25
+cell	H17	s	Decimal|9.25
+cell	A18	s	add_dec_str
+cell	B18	s	DecOp
+cell	C18	s	+
+cell	D18	s	dec
+cell	E18	s	7.25
+cell	F18	s	str
+cell	G18	s	2.5
+cell	H18	s	Decimal|9.75
+cell	A19	s	add_str_dec
+cell	B19	s	DecOp
+cell	C19	s	+
+cell	D19	s	str
+cell	E19	s	2.5
+cell	F19	s	dec
+cell	G19	s	7.25
+cell	H19	s	Decimal|9.75
+cell	A20	s	add_dec_bool
+cell	B20	s	DecOp
+cell	C20	s	+
+cell	D20	s	dec
+cell	E20	s	7.25
+cell	F20	s	bool
+cell	G20	s	True
+cell	H20	s	Decimal|6.25
+cell	A21	s	add_dec_empty
+cell	B21	s	DecOp
+cell	C21	s	+
+cell	D21	s	dec
+cell	E21	s	7.25
+cell	F21	s	empty
+cell	G21	s	
+cell	H21	s	Decimal|7.25
+cell	A22	s	add_dec_null
+cell	B22	s	DecOp
+cell	C22	s	+
+cell	D22	s	dec
+cell	E22	s	7.25
+cell	F22	s	null
+cell	G22	s	
+cell	H22	s	Null
+cell	A23	s	add_null_dec
+cell	B23	s	DecOp
+cell	C23	s	+
+cell	D23	s	null
+cell	E23	s	
+cell	F23	s	dec
+cell	G23	s	7.25
+cell	H23	s	Null
+cell	A24	s	sub_dec_byte
+cell	B24	s	DecOp
+cell	C24	s	-
+cell	D24	s	dec
+cell	E24	s	7.25
+cell	F24	s	byte
+cell	G24	s	3
+cell	H24	s	Decimal|4.25
+cell	A25	s	sub_byte_dec
+cell	B25	s	DecOp
+cell	C25	s	-
+cell	D25	s	byte
+cell	E25	s	3
+cell	F25	s	dec
+cell	G25	s	7.25
+cell	H25	s	Decimal|-4.25
+cell	A26	s	sub_dec_int
+cell	B26	s	DecOp
+cell	C26	s	-
+cell	D26	s	dec
+cell	E26	s	7.25
+cell	F26	s	int
+cell	G26	s	3
+cell	H26	s	Decimal|4.25
+cell	A27	s	sub_int_dec
+cell	B27	s	DecOp
+cell	C27	s	-
+cell	D27	s	int
+cell	E27	s	3
+cell	F27	s	dec
+cell	G27	s	7.25
+cell	H27	s	Decimal|-4.25
+cell	A28	s	sub_dec_lng
+cell	B28	s	DecOp
+cell	C28	s	-
+cell	D28	s	dec
+cell	E28	s	7.25
+cell	F28	s	lng
+cell	G28	s	3
+cell	H28	s	Decimal|4.25
+cell	A29	s	sub_lng_dec
+cell	B29	s	DecOp
+cell	C29	s	-
+cell	D29	s	lng
+cell	E29	s	3
+cell	F29	s	dec
+cell	G29	s	7.25
+cell	H29	s	Decimal|-4.25
+cell	A30	s	sub_dec_lnglng
+cell	B30	s	DecOp
+cell	C30	s	-
+cell	D30	s	dec
+cell	E30	s	7.25
+cell	F30	s	lnglng
+cell	G30	s	3
+cell	H30	s	Decimal|4.25
+cell	A31	s	sub_lnglng_dec
+cell	B31	s	DecOp
+cell	C31	s	-
+cell	D31	s	lnglng
+cell	E31	s	3
+cell	F31	s	dec
+cell	G31	s	7.25
+cell	H31	s	Decimal|-4.25
+cell	A32	s	sub_dec_sng
+cell	B32	s	DecOp
+cell	C32	s	-
+cell	D32	s	dec
+cell	E32	s	7.25
+cell	F32	s	sng
+cell	G32	s	2.5
+cell	H32	s	Decimal|4.75
+cell	A33	s	sub_sng_dec
+cell	B33	s	DecOp
+cell	C33	s	-
+cell	D33	s	sng
+cell	E33	s	2.5
+cell	F33	s	dec
+cell	G33	s	7.25
+cell	H33	s	Decimal|-4.75
+cell	A34	s	sub_dec_dbl
+cell	B34	s	DecOp
+cell	C34	s	-
+cell	D34	s	dec
+cell	E34	s	7.25
+cell	F34	s	dbl
+cell	G34	s	2.5
+cell	H34	s	Decimal|4.75
+cell	A35	s	sub_dbl_dec
+cell	B35	s	DecOp
+cell	C35	s	-
+cell	D35	s	dbl
+cell	E35	s	2.5
+cell	F35	s	dec
+cell	G35	s	7.25
+cell	H35	s	Decimal|-4.75
+cell	A36	s	sub_dec_cur
+cell	B36	s	DecOp
+cell	C36	s	-
+cell	D36	s	dec
+cell	E36	s	7.25
+cell	F36	s	cur
+cell	G36	s	2.5
+cell	H36	s	Decimal|4.75
+cell	A37	s	sub_cur_dec
+cell	B37	s	DecOp
+cell	C37	s	-
+cell	D37	s	cur
+cell	E37	s	2.5
+cell	F37	s	dec
+cell	G37	s	7.25
+cell	H37	s	Decimal|-4.75
+cell	A38	s	sub_dec_date
+cell	B38	s	DecOp
+cell	C38	s	-
+cell	D38	s	dec
+cell	E38	s	7.25
+cell	F38	s	date
+cell	G38	s	2
+cell	H38	s	Decimal|5.25
+cell	A39	s	sub_date_dec
+cell	B39	s	DecOp
+cell	C39	s	-
+cell	D39	s	date
+cell	E39	s	2
+cell	F39	s	dec
+cell	G39	s	7.25
+cell	H39	s	Decimal|-5.25
+cell	A40	s	sub_dec_str
+cell	B40	s	DecOp
+cell	C40	s	-
+cell	D40	s	dec
+cell	E40	s	7.25
+cell	F40	s	str
+cell	G40	s	2.5
+cell	H40	s	Decimal|4.75
+cell	A41	s	sub_str_dec
+cell	B41	s	DecOp
+cell	C41	s	-
+cell	D41	s	str
+cell	E41	s	2.5
+cell	F41	s	dec
+cell	G41	s	7.25
+cell	H41	s	Decimal|-4.75
+cell	A42	s	sub_dec_bool
+cell	B42	s	DecOp
+cell	C42	s	-
+cell	D42	s	dec
+cell	E42	s	7.25
+cell	F42	s	bool
+cell	G42	s	True
+cell	H42	s	Decimal|8.25
+cell	A43	s	sub_dec_empty
+cell	B43	s	DecOp
+cell	C43	s	-
+cell	D43	s	dec
+cell	E43	s	7.25
+cell	F43	s	empty
+cell	G43	s	
+cell	H43	s	Decimal|7.25
+cell	A44	s	sub_dec_null
+cell	B44	s	DecOp
+cell	C44	s	-
+cell	D44	s	dec
+cell	E44	s	7.25
+cell	F44	s	null
+cell	G44	s	
+cell	H44	s	Null
+cell	A45	s	sub_null_dec
+cell	B45	s	DecOp
+cell	C45	s	-
+cell	D45	s	null
+cell	E45	s	
+cell	F45	s	dec
+cell	G45	s	7.25
+cell	H45	s	Null
+cell	A46	s	mul_dec_byte
+cell	B46	s	DecOp
+cell	C46	s	*
+cell	D46	s	dec
+cell	E46	s	7.25
+cell	F46	s	byte
+cell	G46	s	3
+cell	H46	s	Decimal|21.75
+cell	A47	s	mul_byte_dec
+cell	B47	s	DecOp
+cell	C47	s	*
+cell	D47	s	byte
+cell	E47	s	3
+cell	F47	s	dec
+cell	G47	s	7.25
+cell	H47	s	Decimal|21.75
+cell	A48	s	mul_dec_int
+cell	B48	s	DecOp
+cell	C48	s	*
+cell	D48	s	dec
+cell	E48	s	7.25
+cell	F48	s	int
+cell	G48	s	3
+cell	H48	s	Decimal|21.75
+cell	A49	s	mul_int_dec
+cell	B49	s	DecOp
+cell	C49	s	*
+cell	D49	s	int
+cell	E49	s	3
+cell	F49	s	dec
+cell	G49	s	7.25
+cell	H49	s	Decimal|21.75
+cell	A50	s	mul_dec_lng
+cell	B50	s	DecOp
+cell	C50	s	*
+cell	D50	s	dec
+cell	E50	s	7.25
+cell	F50	s	lng
+cell	G50	s	3
+cell	H50	s	Decimal|21.75
+cell	A51	s	mul_lng_dec
+cell	B51	s	DecOp
+cell	C51	s	*
+cell	D51	s	lng
+cell	E51	s	3
+cell	F51	s	dec
+cell	G51	s	7.25
+cell	H51	s	Decimal|21.75
+cell	A52	s	mul_dec_lnglng
+cell	B52	s	DecOp
+cell	C52	s	*
+cell	D52	s	dec
+cell	E52	s	7.25
+cell	F52	s	lnglng
+cell	G52	s	3
+cell	H52	s	Decimal|21.75
+cell	A53	s	mul_lnglng_dec
+cell	B53	s	DecOp
+cell	C53	s	*
+cell	D53	s	lnglng
+cell	E53	s	3
+cell	F53	s	dec
+cell	G53	s	7.25
+cell	H53	s	Decimal|21.75
+cell	A54	s	mul_dec_sng
+cell	B54	s	DecOp
+cell	C54	s	*
+cell	D54	s	dec
+cell	E54	s	7.25
+cell	F54	s	sng
+cell	G54	s	2.5
+cell	H54	s	Decimal|18.125
+cell	A55	s	mul_sng_dec
+cell	B55	s	DecOp
+cell	C55	s	*
+cell	D55	s	sng
+cell	E55	s	2.5
+cell	F55	s	dec
+cell	G55	s	7.25
+cell	H55	s	Decimal|18.125
+cell	A56	s	mul_dec_dbl
+cell	B56	s	DecOp
+cell	C56	s	*
+cell	D56	s	dec
+cell	E56	s	7.25
+cell	F56	s	dbl
+cell	G56	s	2.5
+cell	H56	s	Decimal|18.125
+cell	A57	s	mul_dbl_dec
+cell	B57	s	DecOp
+cell	C57	s	*
+cell	D57	s	dbl
+cell	E57	s	2.5
+cell	F57	s	dec
+cell	G57	s	7.25
+cell	H57	s	Decimal|18.125
+cell	A58	s	mul_dec_cur
+cell	B58	s	DecOp
+cell	C58	s	*
+cell	D58	s	dec
+cell	E58	s	7.25
+cell	F58	s	cur
+cell	G58	s	2.5
+cell	H58	s	Decimal|18.125
+cell	A59	s	mul_cur_dec
+cell	B59	s	DecOp
+cell	C59	s	*
+cell	D59	s	cur
+cell	E59	s	2.5
+cell	F59	s	dec
+cell	G59	s	7.25
+cell	H59	s	Decimal|18.125
+cell	A60	s	mul_dec_date
+cell	B60	s	DecOp
+cell	C60	s	*
+cell	D60	s	dec
+cell	E60	s	7.25
+cell	F60	s	date
+cell	G60	s	2
+cell	H60	s	Decimal|14.5
+cell	A61	s	mul_date_dec
+cell	B61	s	DecOp
+cell	C61	s	*
+cell	D61	s	date
+cell	E61	s	2
+cell	F61	s	dec
+cell	G61	s	7.25
+cell	H61	s	Decimal|14.5
+cell	A62	s	mul_dec_str
+cell	B62	s	DecOp
+cell	C62	s	*
+cell	D62	s	dec
+cell	E62	s	7.25
+cell	F62	s	str
+cell	G62	s	2.5
+cell	H62	s	Decimal|18.125
+cell	A63	s	mul_str_dec
+cell	B63	s	DecOp
+cell	C63	s	*
+cell	D63	s	str
+cell	E63	s	2.5
+cell	F63	s	dec
+cell	G63	s	7.25
+cell	H63	s	Decimal|18.125
+cell	A64	s	mul_dec_bool
+cell	B64	s	DecOp
+cell	C64	s	*
+cell	D64	s	dec
+cell	E64	s	7.25
+cell	F64	s	bool
+cell	G64	s	True
+cell	H64	s	Decimal|-7.25
+cell	A65	s	mul_dec_empty
+cell	B65	s	DecOp
+cell	C65	s	*
+cell	D65	s	dec
+cell	E65	s	7.25
+cell	F65	s	empty
+cell	G65	s	
+cell	H65	s	Decimal|0
+cell	A66	s	mul_dec_null
+cell	B66	s	DecOp
+cell	C66	s	*
+cell	D66	s	dec
+cell	E66	s	7.25
+cell	F66	s	null
+cell	G66	s	
+cell	H66	s	Null
+cell	A67	s	mul_null_dec
+cell	B67	s	DecOp
+cell	C67	s	*
+cell	D67	s	null
+cell	E67	s	
+cell	F67	s	dec
+cell	G67	s	7.25
+cell	H67	s	Null
+cell	A68	s	div_dec_byte
+cell	B68	s	DecOp
+cell	C68	s	/
+cell	D68	s	dec
+cell	E68	s	7.25
+cell	F68	s	byte
+cell	G68	s	3
+cell	H68	s	Decimal|2.4166666666666666666666666667
+cell	A69	s	div_byte_dec
+cell	B69	s	DecOp
+cell	C69	s	/
+cell	D69	s	byte
+cell	E69	s	3
+cell	F69	s	dec
+cell	G69	s	7.25
+cell	H69	s	Decimal|0.4137931034482758620689655172
+cell	A70	s	div_dec_int
+cell	B70	s	DecOp
+cell	C70	s	/
+cell	D70	s	dec
+cell	E70	s	7.25
+cell	F70	s	int
+cell	G70	s	3
+cell	H70	s	Decimal|2.4166666666666666666666666667
+cell	A71	s	div_int_dec
+cell	B71	s	DecOp
+cell	C71	s	/
+cell	D71	s	int
+cell	E71	s	3
+cell	F71	s	dec
+cell	G71	s	7.25
+cell	H71	s	Decimal|0.4137931034482758620689655172
+cell	A72	s	div_dec_lng
+cell	B72	s	DecOp
+cell	C72	s	/
+cell	D72	s	dec
+cell	E72	s	7.25
+cell	F72	s	lng
+cell	G72	s	3
+cell	H72	s	Decimal|2.4166666666666666666666666667
+cell	A73	s	div_lng_dec
+cell	B73	s	DecOp
+cell	C73	s	/
+cell	D73	s	lng
+cell	E73	s	3
+cell	F73	s	dec
+cell	G73	s	7.25
+cell	H73	s	Decimal|0.4137931034482758620689655172
+cell	A74	s	div_dec_lnglng
+cell	B74	s	DecOp
+cell	C74	s	/
+cell	D74	s	dec
+cell	E74	s	7.25
+cell	F74	s	lnglng
+cell	G74	s	3
+cell	H74	s	Decimal|2.4166666666666666666666666667
+cell	A75	s	div_lnglng_dec
+cell	B75	s	DecOp
+cell	C75	s	/
+cell	D75	s	lnglng
+cell	E75	s	3
+cell	F75	s	dec
+cell	G75	s	7.25
+cell	H75	s	Decimal|0.4137931034482758620689655172
+cell	A76	s	div_dec_sng
+cell	B76	s	DecOp
+cell	C76	s	/
+cell	D76	s	dec
+cell	E76	s	7.25
+cell	F76	s	sng
+cell	G76	s	2.5
+cell	H76	s	Decimal|2.9
+cell	A77	s	div_sng_dec
+cell	B77	s	DecOp
+cell	C77	s	/
+cell	D77	s	sng
+cell	E77	s	2.5
+cell	F77	s	dec
+cell	G77	s	7.25
+cell	H77	s	Decimal|0.344827586206896551724137931
+cell	A78	s	div_dec_dbl
+cell	B78	s	DecOp
+cell	C78	s	/
+cell	D78	s	dec
+cell	E78	s	7.25
+cell	F78	s	dbl
+cell	G78	s	2.5
+cell	H78	s	Decimal|2.9
+cell	A79	s	div_dbl_dec
+cell	B79	s	DecOp
+cell	C79	s	/
+cell	D79	s	dbl
+cell	E79	s	2.5
+cell	F79	s	dec
+cell	G79	s	7.25
+cell	H79	s	Decimal|0.344827586206896551724137931
+cell	A80	s	div_dec_cur
+cell	B80	s	DecOp
+cell	C80	s	/
+cell	D80	s	dec
+cell	E80	s	7.25
+cell	F80	s	cur
+cell	G80	s	2.5
+cell	H80	s	Decimal|2.9
+cell	A81	s	div_cur_dec
+cell	B81	s	DecOp
+cell	C81	s	/
+cell	D81	s	cur
+cell	E81	s	2.5
+cell	F81	s	dec
+cell	G81	s	7.25
+cell	H81	s	Decimal|0.344827586206896551724137931
+cell	A82	s	div_dec_date
+cell	B82	s	DecOp
+cell	C82	s	/
+cell	D82	s	dec
+cell	E82	s	7.25
+cell	F82	s	date
+cell	G82	s	2
+cell	H82	s	Decimal|3.625
+cell	A83	s	div_date_dec
+cell	B83	s	DecOp
+cell	C83	s	/
+cell	D83	s	date
+cell	E83	s	2
+cell	F83	s	dec
+cell	G83	s	7.25
+cell	H83	s	Decimal|0.2758620689655172413793103448
+cell	A84	s	div_dec_str
+cell	B84	s	DecOp
+cell	C84	s	/
+cell	D84	s	dec
+cell	E84	s	7.25
+cell	F84	s	str
+cell	G84	s	2.5
+cell	H84	s	Decimal|2.9
+cell	A85	s	div_str_dec
+cell	B85	s	DecOp
+cell	C85	s	/
+cell	D85	s	str
+cell	E85	s	2.5
+cell	F85	s	dec
+cell	G85	s	7.25
+cell	H85	s	Decimal|0.344827586206896551724137931
+cell	A86	s	div_dec_bool
+cell	B86	s	DecOp
+cell	C86	s	/
+cell	D86	s	dec
+cell	E86	s	7.25
+cell	F86	s	bool
+cell	G86	s	True
+cell	H86	s	Decimal|-7.25
+cell	A87	s	div_dec_empty
+cell	B87	s	DecOp
+cell	C87	s	/
+cell	D87	s	dec
+cell	E87	s	7.25
+cell	F87	s	empty
+cell	G87	s	
+cell	H87	s	error 11
+cell	A88	s	div_dec_null
+cell	B88	s	DecOp
+cell	C88	s	/
+cell	D88	s	dec
+cell	E88	s	7.25
+cell	F88	s	null
+cell	G88	s	
+cell	H88	s	Null
+cell	A89	s	div_null_dec
+cell	B89	s	DecOp
+cell	C89	s	/
+cell	D89	s	null
+cell	E89	s	
+cell	F89	s	dec
+cell	G89	s	7.25
+cell	H89	s	Null
+cell	A90	s	intdiv_dec_int
+cell	B90	s	DecOp
+cell	C90	s	\\
+cell	D90	s	dec
+cell	E90	s	7.25
+cell	F90	s	int
+cell	G90	s	3
+cell	H90	s	Long|2
+cell	A91	s	intdiv_dec_lnglng
+cell	B91	s	DecOp
+cell	C91	s	\\
+cell	D91	s	dec
+cell	E91	s	7.25
+cell	F91	s	lnglng
+cell	G91	s	3
+cell	H91	s	LongLong|2
+cell	A92	s	intdiv_dec_sng
+cell	B92	s	DecOp
+cell	C92	s	\\
+cell	D92	s	dec
+cell	E92	s	7.25
+cell	F92	s	sng
+cell	G92	s	2.5
+cell	H92	s	Long|3
+cell	A93	s	intdiv_dec_dbl
+cell	B93	s	DecOp
+cell	C93	s	\\
+cell	D93	s	dec
+cell	E93	s	7.25
+cell	F93	s	dbl
+cell	G93	s	2.5
+cell	H93	s	Long|3
+cell	A94	s	intdiv_dec_cur
+cell	B94	s	DecOp
+cell	C94	s	\\
+cell	D94	s	dec
+cell	E94	s	7.25
+cell	F94	s	cur
+cell	G94	s	2.5
+cell	H94	s	Long|3
+cell	A95	s	intdiv_dec_date
+cell	B95	s	DecOp
+cell	C95	s	\\
+cell	D95	s	dec
+cell	E95	s	7.25
+cell	F95	s	date
+cell	G95	s	2
+cell	H95	s	Long|3
+cell	A96	s	intdiv_dec_str
+cell	B96	s	DecOp
+cell	C96	s	\\
+cell	D96	s	dec
+cell	E96	s	7.25
+cell	F96	s	str
+cell	G96	s	2.5
+cell	H96	s	Long|3
+cell	A97	s	intdiv_dec_empty
+cell	B97	s	DecOp
+cell	C97	s	\\
+cell	D97	s	dec
+cell	E97	s	7.25
+cell	F97	s	empty
+cell	G97	s	
+cell	H97	s	error 11
+cell	A98	s	intdiv_dec_null
+cell	B98	s	DecOp
+cell	C98	s	\\
+cell	D98	s	dec
+cell	E98	s	7.25
+cell	F98	s	null
+cell	G98	s	
+cell	H98	s	Null
+cell	A99	s	mod_dec_int
+cell	B99	s	DecOp
+cell	C99	s	mod
+cell	D99	s	dec
+cell	E99	s	7.25
+cell	F99	s	int
+cell	G99	s	3
+cell	H99	s	Long|1
+cell	A100	s	mod_dec_lnglng
+cell	B100	s	DecOp
+cell	C100	s	mod
+cell	D100	s	dec
+cell	E100	s	7.25
+cell	F100	s	lnglng
+cell	G100	s	3
+cell	H100	s	LongLong|1
+cell	A101	s	mod_dec_sng
+cell	B101	s	DecOp
+cell	C101	s	mod
+cell	D101	s	dec
+cell	E101	s	7.25
+cell	F101	s	sng
+cell	G101	s	2.5
+cell	H101	s	Long|1
+cell	A102	s	mod_dec_dbl
+cell	B102	s	DecOp
+cell	C102	s	mod
+cell	D102	s	dec
+cell	E102	s	7.25
+cell	F102	s	dbl
+cell	G102	s	2.5
+cell	H102	s	Long|1
+cell	A103	s	mod_dec_cur
+cell	B103	s	DecOp
+cell	C103	s	mod
+cell	D103	s	dec
+cell	E103	s	7.25
+cell	F103	s	cur
+cell	G103	s	2.5
+cell	H103	s	Long|1
+cell	A104	s	mod_dec_date
+cell	B104	s	DecOp
+cell	C104	s	mod
+cell	D104	s	dec
+cell	E104	s	7.25
+cell	F104	s	date
+cell	G104	s	2
+cell	H104	s	Long|1
+cell	A105	s	mod_dec_str
+cell	B105	s	DecOp
+cell	C105	s	mod
+cell	D105	s	dec
+cell	E105	s	7.25
+cell	F105	s	str
+cell	G105	s	2.5
+cell	H105	s	Long|1
+cell	A106	s	mod_dec_empty
+cell	B106	s	DecOp
+cell	C106	s	mod
+cell	D106	s	dec
+cell	E106	s	7.25
+cell	F106	s	empty
+cell	G106	s	
+cell	H106	s	error 11
+cell	A107	s	mod_dec_null
+cell	B107	s	DecOp
+cell	C107	s	mod
+cell	D107	s	dec
+cell	E107	s	7.25
+cell	F107	s	null
+cell	G107	s	
+cell	H107	s	Null
+cell	A108	s	pow_dec_int
+cell	B108	s	DecOp
+cell	C108	s	^
+cell	D108	s	dec
+cell	E108	s	7.25
+cell	F108	s	int
+cell	G108	s	3
+cell	H108	s	Double|381.078125
+cell	A109	s	pow_dec_lnglng
+cell	B109	s	DecOp
+cell	C109	s	^
+cell	D109	s	dec
+cell	E109	s	7.25
+cell	F109	s	lnglng
+cell	G109	s	3
+cell	H109	s	Double|381.078125
+cell	A110	s	pow_dec_sng
+cell	B110	s	DecOp
+cell	C110	s	^
+cell	D110	s	dec
+cell	E110	s	7.25
+cell	F110	s	sng
+cell	G110	s	2.5
+cell	H110	s	Double|141.528862587504
+cell	A111	s	pow_dec_dbl
+cell	B111	s	DecOp
+cell	C111	s	^
+cell	D111	s	dec
+cell	E111	s	7.25
+cell	F111	s	dbl
+cell	G111	s	2.5
+cell	H111	s	Double|141.528862587504
+cell	A112	s	pow_dec_cur
+cell	B112	s	DecOp
+cell	C112	s	^
+cell	D112	s	dec
+cell	E112	s	7.25
+cell	F112	s	cur
+cell	G112	s	2.5
+cell	H112	s	Double|141.528862587504
+cell	A113	s	pow_dec_date
+cell	B113	s	DecOp
+cell	C113	s	^
+cell	D113	s	dec
+cell	E113	s	7.25
+cell	F113	s	date
+cell	G113	s	2
+cell	H113	s	Double|52.5625
+cell	A114	s	pow_dec_str
+cell	B114	s	DecOp
+cell	C114	s	^
+cell	D114	s	dec
+cell	E114	s	7.25
+cell	F114	s	str
+cell	G114	s	2.5
+cell	H114	s	Double|141.528862587504
+cell	A115	s	pow_dec_empty
+cell	B115	s	DecOp
+cell	C115	s	^
+cell	D115	s	dec
+cell	E115	s	7.25
+cell	F115	s	empty
+cell	G115	s	
+cell	H115	s	Double|1
+cell	A116	s	pow_dec_null
+cell	B116	s	DecOp
+cell	C116	s	^
+cell	D116	s	dec
+cell	E116	s	7.25
+cell	F116	s	null
+cell	G116	s	
+cell	H116	s	Null
+cell	A117	s	op_exact_tenths
+cell	B117	s	DecOp
+cell	C117	s	+
+cell	D117	s	dec
+cell	E117	s	0.1
+cell	F117	s	dec
+cell	G117	s	0.2
+cell	H117	s	Decimal|0.3
+cell	A118	s	op_zeros_kept
+cell	B118	s	DecOp
+cell	C118	s	+
+cell	D118	s	dec
+cell	E118	s	1.10
+cell	F118	s	dec
+cell	G118	s	2.20
+cell	H118	s	Decimal|3.3
+cell	A119	s	op_zeros_sub
+cell	B119	s	DecOp
+cell	C119	s	-
+cell	D119	s	dec
+cell	E119	s	1.50
+cell	F119	s	dec
+cell	G119	s	0.50
+cell	H119	s	Decimal|1
+cell	A120	s	op_zeros_mul
+cell	B120	s	DecOp
+cell	C120	s	*
+cell	D120	s	dec
+cell	E120	s	1.50
+cell	F120	s	dec
+cell	G120	s	2.00
+cell	H120	s	Decimal|3
+cell	A121	s	op_zeros_div
+cell	B121	s	DecOp
+cell	C121	s	/
+cell	D121	s	dec
+cell	E121	s	3.00
+cell	F121	s	dec
+cell	G121	s	2.0
+cell	H121	s	Decimal|1.5
+cell	A122	s	op_third
+cell	B122	s	DecOp
+cell	C122	s	/
+cell	D122	s	dec
+cell	E122	s	1
+cell	F122	s	dec
+cell	G122	s	3
+cell	H122	s	Decimal|0.3333333333333333333333333333
+cell	A123	s	op_two_thirds
+cell	B123	s	DecOp
+cell	C123	s	/
+cell	D123	s	dec
+cell	E123	s	2
+cell	F123	s	dec
+cell	G123	s	3
+cell	H123	s	Decimal|0.6666666666666666666666666667
+cell	A124	s	op_neg_two_thirds
+cell	B124	s	DecOp
+cell	C124	s	/
+cell	D124	s	dec
+cell	E124	s	-2
+cell	F124	s	dec
+cell	G124	s	3
+cell	H124	s	Decimal|-0.6666666666666666666666666667
+cell	A125	s	op_big_third
+cell	B125	s	DecOp
+cell	C125	s	/
+cell	D125	s	dec
+cell	E125	s	100000000000
+cell	F125	s	dec
+cell	G125	s	3
+cell	H125	s	Decimal|33333333333.333333333333333333
+cell	A126	s	op_div_zero
+cell	B126	s	DecOp
+cell	C126	s	/
+cell	D126	s	dec
+cell	E126	s	1
+cell	F126	s	dec
+cell	G126	s	0
+cell	H126	s	error 11
+cell	A127	s	op_zero_zero
+cell	B127	s	DecOp
+cell	C127	s	/
+cell	D127	s	dec
+cell	E127	s	0
+cell	F127	s	dec
+cell	G127	s	0
+cell	H127	s	error 11
+cell	A128	s	op_max_plus_one
+cell	B128	s	DecOp
+cell	C128	s	+
+cell	D128	s	dec
+cell	E128	s	79228162514264337593543950335
+cell	F128	s	dec
+cell	G128	s	1
+cell	H128	s	error 6
+cell	A129	s	op_max_plus_tenth
+cell	B129	s	DecOp
+cell	C129	s	+
+cell	D129	s	dec
+cell	E129	s	79228162514264337593543950335
+cell	F129	s	dec
+cell	G129	s	0.1
+cell	H129	s	Decimal|79228162514264337593543950335
+cell	A130	s	op_max_plus_half
+cell	B130	s	DecOp
+cell	C130	s	+
+cell	D130	s	dec
+cell	E130	s	79228162514264337593543950335
+cell	F130	s	dec
+cell	G130	s	0.5
+cell	H130	s	error 6
+cell	A131	s	op_max_minus_half
+cell	B131	s	DecOp
+cell	C131	s	-
+cell	D131	s	dec
+cell	E131	s	79228162514264337593543950335
+cell	F131	s	dec
+cell	G131	s	0.5
+cell	H131	s	Decimal|79228162514264337593543950334
+cell	A132	s	op_max_times_two
+cell	B132	s	DecOp
+cell	C132	s	*
+cell	D132	s	dec
+cell	E132	s	79228162514264337593543950335
+cell	F132	s	dec
+cell	G132	s	2
+cell	H132	s	error 6
+cell	A133	s	op_max_times_tenth
+cell	B133	s	DecOp
+cell	C133	s	*
+cell	D133	s	dec
+cell	E133	s	79228162514264337593543950335
+cell	F133	s	dec
+cell	G133	s	0.1
+cell	H133	s	Decimal|7922816251426433759354395033.5
+cell	A134	s	op_scale_overflow
+cell	B134	s	DecOp
+cell	C134	s	*
+cell	D134	s	dec
+cell	E134	s	0.0000000000000001
+cell	F134	s	dec
+cell	G134	s	0.0000000000000001
+cell	H134	s	Decimal|0
+cell	A135	s	op_scale_round
+cell	B135	s	DecOp
+cell	C135	s	*
+cell	D135	s	dec
+cell	E135	s	0.123456789012345678
+cell	F135	s	dec
+cell	G135	s	0.987654321098765432
+cell	H135	s	Decimal|0.1219326311370217943225118122
+cell	A136	s	op_half_even_down
+cell	B136	s	DecOp
+cell	C136	s	*
+cell	D136	s	dec
+cell	E136	s	0.0000000000000000000000000005
+cell	F136	s	dec
+cell	G136	s	0.1
+cell	H136	s	Decimal|0
+cell	A137	s	op_half_even_up
+cell	B137	s	DecOp
+cell	C137	s	*
+cell	D137	s	dec
+cell	E137	s	0.0000000000000000000000000015
+cell	F137	s	dec
+cell	G137	s	0.1
+cell	H137	s	Decimal|0.0000000000000000000000000002
+cell	A138	s	op_add_scales
+cell	B138	s	DecOp
+cell	C138	s	+
+cell	D138	s	dec
+cell	E138	s	12345678901234567890
+cell	F138	s	dec
+cell	G138	s	0.1234567890123456789
+cell	H138	s	Decimal|12345678901234567890.123456789
+cell	A139	s	op_sub_to_zero
+cell	B139	s	DecOp
+cell	C139	s	-
+cell	D139	s	dec
+cell	E139	s	1.5
+cell	F139	s	dec
+cell	G139	s	1.5
+cell	H139	s	Decimal|0
+cell	A140	s	op_neg_mul_zero
+cell	B140	s	DecOp
+cell	C140	s	*
+cell	D140	s	dec
+cell	E140	s	-1.5
+cell	F140	s	dec
+cell	G140	s	0
+cell	H140	s	Decimal|0
+cell	A141	s	op_small_div
+cell	B141	s	DecOp
+cell	C141	s	/
+cell	D141	s	dec
+cell	E141	s	0.0000000000000000000000000001
+cell	F141	s	dec
+cell	G141	s	3
+cell	H141	s	Decimal|0
+cell	A142	s	op_intdiv
+cell	B142	s	DecOp
+cell	C142	s	\\
+cell	D142	s	dec
+cell	E142	s	7.9
+cell	F142	s	dec
+cell	G142	s	2
+cell	H142	s	Long|4
+cell	A143	s	op_intdiv_neg
+cell	B143	s	DecOp
+cell	C143	s	\\
+cell	D143	s	dec
+cell	E143	s	-7.5
+cell	F143	s	dec
+cell	G143	s	2
+cell	H143	s	Long|-4
+cell	A144	s	op_intdiv_big
+cell	B144	s	DecOp
+cell	C144	s	\\
+cell	D144	s	dec
+cell	E144	s	79228162514264337593543950335
+cell	F144	s	dec
+cell	G144	s	3
+cell	H144	s	error 6
+cell	A145	s	op_intdiv_zero
+cell	B145	s	DecOp
+cell	C145	s	\\
+cell	D145	s	dec
+cell	E145	s	1
+cell	F145	s	dec
+cell	G145	s	0
+cell	H145	s	error 11
+cell	A146	s	op_intdiv_small
+cell	B146	s	DecOp
+cell	C146	s	\\
+cell	D146	s	dec
+cell	E146	s	7
+cell	F146	s	dec
+cell	G146	s	0.4
+cell	H146	s	error 11
+cell	A147	s	op_mod
+cell	B147	s	DecOp
+cell	C147	s	mod
+cell	D147	s	dec
+cell	E147	s	7.9
+cell	F147	s	dec
+cell	G147	s	2
+cell	H147	s	Long|0
+cell	A148	s	op_mod_neg
+cell	B148	s	DecOp
+cell	C148	s	mod
+cell	D148	s	dec
+cell	E148	s	-7.5
+cell	F148	s	dec
+cell	G148	s	2
+cell	H148	s	Long|0
+cell	A149	s	op_mod_big
+cell	B149	s	DecOp
+cell	C149	s	mod
+cell	D149	s	dec
+cell	E149	s	79228162514264337593543950335
+cell	F149	s	dec
+cell	G149	s	7
+cell	H149	s	error 6
+cell	A150	s	op_pow
+cell	B150	s	DecOp
+cell	C150	s	^
+cell	D150	s	dec
+cell	E150	s	1.1
+cell	F150	s	dec
+cell	G150	s	2
+cell	H150	s	Double|1.21
+cell	A151	s	op_concat
+cell	B151	s	DecOp
+cell	C151	s	&
+cell	D151	s	dec
+cell	E151	s	1.50
+cell	F151	s	dec
+cell	G151	s	2
+cell	H151	s	String|1.52
+cell	A152	s	op_and
+cell	B152	s	DecOp
+cell	C152	s	and
+cell	D152	s	dec
+cell	E152	s	6
+cell	F152	s	dec
+cell	G152	s	3
+cell	H152	s	Long|2
+cell	A153	s	op_and_big
+cell	B153	s	DecOp
+cell	C153	s	and
+cell	D153	s	dec
+cell	E153	s	79228162514264337593543950335
+cell	F153	s	dec
+cell	G153	s	1
+cell	H153	s	error 6
+cell	A154	s	cmp_eq_dbl
+cell	B154	s	DecOp
+cell	C154	s	=
+cell	D154	s	dec
+cell	E154	s	0.1
+cell	F154	s	dbl
+cell	G154	s	0.1
+cell	H154	s	Boolean|True
+cell	A155	s	cmp_eq_sng
+cell	B155	s	DecOp
+cell	C155	s	=
+cell	D155	s	dec
+cell	E155	s	0.1
+cell	F155	s	sng
+cell	G155	s	0.1
+cell	H155	s	Boolean|False
+cell	A156	s	cmp_eq_cur
+cell	B156	s	DecOp
+cell	C156	s	=
+cell	D156	s	dec
+cell	E156	s	0.1
+cell	F156	s	cur
+cell	G156	s	0.1
+cell	H156	s	Boolean|True
+cell	A157	s	cmp_eq_scale
+cell	B157	s	DecOp
+cell	C157	s	=
+cell	D157	s	dec
+cell	E157	s	1.50
+cell	F157	s	dec
+cell	G157	s	1.5
+cell	H157	s	Boolean|True
+cell	A158	s	cmp_eq_str
+cell	B158	s	DecOp
+cell	C158	s	=
+cell	D158	s	dec
+cell	E158	s	1.5
+cell	F158	s	str
+cell	G158	s	1.5
+cell	H158	s	Boolean|False
+cell	A159	s	cmp_lt_str
+cell	B159	s	DecOp
+cell	C159	s	<
+cell	D159	s	dec
+cell	E159	s	1.5
+cell	F159	s	str
+cell	G159	s	abc
+cell	H159	s	Boolean|True
+cell	A160	s	cmp_gt_empty
+cell	B160	s	DecOp
+cell	C160	s	>
+cell	D160	s	dec
+cell	E160	s	1.5
+cell	F160	s	empty
+cell	G160	s	
+cell	H160	s	Boolean|True
+cell	A161	s	cmp_eq_null
+cell	B161	s	DecOp
+cell	C161	s	=
+cell	D161	s	dec
+cell	E161	s	1
+cell	F161	s	null
+cell	G161	s	
+cell	H161	s	Null
+cell	A162	s	cmp_lt_big
+cell	B162	s	DecOp
+cell	C162	s	<
+cell	D162	s	dec
+cell	E162	s	79228162514264337593543950335
+cell	F162	s	dbl
+cell	G162	s	1E+30
+cell	H162	s	Boolean|True
+cell	A163	s	cmp_gt_close
+cell	B163	s	DecOp
+cell	C163	s	>
+cell	D163	s	dec
+cell	E163	s	1.0000000000000000000000000001
+cell	F163	s	dec
+cell	G163	s	1
+cell	H163	s	Boolean|True
+cell	A164	s	cmp_gt_close_dbl
+cell	B164	s	DecOp
+cell	C164	s	>
+cell	D164	s	dec
+cell	E164	s	1.0000000000000000000000000001
+cell	F164	s	dbl
+cell	G164	s	1
+cell	H164	s	Boolean|True
+cell	A165	s	cmp_eq_lnglng
+cell	B165	s	DecOp
+cell	C165	s	=
+cell	D165	s	dec
+cell	E165	s	9223372036854775807
+cell	F165	s	lnglng
+cell	G165	s	9223372036854775807
+cell	H165	s	Boolean|True
+cell	A166	s	cmp_lt_date
+cell	B166	s	DecOp
+cell	C166	s	<
+cell	D166	s	dec
+cell	E166	s	1.5
+cell	F166	s	date
+cell	G166	s	2
+cell	H166	s	Boolean|True
+cell	A167	s	cmp_add_big_dbl
+cell	B167	s	DecOp
+cell	C167	s	+
+cell	D167	s	dec
+cell	E167	s	1
+cell	F167	s	dbl
+cell	G167	s	1E+30
+cell	H167	s	error 6
+cell	A168	s	cmp_mul_tiny_dbl
+cell	B168	s	DecOp
+cell	C168	s	*
+cell	D168	s	dec
+cell	E168	s	1
+cell	F168	s	dbl
+cell	G168	s	1E-30
+cell	H168	s	Decimal|0
+cell	A169	s	cmp_add_third_dbl
+cell	B169	s	DecOp
+cell	C169	s	+
+cell	D169	s	dec
+cell	E169	s	0
+cell	F169	s	dbl
+cell	G169	s	0.333333333333333333
+cell	H169	s	Decimal|0.333333333333333
+cell	A170	s	cmp_add_third_sng
+cell	B170	s	DecOp
+cell	C170	s	+
+cell	D170	s	dec
+cell	E170	s	0
+cell	F170	s	sng
+cell	G170	s	0.3333333333
+cell	H170	s	Decimal|0.3333333
+cell	A171	s	cmp_add_date_dec_frac
+cell	B171	s	DecOp
+cell	C171	s	+
+cell	D171	s	date
+cell	E171	s	45000.25
+cell	F171	s	dec
+cell	G171	s	0.5
+cell	H171	s	Decimal|45000.75
+cell	A172	s	of_text_zeros
+cell	B172	s	DecOf
+cell	C172	s	1.500
+cell	D172	s	Decimal|1.5
+cell	A173	s	of_text_max
+cell	B173	s	DecOf
+cell	C173	s	79228162514264337593543950335
+cell	D173	s	Decimal|79228162514264337593543950335
+cell	A174	s	of_text_over
+cell	B174	s	DecOf
+cell	C174	s	79228162514264337593543950336
+cell	D174	s	error 6
+cell	A175	s	of_text_29_places
+cell	B175	s	DecOf
+cell	C175	s	0.00000000000000000000000000005
+cell	D175	s	Decimal|0
+cell	A176	s	of_text_29_places_up
+cell	B176	s	DecOf
+cell	C176	s	0.00000000000000000000000000015
+cell	D176	s	Decimal|0.0000000000000000000000000002
+cell	A177	s	of_text_30_digits
+cell	B177	s	DecOf
+cell	C177	s	1.23456789012345678901234567890
+cell	D177	s	Decimal|1.2345678901234567890123456789
+cell	A178	s	of_text_exponent
+cell	B178	s	DecOf
+cell	C178	s	1.5E3
+cell	D178	s	Decimal|1500
+cell	A179	s	of_text_neg_exponent
+cell	B179	s	DecOf
+cell	C179	s	1.5E-3
+cell	D179	s	Decimal|0.0015
+cell	A180	s	of_text_spaces
+cell	B180	s	DecOf
+cell	C180	s	 1.5 
+cell	D180	s	Decimal|1.5
+cell	A181	s	of_text_plus
+cell	B181	s	DecOf
+cell	C181	s	+1.5
+cell	D181	s	Decimal|1.5
+cell	A182	s	of_text_minus_zero
+cell	B182	s	DecOf
+cell	C182	s	-0
+cell	D182	s	Decimal|0
+cell	A183	s	of_text_thousands
+cell	B183	s	DecOf
+cell	C183	s	1,234.5
+cell	D183	s	Decimal|1234.5
+cell	A184	s	of_text_currency
+cell	B184	s	DecOf
+cell	C184	s	£5
+cell	D184	s	Decimal|5
+cell	A185	s	of_text_parens
+cell	B185	s	DecOf
+cell	C185	s	(5)
+cell	D185	s	Decimal|-5
+cell	A186	s	of_text_hex
+cell	B186	s	DecOf
+cell	C186	s	&H10
+cell	D186	s	Decimal|16
+cell	A187	s	of_text_bad
+cell	B187	s	DecOf
+cell	C187	s	abc
+cell	D187	s	error 13
+cell	A188	s	of_text_empty
+cell	B188	s	DecOf
+cell	C188	s	
+cell	D188	s	error 13
+cell	A189	s	of_text_true
+cell	B189	s	DecOf
+cell	C189	s	True
+cell	D189	s	error 13
+cell	A190	s	of_num_tenth
+cell	B190	s	DecOf
+cell	C190	n	0.1
+cell	D190	s	Decimal|0.1
+cell	A191	s	of_num_third
+cell	B191	s	DecOf
+cell	C191	n	0.333333333333333
+cell	D191	s	Decimal|0.333333333333333
+cell	A192	s	of_num_pi
+cell	B192	s	DecOf
+cell	C192	n	3.14159265358979
+cell	D192	s	Decimal|3.14159265358979
+cell	A193	s	of_num_big
+cell	B193	s	DecOf
+cell	C193	n	1e28
+cell	D193	s	Decimal|10000000000000000000000000000
+cell	A194	s	of_num_too_big
+cell	B194	s	DecOf
+cell	C194	n	1e29
+cell	D194	s	error 6
+cell	A195	s	of_num_tiny
+cell	B195	s	DecOf
+cell	C195	n	1e-20
+cell	D195	s	Decimal|0.00000000000000000001
+cell	A196	s	of_num_tiny_28
+cell	B196	s	DecOf
+cell	C196	n	1e-28
+cell	D196	s	Decimal|0.0000000000000000000000000001
+cell	A197	s	of_num_tiny_29
+cell	B197	s	DecOf
+cell	C197	n	1e-29
+cell	D197	s	Decimal|0
+cell	A198	s	of_num_int
+cell	B198	s	DecOf
+cell	C198	n	42.0
+cell	D198	s	Decimal|42
+cell	A199	s	of_num_neg
+cell	B199	s	DecOf
+cell	C199	n	-2.5
+cell	D199	s	Decimal|-2.5
+cell	A200	s	of_num_big_int
+cell	B200	s	DecOf
+cell	C200	n	123456789012345.0
+cell	D200	s	Decimal|123456789012345
+cell	A201	s	of_num_e15
+cell	B201	s	DecOf
+cell	C201	n	1.23456789012345e20
+cell	D201	s	Decimal|123456789012345000000
+cell	A202	s	of_true
+cell	B202	s	DecOf
+cell	C202	b	TRUE
+cell	D202	s	Decimal|-1
+cell	A203	s	of_blank
+cell	B203	s	DecOf
+cell	D203	s	Decimal|0
+cell	A204	s	of_error
+cell	B204	s	DecOf
+cell	C204	e	#N/A
+cell	D204	s	error 13
+cell	A205	s	fn_abs
+cell	B205	s	DecCall
+cell	C205	s	abs
+cell	D205	s	2.50
+cell	E205	s	Decimal|2.5
+cell	A206	s	fn_sgn
+cell	B206	s	DecCall
+cell	C206	s	sgn
+cell	D206	s	2.50
+cell	E206	s	Integer|1
+cell	A207	s	fn_int
+cell	B207	s	DecCall
+cell	C207	s	int
+cell	D207	s	2.50
+cell	E207	s	Decimal|2
+cell	A208	s	fn_fix
+cell	B208	s	DecCall
+cell	C208	s	fix
+cell	D208	s	2.50
+cell	E208	s	Decimal|2
+cell	A209	s	fn_neg
+cell	B209	s	DecCall
+cell	C209	s	neg
+cell	D209	s	2.50
+cell	E209	s	Decimal|-2.5
+cell	A210	s	fn_not
+cell	B210	s	DecCall
+cell	C210	s	not
+cell	D210	s	2.50
+cell	E210	s	Long|-3
+cell	A211	s	fn_round0
+cell	B211	s	DecCall
+cell	C211	s	round0
+cell	D211	s	2.50
+cell	E211	s	Decimal|2
+cell	A212	s	fn_round2
+cell	B212	s	DecCall
+cell	C212	s	round2
+cell	D212	s	2.50
+cell	E212	s	Decimal|2.5
+cell	A213	s	fn_cint
+cell	B213	s	DecCall
+cell	C213	s	cint
+cell	D213	s	2.50
+cell	E213	s	Integer|2
+cell	A214	s	fn_clng
+cell	B214	s	DecCall
+cell	C214	s	clng
+cell	D214	s	2.50
+cell	E214	s	Long|2
+cell	A215	s	fn_clnglng
+cell	B215	s	DecCall
+cell	C215	s	clnglng
+cell	D215	s	2.50
+cell	E215	s	LongLong|2
+cell	A216	s	fn_cbyte
+cell	B216	s	DecCall
+cell	C216	s	cbyte
+cell	D216	s	2.50
+cell	E216	s	Byte|2
+cell	A217	s	fn_csng
+cell	B217	s	DecCall
+cell	C217	s	csng
+cell	D217	s	2.50
+cell	E217	s	Single|2.5
+cell	A218	s	fn_cdbl
+cell	B218	s	DecCall
+cell	C218	s	cdbl
+cell	D218	s	2.50
+cell	E218	s	Double|2.5
+cell	A219	s	fn_ccur
+cell	B219	s	DecCall
+cell	C219	s	ccur
+cell	D219	s	2.50
+cell	E219	s	Currency|2.5
+cell	A220	s	fn_cbool
+cell	B220	s	DecCall
+cell	C220	s	cbool
+cell	D220	s	2.50
+cell	E220	s	Boolean|True
+cell	A221	s	fn_cdate
+cell	B221	s	DecCall
+cell	C221	s	cdate
+cell	D221	s	2.50
+cell	E221	s	Date|2.5
+cell	A222	s	fn_cvar
+cell	B222	s	DecCall
+cell	C222	s	cvar
+cell	D222	s	2.50
+cell	E222	s	Decimal|2.5
+cell	A223	s	fn_cdec
+cell	B223	s	DecCall
+cell	C223	s	cdec
+cell	D223	s	2.50
+cell	E223	s	Decimal|2.5
+cell	A224	s	fn_str
+cell	B224	s	DecCall
+cell	C224	s	str
+cell	D224	s	2.50
+cell	E224	s	String| 2.5
+cell	A225	s	fn_val
+cell	B225	s	DecCall
+cell	C225	s	val
+cell	D225	s	2.50
+cell	E225	s	Double|2.5
+cell	A226	s	fn_hex
+cell	B226	s	DecCall
+cell	C226	s	hex
+cell	D226	s	2.50
+cell	E226	s	String|2
+cell	A227	s	fn_len
+cell	B227	s	DecCall
+cell	C227	s	len
+cell	D227	s	2.50
+cell	E227	s	Long|3
+cell	A228	s	fn_vartype
+cell	B228	s	DecCall
+cell	C228	s	vartype
+cell	D228	s	2.50
+cell	E228	s	Long|14
+cell	A229	s	fn_isnumeric
+cell	B229	s	DecCall
+cell	C229	s	isnumeric
+cell	D229	s	2.50
+cell	E229	s	Boolean|True
+cell	A230	s	fn_isdate
+cell	B230	s	DecCall
+cell	C230	s	isdate
+cell	D230	s	2.50
+cell	E230	s	Boolean|False
+cell	A231	s	fn_format
+cell	B231	s	DecCall
+cell	C231	s	format
+cell	D231	s	2.50
+cell	E231	s	String|2.500
+cell	A232	s	fn_format_plain
+cell	B232	s	DecCall
+cell	C232	s	format_plain
+cell	D232	s	2.50
+cell	E232	s	String|2.5
+cell	A233	s	fn_formatnumber
+cell	B233	s	DecCall
+cell	C233	s	formatnumber
+cell	D233	s	2.50
+cell	E233	s	String|2.500
+cell	A234	s	fn_sum
+cell	B234	s	DecCall
+cell	C234	s	sum
+cell	D234	s	2.50
+cell	E234	s	Double|3.5
+cell	A235	s	fn_wsround
+cell	B235	s	DecCall
+cell	C235	s	wsround
+cell	D235	s	2.50
+cell	E235	s	Double|2.5
+cell	A236	s	fn_iif
+cell	B236	s	DecCall
+cell	C236	s	iif
+cell	D236	s	2.50
+cell	E236	s	String|yes
+cell	A237	s	fn_left
+cell	B237	s	DecCall
+cell	C237	s	left
+cell	D237	s	2.50
+cell	E237	s	String|2.5
+cell	A238	s	fn_array
+cell	B238	s	DecCall
+cell	C238	s	array
+cell	D238	s	2.50
+cell	E238	s	Decimal|2.5
+cell	A239	s	neg_abs
+cell	B239	s	DecCall
+cell	C239	s	abs
+cell	D239	s	-2.50
+cell	E239	s	Decimal|2.5
+cell	A240	s	neg_sgn
+cell	B240	s	DecCall
+cell	C240	s	sgn
+cell	D240	s	-2.50
+cell	E240	s	Integer|-1
+cell	A241	s	neg_int
+cell	B241	s	DecCall
+cell	C241	s	int
+cell	D241	s	-2.50
+cell	E241	s	Decimal|-3
+cell	A242	s	neg_fix
+cell	B242	s	DecCall
+cell	C242	s	fix
+cell	D242	s	-2.50
+cell	E242	s	Decimal|-2
+cell	A243	s	neg_neg
+cell	B243	s	DecCall
+cell	C243	s	neg
+cell	D243	s	-2.50
+cell	E243	s	Decimal|2.5
+cell	A244	s	neg_round0
+cell	B244	s	DecCall
+cell	C244	s	round0
+cell	D244	s	-2.50
+cell	E244	s	Decimal|-2
+cell	A245	s	neg_cint
+cell	B245	s	DecCall
+cell	C245	s	cint
+cell	D245	s	-2.50
+cell	E245	s	Integer|-2
+cell	A246	s	neg_str
+cell	B246	s	DecCall
+cell	C246	s	str
+cell	D246	s	-2.50
+cell	E246	s	String|-2.5
+cell	A247	s	neg_csng
+cell	B247	s	DecCall
+cell	C247	s	csng
+cell	D247	s	-2.50
+cell	E247	s	Single|-2.5
+cell	A248	s	neg_ccur
+cell	B248	s	DecCall
+cell	C248	s	ccur
+cell	D248	s	-2.50
+cell	E248	s	Currency|-2.5
+cell	A249	s	neg_format
+cell	B249	s	DecCall
+cell	C249	s	format
+cell	D249	s	-2.50
+cell	E249	s	String|-2.500
+cell	A250	s	neg_cbool
+cell	B250	s	DecCall
+cell	C250	s	cbool
+cell	D250	s	-2.50
+cell	E250	s	Boolean|True
+cell	A251	s	max_int
+cell	B251	s	DecCall
+cell	C251	s	int
+cell	D251	s	79228162514264337593543950335
+cell	E251	s	Decimal|79228162514264337593543950335
+cell	A252	s	max_fix
+cell	B252	s	DecCall
+cell	C252	s	fix
+cell	D252	s	79228162514264337593543950335
+cell	E252	s	Decimal|79228162514264337593543950335
+cell	A253	s	max_neg
+cell	B253	s	DecCall
+cell	C253	s	neg
+cell	D253	s	79228162514264337593543950335
+cell	E253	s	Decimal|-79228162514264337593543950335
+cell	A254	s	max_cdbl
+cell	B254	s	DecCall
+cell	C254	s	cdbl
+cell	D254	s	79228162514264337593543950335
+cell	E254	s	Double|7.92281625142643E+28
+cell	A255	s	max_clng
+cell	B255	s	DecCall
+cell	C255	s	clng
+cell	D255	s	79228162514264337593543950335
+cell	E255	s	error 6
+cell	A256	s	max_clnglng
+cell	B256	s	DecCall
+cell	C256	s	clnglng
+cell	D256	s	79228162514264337593543950335
+cell	E256	s	error 6
+cell	A257	s	max_ccur
+cell	B257	s	DecCall
+cell	C257	s	ccur
+cell	D257	s	79228162514264337593543950335
+cell	E257	s	error 6
+cell	A258	s	max_sum
+cell	B258	s	DecCall
+cell	C258	s	sum
+cell	D258	s	79228162514264337593543950335
+cell	E258	s	Double|7.92281625142643E+28
+cell	A259	s	max_format
+cell	B259	s	DecCall
+cell	C259	s	format
+cell	D259	s	79228162514264337593543950335
+cell	E259	s	String|79,228,162,514,264,337,593,543,950,335.000
+cell	A260	s	max_str
+cell	B260	s	DecCall
+cell	C260	s	str
+cell	D260	s	79228162514264337593543950335
+cell	E260	s	String| 79228162514264337593543950335
+cell	A261	s	max_len
+cell	B261	s	DecCall
+cell	C261	s	len
+cell	D261	s	79228162514264337593543950335
+cell	E261	s	Long|29
+cell	A262	s	fn_round20
+cell	B262	s	DecCall
+cell	C262	s	round20
+cell	D262	s	1.123456789012345678901234567
+cell	E262	s	Decimal|1.1234567890123456789
+cell	A263	s	fn_round2_half
+cell	B263	s	DecCall
+cell	C263	s	round2
+cell	D263	s	2.125
+cell	E263	s	Decimal|2.12
+cell	A264	s	fn_round2_short
+cell	B264	s	DecCall
+cell	C264	s	round2
+cell	D264	s	2.1
+cell	E264	s	Decimal|2.1
+cell	A265	s	fn_sqr
+cell	B265	s	DecCall
+cell	C265	s	sqr
+cell	D265	s	2.25
+cell	E265	s	Double|1.5
+cell	A266	s	fn_chr
+cell	B266	s	DecCall
+cell	C266	s	chr
+cell	D266	s	65
+cell	E266	s	String|A
+cell	A267	s	fn_ccur_half
+cell	B267	s	DecCall
+cell	C267	s	ccur
+cell	D267	s	1.00005
+cell	E267	s	Currency|1
+cell	A268	s	fn_cbool_zero
+cell	B268	s	DecCall
+cell	C268	s	cbool
+cell	D268	s	0.00
+cell	E268	s	Boolean|False
+cell	A269	s	fn_str_zero
+cell	B269	s	DecCall
+cell	C269	s	str
+cell	D269	s	0.50
+cell	E269	s	String| .5
+cell	A270	s	fn_neg_zero
+cell	B270	s	DecCall
+cell	C270	s	neg
+cell	D270	s	0
+cell	E270	s	Decimal|0
+cell	A271	s	fn_cdbl_long
+cell	B271	s	DecCall
+cell	C271	s	cdbl
+cell	D271	s	0.1234567890123456789
+cell	E271	s	Double|0.123456789012346
+cell	A272	s	cell_plain
+cell	B272	s	DecToCell
+cell	C272	s	1.50
+cell	D272	n	1.5
+cell	A273	s	typed_plain
+cell	B273	s	DecToTypedResult
+cell	C273	s	1.50
+cell	D273	n	1.5
+cell	A274	s	cell_long
+cell	B274	s	DecToCell
+cell	C274	s	1.234567890123456789
+cell	D274	n	1.2345678901234567
+cell	A275	s	typed_long
+cell	B275	s	DecToTypedResult
+cell	C275	s	1.234567890123456789
+cell	D275	n	1.2345678901234567
+cell	A276	s	cell_max
+cell	B276	s	DecToCell
+cell	C276	s	79228162514264337593543950335
+cell	D276	n	7.922816251426434e28
+cell	A277	s	typed_max
+cell	B277	s	DecToTypedResult
+cell	C277	s	79228162514264337593543950335
+cell	D277	n	7.922816251426434e28
+cell	A278	s	loop
+cell	B278	s	DecLoop
+cell	C278	s	10|Decimal|5.5|Decimal|1.1
+cell	A279	s	fact_20
+cell	B279	s	DecFactorial
+cell	C279	n	20.0
+cell	D279	s	Decimal|2432902008176640000
+cell	A280	s	fact_27
+cell	B280	s	DecFactorial
+cell	C280	n	27.0
+cell	D280	s	Decimal|10888869450418352160768000000
+cell	A281	s	fact_30
+cell	B281	s	DecFactorial
+cell	C281	n	30.0
+cell	D281	s	error 6 at 28
+cell	A282	s	dictionary
+cell	B282	s	DecDictionary
+cell	C282	s	1|double
+cell	A283	s	select_neg
+cell	B283	s	DecSelect
+cell	C283	s	-1
+cell	D283	s	negative
+cell	A284	s	select_tenth
+cell	B284	s	DecSelect
+cell	C284	s	0.10
+cell	D284	s	tenth
+cell	A285	s	select_between
+cell	B285	s	DecSelect
+cell	C285	s	1.5
+cell	D285	s	between
+cell	A286	s	select_other
+cell	B286	s	DecSelect
+cell	C286	s	5
+cell	D286	s	other
+cell	A287	s	index
+cell	B287	s	DecIndex
+cell	C287	s	2
+cell	D287	n	30.0
+cell	A288	s	index_half
+cell	B288	s	DecIndex
+cell	C288	s	1.5
+cell	D288	n	30.0
+cell	A289	s	byref
+cell	B289	s	DecByRef
+cell	C289	s	1.50
+cell	D289	s	Decimal|1.6
+case	add_dec_byte	H2	DecOp(C2,D2,E2,F2,G2)	s	Decimal|10.25
+case	add_byte_dec	H3	DecOp(C3,D3,E3,F3,G3)	s	Decimal|10.25
+case	add_dec_int	H4	DecOp(C4,D4,E4,F4,G4)	s	Decimal|10.25
+case	add_int_dec	H5	DecOp(C5,D5,E5,F5,G5)	s	Decimal|10.25
+case	add_dec_lng	H6	DecOp(C6,D6,E6,F6,G6)	s	Decimal|10.25
+case	add_lng_dec	H7	DecOp(C7,D7,E7,F7,G7)	s	Decimal|10.25
+case	add_dec_lnglng	H8	DecOp(C8,D8,E8,F8,G8)	s	Decimal|10.25
+case	add_lnglng_dec	H9	DecOp(C9,D9,E9,F9,G9)	s	Decimal|10.25
+case	add_dec_sng	H10	DecOp(C10,D10,E10,F10,G10)	s	Decimal|9.75
+case	add_sng_dec	H11	DecOp(C11,D11,E11,F11,G11)	s	Decimal|9.75
+case	add_dec_dbl	H12	DecOp(C12,D12,E12,F12,G12)	s	Decimal|9.75
+case	add_dbl_dec	H13	DecOp(C13,D13,E13,F13,G13)	s	Decimal|9.75
+case	add_dec_cur	H14	DecOp(C14,D14,E14,F14,G14)	s	Decimal|9.75
+case	add_cur_dec	H15	DecOp(C15,D15,E15,F15,G15)	s	Decimal|9.75
+case	add_dec_date	H16	DecOp(C16,D16,E16,F16,G16)	s	Decimal|9.25
+case	add_date_dec	H17	DecOp(C17,D17,E17,F17,G17)	s	Decimal|9.25
+case	add_dec_str	H18	DecOp(C18,D18,E18,F18,G18)	s	Decimal|9.75
+case	add_str_dec	H19	DecOp(C19,D19,E19,F19,G19)	s	Decimal|9.75
+case	add_dec_bool	H20	DecOp(C20,D20,E20,F20,G20)	s	Decimal|6.25
+case	add_dec_empty	H21	DecOp(C21,D21,E21,F21,G21)	s	Decimal|7.25
+case	add_dec_null	H22	DecOp(C22,D22,E22,F22,G22)	s	Null
+case	add_null_dec	H23	DecOp(C23,D23,E23,F23,G23)	s	Null
+case	sub_dec_byte	H24	DecOp(C24,D24,E24,F24,G24)	s	Decimal|4.25
+case	sub_byte_dec	H25	DecOp(C25,D25,E25,F25,G25)	s	Decimal|-4.25
+case	sub_dec_int	H26	DecOp(C26,D26,E26,F26,G26)	s	Decimal|4.25
+case	sub_int_dec	H27	DecOp(C27,D27,E27,F27,G27)	s	Decimal|-4.25
+case	sub_dec_lng	H28	DecOp(C28,D28,E28,F28,G28)	s	Decimal|4.25
+case	sub_lng_dec	H29	DecOp(C29,D29,E29,F29,G29)	s	Decimal|-4.25
+case	sub_dec_lnglng	H30	DecOp(C30,D30,E30,F30,G30)	s	Decimal|4.25
+case	sub_lnglng_dec	H31	DecOp(C31,D31,E31,F31,G31)	s	Decimal|-4.25
+case	sub_dec_sng	H32	DecOp(C32,D32,E32,F32,G32)	s	Decimal|4.75
+case	sub_sng_dec	H33	DecOp(C33,D33,E33,F33,G33)	s	Decimal|-4.75
+case	sub_dec_dbl	H34	DecOp(C34,D34,E34,F34,G34)	s	Decimal|4.75
+case	sub_dbl_dec	H35	DecOp(C35,D35,E35,F35,G35)	s	Decimal|-4.75
+case	sub_dec_cur	H36	DecOp(C36,D36,E36,F36,G36)	s	Decimal|4.75
+case	sub_cur_dec	H37	DecOp(C37,D37,E37,F37,G37)	s	Decimal|-4.75
+case	sub_dec_date	H38	DecOp(C38,D38,E38,F38,G38)	s	Decimal|5.25
+case	sub_date_dec	H39	DecOp(C39,D39,E39,F39,G39)	s	Decimal|-5.25
+case	sub_dec_str	H40	DecOp(C40,D40,E40,F40,G40)	s	Decimal|4.75
+case	sub_str_dec	H41	DecOp(C41,D41,E41,F41,G41)	s	Decimal|-4.75
+case	sub_dec_bool	H42	DecOp(C42,D42,E42,F42,G42)	s	Decimal|8.25
+case	sub_dec_empty	H43	DecOp(C43,D43,E43,F43,G43)	s	Decimal|7.25
+case	sub_dec_null	H44	DecOp(C44,D44,E44,F44,G44)	s	Null
+case	sub_null_dec	H45	DecOp(C45,D45,E45,F45,G45)	s	Null
+case	mul_dec_byte	H46	DecOp(C46,D46,E46,F46,G46)	s	Decimal|21.75
+case	mul_byte_dec	H47	DecOp(C47,D47,E47,F47,G47)	s	Decimal|21.75
+case	mul_dec_int	H48	DecOp(C48,D48,E48,F48,G48)	s	Decimal|21.75
+case	mul_int_dec	H49	DecOp(C49,D49,E49,F49,G49)	s	Decimal|21.75
+case	mul_dec_lng	H50	DecOp(C50,D50,E50,F50,G50)	s	Decimal|21.75
+case	mul_lng_dec	H51	DecOp(C51,D51,E51,F51,G51)	s	Decimal|21.75
+case	mul_dec_lnglng	H52	DecOp(C52,D52,E52,F52,G52)	s	Decimal|21.75
+case	mul_lnglng_dec	H53	DecOp(C53,D53,E53,F53,G53)	s	Decimal|21.75
+case	mul_dec_sng	H54	DecOp(C54,D54,E54,F54,G54)	s	Decimal|18.125
+case	mul_sng_dec	H55	DecOp(C55,D55,E55,F55,G55)	s	Decimal|18.125
+case	mul_dec_dbl	H56	DecOp(C56,D56,E56,F56,G56)	s	Decimal|18.125
+case	mul_dbl_dec	H57	DecOp(C57,D57,E57,F57,G57)	s	Decimal|18.125
+case	mul_dec_cur	H58	DecOp(C58,D58,E58,F58,G58)	s	Decimal|18.125
+case	mul_cur_dec	H59	DecOp(C59,D59,E59,F59,G59)	s	Decimal|18.125
+case	mul_dec_date	H60	DecOp(C60,D60,E60,F60,G60)	s	Decimal|14.5
+case	mul_date_dec	H61	DecOp(C61,D61,E61,F61,G61)	s	Decimal|14.5
+case	mul_dec_str	H62	DecOp(C62,D62,E62,F62,G62)	s	Decimal|18.125
+case	mul_str_dec	H63	DecOp(C63,D63,E63,F63,G63)	s	Decimal|18.125
+case	mul_dec_bool	H64	DecOp(C64,D64,E64,F64,G64)	s	Decimal|-7.25
+case	mul_dec_empty	H65	DecOp(C65,D65,E65,F65,G65)	s	Decimal|0
+case	mul_dec_null	H66	DecOp(C66,D66,E66,F66,G66)	s	Null
+case	mul_null_dec	H67	DecOp(C67,D67,E67,F67,G67)	s	Null
+case	div_dec_byte	H68	DecOp(C68,D68,E68,F68,G68)	s	Decimal|2.4166666666666666666666666667
+case	div_byte_dec	H69	DecOp(C69,D69,E69,F69,G69)	s	Decimal|0.4137931034482758620689655172
+case	div_dec_int	H70	DecOp(C70,D70,E70,F70,G70)	s	Decimal|2.4166666666666666666666666667
+case	div_int_dec	H71	DecOp(C71,D71,E71,F71,G71)	s	Decimal|0.4137931034482758620689655172
+case	div_dec_lng	H72	DecOp(C72,D72,E72,F72,G72)	s	Decimal|2.4166666666666666666666666667
+case	div_lng_dec	H73	DecOp(C73,D73,E73,F73,G73)	s	Decimal|0.4137931034482758620689655172
+case	div_dec_lnglng	H74	DecOp(C74,D74,E74,F74,G74)	s	Decimal|2.4166666666666666666666666667
+case	div_lnglng_dec	H75	DecOp(C75,D75,E75,F75,G75)	s	Decimal|0.4137931034482758620689655172
+case	div_dec_sng	H76	DecOp(C76,D76,E76,F76,G76)	s	Decimal|2.9
+case	div_sng_dec	H77	DecOp(C77,D77,E77,F77,G77)	s	Decimal|0.344827586206896551724137931
+case	div_dec_dbl	H78	DecOp(C78,D78,E78,F78,G78)	s	Decimal|2.9
+case	div_dbl_dec	H79	DecOp(C79,D79,E79,F79,G79)	s	Decimal|0.344827586206896551724137931
+case	div_dec_cur	H80	DecOp(C80,D80,E80,F80,G80)	s	Decimal|2.9
+case	div_cur_dec	H81	DecOp(C81,D81,E81,F81,G81)	s	Decimal|0.344827586206896551724137931
+case	div_dec_date	H82	DecOp(C82,D82,E82,F82,G82)	s	Decimal|3.625
+case	div_date_dec	H83	DecOp(C83,D83,E83,F83,G83)	s	Decimal|0.2758620689655172413793103448
+case	div_dec_str	H84	DecOp(C84,D84,E84,F84,G84)	s	Decimal|2.9
+case	div_str_dec	H85	DecOp(C85,D85,E85,F85,G85)	s	Decimal|0.344827586206896551724137931
+case	div_dec_bool	H86	DecOp(C86,D86,E86,F86,G86)	s	Decimal|-7.25
+case	div_dec_empty	H87	DecOp(C87,D87,E87,F87,G87)	s	error 11
+case	div_dec_null	H88	DecOp(C88,D88,E88,F88,G88)	s	Null
+case	div_null_dec	H89	DecOp(C89,D89,E89,F89,G89)	s	Null
+case	intdiv_dec_int	H90	DecOp(C90,D90,E90,F90,G90)	s	Long|2
+case	intdiv_dec_lnglng	H91	DecOp(C91,D91,E91,F91,G91)	s	LongLong|2
+case	intdiv_dec_sng	H92	DecOp(C92,D92,E92,F92,G92)	s	Long|3
+case	intdiv_dec_dbl	H93	DecOp(C93,D93,E93,F93,G93)	s	Long|3
+case	intdiv_dec_cur	H94	DecOp(C94,D94,E94,F94,G94)	s	Long|3
+case	intdiv_dec_date	H95	DecOp(C95,D95,E95,F95,G95)	s	Long|3
+case	intdiv_dec_str	H96	DecOp(C96,D96,E96,F96,G96)	s	Long|3
+case	intdiv_dec_empty	H97	DecOp(C97,D97,E97,F97,G97)	s	error 11
+case	intdiv_dec_null	H98	DecOp(C98,D98,E98,F98,G98)	s	Null
+case	mod_dec_int	H99	DecOp(C99,D99,E99,F99,G99)	s	Long|1
+case	mod_dec_lnglng	H100	DecOp(C100,D100,E100,F100,G100)	s	LongLong|1
+case	mod_dec_sng	H101	DecOp(C101,D101,E101,F101,G101)	s	Long|1
+case	mod_dec_dbl	H102	DecOp(C102,D102,E102,F102,G102)	s	Long|1
+case	mod_dec_cur	H103	DecOp(C103,D103,E103,F103,G103)	s	Long|1
+case	mod_dec_date	H104	DecOp(C104,D104,E104,F104,G104)	s	Long|1
+case	mod_dec_str	H105	DecOp(C105,D105,E105,F105,G105)	s	Long|1
+case	mod_dec_empty	H106	DecOp(C106,D106,E106,F106,G106)	s	error 11
+case	mod_dec_null	H107	DecOp(C107,D107,E107,F107,G107)	s	Null
+case	pow_dec_int	H108	DecOp(C108,D108,E108,F108,G108)	s	Double|381.078125
+case	pow_dec_lnglng	H109	DecOp(C109,D109,E109,F109,G109)	s	Double|381.078125
+case	pow_dec_sng	H110	DecOp(C110,D110,E110,F110,G110)	s	Double|141.528862587504
+case	pow_dec_dbl	H111	DecOp(C111,D111,E111,F111,G111)	s	Double|141.528862587504
+case	pow_dec_cur	H112	DecOp(C112,D112,E112,F112,G112)	s	Double|141.528862587504
+case	pow_dec_date	H113	DecOp(C113,D113,E113,F113,G113)	s	Double|52.5625
+case	pow_dec_str	H114	DecOp(C114,D114,E114,F114,G114)	s	Double|141.528862587504
+case	pow_dec_empty	H115	DecOp(C115,D115,E115,F115,G115)	s	Double|1
+case	pow_dec_null	H116	DecOp(C116,D116,E116,F116,G116)	s	Null
+case	op_exact_tenths	H117	DecOp(C117,D117,E117,F117,G117)	s	Decimal|0.3
+case	op_zeros_kept	H118	DecOp(C118,D118,E118,F118,G118)	s	Decimal|3.3
+case	op_zeros_sub	H119	DecOp(C119,D119,E119,F119,G119)	s	Decimal|1
+case	op_zeros_mul	H120	DecOp(C120,D120,E120,F120,G120)	s	Decimal|3
+case	op_zeros_div	H121	DecOp(C121,D121,E121,F121,G121)	s	Decimal|1.5
+case	op_third	H122	DecOp(C122,D122,E122,F122,G122)	s	Decimal|0.3333333333333333333333333333
+case	op_two_thirds	H123	DecOp(C123,D123,E123,F123,G123)	s	Decimal|0.6666666666666666666666666667
+case	op_neg_two_thirds	H124	DecOp(C124,D124,E124,F124,G124)	s	Decimal|-0.6666666666666666666666666667
+case	op_big_third	H125	DecOp(C125,D125,E125,F125,G125)	s	Decimal|33333333333.333333333333333333
+case	op_div_zero	H126	DecOp(C126,D126,E126,F126,G126)	s	error 11
+case	op_zero_zero	H127	DecOp(C127,D127,E127,F127,G127)	s	error 11
+case	op_max_plus_one	H128	DecOp(C128,D128,E128,F128,G128)	s	error 6
+case	op_max_plus_tenth	H129	DecOp(C129,D129,E129,F129,G129)	s	Decimal|79228162514264337593543950335
+case	op_max_plus_half	H130	DecOp(C130,D130,E130,F130,G130)	s	error 6
+case	op_max_minus_half	H131	DecOp(C131,D131,E131,F131,G131)	s	Decimal|79228162514264337593543950334
+case	op_max_times_two	H132	DecOp(C132,D132,E132,F132,G132)	s	error 6
+case	op_max_times_tenth	H133	DecOp(C133,D133,E133,F133,G133)	s	Decimal|7922816251426433759354395033.5
+case	op_scale_overflow	H134	DecOp(C134,D134,E134,F134,G134)	s	Decimal|0
+case	op_scale_round	H135	DecOp(C135,D135,E135,F135,G135)	s	Decimal|0.1219326311370217943225118122
+case	op_half_even_down	H136	DecOp(C136,D136,E136,F136,G136)	s	Decimal|0
+case	op_half_even_up	H137	DecOp(C137,D137,E137,F137,G137)	s	Decimal|0.0000000000000000000000000002
+case	op_add_scales	H138	DecOp(C138,D138,E138,F138,G138)	s	Decimal|12345678901234567890.123456789
+case	op_sub_to_zero	H139	DecOp(C139,D139,E139,F139,G139)	s	Decimal|0
+case	op_neg_mul_zero	H140	DecOp(C140,D140,E140,F140,G140)	s	Decimal|0
+case	op_small_div	H141	DecOp(C141,D141,E141,F141,G141)	s	Decimal|0
+case	op_intdiv	H142	DecOp(C142,D142,E142,F142,G142)	s	Long|4
+case	op_intdiv_neg	H143	DecOp(C143,D143,E143,F143,G143)	s	Long|-4
+case	op_intdiv_big	H144	DecOp(C144,D144,E144,F144,G144)	s	error 6
+case	op_intdiv_zero	H145	DecOp(C145,D145,E145,F145,G145)	s	error 11
+case	op_intdiv_small	H146	DecOp(C146,D146,E146,F146,G146)	s	error 11
+case	op_mod	H147	DecOp(C147,D147,E147,F147,G147)	s	Long|0
+case	op_mod_neg	H148	DecOp(C148,D148,E148,F148,G148)	s	Long|0
+case	op_mod_big	H149	DecOp(C149,D149,E149,F149,G149)	s	error 6
+case	op_pow	H150	DecOp(C150,D150,E150,F150,G150)	s	Double|1.21
+case	op_concat	H151	DecOp(C151,D151,E151,F151,G151)	s	String|1.52
+case	op_and	H152	DecOp(C152,D152,E152,F152,G152)	s	Long|2
+case	op_and_big	H153	DecOp(C153,D153,E153,F153,G153)	s	error 6
+case	cmp_eq_dbl	H154	DecOp(C154,D154,E154,F154,G154)	s	Boolean|True
+case	cmp_eq_sng	H155	DecOp(C155,D155,E155,F155,G155)	s	Boolean|False
+case	cmp_eq_cur	H156	DecOp(C156,D156,E156,F156,G156)	s	Boolean|True
+case	cmp_eq_scale	H157	DecOp(C157,D157,E157,F157,G157)	s	Boolean|True
+case	cmp_eq_str	H158	DecOp(C158,D158,E158,F158,G158)	s	Boolean|False
+case	cmp_lt_str	H159	DecOp(C159,D159,E159,F159,G159)	s	Boolean|True
+case	cmp_gt_empty	H160	DecOp(C160,D160,E160,F160,G160)	s	Boolean|True
+case	cmp_eq_null	H161	DecOp(C161,D161,E161,F161,G161)	s	Null
+case	cmp_lt_big	H162	DecOp(C162,D162,E162,F162,G162)	s	Boolean|True
+case	cmp_gt_close	H163	DecOp(C163,D163,E163,F163,G163)	s	Boolean|True
+case	cmp_gt_close_dbl	H164	DecOp(C164,D164,E164,F164,G164)	s	Boolean|True
+case	cmp_eq_lnglng	H165	DecOp(C165,D165,E165,F165,G165)	s	Boolean|True
+case	cmp_lt_date	H166	DecOp(C166,D166,E166,F166,G166)	s	Boolean|True
+case	cmp_add_big_dbl	H167	DecOp(C167,D167,E167,F167,G167)	s	error 6
+case	cmp_mul_tiny_dbl	H168	DecOp(C168,D168,E168,F168,G168)	s	Decimal|0
+case	cmp_add_third_dbl	H169	DecOp(C169,D169,E169,F169,G169)	s	Decimal|0.333333333333333
+case	cmp_add_third_sng	H170	DecOp(C170,D170,E170,F170,G170)	s	Decimal|0.3333333
+case	cmp_add_date_dec_frac	H171	DecOp(C171,D171,E171,F171,G171)	s	Decimal|45000.75
+case	of_text_zeros	D172	DecOf(C172)	s	Decimal|1.5
+case	of_text_max	D173	DecOf(C173)	s	Decimal|79228162514264337593543950335
+case	of_text_over	D174	DecOf(C174)	s	error 6
+case	of_text_29_places	D175	DecOf(C175)	s	Decimal|0
+case	of_text_29_places_up	D176	DecOf(C176)	s	Decimal|0.0000000000000000000000000002
+case	of_text_30_digits	D177	DecOf(C177)	s	Decimal|1.2345678901234567890123456789
+case	of_text_exponent	D178	DecOf(C178)	s	Decimal|1500
+case	of_text_neg_exponent	D179	DecOf(C179)	s	Decimal|0.0015
+case	of_text_spaces	D180	DecOf(C180)	s	Decimal|1.5
+case	of_text_plus	D181	DecOf(C181)	s	Decimal|1.5
+case	of_text_minus_zero	D182	DecOf(C182)	s	Decimal|0
+case	of_text_thousands	D183	DecOf(C183)	s	Decimal|1234.5
+case	of_text_currency	D184	DecOf(C184)	s	Decimal|5
+case	of_text_parens	D185	DecOf(C185)	s	Decimal|-5
+case	of_text_hex	D186	DecOf(C186)	s	Decimal|16
+case	of_text_bad	D187	DecOf(C187)	s	error 13
+case	of_text_empty	D188	DecOf(C188)	s	error 13
+case	of_text_true	D189	DecOf(C189)	s	error 13
+case	of_num_tenth	D190	DecOf(C190)	s	Decimal|0.1
+case	of_num_third	D191	DecOf(C191)	s	Decimal|0.333333333333333
+case	of_num_pi	D192	DecOf(C192)	s	Decimal|3.14159265358979
+case	of_num_big	D193	DecOf(C193)	s	Decimal|10000000000000000000000000000
+case	of_num_too_big	D194	DecOf(C194)	s	error 6
+case	of_num_tiny	D195	DecOf(C195)	s	Decimal|0.00000000000000000001
+case	of_num_tiny_28	D196	DecOf(C196)	s	Decimal|0.0000000000000000000000000001
+case	of_num_tiny_29	D197	DecOf(C197)	s	Decimal|0
+case	of_num_int	D198	DecOf(C198)	s	Decimal|42
+case	of_num_neg	D199	DecOf(C199)	s	Decimal|-2.5
+case	of_num_big_int	D200	DecOf(C200)	s	Decimal|123456789012345
+case	of_num_e15	D201	DecOf(C201)	s	Decimal|123456789012345000000
+case	of_true	D202	DecOf(C202)	s	Decimal|-1
+case	of_blank	D203	DecOf(C203)	s	Decimal|0
+case	of_error	D204	DecOf(C204)	s	error 13
+case	fn_abs	E205	DecCall(C205,D205)	s	Decimal|2.5
+case	fn_sgn	E206	DecCall(C206,D206)	s	Integer|1
+case	fn_int	E207	DecCall(C207,D207)	s	Decimal|2
+case	fn_fix	E208	DecCall(C208,D208)	s	Decimal|2
+case	fn_neg	E209	DecCall(C209,D209)	s	Decimal|-2.5
+case	fn_not	E210	DecCall(C210,D210)	s	Long|-3
+case	fn_round0	E211	DecCall(C211,D211)	s	Decimal|2
+case	fn_round2	E212	DecCall(C212,D212)	s	Decimal|2.5
+case	fn_cint	E213	DecCall(C213,D213)	s	Integer|2
+case	fn_clng	E214	DecCall(C214,D214)	s	Long|2
+case	fn_clnglng	E215	DecCall(C215,D215)	s	LongLong|2
+case	fn_cbyte	E216	DecCall(C216,D216)	s	Byte|2
+case	fn_csng	E217	DecCall(C217,D217)	s	Single|2.5
+case	fn_cdbl	E218	DecCall(C218,D218)	s	Double|2.5
+case	fn_ccur	E219	DecCall(C219,D219)	s	Currency|2.5
+case	fn_cbool	E220	DecCall(C220,D220)	s	Boolean|True
+case	fn_cdate	E221	DecCall(C221,D221)	s	Date|2.5
+case	fn_cvar	E222	DecCall(C222,D222)	s	Decimal|2.5
+case	fn_cdec	E223	DecCall(C223,D223)	s	Decimal|2.5
+case	fn_str	E224	DecCall(C224,D224)	s	String| 2.5
+case	fn_val	E225	DecCall(C225,D225)	s	Double|2.5
+case	fn_hex	E226	DecCall(C226,D226)	s	String|2
+case	fn_len	E227	DecCall(C227,D227)	s	Long|3
+case	fn_vartype	E228	DecCall(C228,D228)	s	Long|14
+case	fn_isnumeric	E229	DecCall(C229,D229)	s	Boolean|True
+case	fn_isdate	E230	DecCall(C230,D230)	s	Boolean|False
+case	fn_format	E231	DecCall(C231,D231)	s	String|2.500
+case	fn_format_plain	E232	DecCall(C232,D232)	s	String|2.5
+case	fn_formatnumber	E233	DecCall(C233,D233)	s	String|2.500
+case	fn_sum	E234	DecCall(C234,D234)	s	Double|3.5
+case	fn_wsround	E235	DecCall(C235,D235)	s	Double|2.5
+case	fn_iif	E236	DecCall(C236,D236)	s	String|yes
+case	fn_left	E237	DecCall(C237,D237)	s	String|2.5
+case	fn_array	E238	DecCall(C238,D238)	s	Decimal|2.5
+case	neg_abs	E239	DecCall(C239,D239)	s	Decimal|2.5
+case	neg_sgn	E240	DecCall(C240,D240)	s	Integer|-1
+case	neg_int	E241	DecCall(C241,D241)	s	Decimal|-3
+case	neg_fix	E242	DecCall(C242,D242)	s	Decimal|-2
+case	neg_neg	E243	DecCall(C243,D243)	s	Decimal|2.5
+case	neg_round0	E244	DecCall(C244,D244)	s	Decimal|-2
+case	neg_cint	E245	DecCall(C245,D245)	s	Integer|-2
+case	neg_str	E246	DecCall(C246,D246)	s	String|-2.5
+case	neg_csng	E247	DecCall(C247,D247)	s	Single|-2.5
+case	neg_ccur	E248	DecCall(C248,D248)	s	Currency|-2.5
+case	neg_format	E249	DecCall(C249,D249)	s	String|-2.500
+case	neg_cbool	E250	DecCall(C250,D250)	s	Boolean|True
+case	max_int	E251	DecCall(C251,D251)	s	Decimal|79228162514264337593543950335
+case	max_fix	E252	DecCall(C252,D252)	s	Decimal|79228162514264337593543950335
+case	max_neg	E253	DecCall(C253,D253)	s	Decimal|-79228162514264337593543950335
+case	max_cdbl	E254	DecCall(C254,D254)	s	Double|7.92281625142643E+28
+case	max_clng	E255	DecCall(C255,D255)	s	error 6
+case	max_clnglng	E256	DecCall(C256,D256)	s	error 6
+case	max_ccur	E257	DecCall(C257,D257)	s	error 6
+case	max_sum	E258	DecCall(C258,D258)	s	Double|7.92281625142643E+28
+case	max_format	E259	DecCall(C259,D259)	s	String|79,228,162,514,264,337,593,543,950,335.000
+case	max_str	E260	DecCall(C260,D260)	s	String| 79228162514264337593543950335
+case	max_len	E261	DecCall(C261,D261)	s	Long|29
+case	fn_round20	E262	DecCall(C262,D262)	s	Decimal|1.1234567890123456789
+case	fn_round2_half	E263	DecCall(C263,D263)	s	Decimal|2.12
+case	fn_round2_short	E264	DecCall(C264,D264)	s	Decimal|2.1
+case	fn_sqr	E265	DecCall(C265,D265)	s	Double|1.5
+case	fn_chr	E266	DecCall(C266,D266)	s	String|A
+case	fn_ccur_half	E267	DecCall(C267,D267)	s	Currency|1
+case	fn_cbool_zero	E268	DecCall(C268,D268)	s	Boolean|False
+case	fn_str_zero	E269	DecCall(C269,D269)	s	String| .5
+case	fn_neg_zero	E270	DecCall(C270,D270)	s	Decimal|0
+case	fn_cdbl_long	E271	DecCall(C271,D271)	s	Double|0.123456789012346
+case	cell_plain	D272	DecToCell(C272)	n	1.5
+case	typed_plain	D273	DecToTypedResult(C273)	n	1.5
+case	cell_long	D274	DecToCell(C274)	n	1.2345678901234567
+case	typed_long	D275	DecToTypedResult(C275)	n	1.2345678901234567
+case	cell_max	D276	DecToCell(C276)	n	7.922816251426434e28
+case	typed_max	D277	DecToTypedResult(C277)	n	7.922816251426434e28
+case	loop	C278	DecLoop()	s	10|Decimal|5.5|Decimal|1.1
+case	fact_20	D279	DecFactorial(C279)	s	Decimal|2432902008176640000
+case	fact_27	D280	DecFactorial(C280)	s	Decimal|10888869450418352160768000000
+case	fact_30	D281	DecFactorial(C281)	s	error 6 at 28
+case	dictionary	C282	DecDictionary()	s	1|double
+case	select_neg	D283	DecSelect(C283)	s	negative
+case	select_tenth	D284	DecSelect(C284)	s	tenth
+case	select_between	D285	DecSelect(C285)	s	between
+case	select_other	D286	DecSelect(C286)	s	other
+case	index	D287	DecIndex(C287)	n	30.0
+case	index_half	D288	DecIndex(C288)	n	30.0
+case	byref	D289	DecByRef(C289)	s	Decimal|1.6

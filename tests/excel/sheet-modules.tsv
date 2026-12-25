@@ -1,0 +1,100 @@
+# Excel's saved results for the sheet-modules VBA test workbook. Generated; don't edit.
+sheet	sheet-modules	19	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	call_function
+cell	B2	s	SmCall
+cell	C2	s	function
+cell	D2	n	0.25
+cell	A3	s	call_own_name
+cell	B3	s	SmCall
+cell	C3	s	own_name
+cell	D3	n	-3.0
+cell	A4	s	call_private_helper
+cell	B4	s	SmCall
+cell	C4	s	private_helper
+cell	D4	n	0.5
+cell	A5	s	call_variable
+cell	B5	s	SmCall
+cell	C5	s	variable
+cell	D5	n	7.0
+cell	A6	s	call_property
+cell	B6	s	SmCall
+cell	C6	s	property
+cell	D6	n	0.5
+cell	A7	s	call_property_let
+cell	B7	s	SmCall
+cell	C7	s	property_let
+cell	D7	n	4.0
+cell	A8	s	call_me
+cell	B8	s	SmCall
+cell	C8	s	me
+cell	D8	s	Tax rates|0.5
+cell	A9	s	call_active
+cell	B9	s	SmCall
+cell	C9	s	active
+cell	D9	s	sheet-modules
+cell	A10	s	call_sub
+cell	B10	s	SmCall
+cell	C10	s	sub
+cell	D10	n	6.0
+cell	A11	s	call_sub_call
+cell	B11	s	SmCall
+cell	C11	s	sub_call
+cell	D11	n	6.0
+cell	A12	s	call_static
+cell	B12	s	SmCall
+cell	C12	s	static
+cell	D12	b	TRUE
+cell	A13	s	call_total
+cell	B13	s	SmCall
+cell	C13	s	total
+cell	D13	n	3.75
+cell	A14	s	call_own_range
+cell	B14	s	SmCall
+cell	C14	s	own_range
+cell	D14	n	3.0
+cell	A15	s	call_with
+cell	B15	s	SmCall
+cell	C15	s	with
+cell	D15	n	0.75
+cell	A16	s	call_workbook
+cell	B16	s	SmCall
+cell	C16	s	workbook
+cell	D16	n	8.0
+cell	A17	s	call_workbook_sheet
+cell	B17	s	SmCall
+cell	C17	s	workbook_sheet
+cell	D17	n	0.5
+cell	A18	s	call_workbook_variable
+cell	B18	s	SmCall
+cell	C18	s	workbook_variable
+cell	D18	n	3.0
+cell	A19	s	call_expression
+cell	B19	s	SmCall
+cell	C19	s	expression
+cell	D19	n	5.5
+sheet	Tax rates	4	2
+cell	B2	n	0.5
+cell	B3	n	0.25
+cell	B4	n	3.0
+code	Tax rates	shRates
+case	call_function	D2	SmCall(C2)	n	0.25
+case	call_own_name	D3	SmCall(C3)	n	-3.0
+case	call_private_helper	D4	SmCall(C4)	n	0.5
+case	call_variable	D5	SmCall(C5)	n	7.0
+case	call_property	D6	SmCall(C6)	n	0.5
+case	call_property_let	D7	SmCall(C7)	n	4.0
+case	call_me	D8	SmCall(C8)	s	Tax rates|0.5
+case	call_active	D9	SmCall(C9)	s	sheet-modules
+case	call_sub	D10	SmCall(C10)	n	6.0
+case	call_sub_call	D11	SmCall(C11)	n	6.0
+case	call_static	D12	SmCall(C12)	b	TRUE
+case	call_total	D13	SmCall(C13)	n	3.75
+case	call_own_range	D14	SmCall(C14)	n	3.0
+case	call_with	D15	SmCall(C15)	n	0.75
+case	call_workbook	D16	SmCall(C16)	n	8.0
+case	call_workbook_sheet	D17	SmCall(C17)	n	0.5
+case	call_workbook_variable	D18	SmCall(C18)	n	3.0
+case	call_expression	D19	SmCall(C19)	n	5.5

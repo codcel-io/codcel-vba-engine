@@ -29,6 +29,8 @@ pub enum Variant {
     Single(f32),
     Double(f64),
     Currency(Currency),
+    /// What `CDec` makes: there is no variable of this type.
+    Decimal(crate::decimal::Decimal),
     /// A date and time as VBA's serial: days since 1899-12-30, the fraction is
     /// the time of day. The same number as the cell's serial in Excel's 1900
     /// date system (a cell holding 1, shown as 1900-01-01, reaches VBA as
@@ -66,6 +68,20 @@ pub enum Object {
     Matches(crate::regexp::Matches),
     Match(crate::regexp::Match),
     SubMatches(crate::regexp::SubMatches),
+    /// Excel itself, held in a variable: its worksheet functions
+    /// ([`crate::worksheet`]) are found by name.
+    Application,
+    WorksheetFunction,
+    /// A table of the workbook, its columns or rows ([`crate::tables`]).
+    List(crate::tables::List),
+    /// A defined name ([`crate::facts`]).
+    Name(crate::facts::Name),
+    /// A collection of .NET ([`crate::net`]).
+    Net(crate::net::Net),
+    /// `Scripting.FileSystemObject` ([`crate::paths`]).
+    FileSystem,
+    /// What belongs to cells: their `Interior`, `Font`, comment or hyperlink ([`crate::cells`]).
+    Attached(Box<crate::cells::Attached>),
 }
 
 impl Object {
@@ -199,6 +215,9 @@ pub struct Range {
     /// The cells haven't been read (`r.EntireRow`: often only for its place,
     /// and the sheet may hold cells that can't be): see [`Range::loaded`].
     pub unread: bool,
+    /// The areas after the first (`Range("A1,C3:D4")`, `Union`). Everything
+    /// else here is the first's, whose place and value are the Range's own.
+    pub more: Vec<Range>,
 }
 
 impl std::fmt::Debug for Range {
@@ -208,6 +227,9 @@ impl std::fmt::Debug for Range {
         if let Some(size) = self.size {
             debug.field("size", &size);
         }
+        if !self.more.is_empty() {
+            debug.field("more", &self.more);
+        }
         debug.finish()
     }
 }
@@ -215,13 +237,37 @@ impl std::fmt::Debug for Range {
 /// Two Ranges are equal when they hold the same values at the same place.
 impl PartialEq for Range {
     fn eq(&self, other: &Self) -> bool {
-        self.values == other.values && self.origin == other.origin && self.size == other.size && self.unit == other.unit
+        self.values == other.values
+            && self.origin == other.origin
+            && self.size == other.size
+            && self.unit == other.unit
+            && self.more == other.more
     }
 }
 
 impl Range {
     pub fn new(values: Vec<Vec<Variant>>) -> Self {
         Self { values, origin: None, sheet: None, ..Range::default() }
+    }
+
+    /// A Range of these areas; None for no areas.
+    pub(crate) fn of_areas(areas: impl IntoIterator<Item = Range>) -> Option<Range> {
+        let mut areas = areas.into_iter();
+        let first = areas.next()?;
+        Some(Range { more: areas.collect(), ..first })
+    }
+
+    /// Its areas, each a rectangle: one for most Ranges.
+    pub(crate) fn areas(&self) -> Vec<Range> {
+        let first = Range { more: Vec::new(), ..self.clone() };
+        std::iter::once(first).chain(self.more.iter().cloned()).collect()
+    }
+
+    /// `f` of each area, as one Range.
+    pub(crate) fn each_area(&self, f: impl Fn(&Range) -> VbaResult<Range>) -> VbaResult<Range> {
+        let first = f(self)?;
+        let more = self.more.iter().map(f).collect::<VbaResult<_>>()?;
+        Ok(Range { more, ..first })
     }
 
     pub fn rows(&self) -> usize {
@@ -276,8 +322,8 @@ impl Range {
             origin: self.origin.map(|_| (top as u32, left as u32)),
             sheet: self.sheet.clone(),
             size: Some((rows as usize, columns as usize)),
-            unit: RangeUnit::Cells,
             unread: true,
+            ..Range::default()
         })
     }
 
@@ -364,7 +410,16 @@ impl Range {
     }
 
     /// What `For Each` gives: every cell, row by row, or every row or column.
+    /// Those of each area in turn.
     pub fn items(&self) -> VbaResult<Vec<Range>> {
+        let mut all = self.first_items()?;
+        for area in &self.more {
+            all.extend(area.first_items()?);
+        }
+        Ok(all)
+    }
+
+    fn first_items(&self) -> VbaResult<Vec<Range>> {
         let (rows, columns) = (self.rows() as i64, self.columns() as i64);
         let line = |block: VbaResult<Range>, unit| block.map(|b| Range { unit, ..b });
         match self.unit {
@@ -498,6 +553,7 @@ impl Currency {
 /// `VarType` numbers.
 pub mod var_type {
     pub const EMPTY: i32 = 0;
+    pub const DECIMAL: i32 = 14;
     pub const NULL: i32 = 1;
     pub const INTEGER: i32 = 2;
     pub const LONG: i32 = 3;
@@ -532,6 +588,7 @@ impl Variant {
             Variant::Single(_) => SINGLE,
             Variant::Double(_) => DOUBLE,
             Variant::Currency(_) => CURRENCY,
+            Variant::Decimal(_) => DECIMAL,
             Variant::Date(_) => DATE,
             Variant::String(_) => STRING,
             Variant::Error(_) | Variant::Missing => ERROR,
@@ -567,6 +624,7 @@ impl Variant {
             Variant::Single(_) => "Single",
             Variant::Double(_) => "Double",
             Variant::Currency(_) => "Currency",
+            Variant::Decimal(_) => "Decimal",
             Variant::Date(_) => "Date",
             Variant::String(_) => "String",
             Variant::Error(_) | Variant::Missing => "Error",
@@ -582,6 +640,13 @@ impl Variant {
             Variant::Object(Object::Matches(_)) => "MatchCollection",
             Variant::Object(Object::Match(_)) => "Match",
             Variant::Object(Object::SubMatches(_)) => "SubMatches",
+            Variant::Object(Object::Application) => "Application",
+            Variant::Object(Object::WorksheetFunction) => "WorksheetFunction",
+            Variant::Object(Object::List(list)) => list.type_name(),
+            Variant::Object(Object::Name(_)) => "Name",
+            Variant::Object(Object::Net(net)) => net.type_name(),
+            Variant::Object(Object::FileSystem) => "FileSystemObject",
+            Variant::Object(Object::Attached(attached)) => attached.type_name(),
         }
     }
 
@@ -599,6 +664,9 @@ impl Variant {
             // object: what uses it asks again and raises the error.
             Variant::Object(Object::Instance(instance)) => instance.default_value().unwrap_or_else(|_| self.clone()),
             Variant::Object(Object::Match(found)) => found.value(),
+            Variant::Object(Object::List(list)) => list.name().unwrap_or_else(|_| self.clone()),
+            Variant::Object(Object::Name(name)) => name.refers_to(),
+            Variant::Object(Object::Application) => Variant::from("Microsoft Excel"),
             other => other.clone(),
         }
     }
@@ -611,10 +679,11 @@ impl Variant {
             Variant::Object(Object::Instance(instance)) => {
                 instance.default_value().err().unwrap_or_else(VbaError::type_mismatch)
             }
-            Variant::Object(Object::RegExp(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
+            Variant::Object(Object::RegExp(_) | Object::WorksheetFunction | Object::Attached(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
             Variant::Object(
                 Object::Dictionary(_) | Object::Collection(_) | Object::Matches(_) | Object::SubMatches(_),
             ) => VbaError::new(crate::objects::WRONG_ARGUMENTS),
+            Variant::Object(Object::Net(_)) => VbaError::invalid_call(),
             _ => VbaError::type_mismatch(),
         }
     }

@@ -1,0 +1,1038 @@
+# Excel's saved results for the areas VBA test workbook. Generated; don't edit.
+sheet	areas	200	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	arrange_union_address
+cell	B2	s	ArRange
+cell	C2	s	union_address
+cell	D2	s	$A$1:$A$2,$C$3
+cell	A3	s	arrange_union_relative
+cell	B3	s	ArRange
+cell	C3	s	union_relative
+cell	D3	s	A1:A2,C3
+cell	A4	s	arrange_union_r1c1
+cell	B4	s	ArRange
+cell	C4	s	union_r1c1
+cell	D4	s	R1C1:R2C1,R3C3
+cell	A5	s	arrange_union_adjacent
+cell	B5	s	ArRange
+cell	C5	s	union_adjacent
+cell	D5	s	A1:A4
+cell	A6	s	arrange_union_beside
+cell	B6	s	ArRange
+cell	C6	s	union_beside
+cell	D6	s	A1:B2
+cell	A7	s	arrange_union_overlap
+cell	B7	s	ArRange
+cell	C7	s	union_overlap
+cell	D7	s	A1:B2,B2:C3
+cell	A8	s	arrange_union_overlap_count
+cell	B8	s	ArRange
+cell	C8	s	union_overlap_count
+cell	D8	n	8.0
+cell	A9	s	arrange_union_overlap_sum
+cell	B9	s	ArRange
+cell	C9	s	union_overlap_sum
+cell	D9	n	176.0
+cell	A10	s	arrange_union_same
+cell	B10	s	ArRange
+cell	C10	s	union_same
+cell	D10	s	A1
+cell	A11	s	arrange_union_inside
+cell	B11	s	ArRange
+cell	C11	s	union_inside
+cell	D11	s	A1:C3
+cell	A12	s	arrange_union_order
+cell	B12	s	ArRange
+cell	C12	s	union_order
+cell	D12	s	C3,A1
+cell	A13	s	arrange_union_three
+cell	B13	s	ArRange
+cell	C13	s	union_three
+cell	D13	s	A1:C1
+cell	A14	s	arrange_union_corner
+cell	B14	s	ArRange
+cell	C14	s	union_corner
+cell	D14	s	A1,B2
+cell	A15	s	arrange_union_corner_fill
+cell	B15	s	ArRange
+cell	C15	s	union_corner_fill
+cell	D15	s	A1:B2
+cell	A16	s	arrange_union_steps
+cell	B16	s	ArRange
+cell	C16	s	union_steps
+cell	D16	s	A1:B1,A2
+cell	A17	s	arrange_union_steps3
+cell	B17	s	ArRange
+cell	C17	s	union_steps3
+cell	D17	s	A1:C1,A2:B2,A3
+cell	A18	s	arrange_union_of_union
+cell	B18	s	ArRange
+cell	C18	s	union_of_union
+cell	D18	s	A1:A2,C1:C2
+cell	A19	s	arrange_union_down_loop
+cell	B19	s	ArRange
+cell	C19	s	union_down_loop
+cell	D19	s	A1,A3,A5
+cell	A20	s	arrange_union_all_loop
+cell	B20	s	ArRange
+cell	C20	s	union_all_loop
+cell	D20	s	B1:B6
+cell	A21	s	arrange_text_address
+cell	B21	s	ArRange
+cell	C21	s	text_address
+cell	D21	s	$A$1,$C$3:$D$4
+cell	A22	s	arrange_text_adjacent
+cell	B22	s	ArRange
+cell	C22	s	text_adjacent
+cell	D22	s	A1,A2
+cell	A23	s	arrange_text_overlap
+cell	B23	s	ArRange
+cell	C23	s	text_overlap
+cell	D23	s	A1:B2,B2:C3
+cell	A24	s	arrange_text_spaces
+cell	B24	s	ArRange
+cell	C24	s	text_spaces
+cell	D24	s	A1,C3
+cell	A25	s	arrange_text_cross
+cell	B25	s	ArRange
+cell	C25	s	text_cross
+cell	D25	s	B2:C3
+cell	A26	s	arrange_text_cross_none
+cell	B26	s	ArRange
+cell	C26	s	text_cross_none
+cell	D26	s	error 1004
+cell	A27	s	arrange_text_columns
+cell	B27	s	ArRange
+cell	C27	s	text_columns
+cell	D27	s	A:A,C:C
+cell	A28	s	arrange_text_colon3
+cell	B28	s	ArRange
+cell	C28	s	text_colon3
+cell	D28	s	A1:D3
+cell	A29	s	arrange_two_arguments
+cell	B29	s	ArRange
+cell	C29	s	two_arguments
+cell	D29	s	error 1004
+cell	A30	s	arrange_count
+cell	B30	s	ArRange
+cell	C30	s	count
+cell	D30	n	5.0
+cell	A31	s	arrange_cells_count
+cell	B31	s	ArRange
+cell	C31	s	cells_count
+cell	D31	n	5.0
+cell	A32	s	arrange_count_large
+cell	B32	s	ArRange
+cell	C32	s	count_large
+cell	D32	n	5.0
+cell	A33	s	arrange_count_large_sheet
+cell	B33	s	ArRange
+cell	C33	s	count_large_sheet
+cell	D33	n	17179869184.0
+cell	A34	s	arrange_count_large_type
+cell	B34	s	ArRange
+cell	C34	s	count_large_type
+cell	D34	s	LongLong
+cell	A35	s	arrange_areas_count
+cell	B35	s	ArRange
+cell	C35	s	areas_count
+cell	D35	n	2.0
+cell	A36	s	arrange_areas_item
+cell	B36	s	ArRange
+cell	C36	s	areas_item
+cell	D36	s	C3:D4
+cell	A37	s	arrange_areas_missing
+cell	B37	s	ArRange
+cell	C37	s	areas_missing
+cell	D37	s	error 1004
+cell	A38	s	arrange_areas_zero
+cell	B38	s	ArRange
+cell	C38	s	areas_zero
+cell	D38	s	error 1004
+cell	A39	s	arrange_areas_each
+cell	B39	s	ArRange
+cell	C39	s	areas_each
+cell	D39	s	A1;C3:D4;
+cell	A40	s	arrange_areas_one_each
+cell	B40	s	ArRange
+cell	C40	s	areas_one_each
+cell	D40	s	A1:B2;
+cell	A41	s	arrange_each
+cell	B41	s	ArRange
+cell	C41	s	each
+cell	D41	s	A1;B1;C3;D3;C4;D4;
+cell	A42	s	arrange_each_overlap
+cell	B42	s	ArRange
+cell	C42	s	each_overlap
+cell	D42	s	A1;B1;B1;C1;
+cell	A43	s	arrange_each_rows
+cell	B43	s	ArRange
+cell	C43	s	each_rows
+cell	D43	s	A1:B1;A2:B2;C3:D3;C4:D4;
+cell	A44	s	arrange_each_columns
+cell	B44	s	ArRange
+cell	C44	s	each_columns
+cell	D44	s	A1:A2;B1:B2;C3:C4;D3:D4;
+cell	A45	s	arrange_value
+cell	B45	s	ArRange
+cell	C45	s	value
+cell	D45	n	21.0
+cell	A46	s	arrange_value_block
+cell	B46	s	ArRange
+cell	C46	s	value_block
+cell	D46	n	2.0
+cell	A47	s	arrange_default_value
+cell	B47	s	ArRange
+cell	C47	s	default_value
+cell	D47	n	22.0
+cell	A48	s	arrange_rows_count
+cell	B48	s	ArRange
+cell	C48	s	rows_count
+cell	D48	n	2.0
+cell	A49	s	arrange_columns_count
+cell	B49	s	ArRange
+cell	C49	s	columns_count
+cell	D49	n	1.0
+cell	A50	s	arrange_row
+cell	B50	s	ArRange
+cell	C50	s	row
+cell	D50	n	3.0
+cell	A51	s	arrange_column
+cell	B51	s	ArRange
+cell	C51	s	column
+cell	D51	n	3.0
+cell	A52	s	arrange_item
+cell	B52	s	ArRange
+cell	C52	s	item
+cell	D52	s	A3
+cell	A53	s	arrange_cells_item
+cell	B53	s	ArRange
+cell	C53	s	cells_item
+cell	D53	s	A3
+cell	A54	s	arrange_offset
+cell	B54	s	ArRange
+cell	C54	s	offset
+cell	D54	s	A2,C4:D5
+cell	A55	s	arrange_resize
+cell	B55	s	ArRange
+cell	C55	s	resize
+cell	D55	s	error 1004
+cell	A56	s	arrange_entire_row
+cell	B56	s	ArRange
+cell	C56	s	entire_row
+cell	D56	s	1:1,3:4
+cell	A57	s	arrange_entire_row_same
+cell	B57	s	ArRange
+cell	C57	s	entire_row_same
+cell	D57	s	1:1,1:1
+cell	A58	s	arrange_entire_column
+cell	B58	s	ArRange
+cell	C58	s	entire_column
+cell	D58	s	A:A,C:D
+cell	A59	s	arrange_rows_item
+cell	B59	s	ArRange
+cell	C59	s	rows_item
+cell	D59	s	A2:B2
+cell	A60	s	arrange_end
+cell	B60	s	ArRange
+cell	C60	s	end
+cell	D60	s	A6
+cell	A61	s	arrange_range_of
+cell	B61	s	ArRange
+cell	C61	s	range_of
+cell	D61	s	B2
+cell	A62	s	arrange_sum
+cell	B62	s	ArRange
+cell	C62	s	sum
+cell	D62	n	165.0
+cell	A63	s	arrange_sum_app
+cell	B63	s	ArRange
+cell	C63	s	sum_app
+cell	D63	n	165.0
+cell	A64	s	arrange_average
+cell	B64	s	ArRange
+cell	C64	s	average
+cell	D64	n	33.0
+cell	A65	s	arrange_max
+cell	B65	s	ArRange
+cell	C65	s	max
+cell	D65	n	44.0
+cell	A66	s	arrange_counta
+cell	B66	s	ArRange
+cell	C66	s	counta
+cell	D66	n	5.0
+cell	A67	s	arrange_large
+cell	B67	s	ArRange
+cell	C67	s	large
+cell	D67	n	43.0
+cell	A68	s	arrange_small
+cell	B68	s	ArRange
+cell	C68	s	small
+cell	D68	n	11.0
+cell	A69	s	arrange_rank
+cell	B69	s	ArRange
+cell	C69	s	rank
+cell	D69	n	4.0
+cell	A70	s	arrange_countif
+cell	B70	s	ArRange
+cell	C70	s	countif
+cell	D70	s	error 1004
+cell	A71	s	arrange_countblank
+cell	B71	s	ArRange
+cell	C71	s	countblank
+cell	D71	s	error 1004
+cell	A72	s	arrange_match
+cell	B72	s	ArRange
+cell	C72	s	match
+cell	D72	e	#N/A
+cell	A73	s	arrange_median
+cell	B73	s	ArRange
+cell	C73	s	median
+cell	D73	n	34.0
+cell	A74	s	arrange_stdev
+cell	B74	s	ArRange
+cell	C74	s	stdev
+cell	D74	n	13.285330255586423
+cell	A75	s	arrange_product
+cell	B75	s	ArRange
+cell	C75	s	product
+cell	D75	n	363.0
+cell	A76	s	arrange_subtotal
+cell	B76	s	ArRange
+cell	C76	s	subtotal
+cell	D76	n	165.0
+cell	A77	s	arrange_intersect
+cell	B77	s	ArRange
+cell	C77	s	intersect
+cell	D77	s	B1:B2,C3:C4
+cell	A78	s	arrange_intersect_both
+cell	B78	s	ArRange
+cell	C78	s	intersect_both
+cell	D78	s	A1:B1,C3:D3
+cell	A79	s	arrange_intersect_none
+cell	B79	s	ArRange
+cell	C79	s	intersect_none
+cell	D79	b	TRUE
+cell	A80	s	arrange_intersect_one
+cell	B80	s	ArRange
+cell	C80	s	intersect_one
+cell	D80	s	C3
+cell	A81	s	arrange_is_same
+cell	B81	s	ArRange
+cell	C81	s	is_same
+cell	D81	s	Range
+cell	A82	s	arrange_worksheet
+cell	B82	s	ArRange
+cell	C82	s	worksheet
+cell	D82	s	Grid
+cell	A83	s	arrange_join
+cell	B83	s	ArRange
+cell	C83	s	join
+cell	D83	s	3311
+cell	A84	s	arrange_current_region
+cell	B84	s	ArRange
+cell	C84	s	current_region
+cell	D84	s	A1,C3
+cell	A85	s	araddress_external
+cell	B85	s	ArAddress
+cell	C85	s	external
+cell	D85	b	TRUE
+cell	A86	s	araddress_external_rel
+cell	B86	s	ArAddress
+cell	C86	s	external_rel
+cell	D86	b	TRUE
+cell	A87	s	araddress_r1c1_rel_row
+cell	B87	s	ArAddress
+cell	C87	s	r1c1_rel_row
+cell	D87	s	R[2]C3
+cell	A88	s	araddress_r1c1_rel_both
+cell	B88	s	ArAddress
+cell	C88	s	r1c1_rel_both
+cell	D88	s	R[2]C[2]
+cell	A89	s	araddress_r1c1_rel_column
+cell	B89	s	ArAddress
+cell	C89	s	r1c1_rel_column
+cell	D89	s	R3C[2]:R5C[3]
+cell	A90	s	araddress_r1c1_to
+cell	B90	s	ArAddress
+cell	C90	s	r1c1_to
+cell	D90	s	R[1]C[1]
+cell	A91	s	araddress_r1c1_to_same
+cell	B91	s	ArAddress
+cell	C91	s	r1c1_to_same
+cell	D91	s	RC
+cell	A92	s	araddress_r1c1_to_after
+cell	B92	s	ArAddress
+cell	C92	s	r1c1_to_after
+cell	D92	s	R[-2]C[-2]:R[-1]C[-1]
+cell	A93	s	araddress_r1c1_abs_to
+cell	B93	s	ArAddress
+cell	C93	s	r1c1_abs_to
+cell	D93	s	R3C3
+cell	A94	s	araddress_a1_to
+cell	B94	s	ArAddress
+cell	C94	s	a1_to
+cell	D94	s	C3
+cell	A95	s	araddress_r1c1_rel_columns
+cell	B95	s	ArAddress
+cell	C95	s	r1c1_rel_columns
+cell	D95	s	C[1]:C[2]
+cell	A96	s	araddress_r1c1_rel_rows
+cell	B96	s	ArAddress
+cell	C96	s	r1c1_rel_rows
+cell	D96	s	R[1]:R[2]
+cell	A97	s	araddress_address_local
+cell	B97	s	ArAddress
+cell	C97	s	address_local
+cell	D97	s	$A$1:$B$2
+cell	A98	s	araddress_areas_external
+cell	B98	s	ArAddress
+cell	C98	s	areas_external
+cell	D98	s	$A$1,$C$3
+cell	A99	s	araddress_next
+cell	B99	s	ArAddress
+cell	C99	s	next
+cell	D99	s	C2
+cell	A100	s	araddress_previous
+cell	B100	s	ArAddress
+cell	C100	s	previous
+cell	D100	s	A2
+cell	A101	s	araddress_next_block
+cell	B101	s	ArAddress
+cell	C101	s	next_block
+cell	D101	s	C2
+cell	A102	s	araddress_previous_block
+cell	B102	s	ArAddress
+cell	C102	s	previous_block
+cell	D102	s	A2
+cell	A103	s	araddress_previous_first
+cell	B103	s	ArAddress
+cell	C103	s	previous_first
+cell	D103	s	error 1004
+cell	A104	s	araddress_previous_a1
+cell	B104	s	ArAddress
+cell	C104	s	previous_a1
+cell	D104	s	error 1004
+cell	A105	s	araddress_next_last
+cell	B105	s	ArAddress
+cell	C105	s	next_last
+cell	D105	s	error 1004
+cell	A106	s	araddress_next_value
+cell	B106	s	ArAddress
+cell	C106	s	next_value
+cell	D106	n	23.0
+cell	A107	s	arfind_text_whole
+cell	B107	s	ArFind
+cell	C107	s	text_whole
+cell	D107	s	F3
+cell	A108	s	arfind_text_part
+cell	B108	s	ArFind
+cell	C108	s	text_part
+cell	D108	s	F2
+cell	A109	s	arfind_text_case
+cell	B109	s	ArFind
+cell	C109	s	text_case
+cell	D109	s	F3
+cell	A110	s	arfind_missing
+cell	B110	s	ArFind
+cell	C110	s	missing
+cell	D110	s	none
+cell	A111	s	arfind_number
+cell	B111	s	ArFind
+cell	C111	s	number
+cell	D111	s	H1
+cell	A112	s	arfind_number_part
+cell	B112	s	ArFind
+cell	C112	s	number_part
+cell	D112	s	H2
+cell	A113	s	arfind_number_text
+cell	B113	s	ArFind
+cell	C113	s	number_text
+cell	D113	s	H2
+cell	A114	s	arfind_decimal
+cell	B114	s	ArFind
+cell	C114	s	decimal
+cell	D114	s	H3
+cell	A115	s	arfind_after
+cell	B115	s	ArFind
+cell	C115	s	after
+cell	D115	s	F3
+cell	A116	s	arfind_after_wrap
+cell	B116	s	ArFind
+cell	C116	s	after_wrap
+cell	D116	s	F4
+cell	A117	s	arfind_after_outside
+cell	B117	s	ArFind
+cell	C117	s	after_outside
+cell	D117	s	error 13
+cell	A118	s	arfind_previous
+cell	B118	s	ArFind
+cell	C118	s	previous
+cell	D118	s	F6
+cell	A119	s	arfind_wildcard
+cell	B119	s	ArFind
+cell	C119	s	wildcard
+cell	D119	s	F4
+cell	A120	s	arfind_question
+cell	B120	s	ArFind
+cell	C120	s	question
+cell	D120	s	F4
+cell	A121	s	arfind_tilde
+cell	B121	s	ArFind
+cell	C121	s	tilde
+cell	D121	s	F5
+cell	A122	s	arfind_by_rows
+cell	B122	s	ArFind
+cell	C122	s	by_rows
+cell	D122	s	F2
+cell	A123	s	arfind_by_columns
+cell	B123	s	ArFind
+cell	C123	s	by_columns
+cell	D123	s	F2
+cell	A124	s	arfind_last_used
+cell	B124	s	ArFind
+cell	C124	s	last_used
+cell	D124	s	F6
+cell	A125	s	arfind_last_column
+cell	B125	s	ArFind
+cell	C125	s	last_column
+cell	D125	s	H3
+cell	A126	s	arfind_column
+cell	B126	s	ArFind
+cell	C126	s	column
+cell	D126	s	F4
+cell	A127	s	arfind_one_cell
+cell	B127	s	ArFind
+cell	C127	s	one_cell
+cell	D127	s	F4
+cell	A128	s	arfind_blank
+cell	B128	s	ArFind
+cell	C128	s	blank
+cell	D128	s	F7
+cell	A129	s	arfind_areas
+cell	B129	s	ArFind
+cell	C129	s	areas
+cell	D129	s	F4
+cell	A130	s	arfind_next
+cell	B130	s	ArFind
+cell	C130	s	next
+cell	D130	s	none
+cell	A131	s	arfind_loop
+cell	B131	s	ArFind
+cell	C131	s	loop
+cell	D131	s	error 91
+cell	A132	s	arfind_previous_loop
+cell	B132	s	ArFind
+cell	C132	s	previous_loop
+cell	D132	s	error 91
+cell	A133	s	arfind_nothing_row
+cell	B133	s	ArFind
+cell	C133	s	nothing_row
+cell	D133	s	error 91
+cell	A134	s	arfunction_wf_min
+cell	B134	s	ArFunction
+cell	C134	s	wf_min
+cell	D134	n	11.0
+cell	A135	s	arfunction_wf_count
+cell	B135	s	ArFunction
+cell	C135	s	wf_count
+cell	D135	n	5.0
+cell	A136	s	arfunction_wf_var
+cell	B136	s	ArFunction
+cell	C136	s	wf_var
+cell	D136	n	176.5
+cell	A137	s	arfunction_wf_varp
+cell	B137	s	ArFunction
+cell	C137	s	wf_varp
+cell	D137	n	141.2
+cell	A138	s	arfunction_wf_stdevp
+cell	B138	s	ArFunction
+cell	C138	s	wf_stdevp
+cell	D138	n	11.882760622010357
+cell	A139	s	arfunction_wf_devsq
+cell	B139	s	ArFunction
+cell	C139	s	wf_devsq
+cell	D139	n	706.0
+cell	A140	s	arfunction_wf_avedev
+cell	B140	s	ArFunction
+cell	C140	s	wf_avedev
+cell	D140	n	8.8
+cell	A141	s	arfunction_wf_sumsq
+cell	B141	s	ArFunction
+cell	C141	s	wf_sumsq
+cell	D141	n	6151.0
+cell	A142	s	arfunction_wf_geomean
+cell	B142	s	ArFunction
+cell	C142	s	wf_geomean
+cell	D142	n	29.76194671686257
+cell	A143	s	arfunction_wf_harmean
+cell	B143	s	ArFunction
+cell	C143	s	wf_harmean
+cell	D143	n	25.431447999578307
+cell	A144	s	arfunction_wf_skew
+cell	B144	s	ArFunction
+cell	C144	s	wf_skew
+cell	D144	n	-1.4776996632861814
+cell	A145	s	arfunction_wf_kurt
+cell	B145	s	ArFunction
+cell	C145	s	wf_kurt
+cell	D145	n	2.3884149620011357
+cell	A146	s	arfunction_wf_mode
+cell	B146	s	ArFunction
+cell	C146	s	wf_mode
+cell	D146	s	error 1004
+cell	A147	s	arfunction_wf_and
+cell	B147	s	ArFunction
+cell	C147	s	wf_and
+cell	D147	b	TRUE
+cell	A148	s	arfunction_wf_or
+cell	B148	s	ArFunction
+cell	C148	s	wf_or
+cell	D148	b	TRUE
+cell	A149	s	arfunction_wf_percentile
+cell	B149	s	ArFunction
+cell	C149	s	wf_percentile
+cell	D149	n	34.0
+cell	A150	s	arfunction_app_percentile
+cell	B150	s	ArFunction
+cell	C150	s	app_percentile
+cell	D150	n	34.0
+cell	A151	s	arfunction_wf_percentile_inc
+cell	B151	s	ArFunction
+cell	C151	s	wf_percentile_inc
+cell	D151	n	34.0
+cell	A152	s	arfunction_app_percentile_inc
+cell	B152	s	ArFunction
+cell	C152	s	app_percentile_inc
+cell	D152	n	34.0
+cell	A153	s	arfunction_wf_percentile_exc
+cell	B153	s	ArFunction
+cell	C153	s	wf_percentile_exc
+cell	D153	n	34.0
+cell	A154	s	arfunction_app_percentile_exc
+cell	B154	s	ArFunction
+cell	C154	s	app_percentile_exc
+cell	D154	n	34.0
+cell	A155	s	arfunction_wf_quartile
+cell	B155	s	ArFunction
+cell	C155	s	wf_quartile
+cell	D155	n	33.0
+cell	A156	s	arfunction_app_quartile
+cell	B156	s	ArFunction
+cell	C156	s	app_quartile
+cell	D156	n	33.0
+cell	A157	s	arfunction_wf_percentrank
+cell	B157	s	ArFunction
+cell	C157	s	wf_percentrank
+cell	D157	n	0.25
+cell	A158	s	arfunction_app_percentrank
+cell	B158	s	ArFunction
+cell	C158	s	app_percentrank
+cell	D158	n	0.25
+cell	A159	s	arfunction_wf_trimmean
+cell	B159	s	ArFunction
+cell	C159	s	wf_trimmean
+cell	D159	n	36.666666666666664
+cell	A160	s	arfunction_app_trimmean
+cell	B160	s	ArFunction
+cell	C160	s	app_trimmean
+cell	D160	n	36.666666666666664
+cell	A161	s	arfunction_wf_sumif
+cell	B161	s	ArFunction
+cell	C161	s	wf_sumif
+cell	D161	s	error 1004
+cell	A162	s	arfunction_app_sumif
+cell	B162	s	ArFunction
+cell	C162	s	app_sumif
+cell	D162	e	#VALUE!
+cell	A163	s	arfunction_wf_averageif
+cell	B163	s	ArFunction
+cell	C163	s	wf_averageif
+cell	D163	s	error 1004
+cell	A164	s	arfunction_app_averageif
+cell	B164	s	ArFunction
+cell	C164	s	app_averageif
+cell	D164	e	#VALUE!
+cell	A165	s	arfunction_wf_ztest
+cell	B165	s	ArFunction
+cell	C165	s	wf_ztest
+cell	D165	n	2.216791573496741e-7
+cell	A166	s	arfunction_app_ztest
+cell	B166	s	ArFunction
+cell	C166	s	app_ztest
+cell	D166	n	2.216791573496741e-7
+cell	A167	s	arfunction_wf_rank_eq
+cell	B167	s	ArFunction
+cell	C167	s	wf_rank_eq
+cell	D167	n	4.0
+cell	A168	s	arfunction_app_rank_eq
+cell	B168	s	ArFunction
+cell	C168	s	app_rank_eq
+cell	D168	n	4.0
+cell	A169	s	arfunction_wf_rank_avg
+cell	B169	s	ArFunction
+cell	C169	s	wf_rank_avg
+cell	D169	n	4.0
+cell	A170	s	arfunction_app_rank_avg
+cell	B170	s	ArFunction
+cell	C170	s	app_rank_avg
+cell	D170	n	4.0
+cell	A171	s	arfunction_app_countif
+cell	B171	s	ArFunction
+cell	C171	s	app_countif
+cell	D171	e	#VALUE!
+cell	A172	s	arfunction_app_countblank
+cell	B172	s	ArFunction
+cell	C172	s	app_countblank
+cell	D172	e	#VALUE!
+cell	A173	s	arfunction_app_vlookup
+cell	B173	s	ArFunction
+cell	C173	s	app_vlookup
+cell	D173	e	#N/A
+cell	A174	s	arfunction_app_index
+cell	B174	s	ArFunction
+cell	C174	s	app_index
+cell	D174	n	11.0
+cell	A175	s	arfunction_app_index_area
+cell	B175	s	ArFunction
+cell	C175	s	app_index_area
+cell	D175	n	43.0
+cell	A176	s	arfunction_app_lookup
+cell	B176	s	ArFunction
+cell	C176	s	app_lookup
+cell	D176	e	#N/A
+cell	A177	s	arfunction_app_sumproduct
+cell	B177	s	ArFunction
+cell	C177	s	app_sumproduct
+cell	D177	e	#VALUE!
+cell	A178	s	arfunction_app_transpose
+cell	B178	s	ArFunction
+cell	C178	s	app_transpose
+cell	D178	e	#VALUE!
+cell	A179	s	arfunction_app_correl
+cell	B179	s	ArFunction
+cell	C179	s	app_correl
+cell	D179	e	#VALUE!
+cell	A180	s	arfunction_app_frequency
+cell	B180	s	ArFunction
+cell	C180	s	app_frequency
+cell	D180	n	5.0
+cell	A181	s	arfunction_app_sum_two
+cell	B181	s	ArFunction
+cell	C181	s	app_sum_two
+cell	D181	n	208.0
+cell	A182	s	arfunction_app_small_text
+cell	B182	s	ArFunction
+cell	C182	s	app_small_text
+cell	D182	n	21.0
+cell	A183	s	arfunction_app_aggregate
+cell	B183	s	ArFunction
+cell	C183	s	app_aggregate
+cell	D183	n	165.0
+cell	A184	s	arfunction_app_mmult
+cell	B184	s	ArFunction
+cell	C184	s	app_mmult
+cell	D184	e	#VALUE!
+cell	A185	s	arfunction_app_trim
+cell	B185	s	ArFunction
+cell	C185	s	app_trim
+cell	D185	e	#VALUE!
+cell	A186	s	arfunction_app_round
+cell	B186	s	ArFunction
+cell	C186	s	app_round
+cell	D186	e	#VALUE!
+cell	A187	s	arfunction_app_text
+cell	B187	s	ArFunction
+cell	C187	s	app_text
+cell	D187	e	#VALUE!
+cell	A188	s	arfunction_app_npv
+cell	B188	s	ArFunction
+cell	C188	s	app_npv
+cell	D188	n	119.50754729868174
+cell	A189	s	arfunction_app_irr
+cell	B189	s	ArFunction
+cell	C189	s	app_irr
+cell	D189	e	#NUM!
+cell	A190	s	arfunction_app_sumx
+cell	B190	s	ArFunction
+cell	C190	s	app_sumx
+cell	D190	e	#VALUE!
+cell	A191	s	arfunction_app_counta_blank
+cell	B191	s	ArFunction
+cell	C191	s	app_counta_blank
+cell	D191	n	1.0
+cell	A192	s	arfunction_union_across
+cell	B192	s	ArFunction
+cell	C192	s	union_across
+cell	D192	s	A1:C2
+cell	A193	s	arfunction_union_across_down
+cell	B193	s	ArFunction
+cell	C193	s	union_across_down
+cell	D193	s	A1:A5
+cell	A194	s	arfunction_union_three_overlap
+cell	B194	s	ArFunction
+cell	C194	s	union_three_overlap
+cell	D194	s	A1:C3
+cell	A195	s	arfunction_union_pinwheel
+cell	B195	s	ArFunction
+cell	C195	s	union_pinwheel
+cell	D195	s	A1:B1,C1:C2,B3:C3,A2:A3,B2
+cell	A196	s	arfunction_union_columns
+cell	B196	s	ArFunction
+cell	C196	s	union_columns
+cell	D196	s	A:B
+cell	A197	s	arfunction_union_columns_apart
+cell	B197	s	ArFunction
+cell	C197	s	union_columns_apart
+cell	D197	s	A:A,C:C
+cell	A198	s	arfunction_named
+cell	B198	s	ArFunction
+cell	C198	s	named
+cell	D198	s	A1:A2,C3
+cell	A199	s	arfunction_named_sum
+cell	B199	s	ArFunction
+cell	C199	s	named_sum
+cell	D199	n	65.0
+cell	A200	s	arfunction_named_count
+cell	B200	s	ArFunction
+cell	C200	s	named_count
+cell	D200	n	2.0
+sheet	Grid	6	8
+cell	A1	n	11.0
+cell	B1	n	12.0
+cell	C1	n	13.0
+cell	D1	n	14.0
+cell	F1	s	apple
+cell	G1	s	x
+cell	H1	n	12.0
+cell	A2	n	21.0
+cell	B2	n	22.0
+cell	C2	n	23.0
+cell	D2	n	24.0
+cell	F2	s	Pineapple
+cell	G2	s	apple tart
+cell	H2	n	112.0
+cell	A3	n	31.0
+cell	B3	n	32.0
+cell	C3	n	33.0
+cell	D3	n	34.0
+cell	F3	s	APPLE
+cell	H3	n	12.5
+cell	A4	n	41.0
+cell	B4	n	42.0
+cell	C4	n	43.0
+cell	D4	n	44.0
+cell	F4	s	pear
+cell	A5	n	51.0
+cell	B5	n	52.0
+cell	C5	n	53.0
+cell	D5	n	54.0
+cell	F5	s	a*b
+cell	A6	n	61.0
+cell	B6	n	62.0
+cell	C6	n	63.0
+cell	D6	n	64.0
+cell	F6	s	apple
+name	TwoParts	Grid	$A$1:$A$2,$C$3
+defined	TwoParts	Grid!$A$1:$A$2,Grid!$C$3
+case	arrange_union_address	D2	ArRange(C2)	s	$A$1:$A$2,$C$3
+case	arrange_union_relative	D3	ArRange(C3)	s	A1:A2,C3
+case	arrange_union_r1c1	D4	ArRange(C4)	s	R1C1:R2C1,R3C3
+case	arrange_union_adjacent	D5	ArRange(C5)	s	A1:A4
+case	arrange_union_beside	D6	ArRange(C6)	s	A1:B2
+case	arrange_union_overlap	D7	ArRange(C7)	s	A1:B2,B2:C3
+case	arrange_union_overlap_count	D8	ArRange(C8)	n	8.0
+case	arrange_union_overlap_sum	D9	ArRange(C9)	n	176.0
+case	arrange_union_same	D10	ArRange(C10)	s	A1
+case	arrange_union_inside	D11	ArRange(C11)	s	A1:C3
+case	arrange_union_order	D12	ArRange(C12)	s	C3,A1
+case	arrange_union_three	D13	ArRange(C13)	s	A1:C1
+case	arrange_union_corner	D14	ArRange(C14)	s	A1,B2
+case	arrange_union_corner_fill	D15	ArRange(C15)	s	A1:B2
+case	arrange_union_steps	D16	ArRange(C16)	s	A1:B1,A2
+case	arrange_union_steps3	D17	ArRange(C17)	s	A1:C1,A2:B2,A3
+case	arrange_union_of_union	D18	ArRange(C18)	s	A1:A2,C1:C2
+case	arrange_union_down_loop	D19	ArRange(C19)	s	A1,A3,A5
+case	arrange_union_all_loop	D20	ArRange(C20)	s	B1:B6
+case	arrange_text_address	D21	ArRange(C21)	s	$A$1,$C$3:$D$4
+case	arrange_text_adjacent	D22	ArRange(C22)	s	A1,A2
+case	arrange_text_overlap	D23	ArRange(C23)	s	A1:B2,B2:C3
+case	arrange_text_spaces	D24	ArRange(C24)	s	A1,C3
+case	arrange_text_cross	D25	ArRange(C25)	s	B2:C3
+case	arrange_text_cross_none	D26	ArRange(C26)	s	error 1004
+case	arrange_text_columns	D27	ArRange(C27)	s	A:A,C:C
+case	arrange_text_colon3	D28	ArRange(C28)	s	A1:D3
+case	arrange_two_arguments	D29	ArRange(C29)	s	error 1004
+case	arrange_count	D30	ArRange(C30)	n	5.0
+case	arrange_cells_count	D31	ArRange(C31)	n	5.0
+case	arrange_count_large	D32	ArRange(C32)	n	5.0
+case	arrange_count_large_sheet	D33	ArRange(C33)	n	17179869184.0
+case	arrange_count_large_type	D34	ArRange(C34)	s	LongLong
+case	arrange_areas_count	D35	ArRange(C35)	n	2.0
+case	arrange_areas_item	D36	ArRange(C36)	s	C3:D4
+case	arrange_areas_missing	D37	ArRange(C37)	s	error 1004
+case	arrange_areas_zero	D38	ArRange(C38)	s	error 1004
+case	arrange_areas_each	D39	ArRange(C39)	s	A1;C3:D4;
+case	arrange_areas_one_each	D40	ArRange(C40)	s	A1:B2;
+case	arrange_each	D41	ArRange(C41)	s	A1;B1;C3;D3;C4;D4;
+case	arrange_each_overlap	D42	ArRange(C42)	s	A1;B1;B1;C1;
+case	arrange_each_rows	D43	ArRange(C43)	s	A1:B1;A2:B2;C3:D3;C4:D4;
+case	arrange_each_columns	D44	ArRange(C44)	s	A1:A2;B1:B2;C3:C4;D3:D4;
+case	arrange_value	D45	ArRange(C45)	n	21.0
+case	arrange_value_block	D46	ArRange(C46)	n	2.0
+case	arrange_default_value	D47	ArRange(C47)	n	22.0
+case	arrange_rows_count	D48	ArRange(C48)	n	2.0
+case	arrange_columns_count	D49	ArRange(C49)	n	1.0
+case	arrange_row	D50	ArRange(C50)	n	3.0
+case	arrange_column	D51	ArRange(C51)	n	3.0
+case	arrange_item	D52	ArRange(C52)	s	A3
+case	arrange_cells_item	D53	ArRange(C53)	s	A3
+case	arrange_offset	D54	ArRange(C54)	s	A2,C4:D5
+case	arrange_resize	D55	ArRange(C55)	s	error 1004
+case	arrange_entire_row	D56	ArRange(C56)	s	1:1,3:4
+case	arrange_entire_row_same	D57	ArRange(C57)	s	1:1,1:1
+case	arrange_entire_column	D58	ArRange(C58)	s	A:A,C:D
+case	arrange_rows_item	D59	ArRange(C59)	s	A2:B2
+case	arrange_end	D60	ArRange(C60)	s	A6
+case	arrange_range_of	D61	ArRange(C61)	s	B2
+case	arrange_sum	D62	ArRange(C62)	n	165.0
+case	arrange_sum_app	D63	ArRange(C63)	n	165.0
+case	arrange_average	D64	ArRange(C64)	n	33.0
+case	arrange_max	D65	ArRange(C65)	n	44.0
+case	arrange_counta	D66	ArRange(C66)	n	5.0
+case	arrange_large	D67	ArRange(C67)	n	43.0
+case	arrange_small	D68	ArRange(C68)	n	11.0
+case	arrange_rank	D69	ArRange(C69)	n	4.0
+case	arrange_countif	D70	ArRange(C70)	s	error 1004
+case	arrange_countblank	D71	ArRange(C71)	s	error 1004
+case	arrange_match	D72	ArRange(C72)	e	#N/A
+case	arrange_median	D73	ArRange(C73)	n	34.0
+case	arrange_stdev	D74	ArRange(C74)	n	13.285330255586423
+case	arrange_product	D75	ArRange(C75)	n	363.0
+case	arrange_subtotal	D76	ArRange(C76)	n	165.0
+case	arrange_intersect	D77	ArRange(C77)	s	B1:B2,C3:C4
+case	arrange_intersect_both	D78	ArRange(C78)	s	A1:B1,C3:D3
+case	arrange_intersect_none	D79	ArRange(C79)	b	TRUE
+case	arrange_intersect_one	D80	ArRange(C80)	s	C3
+case	arrange_is_same	D81	ArRange(C81)	s	Range
+case	arrange_worksheet	D82	ArRange(C82)	s	Grid
+case	arrange_join	D83	ArRange(C83)	s	3311
+case	arrange_current_region	D84	ArRange(C84)	s	A1,C3
+case	araddress_external	D85	ArAddress(C85)	b	TRUE
+case	araddress_external_rel	D86	ArAddress(C86)	b	TRUE
+case	araddress_r1c1_rel_row	D87	ArAddress(C87)	s	R[2]C3
+case	araddress_r1c1_rel_both	D88	ArAddress(C88)	s	R[2]C[2]
+case	araddress_r1c1_rel_column	D89	ArAddress(C89)	s	R3C[2]:R5C[3]
+case	araddress_r1c1_to	D90	ArAddress(C90)	s	R[1]C[1]
+case	araddress_r1c1_to_same	D91	ArAddress(C91)	s	RC
+case	araddress_r1c1_to_after	D92	ArAddress(C92)	s	R[-2]C[-2]:R[-1]C[-1]
+case	araddress_r1c1_abs_to	D93	ArAddress(C93)	s	R3C3
+case	araddress_a1_to	D94	ArAddress(C94)	s	C3
+case	araddress_r1c1_rel_columns	D95	ArAddress(C95)	s	C[1]:C[2]
+case	araddress_r1c1_rel_rows	D96	ArAddress(C96)	s	R[1]:R[2]
+case	araddress_address_local	D97	ArAddress(C97)	s	$A$1:$B$2
+case	araddress_areas_external	D98	ArAddress(C98)	s	$A$1,$C$3
+case	araddress_next	D99	ArAddress(C99)	s	C2
+case	araddress_previous	D100	ArAddress(C100)	s	A2
+case	araddress_next_block	D101	ArAddress(C101)	s	C2
+case	araddress_previous_block	D102	ArAddress(C102)	s	A2
+case	araddress_previous_first	D103	ArAddress(C103)	s	error 1004
+case	araddress_previous_a1	D104	ArAddress(C104)	s	error 1004
+case	araddress_next_last	D105	ArAddress(C105)	s	error 1004
+case	araddress_next_value	D106	ArAddress(C106)	n	23.0
+case	arfind_text_whole	D107	ArFind(C107)	s	F3
+case	arfind_text_part	D108	ArFind(C108)	s	F2
+case	arfind_text_case	D109	ArFind(C109)	s	F3
+case	arfind_missing	D110	ArFind(C110)	s	none
+case	arfind_number	D111	ArFind(C111)	s	H1
+case	arfind_number_part	D112	ArFind(C112)	s	H2
+case	arfind_number_text	D113	ArFind(C113)	s	H2
+case	arfind_decimal	D114	ArFind(C114)	s	H3
+case	arfind_after	D115	ArFind(C115)	s	F3
+case	arfind_after_wrap	D116	ArFind(C116)	s	F4
+case	arfind_after_outside	D117	ArFind(C117)	s	error 13
+case	arfind_previous	D118	ArFind(C118)	s	F6
+case	arfind_wildcard	D119	ArFind(C119)	s	F4
+case	arfind_question	D120	ArFind(C120)	s	F4
+case	arfind_tilde	D121	ArFind(C121)	s	F5
+case	arfind_by_rows	D122	ArFind(C122)	s	F2
+case	arfind_by_columns	D123	ArFind(C123)	s	F2
+case	arfind_last_used	D124	ArFind(C124)	s	F6
+case	arfind_last_column	D125	ArFind(C125)	s	H3
+case	arfind_column	D126	ArFind(C126)	s	F4
+case	arfind_one_cell	D127	ArFind(C127)	s	F4
+case	arfind_blank	D128	ArFind(C128)	s	F7
+case	arfind_areas	D129	ArFind(C129)	s	F4
+case	arfind_next	D130	ArFind(C130)	s	none
+case	arfind_loop	D131	ArFind(C131)	s	error 91
+case	arfind_previous_loop	D132	ArFind(C132)	s	error 91
+case	arfind_nothing_row	D133	ArFind(C133)	s	error 91
+case	arfunction_wf_min	D134	ArFunction(C134)	n	11.0
+case	arfunction_wf_count	D135	ArFunction(C135)	n	5.0
+case	arfunction_wf_var	D136	ArFunction(C136)	n	176.5
+case	arfunction_wf_varp	D137	ArFunction(C137)	n	141.2
+case	arfunction_wf_stdevp	D138	ArFunction(C138)	n	11.882760622010357
+case	arfunction_wf_devsq	D139	ArFunction(C139)	n	706.0
+case	arfunction_wf_avedev	D140	ArFunction(C140)	n	8.8
+case	arfunction_wf_sumsq	D141	ArFunction(C141)	n	6151.0
+case	arfunction_wf_geomean	D142	ArFunction(C142)	n	29.76194671686257
+case	arfunction_wf_harmean	D143	ArFunction(C143)	n	25.431447999578307
+case	arfunction_wf_skew	D144	ArFunction(C144)	n	-1.4776996632861814
+case	arfunction_wf_kurt	D145	ArFunction(C145)	n	2.3884149620011357
+case	arfunction_wf_mode	D146	ArFunction(C146)	s	error 1004
+case	arfunction_wf_and	D147	ArFunction(C147)	b	TRUE
+case	arfunction_wf_or	D148	ArFunction(C148)	b	TRUE
+case	arfunction_wf_percentile	D149	ArFunction(C149)	n	34.0
+case	arfunction_app_percentile	D150	ArFunction(C150)	n	34.0
+case	arfunction_wf_percentile_inc	D151	ArFunction(C151)	n	34.0
+case	arfunction_app_percentile_inc	D152	ArFunction(C152)	n	34.0
+case	arfunction_wf_percentile_exc	D153	ArFunction(C153)	n	34.0
+case	arfunction_app_percentile_exc	D154	ArFunction(C154)	n	34.0
+case	arfunction_wf_quartile	D155	ArFunction(C155)	n	33.0
+case	arfunction_app_quartile	D156	ArFunction(C156)	n	33.0
+case	arfunction_wf_percentrank	D157	ArFunction(C157)	n	0.25
+case	arfunction_app_percentrank	D158	ArFunction(C158)	n	0.25
+case	arfunction_wf_trimmean	D159	ArFunction(C159)	n	36.666666666666664
+case	arfunction_app_trimmean	D160	ArFunction(C160)	n	36.666666666666664
+case	arfunction_wf_sumif	D161	ArFunction(C161)	s	error 1004
+case	arfunction_app_sumif	D162	ArFunction(C162)	e	#VALUE!
+case	arfunction_wf_averageif	D163	ArFunction(C163)	s	error 1004
+case	arfunction_app_averageif	D164	ArFunction(C164)	e	#VALUE!
+case	arfunction_wf_ztest	D165	ArFunction(C165)	n	2.216791573496741e-7
+case	arfunction_app_ztest	D166	ArFunction(C166)	n	2.216791573496741e-7
+case	arfunction_wf_rank_eq	D167	ArFunction(C167)	n	4.0
+case	arfunction_app_rank_eq	D168	ArFunction(C168)	n	4.0
+case	arfunction_wf_rank_avg	D169	ArFunction(C169)	n	4.0
+case	arfunction_app_rank_avg	D170	ArFunction(C170)	n	4.0
+case	arfunction_app_countif	D171	ArFunction(C171)	e	#VALUE!
+case	arfunction_app_countblank	D172	ArFunction(C172)	e	#VALUE!
+case	arfunction_app_vlookup	D173	ArFunction(C173)	e	#N/A
+case	arfunction_app_index	D174	ArFunction(C174)	n	11.0
+case	arfunction_app_index_area	D175	ArFunction(C175)	n	43.0
+case	arfunction_app_lookup	D176	ArFunction(C176)	e	#N/A
+case	arfunction_app_sumproduct	D177	ArFunction(C177)	e	#VALUE!
+case	arfunction_app_transpose	D178	ArFunction(C178)	e	#VALUE!
+case	arfunction_app_correl	D179	ArFunction(C179)	e	#VALUE!
+case	arfunction_app_frequency	D180	ArFunction(C180)	n	5.0
+case	arfunction_app_sum_two	D181	ArFunction(C181)	n	208.0
+case	arfunction_app_small_text	D182	ArFunction(C182)	n	21.0
+case	arfunction_app_aggregate	D183	ArFunction(C183)	n	165.0
+case	arfunction_app_mmult	D184	ArFunction(C184)	e	#VALUE!
+case	arfunction_app_trim	D185	ArFunction(C185)	e	#VALUE!
+case	arfunction_app_round	D186	ArFunction(C186)	e	#VALUE!
+case	arfunction_app_text	D187	ArFunction(C187)	e	#VALUE!
+case	arfunction_app_npv	D188	ArFunction(C188)	n	119.50754729868174
+case	arfunction_app_irr	D189	ArFunction(C189)	e	#NUM!
+case	arfunction_app_sumx	D190	ArFunction(C190)	e	#VALUE!
+case	arfunction_app_counta_blank	D191	ArFunction(C191)	n	1.0
+case	arfunction_union_across	D192	ArFunction(C192)	s	A1:C2
+case	arfunction_union_across_down	D193	ArFunction(C193)	s	A1:A5
+case	arfunction_union_three_overlap	D194	ArFunction(C194)	s	A1:C3
+case	arfunction_union_pinwheel	D195	ArFunction(C195)	s	A1:B1,C1:C2,B3:C3,A2:A3,B2
+case	arfunction_union_columns	D196	ArFunction(C196)	s	A:B
+case	arfunction_union_columns_apart	D197	ArFunction(C197)	s	A:A,C:C
+case	arfunction_named	D198	ArFunction(C198)	s	A1:A2,C3
+case	arfunction_named_sum	D199	ArFunction(C199)	n	65.0
+case	arfunction_named_count	D200	ArFunction(C200)	n	2.0

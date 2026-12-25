@@ -1,0 +1,428 @@
+# Excel's saved results for the tables VBA test workbook. Generated; don't edit.
+sheet	tables	81	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	tbrange_table
+cell	B2	s	TbRange
+cell	C2	s	table
+cell	D2	s	B3:D5
+cell	A3	s	tbrange_column
+cell	B3	s	TbRange
+cell	C3	s	column
+cell	D3	s	C3:C5
+cell	A4	s	tbrange_all
+cell	B4	s	TbRange
+cell	C4	s	all
+cell	D4	s	B2:D5
+cell	A5	s	tbrange_headers
+cell	B5	s	TbRange
+cell	C5	s	headers
+cell	D5	s	B2:D2
+cell	A6	s	tbrange_data
+cell	B6	s	TbRange
+cell	C6	s	data
+cell	D6	s	B3:D5
+cell	A7	s	tbrange_totals
+cell	B7	s	TbRange
+cell	C7	s	totals
+cell	D7	s	G5:H5
+cell	A8	s	tbrange_no_totals
+cell	B8	s	TbRange
+cell	C8	s	no_totals
+cell	D8	s	error 1004
+cell	A9	s	tbrange_header_cell
+cell	B9	s	TbRange
+cell	C9	s	header_cell
+cell	D9	s	C2
+cell	A10	s	tbrange_all_column
+cell	B10	s	TbRange
+cell	C10	s	all_column
+cell	D10	s	C2:C5
+cell	A11	s	tbrange_two_columns
+cell	B11	s	TbRange
+cell	C11	s	two_columns
+cell	D11	s	B3:C5
+cell	A12	s	tbrange_space
+cell	B12	s	TbRange
+cell	C12	s	space
+cell	D12	s	D3:D5
+cell	A13	s	tbrange_case
+cell	B13	s	TbRange
+cell	C13	s	case
+cell	D13	s	C3:C5
+cell	A14	s	tbrange_missing_column
+cell	B14	s	TbRange
+cell	C14	s	missing_column
+cell	D14	s	error 1004
+cell	A15	s	tbrange_missing
+cell	B15	s	TbRange
+cell	C15	s	missing
+cell	D15	s	error 1004
+cell	A16	s	tbrange_total_cell
+cell	B16	s	TbRange
+cell	C16	s	total_cell
+cell	D16	s	H5
+cell	A17	s	tbrange_points
+cell	B17	s	TbRange
+cell	C17	s	points
+cell	D17	s	G3:H4
+cell	A18	s	tbrange_empty_brackets
+cell	B18	s	TbRange
+cell	C18	s	empty_brackets
+cell	D18	s	B3:D5
+cell	A19	s	tbrange_headers_data
+cell	B19	s	TbRange
+cell	C19	s	headers_data
+cell	D19	s	C2:C5
+cell	A20	s	tbrange_ws_range
+cell	B20	s	TbRange
+cell	C20	s	ws_range
+cell	D20	s	C3:C5
+cell	A21	s	tbrange_sum
+cell	B21	s	TbRange
+cell	C21	s	sum
+cell	D21	n	0.6000000000000001
+cell	A22	s	tbrange_value
+cell	B22	s	TbRange
+cell	C22	s	value
+cell	D22	n	0.2
+cell	A23	s	tbrange_lookup
+cell	B23	s	TbRange
+cell	C23	s	lookup
+cell	D23	n	0.2
+cell	A24	s	tbrange_each
+cell	B24	s	TbRange
+cell	C24	s	each
+cell	D24	s	Ann;Bob;Cid;
+cell	A25	s	tbrange_built
+cell	B25	s	TbRange
+cell	C25	s	built
+cell	D25	n	3.0
+cell	A26	s	tbrange_union
+cell	B26	s	TbRange
+cell	C26	s	union
+cell	D26	s	B3:B5,D3:D5
+cell	A27	s	tblist_name
+cell	B27	s	TbList
+cell	C27	s	name
+cell	D27	s	People
+cell	A28	s	tblist_display
+cell	B28	s	TbList
+cell	C28	s	display
+cell	D28	s	People
+cell	A29	s	tblist_range
+cell	B29	s	TbList
+cell	C29	s	range
+cell	D29	s	B2:D5
+cell	A30	s	tblist_body
+cell	B30	s	TbList
+cell	C30	s	body
+cell	D30	s	B3:D5
+cell	A31	s	tblist_header
+cell	B31	s	TbList
+cell	C31	s	header
+cell	D31	s	B2:D2
+cell	A32	s	tblist_totals
+cell	B32	s	TbList
+cell	C32	s	totals
+cell	D32	s	G5:H5
+cell	A33	s	tblist_no_totals
+cell	B33	s	TbList
+cell	C33	s	no_totals
+cell	D33	b	TRUE
+cell	A34	s	tblist_show_totals
+cell	B34	s	TbList
+cell	C34	s	show_totals
+cell	D34	b	TRUE
+cell	A35	s	tblist_show_headers
+cell	B35	s	TbList
+cell	C35	s	show_headers
+cell	D35	b	TRUE
+cell	A36	s	tblist_columns_count
+cell	B36	s	TbList
+cell	C36	s	columns_count
+cell	D36	n	3.0
+cell	A37	s	tblist_rows_count
+cell	B37	s	TbList
+cell	C37	s	rows_count
+cell	D37	n	3.0
+cell	A38	s	tblist_points_rows
+cell	B38	s	TbList
+cell	C38	s	points_rows
+cell	D38	n	2.0
+cell	A39	s	tblist_column_name
+cell	B39	s	TbList
+cell	C39	s	column_name
+cell	D39	s	Rate
+cell	A40	s	tblist_column_index
+cell	B40	s	TbList
+cell	C40	s	column_index
+cell	D40	n	3.0
+cell	A41	s	tblist_column_range
+cell	B41	s	TbList
+cell	C41	s	column_range
+cell	D41	s	C2:C5
+cell	A42	s	tblist_column_body
+cell	B42	s	TbList
+cell	C42	s	column_body
+cell	D42	s	C3:C5
+cell	A43	s	tblist_column_total_range
+cell	B43	s	TbList
+cell	C43	s	column_total_range
+cell	D43	s	H5
+cell	A44	s	tblist_column_case
+cell	B44	s	TbList
+cell	C44	s	column_case
+cell	D44	n	2.0
+cell	A45	s	tblist_column_missing
+cell	B45	s	TbList
+cell	C45	s	column_missing
+cell	D45	s	error 9
+cell	A46	s	tblist_column_out
+cell	B46	s	TbList
+cell	C46	s	column_out
+cell	D46	s	error 9
+cell	A47	s	tblist_column_default
+cell	B47	s	TbList
+cell	C47	s	column_default
+cell	D47	s	Rate
+cell	A48	s	tblist_row_range
+cell	B48	s	TbList
+cell	C48	s	row_range
+cell	D48	s	B4:D4
+cell	A49	s	tblist_row_value
+cell	B49	s	TbList
+cell	C49	s	row_value
+cell	D49	n	0.2
+cell	A50	s	tblist_row_index
+cell	B50	s	TbList
+cell	C50	s	row_index
+cell	D50	n	3.0
+cell	A51	s	tblist_row_out
+cell	B51	s	TbList
+cell	C51	s	row_out
+cell	D51	s	error 9
+cell	A52	s	tblist_row_zero
+cell	B52	s	TbList
+cell	C52	s	row_zero
+cell	D52	s	error 9
+cell	A53	s	tblist_count
+cell	B53	s	TbList
+cell	C53	s	count
+cell	D53	n	2.0
+cell	A54	s	tblist_by_number
+cell	B54	s	TbList
+cell	C54	s	by_number
+cell	D54	s	Points
+cell	A55	s	tblist_missing
+cell	B55	s	TbList
+cell	C55	s	missing
+cell	D55	s	error 9
+cell	A56	s	tblist_out
+cell	B56	s	TbList
+cell	C56	s	out
+cell	D56	s	error 9
+cell	A57	s	tblist_item
+cell	B57	s	TbList
+cell	C57	s	item
+cell	D57	s	People
+cell	A58	s	tblist_each_table
+cell	B58	s	TbList
+cell	C58	s	each_table
+cell	D58	s	People;Points;
+cell	A59	s	tblist_each_column
+cell	B59	s	TbList
+cell	C59	s	each_column
+cell	D59	s	Name;Rate;Full name;
+cell	A60	s	tblist_each_row
+cell	B60	s	TbList
+cell	C60	s	each_row
+cell	D60	s	Ann;Bob;Cid;
+cell	A61	s	tblist_row_loop
+cell	B61	s	TbList
+cell	C61	s	row_loop
+cell	D61	s	Ann;Bob;Cid;
+cell	A62	s	tblist_typename
+cell	B62	s	TbList
+cell	C62	s	typename
+cell	D62	s	ListObject
+cell	A63	s	tblist_typename_column
+cell	B63	s	TbList
+cell	C63	s	typename_column
+cell	D63	s	ListColumn
+cell	A64	s	tblist_typename_columns
+cell	B64	s	TbList
+cell	C64	s	typename_columns
+cell	D64	s	ListColumns
+cell	A65	s	tblist_typename_row
+cell	B65	s	TbList
+cell	C65	s	typename_row
+cell	D65	s	ListRow
+cell	A66	s	tblist_typename_rows
+cell	B66	s	TbList
+cell	C66	s	typename_rows
+cell	D66	s	ListRows
+cell	A67	s	tblist_typename_tables
+cell	B67	s	TbList
+cell	C67	s	typename_tables
+cell	D67	s	ListObjects
+cell	A68	s	tblist_parent
+cell	B68	s	TbList
+cell	C68	s	parent
+cell	D68	s	Data
+cell	A69	s	tblist_is_table
+cell	B69	s	TbList
+cell	C69	s	is_table
+cell	D69	b	TRUE
+cell	A70	s	tblist_cell_table
+cell	B70	s	TbList
+cell	C70	s	cell_table
+cell	D70	s	People
+cell	A71	s	tblist_cell_no_table
+cell	B71	s	TbList
+cell	C71	s	cell_no_table
+cell	D71	b	TRUE
+cell	A72	s	tblist_with
+cell	B72	s	TbList
+cell	C72	s	with
+cell	D72	s	People33
+cell	A73	s	tblist_intersect
+cell	B73	s	TbList
+cell	C73	s	intersect
+cell	D73	s	C3:C5
+cell	A74	s	tblist_list_column_of_row
+cell	B74	s	TbList
+cell	C74	s	list_column_of_row
+cell	D74	s	Cid
+cell	A75	s	tblist_sum
+cell	B75	s	TbList
+cell	C75	s	sum
+cell	D75	n	0.6000000000000001
+cell	A76	s	tblist_no_rate
+cell	B76	s	TbList
+cell	C76	s	no_rate
+cell	D76	s	People
+cell	A77	s	tblist_nothing
+cell	B77	s	TbList
+cell	C77	s	nothing
+cell	D77	s	error 91
+cell	A78	s	tblist_default
+cell	B78	s	TbList
+cell	C78	s	default
+cell	D78	s	People
+cell	A79	s	tblist_body_variant
+cell	B79	s	TbList
+cell	C79	s	body_variant
+cell	D79	n	3.0
+cell	A80	s	tblist_alt
+cell	B80	s	TbList
+cell	C80	s	alt
+cell	D80	s	C3:C5
+cell	A81	s	tblist_total_value
+cell	B81	s	TbList
+cell	C81	s	total_value
+cell	D81	n	30.0
+sheet	Data	5	8
+cell	B2	s	Name
+cell	C2	s	Rate
+cell	D2	s	Full name
+cell	G2	s	X
+cell	H2	s	Y
+cell	B3	s	Ann
+cell	C3	n	0.1
+cell	D3	s	Ann A
+cell	G3	n	1.0
+cell	H3	n	10.0
+cell	B4	s	Bob
+cell	C4	n	0.2
+cell	D4	s	Bob B
+cell	G4	n	2.0
+cell	H4	n	20.0
+cell	B5	s	Cid
+cell	C5	n	0.3
+cell	D5	s	Cid C
+cell	G5	s	Total
+cell	H5	n	30.0
+table	Data	People	2,2,5,4	true	false	false	Name	Rate	Full name
+table	Data	Points	2,7,5,8	true	true	false	X	Y
+case	tbrange_table	D2	TbRange(C2)	s	B3:D5
+case	tbrange_column	D3	TbRange(C3)	s	C3:C5
+case	tbrange_all	D4	TbRange(C4)	s	B2:D5
+case	tbrange_headers	D5	TbRange(C5)	s	B2:D2
+case	tbrange_data	D6	TbRange(C6)	s	B3:D5
+case	tbrange_totals	D7	TbRange(C7)	s	G5:H5
+case	tbrange_no_totals	D8	TbRange(C8)	s	error 1004
+case	tbrange_header_cell	D9	TbRange(C9)	s	C2
+case	tbrange_all_column	D10	TbRange(C10)	s	C2:C5
+case	tbrange_two_columns	D11	TbRange(C11)	s	B3:C5
+case	tbrange_space	D12	TbRange(C12)	s	D3:D5
+case	tbrange_case	D13	TbRange(C13)	s	C3:C5
+case	tbrange_missing_column	D14	TbRange(C14)	s	error 1004
+case	tbrange_missing	D15	TbRange(C15)	s	error 1004
+case	tbrange_total_cell	D16	TbRange(C16)	s	H5
+case	tbrange_points	D17	TbRange(C17)	s	G3:H4
+case	tbrange_empty_brackets	D18	TbRange(C18)	s	B3:D5
+case	tbrange_headers_data	D19	TbRange(C19)	s	C2:C5
+case	tbrange_ws_range	D20	TbRange(C20)	s	C3:C5
+case	tbrange_sum	D21	TbRange(C21)	n	0.6000000000000001
+case	tbrange_value	D22	TbRange(C22)	n	0.2
+case	tbrange_lookup	D23	TbRange(C23)	n	0.2
+case	tbrange_each	D24	TbRange(C24)	s	Ann;Bob;Cid;
+case	tbrange_built	D25	TbRange(C25)	n	3.0
+case	tbrange_union	D26	TbRange(C26)	s	B3:B5,D3:D5
+case	tblist_name	D27	TbList(C27)	s	People
+case	tblist_display	D28	TbList(C28)	s	People
+case	tblist_range	D29	TbList(C29)	s	B2:D5
+case	tblist_body	D30	TbList(C30)	s	B3:D5
+case	tblist_header	D31	TbList(C31)	s	B2:D2
+case	tblist_totals	D32	TbList(C32)	s	G5:H5
+case	tblist_no_totals	D33	TbList(C33)	b	TRUE
+case	tblist_show_totals	D34	TbList(C34)	b	TRUE
+case	tblist_show_headers	D35	TbList(C35)	b	TRUE
+case	tblist_columns_count	D36	TbList(C36)	n	3.0
+case	tblist_rows_count	D37	TbList(C37)	n	3.0
+case	tblist_points_rows	D38	TbList(C38)	n	2.0
+case	tblist_column_name	D39	TbList(C39)	s	Rate
+case	tblist_column_index	D40	TbList(C40)	n	3.0
+case	tblist_column_range	D41	TbList(C41)	s	C2:C5
+case	tblist_column_body	D42	TbList(C42)	s	C3:C5
+case	tblist_column_total_range	D43	TbList(C43)	s	H5
+case	tblist_column_case	D44	TbList(C44)	n	2.0
+case	tblist_column_missing	D45	TbList(C45)	s	error 9
+case	tblist_column_out	D46	TbList(C46)	s	error 9
+case	tblist_column_default	D47	TbList(C47)	s	Rate
+case	tblist_row_range	D48	TbList(C48)	s	B4:D4
+case	tblist_row_value	D49	TbList(C49)	n	0.2
+case	tblist_row_index	D50	TbList(C50)	n	3.0
+case	tblist_row_out	D51	TbList(C51)	s	error 9
+case	tblist_row_zero	D52	TbList(C52)	s	error 9
+case	tblist_count	D53	TbList(C53)	n	2.0
+case	tblist_by_number	D54	TbList(C54)	s	Points
+case	tblist_missing	D55	TbList(C55)	s	error 9
+case	tblist_out	D56	TbList(C56)	s	error 9
+case	tblist_item	D57	TbList(C57)	s	People
+case	tblist_each_table	D58	TbList(C58)	s	People;Points;
+case	tblist_each_column	D59	TbList(C59)	s	Name;Rate;Full name;
+case	tblist_each_row	D60	TbList(C60)	s	Ann;Bob;Cid;
+case	tblist_row_loop	D61	TbList(C61)	s	Ann;Bob;Cid;
+case	tblist_typename	D62	TbList(C62)	s	ListObject
+case	tblist_typename_column	D63	TbList(C63)	s	ListColumn
+case	tblist_typename_columns	D64	TbList(C64)	s	ListColumns
+case	tblist_typename_row	D65	TbList(C65)	s	ListRow
+case	tblist_typename_rows	D66	TbList(C66)	s	ListRows
+case	tblist_typename_tables	D67	TbList(C67)	s	ListObjects
+case	tblist_parent	D68	TbList(C68)	s	Data
+case	tblist_is_table	D69	TbList(C69)	b	TRUE
+case	tblist_cell_table	D70	TbList(C70)	s	People
+case	tblist_cell_no_table	D71	TbList(C71)	b	TRUE
+case	tblist_with	D72	TbList(C72)	s	People33
+case	tblist_intersect	D73	TbList(C73)	s	C3:C5
+case	tblist_list_column_of_row	D74	TbList(C74)	s	Cid
+case	tblist_sum	D75	TbList(C75)	n	0.6000000000000001
+case	tblist_no_rate	D76	TbList(C76)	s	People
+case	tblist_nothing	D77	TbList(C77)	s	error 91
+case	tblist_default	D78	TbList(C78)	s	People
+case	tblist_body_variant	D79	TbList(C79)	n	3.0
+case	tblist_alt	D80	TbList(C80)	s	C3:C5
+case	tblist_total_value	D81	TbList(C81)	n	30.0

@@ -13,6 +13,7 @@
 //! anything else is error 13.
 
 use crate::convert::{c_str, number};
+use crate::decimal::Decimal;
 use crate::error::{VbaError, VbaResult};
 use crate::variant::Variant;
 use crate::vba_string::VbaString;
@@ -105,6 +106,19 @@ pub fn order(
 }
 
 fn numeric(a: &Variant, b: &Variant) -> VbaResult<Ordering> {
+    if matches!(a, Variant::Decimal(_)) || matches!(b, Variant::Decimal(_)) {
+        // A Single as the Double it is: `CDec(0.1) = CSng(0.1)` is False.
+        let decimal = |v: &Variant| match v {
+            Variant::Single(x) => Decimal::from_f64(f64::from(*x)),
+            v => Decimal::of(v),
+        };
+        match (decimal(a), decimal(b)) {
+            (Ok(x), Ok(y)) => return Ok(x.cmp(&y)),
+            // One too big for a Decimal: compared as Doubles, below.
+            (Err(e), _) | (_, Err(e)) if e != VbaError::overflow() => return Err(e),
+            _ => {}
+        }
+    }
     if let (Some(x), Some(y)) = (exact(a), exact(b)) {
         return Ok(x.cmp(&y));
     }

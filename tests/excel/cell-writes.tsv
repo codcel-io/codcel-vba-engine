@@ -1,0 +1,194 @@
+# Excel's saved results for the cell-writes VBA test workbook. Generated; don't edit.
+sheet	cell-writes	33	20
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	error_none
+cell	B2	s	CwError
+cell	C2	s	none
+cell	D2	s	range T2
+cell	E2	s	carried on
+cell	T2	n	3.0
+cell	A3	s	error_value
+cell	B3	s	CwError
+cell	C3	s	value
+cell	D3	s	range T2
+cell	E3	s	error 1004 Application-defined or object-defined error
+cell	A4	s	error_value2
+cell	B4	s	CwError
+cell	C4	s	value2
+cell	D4	s	range T2
+cell	E4	s	error 1004 Application-defined or object-defined error
+cell	A5	s	error_default
+cell	B5	s	CwError
+cell	C5	s	default
+cell	D5	s	range T2
+cell	E5	s	error 1004 Application-defined or object-defined error
+cell	A6	s	error_cells
+cell	B6	s	CwError
+cell	C6	s	cells
+cell	D6	s	range T2
+cell	E6	s	error 1004 Application-defined or object-defined error
+cell	A7	s	error_cells_default
+cell	B7	s	CwError
+cell	C7	s	cells_default
+cell	D7	s	range T2
+cell	E7	s	error 1004 Application-defined or object-defined error
+cell	A8	s	error_range_default
+cell	B8	s	CwError
+cell	C8	s	range_default
+cell	D8	s	range T2
+cell	E8	s	error 1004 Application-defined or object-defined error
+cell	A9	s	error_formula
+cell	B9	s	CwError
+cell	C9	s	formula
+cell	D9	s	range T2
+cell	E9	s	error 1004 Application-defined or object-defined error
+cell	A10	s	error_same_value
+cell	B10	s	CwError
+cell	C10	s	same_value
+cell	D10	s	range T2
+cell	E10	s	error 1004 Application-defined or object-defined error
+cell	A11	s	error_array
+cell	B11	s	CwError
+cell	C11	s	array
+cell	D11	s	range T2
+cell	E11	s	error 1004 Application-defined or object-defined error
+cell	A12	s	error_with
+cell	B12	s	CwError
+cell	C12	s	with
+cell	D12	s	range T2
+cell	E12	s	error 1004 Application-defined or object-defined error
+cell	A13	s	error_interior
+cell	B13	s	CwError
+cell	C13	s	interior
+cell	D13	s	range T2
+cell	E13	s	error 1004 Application-defined or object-defined error
+cell	A14	s	error_font
+cell	B14	s	CwError
+cell	C14	s	font
+cell	D14	s	range T2
+cell	E14	s	carried on
+cell	A15	s	error_number_format
+cell	B15	s	CwError
+cell	C15	s	number_format
+cell	D15	s	range T2
+cell	E15	s	carried on
+cell	A16	s	error_width
+cell	B16	s	CwError
+cell	C16	s	width
+cell	D16	s	range T2
+cell	E16	s	carried on
+cell	A17	s	error_hidden
+cell	B17	s	CwError
+cell	C17	s	hidden
+cell	D17	s	range T2
+cell	E17	s	carried on
+cell	A18	s	error_align
+cell	B18	s	CwError
+cell	C18	s	align
+cell	D18	s	range T2
+cell	E18	s	carried on
+cell	A19	s	error_wrap
+cell	B19	s	CwError
+cell	C19	s	wrap
+cell	D19	s	range T2
+cell	E19	s	carried on
+cell	A20	s	error_locked
+cell	B20	s	CwError
+cell	C20	s	locked
+cell	D20	s	range T2
+cell	E20	s	carried on
+cell	A21	s	error_sheet_name
+cell	B21	s	CwError
+cell	C21	s	sheet_name
+cell	D21	s	range T2
+cell	E21	s	carried on
+cell	A22	s	error_autofit
+cell	B22	s	CwError
+cell	C22	s	autofit
+cell	D22	s	range T2
+cell	E22	s	carried on
+cell	A23	s	error_screen
+cell	B23	s	CwError
+cell	C23	s	screen
+cell	D23	s	range T2
+cell	E23	s	carried on
+cell	A24	s	error_status
+cell	B24	s	CwError
+cell	C24	s	status
+cell	D24	s	range T2
+cell	E24	s	carried on
+cell	A25	s	error_events
+cell	B25	s	CwError
+cell	C25	s	events
+cell	D25	s	range T2
+cell	E25	s	carried on
+cell	A26	s	error_alerts
+cell	B26	s	CwError
+cell	C26	s	alerts
+cell	D26	s	range T2
+cell	E26	s	carried on
+cell	A27	s	error_calculation
+cell	B27	s	CwError
+cell	C27	s	calculation
+cell	D27	s	range T2
+cell	E27	s	carried on
+cell	A28	s	error_cursor
+cell	B28	s	CwError
+cell	C28	s	cursor
+cell	D28	s	range T2
+cell	E28	s	carried on
+cell	A29	s	error_beep
+cell	B29	s	CwError
+cell	C29	s	beep
+cell	D29	s	range T2
+cell	E29	s	carried on
+cell	A30	s	resume
+cell	B30	s	CwResume
+cell	C30	s	range T2
+cell	D30	s	6|1004
+cell	A31	s	order
+cell	B31	s	CwOrder
+cell	C31	s	range T2
+cell	D31	n	1.0
+cell	A32	s	uncaught
+cell	B32	s	CwUncaught
+cell	C32	s	range T2
+cell	D32	e	#VALUE!
+cell	A33	s	helper
+cell	B33	s	CwHelper
+cell	C33	s	range T2
+cell	D33	n	1004.0
+case	error_none	E2	CwError(C2,T2)	s	carried on
+case	error_value	E3	CwError(C3,T2)	s	error 1004 Application-defined or object-defined error
+case	error_value2	E4	CwError(C4,T2)	s	error 1004 Application-defined or object-defined error
+case	error_default	E5	CwError(C5,T2)	s	error 1004 Application-defined or object-defined error
+case	error_cells	E6	CwError(C6,T2)	s	error 1004 Application-defined or object-defined error
+case	error_cells_default	E7	CwError(C7,T2)	s	error 1004 Application-defined or object-defined error
+case	error_range_default	E8	CwError(C8,T2)	s	error 1004 Application-defined or object-defined error
+case	error_formula	E9	CwError(C9,T2)	s	error 1004 Application-defined or object-defined error
+case	error_same_value	E10	CwError(C10,T2)	s	error 1004 Application-defined or object-defined error
+case	error_array	E11	CwError(C11,T2)	s	error 1004 Application-defined or object-defined error
+case	error_with	E12	CwError(C12,T2)	s	error 1004 Application-defined or object-defined error
+case	error_interior	E13	CwError(C13,T2)	s	error 1004 Application-defined or object-defined error
+case	error_font	E14	CwError(C14,T2)	s	carried on
+case	error_number_format	E15	CwError(C15,T2)	s	carried on
+case	error_width	E16	CwError(C16,T2)	s	carried on
+case	error_hidden	E17	CwError(C17,T2)	s	carried on
+case	error_align	E18	CwError(C18,T2)	s	carried on
+case	error_wrap	E19	CwError(C19,T2)	s	carried on
+case	error_locked	E20	CwError(C20,T2)	s	carried on
+case	error_sheet_name	E21	CwError(C21,T2)	s	carried on
+case	error_autofit	E22	CwError(C22,T2)	s	carried on
+case	error_screen	E23	CwError(C23,T2)	s	carried on
+case	error_status	E24	CwError(C24,T2)	s	carried on
+case	error_events	E25	CwError(C25,T2)	s	carried on
+case	error_alerts	E26	CwError(C26,T2)	s	carried on
+case	error_calculation	E27	CwError(C27,T2)	s	carried on
+case	error_cursor	E28	CwError(C28,T2)	s	carried on
+case	error_beep	E29	CwError(C29,T2)	s	carried on
+case	resume	D30	CwResume(T2)	s	6|1004
+case	order	D31	CwOrder(T2)	n	1.0
+case	uncaught	D32	CwUncaught(T2)	e	#VALUE!
+case	helper	D33	CwHelper(T2)	n	1004.0

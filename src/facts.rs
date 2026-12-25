@@ -1,0 +1,180 @@
+//! What the workbook's file says besides its cells, for converted code: its
+//! name, tables, defined names and sheets' code names, and the formulas given
+//! to `Evaluate`.
+
+use std::sync::Arc;
+
+use crate::boundary::name_reference;
+use crate::convert::{c_lng, c_str};
+use crate::error::{VbaError, VbaResult};
+use crate::objects::NO_SUCH_MEMBER;
+use crate::range;
+use crate::regional::DateOrder;
+use crate::settings;
+use crate::tables::Table;
+use crate::variant::{Object, Sheet, Variant};
+
+/// The same for every call in a project.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Facts {
+    pub tables: Vec<Table>,
+    /// The defined names and what each refers to, without `=`. One local to a
+    /// sheet is written `Sheet!Name`.
+    pub names: Vec<(String, String)>,
+    /// The sheets' names and their code names.
+    pub code_names: Vec<(String, String)>,
+    /// The formulas given to `Evaluate`, without `=`: the first is row 1,
+    /// column 1 of each sheet of [`crate::Workbook::evaluated`].
+    pub formulas: Vec<String>,
+    /// What the file says of the cells besides their values, for code that asks.
+    pub cells: crate::cells::CellFacts,
+}
+
+/// The start of the name of a sheet that holds, for a sheet of the workbook,
+/// the formulas `Evaluate` is given. No sheet's own name can have a colon.
+pub const EVALUATED: &str = "Evaluate: ";
+
+fn facts() -> Arc<Facts> {
+    settings::current(|s| s.workbook.facts.clone())
+}
+
+/// `ThisWorkbook.Name`.
+pub fn workbook_name() -> Variant {
+    settings::current(|s| Variant::from(s.workbook.name.as_str()))
+}
+
+/// `ws.CodeName`.
+pub fn code_name(target: &Variant) -> VbaResult<Variant> {
+    let Variant::Object(Object::Worksheet(sheet)) = target else {
+        return Err(if matches!(target, Variant::Object(o) if *o != Object::Nothing) {
+            VbaError::new(NO_SUCH_MEMBER)
+        } else {
+            range::not_a_range(target)
+        });
+    };
+    let facts = facts();
+    let found = facts.code_names.iter().find(|(tab, _)| tab == sheet.name());
+    let (_, code) = found.ok_or_else(|| VbaError::with_description(1004, "The sheet's code name is not known"))?;
+    Ok(Variant::from(code.as_str()))
+}
+
+/// A defined name of the workbook, by its place in [`Facts::names`].
+#[derive(Debug, Clone, PartialEq)]
+pub struct Name {
+    name: String,
+    refers_to: String,
+}
+
+impl Name {
+    pub(crate) fn name(&self) -> Variant {
+        Variant::from(self.name.as_str())
+    }
+
+    pub(crate) fn refers_to(&self) -> Variant {
+        Variant::from(format!("={}", self.refers_to))
+    }
+}
+
+/// `ThisWorkbook.Names("Rates")`; `sheet.Names("Rates")`: the sheet's own first.
+pub fn name(sheet: Option<&Variant>, index: &Variant) -> VbaResult<Variant> {
+    let wanted = c_str(&index.default_value())?.to_string().to_lowercase();
+    let own = match sheet {
+        None => None,
+        Some(Variant::Object(Object::Worksheet(w))) => Some(format!("{}!{wanted}", w.name().to_lowercase())),
+        Some(other) => return Err(range::not_a_range(other)),
+    };
+    let facts = facts();
+    let find = |wanted: &str| facts.names.iter().find(|(name, _)| name.to_lowercase() == wanted);
+    let found = match own {
+        Some(own) => find(&own),
+        None => find(&wanted),
+    };
+    let (name, refers_to) = found.ok_or_else(|| VbaError::new(1004))?;
+    Ok(Variant::Object(Object::Name(Name { name: name.clone(), refers_to: refers_to.clone() })))
+}
+
+fn named(target: &Variant) -> VbaResult<&Name> {
+    match target {
+        Variant::Object(Object::Name(name)) => Ok(name),
+        Variant::Object(object) if *object != Object::Nothing => Err(VbaError::new(NO_SUCH_MEMBER)),
+        other => Err(range::not_a_range(other)),
+    }
+}
+
+/// `n.RefersTo`: `=Data!$A$1:$B$3`.
+pub fn refers_to(target: &Variant) -> VbaResult<Variant> {
+    named(target).map(Name::refers_to)
+}
+
+/// `n.RefersToRange`: error 1004 for a constant or a formula.
+pub fn refers_to_range(target: &Variant) -> VbaResult<Variant> {
+    let name = named(target)?;
+    let (sheet, address) = name_reference(&name.refers_to).ok_or_else(|| VbaError::new(1004))?;
+    range::sheet_range(&range::worksheet(&Variant::from(sheet))?, &Variant::from(address), None)
+}
+
+/// `Application.DecimalSeparator` (3), `ThousandsSeparator` (4).
+pub fn separator(which: i32) -> Variant {
+    international(&Variant::Long(which)).unwrap_or_default()
+}
+
+/// `Application.International`, for the settings of the workbook's locale
+/// that are known.
+pub fn international(index: &Variant) -> VbaResult<Variant> {
+    let locales = settings::locales();
+    let regional = &locales.vba;
+    let text = |t: &str| Variant::from(t);
+    Ok(match c_lng(index)? {
+        3 => text(&regional.decimal),
+        4 => text(&regional.group),
+        // xlListSeparator: Windows gives the semicolon where the comma is taken.
+        5 => text(if regional.decimal == "," { ";" } else { "," }),
+        12 => text("{"),
+        15 => text(";"),
+        17 => text(&regional.date_separator),
+        18 => text(&regional.time_separator),
+        32 => Variant::Long(match regional.date_order {
+            DateOrder::MonthDayYear => 0,
+            DateOrder::DayMonthYear => 1,
+            DateOrder::YearMonthDay => 2,
+        }),
+        _ => return Err(VbaError::invalid_call()),
+    })
+}
+
+/// What `Evaluate` gives for a name or table there isn't: the value `#NAME?`.
+pub fn range_or_error(found: VbaResult<Variant>) -> VbaResult<Variant> {
+    match found {
+        Err(e) if e.number == 1004 => Ok(Variant::Error(2029)),
+        other => other,
+    }
+}
+
+/// `Evaluate("SUM(A1:A3)")` on `sheet`, or the calling cell's: the value of
+/// the cell the formula was given. A row is an array of one dimension.
+pub fn evaluate(sheet: Option<&Variant>, formula: &str) -> VbaResult<Variant> {
+    let active;
+    let sheet = match sheet {
+        Some(sheet) => sheet,
+        None => {
+            active = range::active_sheet()?;
+            &active
+        }
+    };
+    let Variant::Object(Object::Worksheet(sheet)) = sheet else { return Err(VbaError::new(NO_SUCH_MEMBER)) };
+    let held = format!("{EVALUATED}{}", sheet.name());
+    let cells: Option<Arc<dyn Sheet>> =
+        settings::current(|s| s.workbook.evaluated.iter().find(|e| e.name().eq_ignore_ascii_case(&held)).cloned());
+    let row = facts().formulas.iter().position(|f| f == formula);
+    let (Some(cells), Some(row)) = (cells, row) else {
+        return Err(VbaError::with_description(1004, format!("Evaluate(\"{formula}\"): the function wasn't given its value")));
+    };
+    Ok(match cells.cell(row as u32 + 1, 1)? {
+        Variant::Empty => Variant::Double(0.0),
+        // A formula gives a date as its number.
+        Variant::Date(date) => Variant::Double(date),
+        // The cells of an area: an array of values.
+        Variant::Object(Object::Range(area)) => crate::worksheet_arrays::rows_of(area.values),
+        value => value,
+    })
+}

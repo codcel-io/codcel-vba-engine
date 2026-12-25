@@ -39,7 +39,13 @@ pub(crate) fn watch<T>(f: impl FnOnce() -> T) -> T {
         }
     }
     let _restore = Restore(WATCHED.replace(true), MISSING.replace(false));
-    f()
+    let shown = crate::messages::count();
+    let result = f();
+    if MISSING.get() {
+        // It shows them again when it runs again.
+        crate::messages::take_back(shown);
+    }
+    result
 }
 
 /// The run read a formula cell that isn't calculated yet: it will run again,

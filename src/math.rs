@@ -8,6 +8,7 @@
 //! away from zero and corrects for binary error, so it gives 1.01.
 
 use crate::convert::{c_int, number};
+use crate::decimal::Decimal;
 use crate::error::{VbaError, VbaResult};
 use crate::variant::{Currency, Variant};
 
@@ -25,6 +26,7 @@ fn numeric(value: &Variant) -> VbaResult<Variant> {
         | Variant::Single(_)
         | Variant::Double(_)
         | Variant::Currency(_)
+        | Variant::Decimal(_)
         | Variant::Date(_)) => v,
         other => Variant::Double(number(&other, false)?),
     })
@@ -53,6 +55,7 @@ pub fn round(value: &Variant, digits: Option<&Variant>) -> VbaResult<Variant> {
         Variant::Single(x) => Variant::Single(round_f64(f64::from(x)) as f32),
         Variant::Double(x) => Variant::Double(round_f64(x)),
         Variant::Date(x) => Variant::Date(round_f64(x)),
+        Variant::Decimal(d) => Variant::Decimal(d.round(digits as u32)),
         Variant::Currency(Currency(c)) if digits < 4 => {
             let unit = 10i64.pow((4 - digits) as u32);
             let (q, r) = (c.div_euclid(unit), c.rem_euclid(unit));
@@ -63,8 +66,9 @@ pub fn round(value: &Variant, digits: Option<&Variant>) -> VbaResult<Variant> {
     })
 }
 
-fn whole(value: &Variant, f: fn(f64) -> f64) -> VbaResult<Variant> {
+fn whole(value: &Variant, f: fn(f64) -> f64, exact: fn(Decimal) -> Decimal) -> VbaResult<Variant> {
     Ok(match numeric(value)? {
+        Variant::Decimal(d) => Variant::Decimal(exact(d)),
         Variant::Single(x) => Variant::Single(f(f64::from(x)) as f32),
         Variant::Double(x) => Variant::Double(f(x)),
         Variant::Date(x) => Variant::Date(f(x)),
@@ -75,12 +79,12 @@ fn whole(value: &Variant, f: fn(f64) -> f64) -> VbaResult<Variant> {
 
 /// `Int(x)`: rounds toward minus infinity (`Int(-2.5)` is -3), keeping the type.
 pub fn int(value: &Variant) -> VbaResult<Variant> {
-    whole(value, f64::floor)
+    whole(value, f64::floor, Decimal::floor)
 }
 
 /// `Fix(x)`: truncates toward zero (`Fix(-2.5)` is -2), keeping the type.
 pub fn fix(value: &Variant) -> VbaResult<Variant> {
-    whole(value, f64::trunc)
+    whole(value, f64::trunc, Decimal::trunc)
 }
 
 /// `Abs(x)`, keeping the type (`Abs(-32768)` of an Integer is error 6).
@@ -92,6 +96,7 @@ pub fn abs(value: &Variant) -> VbaResult<Variant> {
         Variant::Single(x) => Variant::Single(x.abs()),
         Variant::Double(x) => Variant::Double(x.abs()),
         Variant::Date(x) => Variant::Date(x.abs()),
+        Variant::Decimal(d) => Variant::Decimal(d.abs()),
         Variant::Currency(c) => Variant::Currency(Currency(c.0.checked_abs().ok_or_else(VbaError::overflow)?)),
         other => other,
     })

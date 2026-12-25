@@ -1,0 +1,547 @@
+# Excel's saved results for the small-gaps VBA test workbook. Generated; don't edit.
+sheet	small-gaps	97	20
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	call_get_Size
+cell	B2	s	SgCall
+cell	C2	s	get
+cell	D2	s	Size
+cell	E2	n	5.0
+cell	T2	n	3.0
+cell	A3	s	call_get_size
+cell	B3	s	SgCall
+cell	C3	s	get
+cell	D3	s	size
+cell	E3	n	5.0
+cell	T3	n	4.0
+cell	A4	s	call_get_Missing
+cell	B4	s	SgCall
+cell	C4	s	get
+cell	D4	s	Missing
+cell	E4	s	error 438
+cell	A5	s	call_get_Hidden
+cell	B5	s	SgCall
+cell	C5	s	get
+cell	D5	s	Hidden
+cell	E5	s	error 438
+cell	A6	s	call_method_Times
+cell	B6	s	SgCall
+cell	C6	s	method
+cell	D6	s	Times
+cell	E6	n	15.0
+cell	A7	s	call_method_none_Times
+cell	B7	s	SgCall
+cell	C7	s	method_none
+cell	D7	s	Times
+cell	E7	s	error 449
+cell	A8	s	call_method_as_get_Times
+cell	B8	s	SgCall
+cell	C8	s	method_as_get
+cell	D8	s	Times
+cell	E8	s	error 450
+cell	A9	s	call_get_as_method_Size
+cell	B9	s	SgCall
+cell	C9	s	get_as_method
+cell	D9	s	Size
+cell	E9	s	error 450
+cell	A10	s	call_let_Size
+cell	B10	s	SgCall
+cell	C10	s	let
+cell	D10	s	Size
+cell	E10	n	9.0
+cell	A11	s	call_let_two_Item
+cell	B11	s	SgCall
+cell	C11	s	let_two
+cell	D11	s	Item
+cell	E11	n	8.0
+cell	A12	s	call_get_item_Item
+cell	B12	s	SgCall
+cell	C12	s	get_item
+cell	D12	s	Item
+cell	E12	n	2.0
+cell	A13	s	call_set_Tag
+cell	B13	s	SgCall
+cell	C13	s	set
+cell	D13	s	Tag
+cell	E13	n	1.0
+cell	A14	s	call_sub_Grow
+cell	B14	s	SgCall
+cell	C14	s	sub
+cell	D14	s	Grow
+cell	E14	n	9.0
+cell	A15	s	call_dictionary_Count
+cell	B15	s	SgCall
+cell	C15	s	dictionary
+cell	D15	s	Count
+cell	E15	n	1.0
+cell	A16	s	call_dictionary_method_Exists
+cell	B16	s	SgCall
+cell	C16	s	dictionary_method
+cell	D16	s	Exists
+cell	E16	b	TRUE
+cell	A17	s	call_nothing_Count
+cell	B17	s	SgCall
+cell	C17	s	nothing
+cell	D17	s	Count
+cell	E17	s	error 5
+cell	A18	s	call_either_Size
+cell	B18	s	SgCall
+cell	C18	s	either
+cell	D18	s	Size
+cell	E18	n	5.0
+cell	A19	s	call_zero_Size
+cell	B19	s	SgCall
+cell	C19	s	zero
+cell	D19	s	Size
+cell	E19	s	error 438
+cell	A20	s	callrange_Count
+cell	B20	s	SgCallRange
+cell	C20	s	range T2:T3
+cell	D20	s	Count
+cell	E20	n	2.0
+cell	A21	s	callrange_Row
+cell	B21	s	SgCallRange
+cell	C21	s	range T2:T3
+cell	D21	s	Row
+cell	E21	n	2.0
+cell	A22	s	callrange_Address
+cell	B22	s	SgCallRange
+cell	C22	s	range T2:T3
+cell	D22	s	Address
+cell	E22	s	$T$2:$T$3
+cell	A23	s	call_byref
+cell	B23	s	SgCallByRef
+cell	C23	n	2.0
+cell	A24	s	lset_same
+cell	B24	s	SgLSetSame
+cell	C24	s	70000|3
+cell	A25	s	len_money
+cell	B25	s	SgLen
+cell	C25	s	money
+cell	D25	s	16|16
+cell	A26	s	len_pair
+cell	B26	s	SgLen
+cell	C26	s	pair
+cell	D26	s	6|8
+cell	A27	s	len_halves
+cell	B27	s	SgLen
+cell	C27	s	halves
+cell	D27	s	6|6
+cell	A28	s	len_fixed
+cell	B28	s	SgLen
+cell	C28	s	fixed
+cell	D28	s	34|40
+cell	A29	s	err_none
+cell	B29	s	SgErrMembers
+cell	C29	s	none
+cell	D29	s	0|False|0|0
+cell	A30	s	err_divide
+cell	B30	s	SgErrMembers
+cell	C30	s	divide
+cell	D30	s	11|True|1000011|0
+cell	A31	s	err_raise
+cell	B31	s	SgErrMembers
+cell	C31	s	raise
+cell	D31	s	1234|True|77|0
+cell	A32	s	err_raise_plain
+cell	B32	s	SgErrMembers
+cell	C32	s	raise_plain
+cell	D32	s	1234|True|1000095|0
+cell	A33	s	err_assigned
+cell	B33	s	SgErrMembers
+cell	C33	s	assigned
+cell	D33	s	0|True|9|0
+cell	A34	s	err_cleared
+cell	B34	s	SgErrMembers
+cell	C34	s	cleared
+cell	D34	s	0|False|0|0
+cell	A35	s	err_helpfile
+cell	B35	s	SgErrHelpFile
+cell	C35	s	file.chm
+cell	A36	s	host_wf_nothing
+cell	B36	s	SgHost
+cell	C36	s	wf_nothing
+cell	D36	s	range T2:T3
+cell	E36	b	TRUE
+cell	A37	s	host_wf_set
+cell	B37	s	SgHost
+cell	C37	s	wf_set
+cell	D37	s	range T2:T3
+cell	E37	b	FALSE
+cell	A38	s	host_pass_wf
+cell	B38	s	SgHost
+cell	C38	s	pass_wf
+cell	D38	s	range T2:T3
+cell	E38	n	7.0
+cell	A39	s	host_pass_app
+cell	B39	s	SgHost
+cell	C39	s	pass_app
+cell	D39	s	range T2:T3
+cell	E39	n	7.0
+cell	A40	s	host_typename_app
+cell	B40	s	SgHost
+cell	C40	s	typename_app
+cell	D40	s	range T2:T3
+cell	E40	s	Application
+cell	A41	s	host_typename_wf
+cell	B41	s	SgHost
+cell	C41	s	typename_wf
+cell	D41	s	range T2:T3
+cell	E41	s	WorksheetFunction
+cell	A42	s	host_object_app
+cell	B42	s	SgHost
+cell	C42	s	object_app
+cell	D42	s	range T2:T3
+cell	E42	n	4.0
+cell	A43	s	host_variant_wf
+cell	B43	s	SgHost
+cell	C43	s	variant_wf
+cell	D43	s	range T2:T3
+cell	E43	n	4.0
+cell	A44	s	host_isobject
+cell	B44	s	SgHost
+cell	C44	s	isobject
+cell	D44	s	range T2:T3
+cell	E44	b	TRUE
+cell	A45	s	typeof_tool
+cell	B45	s	SgTypeOf
+cell	C45	s	tool
+cell	D45	s	range T2:T3
+cell	E45	s	TrueFalseFalseFalseFalseFalseFalseTrue
+cell	A46	s	typeof_collection
+cell	B46	s	SgTypeOf
+cell	C46	s	collection
+cell	D46	s	range T2:T3
+cell	E46	s	FalseTrueFalseFalseFalseFalseFalseTrue
+cell	A47	s	typeof_dictionary
+cell	B47	s	SgTypeOf
+cell	C47	s	dictionary
+cell	D47	s	range T2:T3
+cell	E47	s	FalseFalseFalseFalseFalseFalseFalseTrue
+cell	A48	s	typeof_range
+cell	B48	s	SgTypeOf
+cell	C48	s	range
+cell	D48	s	range T2:T3
+cell	E48	s	FalseFalseTrueFalseFalseFalseFalseTrue
+cell	A49	s	typeof_sheet
+cell	B49	s	SgTypeOf
+cell	C49	s	sheet
+cell	D49	s	range T2:T3
+cell	E49	s	FalseFalseFalseTrueFalseFalseFalseTrue
+cell	A50	s	typeof_app
+cell	B50	s	SgTypeOf
+cell	C50	s	app
+cell	D50	s	range T2:T3
+cell	E50	s	FalseFalseFalseFalseTrueFalseFalseTrue
+cell	A51	s	typeof_wf
+cell	B51	s	SgTypeOf
+cell	C51	s	wf
+cell	D51	s	range T2:T3
+cell	E51	s	FalseFalseFalseFalseFalseTrueFalseTrue
+cell	A52	s	typeof_none
+cell	B52	s	SgTypeOf
+cell	C52	s	none
+cell	D52	s	range T2:T3
+cell	E52	e	#VALUE!
+cell	A53	s	err_object_error
+cell	B53	s	SgErrMembers
+cell	C53	s	object_error
+cell	D53	s	-2147221499|True|1000440|0
+cell	A54	s	err_number
+cell	B54	s	SgErrMembers
+cell	C54	s	number
+cell	D54	s	11|False|0|0
+cell	A55	s	err_number_after
+cell	B55	s	SgErrMembers
+cell	C55	s	number_after
+cell	D55	s	6|True|1000011|0
+cell	A56	s	err_context_only
+cell	B56	s	SgErrMembers
+cell	C56	s	context_only
+cell	D56	s	11|True|5|0
+cell	A57	s	err_help_name
+cell	B57	s	SgErrHelpName
+cell	C57	s	VbLR6.chm
+cell	A58	s	late_long
+cell	B58	s	SgLateByRef
+cell	C58	s	long
+cell	D58	n	15.0
+cell	A59	s	late_variant
+cell	B59	s	SgLateByRef
+cell	C59	s	variant
+cell	D59	s	error 13|10|7
+cell	A60	s	late_string
+cell	B60	s	SgLateByRef
+cell	C60	s	string
+cell	D60	s	error 13|10|7
+cell	A61	s	late_paren
+cell	B61	s	SgLateByRef
+cell	C61	s	paren
+cell	D61	n	10.0
+cell	A62	s	late_element
+cell	B62	s	SgLateByRef
+cell	C62	s	element
+cell	D62	n	35.0
+cell	A63	s	late_named
+cell	B63	s	SgLateByRef
+cell	C63	s	named
+cell	D63	n	15.0
+cell	A64	s	late_function
+cell	B64	s	SgLateByRef
+cell	C64	s	function
+cell	D64	s	10|11
+cell	A65	s	late_bump_long
+cell	B65	s	SgLateByRef
+cell	C65	s	bump_long
+cell	D65	n	11.0
+cell	A66	s	late_bump_string
+cell	B66	s	SgLateByRef
+cell	C66	s	bump_string
+cell	D66	s	8
+cell	A67	s	late_fails
+cell	B67	s	SgLateByRef
+cell	C67	s	fails
+cell	D67	s	error 1000|99|7
+cell	A68	s	late_swap
+cell	B68	s	SgLateByRef
+cell	C68	s	swap
+cell	D68	s	20|11
+cell	A69	s	late_fill
+cell	B69	s	SgLateByRef
+cell	C69	s	fill
+cell	D69	s	30|31
+cell	A70	s	strconv_1
+cell	B70	s	SgStrConv
+cell	C70	s	istanbul Title
+cell	D70	n	1.0
+cell	E70	s	us
+cell	F70	s	ISTANBUL TITLE
+cell	A71	s	strconv_2
+cell	B71	s	SgStrConv
+cell	C71	s	ISTANBUL Title
+cell	D71	n	2.0
+cell	E71	s	uk
+cell	F71	s	istanbul title
+cell	A72	s	strconv_3
+cell	B72	s	SgStrConv
+cell	C72	s	istanbul title
+cell	D72	n	3.0
+cell	E72	s	german
+cell	F72	s	Istanbul Title
+cell	A73	s	strconv_4
+cell	B73	s	SgStrConv
+cell	C73	s	abc
+cell	D73	n	1.0
+cell	E73	s	none
+cell	F73	s	ABC
+cell	A74	s	strconv_5
+cell	B74	s	SgStrConv
+cell	C74	s	straße
+cell	D74	n	1.0
+cell	E74	s	german
+cell	F74	s	STRAßE
+cell	A75	s	strconv_6
+cell	B75	s	SgStrConv
+cell	C75	s	été
+cell	D75	n	3.0
+cell	E75	s	french
+cell	F75	s	Été
+cell	A76	s	strconv_7
+cell	B76	s	SgStrConv
+cell	C76	s	łąka
+cell	D76	n	3.0
+cell	E76	s	uk
+cell	F76	s	Laka
+cell	A77	s	strconv_8
+cell	B77	s	SgStrConv
+cell	C77	s	жук
+cell	D77	n	1.0
+cell	E77	s	us
+cell	F77	s	???
+cell	A78	s	strconv_9
+cell	B78	s	SgStrConv
+cell	C78	s	abc
+cell	D78	n	4.0
+cell	E78	s	us
+cell	F78	s	error 5
+cell	A79	s	strconv_10
+cell	B79	s	SgStrConv
+cell	C79	s	abc
+cell	D79	n	64.0
+cell	E79	s	us
+cell	F79	s	a
+cell	A80	s	strconv_11
+cell	B80	s	SgStrConv
+cell	C80	s	abc
+cell	D80	n	128.0
+cell	E80	s	us
+cell	F80	s	扡c
+cell	A81	s	strconv_12
+cell	B81	s	SgStrConv
+cell	C81	s	abc
+cell	D81	n	0.0
+cell	E81	s	uk
+cell	F81	s	abc
+cell	A82	s	late_variant_long
+cell	B82	s	SgLateByRef
+cell	C82	s	variant_long
+cell	D82	s	error 13|10|7
+cell	A83	s	late_peek_integer
+cell	B83	s	SgLateByRef
+cell	C83	s	peek_integer
+cell	D83	s	error 13|10|7
+cell	A84	s	late_peek_variant
+cell	B84	s	SgLateByRef
+cell	C84	s	peek_variant
+cell	D84	s	error 13|10|7
+cell	A85	s	late_peek_value
+cell	B85	s	SgLateByRef
+cell	C85	s	peek_value
+cell	D85	n	6.0
+cell	A86	s	late_peek_text
+cell	B86	s	SgLateByRef
+cell	C86	s	peek_text
+cell	D86	n	13.0
+cell	A87	s	late_peek_expression
+cell	B87	s	SgLateByRef
+cell	C87	s	peek_expression
+cell	D87	n	22.0
+cell	A88	s	late_optional
+cell	B88	s	SgLateByRef
+cell	C88	s	optional
+cell	D88	s	3|10|11
+cell	A89	s	late_text_object
+cell	B89	s	SgLateByRef
+cell	C89	s	text_object
+cell	D89	s	Long
+cell	A90	s	late_field
+cell	B90	s	SgLateByRef
+cell	C90	s	field
+cell	D90	n	5.0
+cell	A91	s	late_array_variant
+cell	B91	s	SgLateByRef
+cell	C91	s	array_variant
+cell	D91	n	2.0
+cell	A92	s	late_array_variant_long
+cell	B92	s	SgLateByRef
+cell	C92	s	array_variant_long
+cell	D92	s	error 13|10|7
+cell	A93	s	late_byname_long
+cell	B93	s	SgLateByRef
+cell	C93	s	byname_long
+cell	D93	n	15.0
+cell	A94	s	late_byname_double
+cell	B94	s	SgLateByRef
+cell	C94	s	byname_double
+cell	D94	s	error 13|10|7
+cell	A95	s	late_byname_fails
+cell	B95	s	SgLateByRef
+cell	C95	s	byname_fails
+cell	D95	s	error 1000|99|7
+cell	A96	s	callrange_relative
+cell	B96	s	SgCallRange
+cell	C96	s	range T2:T3
+cell	D96	s	Address(False)
+cell	E96	s	$T2:$T3
+cell	A97	s	callrange_cells
+cell	B97	s	SgCallRange
+cell	C97	s	range T2:T3
+cell	D97	s	Cells
+cell	E97	n	4.0
+case	call_get_Size	E2	SgCall(C2,D2)	n	5.0
+case	call_get_size	E3	SgCall(C3,D3)	n	5.0
+case	call_get_Missing	E4	SgCall(C4,D4)	s	error 438
+case	call_get_Hidden	E5	SgCall(C5,D5)	s	error 438
+case	call_method_Times	E6	SgCall(C6,D6)	n	15.0
+case	call_method_none_Times	E7	SgCall(C7,D7)	s	error 449
+case	call_method_as_get_Times	E8	SgCall(C8,D8)	s	error 450
+case	call_get_as_method_Size	E9	SgCall(C9,D9)	s	error 450
+case	call_let_Size	E10	SgCall(C10,D10)	n	9.0
+case	call_let_two_Item	E11	SgCall(C11,D11)	n	8.0
+case	call_get_item_Item	E12	SgCall(C12,D12)	n	2.0
+case	call_set_Tag	E13	SgCall(C13,D13)	n	1.0
+case	call_sub_Grow	E14	SgCall(C14,D14)	n	9.0
+case	call_dictionary_Count	E15	SgCall(C15,D15)	n	1.0
+case	call_dictionary_method_Exists	E16	SgCall(C16,D16)	b	TRUE
+case	call_nothing_Count	E17	SgCall(C17,D17)	s	error 5
+case	call_either_Size	E18	SgCall(C18,D18)	n	5.0
+case	call_zero_Size	E19	SgCall(C19,D19)	s	error 438
+case	callrange_Count	E20	SgCallRange(T2:T3,D20)	n	2.0
+case	callrange_Row	E21	SgCallRange(T2:T3,D21)	n	2.0
+case	callrange_Address	E22	SgCallRange(T2:T3,D22)	s	$T$2:$T$3
+case	call_byref	C23	SgCallByRef()	n	2.0
+case	lset_same	C24	SgLSetSame()	s	70000|3
+case	len_money	D25	SgLen(C25)	s	16|16
+case	len_pair	D26	SgLen(C26)	s	6|8
+case	len_halves	D27	SgLen(C27)	s	6|6
+case	len_fixed	D28	SgLen(C28)	s	34|40
+case	err_none	D29	SgErrMembers(C29)	s	0|False|0|0
+case	err_divide	D30	SgErrMembers(C30)	s	11|True|1000011|0
+case	err_raise	D31	SgErrMembers(C31)	s	1234|True|77|0
+case	err_raise_plain	D32	SgErrMembers(C32)	s	1234|True|1000095|0
+case	err_assigned	D33	SgErrMembers(C33)	s	0|True|9|0
+case	err_cleared	D34	SgErrMembers(C34)	s	0|False|0|0
+case	err_helpfile	C35	SgErrHelpFile()	s	file.chm
+case	host_wf_nothing	E36	SgHost(C36,T2:T3)	b	TRUE
+case	host_wf_set	E37	SgHost(C37,T2:T3)	b	FALSE
+case	host_pass_wf	E38	SgHost(C38,T2:T3)	n	7.0
+case	host_pass_app	E39	SgHost(C39,T2:T3)	n	7.0
+case	host_typename_app	E40	SgHost(C40,T2:T3)	s	Application
+case	host_typename_wf	E41	SgHost(C41,T2:T3)	s	WorksheetFunction
+case	host_object_app	E42	SgHost(C42,T2:T3)	n	4.0
+case	host_variant_wf	E43	SgHost(C43,T2:T3)	n	4.0
+case	host_isobject	E44	SgHost(C44,T2:T3)	b	TRUE
+case	typeof_tool	E45	SgTypeOf(C45,T2:T3)	s	TrueFalseFalseFalseFalseFalseFalseTrue
+case	typeof_collection	E46	SgTypeOf(C46,T2:T3)	s	FalseTrueFalseFalseFalseFalseFalseTrue
+case	typeof_dictionary	E47	SgTypeOf(C47,T2:T3)	s	FalseFalseFalseFalseFalseFalseFalseTrue
+case	typeof_range	E48	SgTypeOf(C48,T2:T3)	s	FalseFalseTrueFalseFalseFalseFalseTrue
+case	typeof_sheet	E49	SgTypeOf(C49,T2:T3)	s	FalseFalseFalseTrueFalseFalseFalseTrue
+case	typeof_app	E50	SgTypeOf(C50,T2:T3)	s	FalseFalseFalseFalseTrueFalseFalseTrue
+case	typeof_wf	E51	SgTypeOf(C51,T2:T3)	s	FalseFalseFalseFalseFalseTrueFalseTrue
+case	typeof_none	E52	SgTypeOf(C52,T2:T3)	e	#VALUE!
+case	err_object_error	D53	SgErrMembers(C53)	s	-2147221499|True|1000440|0
+case	err_number	D54	SgErrMembers(C54)	s	11|False|0|0
+case	err_number_after	D55	SgErrMembers(C55)	s	6|True|1000011|0
+case	err_context_only	D56	SgErrMembers(C56)	s	11|True|5|0
+case	err_help_name	C57	SgErrHelpName()	s	VbLR6.chm
+case	late_long	D58	SgLateByRef(C58)	n	15.0
+case	late_variant	D59	SgLateByRef(C59)	s	error 13|10|7
+case	late_string	D60	SgLateByRef(C60)	s	error 13|10|7
+case	late_paren	D61	SgLateByRef(C61)	n	10.0
+case	late_element	D62	SgLateByRef(C62)	n	35.0
+case	late_named	D63	SgLateByRef(C63)	n	15.0
+case	late_function	D64	SgLateByRef(C64)	s	10|11
+case	late_bump_long	D65	SgLateByRef(C65)	n	11.0
+case	late_bump_string	D66	SgLateByRef(C66)	s	8
+case	late_fails	D67	SgLateByRef(C67)	s	error 1000|99|7
+case	late_swap	D68	SgLateByRef(C68)	s	20|11
+case	late_fill	D69	SgLateByRef(C69)	s	30|31
+case	strconv_1	F70	SgStrConv(C70,D70,E70)	s	ISTANBUL TITLE
+case	strconv_2	F71	SgStrConv(C71,D71,E71)	s	istanbul title
+case	strconv_3	F72	SgStrConv(C72,D72,E72)	s	Istanbul Title
+case	strconv_4	F73	SgStrConv(C73,D73,E73)	s	ABC
+case	strconv_5	F74	SgStrConv(C74,D74,E74)	s	STRAßE
+case	strconv_6	F75	SgStrConv(C75,D75,E75)	s	Été
+case	strconv_7	F76	SgStrConv(C76,D76,E76)	s	Laka
+case	strconv_8	F77	SgStrConv(C77,D77,E77)	s	???
+case	strconv_9	F78	SgStrConv(C78,D78,E78)	s	error 5
+case	strconv_10	F79	SgStrConv(C79,D79,E79)	s	a
+case	strconv_11	F80	SgStrConv(C80,D80,E80)	s	扡c
+case	strconv_12	F81	SgStrConv(C81,D81,E81)	s	abc
+case	late_variant_long	D82	SgLateByRef(C82)	s	error 13|10|7
+case	late_peek_integer	D83	SgLateByRef(C83)	s	error 13|10|7
+case	late_peek_variant	D84	SgLateByRef(C84)	s	error 13|10|7
+case	late_peek_value	D85	SgLateByRef(C85)	n	6.0
+case	late_peek_text	D86	SgLateByRef(C86)	n	13.0
+case	late_peek_expression	D87	SgLateByRef(C87)	n	22.0
+case	late_optional	D88	SgLateByRef(C88)	s	3|10|11
+case	late_text_object	D89	SgLateByRef(C89)	s	Long
+case	late_field	D90	SgLateByRef(C90)	n	5.0
+case	late_array_variant	D91	SgLateByRef(C91)	n	2.0
+case	late_array_variant_long	D92	SgLateByRef(C92)	s	error 13|10|7
+case	late_byname_long	D93	SgLateByRef(C93)	n	15.0
+case	late_byname_double	D94	SgLateByRef(C94)	s	error 13|10|7
+case	late_byname_fails	D95	SgLateByRef(C95)	s	error 1000|99|7
+case	callrange_relative	E96	SgCallRange(T2:T3,D96)	s	$T2:$T3
+case	callrange_cells	E97	SgCallRange(T2:T3,D97)	n	4.0

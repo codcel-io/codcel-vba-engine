@@ -28,13 +28,14 @@
 //! isn't there error 5, a key that isn't a String error 13, an existing key
 //! error 457, a Null index error 13; its items can't be assigned (451).
 
-use crate::class::Args;
-use crate::convert::{c_lng, VbaType};
+use crate::class::{Args, Lent};
+use crate::convert::{c_lng, c_str, VbaType};
 use crate::error::{VbaError, VbaResult, OBJECT_NOT_SET, OBJECT_REQUIRED};
 use crate::journal::changing;
 use crate::range;
 use crate::variant::{Array, Object, Variant};
 use crate::vba_string::VbaString;
+use crate::worksheet;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -47,6 +48,8 @@ pub const KEY_NOT_FOUND: i32 = 32811;
 pub const NO_SUCH_MEMBER: i32 = 438;
 /// `Named argument not found`.
 pub const NAMED_ARGUMENT_NOT_FOUND: i32 = 448;
+/// `Object doesn't support named arguments`.
+pub const NO_NAMED_ARGUMENTS: i32 = 446;
 /// `Property let procedure not defined and property get procedure did not
 /// return an object`.
 pub const NO_PROPERTY_LET: i32 = 451;
@@ -174,6 +177,7 @@ impl DictionaryData {
             Variant::Single(n) => Key::Number(f64::from(*n), true),
             Variant::Double(n) | Variant::Date(n) => number(*n),
             Variant::Currency(c) => number(c.to_f64()),
+            Variant::Decimal(d) => number(d.to_f64()),
             Variant::String(s) if self.mode == 0 => Key::Text(s.clone()),
             Variant::String(s) => Key::Text(s.to_lower()),
             Variant::Error(n) => Key::Error(*n),
@@ -186,7 +190,11 @@ impl DictionaryData {
             Variant::Object(Object::Dictionary(d)) => Key::Object(Arc::as_ptr(&d.0) as usize),
             Variant::Object(Object::Collection(c)) => Key::Object(Arc::as_ptr(&c.0) as usize),
             Variant::Object(Object::Nothing) => Key::Object(0),
-            Variant::Object(Object::Range(_) | Object::Worksheet(_)) => {
+            Variant::Object(Object::Application) => Key::Object(1),
+            Variant::Object(Object::WorksheetFunction) => Key::Object(2),
+            Variant::Object(Object::FileSystem) => Key::Object(3),
+            Variant::Object(Object::Net(net)) => Key::Object(net.address()),
+            Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_)) => {
                 Key::Unique(UNIQUE.fetch_add(1, Ordering::Relaxed))
             }
             // Excel: a LongLong can't be a key (error 5).
@@ -366,6 +374,11 @@ fn required(slot: &mut Option<Variant>) -> VbaResult<Variant> {
     slot.take().ok_or_else(|| VbaError::new(WRONG_ARGUMENTS))
 }
 
+/// Error 448 for arguments by name, to a member that takes none so.
+pub(crate) fn no_named(named: &[(&str, Variant)]) -> VbaResult<()> {
+    if named.is_empty() { Ok(()) } else { Err(VbaError::new(NAMED_ARGUMENT_NOT_FOUND)) }
+}
+
 fn no_arguments(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
     if !named.is_empty() {
         return Err(VbaError::new(NAMED_ARGUMENT_NOT_FOUND));
@@ -395,7 +408,22 @@ fn list(items: Vec<Variant>) -> Variant {
 /// that takes no arguments, given some, is error 450 (`d.Keys(0)`; write
 /// `d.Keys()(0)`).
 pub fn call(target: &Variant, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
-    let member = member.to_ascii_lowercase();
+    call_with(target, member, args, named, None)
+}
+
+/// [`call`] with variables among the arguments, which a method of a class
+/// module may change.
+pub fn call_lending(
+    target: &Variant, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>, lent: &Lent,
+) -> VbaResult<Variant> {
+    call_with(target, member, args, named, Some(lent.clone()))
+}
+
+fn call_with(
+    target: &Variant, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>, lent: Option<Lent>,
+) -> VbaResult<Variant> {
+    let name = member;
+    let member = name.to_ascii_lowercase();
     match object(target)? {
         Object::Dictionary(d) => dictionary(d, &member, args, named),
         Object::Collection(c) => collection(c, &member, args, named),
@@ -418,11 +446,34 @@ pub fn call(target: &Variant, member: &str, args: Vec<Variant>, named: Vec<(&str
             }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
+        Object::List(list) => match member.as_str() {
+            "count" => {
+                no_arguments(args, named)?;
+                list.count()
+            }
+            "item" => {
+                let mut slots = bind(&["index"], args, named)?;
+                list.item(&required(&mut slots[0])?)
+            }
+            _ => Err(VbaError::new(NO_SUCH_MEMBER)),
+        },
+        Object::Net(net) => net.call(&member, args, &named),
+        Object::FileSystem => crate::paths::call(&member, &args, &named),
+        Object::Name(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
+        Object::Attached(attached) => {
+            no_arguments(args, named)?;
+            attached.call(&member)
+        }
         Object::RegExp(regexp) => regexp.call(&member, args, named),
         Object::Matches(matches) => matches.call(&member, args, named),
         Object::Match(found) => found.call(&member, args, named),
         Object::SubMatches(groups) => groups.call(&member, args, named),
-        Object::Instance(instance) => instance.call(&member, Args::with_names(args, named)),
+        Object::Instance(instance) => instance.call(&member, Args::with_names(args, named).lending(lent)),
+        Object::Application if named.is_empty() => worksheet::call(name, &args, worksheet::Form::Application),
+        Object::WorksheetFunction if named.is_empty() => {
+            worksheet::call(name, &args, worksheet::Form::WorksheetFunction)
+        }
+        Object::Application | Object::WorksheetFunction => Err(VbaError::new(NO_NAMED_ARGUMENTS)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }
 }
@@ -525,7 +576,7 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
     // `x = obj` takes the object's value; `Set x = obj` the object.
     let value = if set { value.clone() } else { VbaType::Variant.assign(value)? };
     match object(target)? {
-        Object::Instance(instance) => (instance.class().assign)(instance, &member, Args::new(args), &value, set),
+        Object::Instance(instance) => instance.assign(&member, Args::new(args), &value, set),
         Object::Dictionary(d) => {
             let mut data = lock(&d.0);
             changing(&d.0, &data);
@@ -565,15 +616,82 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
                 _ => Err(VbaError::new(NO_SUCH_MEMBER)),
             }
         }
+        Object::Net(net) => net.assign(&member, &args, value),
         // `c(1) = x`: Item has no Let.
         Object::RegExp(regexp) if args.is_empty() => regexp.assign(&member, &value),
         Object::RegExp(_) | Object::Matches(_) | Object::Match(_) | Object::SubMatches(_) => {
             Err(VbaError::new(WRONG_ARGUMENTS))
         }
         Object::Collection(_) => Err(VbaError::new(NO_PROPERTY_LET)),
-        Object::Range(_) | Object::Worksheet(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
+        Object::Range(_) => change_cell(&member),
+        // As `r.Interior.Color = 1` and `r.Font.Bold = True`.
+        Object::Attached(attached) => match **attached {
+            crate::cells::Attached::Interior(_) => change_cell("interior"),
+            crate::cells::Attached::Font(_) => change_cell("font"),
+            _ => Err(VbaError::new(NO_SUCH_MEMBER)),
+        },
+        Object::Worksheet(_) if matches!(member.as_str(), "name" | "tab" | "select" | "activate" | "calculate") => Ok(()),
+        Object::Worksheet(_) | Object::Application | Object::WorksheetFunction | Object::List(_) | Object::Name(_) | Object::FileSystem => Err(VbaError::new(NO_SUCH_MEMBER)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }
+}
+
+/// A function called from a cell changes a Range's `member`: Excel raises
+/// error 1004 for what is in the cell and its fill, and passes over the rest.
+fn change_cell(member: &str) -> VbaResult<()> {
+    match member {
+        "value" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" | "formulaarray"
+        | "item" | "interior" | "addcomment" => Err(range::application_error()),
+        "font" | "borders" | "numberformat" | "numberformatlocal" | "columnwidth" | "rowheight" | "hidden"
+        | "horizontalalignment" | "verticalalignment" | "wraptext" | "locked" | "indentlevel" | "orientation"
+        | "shrinktofit" | "style" | "select" | "activate" | "autofit" | "clearformats" | "clearcomments" | "calculate" => Ok(()),
+        _ => Err(VbaError::new(NO_SUCH_MEMBER)),
+    }
+}
+
+/// `vbMethod`, `vbGet`, `vbLet` and `vbSet`, which may be added together.
+const METHOD: i32 = 1;
+const GET: i32 = 2;
+const LET: i32 = 4;
+const SET: i32 = 8;
+
+/// `CallByName(target, member, kind, args…)`. Nothing is error 5, a member
+/// the object doesn't have, or a kind that is none of the four, 438, and a
+/// member of the other kind 450.
+pub fn call_by_name(
+    target: &Variant, member: &Variant, kind: &Variant, mut args: Vec<Variant>, lent: &Lent,
+) -> VbaResult<Variant> {
+    if matches!(target, Variant::Object(Object::Nothing)) {
+        return Err(VbaError::invalid_call());
+    }
+    let member = c_str(member)?.to_string().to_ascii_lowercase();
+    let kind = c_lng(kind)?;
+    if kind & (METHOD | GET) != 0 {
+        if let Object::Instance(instance) = object(target)? {
+            let name = instance.full_name(&member);
+            let is_method = instance.class().methods.contains(&name.as_str());
+            if instance.class().has(&name) && kind & (if is_method { METHOD } else { GET }) == 0 {
+                return Err(VbaError::new(WRONG_ARGUMENTS));
+            }
+        }
+        return call_lending(target, &member, args, vec![], lent);
+    }
+    if kind & (LET | SET) == 0 {
+        return Err(VbaError::new(NO_SUCH_MEMBER));
+    }
+    let value = args.pop().ok_or_else(|| VbaError::new(WRONG_ARGUMENTS))?;
+    let_member(target, &member, args, &value, kind & SET != 0)?;
+    Ok(Variant::Empty)
+}
+
+/// `Application`, as a value.
+pub fn application() -> Variant {
+    Variant::Object(Object::Application)
+}
+
+/// `WorksheetFunction`, as a value.
+pub fn worksheet_function() -> Variant {
+    Variant::Object(Object::WorksheetFunction)
 }
 
 /// The items `For Each x In obj` visits: a dictionary's keys, a
@@ -587,6 +705,8 @@ pub fn for_each(target: &Object) -> Option<Vec<Variant>> {
         }
         Object::Matches(matches) => Some(matches.items()),
         Object::SubMatches(groups) => Some(groups.items()),
+        Object::List(list) => list.items(),
+        Object::Net(net) => net.items(),
         _ => None,
     }
 }

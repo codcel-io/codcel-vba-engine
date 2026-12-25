@@ -50,6 +50,8 @@ pub fn excel_error(number: i32) -> ExcelError {
 /// cell Empty, an error cell an Error value, a range a Range object.
 pub fn from_value(value: &Value) -> Variant {
     match value {
+        // What the engine's `NA()` gives.
+        Value::F64(n) | Value::OptionF64(Some(n)) if n.is_nan() => Variant::Error(error_number(ExcelError::Na)),
         Value::F64(n) | Value::OptionF64(Some(n)) => Variant::Double(*n),
         Value::I32(n) | Value::OptionI32(Some(n)) => Variant::Double(f64::from(*n)),
         Value::String(s) | Value::OptionString(Some(s)) => Variant::from(s.as_str()),
@@ -83,6 +85,16 @@ pub fn from_value(value: &Value) -> Variant {
     }
 }
 
+/// The top-left value of an array, or the value itself.
+fn first_value(value: &Value) -> &Value {
+    match value {
+        Value::VecValue(items) | Value::OptionVecValue(Some(items)) => items.first(),
+        Value::AreaValue(rows) | Value::OptionAreaValue(Some(rows)) => rows.first().and_then(|row| row.first()),
+        _ => None,
+    }
+    .unwrap_or(value)
+}
+
 /// A cell reference passed to a function (`=F(A1:B3)`): a Range object
 /// holding the cells' values, where the range is (1-based top-left row and
 /// column), and the sheet, so `.Cells(i, j)` can reach past the range. A
@@ -111,6 +123,10 @@ pub enum SheetCell {
     /// generated tests read the saved value. A saved date makes the calculated
     /// number a Date, as the cell's date format does in Excel.
     Formula(&'static SheetCell),
+    /// A cell in the rows of a database (CRUD) table, and the value Excel
+    /// saved for it. The rows are in the database when a calculation runs, so
+    /// reading it there is error 1004; the generated tests read the saved value.
+    Table(&'static SheetCell),
     /// A cell converted code can't read (a table's cell, or one in a circular
     /// reference): error 1004.
     Unreadable,
@@ -125,7 +141,7 @@ impl SheetCell {
             SheetCell::Date(d) => Variant::Date(d),
             SheetCell::Error(n) => Variant::Error(n),
             SheetCell::Blank | SheetCell::Unreadable => Variant::Empty,
-            SheetCell::Formula(saved) => saved.variant(),
+            SheetCell::Formula(saved) | SheetCell::Table(saved) => saved.variant(),
         }
     }
 }
@@ -170,7 +186,10 @@ impl FormulaCells {
     /// the result of the function reading it (a circular reference Excel doesn't
     /// see), which reading it then raises as error 1004.
     pub fn give(&self, sheet: &'static str, row: u32, column: u32, value: Option<&Value>) {
-        self.lock().given.insert((sheet, row, column), value.map(from_value));
+        // A cell of an array formula holds its first value; `Evaluate` gives them all.
+        let whole = sheet.starts_with(crate::facts::EVALUATED);
+        let value = value.map(|value| from_value(if whole { value } else { first_value(value) }));
+        self.lock().given.insert((sheet, row, column), value);
     }
 
     fn get(&self, sheet: &'static str, row: u32, column: u32) -> Option<Option<Variant>> {
@@ -264,7 +283,8 @@ impl Sheet for StaticSheet {
                     ),
                 )),
             },
-            SheetCell::Unreadable => Err(VbaError::with_description(
+            SheetCell::Table(saved) if matches!(self.formulas, FormulaSource::Saved) => Ok(saved.variant()),
+            SheetCell::Unreadable | SheetCell::Table(_) => Err(VbaError::with_description(
                 1004,
                 format!("{} can't be read by converted VBA (a table's cell or a circular reference)", self.address(row, column)),
             )),
@@ -275,16 +295,31 @@ impl Sheet for StaticSheet {
 
 /// A defined name's formula as the (sheet, address) it refers to:
 /// `=Rates!$B$2:$C$4`, `'Tax rates'!$A:$A`. None for anything else (a
-/// constant, a formula, several areas), which `Range("name")` can't read.
+/// constant, a formula, areas on more than one sheet), which `Range("name")`
+/// can't read. Several areas are `$A$1,$C$3:$D$4`.
 pub fn name_reference(formula: &str) -> Option<(String, String)> {
     let formula = formula.trim().trim_start_matches('=');
-    let (sheet, address) = formula.rsplit_once('!')?;
-    let sheet = match sheet.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')) {
-        Some(quoted) => quoted.replace("''", "'"),
-        None => sheet.to_string(),
+    let one = |reference: &str| {
+        let (sheet, address) = reference.trim().rsplit_once('!')?;
+        let sheet = match sheet.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')) {
+            Some(quoted) => quoted.replace("''", "'"),
+            None => sheet.to_string(),
+        };
+        let plain = !address.is_empty() && address.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'$' || b == b':');
+        (plain && !sheet.is_empty() && !sheet.contains(['[', ']'])).then(|| (sheet, address.to_string()))
     };
-    let plain = !address.is_empty() && address.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'$' || b == b':');
-    (plain && !sheet.is_empty() && !sheet.contains(['[', ']'])).then(|| (sheet, address.to_string()))
+    // A comma in a sheet's quoted name doesn't separate areas.
+    let mut quoted = false;
+    let areas: Vec<&str> = formula
+        .split(|c| {
+            quoted ^= c == '\'';
+            c == ',' && !quoted
+        })
+        .collect();
+    let areas: Vec<(String, String)> = areas.into_iter().map(one).collect::<Option<_>>()?;
+    let sheet = areas.first()?.0.clone();
+    let addresses: Vec<&str> = areas.iter().map(|(_, address)| address.as_str()).collect();
+    areas.iter().all(|(s, _)| *s == sheet).then(|| (sheet, addresses.join(",")))
 }
 
 fn sheet_with(
@@ -467,6 +502,8 @@ pub fn to_value(result: VbaResult<Variant>) -> Value {
 /// The text a cell gets: up to the first NUL, as Excel cuts it.
 fn shown_in_cell(s: &crate::vba_string::VbaString) -> String {
     let mut text = s.to_shown_string();
+    // Half a character at the end (`StrConv("abc", vbFromUnicode)`) is shown as one.
+    text.extend(s.odd_byte().map(char::from));
     if let Some(end) = text.find('\0') {
         text.truncate(end);
     }
@@ -495,6 +532,7 @@ fn cell_value(variant: &Variant, top: bool) -> Value {
         Variant::Single(n) => Value::F64(f64::from(*n)),
         Variant::Double(n) | Variant::Date(n) => Value::F64(*n),
         Variant::Currency(c) => Value::F64(c.to_f64()),
+        Variant::Decimal(d) => Value::F64(d.to_f64()),
         Variant::String(s) => Value::String(s.to_string_lossy()),
         Variant::Error(number) => Value::Error(excel_error(*number)),
         Variant::Missing | Variant::Object(Object::Nothing) => Value::Error(ExcelError::Value),
@@ -644,5 +682,26 @@ mod tests {
         assert!(matches!(to_value(Ok(Variant::Empty)), Value::F64(n) if n == 0.0));
         let array = Variant::Array(Box::new(Array::from_items(0, vec![1.0.into(), "a".into()])));
         assert!(matches!(to_value(Ok(array)), Value::AreaValue(rows) if rows.len() == 1 && rows[0].len() == 2));
+    }
+
+    /// A database table's rows: error 1004 in a calculation, not the rows Excel
+    /// saved; the generated tests, which compare with Excel, read those.
+    #[test]
+    fn the_rows_of_a_database_table_are_read_only_by_the_tests() {
+        static CELLS: &[(u32, u32, SheetCell)] = &[
+            (1, 1, SheetCell::Text("ID")),
+            (2, 1, SheetCell::Table(&SheetCell::Number(7.0))),
+            (3, 1, SheetCell::Table(&SheetCell::Blank)),
+        ];
+        let formulas = FormulaCells::default();
+        for sheet in [static_sheet("Data", CELLS, vec![]), calculated_sheet("Data", CELLS, vec![], &formulas)] {
+            assert_eq!(sheet.cell(1, 1).unwrap(), Variant::from("ID"));
+            assert_eq!(sheet.cell(2, 1).unwrap_err().number, 1004);
+            assert_eq!(sheet.cell(3, 1).unwrap_err().number, 1004);
+        }
+        assert!(formulas.take_wanted().is_empty(), "it isn't a cell to calculate");
+        let saved = saved_sheet("Data", CELLS, vec![]);
+        assert_eq!(saved.cell(2, 1).unwrap(), Variant::Double(7.0));
+        assert_eq!(saved.cell(3, 1).unwrap(), Variant::Empty);
     }
 }

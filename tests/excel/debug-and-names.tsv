@@ -1,0 +1,196 @@
+# Excel's saved results for the debug-and-names VBA test workbook. Generated; don't edit.
+sheet	debug-and-names	35	20
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	side_effect
+cell	B2	s	DbSideEffect
+cell	C2	n	3.0
+cell	D2	n	3.0
+cell	T2	n	5.0
+cell	A3	s	several
+cell	B3	s	DbSeveral
+cell	C3	n	3.0
+cell	T3	n	6.0
+cell	A4	s	error
+cell	B4	s	DbError
+cell	C4	n	0.0
+cell	D4	e	#VALUE!
+cell	A5	s	no_error
+cell	B5	s	DbError
+cell	C5	n	2.0
+cell	D5	s	printed
+cell	A6	s	kind_null
+cell	B6	s	DbKind
+cell	C6	s	null
+cell	D6	s	range T2:T3
+cell	E6	n	0.0
+cell	A7	s	kind_empty
+cell	B7	s	DbKind
+cell	C7	s	empty
+cell	D7	s	range T2:T3
+cell	E7	n	0.0
+cell	A8	s	kind_error
+cell	B8	s	DbKind
+cell	C8	s	error
+cell	D8	s	range T2:T3
+cell	E8	n	0.0
+cell	A9	s	kind_array
+cell	B9	s	DbKind
+cell	C9	s	array
+cell	D9	s	range T2:T3
+cell	E9	n	13.0
+cell	A10	s	kind_fixed_array
+cell	B10	s	DbKind
+cell	C10	s	fixed_array
+cell	D10	s	range T2:T3
+cell	E10	n	13.0
+cell	A11	s	kind_nothing
+cell	B11	s	DbKind
+cell	C11	s	nothing
+cell	D11	s	range T2:T3
+cell	E11	n	91.0
+cell	A12	s	kind_nothing_variant
+cell	B12	s	DbKind
+cell	C12	s	nothing_variant
+cell	D12	s	range T2:T3
+cell	E12	n	91.0
+cell	A13	s	kind_collection
+cell	B13	s	DbKind
+cell	C13	s	collection
+cell	D13	s	range T2:T3
+cell	E13	n	450.0
+cell	A14	s	kind_collection_variant
+cell	B14	s	DbKind
+cell	C14	s	collection_variant
+cell	D14	s	range T2:T3
+cell	E14	n	450.0
+cell	A15	s	kind_dictionary
+cell	B15	s	DbKind
+cell	C15	s	dictionary
+cell	D15	s	range T2:T3
+cell	E15	n	450.0
+cell	A16	s	kind_range
+cell	B16	s	DbKind
+cell	C16	s	range
+cell	D16	s	range T2:T3
+cell	E16	n	13.0
+cell	A17	s	kind_cell
+cell	B17	s	DbKind
+cell	C17	s	cell
+cell	D17	s	range T2:T3
+cell	E17	n	0.0
+cell	A18	s	kind_tab_text
+cell	B18	s	DbKind
+cell	C18	s	tab_text
+cell	D18	s	range T2:T3
+cell	E18	n	13.0
+cell	A19	s	kind_spc_negative
+cell	B19	s	DbKind
+cell	C19	s	spc_negative
+cell	D19	s	range T2:T3
+cell	E19	n	0.0
+cell	A20	s	kind_tab_zero
+cell	B20	s	DbKind
+cell	C20	s	tab_zero
+cell	D20	s	range T2:T3
+cell	E20	n	0.0
+cell	A21	s	order
+cell	B21	s	DbOrder
+cell	C21	s	2|11
+cell	A22	s	order_variable
+cell	B22	s	DbOrderVariable
+cell	C22	n	0.0
+cell	D22	s	2|11
+cell	A23	s	order_printed
+cell	B23	s	DbOrderPrinted
+cell	C23	s	2|13
+cell	A24	s	order_handler
+cell	B24	s	DbOrderHandler
+cell	C24	n	0.0
+cell	D24	b	FALSE
+cell	E24	s	3|failed
+cell	A25	s	order_handler_next
+cell	B25	s	DbOrderHandler
+cell	C25	n	0.0
+cell	D25	b	TRUE
+cell	E25	s	3|1
+cell	A26	s	order_resume
+cell	B26	s	DbOrderResume
+cell	C26	n	0.0
+cell	D26	n	4.0
+cell	A27	s	assert
+cell	B27	s	DbAssert
+cell	C27	n	1.0
+cell	A28	s	assert_text
+cell	B28	s	DbAssertText
+cell	C28	s	abc
+cell	D28	n	13.0
+cell	A29	s	assert_true_text
+cell	B29	s	DbAssertText
+cell	C29	s	1
+cell	D29	s	passed
+cell	A30	s	past_last_column
+cell	B30	s	NmPastLastColumn
+cell	C30	n	100.0
+cell	A31	s	sheet_range
+cell	B31	s	NmSheetRange
+cell	C31	s	$B$2|200
+cell	A32	s	past_last_row
+cell	B32	s	NmPastLastRow
+cell	C32	n	300.0
+cell	A33	s	last_cell
+cell	B33	s	NmLastCell
+cell	C33	s	$XFD$1048576
+cell	A34	s	computed
+cell	B34	s	NmComputed
+cell	C34	s	YTD2024
+cell	D34	n	100.0
+cell	A35	s	computed_missing
+cell	B35	s	NmComputed
+cell	C35	s	YTD2023
+cell	D35	e	#VALUE!
+sheet	Data	4	2
+cell	B2	n	100.0
+cell	B3	n	200.0
+cell	B4	n	300.0
+name	AB1048577	Data	$B$4
+name	XFE1	Data	$B$3
+name	YTD2024	Data	$B$2
+defined	AB1048577	Data!$B$4
+defined	XFE1	Data!$B$3
+defined	YTD2024	Data!$B$2
+case	side_effect	D2	DbSideEffect(C2)	n	3.0
+case	several	C3	DbSeveral()	n	3.0
+case	error	D4	DbError(C4)	e	#VALUE!
+case	no_error	D5	DbError(C5)	s	printed
+case	kind_null	E6	DbKind(C6,T2:T3)	n	0.0
+case	kind_empty	E7	DbKind(C7,T2:T3)	n	0.0
+case	kind_error	E8	DbKind(C8,T2:T3)	n	0.0
+case	kind_array	E9	DbKind(C9,T2:T3)	n	13.0
+case	kind_fixed_array	E10	DbKind(C10,T2:T3)	n	13.0
+case	kind_nothing	E11	DbKind(C11,T2:T3)	n	91.0
+case	kind_nothing_variant	E12	DbKind(C12,T2:T3)	n	91.0
+case	kind_collection	E13	DbKind(C13,T2:T3)	n	450.0
+case	kind_collection_variant	E14	DbKind(C14,T2:T3)	n	450.0
+case	kind_dictionary	E15	DbKind(C15,T2:T3)	n	450.0
+case	kind_range	E16	DbKind(C16,T2:T3)	n	13.0
+case	kind_cell	E17	DbKind(C17,T2:T3)	n	0.0
+case	kind_tab_text	E18	DbKind(C18,T2:T3)	n	13.0
+case	kind_spc_negative	E19	DbKind(C19,T2:T3)	n	0.0
+case	kind_tab_zero	E20	DbKind(C20,T2:T3)	n	0.0
+case	order	C21	DbOrder()	s	2|11
+case	order_variable	D22	DbOrderVariable(C22)	s	2|11
+case	order_printed	C23	DbOrderPrinted()	s	2|13
+case	order_handler	E24	DbOrderHandler(C24,D24)	s	3|failed
+case	order_handler_next	E25	DbOrderHandler(C25,D25)	s	3|1
+case	order_resume	D26	DbOrderResume(C26)	n	4.0
+case	assert	C27	DbAssert()	n	1.0
+case	assert_text	D28	DbAssertText(C28)	n	13.0
+case	assert_true_text	D29	DbAssertText(C29)	s	passed
+case	past_last_column	C30	NmPastLastColumn()	n	100.0
+case	sheet_range	C31	NmSheetRange()	s	$B$2|200
+case	past_last_row	C32	NmPastLastRow()	n	300.0
+case	last_cell	C33	NmLastCell()	s	$XFD$1048576
+case	computed	D34	NmComputed(C34)	n	100.0
+case	computed_missing	D35	NmComputed(C35)	e	#VALUE!

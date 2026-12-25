@@ -5,6 +5,7 @@
 //! `CStr(CVErr(2042))` is "Error 2042", but `d = CVErr(2042)` with `d As
 //! Double` is error 13.
 
+use crate::decimal::Decimal;
 use crate::error::{VbaError, VbaResult};
 use crate::regional::Locales;
 use crate::text;
@@ -165,6 +166,7 @@ pub(crate) fn number(value: &Variant, allow_error: bool) -> VbaResult<f64> {
         Variant::Single(n) => Ok(f64::from(*n)),
         Variant::Double(n) | Variant::Date(n) => Ok(*n),
         Variant::Currency(c) => Ok(c.to_f64()),
+        Variant::Decimal(d) => Ok(d.to_f64()),
         Variant::String(s) => text_number(s).ok_or_else(VbaError::type_mismatch),
         Variant::Error(code) if allow_error => Ok(f64::from(*code)),
         Variant::Object(crate::variant::Object::Range(_)) => number(&value.default_value(), allow_error),
@@ -207,6 +209,7 @@ pub fn c_lng(value: &Variant) -> VbaResult<i32> {
 pub fn c_lng_lng(value: &Variant) -> VbaResult<i64> {
     match &value.default_value() {
         Variant::LongLong(n) => Ok(*n),
+        Variant::Decimal(d) => d.to_i64(0),
         Variant::Currency(c) => {
             let (whole, rest) = (c.0.div_euclid(Currency::SCALE), c.0.rem_euclid(Currency::SCALE));
             let up = rest * 2 > Currency::SCALE || (rest * 2 == Currency::SCALE && whole % 2 != 0);
@@ -254,9 +257,15 @@ pub fn c_cur(value: &Variant) -> VbaResult<Currency> {
     let value = &value.default_value();
     match value {
         Variant::Currency(c) => Ok(*c),
+        Variant::Decimal(d) => d.to_i64(4).map(Currency),
         Variant::LongLong(n) => n.checked_mul(Currency::SCALE).map(Currency).ok_or_else(VbaError::overflow),
         other => Currency::from_f64(c_dbl(other)?),
     }
+}
+
+/// `CDec(x)`.
+pub fn c_dec(value: &Variant) -> VbaResult<Decimal> {
+    Decimal::of(value)
 }
 
 /// `CBool(x)`: zero is False, any other number True; the text "True" or
@@ -316,6 +325,7 @@ pub fn c_str(value: &Variant) -> VbaResult<VbaString> {
         Variant::Single(n) => return Ok(decimal(text::single_to_text(*n))),
         Variant::Double(n) => return Ok(decimal(text::double_to_text(*n))),
         Variant::Currency(c) => return Ok(decimal(text::double_to_text(c.to_f64()))),
+        Variant::Decimal(d) => return Ok(decimal(d.to_string())),
         Variant::Date(d) => return Ok(Locales::current().text(|regional| crate::format::general_date(*d, regional))),
         Variant::String(s) => return Ok(s.clone()),
         Variant::Error(code) => format!("Error {code}"),
@@ -351,6 +361,7 @@ pub fn str(value: &Variant) -> VbaResult<VbaString> {
         Variant::Boolean(_) | Variant::Date(_) => c_str(value),
         Variant::LongLong(n) if *n >= 0 => Ok(VbaString::from(format!(" {n}"))),
         Variant::LongLong(n) => Ok(VbaString::from(n.to_string())),
+        Variant::Decimal(d) => Ok(VbaString::from(text::with_sign_column(&d.to_string()))),
         other => Ok(VbaString::from(text::str_number(number(other, false)?))),
     }
 }
@@ -367,7 +378,8 @@ pub fn is_numeric(value: &Variant) -> bool {
         | Variant::LongLong(_)
         | Variant::Single(_)
         | Variant::Double(_)
-        | Variant::Currency(_) => true,
+        | Variant::Currency(_)
+        | Variant::Decimal(_) => true,
         Variant::String(s) => text_number(s).is_some(),
         Variant::Object(crate::variant::Object::Range(_)) => is_numeric(&value.default_value()),
         _ => false,

@@ -28,10 +28,49 @@ Code converted by this version of Codcel needs this version of the engine.
   read, leaves module-level and `Static` variables, and the objects in them, as
   it found them.
 - `Shared::index` and `Shared::let_index`.
-
+- Interfaces (`ClassDef::implements`) and events between class modules
+  (`Instance::raise`, `Instance::event_field`).
+- `End` (`control::end`), which resets module-level and `Static` variables.
+- Writes to cells from a function called from a cell: error 1004, or no effect,
+  as in Excel (`objects::let_member`).
 - `LeftOut` and `boundary::with_left_out`: the hidden rows and totals of a sheet.
+- `control::debug_print` and `control::print_position`: the errors `Debug.Print` raises.
+- `SheetCell::Table`: a cell in the rows of a database table, which a calculation
+  can't read (error 1004).
+- `Decimal`, the type `CDec` gives: up to 28 decimals, exact arithmetic and
+  VBA's rounding, checked against Excel (`decimal`).
+- `CallByName`, and variables given `ByRef` to a method found at run time:
+  they change, and one of another type is error 13 (`class::Lent`).
+- `Application` and `WorksheetFunction` as values, `Err.HelpFile` and
+  `Err.HelpContext`.
+- Ranges of several areas, `Range.Find` (`search`), `CountLarge`, `Next`,
+  `Previous` and every form of `Address`.
+- Excel tables: `ListObjects`, their columns and rows, and
+  `Range("Rates[Price]")` (`tables`).
+- `Workbook::facts`: the workbook's tables, names, sheets' code names and the
+  formulas given to `Evaluate` (`facts`).
+- `Application.International` and its separators, and error 440 from
+  `Application.Run` (`control::automation_error`).
+- `MsgBox` whose answer isn't used: the calculation gives the text with its
+  results, or with its error (`messages`).
+- What a workbook's file says of cells besides their values (`cells`,
+  `Facts::cells`): `Formula`, `FormulaR1C1`, `HasFormula`, `NumberFormat`,
+  `Text`, `Interior`, `Font`, `Hidden`, `MergeArea`, `Comment`, `Hyperlinks`
+  and others.
+- 19 more members of `WorksheetFunction`: `XLookup`, `XMatch`, `TextJoin`, `Concat`,
+  `MaxIfs`, `MinIfs`, `Filter`, `Sort`, `SortBy`, `Unique`, `Sequence`, `RandArray`,
+  `Single`, `ArrayToText`, `ValueToText`, `EncodeUrl`, `FindB`, `SearchB` and
+  `ReplaceB` (`worksheet_arrays`).
+- The .NET collections `ArrayList`, `SortedList`, `Hashtable`, `Queue` and
+  `Stack` (`net`), and `FileSystemObject`'s path functions (`paths`).
 
 ### Fixed
+
+- A result of one row from `WorksheetFunction` (`Transpose` of a column, `LinEst`)
+  is an array of one dimension, as in Excel.
+- `Index` and `Choose` of a Range give its cells, not their values.
+- `IfError`, `Match`, `VLookup`, `Round`, `Large`, `SumIf` and others given an
+  array of keys or criteria calculate each of them.
 
 - `WorksheetFunction.Subtotal` and `Aggregate` leave out hidden rows and cells
   that are totals themselves, as in Excel, when the Range's sheet knows them.
@@ -51,6 +90,8 @@ Code converted by this version of Codcel needs this version of the engine.
   `CDbl` ignores thousands separators after the decimal one; currency has a
   plain space, not a no-break one. `FormatCurrency` has a dot between
   thousands in Austria, which is also read in numbers.
+- `VarType` gives a Long, as in Excel.
+- Text with half a character at its end shows it in the cell.
 - `Asc` and `Chr` use the nearest character Windows-1252 has.
 
 ## 0.2.1 - 2026-12-21

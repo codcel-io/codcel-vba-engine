@@ -12,16 +12,23 @@
 //! `Range("B2")` and `Cells(i, j)`), and other sheets by name or number
 //! (`Worksheets("Rates")`), with their `.Range`, `.Cells` and `.Name`.
 
+use std::sync::Arc;
+
 use crate::convert::c_lng;
-use crate::error::{VbaError, VbaResult, OBJECT_REQUIRED};
+use crate::error::{VbaError, VbaResult, OBJECT_REQUIRED, OBJECT_NOT_SET};
 use crate::settings;
-use crate::variant::{Array, Object, Range, RangeUnit, Variant, Worksheet, MAX_COLUMNS, MAX_ROWS};
+use crate::variant::{Array, Object, Range, RangeUnit, Sheet, Variant, Worksheet, MAX_COLUMNS, MAX_ROWS};
 use std::borrow::Cow;
+
+/// Error 91 for a member of Nothing, 424 for a value that isn't an object.
+pub(crate) fn not_a_range(value: &Variant) -> VbaError {
+    VbaError::new(if matches!(value, Variant::Object(Object::Nothing)) { OBJECT_NOT_SET } else { OBJECT_REQUIRED })
+}
 
 fn range(value: &Variant) -> VbaResult<&Range> {
     match value {
         Variant::Object(Object::Range(range)) => Ok(range),
-        _ => Err(VbaError::new(OBJECT_REQUIRED)),
+        _ => Err(not_a_range(value)),
     }
 }
 
@@ -31,8 +38,12 @@ fn reach(value: &Variant) -> VbaResult<Cow<'_, Range>> {
     match value {
         Variant::Object(Object::Range(range)) => Ok(Cow::Borrowed(range)),
         Variant::Object(Object::Worksheet(sheet)) => Ok(Cow::Owned(sheet.top_left())),
-        _ => Err(VbaError::new(OBJECT_REQUIRED)),
+        _ => Err(not_a_range(value)),
     }
+}
+
+fn is_object(value: &Variant) -> bool {
+    matches!(value, Variant::Object(object) if !matches!(object, Object::Nothing))
 }
 
 /// Error 438: a member the object doesn't have.
@@ -47,6 +58,9 @@ fn object(range: Range) -> Variant {
 /// `r.Value`: one cell's value, or a 1-based 2-D array.
 /// Also a RegExp match's `.Value`, when the variable may hold either.
 pub fn value(r: &Variant) -> VbaResult<Variant> {
+    if let Variant::Object(Object::Name(name)) = r {
+        return Ok(name.refers_to());
+    }
     if let Variant::Object(Object::Match(found)) = r {
         return Ok(found.value());
     }
@@ -73,13 +87,32 @@ pub fn value2(r: &Variant) -> VbaResult<Variant> {
 
 /// `r.Count` and `r.Cells.Count`: the number of cells, a Long.
 pub fn count(r: &Variant) -> VbaResult<Variant> {
-    let r = range(r)?;
-    let count = match r.unit {
+    i32::try_from(size(range(r)?)).map(Variant::Long).map_err(|_| VbaError::overflow())
+}
+
+/// `r.CountLarge`, a LongLong; a sheet's `ws.Cells.CountLarge` too.
+pub fn count_large(r: &Variant) -> VbaResult<Variant> {
+    Ok(Variant::LongLong(size(range(r)?) as i64))
+}
+
+/// The cells (rows, columns) of every area; one in two areas counts twice.
+fn size(r: &Range) -> usize {
+    let one = |r: &Range| match r.unit {
         RangeUnit::Cells => r.rows() * r.columns(),
         RangeUnit::Rows => r.rows(),
         RangeUnit::Columns => r.columns(),
     };
-    i32::try_from(count).map(Variant::Long).map_err(|_| VbaError::overflow())
+    one(r) + r.more.iter().map(one).sum::<usize>()
+}
+
+/// `r.Next`: the cell to the right of its top-left one.
+pub fn next(r: &Variant) -> VbaResult<Variant> {
+    range(r)?.cell(1, 2).map(object)
+}
+
+/// `r.Previous`: the cell to the left.
+pub fn previous(r: &Variant) -> VbaResult<Variant> {
+    range(r)?.cell(1, 0).map(object)
 }
 
 /// `r.Rows.Count`; a sheet's is 1048576 (`ws.Rows.Count`).
@@ -212,7 +245,7 @@ pub fn item(r: &Variant, i: &Variant, j: Option<&Variant>) -> VbaResult<Variant>
     Ok(object(target.cell(index / width + 1, index % width + 1)?))
 }
 
-fn application_error() -> VbaError {
+pub(crate) fn application_error() -> VbaError {
     VbaError::with_description(1004, "Application-defined or object-defined error")
 }
 
@@ -229,8 +262,11 @@ fn whole(value: Option<&Variant>, default: i64) -> VbaResult<i64> {
 pub fn offset(r: &Variant, rows: Option<&Variant>, columns: Option<&Variant>) -> VbaResult<Variant> {
     let target = range(r)?;
     let (down, right) = (whole(rows, 0)?, whole(columns, 0)?);
-    let (height, width) = (target.rows().max(1) as i64, target.columns().max(1) as i64);
-    Ok(object(Range { unit: target.unit, ..target.block(1 + down, 1 + right, height, width)? }))
+    let moved = target.each_area(|area| {
+        let (height, width) = (area.rows().max(1) as i64, area.columns().max(1) as i64);
+        Ok(Range { unit: area.unit, ..area.block(1 + down, 1 + right, height, width)? })
+    });
+    moved.map(object)
 }
 
 /// `r.Resize([rowSize], [columnSize])`: the range from the same top-left
@@ -239,7 +275,7 @@ pub fn resize(r: &Variant, rows: Option<&Variant>, columns: Option<&Variant>) ->
     let target = range(r)?;
     let height = whole(rows, target.rows().max(1) as i64)?;
     let width = whole(columns, target.columns().max(1) as i64)?;
-    if height < 1 || width < 1 {
+    if height < 1 || width < 1 || !target.more.is_empty() {
         return Err(application_error());
     }
     Ok(object(Range { unit: target.unit, ..target.block(1, 1, height, width)? }))
@@ -255,7 +291,11 @@ fn area(target: &Variant) -> VbaResult<Cow<'_, Range>> {
 
 /// `ws.Cells`, `r.Cells`: every cell, also of `r.Rows(2)`.
 pub fn all_cells(target: &Variant) -> VbaResult<Variant> {
-    Ok(object(Range { unit: RangeUnit::Cells, ..area(target)?.into_owned() }))
+    in_unit(&*area(target)?, RangeUnit::Cells)
+}
+
+fn in_unit(target: &Range, unit: RangeUnit) -> VbaResult<Variant> {
+    target.each_area(|area| Ok(Range { unit, more: Vec::new(), ..area.clone() })).map(object)
 }
 
 /// `r.Rows`, `r.Rows(2)`, `ws.Rows("2:3")`: a Range that counts and lists rows.
@@ -271,7 +311,7 @@ pub fn columns(target: &Variant, index: Option<&Variant>) -> VbaResult<Variant> 
 fn rows_or_columns(target: &Variant, index: Option<&Variant>, unit: RangeUnit) -> VbaResult<Variant> {
     let target = area(target)?;
     match index.filter(|v| !matches!(v, Variant::Missing)) {
-        None => Ok(object(Range { unit, ..target.into_owned() })),
+        None => in_unit(&target, unit),
         Some(index) => lines(&target, index, unit),
     }
 }
@@ -350,15 +390,21 @@ fn corners_of(target: &Range) -> VbaResult<Corners> {
 /// `r.EntireRow`, a Range of rows. Its cells are read when they are used.
 pub fn entire_row(r: &Variant) -> VbaResult<Variant> {
     let target = range(r)?;
-    let (top, _, bottom, _) = corners_of(target)?;
-    Ok(object(Range { unit: RangeUnit::Rows, ..absolute(target, (top, 1, bottom, MAX_COLUMNS), true)? }))
+    let rows = target.each_area(|area| {
+        let (top, _, bottom, _) = corners_of(area)?;
+        Ok(Range { unit: RangeUnit::Rows, ..absolute(area, (top, 1, bottom, MAX_COLUMNS), true)? })
+    });
+    rows.map(object)
 }
 
 /// `r.EntireColumn`, a Range of columns.
 pub fn entire_column(r: &Variant) -> VbaResult<Variant> {
     let target = range(r)?;
-    let (_, left, _, right) = corners_of(target)?;
-    Ok(object(Range { unit: RangeUnit::Columns, ..absolute(target, (1, left, MAX_ROWS, right), true)? }))
+    let columns = target.each_area(|area| {
+        let (_, left, _, right) = corners_of(area)?;
+        Ok(Range { unit: RangeUnit::Columns, ..absolute(area, (1, left, MAX_ROWS, right), true)? })
+    });
+    columns.map(object)
 }
 
 /// `r.CurrentRegion` in a function called from a cell: the range itself, not
@@ -368,15 +414,23 @@ pub fn current_region(r: &Variant) -> VbaResult<Variant> {
     all_cells(r)
 }
 
-/// `r.Areas.Count`: a Range here is always one rectangle.
+/// `r.Areas.Count`.
 pub fn areas_count(r: &Variant) -> VbaResult<Variant> {
-    range(r).map(|_| Variant::Long(1))
+    range(r).map(|r| Variant::Long(1 + r.more.len() as i32))
 }
 
 /// `r.Areas(1)`.
 pub fn areas_item(r: &Variant, index: &Variant) -> VbaResult<Variant> {
-    range(r)?;
-    if c_lng(&index.default_value())? == 1 { all_cells(r) } else { Err(application_error()) }
+    let areas = range(r)?.areas();
+    let at = usize::try_from(c_lng(&index.default_value())?).ok().and_then(|n| n.checked_sub(1));
+    let area = at.and_then(|at| areas.get(at)).ok_or_else(application_error)?;
+    in_unit(area, RangeUnit::Cells)
+}
+
+/// `r.Areas`, for `For Each`.
+pub fn areas(r: &Variant) -> VbaResult<Variant> {
+    let areas = range(r)?.areas().iter().map(|a| in_unit(a, RangeUnit::Cells)).collect::<VbaResult<_>>()?;
+    Ok(Variant::Array(Box::new(Array::from_items(1, areas))))
 }
 
 /// The Ranges `Intersect` and `Union` are given: on one sheet, else error 1004.
@@ -392,36 +446,71 @@ fn on_one_sheet(ranges: &[Variant]) -> VbaResult<Vec<&Range>> {
 /// `Intersect(a, b, …)`: the cells in all of them, Nothing when there are none.
 pub fn intersect(ranges: &[Variant]) -> VbaResult<Variant> {
     let ranges = on_one_sheet(ranges)?;
-    let mut both = (1, 1, MAX_ROWS, MAX_COLUMNS);
-    for r in &ranges {
-        let (top, left, bottom, right) = corners_of(r)?;
-        both = (both.0.max(top), both.1.max(left), both.2.min(bottom), both.3.min(right));
+    let mut ranges = ranges.into_iter();
+    let mut found = ranges.next().ok_or_else(application_error)?.areas();
+    for other in ranges {
+        let others = other.areas();
+        let mut both = Vec::new();
+        for (a, b) in found.iter().flat_map(|a| others.iter().map(move |b| (a, b))) {
+            both.extend(shared(a, b)?);
+        }
+        found = both;
     }
-    if both.0 > both.2 || both.1 > both.3 {
-        return Ok(Variant::Object(Object::Nothing));
-    }
-    // The Range that has read its cells gives them without the sheet.
-    let source = ranges.iter().find(|r| !r.unread).or(ranges.first()).ok_or_else(application_error)?;
-    let whole = both.2 - both.0 + 1 == MAX_ROWS || both.3 - both.1 + 1 == MAX_COLUMNS;
-    absolute(source, both, whole).map(object)
+    Ok(Range::of_areas(found).map_or(Variant::Object(Object::Nothing), object))
 }
 
-/// `Union(a, b, …)`, where together they are one rectangle. One of several
-/// areas is error 1004: a Range here holds a rectangle.
+/// The cells of two rectangles that are in both.
+fn shared(a: &Range, b: &Range) -> VbaResult<Option<Range>> {
+    let (x, y) = (corners_of(a)?, corners_of(b)?);
+    let both = (x.0.max(y.0), x.1.max(y.1), x.2.min(y.2), x.3.min(y.3));
+    if both.0 > both.2 || both.1 > both.3 {
+        return Ok(None);
+    }
+    // The Range that has read its cells gives them without the sheet.
+    rectangle(if a.unread { b } else { a }, both).map(Some)
+}
+
+/// A block by its absolute place; a whole row or column is read when used.
+fn rectangle(source: &Range, corners: Corners) -> VbaResult<Range> {
+    let whole = corners.2 - corners.0 + 1 == MAX_ROWS || corners.3 - corners.1 + 1 == MAX_COLUMNS;
+    absolute(source, corners, whole)
+}
+
+/// `Union(a, b, …)`: the areas of all of them. As in Excel, two that make one
+/// rectangle become one, and one inside another goes; others that overlap
+/// stay as they are, and a cell in both counts twice.
 pub fn union(ranges: &[Variant]) -> VbaResult<Variant> {
     let ranges = on_one_sheet(ranges)?;
-    let corners: Vec<Corners> = ranges.iter().map(|r| corners_of(r)).collect::<VbaResult<_>>()?;
-    let all = corners.iter().fold((MAX_ROWS, MAX_COLUMNS, 1, 1), |a, c| (a.0.min(c.0), a.1.min(c.1), a.2.max(c.2), a.3.max(c.3)));
-    // Between the ranges' edges every cell is alike: one of each block is looked at.
-    let rows: Vec<i64> = corners.iter().flat_map(|c| [c.0, c.2 + 1]).filter(|r| *r <= all.2).collect();
-    let columns: Vec<i64> = corners.iter().flat_map(|c| [c.1, c.3 + 1]).filter(|c| *c <= all.3).collect();
-    let covered = |r: i64, c: i64| corners.iter().any(|k| (k.0..=k.2).contains(&r) && (k.1..=k.3).contains(&c));
-    if !rows.iter().all(|r| columns.iter().all(|c| covered(*r, *c))) {
-        return Err(VbaError::with_description(1004, "Union of ranges that aren't one rectangle together isn't supported"));
+    let mut found: Vec<Range> = Vec::new();
+    for area in ranges.iter().flat_map(|r| r.areas()) {
+        found.push(area);
+        while let Some((first, second, corners)) = one_rectangle(&found)? {
+            let gone = found.remove(second);
+            let source = if found[first].unread { &gone } else { &found[first] };
+            found[first] = rectangle(source, corners)?;
+        }
     }
-    let source = ranges.first().ok_or_else(application_error)?;
-    let whole = all.2 - all.0 + 1 == MAX_ROWS || all.3 - all.1 + 1 == MAX_COLUMNS;
-    absolute(source, all, whole).map(object)
+    Range::of_areas(found).map(object).ok_or_else(application_error)
+}
+
+/// The first two areas that together are one rectangle, and that rectangle.
+fn one_rectangle(areas: &[Range]) -> VbaResult<Option<(usize, usize, Corners)>> {
+    let corners: Vec<Corners> = areas.iter().map(corners_of).collect::<VbaResult<_>>()?;
+    // Side by side or overlapping, between the same edges.
+    let joined = |a: (i64, i64), b: (i64, i64)| a.0 <= b.1 + 1 && b.0 <= a.1 + 1;
+    let inside = |a: Corners, b: Corners| a.0 >= b.0 && a.1 >= b.1 && a.2 <= b.2 && a.3 <= b.3;
+    for (j, b) in corners.iter().enumerate() {
+        for (i, a) in corners[..j].iter().enumerate() {
+            let one = ((a.0, a.2) == (b.0, b.2) && joined((a.1, a.3), (b.1, b.3)))
+                || ((a.1, a.3) == (b.1, b.3) && joined((a.0, a.2), (b.0, b.2)))
+                || inside(*a, *b)
+                || inside(*b, *a);
+            if one {
+                return Ok(Some((i, j, (a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3)))));
+            }
+        }
+    }
+    Ok(None)
 }
 
 /// `Worksheets.Count`.
@@ -438,8 +527,11 @@ pub fn all_sheets() -> Variant {
 
 /// `ws.Index`: the sheet's place in the workbook, from 1.
 pub fn sheet_index(target: &Variant) -> VbaResult<Variant> {
+    if let Variant::Object(Object::List(list)) = target {
+        return list.index();
+    }
     let Variant::Object(Object::Worksheet(sheet)) = target else {
-        return Err(if matches!(target, Variant::Object(_)) { no_such_member() } else { VbaError::new(OBJECT_REQUIRED) });
+        return Err(if is_object(target) { no_such_member() } else { not_a_range(target) });
     };
     let at = settings::current(|s| s.workbook.sheets.iter().position(|other| other.name() == sheet.name()));
     let at = at.ok_or_else(|| VbaError::with_description(1004, "The sheet's place in the workbook is not known"))?;
@@ -450,7 +542,7 @@ pub fn sheet_index(target: &Variant) -> VbaResult<Variant> {
 /// included.
 pub fn used_range(target: &Variant) -> VbaResult<Variant> {
     let Variant::Object(Object::Worksheet(sheet)) = target else {
-        return Err(if matches!(target, Variant::Object(_)) { no_such_member() } else { VbaError::new(OBJECT_REQUIRED) });
+        return Err(if is_object(target) { no_such_member() } else { not_a_range(target) });
     };
     let (top, left, bottom, right) = sheet.sheet.used_range().ok_or_else(|| {
         VbaError::with_description(1004, format!("The workbook doesn't say which cells of {} are used", sheet.name()))
@@ -473,59 +565,103 @@ pub(crate) fn column_letters(mut n: u32) -> String {
 /// `xlR1C1`.
 const R1C1: i32 = -4150;
 
-/// `r.Address([rowAbsolute], [columnAbsolute], [referenceStyle], [external])`:
-/// "$A$1", "$A$1:$B$3", "A1" with both False, "R1C1" for `xlR1C1` (absolute
-/// only). `External:=True` (the workbook and sheet name) and a relative R1C1
-/// address are error 1004: converted code doesn't know the names, nor the
-/// cell a relative address is relative to.
+/// How `Address` writes a place.
+struct Style {
+    row_absolute: bool,
+    column_absolute: bool,
+    r1c1: bool,
+    /// The cell a relative R1C1 address counts from.
+    from: (i64, i64),
+}
+
+impl Style {
+    fn row(&self, row: i64) -> String {
+        match (self.r1c1, self.row_absolute) {
+            (false, absolute) => format!("{}{row}", if absolute { "$" } else { "" }),
+            (true, true) => format!("R{row}"),
+            (true, false) => Style::relative('R', row - self.from.0),
+        }
+    }
+
+    fn column(&self, column: i64) -> String {
+        match (self.r1c1, self.column_absolute) {
+            (false, absolute) => format!("{}{}", if absolute { "$" } else { "" }, column_letters(column as u32)),
+            (true, true) => format!("C{column}"),
+            (true, false) => Style::relative('C', column - self.from.1),
+        }
+    }
+
+    fn relative(letter: char, by: i64) -> String {
+        if by == 0 { letter.to_string() } else { format!("{letter}[{by}]") }
+    }
+
+    fn cell(&self, row: i64, column: i64) -> String {
+        if self.r1c1 {
+            format!("{}{}", self.row(row), self.column(column))
+        } else {
+            format!("{}{}", self.column(column), self.row(row))
+        }
+    }
+
+    fn area(&self, (top, left, bottom, right): Corners) -> String {
+        // Whole columns and rows: `$A:$C`, `$1:$3`; one is `C1` or `R1` in R1C1.
+        let lines = |a: String, b: String| if self.r1c1 && a == b { a } else { format!("{a}:{b}") };
+        if left == 1 && right == MAX_COLUMNS {
+            lines(self.row(top), self.row(bottom))
+        } else if top == 1 && bottom == MAX_ROWS {
+            lines(self.column(left), self.column(right))
+        } else if (top, left) == (bottom, right) {
+            self.cell(top, left)
+        } else {
+            format!("{}:{}", self.cell(top, left), self.cell(bottom, right))
+        }
+    }
+}
+
+/// `r.Address([rowAbsolute], [columnAbsolute], [referenceStyle], [external],
+/// [relativeTo])`: "$A$1", "$A$1:$B$3,$D$4", "A1" with both False, "R1C1" for
+/// `xlR1C1`. A relative R1C1 address counts from `relativeTo`, or A1.
+/// `External:=True` puts the workbook and sheet first: "[Rates.xlsm]Data!$A$1".
 pub fn address(
     r: &Variant, row_absolute: Option<&Variant>, column_absolute: Option<&Variant>, style: Option<&Variant>,
-    external: Option<&Variant>,
+    external: Option<&Variant>, relative_to: Option<&Variant>,
 ) -> VbaResult<Variant> {
+    // A hyperlink's.
+    if let Variant::Object(Object::Attached(attached)) = r {
+        return attached.call("address");
+    }
     let flag = |v: Option<&Variant>, default: bool| match v {
         None | Some(Variant::Missing) => Ok(default),
         Some(v) => crate::convert::c_bool(&v.default_value()),
     };
-    let (row_abs, column_abs) = (flag(row_absolute, true)?, flag(column_absolute, true)?);
-    let style = whole(style, 1)?;
-    if flag(external, false)? {
-        return Err(application_error());
-    }
-    let target = range(r)?;
-    let (top, left) = origin(r)?;
-    let (bottom, right) = (top + target.rows().max(1) as u32 - 1, left + target.columns().max(1) as u32 - 1);
-    let one = |row: u32, column: u32| -> VbaResult<String> {
-        if style == i64::from(R1C1) {
-            if !(row_abs && column_abs) {
-                return Err(application_error());
-            }
-            return Ok(format!("R{row}C{column}"));
-        }
-        let (r, c) = (if row_abs { "$" } else { "" }, if column_abs { "$" } else { "" });
-        Ok(format!("{c}{}{r}{row}", column_letters(column)))
+    let from = match relative_to {
+        None | Some(Variant::Missing) => (1, 1),
+        Some(cell) => origin(cell).map(|(row, column)| (i64::from(row), i64::from(column)))?,
     };
-    // Whole columns and rows: `$A:$C`, `$1:$3` (`C1:C3`, `R1:R3` in R1C1).
-    let (r, c) = (if row_abs { "$" } else { "" }, if column_abs { "$" } else { "" });
-    let r1c1 = style == i64::from(R1C1);
-    if top == 1 && i64::from(bottom) == MAX_ROWS && !(left == 1 && i64::from(right) == MAX_COLUMNS) {
-        return Ok(Variant::from(if r1c1 {
-            if left == right { format!("C{left}") } else { format!("C{left}:C{right}") }
-        } else {
-            format!("{c}{}:{c}{}", column_letters(left), column_letters(right))
-        }));
+    let style = Style {
+        row_absolute: flag(row_absolute, true)?,
+        column_absolute: flag(column_absolute, true)?,
+        r1c1: whole(style, 1)? == i64::from(R1C1),
+        from,
+    };
+    let target = range(r)?;
+    let place = if flag(external, false)? { external_place(target)? } else { String::new() };
+    let areas: Vec<String> =
+        target.areas().iter().map(|area| corners_of(area).map(|c| style.area(c))).collect::<VbaResult<_>>()?;
+    Ok(Variant::from(format!("{place}{}", areas.join(","))))
+}
+
+/// `[Rates.xlsm]Data!`, in quotes when a name needs them.
+fn external_place(target: &Range) -> VbaResult<String> {
+    let workbook = settings::current(|s| s.workbook.name.clone());
+    let sheet = target.sheet.as_ref().map(|s| s.name().to_string()).unwrap_or_default();
+    if workbook.is_empty() || sheet.is_empty() {
+        return Err(VbaError::with_description(1004, "The workbook's or the sheet's name is not known"));
     }
-    if left == 1 && i64::from(right) == MAX_COLUMNS {
-        return Ok(Variant::from(if r1c1 {
-            if top == bottom { format!("R{top}") } else { format!("R{top}:R{bottom}") }
-        } else {
-            format!("{r}{top}:{r}{bottom}")
-        }));
-    }
-    let mut text = one(top, left)?;
-    if (bottom, right) != (top, left) {
-        text = format!("{text}:{}", one(bottom, right)?);
-    }
-    Ok(Variant::from(text))
+    let plain = |name: &str| name.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '.');
+    let cell_like = parse_address(&sheet).is_some() || sheet.starts_with(|c: char| c.is_ascii_digit());
+    let place = format!("[{workbook}]{sheet}");
+    Ok(if plain(&workbook) && plain(&sheet) && !cell_like { format!("{place}!") } else { format!("'{}'!", place.replace('\'', "''")) })
 }
 
 /// `Application.Caller`: the cell whose formula calls the function. Its
@@ -578,21 +714,26 @@ pub fn worksheet(index: &Variant) -> VbaResult<Variant> {
 /// `ws.Name`: a worksheet's name.
 pub fn name(target: &Variant) -> VbaResult<Variant> {
     match target {
+        Variant::Object(Object::List(list)) => list.name(),
+        Variant::Object(Object::Name(name)) => Ok(name.name()),
+        Variant::Object(Object::Attached(attached)) => attached.call("name"),
         Variant::Object(Object::Worksheet(sheet)) => Ok(Variant::from(sheet.name())),
-        Variant::Object(_) => Err(no_such_member()),
-        _ => Err(VbaError::new(OBJECT_REQUIRED)),
+        _ if is_object(target) => Err(no_such_member()),
+        _ => Err(not_a_range(target)),
     }
 }
 
 /// `r.Worksheet` / `r.Parent`: the sheet a Range is on.
 pub fn parent(target: &Variant) -> VbaResult<Variant> {
     match target {
+        Variant::Object(Object::List(list)) => Ok(list.parent()),
+        Variant::Object(Object::Attached(attached)) => attached.call("parent"),
         Variant::Object(Object::Range(range)) => match &range.sheet {
             Some(sheet) => Ok(Variant::Object(Object::Worksheet(Worksheet { sheet: sheet.clone() }))),
             None => Err(VbaError::with_description(1004, "The range's sheet is not known")),
         },
-        Variant::Object(_) => Err(no_such_member()),
-        _ => Err(VbaError::new(OBJECT_REQUIRED)),
+        _ if is_object(target) => Err(no_such_member()),
+        _ => Err(not_a_range(target)),
     }
 }
 
@@ -600,6 +741,10 @@ pub fn parent(target: &Variant) -> VbaResult<Variant> {
 /// Range, `r.Range("A1")` counts from its top-left cell, as in Excel. Whole
 /// rows or columns (`A:A`) and names are error 1004.
 pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> VbaResult<Variant> {
+    // A table's row, column or whole: `row.Range(1, 2)` is a cell of its `Range`.
+    if let Variant::Object(Object::List(list)) = target {
+        return item(&list.range()?, first, last);
+    }
     let base = reach(target)?;
     let corners = |v: &Variant| -> VbaResult<((i64, i64), (i64, i64))> {
         match v {
@@ -618,6 +763,32 @@ pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) ->
             }
         }
     };
+    // `Range("A1,C3:D4")`, `Range("A1:C3 B2:D4")`: several, or the cells in both.
+    if let (Variant::String(text), None | Some(Variant::Missing)) = (first, last) {
+        let text = text.to_string();
+        if !text.contains('\'') || text.contains('[') {
+            let parts = |by: char| crate::tables::split(&text, by).into_iter().map(str::trim).filter(|p| !p.is_empty()).map(Variant::from).collect::<Vec<_>>();
+            let areas = parts(',');
+            if areas.len() > 1 {
+                let areas = areas.iter().map(|part| sheet_range(target, part, None)).collect::<VbaResult<Vec<_>>>()?;
+                let areas = areas.iter().map(|a| range(a).map(Range::areas)).collect::<VbaResult<Vec<_>>>()?;
+                return Range::of_areas(areas.into_iter().flatten()).map(object).ok_or_else(application_error);
+            }
+            let crossing = parts(' ');
+            if crossing.len() > 1 && crossing.iter().all(|p| !matches!(p, Variant::String(s) if s.to_string().contains('!'))) {
+                let both = crossing.iter().map(|part| sheet_range(target, part, None)).collect::<VbaResult<Vec<_>>>()?;
+                return match intersect(&both)? {
+                    Variant::Object(Object::Nothing) => Err(application_error()),
+                    found => Ok(found),
+                };
+            }
+        }
+    }
+    if let (Variant::Object(Object::Range(r)), Some(_)) = (first, last) {
+        if !r.more.is_empty() {
+            return Err(application_error());
+        }
+    }
     // A name of the workbook (`Range("Rates")`): its range, wherever it is.
     if let Some(named) = named_range(target, first, last)? {
         return Ok(named);
@@ -664,18 +835,40 @@ fn named_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> Vba
         workbook.names.iter().find(|(name, _, _)| name.to_lowercase() == wanted)
     };
     let local = own_sheet.as_ref().and_then(|sheet| find(&format!("{sheet}!{text}")));
-    let Some((_, sheet_name, address)) = local.or_else(|| find(&text)) else {
+    let named = local.or_else(|| find(&text));
+    if named.is_none() {
+        if let Some((sheet, (top, left, bottom, right))) = crate::tables::referred(&text)? {
+            let sheet = sheet_given(&workbook, &sheet, &text)?;
+            return area_of(&sheet, (top, left, bottom, right)).map(Some);
+        }
+    }
+    let Some((_, sheet_name, address)) = named else {
         return Err(VbaError::with_description(1004, not_an_address(&text)));
     };
-    let caller = workbook.caller.iter().map(|(sheet, _, _)| sheet);
-    let sheet_name = sheet_name.to_lowercase();
-    let sheet = workbook.sheets.iter().chain(caller).find(|s| s.name().to_lowercase() == sheet_name).cloned();
-    let Some(sheet) = sheet else {
-        let why = format!("The name {text} is on the sheet {sheet_name}, which the function wasn't given");
-        return Err(VbaError::with_description(1004, why));
-    };
+    let sheet = sheet_given(&workbook, sheet_name, &text)?;
     let ws = Variant::Object(Object::Worksheet(Worksheet { sheet }));
     sheet_range(&ws, &Variant::from(address.as_str()), None).map(Some)
+}
+
+/// The sheet `name`, which the name or table `text` is on.
+fn sheet_given(workbook: &settings::Workbook, name: &str, text: &str) -> VbaResult<Arc<dyn Sheet>> {
+    let caller = workbook.caller.iter().map(|(sheet, _, _)| sheet);
+    let wanted = name.to_lowercase();
+    workbook.sheets.iter().chain(caller).find(|s| s.name().to_lowercase() == wanted).cloned().ok_or_else(|| {
+        let why = format!("The name {text} is on the sheet {name}, which the function wasn't given");
+        VbaError::with_description(1004, why)
+    })
+}
+
+/// The cells of `sheet` from the first row and column to the last, from 1.
+pub(crate) fn area_of(sheet: &Arc<dyn Sheet>, (top, left, bottom, right): (u32, u32, u32, u32)) -> VbaResult<Variant> {
+    let corners = (i64::from(top), i64::from(left), i64::from(bottom), i64::from(right));
+    absolute(&Worksheet { sheet: sheet.clone() }.top_left(), corners, true).map(object)
+}
+
+/// The row and column of a Range's first cell.
+pub(crate) fn first_cell(target: &Variant) -> VbaResult<(u32, u32)> {
+    range(target)?.origin.ok_or_else(place_unknown)
 }
 
 /// "B2", "$B$2", "B2:C5", whole columns "A:C" and whole rows "1:3" as
@@ -713,9 +906,10 @@ fn parse_address(text: &str) -> Option<((i64, i64), (i64, i64))> {
         let row: i64 = digits.parse().ok()?;
         ((1..=MAX_ROWS).contains(&row) && (1..=MAX_COLUMNS).contains(&column)).then_some((row, column))
     };
-    let (a, b) = text.split_once(':').unwrap_or((text, text));
-    let (a, b) = (cell(a)?, cell(b)?);
-    Some(((a.0.min(b.0), a.1.min(b.1)), (a.0.max(b.0), a.1.max(b.1))))
+    // `A1:B2:D3` is the block that holds all three.
+    let cells: Vec<(i64, i64)> = text.split(':').map(cell).collect::<Option<_>>()?;
+    let first = *cells.first()?;
+    Some(cells.iter().fold((first, first), |(a, b), c| ((a.0.min(c.0), a.1.min(c.1)), (b.0.max(c.0), b.1.max(c.1)))))
 }
 
 #[cfg(test)]
@@ -756,7 +950,7 @@ mod tests {
             ("Data!Local".to_string(), "Data".to_string(), "C3:D4".to_string()),
             ("Column".to_string(), "Rates".to_string(), "$B:$B".to_string()),
         ];
-        settings.workbook = crate::Workbook { caller, sheets: vec![sheet("Rates"), sheet("Data")], names };
+        settings.workbook = crate::Workbook { name: "Rates 1.xlsm".to_string(), caller, sheets: vec![sheet("Rates"), sheet("Data")], names, ..Default::default() };
         settings::enter(&settings, f)
     }
 
@@ -764,7 +958,7 @@ mod tests {
     fn the_calling_cell_and_its_sheet() {
         in_workbook(|| {
             let caller = caller().unwrap_or_default();
-            assert_eq!(address(&caller, None, None, None, None), Ok("$C$4".into()));
+            assert_eq!(address(&caller, None, None, None, None, None), Ok("$C$4".into()));
             let left = offset(&caller, None, Some(&Variant::Long(-1))).and_then(|c| value(&c));
             assert_eq!(left, Ok(Variant::Double(402.0)));
             let sheet = active_sheet().unwrap_or_default();
@@ -787,16 +981,16 @@ mod tests {
             let b2 = sheet_range(&rates, &"$B$2".into(), None).and_then(|c| value(&c));
             assert_eq!(b2, Ok(Variant::Double(202.0)));
             let block = sheet_range(&rates, &"b2:c3".into(), None).unwrap_or_default();
-            assert_eq!(address(&block, None, None, None, None), Ok("$B$2:$C$3".into()));
+            assert_eq!(address(&block, None, None, None, None, None), Ok("$B$2:$C$3".into()));
             let a5 = cells(&rates, &Variant::Long(5), &Variant::Long(1)).and_then(|c| value(&c));
             assert_eq!(a5, Ok(Variant::Double(501.0)));
             // From two cells, and relative to a Range.
             let a = cells(&rates, &1.0.into(), &1.0.into()).unwrap_or_default();
             let b = cells(&rates, &3.0.into(), &2.0.into()).unwrap_or_default();
             let both = sheet_range(&rates, &a, Some(&b)).unwrap_or_default();
-            assert_eq!(address(&both, None, None, None, None), Ok("$A$1:$B$3".into()));
+            assert_eq!(address(&both, None, None, None, None, None), Ok("$A$1:$B$3".into()));
             let inner = sheet_range(&block, &"B2".into(), None).unwrap_or_default();
-            assert_eq!(address(&inner, None, None, None, None), Ok("$C$3".into()));
+            assert_eq!(address(&inner, None, None, None, None, None), Ok("$C$3".into()));
             assert_eq!(sheet_range(&rates, &"Rates".into(), None).map_err(|e| e.number), Err(1004));
             assert_eq!(name(&block).map_err(|e| e.number), Err(438));
         });
@@ -835,7 +1029,7 @@ mod tests {
     fn whole_columns_and_rows_hold_only_the_used_cells() {
         let ws = sparse();
         let b = sheet_range(&ws, &"$B:$B".into(), None).unwrap_or_default();
-        assert_eq!(address(&b, None, None, None, None), Ok("$B:$B".into()));
+        assert_eq!(address(&b, None, None, None, None, None), Ok("$B:$B".into()));
         assert_eq!(rows_count(&b), Ok(Variant::Long(1_048_576)));
         assert_eq!(cells(&b, &Variant::Long(3), &Variant::Long(1)).and_then(|c| value(&c)), Ok(Variant::Double(32.0)));
         assert_eq!(cells(&b, &Variant::Long(900_000), &Variant::Long(1)).and_then(|c| value(&c)), Ok(Variant::Empty));
@@ -845,9 +1039,9 @@ mod tests {
         };
         assert_eq!(held, 7, "read to the last used row");
         let rows = sheet_range(&ws, &"2:3".into(), None).unwrap_or_default();
-        assert_eq!(address(&rows, None, None, None, None), Ok("$2:$3".into()));
-        assert_eq!(address(&rows, Some(&false.into()), None, None, None), Ok("2:3".into()));
-        assert_eq!(address(&b, None, None, Some(&Variant::Long(R1C1)), None), Ok("C2".into()));
+        assert_eq!(address(&rows, None, None, None, None, None), Ok("$2:$3".into()));
+        assert_eq!(address(&rows, Some(&false.into()), None, None, None, None), Ok("2:3".into()));
+        assert_eq!(address(&b, None, None, Some(&Variant::Long(R1C1)), None, None), Ok("C2".into()));
         assert_eq!(columns_count(&rows), Ok(Variant::Long(16_384)));
         // A column with a formula cell: reading it is the formula cell's error.
         assert_eq!(sheet_range(&ws, &"A:A".into(), None).map_err(|e| e.number), Err(1004));
@@ -884,10 +1078,10 @@ mod tests {
             let rate = sheet_range(&data, &"rate".into(), None).and_then(|c| value(&c));
             assert_eq!(rate, Ok(Variant::Double(202.0)), "a workbook name, from any sheet");
             let local = sheet_range(&data, &"Local".into(), None).unwrap_or_default();
-            assert_eq!(address(&local, None, None, None, None), Ok("$C$3:$D$4".into()));
+            assert_eq!(address(&local, None, None, None, None, None), Ok("$C$3:$D$4".into()));
             assert_eq!(sheet_range(&rates, &"Local".into(), None).map_err(|e| e.number), Err(1004), "local to Data");
             let column = sheet_range(&rates, &"Column".into(), None).unwrap_or_default();
-            assert_eq!(address(&column, None, None, None, None), Ok("$B:$B".into()));
+            assert_eq!(address(&column, None, None, None, None, None), Ok("$B:$B".into()));
             assert_eq!(sheet_range(&rates, &"Nope".into(), None).map_err(|e| e.number), Err(1004));
         });
     }
@@ -914,11 +1108,11 @@ mod tests {
     fn offset_resize_and_address() {
         let r = block();
         let moved = offset(&r, Some(&Variant::Long(-1)), Some(&Variant::Long(1))).unwrap_or_default();
-        assert_eq!(address(&moved, None, None, None, None), Ok("$U$1:$W$2".into()));
+        assert_eq!(address(&moved, None, None, None, None, None), Ok("$U$1:$W$2".into()));
         assert_eq!(value(&moved).map(|v| arrays_first(&v)), Ok(Variant::Double(121.0)));
         let one = resize(&r, Some(&Variant::Long(1)), Some(&Variant::Long(1))).unwrap_or_default();
-        assert_eq!(address(&one, Some(&false.into()), Some(&false.into()), None, None), Ok("T2".into()));
-        assert_eq!(address(&one, None, None, Some(&Variant::Long(R1C1)), None), Ok("R2C20".into()));
+        assert_eq!(address(&one, Some(&false.into()), Some(&false.into()), None, None, None), Ok("T2".into()));
+        assert_eq!(address(&one, None, None, Some(&Variant::Long(R1C1)), None, None), Ok("R2C20".into()));
         assert_eq!(offset(&r, Some(&Variant::Long(-2)), None), Err(application_error()));
         assert_eq!(resize(&r, Some(&Variant::Long(0)), None), Err(application_error()));
         assert_eq!(column_letters(16_384), "XFD");

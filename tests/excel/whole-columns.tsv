@@ -165,6 +165,10 @@ cell	B6	n	0.5
 name	Ids	Data	$A:$A
 name	Data!Local	Data	$D$2
 name	Rates	Data	$A$2:$B$6
+defined	Constant	0.5
+defined	Ids	Data!$A:$A
+defined	Data!Local	Data!$D$2
+defined	Rates	Data!$A$2:$B$6
 case	last_row_a	D2	WcLastRow(C2)	n	6.0
 case	last_row_d	D3	WcLastRow(C3)	n	2.0
 case	last_row_empty	D4	WcLastRow(C4)	n	1.0

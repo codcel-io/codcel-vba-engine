@@ -59,10 +59,14 @@ fn significant_digits(x: f64, significant: usize) -> (String, i32) {
 /// A number as `Str` writes it: a leading space for a positive number, no
 /// zero before the point (`Str(0.5)` is `" .5"`, `Str(-0.5)` is `"-.5"`).
 pub fn str_number(x: f64) -> String {
-    let text = double_to_text(x);
+    with_sign_column(&double_to_text(x))
+}
+
+/// A number's text as `Str` gives it: see [`str_number`].
+pub(crate) fn with_sign_column(text: &str) -> String {
     let (sign, body) = match text.strip_prefix('-') {
         Some(body) => ("-", body),
-        None => (" ", text.as_str()),
+        None => (" ", text),
     };
     let body = body.strip_prefix("0.").map_or_else(|| body.to_string(), |rest| format!(".{rest}"));
     format!("{sign}{body}")
@@ -74,6 +78,12 @@ pub fn str_number(x: f64) -> String {
 /// (error 13 to the caller). The separators are the locale's: `"1,5"` is 1.5
 /// in German and 15 in English.
 pub fn parse_number(text: &str, regional: &Regional) -> Option<f64> {
+    number_text(text, regional)?.parse().ok()
+}
+
+/// The number [`parse_number`] reads, as `-1234.5e6`: every digit, which a
+/// Decimal can keep.
+pub(crate) fn number_text(text: &str, regional: &Regional) -> Option<String> {
     let t = text.trim_matches(|c: char| c == ' ' || c == '\t');
     if t.is_empty() {
         return None;
@@ -82,10 +92,10 @@ pub fn parse_number(text: &str, regional: &Regional) -> Option<f64> {
         if inner.contains(['-', '+', '(']) {
             return None;
         }
-        return parse_number(inner, regional).map(|x| -x);
+        return number_text(inner, regional).map(|x| x.strip_prefix('-').map_or_else(|| format!("-{x}"), str::to_string));
     }
     if let Some(value) = parse_radix(t, true) {
-        return value;
+        return value.map(|x| x.to_string());
     }
     // A sign and the currency symbol, each once, before the number or after it.
     let (mut sign, mut symbol) = (None, false);
@@ -138,8 +148,7 @@ pub fn parse_number(text: &str, regional: &Regional) -> Option<f64> {
     if !strip_marks(&after, &mut sign, &mut symbol, regional).is_empty() {
         return None;
     }
-    let value: f64 = clean.parse().ok()?;
-    Some(if sign == Some('-') { -value } else { value })
+    Some(if sign == Some('-') { format!("-{clean}") } else { clean })
 }
 
 /// `text` without the spaces, the sign and the currency symbol it starts with.

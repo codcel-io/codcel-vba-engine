@@ -1,0 +1,268 @@
+# Excel's saved results for the workbook-facts VBA test workbook. Generated; don't edit.
+sheet	workbook-facts	48	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	wbfact_name
+cell	B2	s	WbFact
+cell	C2	s	name
+cell	D2	b	TRUE
+cell	A3	s	wbfact_active_name
+cell	B3	s	WbFact
+cell	C3	s	active_name
+cell	D3	b	TRUE
+cell	A4	s	wbfact_code_name
+cell	B4	s	WbFact
+cell	C4	s	code_name
+cell	D4	s	Figures
+cell	A5	s	wbfact_app_name
+cell	B5	s	WbFact
+cell	C5	s	app_name
+cell	D5	s	Microsoft Excel
+cell	A6	s	wbfact_app_version
+cell	B6	s	WbFact
+cell	C6	s	app_version
+cell	D6	s	16.0
+cell	A7	s	wbfact_app_val_version
+cell	B7	s	WbFact
+cell	C7	s	app_val_version
+cell	D7	b	TRUE
+cell	A8	s	wbfact_path_separator
+cell	B8	s	WbFact
+cell	C8	s	path_separator
+cell	D8	s	\\
+cell	A9	s	wbfact_decimal
+cell	B9	s	WbFact
+cell	C9	s	decimal
+cell	D9	s	.
+cell	A10	s	wbfact_thousands
+cell	B10	s	WbFact
+cell	C10	s	thousands
+cell	D10	s	,
+cell	A11	s	wbfact_calculation
+cell	B11	s	WbFact
+cell	C11	s	calculation
+cell	D11	n	-4105.0
+cell	A12	s	wbfact_app_value
+cell	B12	s	WbFact
+cell	C12	s	app_value
+cell	D12	s	Microsoft Excel
+cell	A13	s	wbfact_app_typename
+cell	B13	s	WbFact
+cell	C13	s	app_typename
+cell	D13	s	Application
+cell	A14	s	wbfact_intl_xldecimalseparator
+cell	B14	s	WbFact
+cell	C14	s	intl_xldecimalseparator
+cell	D14	s	.
+cell	A15	s	wbfact_intl_xlthousandsseparator
+cell	B15	s	WbFact
+cell	C15	s	intl_xlthousandsseparator
+cell	D15	s	,
+cell	A16	s	wbfact_intl_xllistseparator
+cell	B16	s	WbFact
+cell	C16	s	intl_xllistseparator
+cell	D16	s	,
+cell	A17	s	wbfact_intl_xldateseparator
+cell	B17	s	WbFact
+cell	C17	s	intl_xldateseparator
+cell	D17	s	/
+cell	A18	s	wbfact_intl_xltimeseparator
+cell	B18	s	WbFact
+cell	C18	s	intl_xltimeseparator
+cell	D18	s	:
+cell	A19	s	wbfact_intl_xldateorder
+cell	B19	s	WbFact
+cell	C19	s	intl_xldateorder
+cell	D19	n	1.0
+cell	A20	s	wbfact_intl_xlrowseparator
+cell	B20	s	WbFact
+cell	C20	s	intl_xlrowseparator
+cell	D20	s	;
+cell	A21	s	wbfact_intl_xlleftbrace
+cell	B21	s	WbFact
+cell	C21	s	intl_xlleftbrace
+cell	D21	s	{
+cell	A22	s	wbfact_wb_sheets
+cell	B22	s	WbFact
+cell	C22	s	wb_sheets
+cell	D22	n	3.0
+cell	A23	s	wbname_refers
+cell	B23	s	WbName
+cell	C23	s	refers
+cell	D23	s	A1:B3
+cell	A24	s	wbname_refers_to
+cell	B24	s	WbName
+cell	C24	s	refers_to
+cell	D24	s	=Data!$A$1:$B$3
+cell	A25	s	wbname_refers_const
+cell	B25	s	WbName
+cell	C25	s	refers_const
+cell	D25	s	=0.2
+cell	A26	s	wbname_refers_text
+cell	B26	s	WbName
+cell	C26	s	refers_text
+cell	D26	s	="Rates"
+cell	A27	s	wbname_refers_formula
+cell	B27	s	WbName
+cell	C27	s	refers_formula
+cell	D27	s	=SUM(Data!$A$1:$A$3)*2
+cell	A28	s	wbname_refers_range_const
+cell	B28	s	WbName
+cell	C28	s	refers_range_const
+cell	D28	s	error 1004
+cell	A29	s	wbname_value
+cell	B29	s	WbName
+cell	C29	s	value
+cell	D29	s	=0.2
+cell	A30	s	wbname_default
+cell	B30	s	WbName
+cell	C30	s	default
+cell	D30	s	=0.2
+cell	A31	s	wbname_name
+cell	B31	s	WbName
+cell	C31	s	name
+cell	D31	s	Block
+cell	A32	s	wbname_missing
+cell	B32	s	WbName
+cell	C32	s	missing
+cell	D32	s	error 1004
+cell	A33	s	wbname_local
+cell	B33	s	WbName
+cell	C33	s	local
+cell	D33	s	C1
+cell	A34	s	wbname_sheet_names
+cell	B34	s	WbName
+cell	C34	s	sheet_names
+cell	D34	s	Data!Own
+cell	A35	s	wbname_unqualified
+cell	B35	s	WbName
+cell	C35	s	unqualified
+cell	D35	n	6.0
+cell	A36	s	wbname_app_names
+cell	B36	s	WbName
+cell	C36	s	app_names
+cell	D36	n	6.0
+cell	A37	s	wbname_item
+cell	B37	s	WbName
+cell	C37	s	item
+cell	D37	s	Block
+cell	A38	s	wbname_set
+cell	B38	s	WbName
+cell	C38	s	set
+cell	D38	n	3.0
+cell	A39	s	wbname_typename
+cell	B39	s	WbName
+cell	C39	s	typename
+cell	D39	s	Name
+cell	A40	s	wbname_mid_refers
+cell	B40	s	WbName
+cell	C40	s	mid_refers
+cell	D40	n	0.2
+cell	A41	s	wbname_parts
+cell	B41	s	WbName
+cell	C41	s	parts
+cell	D41	s	A1,C3
+cell	A42	s	wbrun_fn
+cell	B42	s	WbRun
+cell	C42	s	fn
+cell	D42	n	8.0
+cell	A43	s	wbrun_module
+cell	B43	s	WbRun
+cell	C43	s	module
+cell	D43	n	8.0
+cell	A44	s	wbrun_sub
+cell	B44	s	WbRun
+cell	C44	s	sub
+cell	D44	n	5.0
+cell	A45	s	wbrun_byref
+cell	B45	s	WbRun
+cell	C45	s	byref
+cell	D45	n	3.0
+cell	A46	s	wbrun_object
+cell	B46	s	WbRun
+cell	C46	s	object
+cell	D46	n	3.0
+cell	A47	s	wbrun_error
+cell	B47	s	WbRun
+cell	C47	s	error
+cell	D47	s	error 440
+cell	A48	s	wbrun_case
+cell	B48	s	WbRun
+cell	C48	s	case
+cell	D48	n	12.0
+sheet	Data	3	3
+cell	A1	n	1.0
+cell	B1	n	2.0
+cell	C1	s	x
+cell	A2	n	3.0
+cell	B2	n	4.0
+cell	C2	s	y
+cell	A3	n	5.0
+cell	B3	n	6.0
+cell	C3	s	X
+sheet	T	4	3
+cell	B2	s	Name
+cell	C2	s	Rate
+cell	B3	s	Ann
+cell	C3	n	0.1
+cell	B4	s	Bob
+cell	C4	n	0.3
+name	Block	Data	$A$1:$B$3
+name	Data!Own	Data	$C$1
+name	Parts	Data	$A$1,$C$3
+table	T	People	2,2,4,3	true	false	false	Name	Rate
+defined	Block	Data!$A$1:$B$3
+defined	Data!Own	Data!$C$1
+defined	Parts	Data!$A$1,Data!$C$3
+defined	TaxRate	0.2
+defined	Title	"Rates"
+defined	Twice	SUM(Data!$A$1:$A$3)*2
+code	Data	Figures
+case	wbfact_name	D2	WbFact(C2)	b	TRUE
+case	wbfact_active_name	D3	WbFact(C3)	b	TRUE
+case	wbfact_code_name	D4	WbFact(C4)	s	Figures
+case	wbfact_app_name	D5	WbFact(C5)	s	Microsoft Excel
+case	wbfact_app_version	D6	WbFact(C6)	s	16.0
+case	wbfact_app_val_version	D7	WbFact(C7)	b	TRUE
+case	wbfact_path_separator	D8	WbFact(C8)	s	\\
+case	wbfact_decimal	D9	WbFact(C9)	s	.
+case	wbfact_thousands	D10	WbFact(C10)	s	,
+case	wbfact_calculation	D11	WbFact(C11)	n	-4105.0
+case	wbfact_app_value	D12	WbFact(C12)	s	Microsoft Excel
+case	wbfact_app_typename	D13	WbFact(C13)	s	Application
+case	wbfact_intl_xldecimalseparator	D14	WbFact(C14)	s	.
+case	wbfact_intl_xlthousandsseparator	D15	WbFact(C15)	s	,
+case	wbfact_intl_xllistseparator	D16	WbFact(C16)	s	,
+case	wbfact_intl_xldateseparator	D17	WbFact(C17)	s	/
+case	wbfact_intl_xltimeseparator	D18	WbFact(C18)	s	:
+case	wbfact_intl_xldateorder	D19	WbFact(C19)	n	1.0
+case	wbfact_intl_xlrowseparator	D20	WbFact(C20)	s	;
+case	wbfact_intl_xlleftbrace	D21	WbFact(C21)	s	{
+case	wbfact_wb_sheets	D22	WbFact(C22)	n	3.0
+case	wbname_refers	D23	WbName(C23)	s	A1:B3
+case	wbname_refers_to	D24	WbName(C24)	s	=Data!$A$1:$B$3
+case	wbname_refers_const	D25	WbName(C25)	s	=0.2
+case	wbname_refers_text	D26	WbName(C26)	s	="Rates"
+case	wbname_refers_formula	D27	WbName(C27)	s	=SUM(Data!$A$1:$A$3)*2
+case	wbname_refers_range_const	D28	WbName(C28)	s	error 1004
+case	wbname_value	D29	WbName(C29)	s	=0.2
+case	wbname_default	D30	WbName(C30)	s	=0.2
+case	wbname_name	D31	WbName(C31)	s	Block
+case	wbname_missing	D32	WbName(C32)	s	error 1004
+case	wbname_local	D33	WbName(C33)	s	C1
+case	wbname_sheet_names	D34	WbName(C34)	s	Data!Own
+case	wbname_unqualified	D35	WbName(C35)	n	6.0
+case	wbname_app_names	D36	WbName(C36)	n	6.0
+case	wbname_item	D37	WbName(C37)	s	Block
+case	wbname_set	D38	WbName(C38)	n	3.0
+case	wbname_typename	D39	WbName(C39)	s	Name
+case	wbname_mid_refers	D40	WbName(C40)	n	0.2
+case	wbname_parts	D41	WbName(C41)	s	A1,C3
+case	wbrun_fn	D42	WbRun(C42)	n	8.0
+case	wbrun_module	D43	WbRun(C43)	n	8.0
+case	wbrun_sub	D44	WbRun(C44)	n	5.0
+case	wbrun_byref	D45	WbRun(C45)	n	3.0
+case	wbrun_object	D46	WbRun(C46)	n	3.0
+case	wbrun_error	D47	WbRun(C47)	s	error 440
+case	wbrun_case	D48	WbRun(C48)	n	12.0

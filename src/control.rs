@@ -9,6 +9,7 @@ use crate::ops::{self, Promote};
 use crate::range;
 use crate::variant::{Object, Variant};
 use std::cmp::Ordering;
+use std::sync::atomic::{AtomicU64, Ordering as Atomic};
 use std::sync::{Arc, Mutex, PoisonError};
 
 /// The condition of `If`, `ElseIf`, `Do While`, `Case`…: Null counts as
@@ -59,6 +60,52 @@ pub fn raise_from(number: &Variant, source: &Variant, description: &Variant) -> 
     error
 }
 
+/// `Err.Raise number, …, helpfile, helpcontext`: `error` with the help it was
+/// given.
+pub fn with_help(mut error: VbaError, file: &Variant, context: &Variant) -> VbaError {
+    let left_out = |v: &Variant| matches!(v, Variant::Null | Variant::Empty | Variant::Missing);
+    if !left_out(file) {
+        match c_str(file) {
+            Ok(text) => error.help_file = Some(text.to_string()),
+            Err(e) => return e,
+        }
+    }
+    if !left_out(context) {
+        match c_lng(context) {
+            Ok(n) => error.help_context = Some(n),
+            Err(e) => return e,
+        }
+    }
+    error
+}
+
+/// VBA's own help file, where Office puts it.
+const HELP_FILE: &str = r"C:\Program Files\Common Files\Microsoft Shared\VBA\VBA7.1\1033\VbLR6.chm";
+
+/// The help topic of an error number: 1000095, the one for errors a program
+/// makes itself, when VBA has none.
+fn help_topic(number: i32) -> i32 {
+    if number < 0 {
+        // "Automation error": `vbObjectError + n`.
+        return 1_000_440;
+    }
+    let own = crate::error::description(number) != crate::error::description(APPLICATION_DEFINED);
+    1_000_000 + if own { number } else { APPLICATION_DEFINED }
+}
+
+/// "Application-defined or object-defined error".
+const APPLICATION_DEFINED: i32 = 95;
+
+/// The error `Application.Run` gives its caller when the procedure fails,
+/// whatever its number.
+pub fn automation_error(error: VbaError) -> VbaError {
+    // One of the runtime's own goes through as it is.
+    if error.number == crate::error::PENDING || error.number == crate::error::ENDED {
+        return error;
+    }
+    VbaError::new(440)
+}
+
 /// The `Error number` statement: the error to return, error 5 for a number
 /// outside 1 to 65535.
 pub fn error_statement(number: &Variant) -> VbaError {
@@ -100,6 +147,27 @@ pub fn on_index(value: &Variant, labels: usize) -> VbaResult<usize> {
 pub fn not_callable(name: &str, library: &str) -> VbaError {
     let description = format!("Can't call {name} in {library}: Codcel doesn't run Declare'd (DLL) functions");
     VbaError::with_description(453, description)
+}
+
+/// `Debug.Print`: the text goes nowhere, but a value that has none raises the
+/// error VBA gives: 13 for an array, 91 for Nothing, 438 or 450 for an object
+/// without a default value. Null and error values print.
+pub fn debug_print(values: &[Variant]) -> VbaResult<()> {
+    for value in values {
+        match value.default_value() {
+            Variant::Null | Variant::Error(_) | Variant::Missing => {}
+            Variant::Object(Object::Nothing) => return Err(VbaError::new(91)),
+            value => {
+                crate::convert::c_str(&value)?;
+            }
+        }
+    }
+    Ok(())
+}
+
+/// The number in `Spc(n)` or `Tab(n)` of a `Debug.Print`, whatever its size.
+pub fn print_position(n: &Variant) -> VbaResult<Variant> {
+    c_lng(n).map(Variant::Long)
 }
 
 /// `IIf(condition, a, b)`: both `a` and `b` were evaluated already.
@@ -162,10 +230,26 @@ pub enum ObjectType {
     Dictionary,
     Collection,
     Worksheet,
+    Application,
+    WorksheetFunction,
+    ListObject,
+    ListColumn,
+    ListRow,
+    /// No object converted code can hold: always False.
+    Workbook,
 }
 
 /// `TypeOf x Is T`: False for Nothing and for anything that isn't an object.
 pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
+    if let Variant::Object(Object::List(list)) = value {
+        let named = match object_type {
+            ObjectType::ListObject => "ListObject",
+            ObjectType::ListColumn => "ListColumn",
+            ObjectType::ListRow => "ListRow",
+            other => return Variant::Boolean(other == ObjectType::Object),
+        };
+        return Variant::Boolean(list.type_name() == named);
+    }
     let is = matches!(
         (value, object_type),
         (Variant::Object(Object::Range(_)), ObjectType::Range | ObjectType::Object)
@@ -179,9 +263,18 @@ pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
                         | Object::Matches(_)
                         | Object::Match(_)
                         | Object::SubMatches(_)
+                        | Object::Application
+                        | Object::WorksheetFunction
+                        | Object::List(_)
+                        | Object::Name(_)
+                        | Object::Net(_)
+                        | Object::FileSystem
+                        | Object::Attached(_)
                 ),
                 ObjectType::Object
             )
+            | (Variant::Object(Object::Application), ObjectType::Application)
+            | (Variant::Object(Object::WorksheetFunction), ObjectType::WorksheetFunction)
     );
     Variant::Boolean(is)
 }
@@ -224,6 +317,8 @@ pub struct ErrObject {
     number: i32,
     description: String,
     source: Option<String>,
+    help_file: String,
+    help_context: i32,
     /// `Erl`: the last line number passed before the error.
     line: i32,
 }
@@ -234,6 +329,8 @@ impl ErrObject {
         self.number = error.number;
         self.description = error.description.clone();
         self.source = Some(error.source.clone().unwrap_or_default()).filter(|s| !s.is_empty());
+        self.help_file = error.help_file.clone().unwrap_or_else(|| HELP_FILE.to_string());
+        self.help_context = error.help_context.unwrap_or_else(|| help_topic(error.number));
         self.line = 0;
     }
 
@@ -292,6 +389,16 @@ pub fn err_source(project: &str) -> Variant {
     crate::settings::err(|e| e.source(project))
 }
 
+/// `Err.HelpFile`: "" when there is no error.
+pub fn err_help_file() -> Variant {
+    crate::settings::err(|e| Variant::from(e.help_file.as_str()))
+}
+
+/// `Err.HelpContext`, a Long.
+pub fn err_help_context() -> Variant {
+    crate::settings::err(|e| Variant::Long(e.help_context))
+}
+
 /// `Erl`, a Long.
 pub fn erl() -> Variant {
     crate::settings::err(|e| Variant::Long(e.line))
@@ -312,6 +419,14 @@ pub fn err_assign(member: &str, value: &Variant) -> VbaResult<()> {
             let text = c_str(value)?.to_string();
             crate::settings::err(|e| e.source = Some(text));
         }
+        "helpfile" => {
+            let text = c_str(value)?.to_string();
+            crate::settings::err(|e| e.help_file = text);
+        }
+        "helpcontext" => {
+            let n = c_lng(value)?;
+            crate::settings::err(|e| e.help_context = n);
+        }
         _ => return Err(VbaError::new(438)),
     }
     Ok(())
@@ -330,15 +445,42 @@ pub struct Shared {
     initial: fn() -> Variant,
     /// Made on first use: in an `Arc`, for [`crate::journal`] to put it back.
     value: std::sync::OnceLock<Arc<Mutex<Variant>>>,
+    /// How many times [`end`] had run when the value was last used; None for
+    /// an object's field, which `End` leaves alone.
+    ends: Option<AtomicU64>,
+}
+
+/// How many times [`end`] has run.
+static ENDS: AtomicU64 = AtomicU64::new(0);
+
+/// The `End` statement: stops the function, whose cell shows `#VALUE!`, past
+/// every error handler. Every module-level and `Static` variable is as at the
+/// start when next used.
+pub fn end() -> VbaError {
+    ENDS.fetch_add(1, Atomic::SeqCst);
+    VbaError::new(crate::error::ENDED)
 }
 
 impl Shared {
     pub const fn new(initial: fn() -> Variant) -> Shared {
-        Shared { initial, value: std::sync::OnceLock::new() }
+        Shared { initial, value: std::sync::OnceLock::new(), ends: Some(AtomicU64::new(0)) }
+    }
+
+    /// A field of an object.
+    pub(crate) const fn field(initial: fn() -> Variant) -> Shared {
+        Shared { initial, value: std::sync::OnceLock::new(), ends: None }
     }
 
     fn cell(&self) -> &Arc<Mutex<Variant>> {
-        self.value.get_or_init(|| Arc::new(Mutex::new((self.initial)())))
+        let cell = self.value.get_or_init(|| Arc::new(Mutex::new((self.initial)())));
+        if let Some(seen) = &self.ends {
+            let ends = ENDS.load(Atomic::SeqCst);
+            if seen.swap(ends, Atomic::SeqCst) != ends {
+                let old = std::mem::replace(&mut *cell.lock().unwrap_or_else(PoisonError::into_inner), (self.initial)());
+                drop(old);
+            }
+        }
+        cell
     }
 
     /// The value, leaving none; None when it was never used.
