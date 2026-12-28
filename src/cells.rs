@@ -4,6 +4,7 @@
 //! comments and hyperlinks. All as the workbook was saved, except that a
 //! constant's `Formula` and every `Text` are of the cell's current value.
 
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -46,6 +47,8 @@ struct Style {
     vertical: i32,
     wrap: bool,
     locked: bool,
+    /// Typed after a `'`.
+    quoted: bool,
 }
 
 impl Default for Style {
@@ -65,6 +68,7 @@ impl Default for Style {
             vertical: -4107,
             wrap: false,
             locked: true,
+            quoted: false,
         }
     }
 }
@@ -152,6 +156,22 @@ impl CellFacts {
         Some(sheet.style(row, column).number_format)
     }
 
+    /// The formula a cell was saved with, with its `=`; None for the cells one spilled into.
+    pub(crate) fn formula_text(&self, sheet: &str, row: u32, column: u32) -> Option<String> {
+        self.sheet(sheet)?.formula(row, column).map(|(formula, _)| format!("={formula}"))
+    }
+
+    /// Every formula, with its sheet.
+    pub(crate) fn formulas(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.sheets.iter().flat_map(|s| s.formulas.values().map(|formula| (s.name.as_str(), formula.as_str())))
+    }
+
+    /// The text a cell shows with a value and a number format.
+    pub(crate) fn text(&self, sheet: &str, at: (u32, u32), value: &Variant, format: &str) -> VbaResult<String> {
+        let cells = self.sheet(sheet).ok_or_else(|| unknown(sheet))?;
+        Ok(shown(value, format, cells.room(at.1)))
+    }
+
     fn sheet(&self, name: &str) -> Option<&Arc<SheetCells>> {
         self.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(name))
     }
@@ -168,6 +188,16 @@ impl CellFacts {
     /// Whether a cell was saved without a formula, its own or an array's.
     pub(crate) fn is_constant(&self, sheet: &str, row: u32, column: u32) -> bool {
         self.sheet(sheet).is_none_or(|s| s.array_at(row, column).is_none() && !s.formulas.contains_key(&(row, column)))
+    }
+
+    /// Whether what a cell was saved with was typed after a `'`.
+    pub(crate) fn is_quoted(&self, sheet: &str, row: u32, column: u32) -> bool {
+        self.sheet(sheet).is_some_and(|s| s.style(row, column).quoted)
+    }
+
+    /// Whether a column is hidden.
+    pub(crate) fn hides_column(&self, sheet: &str, column: u32) -> bool {
+        self.sheet(sheet).is_some_and(|s| s.hidden_columns.iter().any(|(a, b)| (*a..=*b).contains(&column)))
     }
 
     /// Whether one of the rows is hidden.
@@ -213,6 +243,7 @@ impl SheetCells {
                     vertical: whole(17),
                     wrap: is(18),
                     locked: is(19),
+                    quoted: is(20),
                 };
                 self.styles.insert(number(1), style);
             }
@@ -308,9 +339,11 @@ struct Place<'a> {
 fn known(sheet: &Arc<dyn Sheet>) -> VbaResult<Arc<SheetCells>> {
     let facts = settings::current(|s| s.workbook.facts.clone());
     let found = facts.cells.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(sheet.name()));
-    found.cloned().ok_or_else(|| {
-        VbaError::with_description(1004, format!("What the workbook says of the cells of {} is not known", sheet.name()))
-    })
+    found.cloned().ok_or_else(|| unknown(sheet.name()))
+}
+
+fn unknown(sheet: &str) -> VbaError {
+    VbaError::with_description(1004, format!("What the workbook says of the cells of {sheet} is not known"))
 }
 
 fn place(target: &Variant) -> VbaResult<Place<'_>> {
@@ -319,6 +352,7 @@ fn place(target: &Variant) -> VbaResult<Place<'_>> {
         Variant::Object(object) if *object != Object::Nothing => return Err(VbaError::new(NO_SUCH_MEMBER)),
         other => return Err(range::not_a_range(other)),
     };
+    range::check_moved(range)?;
     let (Some((top, left)), Some(sheet)) = (range.origin, range.sheet.clone()) else {
         return Err(VbaError::with_description(1004, "Where the Range's cells are is not known"));
     };
@@ -341,10 +375,13 @@ impl Place<'_> {
         self.sheet.live().is_some_and(|live| self.each().iter().any(|(row, column)| live.is_reformatted(*row, *column)))
     }
 
-    /// The formula of a cell, unless a macro has written over it.
-    fn formula(&self, row: u32, column: u32) -> Option<(&str, bool)> {
+    /// The formula of a cell, or the one a macro has written over it.
+    fn formula(&self, row: u32, column: u32) -> Option<(Cow<'_, str>, bool)> {
+        if let Some(new) = self.sheet.live().and_then(|live| live.new_formula(row, column, false)) {
+            return Some((new.into(), false));
+        }
         let gone = self.sheet.live().is_some_and(|live| live.is_overwritten(row, column));
-        if gone { None } else { self.cells.formula(row, column) }
+        if gone { None } else { self.cells.formula(row, column).map(|(formula, entered)| (formula.into(), entered)) }
     }
 
     fn is_one(&self) -> bool {
@@ -395,7 +432,7 @@ impl Place<'_> {
 }
 
 /// A constant as `Formula` gives it, in the same way everywhere.
-fn constant(value: &Variant) -> String {
+pub(crate) fn constant(value: &Variant) -> String {
     match value {
         Variant::Empty | Variant::Null | Variant::Missing => String::new(),
         Variant::Boolean(b) => if *b { "TRUE" } else { "FALSE" }.to_string(),
@@ -440,7 +477,7 @@ pub fn formula(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
     let place = place(target)?;
     place.values(|row, column, value| {
         Variant::from(match place.formula(row, column) {
-            Some((formula, _)) if r1c1 => format!("={}", relative(formula, row, column)),
+            Some((formula, _)) if r1c1 => format!("={}", relative(&formula, row, column)),
             Some((formula, _)) => format!("={formula}"),
             None if place.cells.array_at(row, column).is_some() => String::new(),
             None => constant(value),
@@ -577,7 +614,10 @@ fn lines(first: &str, last: &str) -> Option<Lines> {
 pub fn number_format(target: &Variant) -> VbaResult<Variant> {
     let place = place(target)?;
     if place.is_reformatted() {
-        return Err(VbaError::with_description(1004, "Codcel doesn't know the number format a macro gave a cell"));
+        let formats: Option<Vec<String>> = place.each().iter().map(|at| place.sheet.live().and_then(|live| live.format_of(*at))).collect();
+        let formats = formats.ok_or_else(|| VbaError::with_description(1004, "Codcel doesn't know the number format a macro gave a cell"))?;
+        let same = formats.windows(2).all(|pair| pair[0] == pair[1]);
+        return Ok(formats.first().filter(|_| same).map_or(Variant::Null, |format| Variant::from(format.as_str())));
     }
     Ok(place.style(|s| s.number_format.clone()))
 }
@@ -728,6 +768,21 @@ pub fn merge_area(target: &Variant) -> VbaResult<Variant> {
 pub fn itself(target: &Variant) -> VbaResult<Variant> {
     place(target).map(|_| target.clone())
 }
+
+/// `r.SpecialCells(kind, value)` in a macro, and as [`itself`] in a function called from a cell.
+pub fn special(target: &Variant, kind: &Variant, value: Option<&Variant>) -> VbaResult<Variant> {
+    let Variant::Object(Object::Range(range)) = target else { return itself(target) };
+    range::check_moved(range)?;
+    let Some(sheet) = range.sheet.as_ref().filter(|s| s.live().is_some_and(|live| !live.is_calculating())) else { return itself(target) };
+    if crate::convert::c_lng(&kind.default_value())? == LAST_CELL {
+        return last_cell(target);
+    }
+    let areas = sheet.live().map_or(Ok(Vec::new()), |live| live.special_cells(range, kind, value))?;
+    crate::live::range_of(sheet, &areas)
+}
+
+/// `xlCellTypeLastCell`.
+const LAST_CELL: i32 = 11;
 
 /// `r.SpecialCells(xlLastCell)`: in a macro the last cell of the sheet's used
 /// range, and as [`itself`] in a function called from a cell.

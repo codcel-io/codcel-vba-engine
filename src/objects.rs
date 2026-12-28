@@ -389,6 +389,11 @@ pub(crate) fn no_arguments(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> V
     Ok(())
 }
 
+/// The value of a `Set`: error 424 for one that isn't an object.
+pub fn an_object(value: Variant) -> VbaResult<Variant> {
+    if matches!(value, Variant::Object(_)) { Ok(value) } else { Err(VbaError::new(424)) }
+}
+
 /// The object a member is called on: error 91 for Nothing, 424 for a value
 /// that isn't an object.
 fn object(target: &Variant) -> VbaResult<&Object> {
@@ -440,7 +445,8 @@ fn call_with(
             method if crate::live::METHODS.contains(&method) => {
                 let Object::Range(range) = object(target)? else { return Err(VbaError::new(NO_SUCH_MEMBER)) };
                 crate::live::call(range, method, args, named)?;
-                Ok(Variant::Empty)
+                // `Replace` says so whether it finds anything or not.
+                Ok(if method == "replace" { Variant::Boolean(true) } else { Variant::Empty })
             }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
@@ -635,7 +641,8 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
                 }
                 ("comparemode", []) => {
                     let mode = c_lng(&value)?;
-                    if mode < 0 || data.len > 0 {
+                    // The mode it has already is no change.
+                    if mode < 0 || (data.len > 0 && mode != data.mode) {
                         return Err(VbaError::invalid_call());
                     }
                     data.mode = mode;
@@ -787,6 +794,7 @@ mod tests {
         assert_eq!(call0(&d, "Exists", vec![Variant::Single(0.1)]), Ok(Variant::Boolean(false)));
         assert_eq!(call0(&d, "Exists", vec![Variant::Empty]), Ok(Variant::Boolean(false)));
         assert_eq!(let_member(&d, "CompareMode", vec![], &Variant::Long(1), false), Err(VbaError::invalid_call()));
+        assert_eq!(let_member(&d, "CompareMode", vec![], &Variant::Long(0), false), Ok(()));
         call0(&d, "RemoveAll", vec![]).unwrap_or_default();
         let_member(&d, "CompareMode", vec![], &Variant::Long(1), false).unwrap_or_default();
         call0(&d, "Add", vec!["Ab".into(), 1.0.into()]).unwrap_or_default();

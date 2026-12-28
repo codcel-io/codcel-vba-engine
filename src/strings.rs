@@ -320,11 +320,13 @@ pub fn split(s: &Variant, delimiter: Option<&Variant>, limit: Option<&Variant>, 
     Ok(string_array(parts))
 }
 
-/// `Join(array[, delimiter])`: a one-dimensional array's items as text.
+/// `Join(array[, delimiter])`: a one-dimensional array's items as text; error 5 for any other array.
 pub fn join(array: &Variant, delimiter: Option<&Variant>) -> VbaResult<Variant> {
     let Variant::Array(array) = array else { return Err(VbaError::type_mismatch()) };
-    if array.dimensions() != 1 {
-        return Err(VbaError::type_mismatch());
+    // An array without a size gives an empty text; one of numbers, dates or logicals isn't joined.
+    let is_joined = matches!(array.element, VbaType::Variant | VbaType::String | VbaType::FixedString(_) | VbaType::Object);
+    if array.dimensions() > 1 || !is_joined {
+        return Err(VbaError::invalid_call());
     }
     let delimiter = match given(delimiter) {
         None => VbaString::from(" "),

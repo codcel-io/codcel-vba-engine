@@ -11,6 +11,21 @@ Code converted by this version of Codcel needs this version of the engine.
 
 ### Added
 
+- Macros: `Range.Replace`, `FindNext`, `FindPrevious`, `SpecialCells` and `Cut`. A search starts from the settings
+  of the one before it, as in Excel.
+- Macros: answers to `MsgBox`, `InputBox` and `Application.InputBox` (`LiveWorkbook::answer`), and arguments
+  (`live::argument`, `live::given`, `live::read_argument`).
+- Macros: formulas the workbook wasn't saved with, when their text is in a macro's code
+  (`LiveWorkbook::with_formulas`, `live::WrittenFormula`, `live::written_area`). `ChangedCell` has the kind `formula`.
+  Row and column numbers, other numbers, texts in quotes and sheet names can be added to the text while the macro runs.
+  The text can be built up in a variable over several statements, in an array of up to three
+  dimensions item by item, and in a `Collection` or `Dictionary`, also by another procedure.
+- Fixed: a macro that writes a `String` array to cells (also one from `Split`) puts its items in as text, as Excel does,
+  and not as if they were typed. The items of `Date` and `Currency` arrays are numbers, without a new number format.
+- Fixed: setting a `Dictionary`'s `CompareMode` to what it is already is no error when it has entries, as in Excel.
+- Fixed: `Join` of an array of numbers, dates or logicals (`As Long`), or of two dimensions, is error 5, as in Excel,
+  and an array without a size gives an empty text.
+- Macros: `Formula` and `FormulaR1C1` show the numbers in a formula the macro wrote as Excel does (`1.50` as `1.5`).
 - Class modules: objects with fields, methods, properties, default members and
   `Class_Initialize`, called directly or found at run time (`class`).
 - `VBScript.RegExp`, `MatchCollection`, `Match` and `SubMatches`, following

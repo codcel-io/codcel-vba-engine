@@ -27,16 +27,28 @@ pub(crate) fn not_a_range(value: &Variant) -> VbaError {
 
 fn range(value: &Variant) -> VbaResult<&Range> {
     match value {
-        Variant::Object(Object::Range(range)) => Ok(range),
+        Variant::Object(Object::Range(range)) => check_moved(range).map(|()| range),
         _ => Err(not_a_range(value)),
     }
+}
+
+/// An error for a Range whose cells a macro has cut since: Excel moves it with them.
+pub(crate) fn check_moved(range: &Range) -> VbaResult<()> {
+    let moved = |r: &Range| {
+        let live = r.sheet.as_ref().and_then(|s| s.live());
+        live.is_some_and(|live| live.has_moved(r))
+    };
+    if moved(range) || range.more.iter().any(moved) {
+        return Err(VbaError::with_description(1004, "Codcel can't follow a Range to where its cells were cut to: use the cells there"));
+    }
+    Ok(())
 }
 
 /// A Range, or a worksheet as the Range of no cells at its A1, from which
 /// `.Cells(i, j)` and `.Range("B2")` reach cells.
 fn reach(value: &Variant) -> VbaResult<Cow<'_, Range>> {
     match value {
-        Variant::Object(Object::Range(range)) => Ok(Cow::Borrowed(range)),
+        Variant::Object(Object::Range(range)) => check_moved(range).map(|()| Cow::Borrowed(range)),
         Variant::Object(Object::Worksheet(sheet)) => Ok(Cow::Owned(sheet.top_left())),
         _ => Err(not_a_range(value)),
     }
@@ -777,6 +789,7 @@ pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) ->
     let corners = |v: &Variant| -> VbaResult<((i64, i64), (i64, i64))> {
         match v {
             Variant::Object(Object::Range(r)) => {
+                check_moved(r)?;
                 let unknown = || VbaError::with_description(1004, "The range's position is not known");
                 let (top, left) = r.origin.ok_or_else(unknown)?;
                 let (top, left) = (i64::from(top), i64::from(left));
@@ -898,6 +911,13 @@ fn sheet_given(workbook: &settings::Workbook, name: &str, text: &str) -> VbaResu
 pub(crate) fn area_of(sheet: &Arc<dyn Sheet>, (top, left, bottom, right): (u32, u32, u32, u32)) -> VbaResult<Variant> {
     let corners = (i64::from(top), i64::from(left), i64::from(bottom), i64::from(right));
     absolute(&Worksheet { sheet: sheet.clone() }.top_left(), corners, true).map(object)
+}
+
+/// The place of `$B$2:$C$9`; None for anything else.
+pub(crate) fn area_in(text: &str) -> Option<(u32, u32, u32, u32)> {
+    let ((top, left), (bottom, right)) = parse_address(text)?;
+    let one = |n: i64| u32::try_from(n).ok();
+    Some((one(top)?, one(left)?, one(bottom)?, one(right)?))
 }
 
 /// The row and column of a Range's first cell.

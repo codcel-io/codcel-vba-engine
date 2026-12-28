@@ -111,7 +111,8 @@ impl Worksheet {
     /// The sheet as a Range of no cells at A1, from which `Cells(i, j)` and
     /// `Range("B2")` reach its cells.
     pub fn top_left(&self) -> Range {
-        Range { values: Vec::new(), origin: Some((1, 1)), sheet: Some(self.sheet.clone()), ..Range::default() }
+        let cuts = self.sheet.live().map_or(0, crate::live::LiveSheet::cuts);
+        Range { values: Vec::new(), origin: Some((1, 1)), sheet: Some(self.sheet.clone()), cuts, ..Range::default() }
     }
 }
 
@@ -228,6 +229,10 @@ pub struct Range {
     /// The areas after the first (`Range("A1,C3:D4")`, `Union`). Everything
     /// else here is the first's, whose place and value are the Range's own.
     pub more: Vec<Range>,
+    /// How many times the macro had cut cells when the Range was made.
+    // Public so that other crates can build a Range with `..Range::default()`.
+    #[doc(hidden)]
+    pub cuts: usize,
 }
 
 impl std::fmt::Debug for Range {
@@ -316,6 +321,7 @@ impl Range {
         if !self.unread {
             return Ok(std::borrow::Cow::Borrowed(self));
         }
+        crate::range::check_moved(self)?;
         let read = self.read_block(1, 1, self.rows() as i64, self.columns() as i64)?;
         Ok(std::borrow::Cow::Owned(Range { unit: self.unit, ..read }))
     }
@@ -323,6 +329,14 @@ impl Range {
     /// Whether the Range is on a sheet whose cells a macro changes.
     fn is_live(&self) -> bool {
         self.origin.is_some() && self.sheet.as_ref().is_some_and(|s| s.live().is_some())
+    }
+
+    /// How many cuts a Range made from this one has seen.
+    fn stamp(&self) -> usize {
+        match self.sheet.as_ref().and_then(|s| s.live()) {
+            Some(live) if !live.has_moved(self) => live.cuts(),
+            _ => self.cuts,
+        }
     }
 
     /// As [`Range::block`], without reading the cells.
@@ -338,6 +352,7 @@ impl Range {
             sheet: self.sheet.clone(),
             size: Some((rows as usize, columns as usize)),
             unread: true,
+            cuts: self.stamp(),
             ..Range::default()
         })
     }
@@ -360,6 +375,7 @@ impl Range {
             values: vec![vec![self.value_at(row, column)?]],
             origin: self.origin.map(|_| (absolute_row as u32, absolute_column as u32)),
             sheet: self.sheet.clone(),
+            cuts: self.cuts,
             ..Range::default()
         })
     }
@@ -437,7 +453,7 @@ impl Range {
         let size = ((read_rows, read_columns) != (rows.max(0), columns.max(0)))
             .then_some((rows.max(0) as usize, columns.max(0) as usize));
         let origin = (origin.0 as u32, origin.1 as u32);
-        Ok(Range { values, origin: self.origin.map(|_| origin), sheet: self.sheet.clone(), size, ..Range::default() })
+        Ok(Range { values, origin: self.origin.map(|_| origin), sheet: self.sheet.clone(), size, cuts: self.stamp(), ..Range::default() })
     }
 
     /// What `For Each` gives: every cell, row by row, or every row or column.

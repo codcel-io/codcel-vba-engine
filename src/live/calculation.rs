@@ -3,6 +3,7 @@
 //! worked out when it is read, from what the cells held then, or it is the value the cell was given
 //! since, by `Range.Calculate` or by a copy of a formula, which brings its value.
 
+use super::formulas::{calculation_of, NewFormula};
 use super::{date_value, wait, within, AnyError, Area, LiveSheet, LiveWorkbook, Look, Place};
 use crate::boundary::to_cell_value;
 use crate::convert::c_lng;
@@ -38,13 +39,19 @@ enum View {
     Part(HashSet<Key>),
 }
 
+/// By sheet and column, the values of its rows that are kept.
+type Columns = HashMap<(usize, u32), Vec<Option<Value>>>;
+
 /// The formula cells calculated from one view of the workbook. It lasts until the view changes.
 pub(super) struct Calculation {
     book: Weak<LiveWorkbook>,
+    own: Weak<Calculation>,
     view: View,
     /// It keeps what the formulas share.
     input: Arc<Input>,
     values: Mutex<HashMap<Key, Value>>,
+    /// The values of the cells of a column, by its sheet and number, for the formulas that read many.
+    columns: Mutex<Columns>,
     /// Those being calculated, which can't be read.
     calculating: Mutex<Vec<Key>>,
 }
@@ -54,6 +61,8 @@ pub(super) struct Calculation {
 pub(super) struct Manual {
     /// What the cells changed since the last calculation held then: None for a formula.
     before: HashMap<Key, Option<(Variant, Look)>>,
+    /// Of those with a formula the macro had written, which.
+    new: HashMap<Key, Arc<NewFormula>>,
     /// The values formula cells were given since.
     values: HashMap<Key, Value>,
     last: Option<Arc<Calculation>>,
@@ -61,8 +70,11 @@ pub(super) struct Manual {
 
 impl Manual {
     /// Notes that a cell will change; with `content` what it holds, not only how it looks.
-    pub(super) fn note(&mut self, key: Key, held: Option<(Variant, Look)>, content: bool) {
-        self.before.entry(key).or_insert(held);
+    pub(super) fn note(&mut self, key: Key, held: Option<(Variant, Look)>, content: bool, new: Option<&Arc<NewFormula>>) {
+        self.before.entry(key).or_insert_with(|| {
+            self.new.extend(new.map(|new| (key, new.clone())));
+            held
+        });
         if content {
             self.values.remove(&key);
         }
@@ -96,7 +108,7 @@ impl Calculation {
             // A clone has caches of its own.
             let mut input = book.input.clone();
             input.set_live(own.clone());
-            Calculation { book: book.own.clone(), view, input: Arc::new(input), values: Mutex::default(), calculating: Mutex::default() }
+            Calculation { book: book.own.clone(), own: own.clone(), view, input: Arc::new(input), values: Mutex::default(), columns: Mutex::default(), calculating: Mutex::default() }
         })
     }
 
@@ -128,15 +140,87 @@ impl Calculation {
         }
     }
 
+    /// The formula the macro wrote in a cell, in this view.
+    pub(super) fn new_formula(&self, book: &LiveWorkbook, key: Key) -> Option<Arc<NewFormula>> {
+        let state = book.state();
+        match state.manual.as_ref().filter(|manual| self.view == View::Last && manual.before.contains_key(&key)) {
+            Some(manual) => manual.new.get(&key).cloned(),
+            None => state.sheets[key.0].new.get(&key.1).cloned(),
+        }
+    }
+
+    /// Whether this works out the cell, and not only gives the value it has.
+    pub(super) fn calculates(&self, key: Key) -> bool {
+        !matches!(&self.view, View::Part(wanted) if !wanted.contains(&key))
+    }
+
+    pub(super) fn is_done(&self, key: Key) -> bool {
+        locked(&self.values).contains_key(&key)
+    }
+
+    /// Whether the cell is being calculated.
+    pub(super) fn is_open(&self, key: Key) -> bool {
+        locked(&self.calculating).contains(&key)
+    }
+
+    /// The values kept of the rows `(first, last)` of a column.
+    pub(super) fn kept(&self, sheet: usize, column: u32, (first, last): (u32, u32)) -> Vec<Option<Value>> {
+        let columns = locked(&self.columns);
+        let kept = columns.get(&(sheet, column)).map_or(&[][..], |kept| kept.as_slice());
+        (first..=last).map(|row| kept.get(row as usize).cloned().flatten()).collect()
+    }
+
+    /// Keeps values of a column. With manual calculation the cells can change while this lasts.
+    pub(super) fn keep(&self, sheet: usize, column: u32, values: Vec<(u32, Value)>) {
+        let Some(last) = values.last().map(|(row, _)| *row as usize) else { return };
+        if self.book.upgrade().is_none_or(|book| book.is_manual()) {
+            return;
+        }
+        let mut columns = locked(&self.columns);
+        let kept = columns.entry((sheet, column)).or_default();
+        if kept.len() <= last {
+            kept.resize(last + 1, None);
+        }
+        for (row, value) in values {
+            kept[row as usize] = Some(value);
+        }
+    }
+
+    /// How many cells are being calculated.
+    pub(super) fn depth(&self) -> usize {
+        locked(&self.calculating).len()
+    }
+
+    /// The value of a cell for a formula the macro wrote.
+    pub(super) fn value_of(&self, key: Key) -> VbaResult<Value> {
+        let book = self.book.upgrade().ok_or_else(|| VbaError::with_description(1004, "the macro has ended"))?;
+        if book.state().sheets[key.0].unreadable.contains(&key.1) {
+            return Err(super::unreadable(book.sheets[key.0].name, key.1));
+        }
+        match self.held(&book, key) {
+            Some(value) => Ok(calculated_from(&value)),
+            None => self.formula(&book, key).map(first),
+        }
+    }
+
     /// Calculates a formula cell, or gives the value it had.
-    fn calculated(&self, book: &LiveWorkbook, key: Key) -> VbaResult<Value> {
+    pub(super) fn calculated(&self, book: &LiveWorkbook, key: Key) -> VbaResult<Value> {
         if let Some(value) = locked(&self.values).get(&key) {
             return Ok(value.clone());
+        }
+        let new = self.own.upgrade().zip(self.new_formula(book, key));
+        if let Some((own, _)) = &new {
+            own.prepare(book, key)?;
         }
         let (sheet, at) = (book.sheets[key.0].name, key.1);
         {
             let mut calculating = locked(&self.calculating);
             if calculating.contains(&key) {
+                let is_new = new.is_some() || calculating.iter().any(|key| self.new_formula(book, *key).is_some());
+                drop(calculating);
+                if is_new {
+                    return Err(book.stop_for(key, "it refers to itself, or to a cell that refers to it"));
+                }
                 let name = format!("{sheet}!{}{}", column_letters(at.1), at.0);
                 return Err(VbaError::with_description(1004, format!("{name}'s formula needs the result of the function reading it")));
             }
@@ -152,9 +236,14 @@ impl Calculation {
             }
         }
         let done = Done(book, self);
-        let result = wait((book.calculate)(&self.input, sheet, at.0, at.1));
+        let value = match new {
+            Some((own, new)) => own.of_new(book, key, &new)?,
+            None => {
+                let result = wait((book.calculate)(&self.input, sheet, at.0, at.1));
+                result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref())))
+            }
+        };
         drop(done);
-        let value = result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref())));
         locked(&self.values).insert(key, value.clone());
         Ok(value)
     }
@@ -164,7 +253,8 @@ impl LiveCells for Calculation {
     fn cell(&self, sheet: &str, row: u32, column: u32) -> Value {
         let Some(book) = self.book.upgrade() else { return Value::None };
         let Some(sheet) = book.position(sheet) else { return Value::None };
-        self.held(&book, (sheet, (row, column))).map_or(Value::None, |value| calculated_from(&value))
+        // A formula the macro wrote, which stopped the macro if it can't be calculated.
+        self.value_of((sheet, (row, column))).unwrap_or(Value::Error(ExcelError::Value))
     }
 
     fn written(&self, sheet: &str, row: u32, column: u32) -> Option<Value> {
@@ -173,6 +263,7 @@ impl LiveCells for Calculation {
         match (self.held(&book, key), &self.view) {
             (Some(value), _) => Some(calculated_from(&value)),
             (None, View::Part(wanted)) if !wanted.contains(&key) => Some(book.shown(key).unwrap_or(Value::Error(ExcelError::Value))),
+            (None, _) if self.new_formula(&book, key).is_some() => Some(self.formula(&book, key).unwrap_or(Value::Error(ExcelError::Value))),
             _ => None,
         }
     }
@@ -239,6 +330,15 @@ impl LiveWorkbook {
         (state.now, state.manual, state.semiautomatic) = (None, None, false);
     }
 
+    /// Calculates a formula that was typed, which Excel does with manual calculation too.
+    pub(super) fn calculate_one(&self, key: Key) -> VbaResult<()> {
+        if self.is_manual() {
+            let value = Calculation::new(self, View::Part(HashSet::from([key]))).calculated(self, key)?;
+            self.give([(key, value)]);
+        }
+        Ok(())
+    }
+
     /// Calculates the formula cells of `areas`, or of the whole sheet. The other formulas they
     /// need keep the values they have.
     pub(super) fn calculate_part(&self, sheet: usize, areas: Option<&[Area]>) -> VbaResult<()> {
@@ -292,7 +392,7 @@ impl LiveSheet {
 
 /// The sheet `name` of the workbook `input` calculates, for a function called from one of its cells.
 pub fn sheet_of(input: &Input, name: &str) -> Result<Arc<dyn Sheet>, AnyError> {
-    let by = input.live()?.as_any().downcast::<Calculation>().map_err(|_| "not a macro's workbook")?;
+    let by = calculation_of(input)?;
     let book = by.book.upgrade().ok_or("the macro has ended")?;
     let at = book.position(name).ok_or_else(|| format!("The macro wasn't given the sheet {name}"))?;
     Ok(Arc::new(LiveSheet { book, at, by: Some(by) }))

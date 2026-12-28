@@ -12,6 +12,7 @@ use crate::error::{VbaError, VbaResult};
 use crate::range::application_error;
 use crate::text::date_time_to_serial;
 use crate::variant::{Currency, Variant};
+use crate::vba_string::VbaString;
 use chrono::{Datelike, NaiveDate};
 
 /// The number format of a cell, as far as writing to it and reading it back
@@ -78,7 +79,7 @@ impl Look {
         Some(Some(look))
     }
 
-    fn is_date(self) -> bool {
+    pub(crate) fn is_date(self) -> bool {
         matches!(self, Look::Date | Look::KeptDate)
     }
 
@@ -173,11 +174,87 @@ pub(crate) fn enter(value: &Variant, look: Look, value2: bool) -> VbaResult<(Var
     }
 }
 
+/// What a cell holds of an item of a `String` array: the text as it is, whatever it looks like.
+pub(crate) fn given_text(text: &VbaString) -> Variant {
+    if text.is_empty() {
+        return Variant::Empty;
+    }
+    let text = if text.len() > 32_767 { text.slice(0, 32_767) } else { text.clone() };
+    match text.to_string_lossy().strip_prefix('\'') {
+        Some(rest) => Variant::from(rest),
+        None => Variant::String(text),
+    }
+}
+
 fn date_look(serial: f64, look: Look) -> Look {
     match () {
         () if (0.0..1.0).contains(&serial) => Look::Time,
         () if look.is_date() => look,
         () => Look::Date,
+    }
+}
+
+/// How the formula bar shows a number, by its cell's format.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Edits {
+    Number,
+    Percent,
+    Date,
+    Time,
+}
+
+impl Edits {
+    /// Of a number format.
+    pub(crate) fn of(format: &str) -> Edits {
+        let mut plain = String::new();
+        let mut chars = format.chars();
+        while let Some(c) = chars.next() {
+            match c {
+                '"' => while chars.next().is_some_and(|c| c != '"') {},
+                '\\' | '_' | '*' => drop(chars.next()),
+                '[' => {
+                    let inside: String = chars.by_ref().take_while(|c| *c != ']').collect();
+                    if !inside.is_empty() && inside.chars().all(|c| matches!(c.to_ascii_lowercase(), 'h' | 'm' | 's')) {
+                        plain.push('h');
+                    }
+                }
+                ';' => break,
+                c => plain.push(c.to_ascii_lowercase()),
+            }
+        }
+        match () {
+            () if plain.contains("general") => Edits::Number,
+            () if has_date(format) => Edits::Date,
+            () if plain.contains(['h', 's']) => Edits::Time,
+            () if plain.contains('%') => Edits::Percent,
+            () => Edits::Number,
+        }
+    }
+}
+
+/// A number as the formula bar has it, in US English: `3/5/2024  6:00:00 AM`, `12.5%`.
+pub(crate) fn edits_as(n: f64, edits: Edits) -> String {
+    let number = |n: f64| crate::cells::constant(&Variant::Double(n));
+    match edits {
+        Edits::Percent => format!("{}%", number(n * 100.0)),
+        Edits::Date | Edits::Time if (0.0..2_958_466.0).contains(&n) => {
+            let time = crate::text::serial_to_date_time(n).format("%-I:%M:%S %p").to_string();
+            if edits == Edits::Time && n < 1.0 {
+                return time;
+            }
+            // Excel's first day is 0 January 1900, and it has a 29 February 1900.
+            let day = match n as u32 {
+                60 => "2/29/1900".to_string(),
+                day @ 32..=59 => format!("2/{}/1900", day - 31),
+                day @ 0..=31 => format!("1/{day}/1900"),
+                _ => {
+                    let at = crate::text::serial_to_date_time(n);
+                    format!("{}/{}/{}", at.month(), at.day(), at.year())
+                }
+            };
+            if n.fract() == 0.0 { day } else { format!("{day}  {time}") }
+        }
+        _ => number(n),
     }
 }
 
@@ -258,6 +335,11 @@ pub(crate) fn number_in(text: &str) -> Option<f64> {
     number(text).or_else(|| date_or_time(text, Look::General)).map(|(n, _)| n)
 }
 
+/// The number a text is, without a currency, as [`number`] reads it.
+pub(crate) fn plain_number(text: &str) -> Option<f64> {
+    number(text).filter(|_| !text.contains('$')).map(|(n, _)| n)
+}
+
 /// A number as typed, and the format it brings: `-1,234.5`, `$5`, `(5)`, `10%`, `1e3`, `1 1/2`.
 fn number(text: &str) -> Option<(f64, Option<Look>)> {
     let text = text.trim_matches(' ');
@@ -315,7 +397,18 @@ fn number(text: &str) -> Option<(f64, Option<Look>)> {
     if !groups.all(|g| g.len() >= 3 && g.bytes().all(|b| b.is_ascii_digit())) {
         return None;
     }
-    let digits = format!("{}.{decimals}0e{}", if whole.is_empty() { "0".to_string() } else { whole.replace(',', "") }, exponent.unwrap_or("0"));
+    // Excel takes 15 digits.
+    let mut kept = 0;
+    let mut first_digits = |part: &str| -> String {
+        let digit = |c: char| {
+            kept += usize::from(kept > 0 || c != '0');
+            if kept > 15 { '0' } else { c }
+        };
+        part.chars().map(digit).collect()
+    };
+    let whole = first_digits(&whole.replace(',', ""));
+    let decimals = first_digits(decimals);
+    let digits = format!("{}.{decimals}0e{}", if whole.is_empty() { "0".to_string() } else { whole }, exponent.unwrap_or("0"));
     let mut n: f64 = digits.parse().ok().filter(|n: &f64| n.is_finite())?;
     n += fraction.unwrap_or(0.0);
     if percent {
@@ -448,6 +541,20 @@ fn date(text: &str) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn numbers_in_the_formula_bar() {
+        let of = |n: f64, format: &str| edits_as(n, Edits::of(format));
+        assert_eq!(of(45_356.0, "d mmm yyyy"), "3/5/2024");
+        assert_eq!(of(45_356.25, "yyyy-mm-dd"), "3/5/2024  6:00:00 AM");
+        assert_eq!(of(0.5, "h:mm;@"), "12:00:00 PM");
+        assert_eq!(of(0.3, "dd/mm/yyyy"), "1/0/1900  7:12:00 AM");
+        assert_eq!(of(1.5, "[h]:mm"), "1/1/1900  12:00:00 PM");
+        assert_eq!(of(0.125, "0%"), "12.5%");
+        assert_eq!(of(1500.0, "#,##0.00"), "1500");
+        assert_eq!(of(5.0, "0 \"days\""), "5");
+        assert_eq!(of(5.0, "General"), "5");
+    }
 
     #[test]
     fn number_formats() {

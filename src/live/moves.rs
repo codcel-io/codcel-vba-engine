@@ -1,16 +1,18 @@
 //! Cells copied, filled, merged or put in another order. What a cell holds goes with its number
-//! format. A formula can only go where the workbook had the same one when it was saved: the
-//! calculations of the generated project are the formulas of that moment.
+//! format. A formula can only go where the workbook had the same one when it was saved, unless its
+//! text is in a macro's code: the calculations of the generated project are of those formulas.
 
+use super::formulas::NewFormula;
 use super::{unreadable, within, Area, LiveWorkbook, Place, Range, MOST_CELLS};
 use crate::entry::{number_in, Look};
 use crate::error::{VbaError, VbaResult};
 use crate::range::column_letters;
 use crate::variant::{Variant, MAX_COLUMNS, MAX_ROWS};
 use codcel_calculation_engine::value::Value;
+use std::sync::Arc;
 
-const LAST_ROW: u32 = MAX_ROWS as u32;
-const LAST_COLUMN: u32 = MAX_COLUMNS as u32;
+pub(super) const LAST_ROW: u32 = MAX_ROWS as u32;
+pub(super) const LAST_COLUMN: u32 = MAX_COLUMNS as u32;
 
 /// What a cell holds: a value, Empty for none, or a formula in R1C1 form, without `=`, with the
 /// value it brings while the calculation is manual.
@@ -169,20 +171,21 @@ impl LiveWorkbook {
     pub(super) fn held(&self, sheet: usize, at: Place, values: bool) -> VbaResult<Held> {
         self.open(sheet)?;
         let name = self.sheets[sheet].name;
-        let (has_formula, look, value) = {
+        let (has_formula, look, value, new) = {
             let mut state = self.state();
             let cells = &mut state.sheets[sheet];
             if cells.unreadable.contains(&at) {
                 return Err(unreadable(name, at));
             }
             let look = self.look(cells, sheet, at);
-            (cells.formulas.contains(&at), look, cells.values.get(&at).cloned().unwrap_or_default())
+            (cells.formulas.contains(&at), look, cells.values.get(&at).cloned().unwrap_or_default(), cells.new.get(&at).cloned())
         };
         // An error typed into a cell, which the generated code gives as a formula.
-        let typed_error = has_formula && self.facts.is_constant(name, at.0, at.1);
+        let typed_error = has_formula && new.is_none() && self.facts.is_constant(name, at.0, at.1);
         let value = match (has_formula, values || typed_error) {
             (true, false) => {
-                let formula = self.facts.r1c1(name, at.0, at.1).ok_or_else(|| {
+                let own = new.map(|new| new.text.clone()).or_else(|| self.facts.r1c1(name, at.0, at.1));
+                let formula = own.ok_or_else(|| {
                     failed(&format!("Codcel can't copy or move the formula of {name}!{}{}", column_letters(at.1), at.0))
                 })?;
                 let brings = if self.is_manual() { Some(self.shown((sheet, at))?) } else { None };
@@ -208,20 +211,26 @@ impl LiveWorkbook {
         let (mut changes, mut brought) = (Vec::with_capacity(puts.len()), Vec::new());
         for mut put in puts {
             let at = put.at;
+            let new = match &put.content {
+                Some(Content::Formula(formula, _)) => self.check_formula(sheet, at, formula)?,
+                _ => None,
+            };
             let same = {
                 let state = self.state();
                 let cells = &state.sheets[sheet];
                 match &put.content {
                     None => true,
                     Some(_) if cells.unreadable.contains(&at) => false,
-                    Some(Content::Formula(..)) => cells.formulas.contains(&at),
+                    Some(Content::Formula(..)) => {
+                        let texts = [cells.new.get(&at), new.as_ref()].map(|new| new.map(|new| &new.text));
+                        cells.formulas.contains(&at) && texts[0] == texts[1]
+                    }
                     Some(Content::Value(value)) => {
                         !cells.formulas.contains(&at) && cells.values.get(&at).unwrap_or(&Variant::Empty) == value
                     }
                 }
             };
-            if let Some(Content::Formula(formula, brings)) = &put.content {
-                self.check_formula(sheet, at, formula)?;
+            if let Some(Content::Formula(_, brings)) = &put.content {
                 brought.extend(brings.clone().map(|value| ((sheet, at), value)));
             }
             if same {
@@ -230,27 +239,35 @@ impl LiveWorkbook {
                 self.check(sheet, at, content.is_blank())?;
             }
             if put.content.is_some() || put.look.is_some() {
-                changes.push(put);
+                changes.push((put, new));
             }
         }
-        for put in changes {
-            self.set(sheet, put.at, put.content, put.look);
+        for (put, new) in changes {
+            // Which of the formats like it isn't kept.
+            if put.look.is_some_and(|look| !matches!(look, Look::General | Look::Text)) {
+                self.state().sheets[sheet].unsure.insert(put.at);
+            }
+            self.set(sheet, put.at, put.content, put.look, new);
         }
         self.give(brought);
         Ok(())
     }
 
-    /// An error unless the workbook was saved with this formula in the cell.
-    pub(super) fn check_formula(&self, sheet: usize, at: Place, formula: &str) -> VbaResult<()> {
+    /// The formula as one of those in the macros' code; None when the workbook was saved with it in
+    /// the cell. An error for any other.
+    pub(super) fn check_formula(&self, sheet: usize, at: Place, formula: &str) -> VbaResult<Option<Arc<NewFormula>>> {
         let name = self.sheets[sheet].name;
         if self.facts.r1c1(name, at.0, at.1).is_some_and(|saved| same_formula(&saved, formula)) {
-            return Ok(());
+            return Ok(None);
         }
-        Err(failed(&format!(
-            "Codcel can't put this formula in {name}!{}{}: a macro can put back only the formula a cell had when the workbook was saved",
-            column_letters(at.1),
-            at.0
-        )))
+        let why = match self.known(formula) {
+            Some(new) => match self.why_not(&new, sheet, at) {
+                None => return Ok(Some(new)),
+                Some(why) => why,
+            },
+            None => "a macro can write a formula whose text Codcel finds by reading its code (a loop of unknown length may add to it 20 times), or put back the one a cell had when the workbook was saved".to_string(),
+        };
+        Err(failed(&format!("Codcel can't put this formula in {name}!{}{}: {why}", column_letters(at.1), at.0)))
     }
 
     /// The last row and column in use of a sheet, at least 1.

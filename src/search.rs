@@ -13,6 +13,8 @@ const XL_WHOLE: i32 = 1;
 #[derive(Default)]
 pub struct Options<'a> {
     pub after: Option<&'a Variant>,
+    /// `xlFormulas` or `xlValues`. A function called from a cell looks in values.
+    pub look_in: Option<&'a Variant>,
     /// `xlWhole`, or `xlPart` as in an Excel just started.
     pub look_at: Option<&'a Variant>,
     pub search_order: Option<&'a Variant>,
@@ -29,6 +31,10 @@ fn given(value: Option<&Variant>) -> Option<Variant> {
 /// none. Cells are compared by their values' text.
 pub fn find(target: &Variant, what: &Variant, options: &Options<'_>) -> VbaResult<Variant> {
     let Variant::Object(Object::Range(range)) = target else { return Err(crate::range::not_a_range(target)) };
+    crate::range::check_moved(range)?;
+    if let Some(live) = in_macro(range) {
+        return live.find(range, what, options);
+    }
     let number = |v: Option<&Variant>, default: i32| given(v).map_or(Ok(default), |v| c_lng(&v));
     let whole = number(options.look_at, 0)? == XL_WHOLE;
     let by_columns = number(options.search_order, 1)? == XL_BY_COLUMNS;
@@ -93,12 +99,22 @@ pub fn find(target: &Variant, what: &Variant, options: &Options<'_>) -> VbaResul
 /// finds nothing.
 pub fn find_again(target: &Variant) -> VbaResult<Variant> {
     match target {
-        Variant::Object(Object::Range(r)) if r.sheet.as_ref().is_some_and(|s| s.live().is_some()) => {
-            Err(crate::error::VbaError::with_description(1004, "Codcel can't go on with a search: use Find with After"))
-        }
         Variant::Object(Object::Range(_)) => Ok(Variant::Object(Object::Nothing)),
         _ => Err(crate::range::not_a_range(target)),
     }
+}
+
+/// `r.FindNext(after)`, `r.FindPrevious(after)` in a macro, and as [`find_again`] in a function
+/// called from a cell.
+pub fn find_next(target: &Variant, after: Option<&Variant>, previous: bool) -> VbaResult<Variant> {
+    let Variant::Object(Object::Range(range)) = target else { return find_again(target) };
+    crate::range::check_moved(range)?;
+    in_macro(range).map_or_else(|| find_again(target), |live| live.find_again(range, after, previous))
+}
+
+/// The sheet of a Range in a macro.
+fn in_macro(range: &Range) -> Option<&crate::live::LiveSheet> {
+    range.sheet.as_ref().and_then(|s| s.live()).filter(|live| !live.is_calculating())
 }
 
 /// A cell's value as text; an error as its cell shows it.
@@ -120,14 +136,14 @@ fn shown(value: &Variant) -> VbaResult<String> {
 
 /// A character of what is looked for, `?` or `*`.
 #[derive(Debug, Clone, Copy, PartialEq)]
-enum Part {
+pub(crate) enum Part {
     One(char),
     Any,
     Many,
 }
 
 /// `~*`, `~?` and `~~` are the characters themselves.
-fn parts(text: &str) -> Vec<Part> {
+pub(crate) fn parts(text: &str) -> Vec<Part> {
     let mut chars = text.chars().peekable();
     let mut parts = Vec::new();
     while let Some(c) = chars.next() {
@@ -141,7 +157,7 @@ fn parts(text: &str) -> Vec<Part> {
     parts
 }
 
-fn matches(pattern: &[Part], text: &str, whole: bool) -> bool {
+pub(crate) fn matches(pattern: &[Part], text: &str, whole: bool) -> bool {
     let text: Vec<char> = text.chars().collect();
     // The positions in the text the pattern so far can end at.
     let mut ends: Vec<bool> = (0..=text.len()).map(|i| i == 0 || !whole).collect();
@@ -159,9 +175,74 @@ fn matches(pattern: &[Part], text: &str, whole: bool) -> bool {
     if whole { ends[text.len()] } else { ends.contains(&true) }
 }
 
+/// The end of the match of `pattern` that starts at `from`: the nearest, and with a `*` at its end
+/// the last.
+fn end_from(pattern: &[Part], text: &[char], from: usize) -> Option<usize> {
+    let mut ends: Vec<bool> = (from..=text.len()).map(|i| i == from).collect();
+    for part in pattern {
+        let mut next = vec![false; ends.len()];
+        for at in 0..ends.len() {
+            next[at] = match part {
+                Part::Many => ends[at] || (at > 0 && next[at - 1]),
+                Part::Any => at > 0 && ends[at - 1],
+                Part::One(c) => at > 0 && ends[at - 1] && text[from + at - 1] == *c,
+            };
+        }
+        ends = next;
+    }
+    let found = if pattern.last() == Some(&Part::Many) { ends.iter().rposition(|e| *e) } else { ends.iter().position(|e| *e) };
+    found.map(|at| from + at)
+}
+
+/// `text` with `new` where it matches; None when it doesn't. `fold` is what the pattern was
+/// folded with.
+pub(crate) fn replaced(pattern: &[Part], text: &str, new: &str, whole: bool, fold: impl Fn(&str) -> String) -> Option<String> {
+    if whole {
+        return matches(pattern, &fold(text), true).then(|| new.to_string());
+    }
+    let written: Vec<char> = text.chars().collect();
+    // A letter whose lower case is several stays as it is, so that the places are the same.
+    let folded: Vec<char> = written
+        .iter()
+        .map(|c| {
+            let lower: Vec<char> = fold(&c.to_string()).chars().collect();
+            if let [one] = lower[..] { one } else { *c }
+        })
+        .collect();
+    let (mut out, mut at, mut found) = (String::new(), 0, false);
+    while at < written.len() {
+        match end_from(pattern, &folded, at).filter(|end| *end > at) {
+            Some(end) => {
+                out.push_str(new);
+                (at, found) = (end, true);
+            }
+            None => {
+                out.push(written[at]);
+                at += 1;
+            }
+        }
+    }
+    found.then_some(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Excel's results.
+    #[test]
+    fn replacements() {
+        let with = |what: &str, new: &str, text: &str| replaced(&parts(what), text, new, false, str::to_lowercase);
+        assert_eq!(with("*x", "-", "aXbXc").as_deref(), Some("--c"));
+        assert_eq!(with("x*", "-", "aXbXc").as_deref(), Some("a-"));
+        assert_eq!(with("*", "-", "aXbXc").as_deref(), Some("-"));
+        assert_eq!(with("?", "-", "aXbXc").as_deref(), Some("-----"));
+        assert_eq!(with("b", "~*", "aXbXc").as_deref(), Some("aX~*Xc"));
+        assert_eq!(with("a*a", "-", "aaa").as_deref(), Some("-a"));
+        assert_eq!(with("b*", "-", "abcabc").as_deref(), Some("a-"));
+        assert_eq!(with("a", "aa", "banana").as_deref(), Some("baanaanaa"));
+        assert_eq!(with("z", "-", "aXbXc"), None);
+    }
 
     #[test]
     fn patterns() {

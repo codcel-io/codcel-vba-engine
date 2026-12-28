@@ -13,8 +13,11 @@ use crate::settings;
 use crate::variant::{Object, Range, Sheet, Variant, Worksheet, MAX_COLUMNS, MAX_ROWS};
 use std::sync::Arc;
 
-/// `xlCopy`.
+/// `xlCopy` and `xlCut`.
 const COPYING: i32 = 1;
+const CUTTING: i32 = 2;
+
+const ONE_AREA: &str = "This can't be done on a multiple range selection.\n\nSelect a single range and try again.";
 
 /// The cells selected on a sheet.
 #[derive(Debug, Clone)]
@@ -34,7 +37,7 @@ fn contains(outer: &Area, inner: &Area) -> bool {
 }
 
 /// The areas of `sheet` as a Range.
-pub(super) fn range_of(sheet: &Arc<dyn Sheet>, areas: &[Area]) -> VbaResult<Variant> {
+pub(crate) fn range_of(sheet: &Arc<dyn Sheet>, areas: &[Area]) -> VbaResult<Variant> {
     let top_left = Worksheet { sheet: sheet.clone() }.top_left();
     let block = |a: &Area| {
         top_left.block_unread(i64::from(a.0), i64::from(a.1), i64::from(a.2 - a.0) + 1, i64::from(a.3 - a.1) + 1)
@@ -69,9 +72,16 @@ pub fn active_cell() -> VbaResult<Variant> {
     })
 }
 
-/// `Application.CutCopyMode`: `xlCopy` or 0.
+/// `Application.CutCopyMode`: `xlCopy`, `xlCut` or 0.
 pub fn cut_copy_mode() -> VbaResult<Variant> {
-    on_active(|_, live| Ok(Variant::Long(if live.book.state().copied.is_some() { COPYING } else { 0 })))
+    on_active(|_, live| {
+        let state = live.book.state();
+        Ok(Variant::Long(match (&state.copied, state.cutting) {
+            (None, _) => 0,
+            (_, true) => CUTTING,
+            _ => COPYING,
+        }))
+    })
 }
 
 /// `Application.CutCopyMode = False`.
@@ -132,17 +142,18 @@ pub fn goto(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
 }
 
 /// A whole-number argument, or `default` when left out.
-fn whole(slot: &Option<Variant>, default: i32) -> VbaResult<i32> {
+pub(super) fn whole(slot: &Option<Variant>, default: i32) -> VbaResult<i32> {
     slot.as_ref().map_or(Ok(default), |v| c_lng(&v.default_value()))
 }
 
-fn flag(slot: &Option<Variant>, default: bool) -> VbaResult<bool> {
+pub(super) fn flag(slot: &Option<Variant>, default: bool) -> VbaResult<bool> {
     slot.as_ref().map_or(Ok(default), |v| c_bool(&v.default_value()))
 }
 
 /// The sheet and the areas of a Range given as an argument, of the same workbook.
 fn given(book: &LiveWorkbook, value: &Variant) -> VbaResult<(usize, Vec<Area>)> {
     let Variant::Object(Object::Range(range)) = value else { return Err(application_error()) };
+    range::check_moved(range)?;
     let at = range.sheet.as_ref().and_then(|s| s.live()).map(|live| live.at).ok_or_else(application_error)?;
     book.open(at)?;
     Ok((at, areas(range)?))
@@ -160,7 +171,7 @@ fn custom(slot: &Option<Variant>) -> VbaResult<Vec<String>> {
 
 /// The members of a Range that `call` does.
 pub(crate) const METHODS: &[&str] = &[
-    "copy", "pastespecial", "filldown", "fillup", "fillleft", "fillright", "autofill", "sort", "removeduplicates", "merge", "unmerge",
+    "copy", "cut", "replace", "pastespecial", "filldown", "fillup", "fillleft", "fillright", "autofill", "sort", "removeduplicates", "merge", "unmerge",
     "clear", "clearcontents", "clearformats", "clearcomments", "select", "activate", "autofit", "calculate",
 ];
 
@@ -283,7 +294,8 @@ impl LiveSheet {
                 let from = areas(range)?;
                 super::moves::runs(&from)?;
                 let Some(to) = slots[0].take() else {
-                    book.state().copied = Some((self.at, from));
+                    let mut state = book.state();
+                    (state.copied, state.cutting) = (Some((self.at, from)), false);
                     return Ok(());
                 };
                 let (target, places) = given(book, &to)?;
@@ -294,6 +306,25 @@ impl LiveSheet {
                 // Excel raises it for a destination that isn't all the cells pasted on.
                 return if pasted == places { Ok(()) } else { book.raise(Event::SelectionChange, target, &pasted) };
             }
+            "cut" => {
+                let mut slots = bind(&["destination"], args, named)?;
+                let [from] = areas(range)?[..] else { return Err(failed(ONE_AREA)) };
+                let Some(to) = slots[0].take() else {
+                    let mut state = book.state();
+                    (state.copied, state.cutting) = (Some((self.at, vec![from])), true);
+                    return Ok(());
+                };
+                let (target, places) = given(book, &to)?;
+                let [to] = places[..] else {
+                    // Excel raises the events of what it then doesn't do.
+                    book.raise(Event::Change, self.at, &[from])?;
+                    book.raise(Event::Change, target, &places)?;
+                    return Err(failed("Cut method of Range class failed"));
+                };
+                return book.cut_and_raise((self.at, from), (target, to), true);
+            }
+            // The cells copied stay so.
+            "replace" => return self.replace(range, args, named),
             "pastespecial" => {
                 let slots = bind(&["paste", "operation", "skipblanks", "transpose"], args, named)?;
                 let how = Paste {
@@ -306,6 +337,9 @@ impl LiveSheet {
                 let from = self.copied("PasteSpecial method of Range class failed")?;
                 return self.visiting(|| {
                     self.select(places.clone())?;
+                    if book.state().cutting {
+                        return Err(failed("PasteSpecial method of Range class failed"));
+                    }
                     let pasted = self.paste_copied(&from, &places, &how)?;
                     self.mark(pasted.clone());
                     book.raise(Event::Change, self.at, &pasted)
@@ -383,6 +417,16 @@ impl LiveSheet {
         self.visiting(|| {
             // Only cells pasted on the selection are selected.
             let places = to.clone().unwrap_or_else(|| self.book.state().sheets[self.at].selected.areas.clone());
+            if self.book.state().cutting {
+                let [place] = places[..] else { return Err(failed(ONE_AREA)) };
+                let (sheet, cut) = (from.0, from.1[0]);
+                let pasted = (place.0, place.1, place.0 + (cut.2 - cut.0), place.1 + (cut.3 - cut.1));
+                self.book.cut_and_raise((sheet, cut), (self.at, place), to.is_some())?;
+                if to.is_none() {
+                    self.select(vec![pasted])?;
+                }
+                return Ok(());
+            }
             let pasted = self.paste_copied(&from, &places, &how)?;
             if to.is_none() {
                 self.mark(pasted.clone());
@@ -390,6 +434,18 @@ impl LiveSheet {
             self.book.raise(Event::Change, self.at, &pasted)?;
             if pasted == places { Ok(()) } else { self.book.raise(Event::SelectionChange, self.at, &pasted) }
         })
+    }
+}
+
+impl LiveWorkbook {
+    /// Cuts cells, and raises the changes of both places. With `goes` Excel then goes to those cut to,
+    /// when they aren't all that was asked for.
+    fn cut_and_raise(&self, (source, from): (usize, Area), (target, to): (usize, Area), goes: bool) -> VbaResult<()> {
+        let pasted = self.cut((source, from), (target, to))?;
+        self.state().copied = None;
+        self.raise(Event::Change, source, &[from])?;
+        self.raise(Event::Change, target, &[pasted])?;
+        if goes && pasted != to { self.raise(Event::SelectionChange, target, &[pasted]) } else { Ok(()) }
     }
 }
 
