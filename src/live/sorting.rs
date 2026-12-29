@@ -26,6 +26,9 @@ pub(super) struct SortKey {
     pub(super) custom: Vec<String>,
 }
 
+pub(super) const WRONG_KEY: &str =
+    "The sort reference is not valid. Make sure that it's within the data you want to sort, and the first Sort By box isn't the same or blank.";
+
 /// What a sheet's `Sort` object holds, and what `Range.Sort` remembers.
 #[derive(Debug, Clone, PartialEq)]
 pub(super) struct Sorting {
@@ -168,13 +171,14 @@ impl LiveWorkbook {
     pub(super) fn sort(&self, sheet: usize, area: Area, keys: &[SortKey], how: &Sorting) -> VbaResult<Area> {
         let area = self.table(sheet, area)?;
         self.check_sort(sheet, area)?;
+        self.check_no_arrays(sheet, area)?;
         let across = how.orientation == LEFT_TO_RIGHT;
         let inside = |key: &SortKey| {
             key.sheet == sheet
                 && if across { (area.0..=area.2).contains(&key.area.0) } else { (area.1..=area.3).contains(&key.area.1) }
         };
         if !keys.iter().all(inside) {
-            return Err(failed("The sort reference is not valid. Make sure that it's within the data you want to sort, and the first Sort By box isn't the same or blank."));
+            return Err(failed(WRONG_KEY));
         }
         // Hidden rows stay where they are.
         let hides = self.has_hidden_rows(sheet, area);
@@ -199,13 +203,15 @@ impl LiveWorkbook {
         });
         let others = if across { area.0..=area.2 } else { area.1..=area.3 };
         let place = |line: usize, other: u32| if across { (other, area.1 + line as u32) } else { (area.0 + line as u32, other) };
-        let mut puts = Vec::new();
+        let (mut puts, mut moved) = (Vec::new(), Vec::new());
         for (to, from) in places.into_iter().zip(order).filter(|(to, from)| to != from) {
             for other in others.clone() {
+                moved.push((place(from, other), place(to, other)));
                 puts.push(Put::held(place(to, other), self.held(sheet, place(from, other), false)?));
             }
         }
         self.put(sheet, puts)?;
+        self.bring_notes(sheet, self.notes_of(sheet, sheet, moved.into_iter()));
         self.state().sheets[sheet].shapes.sorted.push(area);
         let by = headings as u32;
         Ok(if across { (area.0, area.1 + by, area.2, area.3) } else { (area.0 + by, area.1, area.2, area.3) })
@@ -227,6 +233,7 @@ impl LiveWorkbook {
         if self.has_hidden_rows(sheet, area) {
             return Err(failed("Codcel can't remove duplicates in cells with hidden rows"));
         }
+        self.check_no_arrays(sheet, area)?;
         let width = (area.3 - area.1 + 1) as usize;
         let columns: Vec<usize> = columns
             .iter()
@@ -259,7 +266,19 @@ impl LiveWorkbook {
         }
         let last = self.last(sheet);
         self.put(sheet, puts)?;
+        self.gather_notes(sheet, (area.0 + headings as u32, area.1, area.2, area.3), &kept.iter().map(|row| area.0 + *row as u32).collect::<Vec<_>>());
         Ok(vec![(area.0, area.1, area.2.min(last.0).max(area.0), area.3.min(last.1).max(area.1))])
+    }
+}
+
+impl LiveWorkbook {
+    /// The comments of the rows `kept` go up with them, and those of the others to the rows left free.
+    pub(super) fn gather_notes(&self, sheet: usize, area: Area, kept: &[u32]) {
+        let is_kept: HashSet<u32> = kept.iter().copied().collect();
+        let others = (area.0..=area.2).filter(|row| !is_kept.contains(row));
+        let rows = kept.iter().copied().chain(others).zip(area.0..=area.2).filter(|(from, to)| from != to);
+        let pairs = rows.flat_map(|(from, to)| (area.1..=area.3).map(move |column| ((from, column), (to, column))));
+        self.bring_notes(sheet, self.notes_of(sheet, sheet, pairs));
     }
 }
 

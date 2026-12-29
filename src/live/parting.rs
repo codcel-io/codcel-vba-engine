@@ -187,6 +187,9 @@ impl LiveSheet {
             return Err(failed(ONE_COLUMN));
         }
         let area = self.book.in_use(self.at, area);
+        if self.book.check_no_arrays(self.at, area).is_err() {
+            return Err(failed("Codcel can't split the texts of an array formula"));
+        }
         let from = match slots[0].as_ref() {
             None => (area.0, area.1),
             // On another sheet, Excel takes the same cells of this one.
@@ -312,7 +315,7 @@ impl LiveSheet {
         if old == Look::Text {
             self.book.set_looks(self.at, cell, Look::General);
         }
-        self.write_cell(at, &Variant::from(typed.as_str()), false, None, at)?;
+        self.write_cell(at, &Variant::from(typed.as_str()), super::Written::default(), None, at)?;
         if old == Look::Text && self.book.look(&mut self.book.state().sheets[self.at], self.at, at) == Look::General {
             self.book.set_looks(self.at, cell, Look::Text);
         }

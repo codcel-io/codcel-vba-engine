@@ -154,6 +154,8 @@ impl LiveWorkbook {
             self.check_unlocked_for_all(target, pasted)?;
         }
         self.check_cut(&moved)?;
+        self.check_arrays(source, &[from], None)?;
+        self.check_arrays(target, &[pasted], (source == target).then_some(from))?;
 
         let (used, there) = (self.last(source), self.last(target));
         let height = if (from.0, from.2) == (1, LAST_ROW) { used.0.max(there.0) } else { from.2 - from.0 + 1 };
@@ -189,10 +191,13 @@ impl LiveWorkbook {
                 self.lock(source, from, true);
             }
             self.bring_locks(target, locks);
-            self.put(target, there)?;
-            self.put(source, here)?;
+            // Whole arrays move, over cells they were in.
+            self.put_checked(target, there, false)?;
+            self.put_checked(source, here, false)?;
             others.into_iter().try_for_each(|(sheet, puts)| self.put(sheet, puts))
         })?;
+        self.outline_follows((source, from), (target, pasted));
+        self.cut_notes((source, from), (target, pasted));
         self.state().cuts.push(Change::Cut(moved));
         self.tables_follow(target, &[pasted], By::Pasting)?;
         Ok(pasted)

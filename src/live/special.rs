@@ -11,6 +11,7 @@ const FORMULAS: i32 = -4123;
 const CONSTANTS: i32 = 2;
 const BLANKS: i32 = 4;
 const VISIBLE: i32 = 12;
+const COMMENTS: i32 = -4144;
 
 const NUMBERS: i32 = 1;
 const TEXTS: i32 = 2;
@@ -77,6 +78,13 @@ fn divided(rows: BTreeMap<u32, Vec<Run>>) -> Vec<Area> {
     found
 }
 
+/// The areas that single cells make.
+pub(super) fn found_in(cells: impl Iterator<Item = Place>) -> Vec<Area> {
+    let mut rows: BTreeMap<u32, Vec<u32>> = BTreeMap::new();
+    cells.for_each(|at| rows.entry(at.0).or_default().push(at.1));
+    divided(rows.into_iter().map(|(row, columns)| (row, runs(columns))).collect())
+}
+
 impl LiveSheet {
     /// `range.SpecialCells(kind, value)`.
     pub(crate) fn special_cells(&self, range: &Range, kind: &Variant, value: Option<&Variant>) -> VbaResult<Vec<Area>> {
@@ -94,8 +102,12 @@ impl LiveSheet {
             let found = self.shown_cells(&wanted);
             return if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) };
         }
+        if kind == COMMENTS {
+            let found = self.cells_with_notes(&areas(range)?);
+            return if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) };
+        }
         if !matches!(kind, FORMULAS | CONSTANTS | BLANKS) {
-            return Err(failed("Codcel's SpecialCells finds blanks, constants, formulas, visible cells and the last cell only"));
+            return Err(failed("Codcel's SpecialCells finds blanks, constants, formulas, comments, visible cells and the last cell only"));
         }
         if kind != BLANKS && value == 0 {
             return Err(failed("Unable to get the SpecialCells property of the Range class"));
@@ -129,11 +141,54 @@ impl LiveSheet {
         if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) }
     }
 
+    /// `range.RowDifferences(comparison)` (`by_row`), where a row's cells differ from the one in the column of
+    /// `comparison`, and `range.ColumnDifferences(comparison)`: by the text of their formulas in R1C1 form.
+    pub(crate) fn differences(&self, range: &Range, comparison: &Range, by_row: bool) -> VbaResult<Vec<Area>> {
+        self.book.open(self.at)?;
+        let what = if by_row { "Row" } else { "Column" };
+        let [area] = areas(range)?[..] else { return Err(failed(&format!("Codcel's {what}Differences takes one area"))) };
+        let (row, column) = areas(comparison)?.first().map_or((0, 0), |a| (a.0, a.1));
+        if !super::within(&area, (row, column)) {
+            return Err(failed(&format!("Unable to get the {what}Differences property of the Range class")));
+        }
+        let used = self.used_range().unwrap_or((1, 1, 1, 1));
+        let (bottom, right) = (area.2.min(used.2), area.3.min(used.3));
+        if u64::from((bottom + 1).saturating_sub(area.0)) * u64::from((right + 1).saturating_sub(area.1)) > MOST_CELLS {
+            return Err(failed("Codcel can't look at so many cells"));
+        }
+        let one = Range { more: Vec::new(), ..range.clone() };
+        let text = |at: Place| -> VbaResult<String> {
+            let cell = one.cell(i64::from(at.0 - area.0) + 1, i64::from(at.1 - area.1) + 1)?;
+            let text = crate::cells::formula(&Variant::Object(crate::variant::Object::Range(cell)), true)?;
+            Ok(crate::convert::c_str(&text)?.to_string_lossy().to_lowercase())
+        };
+        let mut wanted = std::collections::HashMap::new();
+        let mut rows: BTreeMap<u32, Vec<u32>> = BTreeMap::new();
+        for at in (area.0..=bottom).flat_map(|row| (area.1..=right).map(move |column| (row, column))) {
+            let like = if by_row { (at.0, column) } else { (row, at.1) };
+            if at == like {
+                continue;
+            }
+            if let std::collections::hash_map::Entry::Vacant(place) = wanted.entry(like) {
+                place.insert(text(like)?);
+            }
+            if text(at)? != wanted[&like] {
+                rows.entry(at.0).or_default().push(at.1);
+            }
+        }
+        let found = divided(rows.into_iter().map(|(row, columns)| (row, runs(columns))).collect());
+        if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) }
+    }
+
     fn is_special(&self, at: Place, kind: i32, value: i32) -> VbaResult<bool> {
         let (used, formula) = {
             let state = self.book.state();
             let cells = &state.sheets[self.at];
             // An error typed into a cell, which the generated code gives as a formula.
+            // A cell that a formula in another fills is neither blank, a constant nor a formula.
+            if cells.spills.holds(at) && !cells.values.contains_key(&at) {
+                return Ok(false);
+            }
             (cells.is_used(at), cells.new.contains_key(&at) || (cells.formulas.contains(&at) && !self.book.facts.is_constant(self.key(), at.0, at.1)))
         };
         if !used || kind == BLANKS {

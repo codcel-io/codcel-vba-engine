@@ -609,7 +609,8 @@ pub(crate) fn as_shown(tables: &[Table], formula: &str, sheet: &str, at: (u32, u
             let rest = trimmed["[#this row]".len()..].trim_start_matches([',', ' ']);
             let is_plain = |c: &str| c.chars().all(char::is_alphanumeric);
             let one = rest.strip_prefix('[').and_then(|rest| rest.strip_suffix(']')).filter(|c| is_plain(c));
-            return Some(format!("{}[@{}]", name(!is_own), one.unwrap_or(rest)));
+            // Several columns, `Sales[@[Units]:[Price]]`, keep the name.
+            return Some(format!("{}[@{}]", name(!is_own || rest.contains("]:[")), one.unwrap_or(rest)));
         }
         if trimmed.is_empty() {
             return Some(name(true).to_string());
@@ -770,7 +771,7 @@ mod tests {
             ("Sales[[#This Row],[Net price]]", "[@[Net price]]", "Sales[@[Net price]]"),
             ("Sales[[#This Row],[Net_u]]", "[@[Net_u]]", "Sales[@[Net_u]]"),
             ("Sales[[#This Row],[Net'#]]", "[@[Net'#]]", "Sales[@[Net'#]]"),
-            ("Sales[[#This Row],[Units]:[Net price]]", "[@[Units]:[Net price]]", "Sales[@[Units]:[Net price]]"),
+            ("Sales[[#This Row],[Units]:[Net price]]", "Sales[@[Units]:[Net price]]", "Sales[@[Units]:[Net price]]"),
             ("SUM(Sales[Units])", "SUM([Units])", "SUM(Sales[Units])"),
             ("SUM(Sales[[#All],[Units]])", "SUM(Sales[[#All],[Units]])", "SUM(Sales[[#All],[Units]])"),
             ("ROWS(Sales)&\"Sales[Units]\"", "ROWS(Sales)&\"Sales[Units]\"", "ROWS(Sales)&\"Sales[Units]\""),

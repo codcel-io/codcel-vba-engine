@@ -88,6 +88,8 @@ pub enum Object {
     Sort(crate::live::SheetSort),
     /// `ws.Shapes` in a macro, or one of them ([`crate::live`]).
     Shape(crate::live::Shape),
+    /// `ws.ChartObjects`, a chart or a part of one, or a shape that the macro added ([`crate::live`]).
+    Drawing(crate::live::Drawing),
 }
 
 impl Object {
@@ -719,6 +721,7 @@ impl Variant {
             Variant::Object(Object::Attached(attached)) => attached.type_name(),
             Variant::Object(Object::Sort(sort)) => sort.type_name(),
             Variant::Object(Object::Shape(shape)) => shape.type_name(),
+            Variant::Object(Object::Drawing(drawing)) => drawing.type_name(),
         }
     }
 
@@ -756,6 +759,7 @@ impl Variant {
                 instance.default_value().err().unwrap_or_else(VbaError::type_mismatch)
             }
             Variant::Object(Object::Range(range)) => crate::range::current(range).err().unwrap_or_else(VbaError::type_mismatch),
+            Variant::Object(Object::Drawing(drawing)) => drawing.not_a_value(),
             Variant::Object(Object::RegExp(_) | Object::WorksheetFunction | Object::Attached(_) | Object::Sort(_) | Object::Shape(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
             Variant::Object(
                 Object::Dictionary(_) | Object::Collection(_) | Object::Matches(_) | Object::SubMatches(_),

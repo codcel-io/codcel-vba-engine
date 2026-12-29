@@ -112,7 +112,7 @@ impl LiveWorkbook {
         if is_merged {
             return Err(refused(&format!("{what}: some of its cells are merged")));
         }
-        if self.facts.array_areas().any(|(on, array)| self.saved_position(on) == Some(sheet) && meet(&array, &area)) {
+        if self.facts.array_areas().any(|(on, array, _)| self.saved_position(on) == Some(sheet) && meet(&array, &area)) {
             return Err(refused(&format!("{what}: some of its cells have an array formula")));
         }
         Ok(())
@@ -232,6 +232,7 @@ impl LiveSheet {
         if (area.0, area.2) == (1, LAST_ROW) || (area.1, area.3) == (1, LAST_COLUMN) {
             return Err(refused("make a table of whole columns or rows"));
         }
+        self.book.check_no_arrays(self.at, area).map_err(|_| refused("make a table of cells with an array formula"))?;
         let names = self.book.names();
         if names.tables.iter().any(|t| t.on == self.at && meet(&t.table.area, &area)) {
             return Err(failed(OVERLAPS));

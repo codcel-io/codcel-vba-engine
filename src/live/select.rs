@@ -59,7 +59,14 @@ fn on_active<T>(f: impl FnOnce(&Arc<dyn Sheet>, &LiveSheet) -> VbaResult<T>) -> 
 /// `Selection`: the cells selected on the active sheet.
 pub fn selection() -> VbaResult<Variant> {
     on_active(|sheet, live| {
-        let areas = live.book.state().sheets[live.at].selected.areas.clone();
+        let areas = {
+            let state = live.book.state();
+            let cells = &state.sheets[live.at];
+            if cells.drawn.active.is_some() {
+                return Err(failed("The macro has selected a chart or a shape, which Codcel doesn't keep: use its name instead of Selection"));
+            }
+            cells.selected.areas.clone()
+        };
         range_of(sheet, &areas)
     })
 }
@@ -171,15 +178,18 @@ fn custom(slot: &Option<Variant>) -> VbaResult<Vec<String>> {
 
 /// The members of a Range that `call` does.
 pub(crate) const METHODS: &[&str] = &[
-    "copy", "cut", "replace", "pastespecial", "filldown", "fillup", "fillleft", "fillright", "autofill", "dataseries", "subtotal", "removesubtotal", "sort", "removeduplicates", "texttocolumns", "merge", "unmerge", "delete", "insert", "autofilter", "advancedfilter",
-    "clear", "clearcontents", "clearformats", "clearcomments", "select", "activate", "autofit", "calculate",
+    "group", "ungroup", "clearoutline", "copy", "cut", "replace", "pastespecial", "filldown", "fillup", "fillleft", "fillright", "autofill", "dataseries", "subtotal", "removesubtotal", "sort", "removeduplicates", "texttocolumns", "merge", "unmerge", "delete", "insert", "autofilter", "advancedfilter",
+    "clear", "clearcontents", "clearformats", "clearcomments", "clearnotes", "select", "activate", "autofit", "calculate",
 ];
 
 impl LiveSheet {
     /// Makes `areas` the selection, and says whether it was another.
     fn mark(&self, areas: Vec<Area>) -> bool {
         let cell = areas.first().map_or((1, 1), |a| (a.0, a.1));
-        let was = std::mem::replace(&mut self.book.state().sheets[self.at].selected, Selected { areas: areas.clone(), cell });
+        let mut state = self.book.state();
+        let cells = &mut state.sheets[self.at];
+        cells.drawn.active = None;
+        let was = std::mem::replace(&mut cells.selected, Selected { areas: areas.clone(), cell });
         was.areas != areas
     }
 
@@ -217,6 +227,7 @@ impl LiveSheet {
     pub(super) fn activate(&self, areas: Vec<Area>) -> VbaResult<()> {
         let inside = {
             let mut state = self.book.state();
+            state.sheets[self.at].drawn.active = None;
             let selected = &mut state.sheets[self.at].selected;
             let inside = areas.iter().all(|a| selected.areas.iter().any(|s| contains(s, a)));
             if let (true, Some(first)) = (inside, areas.first()) {
@@ -295,6 +306,7 @@ impl LiveSheet {
     pub(super) fn call(&self, range: &Range, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
         let book = &self.book;
         book.open(self.at)?;
+        book.settle()?;
         self.check_method(range, member)?;
         let mut changed = Vec::new();
         match member {
@@ -312,6 +324,7 @@ impl LiveSheet {
                     let to = |to: &Area| (to.0, to.1, to.2.max(to.0 + (from[0].2 - from[0].0)), to.3.max(to.1 + (from[0].3 - from[0].1)));
                     places.iter().try_for_each(|place| book.check_unlocked_for_all(target, to(place)))?;
                 }
+                self.book.check_pasted_on("Copy method of Range", target, &from, &places)?;
                 let how = Paste { kind: PASTE_ALL, operation: NO_OPERATION, skip_blanks: false, transpose: false, special: false };
                 let pasted = places.iter().map(|to| book.paste((self.at, &from), (target, *to), &how)).collect::<VbaResult<Vec<_>>>()?.concat();
                 book.state().copied = None;
@@ -338,6 +351,11 @@ impl LiveSheet {
             }
             "autofilter" => {
                 self.auto_filter(range, args, named)?;
+                book.state().copied = None;
+                return Ok(());
+            }
+            "group" | "ungroup" | "clearoutline" => {
+                self.outline(range, member, !args.is_empty() || !named.is_empty())?;
                 book.state().copied = None;
                 return Ok(());
             }
@@ -428,6 +446,9 @@ impl LiveSheet {
 
     /// Pastes the cells copied on each of `places`, and gives the cells pasted on.
     fn paste_copied(&self, (source, from): &(usize, Vec<Area>), places: &[Area], how: &Paste) -> VbaResult<Vec<Area>> {
+        if !how.transpose && how.kind != super::moves::PASTE_FORMATS {
+            self.book.check_pasted_on(if how.special { "PasteSpecial method of Range" } else { "Paste method of Worksheet" }, self.at, from, places)?;
+        }
         Ok(places.iter().map(|to| self.book.paste((*source, from), (self.at, *to), how)).collect::<VbaResult<Vec<_>>>()?.concat())
     }
 
@@ -437,6 +458,9 @@ impl LiveSheet {
         let mut slots = bind(&["destination", "link"], args, named)?;
         if flag(&slots[1], false)? {
             return Err(failed("Codcel can't paste a link, which is a formula"));
+        }
+        if slots[0].is_none() && self.book.state().sheets[self.at].drawn.active.is_some() {
+            return Err(failed("Codcel can't paste while a chart or a shape is selected: select the cells first"));
         }
         let how = Paste { kind: PASTE_ALL, operation: NO_OPERATION, skip_blanks: false, transpose: false, special: false };
         let to = slots[0].take().map(|to| given(&self.book, &to)).transpose()?;
@@ -469,6 +493,15 @@ impl LiveSheet {
 }
 
 impl LiveWorkbook {
+    /// [`LiveWorkbook::check_pasted`] for the cells `from` pasted on each of `places`.
+    fn check_pasted_on(&self, method: &str, sheet: usize, from: &[Area], places: &[Area]) -> VbaResult<()> {
+        let [from] = from else { return Ok(()) };
+        let size = |cells: u32, copied: u32| if cells.is_multiple_of(copied) { cells } else { copied };
+        let on = |to: &Area| (to.0, to.1, to.0.saturating_add(size(to.2 - to.0 + 1, from.2 - from.0 + 1) - 1), to.1.saturating_add(size(to.3 - to.1 + 1, from.3 - from.1 + 1) - 1));
+        let pasted: Vec<Area> = places.iter().map(on).collect();
+        self.check_pasted(method, sheet, &pasted, None, &[(sheet, pasted.clone())])
+    }
+
     /// Cuts cells, and raises the changes of both places. With `goes` Excel then goes to those cut to,
     /// when they aren't all that was asked for.
     fn cut_and_raise(&self, (source, from): (usize, Area), (target, to): (usize, Area), goes: bool) -> VbaResult<()> {
@@ -478,6 +511,9 @@ impl LiveWorkbook {
         if let Err(e) = is_refused {
             return Err(self.refused(&[(source, vec![from]), (target, vec![pasted])], e));
         }
+        let events = [(source, vec![from]), (target, vec![pasted])];
+        self.check_pasted("Cut method of Range", source, &[from], None, &events)?;
+        self.check_pasted("Cut method of Range", target, &[pasted], (source == target).then_some(from), &events)?;
         let pasted = self.cut((source, from), (target, to))?;
         self.state().copied = None;
         self.raise(Event::Change, source, &[from])?;
@@ -494,6 +530,8 @@ enum Part {
     Filters,
     /// `Filters(2)`.
     Filter(i32),
+    /// `ws.Outline`.
+    Outline,
 }
 
 /// `ws.Sort` and its `SortFields`; `ws.AutoFilter` and its `Filters`.
@@ -501,8 +539,10 @@ enum Part {
 pub struct SheetSort {
     sheet: Arc<dyn Sheet>,
     part: Part,
-    /// The table whose filter it is; empty for the sheet's.
+    /// The table whose filter or `Sort` it is; empty for the sheet's.
     table: String,
+    /// `AutoFilter.Sort`. A table's is its own `Sort`, a sheet's another one than `ws.Sort`.
+    by_filter: bool,
 }
 
 impl std::fmt::Debug for SheetSort {
@@ -513,7 +553,7 @@ impl std::fmt::Debug for SheetSort {
 
 impl PartialEq for SheetSort {
     fn eq(&self, other: &Self) -> bool {
-        self.part == other.part && self.table == other.table && self.sheet.name() == other.sheet.name()
+        self.part == other.part && self.table == other.table && self.by_filter == other.by_filter && self.sheet.name() == other.sheet.name()
     }
 }
 
@@ -522,7 +562,14 @@ pub(crate) fn sheet_sort(sheet: &Worksheet) -> VbaResult<Variant> {
     if !sheet.sheet.live().is_some_and(|live| !live.is_calculating()) {
         return Err(VbaError::new(NO_SUCH_MEMBER));
     }
-    Ok(Variant::Object(Object::Sort(SheetSort { sheet: sheet.sheet.clone(), part: Part::Sort, table: String::new() })))
+    Ok(Variant::Object(Object::Sort(SheetSort { sheet: sheet.sheet.clone(), part: Part::Sort, table: String::new(), by_filter: false })))
+}
+
+/// `ws.Outline` in a macro.
+pub(crate) fn sheet_outline(sheet: &Worksheet) -> VbaResult<Variant> {
+    let live = sheet.sheet.live().filter(|live| !live.is_calculating()).ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))?;
+    live.book.open(live.at)?;
+    Ok(Variant::Object(Object::Sort(SheetSort { sheet: sheet.sheet.clone(), part: Part::Outline, table: String::new(), by_filter: false })))
 }
 
 /// What a macro reads or does of a sheet's filter: `ws.AutoFilter`, `ws.AutoFilterMode`,
@@ -546,13 +593,16 @@ fn filter_of(live: &LiveSheet, sheet: &Arc<dyn Sheet>, table: &str) -> Variant {
     if !live.has_filter(table) {
         return Variant::Object(Object::Nothing);
     }
-    Variant::Object(Object::Sort(SheetSort { sheet: sheet.clone(), part: Part::AutoFilter, table: table.to_string() }))
+    Variant::Object(Object::Sort(SheetSort { sheet: sheet.clone(), part: Part::AutoFilter, table: table.to_string(), by_filter: false }))
 }
 
-/// `ListObject.AutoFilter` and `ListObject.ShowAutoFilter`.
+/// `ListObject.AutoFilter`, `ListObject.ShowAutoFilter` and `ListObject.Sort`.
 pub(crate) fn table_filter(sheet: &Arc<dyn Sheet>, table: &str, member: &str) -> VbaResult<Variant> {
     let live = sheet.live().filter(|live| !live.is_calculating()).ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))?;
     live.book.open(live.at)?;
+    if member == "sort" {
+        return Ok(Variant::Object(Object::Sort(SheetSort { sheet: sheet.clone(), part: Part::Sort, table: table.to_string(), by_filter: false })));
+    }
     Ok(if member == "showautofilter" { Variant::Boolean(live.has_filter(table)) } else { filter_of(live, sheet, table) })
 }
 
@@ -564,6 +614,21 @@ pub(crate) fn show_table_filter(sheet: &Arc<dyn Sheet>, table: &str, value: &Var
 }
 
 impl SheetSort {
+    /// `ws.Outline.ShowLevels 1`, `ws.Outline.SummaryRow`.
+    fn outline_member(&self, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
+        let live = self.live()?;
+        if member == "showlevels" {
+            return live.show_levels(args, named).map(|()| Variant::Empty);
+        }
+        no_arguments(args, named)?;
+        match member {
+            "summaryrow" => Ok(live.summary(true)),
+            "summarycolumn" => Ok(live.summary(false)),
+            "automaticstyles" => Ok(Variant::Boolean(false)),
+            _ => Err(super::outline::no_member()),
+        }
+    }
+
     pub(crate) fn type_name(&self) -> &'static str {
         match self.part {
             Part::Sort => "Sort",
@@ -571,6 +636,7 @@ impl SheetSort {
             Part::AutoFilter => "AutoFilter",
             Part::Filters => "Filters",
             Part::Filter(_) => "Filter",
+            Part::Outline => "Outline",
         }
     }
 
@@ -578,14 +644,68 @@ impl SheetSort {
         self.sheet.live().ok_or_else(application_error)
     }
 
+    /// Whether the cells it sorts are those of a table or a filter, not what `SetRange` says.
+    fn is_bound(&self) -> bool {
+        self.by_filter || !self.table.is_empty()
+    }
+
+    /// `f` of what it holds.
+    fn held<T>(&self, live: &LiveSheet, f: impl FnOnce(&mut Sorting) -> T) -> T {
+        let mut state = live.book.state();
+        let cells = &mut state.sheets[live.at];
+        if self.is_bound() {
+            let held = cells.bound_sorting.entry(self.table.to_lowercase()).or_insert_with(|| Sorting { header: super::sorting::YES, ..Sorting::default() });
+            return f(held);
+        }
+        f(&mut cells.sorting)
+    }
+
+    /// The cells it sorts, with their headings, when they are a table's or a filter's.
+    fn bound_area(&self, live: &LiveSheet) -> VbaResult<Area> {
+        if self.table.is_empty() {
+            return live.filter_area("");
+        }
+        let names = live.book.names();
+        let table = names.tables.iter().find(|t| t.table.name.eq_ignore_ascii_case(&self.table)).ok_or_else(application_error)?;
+        let (area, body) = (table.table.area, table.body());
+        Ok((area.0, area.1, body.2, area.3))
+    }
+
+    /// `Apply` for the `Sort` of a table or a filter.
+    fn apply_bound(&self, live: &LiveSheet) -> VbaResult<()> {
+        let area = self.bound_area(live)?;
+        let body = (area.0 + 1, area.1, area.2, area.3);
+        // Excel selects the rows for a moment, and then those that show.
+        let shown = live.book.hidden(live.at, |hidden| hidden.filtered_part(body)).filter(|shown| *shown != body);
+        for area in std::iter::once(body).chain(shown) {
+            if live.book.state().sheets[live.at].selected.areas != [area] {
+                live.book.raise(Event::SelectionChange, live.at, &[area])?;
+            }
+        }
+        if self.by_filter && !self.table.is_empty() {
+            return Err(application_error());
+        }
+        let sorting = self.held(live, |sorting| sorting.clone());
+        if sorting.fields.is_empty() {
+            return Ok(());
+        }
+        if sorting.fields.iter().any(|key| key.area.1 != key.area.3) {
+            return Err(failed(super::sorting::WRONG_KEY));
+        }
+        // A key on another sheet is the same cells of this one.
+        let keys: Vec<SortKey> = sorting.fields.iter().map(|key| SortKey { sheet: live.at, ..key.clone() }).collect();
+        live.book.sort(live.at, body, &keys, &Sorting { header: super::sorting::NO, ..sorting }).map(|_| ())
+    }
+
     pub(crate) fn call(&self, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
         let fields = match self.part {
             Part::Sort => false,
             Part::SortFields => true,
+            Part::Outline => return self.outline_member(member, args, named),
             _ => return self.filter_member(member, args, named),
         };
         let live = self.live()?;
-        let sorting = || live.book.state().sheets[live.at].sorting.clone();
+        let sorting = || self.held(live, |sorting| sorting.clone());
         match (fields, member) {
             (true, "add" | "add2") => {
                 // `Add2` has a `SubField` after them.
@@ -601,30 +721,35 @@ impl SheetSort {
                     text_as_numbers: whole(&slots[4], 0)? == 1,
                     custom: custom(&slots[3])?,
                 };
-                live.book.state().sheets[live.at].sorting.fields.push(key);
+                self.held(live, |sorting| sorting.fields.push(key));
             }
+            (false, "setrange") if self.is_bound() => return Err(application_error()),
             (false, "setrange") => {
                 let mut slots = bind(&["rng"], args, named)?;
                 let (sheet, places) = given(&live.book, &required(&mut slots[0])?)?;
                 if sheet != live.at || places.len() != 1 {
                     return Err(application_error());
                 }
-                live.book.state().sheets[live.at].sorting.area = Some(places[0]);
+                self.held(live, |sorting| sorting.area = Some(places[0]));
             }
             _ => {
                 no_arguments(args, named)?;
                 match (fields, member) {
                     // The range goes too: `Apply` does nothing until the next `SetRange`.
-                    (true, "clear") => {
-                        let mut state = live.book.state();
-                        state.sheets[live.at].sorting.fields.clear();
-                        state.sheets[live.at].sorting.area = None;
-                    }
+                    (true, "clear") => self.held(live, |sorting| {
+                        sorting.fields.clear();
+                        sorting.area = None;
+                    }),
                     (true, "count") => return Ok(Variant::Long(sorting().fields.len() as i32)),
                     (false, "sortfields") => return Ok(Variant::Object(Object::Sort(SheetSort { part: Part::SortFields, ..self.clone() }))),
                     (false, "header") => return Ok(Variant::Long(sorting().header)),
                     (false, "matchcase") => return Ok(Variant::Boolean(sorting().match_case)),
                     (false, "orientation") => return Ok(Variant::Long(sorting().orientation)),
+                    (false, "rng") => {
+                        let area = if self.is_bound() { self.bound_area(live)? } else { sorting().area.ok_or_else(application_error)? };
+                        return range_of(&self.sheet, &[area]);
+                    }
+                    (false, "apply") if self.is_bound() => self.apply_bound(live)?,
                     (false, "apply") => {
                         let sorting = sorting();
                         if let Some(area) = sorting.area.filter(|_| !sorting.fields.is_empty()) {
@@ -657,6 +782,7 @@ impl SheetSort {
         }
         no_arguments(args, named)?;
         match (self.part, member) {
+            (Part::AutoFilter, "sort") => Ok(Variant::Object(Object::Sort(SheetSort { part: Part::Sort, by_filter: true, ..self.clone() }))),
             (Part::AutoFilter, "range") => range_of(&self.sheet, &[live.filter_area(table)?]),
             (Part::AutoFilter, "filtermode") => Ok(Variant::Boolean(live.is_filter_on(table))),
             (Part::AutoFilter, "applyfilter") => live.filter_again(table).map(|()| Variant::Empty),
@@ -669,17 +795,33 @@ impl SheetSort {
     }
 
     pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
+        if let (Part::Outline, "summaryrow" | "summarycolumn") = (self.part, member) {
+            return self.live()?.set_summary(member == "summaryrow", &value.default_value());
+        }
         if !matches!(self.part, Part::Sort) {
             return Err(VbaError::new(NO_SUCH_MEMBER));
         }
         let live = self.live()?;
         let value = value.default_value();
-        let mut state = live.book.state();
-        let sorting = &mut state.sheets[live.at].sorting;
         match member {
-            "header" => sorting.header = c_lng(&value)?,
-            "matchcase" => sorting.match_case = c_bool(&value)?,
-            "orientation" => sorting.orientation = c_lng(&value)?,
+            "header" => {
+                let header = c_lng(&value)?;
+                if self.is_bound() && header != super::sorting::YES {
+                    return Err(VbaError::invalid_call());
+                }
+                self.held(live, |sorting| sorting.header = header);
+            }
+            "matchcase" => {
+                let match_case = c_bool(&value)?;
+                self.held(live, |sorting| sorting.match_case = match_case);
+            }
+            "orientation" => {
+                let orientation = c_lng(&value)?;
+                if self.is_bound() && orientation != 1 {
+                    return Err(failed("Codcel sorts the rows of a table or a filter, not its columns"));
+                }
+                self.held(live, |sorting| sorting.orientation = orientation);
+            }
             // How Chinese is sorted.
             "sortmethod" => {}
             _ => return Err(VbaError::new(NO_SUCH_MEMBER)),

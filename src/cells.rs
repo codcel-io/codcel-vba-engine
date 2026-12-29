@@ -6,6 +6,7 @@
 
 use std::borrow::Cow;
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
 
 use crate::boundary::{excel_error, from_value, to_cell_value};
@@ -75,10 +76,32 @@ impl Default for Style {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Default)]
-struct Note {
-    author: String,
-    text: String,
+#[derive(Debug, Clone, Default)]
+pub(crate) struct Note {
+    /// None for one that a macro has added, which has the user's name.
+    author: Option<String>,
+    pub(crate) text: String,
+    /// Which comment it is, wherever its cell goes.
+    pub(crate) id: u64,
+}
+
+/// Whether they say the same, whichever comments they are.
+impl PartialEq for Note {
+    fn eq(&self, other: &Note) -> bool {
+        (&self.author, &self.text) == (&other.author, &other.text)
+    }
+}
+
+impl Note {
+    pub(crate) fn new(author: Option<String>, text: &str) -> Note {
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        Note { author, text: text.to_string(), id: NEXT.fetch_add(1, Ordering::Relaxed) }
+    }
+
+    /// Another comment like it.
+    pub(crate) fn copied(&self) -> Note {
+        Note::new(self.author.clone(), &self.text)
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -113,6 +136,11 @@ struct SheetCells {
     widths: Vec<(u32, u32, f64)>,
     hidden_rows: Vec<(u32, u32)>,
     hidden_columns: Vec<(u32, u32)>,
+    /// Runs of rows and of columns that are in groups, and their level.
+    grouped_rows: Vec<(u32, u32, u32)>,
+    grouped_columns: Vec<(u32, u32, u32)>,
+    /// Whether the totals of groups are above their rows, and to the left of their columns.
+    totals_first: (bool, bool),
     /// The names of the workbook that VBA functions its formulas call read, in lower case; `*` for any.
     reads_names: Vec<String>,
     /// The formulas of the columns of its tables: the table, the column from 0 and the formula.
@@ -199,14 +227,18 @@ impl CellFacts {
         self.sheets.iter().flat_map(|s| s.formulas.iter().map(|(at, formula)| (s.name.as_str(), *at, formula.as_str())))
     }
 
-    /// The cells of every array formula, with its sheet.
-    pub(crate) fn array_areas(&self) -> impl Iterator<Item = (&str, Area)> {
-        self.sheets.iter().flat_map(|s| s.arrays.iter().map(|(area, _)| (s.name.as_str(), *area)))
+    /// The cells of every array formula, with its sheet, and whether it was entered as one and doesn't spill.
+    pub(crate) fn array_areas(&self) -> impl Iterator<Item = (&str, Area, bool)> {
+        self.sheets.iter().flat_map(|s| s.arrays.iter().map(|(area, dynamic)| (s.name.as_str(), *area, !dynamic)))
     }
 
     /// `Visible` of a sheet, which a new one is.
     pub(crate) fn visible(&self, sheet: &str) -> i32 {
         self.sheet(sheet).map_or(VISIBLE, |s| s.visible)
+    }
+
+    pub(crate) fn has_notes(&self, sheet: &str) -> bool {
+        self.sheet(sheet).is_some_and(|s| !s.notes.is_empty())
     }
 
     pub(crate) fn merged(&self, sheet: &str) -> Vec<Area> {
@@ -286,9 +318,23 @@ impl CellFacts {
             let mut copy = SheetCells { name: to.to_string(), ..SheetCells::clone(sheet) };
             (copy.formulas, copy.arrays, copy.calculated) = Default::default();
             (copy.protection, copy.structure, copy.reads_names) = Default::default();
+            copy.notes = copy.notes.iter().map(|(at, note)| (*at, note.copied())).collect();
             sheets.push(Arc::new(copy));
         }
         CellFacts { sheets }
+    }
+
+    pub(crate) fn notes(&self, sheet: &str) -> &[((u32, u32), Note)] {
+        self.sheet(sheet).map_or(&[], |sheet| &sheet.notes)
+    }
+
+    /// None for a sheet of which nothing is known.
+    pub(crate) fn notes_mut(&mut self, sheet: &str) -> Option<&mut Vec<((u32, u32), Note)>> {
+        if self.sheet(sheet).is_none() && crate::live::is_new(sheet) {
+            self.sheets.push(Arc::new(SheetCells { name: sheet.to_string(), visible: VISIBLE, ..SheetCells::default() }));
+        }
+        let found = self.sheets.iter_mut().find(|s| s.name.eq_ignore_ascii_case(sheet))?;
+        Some(&mut Arc::make_mut(found).notes)
     }
 
     /// The facts once cells of a sheet have moved. The formulas stay where they were saved.
@@ -313,11 +359,13 @@ impl CellFacts {
         self.sheet(sheet).map_or_else(|| SheetCells::default().room(column), |s| s.room(column))
     }
 
-    /// The formula a cell was saved with, in R1C1 form; None for that of an array too.
+    /// The formula a cell was saved with, in R1C1 form, as the formulas a macro writes have it; None for one that
+    /// spills too.
     pub(crate) fn r1c1(&self, sheet: &str, row: u32, column: u32) -> Option<String> {
         let sheet = self.sheet(sheet)?;
-        if sheet.array_at(row, column).is_some() {
-            return None;
+        if let Some((area, dynamic)) = sheet.array_at(row, column) {
+            let formula = sheet.formulas.get(&(area.0, area.1)).filter(|_| !dynamic || (area.0, area.1) == (row, column))?;
+            return Some(crate::live::text_in_array(&relative(formula, area.0, area.1), *area, (row, column), *dynamic));
         }
         sheet.formulas.get(&(row, column)).map(|formula| relative(formula, row, column))
     }
@@ -325,6 +373,38 @@ impl CellFacts {
     /// Whether a cell was saved without a formula, its own or an array's.
     pub(crate) fn is_constant(&self, sheet: &str, row: u32, column: u32) -> bool {
         self.sheet(sheet).is_none_or(|s| s.array_at(row, column).is_none() && !s.formulas.contains_key(&(row, column)))
+    }
+
+    /// The arrays of several cells entered as one formula.
+    pub(crate) fn arrays(&self, sheet: &str) -> impl Iterator<Item = Area> + '_ {
+        let is_several = |area: &Area| (area.0, area.1) != (area.2, area.3);
+        let arrays = self.sheet(sheet).map_or(&[][..], |s| &s.arrays);
+        arrays.iter().filter(|(_, dynamic)| !dynamic).map(|(area, _)| *area).filter(is_several)
+    }
+
+    /// The cells the dynamic array formulas filled when the workbook was saved, their own among them.
+    pub(crate) fn dynamic(&self, sheet: &str) -> impl Iterator<Item = Area> + '_ {
+        let arrays = self.sheet(sheet).map_or(&[][..], |s| &s.arrays);
+        arrays.iter().filter(|(_, dynamic)| *dynamic).map(|(area, _)| *area)
+    }
+
+    /// Those of the one that is in a cell.
+    pub(crate) fn dynamic_at(&self, sheet: &str, row: u32, column: u32) -> Option<Area> {
+        self.dynamic(sheet).find(|area| (area.0, area.1) == (row, column))
+    }
+
+    pub(crate) fn is_dynamic(&self, sheet: &str, row: u32, column: u32) -> bool {
+        self.dynamic_at(sheet, row, column).is_some()
+    }
+
+    /// Whether a cell was saved in an array of several cells, or with a dynamic array formula.
+    pub(crate) fn is_in_array(&self, sheet: &str, row: u32, column: u32) -> bool {
+        self.array_of(sheet, row, column).is_some() || self.is_dynamic(sheet, row, column)
+    }
+
+    /// The one of them that a cell is in.
+    pub(crate) fn array_of(&self, sheet: &str, row: u32, column: u32) -> Option<Area> {
+        self.arrays(sheet).find(|a| (a.0..=a.2).contains(&row) && (a.1..=a.3).contains(&column))
     }
 
     /// Whether what a cell was saved with was typed after a `'`.
@@ -343,7 +423,10 @@ impl CellFacts {
 
     /// The rows and columns a sheet hides, and its filter.
     pub(crate) fn hidden(&self, sheet: &str) -> crate::live::Hidden {
-        self.sheet(sheet).map_or_else(Default::default, |s| crate::live::Hidden::saved(&s.hidden_rows, &s.hidden_columns, s.filter, &s.table_filters))
+        self.sheet(sheet).map_or_else(Default::default, |s| {
+            let outline = crate::live::Outline::saved(&s.grouped_rows, &s.grouped_columns, s.totals_first);
+            crate::live::Hidden::saved(&s.hidden_rows, &s.hidden_columns, s.filter, &s.table_filters).with_outline(outline)
+        })
     }
 }
 
@@ -403,6 +486,10 @@ impl SheetCells {
             "width" => self.widths.push((number(1), number(2), real(3))),
             "hiddenrows" => self.hidden_rows.push((number(1), number(2))),
             "hiddencolumns" => self.hidden_columns.push((number(1), number(2))),
+            "groupedrows" => self.grouped_rows.push((number(1), number(2), number(3))),
+            "groupedcolumns" => self.grouped_columns.push((number(1), number(2), number(3))),
+            "totalsabove" => self.totals_first.0 = true,
+            "totalsleft" => self.totals_first.1 = true,
             "readsname" => self.reads_names.push(text(1)),
             "calculated" => self.calculated.push((text(1), number(2) as usize, text(3))),
             "filter" => self.filter = Some((area, is(5))),
@@ -417,7 +504,7 @@ impl SheetCells {
                 reached = (area.2, area.3);
                 self.merged.push(area);
             }
-            "note" => self.notes.push(((area.0, area.1), Note { author: text(3), text: text(4) })),
+            "note" => self.notes.push(((area.0, area.1), Note::new(Some(text(3)), &text(4)))),
             "link" => self.links.push(Link { area, address: text(5), place: text(6), tip: text(7) }),
             _ => {}
         }
@@ -575,6 +662,41 @@ impl Place<'_> {
         if gone { None } else { self.cells.formula(row, column).map(|(formula, entered)| (formula.into(), entered)) }
     }
 
+    /// The cells of the array formula in a cell, its own or one a macro has written.
+    fn array(&self, row: u32, column: u32) -> Option<Area> {
+        let live = self.sheet.live();
+        if live.is_some_and(|live| live.new_formula(row, column, false).is_some()) {
+            return live.and_then(|live| live.new_array_area(row, column));
+        }
+        if live.is_some_and(|live| live.is_overwritten(row, column)) {
+            return None;
+        }
+        self.cells.array_at(row, column).filter(|(_, dynamic)| !dynamic).map(|(area, _)| *area)
+    }
+
+    /// The cells that a dynamic array formula fills, of which this is one; None for one that fills only its own.
+    fn spill(&self, row: u32, column: u32) -> Option<Area> {
+        match self.sheet.live() {
+            Some(live) => live.spill_of(row, column),
+            None => self.cells.array_at(row, column).filter(|(_, dynamic)| *dynamic).map(|(area, _)| *area),
+        }
+        .filter(|area| (area.0, area.1) != (area.2, area.3))
+    }
+
+    /// The cell with the formula that fills this one, which has none itself.
+    fn filled_by(&self, row: u32, column: u32) -> Option<(u32, u32)> {
+        self.spill(row, column).map(|area| (area.0, area.1)).filter(|first| *first != (row, column))
+    }
+
+    /// Whether the cell has an array formula of either kind, or is filled by one.
+    fn is_array_formula(&self, row: u32, column: u32) -> bool {
+        let is_dynamic = || match self.sheet.live() {
+            Some(live) => live.is_dynamic(row, column),
+            None => self.cells.array_at(row, column).is_some_and(|(area, dynamic)| *dynamic && (area.0, area.1) == (row, column)),
+        };
+        self.formula(row, column).is_some_and(|(_, entered)| entered) || is_dynamic() || self.filled_by(row, column).is_some()
+    }
+
     fn is_one(&self) -> bool {
         (self.area.0, self.area.1) == (self.area.2, self.area.3) && self.range.more.is_empty()
     }
@@ -673,20 +795,95 @@ pub fn formula(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
     let shown = |formula: &str, at: (u32, u32)| crate::tables::as_shown(&tables, formula, place.sheet.name(), at);
     place.values(|row, column, value| {
         Variant::from(match place.formula(row, column) {
-            Some((formula, _)) if r1c1 => format!("={}", relative(&shown(&formula, (row, column)), row, column)),
+            Some((formula, _)) if r1c1 => {
+                // The references of an array are those of its first cell.
+                let (row, column) = place.array(row, column).map_or((row, column), |area| (area.0, area.1));
+                format!("={}", relative(&shown(&formula, (row, column)), row, column))
+            }
             Some((formula, _)) => format!("={}", shown(&formula, (row, column))),
-            None if place.cells.array_at(row, column).is_some() => String::new(),
+            None if place.filled_by(row, column).is_some() => String::new(),
             None => constant(value),
         })
     })
 }
 
+/// `r.Formula2`: as `Formula`, with an `@` where that takes one cell of a range. An error where Codcel doesn't know
+/// whether Excel shows one.
+pub fn formula2(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
+    let place = place(target)?;
+    for (row, column) in place.each() {
+        let Some((formula, _)) = place.formula(row, column) else { continue };
+        if !place.is_array_formula(row, column) && !crate::live::has_no_at_sign(&formula, (row, column)) {
+            let shown = format!("{}!{}{}", place.sheet.name(), range::column_letters(column), row);
+            return Err(VbaError::with_description(1004, format!("Codcel doesn't know whether Formula2 of {shown} has an @")));
+        }
+    }
+    formula(target, r1c1)
+}
+
+/// `r.SavedAsArray`: whether the cells have array formulas of either kind, or are filled by one.
+pub fn saved_as_array(target: &Variant) -> VbaResult<Variant> {
+    let place = place(target)?;
+    Ok(place.same(|row, column| place.is_array_formula(row, column)).map_or(Variant::Null, Variant::Boolean))
+}
+
+/// `r.HasSpill`: whether the cells are among those that a dynamic array formula fills.
+pub fn has_spill(target: &Variant) -> VbaResult<Variant> {
+    let place = place(target)?;
+    Ok(place.same(|row, column| place.spill(row, column).is_some()).map_or(Variant::Null, Variant::Boolean))
+}
+
+/// `r.SpillParent`: the cell with the formula that fills the first cell; Nothing without one.
+pub fn spill_parent(target: &Variant) -> VbaResult<Variant> {
+    let place = place(target)?;
+    match (place.spill(place.area.0, place.area.1), place.range.sheet.as_ref()) {
+        (Some(area), Some(sheet)) => crate::live::range_of(sheet, &[(area.0, area.1, area.0, area.1)]),
+        _ => Ok(Variant::Object(Object::Nothing)),
+    }
+}
+
+/// `r.SpillingToRange`: the cells that the formula in the first cell fills; Nothing without one, or when it fills only its own.
+pub fn spilling_to(target: &Variant) -> VbaResult<Variant> {
+    let place = place(target)?;
+    let first = (place.area.0, place.area.1);
+    match (place.spill(first.0, first.1).filter(|area| (area.0, area.1) == first), place.range.sheet.as_ref()) {
+        (Some(area), Some(sheet)) => crate::live::range_of(sheet, &[area]),
+        _ => Ok(Variant::Object(Object::Nothing)),
+    }
+}
+
 /// `r.FormulaArray`: as `Formula` for one cell. For several with one formula each, Null when they aren't in one array.
 pub fn formula_array(target: &Variant) -> VbaResult<Variant> {
-    if place(target)?.is_one() {
+    let place = place(target)?;
+    if place.is_one() {
+        // A cell that a formula fills has that.
+        if let (Some(first), Some(sheet)) = (place.filled_by(place.area.0, place.area.1), place.range.sheet.as_ref()) {
+            return formula(&crate::live::range_of(sheet, &[(first.0, first.1, first.0, first.1)])?, false);
+        }
         return formula(target, false);
     }
-    Err(VbaError::with_description(1004, "Codcel can read the FormulaArray of one cell"))
+    let cells = place.each();
+    let first = cells.first().and_then(|at| place.array(at.0, at.1));
+    if first.is_some() && cells.iter().all(|at| place.array(at.0, at.1) == first) {
+        let sheet = place.range.sheet.as_ref().ok_or_else(range::application_error)?;
+        let one = crate::live::range_of(sheet, &[(place.area.0, place.area.1, place.area.0, place.area.1)])?;
+        return formula(&one, false);
+    }
+    Ok(Variant::Null)
+}
+
+/// `r.CurrentArray`: the cells of the array formula that the first cell is in. In a function called from a cell,
+/// Excel gives the Range itself.
+pub fn current_array(target: &Variant) -> VbaResult<Variant> {
+    let place = place(target)?;
+    if place.sheet.live().is_none_or(|live| live.is_calculating()) {
+        return itself(target);
+    }
+    let sheet = place.range.sheet.as_ref();
+    match (place.array(place.area.0, place.area.1), sheet) {
+        (Some(area), Some(sheet)) => crate::live::range_of(sheet, &[area]),
+        _ => Err(VbaError::with_description(1004, "No cells were found.")),
+    }
 }
 
 /// `r.HasFormula`; `r.HasArray` (`array`). Null when some cells do and some don't.
@@ -945,6 +1142,25 @@ pub(crate) fn is_hidden(sheet: &dyn Sheet, row: bool, line: u32) -> bool {
     }
 }
 
+/// A Range of a macro's sheet and what the sheet is to the macro.
+fn of_macro(target: &Variant) -> VbaResult<(std::borrow::Cow<'_, Range>, Arc<dyn Sheet>)> {
+    let Variant::Object(Object::Range(range)) = target else { return Err(VbaError::new(crate::objects::NO_SUCH_MEMBER)) };
+    let sheet = range.sheet.clone().filter(|sheet| sheet.live().is_some_and(|live| !live.is_calculating()));
+    Ok((range::current(range)?, sheet.ok_or_else(range::application_error)?))
+}
+
+/// `r.OutlineLevel` in a macro.
+pub fn outline_level(target: &Variant) -> VbaResult<Variant> {
+    let (range, sheet) = of_macro(target)?;
+    sheet.live().map_or_else(|| Err(range::application_error()), |live| live.outline_level(&range))
+}
+
+/// `r.ShowDetail` in a macro.
+pub fn show_detail(target: &Variant) -> VbaResult<Variant> {
+    let (range, sheet) = of_macro(target)?;
+    sheet.live().map_or_else(|| Err(range::application_error()), |live| live.shows_detail(&range))
+}
+
 /// `r.EntireRow.Hidden`, `r.EntireColumn.Hidden`: of the first row or column.
 /// Error 1004 for cells that aren't whole rows or columns.
 pub fn hidden(target: &Variant) -> VbaResult<Variant> {
@@ -1009,6 +1225,19 @@ pub fn special(target: &Variant, kind: &Variant, value: Option<&Variant>) -> Vba
     crate::live::range_of(sheet, &areas)
 }
 
+/// `r.RowDifferences(comparison)` (`by_row`) and `r.ColumnDifferences(comparison)`, in a macro.
+pub fn differences(target: &Variant, comparison: &Variant, by_row: bool) -> VbaResult<Variant> {
+    let (Variant::Object(Object::Range(range)), Variant::Object(Object::Range(comparison))) = (target, comparison) else {
+        return Err(VbaError::type_mismatch());
+    };
+    let (range, comparison) = (&*range::current(range)?, &*range::current(comparison)?);
+    let sheet = range.sheet.as_ref().filter(|s| s.live().is_some_and(|live| !live.is_calculating()));
+    let (Some(sheet), Some(live)) = (sheet, sheet.and_then(|s| s.live())) else { return itself(target) };
+    live.check_command()?;
+    let areas = live.differences(range, comparison, by_row)?;
+    crate::live::range_of(sheet, &areas)
+}
+
 /// `xlCellTypeLastCell`.
 const LAST_CELL: i32 = 11;
 
@@ -1035,6 +1264,7 @@ pub fn visible(target: &Variant) -> VbaResult<Variant> {
             let since = sheet.sheet.live().and_then(|live| live.visible());
             Ok(Variant::Long(since.map_or_else(|| known(&sheet.sheet).map(|cells| cells.visible), Ok)?))
         }
+        Variant::Object(Object::Name(_)) => Err(VbaError::with_description(1004, "Codcel doesn't know which names are hidden")),
         Variant::Object(object) if *object != Object::Nothing => Err(VbaError::new(NO_SUCH_MEMBER)),
         other => Err(range::not_a_range(other)),
     }
@@ -1047,7 +1277,6 @@ pub enum Attached {
     Interior(Range),
     /// `r.Font`.
     Font(Range),
-    /// A comment, and its cell.
     Comment(CommentAt),
     Hyperlink(LinkAt),
 }
@@ -1056,8 +1285,7 @@ pub enum Attached {
 #[derive(Debug, Clone, PartialEq)]
 pub struct CommentAt {
     sheet: Worksheet,
-    cell: (u32, u32),
-    note: Note,
+    id: u64,
 }
 
 /// A hyperlink, and the sheet it is on.
@@ -1073,6 +1301,9 @@ fn attached(attached: Attached) -> Variant {
 
 /// `r.Interior`, `r.Font`.
 pub fn part(target: &Variant, font: bool) -> VbaResult<Variant> {
+    if let Variant::Object(Object::Drawing(drawing)) = target {
+        return drawing.call(if font { "font" } else { "interior" }, Vec::new(), Vec::new());
+    }
     let range = place(target)?.range.clone();
     Ok(attached(if font { Attached::Font(range.into_owned()) } else { Attached::Interior(range.into_owned()) }))
 }
@@ -1087,12 +1318,12 @@ fn listed(items: impl IntoIterator<Item = Attached>) -> VbaResult<Variant> {
 
 /// `r.Comment`: Nothing for a cell without one, and for several cells.
 pub fn comment(target: &Variant) -> VbaResult<Variant> {
-    let place = styled(target)?;
+    let place = place(target)?;
     let cell = (place.area.0, place.area.1);
     let found = place.cells.notes.iter().find(|(at, _)| *at == cell && place.is_one());
     Ok(match found {
         Some((_, note)) => {
-            attached(Attached::Comment(CommentAt { sheet: Worksheet { sheet: place.sheet.clone() }, cell, note: note.clone() }))
+            attached(Attached::Comment(CommentAt { sheet: Worksheet { sheet: place.sheet.clone() }, id: note.id }))
         }
         None => Variant::Object(Object::Nothing),
     })
@@ -1100,9 +1331,60 @@ pub fn comment(target: &Variant) -> VbaResult<Variant> {
 
 /// `r.NoteText`: empty for a cell without a comment.
 pub fn note_text(target: &Variant) -> VbaResult<Variant> {
-    let place = styled(target)?;
+    let place = place(target)?;
     let note = place.cells.notes.iter().find(|(at, _)| *at == (place.area.0, place.area.1));
     Ok(Variant::from(note.map_or("", |(_, note)| note.text.as_str())))
+}
+
+/// `r.AddComment text`: the comment, which Excel refuses for a cell that has one. Nothing where the workbook doesn't
+/// say which comments its cells have.
+pub fn add_comment(target: &Variant, comment: Option<&Variant>) -> VbaResult<Variant> {
+    let Variant::Object(Object::Range(range)) = target else { return Err(range::not_a_range(target)) };
+    let text = match comment.map(Variant::default_value).as_ref() {
+        None | Some(Variant::Missing) => String::new(),
+        Some(Variant::String(text)) => text.to_string_lossy().to_string(),
+        Some(_) => return Err(range::application_error()),
+    };
+    let range = range::current(range)?;
+    let sheet = range.sheet.clone().filter(|sheet| sheet.live().is_some_and(|live| !live.is_calculating()));
+    let (Some(sheet), Some(at)) = (sheet, range.origin) else {
+        objects::change_cell("addcomment")?;
+        return Ok(Variant::Object(Object::Nothing));
+    };
+    if range.rows() * range.columns() != 1 || !range.more.is_empty() {
+        return Err(VbaError::invalid_call());
+    }
+    let added = sheet.live().map_or(Ok(None), |live| live.add_note(at, &text))?;
+    Ok(added.map_or(Variant::Object(Object::Nothing), |note| attached(Attached::Comment(CommentAt { sheet: Worksheet { sheet }, id: note.id }))))
+}
+
+/// `r.NoteText text, start, length`: the comment gets the text, or loses `length` characters for it. Without any text
+/// the cell has no comment.
+pub fn set_note_text(target: &Variant, text: Option<&Variant>, start: Option<&Variant>, length: Option<&Variant>) -> VbaResult<()> {
+    let Some(text) = text else { return note_text(target).map(|_| ()) };
+    let text = crate::convert::c_str(&text.default_value())?.to_string_lossy().to_string();
+    let found = comment(target)?;
+    let Variant::Object(Object::Attached(held)) = &found else {
+        if start.is_some() || length.is_some() {
+            return Err(VbaError::with_description(1004, "Codcel's NoteText changes a part only of a comment that is there"));
+        }
+        return if text.is_empty() { Ok(()) } else { add_comment(target, Some(&Variant::from(text.as_str()))).map(|_| ()) };
+    };
+    let Attached::Comment(held) = &**held else { return Err(VbaError::invalid_call()) };
+    let text = match (start, length) {
+        (None, None) => text,
+        (Some(start), Some(length)) => {
+            let old: Vec<char> = held.note()?.1.text.chars().collect();
+            let start = usize::try_from(crate::convert::c_lng(start)? - 1).ok().filter(|start| *start <= old.len());
+            let length = usize::try_from(crate::convert::c_lng(length)?).ok();
+            let (Some(start), Some(length)) = (start, length) else {
+                return Err(VbaError::with_description(1004, "Codcel's NoteText changes a part that is within the comment"));
+            };
+            old[..start].iter().copied().chain(text.chars()).chain(old.iter().copied().skip(start + length)).collect()
+        }
+        _ => return Err(VbaError::with_description(1004, "Codcel's NoteText needs both Start and Length, or neither")),
+    };
+    held.set((!text.is_empty()).then_some(&text))
 }
 
 /// `ws.Comments`: in the order of their cells.
@@ -1112,7 +1394,7 @@ pub fn comments(target: &Variant) -> VbaResult<Variant> {
     };
     let mut notes = known(&sheet.sheet)?.notes.clone();
     notes.sort_by_key(|(cell, _)| *cell);
-    listed(notes.into_iter().map(|(cell, note)| Attached::Comment(CommentAt { sheet: sheet.clone(), cell, note })))
+    listed(notes.into_iter().map(|(_, note)| Attached::Comment(CommentAt { sheet: sheet.clone(), id: note.id })))
 }
 
 /// `ws.Comments(i)`, `r.Hyperlinks(i)`. Excel's errors for one that isn't
@@ -1127,6 +1409,9 @@ pub fn nth(list: &Variant, index: &Variant, comment: bool) -> VbaResult<Variant>
 
 /// `r.Hyperlinks`, `ws.Hyperlinks`.
 pub fn hyperlinks(target: &Variant) -> VbaResult<Variant> {
+    if settings::current(|s| s.workbook.sheets.iter().find_map(|sheet| sheet.live()).is_some_and(|live| live.has_new_links())) {
+        return Err(VbaError::with_description(1004, "Codcel doesn't know the hyperlinks once a macro has added one"));
+    }
     let on = |sheet: Worksheet, links: Vec<Link>| {
         listed(links.into_iter().map(|link| Attached::Hyperlink(LinkAt { sheet: sheet.clone(), link })))
     };
@@ -1140,7 +1425,123 @@ pub fn hyperlinks(target: &Variant) -> VbaResult<Variant> {
     on(Worksheet { sheet: place.sheet.clone() }, links)
 }
 
+/// `ws.Hyperlinks.Add(anchor, address, subaddress, screentip, texttodisplay)`: only what it writes to the first cell,
+/// which is as if typed. The link itself is no result.
+pub fn add_hyperlink(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
+    let given = objects::bind(&["anchor", "address", "subaddress", "screentip", "texttodisplay"], args, named)?;
+    let [Some(anchor), Some(address), place, tip, shown] = &given[..] else { return Err(VbaError::new(crate::error::ARGUMENT_NOT_OPTIONAL)) };
+    let Variant::Object(Object::Range(range)) = anchor else {
+        return Err(VbaError::with_description(1004, "Codcel's Hyperlinks.Add takes cells only"));
+    };
+    let text = |value: &Option<Variant>| match value.as_ref().map(Variant::default_value).as_ref() {
+        None | Some(Variant::Missing) => Ok(String::new()),
+        Some(Variant::String(text)) => Ok(text.to_string_lossy().to_string()),
+        Some(_) => Err(VbaError::invalid_call()),
+    };
+    let (address, place, _, shown) = (text(&Some(address.clone()))?, text(place)?, text(tip)?, text(shown)?);
+    let range = range::current(range)?;
+    let live = range.sheet.as_ref().and_then(|sheet| sheet.live()).filter(|live| !live.is_calculating());
+    let (Some(live), Some(first), Some(sheet)) = (live, range.origin, range.sheet.as_ref()) else { return Err(range::application_error()) };
+    live.add_link()?;
+    if address.is_empty() && place.is_empty() {
+        return Ok(());
+    }
+    let cell = range::area_of(sheet, (first.0, first.1, first.0, first.1))?;
+    let is_blank = sheet.is_blank(first.0, first.1);
+    let shown = match (shown.is_empty(), address.is_empty(), place.is_empty()) {
+        (false, ..) => shown,
+        (_, false, false) => format!("{address} - {place}"),
+        (_, false, _) => address,
+        _ => place,
+    };
+    // Without a text a cell keeps what it has, and one with a formula always.
+    let is_kept = !is_blank && !matches!(given[4], Some(ref text) if !matches!(text, Variant::Missing));
+    let is_same = matches!(range::value(&cell)?, Variant::String(ref old) if old.to_string_lossy() == shown);
+    if is_kept || is_same || is_formula(&cell)? == Variant::Boolean(true) {
+        return Ok(());
+    }
+    if shown.starts_with('=') {
+        return Err(VbaError::with_description(1004, "Codcel's Hyperlinks.Add can't write a formula"));
+    }
+    objects::let_member(&cell, "value", Vec::new(), &Variant::from(shown.as_str()), false)
+}
+
+impl CommentAt {
+    /// The comment as it is now, and its cell.
+    fn note(&self) -> VbaResult<((u32, u32), Note)> {
+        let cells = known(&self.sheet.sheet)?;
+        let found = cells.notes.iter().find(|(_, note)| note.id == self.id).cloned();
+        found.ok_or_else(|| VbaError::with_description(1004, "Codcel can't use a Comment that was deleted, sorted or moved to another sheet: ask the cell for its Comment again"))
+    }
+
+    /// Changes the text, or with None deletes the comment.
+    fn set(&self, text: Option<&str>) -> VbaResult<()> {
+        self.note()?;
+        let Some(live) = self.sheet.sheet.live().filter(|live| !live.is_calculating()) else { return Err(range::application_error()) };
+        live.change_note(self.id, text);
+        Ok(())
+    }
+
+    /// `comment.Text(text, start, overwrite)`: what is at `start` and after it goes, unless `overwrite` is False.
+    fn text(&self, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
+        let given: Vec<Variant> = objects::bind(&["text", "start", "overwrite"], args, named)?.into_iter().map(|v| v.unwrap_or(Variant::Missing)).collect();
+        let old = self.note()?.1.text;
+        let is_given = |v: &Variant| !matches!(v, Variant::Missing);
+        let [text, start, overwrite] = &given[..] else { return Err(VbaError::invalid_call()) };
+        if !is_given(text) {
+            return Ok(Variant::from(old.as_str()));
+        }
+        let text = crate::convert::c_str(&text.default_value())?.to_string_lossy().to_string();
+        let refused = |why: &str| Err(VbaError::with_description(1004, format!("Codcel's Comment.Text {why}")));
+        let inserts = is_given(overwrite);
+        if inserts && crate::convert::c_bool(overwrite)? {
+            return if is_given(start) { Err(VbaError::invalid_call()) } else { refused("takes Overwrite:=False only") };
+        }
+        let new = if inserts || is_given(start) {
+            let old: Vec<char> = old.chars().collect();
+            let start = if is_given(start) { crate::convert::c_lng(start)? } else { 1 };
+            let Some(start) = usize::try_from(start - 1).ok().filter(|start| *start <= old.len()) else {
+                return refused("needs a Start within the text");
+            };
+            let rest = if inserts { &old[start..] } else { &[] };
+            old[..start].iter().copied().chain(text.chars()).chain(rest.iter().copied()).collect()
+        } else {
+            text
+        };
+        self.set(Some(&new))?;
+        Ok(Variant::from(new.as_str()))
+    }
+}
+
 impl Attached {
+    /// Whether `member` is a method that changes it.
+    pub(crate) fn is_changed_by(&self, member: &str) -> bool {
+        match self {
+            Attached::Comment(_) => matches!(member, "text" | "delete"),
+            _ => false,
+        }
+    }
+
+    pub(crate) fn change(&self, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
+        match self {
+            Attached::Comment(comment) if member == "text" => comment.text(args, named),
+            Attached::Comment(comment) => comment.set(None).map(|()| Variant::Empty),
+            _ => Err(VbaError::new(NO_SUCH_MEMBER)),
+        }
+    }
+
+    /// `comment.Visible = True`, which the converter gives for the box's looks too: only what shows. And `shape`, for the
+    /// text of the box.
+    pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
+        match (self, member) {
+            (Attached::Comment(comment), "visible") => comment.note().map(|_| ()),
+            (Attached::Comment(comment), "shape") => {
+                comment.set(Some(&crate::convert::c_str(&value.default_value())?.to_string_lossy()))
+            }
+            _ => Err(VbaError::new(NO_SUCH_MEMBER)),
+        }
+    }
+
     pub(crate) fn type_name(&self) -> &'static str {
         match self {
             Attached::Interior(_) => "Interior",
@@ -1194,12 +1595,18 @@ impl Attached {
                     _ => return no_such(),
                 })
             }
-            Attached::Comment(CommentAt { sheet, cell: (row, column), note }) => match member {
-                "text" => Ok(Variant::from(note.text.as_str())),
-                "author" => Ok(Variant::from(note.author.as_str())),
-                "parent" => range::area_of(&sheet.sheet, (*row, *column, *row, *column)),
-                _ => no_such(),
-            },
+            Attached::Comment(comment) => {
+                let ((row, column), note) = comment.note()?;
+                match member {
+                    "text" => Ok(Variant::from(note.text.as_str())),
+                    "author" => match note.author {
+                        Some(author) => Ok(Variant::from(author.as_str())),
+                        None => Err(VbaError::with_description(1004, "The author of a comment that a macro adds is Excel's user, whom Codcel doesn't know")),
+                    },
+                    "parent" => range::area_of(&comment.sheet.sheet, (row, column, row, column)),
+                    _ => no_such(),
+                }
+            }
             Attached::Hyperlink(LinkAt { sheet, link }) => match member {
                 "address" => Ok(Variant::from(link.address.as_str())),
                 "subaddress" => Ok(Variant::from(link.place.as_str())),

@@ -95,6 +95,10 @@ impl Shift {
         self.down
     }
 
+    pub(super) fn is_from_after(&self) -> bool {
+        self.from_after
+    }
+
     /// The first and last row (or column) inserted.
     pub(super) fn inserted(&self) -> Option<(u32, u32)> {
         self.insert.then(|| (self.first, self.end()))
@@ -267,9 +271,6 @@ impl LiveWorkbook {
         }
         fixed.of_names = facts.names.iter().map(|(name, text)| (name.to_lowercase(), references(text).words.into_iter().map(|word| word.split('[').next().unwrap_or_default().to_lowercase()).collect())).collect();
         fixed.unknown = self.referred.get_or_init(|| self.all_referred()).unknown.clone();
-        for (sheet, area) in self.facts.array_areas() {
-            fixed.whole.extend(self.saved_position(sheet).map(|on| ("an array formula", on, area)));
-        }
         fixed
     }
 
@@ -499,6 +500,10 @@ impl LiveWorkbook {
 
     /// The formulas of the cells as they are now, in R1C1 form, but for those of arrays and of sheets whose
     /// cells aren't known.
+    pub(super) fn saved_parsed(&self, key: (usize, Place)) -> Option<Parsed> {
+        self.saved_text(key).map(|text| text.1.clone())
+    }
+
     pub(super) fn formula_texts(&self) -> Vec<(usize, Place, String)> {
         let is_known_sheet = |on: usize| !self.is_deleted(on) && !self.sheets[on].name.starts_with(crate::facts::EVALUATED) && self.sheets[on].closed.is_empty();
         let formulas: Vec<(usize, Place, Option<Arc<NewFormula>>)> = {
@@ -559,14 +564,14 @@ impl LiveWorkbook {
         changed
     }
 
-    /// The formula a cell was saved with, taken apart; None for that of an array.
+    /// The formula a cell was saved with, taken apart; None for one that spills.
     fn saved_text(&self, key: (usize, Place)) -> Option<Text> {
         if let Some(text) = self.state().texts.get(&key) {
             return text.clone();
         }
         let (sheet, at) = key;
         let text = self.facts.r1c1(self.sheets[sheet].name, at.0, at.1).map(|text| {
-            let parsed = Parsed::read(&text);
+            let parsed = Parsed::read(&super::arrays::split(&text).1);
             Arc::new((text, parsed))
         });
         self.state().texts.insert(key, text.clone());
@@ -605,8 +610,18 @@ impl LiveWorkbook {
 
     fn shift_with(&self, shift: Shift, what: &str, names: &HashSet<String>) -> VbaResult<()> {
         let sheet = shift.sheet;
+        self.check_moving_spills()?;
         let area_of = |on: usize, area: Area| shift.area(on, area).map(|area| (on, area)).ok_or(Lost::Cells);
         let zone = shift.zone();
+        // The cells of an array stay together, or all go.
+        for array in self.arrays_in(sheet, &[zone]) {
+            let goes = |at: Place| if within(&zone, at) { shift.cell(at) } else { Some(at) };
+            let by = |at: Place| goes(at).map(|to| (i64::from(to.0) - i64::from(at.0), i64::from(to.1) - i64::from(at.1)));
+            let first = by((array.0, array.1));
+            if super::arrays::cells_of(array).any(|at| by(at) != first) {
+                return Err(super::arrays::part_of_an_array());
+            }
+        }
         let is_new_sheet = |on: usize| !self.is_deleted(on) && !self.sheets[on].name.starts_with(crate::facts::EVALUATED) && self.sheets[on].closed.is_empty();
 
         // Values, and the formulas with their texts as they will be.
@@ -685,6 +700,7 @@ impl LiveWorkbook {
         // Before the facts it starts from move too.
         self.hidden(sheet, |hidden| hidden.shift(shift));
         let mut state = self.state();
+        state.sheets.iter_mut().for_each(super::Cells::forget_spills);
         // What each cell was before.
         let mut touched: HashSet<(usize, Place)> = HashSet::new();
         touched.extend(values.iter().flat_map(|(at, _)| [Some(*at), shift.cell(*at)]).flatten().map(|at| (sheet, at)));
@@ -729,6 +745,8 @@ impl LiveWorkbook {
             let Some(to) = to else { continue };
             let cells = &mut state.sheets[on];
             cells.formulas.insert(to);
+            cells.has_arrays |= new.as_ref().is_some_and(|new| new.part.is_some());
+            cells.has_dynamic |= new.as_ref().is_some_and(|new| new.spills);
             cells.new.extend(new.map(|new| (to, new)));
             cells.count(to, true);
         }
@@ -762,6 +780,7 @@ impl LiveWorkbook {
         cells.used = Some(used);
         cells.shapes.sorted.push(zone);
         cells.sorting.moved(|area| shift.moved(area));
+        cells.bound_sorting.values_mut().for_each(|sorting| sorting.moved(|area| shift.moved(area)));
         state.cuts.push(Change::Shifted(*shift));
     }
 

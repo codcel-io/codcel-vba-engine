@@ -35,7 +35,21 @@ Code converted by this version of Codcel needs this version of the engine.
 - Macros: `Range.TextToColumns` and `Range.AdvancedFilter`.
 - Macros: `Range.DataSeries`, `Range.Subtotal` and `Range.RemoveSubtotal`.
 - `HasFormula` and `HasArray` of several cells see the formulas a macro wrote beyond the saved cells.
-- Macros: `Range.FormulaArray` for one cell. A `ChangedCell` of the kind `formula` has it in braces.
+- Macros: `Range.FormulaArray` for one cell and for several, and the array formulas a workbook was saved with, whose
+  cells change together only. `Range.CurrentArray`. A `ChangedCell` of the kind `formula` has it in braces, once.
+- Macros: `Range.Formula2` and dynamic array formulas, which fill the cells they need: `HasSpill`, `SpillParent`,
+  `SpillingToRange`, `SavedAsArray` and `F2#`. `ChangedCell` has the kind `formula2`.
+- Macros: `Group`, `Ungroup`, `ClearOutline`, `OutlineLevel`, `ShowDetail` and `ws.Outline`.
+- Macros: `ThisWorkbook.Names` and `ws.Names` as lists (`facts::names`), and names of constants and of one sheet deleted.
+- Macros: charts and the shapes a macro adds (`Object::Drawing`, `live::active_chart`): which there are, their names and
+  which is selected. `SavedShape` has `kind` and `in_group`.
+- Macros: `ListObject.Sort` and `AutoFilter.Sort`, and `Sort.Rng`.
+- Macros: `Range.RowDifferences` and `ColumnDifferences` (`cells::differences`).
+- Macros: comments that a macro adds, changes and deletes, and that go with their cells (`cells::add_comment`,
+  `cells::set_note_text`), and `SpecialCells(xlCellTypeComments)`.
+- Macros: `Hyperlinks.Add` (`cells::add_hyperlink`).
+- `For Each` over `Worksheets(Array("A", "B"))` (`range::worksheets_in`).
+- Fixed: a macro that goes on from a run in which a table was made knows the table's headings that were there before.
 - The workbook as a value (`Object::Workbook`, `objects::check_workbook`), and as the `Parent` of a sheet.
 - Fixed: a blank value as the criterion of `CountIf`, `SumIf` and the others counts the number 0, not blank cells.
 - Fixed: a text such as `Mar 5 2026`, without a comma, stays a text when a macro writes it to a cell.

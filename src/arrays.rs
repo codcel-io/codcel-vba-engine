@@ -217,6 +217,8 @@ pub(crate) fn items(value: &Variant) -> VbaResult<Vec<Variant>> {
         Variant::Object(Object::Range(range)) => cells_of(range),
         Variant::Object(Object::Nothing) => Err(VbaError::new(crate::error::OBJECT_REQUIRED)),
         Variant::Object(Object::Instance(instance)) => instance.items(),
+        Variant::Object(Object::Shape(shape)) => shape.items().unwrap_or_else(|| Err(VbaError::type_mismatch())),
+        Variant::Object(Object::Drawing(drawing)) => drawing.items(),
         Variant::Object(object) => crate::objects::for_each(object).ok_or_else(VbaError::type_mismatch),
         _ => Err(VbaError::type_mismatch()),
     }

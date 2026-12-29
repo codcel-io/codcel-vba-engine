@@ -816,6 +816,16 @@ pub fn worksheet(index: &Variant) -> VbaResult<Variant> {
     }
 }
 
+/// `Worksheets(index)` where `For Each` goes through it: `Worksheets(Array("A", "B"))` is several.
+pub fn worksheets_in(index: &Variant) -> VbaResult<Variant> {
+    let index = index.default_value();
+    if !crate::info::is_array(&index) {
+        return worksheet(&index);
+    }
+    let sheets: VbaResult<Vec<Variant>> = crate::arrays::for_each(&index)?.map(|one| worksheet(&one)).collect();
+    Ok(crate::arrays::array_of(0, sheets?))
+}
+
 /// `ws.Name`: a worksheet's name.
 pub fn name(target: &Variant) -> VbaResult<Variant> {
     match target {
@@ -825,6 +835,7 @@ pub fn name(target: &Variant) -> VbaResult<Variant> {
         Variant::Object(Object::Workbook) => Err(crate::objects::member_of_workbook("Name")),
         Variant::Object(Object::Attached(attached)) => attached.call("name"),
         Variant::Object(Object::Shape(shape)) => shape.call("name", vec![], vec![]),
+        Variant::Object(Object::Drawing(drawing)) => drawing.call("name", vec![], vec![]),
         Variant::Object(Object::Worksheet(sheet)) => {
             crate::live::check_there(sheet.sheet.as_ref())?;
             Ok(Variant::from(sheet.name()))
@@ -840,6 +851,7 @@ pub fn parent(target: &Variant) -> VbaResult<Variant> {
         Variant::Object(Object::List(list)) => Ok(list.parent()),
         Variant::Object(Object::Attached(attached)) => attached.call("parent"),
         Variant::Object(Object::Shape(shape)) => shape.call("parent", vec![], vec![]),
+        Variant::Object(Object::Drawing(drawing)) => drawing.call("parent", vec![], vec![]),
         Variant::Object(Object::Range(range)) => match &range.sheet {
             Some(sheet) => Ok(Variant::Object(Object::Worksheet(Worksheet { sheet: sheet.clone() }))),
             None => Err(VbaError::with_description(1004, "The range's sheet is not known")),

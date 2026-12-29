@@ -54,6 +54,8 @@ pub(super) struct Calculation {
     columns: Mutex<Columns>,
     /// Those being calculated, which can't be read.
     calculating: Mutex<Vec<Key>>,
+    /// All that the array formulas in several cells give, by the first cell.
+    arrays: Mutex<HashMap<Key, Arc<Value>>>,
 }
 
 /// While the calculation is manual.
@@ -108,8 +110,16 @@ impl Calculation {
             // A clone has caches of its own.
             let mut input = book.input.clone();
             input.set_live(own.clone());
-            Calculation { book: book.own.clone(), own: own.clone(), view, input: Arc::new(input), values: Mutex::default(), columns: Mutex::default(), calculating: Mutex::default() }
+            Calculation { book: book.own.clone(), own: own.clone(), view, input: Arc::new(input), values: Mutex::default(), columns: Mutex::default(), calculating: Mutex::default(), arrays: Mutex::default() }
         })
+    }
+
+    pub(super) fn array(&self, first: Key) -> Option<Arc<Value>> {
+        locked(&self.arrays).get(&first).cloned()
+    }
+
+    pub(super) fn keep_array(&self, first: Key, whole: Arc<Value>) {
+        locked(&self.arrays).insert(first, whole);
     }
 
     pub(super) fn input(&self) -> Arc<Input> {
@@ -125,7 +135,7 @@ impl Calculation {
             }
         }
         let cells = &mut state.sheets[key.0];
-        if cells.formulas.contains(&key.1) {
+        if cells.formulas.contains(&key.1) || (cells.spills.holds(key.1) && !cells.values.contains_key(&key.1)) {
             return None;
         }
         let value = cells.values.get(&key.1).cloned().unwrap_or_default();
@@ -208,10 +218,22 @@ impl Calculation {
         }
     }
 
+    fn itself(&self) -> VbaResult<Arc<Calculation>> {
+        self.own.upgrade().ok_or_else(|| VbaError::with_description(1004, "the macro has ended"))
+    }
+
+    /// Whether the sheet at `at` was saved with the name `name`.
+    pub(super) fn is_of(&self, at: usize, name: &str) -> bool {
+        self.book.upgrade().is_some_and(|book| book.saved_position(name) == Some(at))
+    }
+
     /// Calculates a formula cell, or gives the value it had.
     pub(super) fn calculated(&self, book: &LiveWorkbook, key: Key) -> VbaResult<Value> {
         if let Some(value) = locked(&self.values).get(&key) {
             return Ok(value.clone());
+        }
+        if let Some(first) = book.filled_by(key) {
+            return self.filled(book, key, first);
         }
         let new = self.own.upgrade().zip(self.new_formula(book, key));
         let total = book.total_since(key);
@@ -245,10 +267,14 @@ impl Calculation {
         let value = match new {
             _ if total.is_some() => self.of_total(book, key, total.as_deref().unwrap_or_default())?,
             Some((own, new)) => own.of_new(book, key, &new)?,
-            None => {
-                let result = wait((book.calculate)(&self.input, sheet, at.0, at.1));
-                result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref())))
-            }
+            None => match (book.facts.array_of(sheet, at.0, at.1), book.facts.dynamic_at(sheet, at.0, at.1)) {
+                (Some(area), _) => self.itself()?.of_saved(book, key, area)?,
+                (None, Some(area)) => self.itself()?.of_saved_spill(book, key, area),
+                (None, None) => {
+                    let result = wait((book.calculate)(&self.input, sheet, at.0, at.1));
+                    result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref())))
+                }
+            },
         };
         drop(done);
         locked(&self.values).insert(key, value.clone());
@@ -273,7 +299,7 @@ impl LiveCells for Calculation {
         match (self.held(&book, key), &self.view) {
             (Some(value), _) => Some(calculated_from(&value)),
             (None, View::Part(wanted)) if !wanted.contains(&key) => Some(book.shown(key).unwrap_or(Value::Error(ExcelError::Value))),
-            (None, _) if self.new_formula(&book, key).is_some() || book.total_since(key).is_some() => Some(self.formula(&book, key).unwrap_or(Value::Error(ExcelError::Value))),
+            (None, _) if self.new_formula(&book, key).is_some() || book.total_since(key).is_some() || book.facts.is_in_array(book.sheets[key.0].name, row, column) || book.filled_by(key).is_some() => Some(self.formula(&book, key).unwrap_or(Value::Error(ExcelError::Value))),
             _ => None,
         }
     }
@@ -323,6 +349,7 @@ impl LiveWorkbook {
     /// The formula cells are calculated again when they are next read; not with manual calculation.
     pub(super) fn changed(&self) {
         let mut state = self.state();
+        state.spills_due |= !state.settling;
         if state.manual.is_none() {
             state.now = None;
         }
@@ -335,7 +362,7 @@ impl LiveWorkbook {
     /// `Calculate`: every formula cell.
     pub(super) fn calculate_all(&self) {
         let mut state = self.state();
-        state.now = None;
+        (state.now, state.spills_due) = (None, true);
         if let Some(manual) = &mut state.manual {
             *manual = Manual::default();
         }
@@ -344,13 +371,15 @@ impl LiveWorkbook {
     /// Back to automatic calculation.
     pub(super) fn calculate_always(&self) {
         let mut state = self.state();
-        (state.now, state.manual, state.semiautomatic) = (None, None, false);
+        (state.now, state.manual, state.semiautomatic, state.spills_due) = (None, None, false, true);
     }
 
     /// Calculates a formula that was typed, which Excel does with manual calculation too.
     pub(super) fn calculate_one(&self, key: Key) -> VbaResult<()> {
         if self.is_manual() {
-            let value = Calculation::new(self, View::Part(HashSet::from([key]))).calculated(self, key)?;
+            let calculation = Calculation::new(self, View::Part(HashSet::from([key])));
+            let value = calculation.calculated(self, key)?;
+            self.check_one(&calculation, key)?;
             self.give([(key, value)]);
         }
         Ok(())
@@ -368,6 +397,7 @@ impl LiveWorkbook {
             state.sheets[sheet].formulas.iter().copied().filter(wanted).map(|at| (sheet, at)).collect()
         };
         let part = Calculation::new(self, View::Part(keys.clone()));
+        keys.iter().filter(|key| self.is_dynamic(**key)).try_for_each(|key| self.check_one(&part, *key))?;
         let values = keys.into_iter().map(|key| Ok((key, part.calculated(self, key)?))).collect::<VbaResult<Vec<_>>>()?;
         self.give(values);
         Ok(())

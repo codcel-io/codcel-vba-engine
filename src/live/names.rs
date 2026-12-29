@@ -40,6 +40,50 @@ pub(crate) fn delete_name(name: &str) -> VbaResult<()> {
     on_book(|book| book.delete_name(name)).unwrap_or_else(|| Err(VbaError::new(crate::objects::NO_SUCH_MEMBER)))
 }
 
+/// The names that a macro has added to those `saved`, and the sheets in order. An error for changes that Excel keeps
+/// names of its own for.
+pub(crate) fn names_added(saved: &[(String, String)]) -> VbaResult<(Vec<String>, Vec<String>)> {
+    on_book(|book| {
+        let is_saved = |name: &str| saved.iter().any(|(saved, _)| saved.eq_ignore_ascii_case(name));
+        if book.state().print_names {
+            return Err(failed("Codcel can't list the names after a change of the print area or titles, which Excel keeps as names"));
+        }
+        let sheets = book.order();
+        let is_new = |at: &usize| super::sheets::is_new(book.sheets[*at].name);
+        let is_static = |name: &str| !book.is_name_deleted(name) && !book.names().contains_key(&name.to_lowercase());
+        let own = saved.iter().any(|(name, _)| name.contains("_xlnm.") && is_static(name));
+        if own && !book.state().cuts.is_empty() {
+            return Err(failed("Codcel can't list the names after cells have moved in a workbook with a print area, print titles or a filter, which Excel keeps as names"));
+        }
+        let copied = sheets.iter().any(|at| book.state().sheets[*at].is_copy);
+        let renamed = |at: usize| !is_new(&at) && (book.is_deleted(at) || !book.tab(at).eq(book.sheets[at].name));
+        let refers = |(name, text): &(String, String)| is_static(name) && (name.contains('!') || !crate::live::references::references(text).cells.is_empty());
+        let has_names = !saved.is_empty() || !book.names().is_empty();
+        if copied && has_names || (0..book.sheets.len()).any(renamed) && saved.iter().any(refers) {
+            return Err(failed("Codcel can't list the names after a sheet is copied, or one is renamed or deleted that has names of its own or is in a name that isn't of one range"));
+        }
+        for at in 0..book.sheets.len() {
+            let key = book.sheets[at].name;
+            if !book.is_deleted(at) && !is_saved(&format!("{key}!_xlnm._FilterDatabase")) && book.hidden(at, |hidden| hidden.filter("").is_some()) {
+                return Err(failed("Codcel can't list the names once the macro has filtered a sheet, which Excel keeps in a name"));
+            }
+        }
+        let added = book.state().names.as_ref().map(|names| names.values().map(|name| name.name.clone()).filter(|name| !is_saved(name)).collect());
+        Ok((added.unwrap_or_default(), book.order().into_iter().map(|at| book.sheets[at].name.to_string()).collect()))
+    })
+    .unwrap_or_else(|| Err(failed("A function called from a cell can't list the names")))
+}
+
+pub(crate) fn is_name_gone(name: &str) -> bool {
+    on_book(|book| book.is_name_deleted(name)).unwrap_or(false)
+}
+
+/// A macro changes the cells that are printed.
+pub fn print_names_changed() -> VbaResult<()> {
+    on_book(|book| book.state().print_names = true);
+    super::end_copy_mode()
+}
+
 /// `n.RefersTo = "=Data!$A$1"`.
 pub(crate) fn redefine(name: &str, refers: &Variant, is_r1c1: bool) -> VbaResult<()> {
     on_book(|book| book.define(name, refers, is_r1c1)).unwrap_or_else(|| Err(VbaError::new(crate::objects::NO_SUCH_MEMBER)))
@@ -146,7 +190,15 @@ impl LiveWorkbook {
         let lower = name.to_lowercase();
         let mut names = (*self.names()).clone();
         let Some(gone) = names.remove(&lower) else {
-            return Err(failed(&format!("Codcel can't delete the name {name}: it belongs to a sheet, or isn't of one range")));
+            // One of a sheet, or not of cells: a constant, a formula, or cells that are gone.
+            let facts = self.workbook();
+            let saved = facts.names.iter().map(|(saved, _)| saved).find(|saved| (saved.eq_ignore_ascii_case(name) || crate::facts::name_shown(saved).eq_ignore_ascii_case(name)) && !self.is_name_deleted(saved));
+            let Some(saved) = saved else { return Err(VbaError::new(1004)) };
+            let bare = lower.rsplit('!').next().unwrap_or(&lower);
+            self.check_name_free(bare, "delete")?;
+            self.check_unread(bare, "delete")?;
+            self.state().deleted_names.push(saved.clone());
+            return Ok(());
         };
         self.check_name_free(&lower, "delete")?;
         self.check_unread(&lower, "delete")?;

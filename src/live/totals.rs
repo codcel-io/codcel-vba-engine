@@ -99,6 +99,15 @@ fn counts_hidden(text: &str) -> bool {
 }
 
 impl LiveWorkbook {
+    /// Whether a total that leaves out the rows hidden by hand has cells of a sheet.
+    pub(super) fn leaves_out_hidden(&self, sheet: usize) -> bool {
+        let is_of = |own: usize, text: &str| {
+            let cells = super::references::references(text).cells;
+            cells.iter().any(|(on, _)| on.as_ref().map_or(Some(own), |on| self.position(on)) == Some(sheet))
+        };
+        self.formula_texts().iter().any(|(own, _, text)| is_total(text) && !counts_hidden(text) && is_of(*own, text))
+    }
+
     fn rows_since(&self) -> Since {
         let state = self.state();
         let since = |cells: &super::Cells| match cells.hidden.as_ref().map(|hidden| (hidden.is_as_saved(), hidden.was_filtered() || hidden.has_criteria())) {

@@ -73,8 +73,9 @@ pub struct Name {
 }
 
 impl Name {
+    /// `Rates`, `'My Data'!Rates`.
     pub(crate) fn name(&self) -> Variant {
-        Variant::from(self.name.as_str())
+        Variant::from(name_shown(&self.name))
     }
 
     pub(crate) fn delete(&self) -> VbaResult<()> {
@@ -92,20 +93,70 @@ impl Name {
     }
 
     pub(crate) fn refers_to(&self) -> Variant {
-        Variant::from(format!("={}", self.refers_to))
+        // As the file writes newer functions and the parameters of LAMBDA.
+        let text = ["_xlfn.", "_xlws.", "_xlpm."].iter().fold(self.refers_to.clone(), |text, mark| text.replace(mark, ""));
+        Variant::from(format!("={text}"))
     }
+}
+
+/// What Excel shows of a name of its own, which the file marks: `Data!_xlnm.Print_Area`.
+fn shown(name: &str) -> String {
+    name.replacen("_xlnm.", "", 1)
+}
+
+/// The same with its sheet as Excel writes it: `'My Data'!Rates`.
+pub(crate) fn name_shown(name: &str) -> String {
+    match name.rsplit_once('!') {
+        Some((sheet, name)) => format!("{}!{}", crate::live::sheet_shown(sheet), shown(name)),
+        None => shown(name),
+    }
+}
+
+/// `ThisWorkbook.Names` and `sheet.Names` in a macro, in Excel's order: by name, and of the same ones those of sheets first.
+pub fn names(sheet: Option<&Variant>) -> VbaResult<Variant> {
+    let on = match sheet {
+        None => None,
+        Some(Variant::Object(Object::Worksheet(sheet))) => Some(sheet.sheet.key().to_lowercase()),
+        Some(other) => return Err(range::not_a_range(other)),
+    };
+    let facts = facts();
+    let (added, places) = crate::live::names_added(&facts.names)?;
+    let place = |name: &str| name.rsplit_once('!').map_or(usize::MAX, |(sheet, _)| places.iter().position(|known| known.eq_ignore_ascii_case(sheet)).unwrap_or(places.len()));
+    let mut all: Vec<&str> = facts.names.iter().map(|(name, _)| name.as_str()).chain(added.iter().map(String::as_str)).collect();
+    all.retain(|name| !crate::live::is_name_gone(name) && on.as_ref().is_none_or(|on| name.rsplit_once('!').is_some_and(|(sheet, _)| sheet.to_lowercase() == *on)));
+    let bare = |name: &str| shown(name.rsplit('!').next().unwrap_or(name));
+    all.sort_by(|a, b| crate::collate::compare(&bare(a), &bare(b), false).then_with(|| place(a).cmp(&place(b))));
+    let found = crate::objects::new_collection();
+    for name in all {
+        crate::objects::call(&found, "add", vec![named_as(&facts, name)?], Vec::new())?;
+    }
+    Ok(found)
+}
+
+/// The name that is written so in [`Facts::names`], or that a macro added.
+fn named_as(facts: &Facts, name: &str) -> VbaResult<Variant> {
+    if !name.contains('!') {
+        return self::name(None, &Variant::from(name));
+    }
+    let (_, refers_to) = facts.names.iter().find(|(saved, _)| saved == name).ok_or_else(|| VbaError::new(1004))?;
+    Ok(Variant::Object(Object::Name(Name { name: name.to_string(), refers_to: refers_to.clone() })))
 }
 
 /// `ThisWorkbook.Names("Rates")`; `sheet.Names("Rates")`: the sheet's own first.
 pub fn name(sheet: Option<&Variant>, index: &Variant) -> VbaResult<Variant> {
-    let wanted = c_str(&index.default_value())?.to_string().to_lowercase();
+    let index = index.default_value();
+    if matches!(index, Variant::Integer(_) | Variant::Long(_) | Variant::Double(_) | Variant::Byte(_)) {
+        let names = names(sheet)?;
+        return crate::cells::nth(&names, &index, false);
+    }
+    let wanted = c_str(&index)?.to_string().to_lowercase();
     let own = match sheet {
         None => None,
         Some(Variant::Object(Object::Worksheet(w))) => Some(format!("{}!{wanted}", w.name().to_lowercase())),
         Some(other) => return Err(range::not_a_range(other)),
     };
     let facts = facts();
-    let find = |wanted: &str| facts.names.iter().find(|(name, _)| name.to_lowercase() == wanted);
+    let find = |wanted: &str| facts.names.iter().find(|(name, _)| shown(&name.to_lowercase()) == wanted && !(name.contains('!') && crate::live::is_name_gone(name)));
     let found = match own {
         Some(own) => find(&own),
         None => find(&wanted),

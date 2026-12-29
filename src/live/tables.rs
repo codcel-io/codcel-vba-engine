@@ -487,7 +487,7 @@ impl LiveWorkbook {
             return refused("no row would be left");
         }
         self.shrink(table, count)?;
-        let moved = || {
+        let moved = || -> VbaResult<()> {
             let mut puts = Vec::new();
             for (to, from) in (body.0..).zip(&rows).filter(|(to, from)| to != *from) {
                 for column in body.1..=body.3 {
@@ -497,7 +497,9 @@ impl LiveWorkbook {
             let freed = (body.0 + count..=body.2).flat_map(|row| (body.1..=body.3).map(move |column| (row, column)));
             puts.extend(freed.map(|at| Put { at, content: Some(Content::Value(Variant::Empty)), look: Some(Look::General) }));
             self.state().sheets[sheet].shapes.sorted.push(whole);
-            self.put(sheet, puts)
+            self.put(sheet, puts)?;
+            self.gather_notes(sheet, body, &rows);
+            Ok(())
         };
         moved().map_err(|error| self.stop_table(&error.description))?;
         Ok(vec![(first, body.1, body.2, body.3), (whole.0, whole.1, body.0 + count - 1, whole.3)])

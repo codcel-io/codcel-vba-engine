@@ -310,7 +310,8 @@ impl LiveWorkbook {
         }
         let text = |(at, column): (usize, u32)| {
             let cell = (area.0, column);
-            let kept = || table.table.columns.get(at).filter(|_| was == area || (was.1, was.3) == (area.1, area.3)).cloned();
+            // A table that the earlier run made has no names yet: they are in its cells.
+            let kept = || table.table.columns.get(at).filter(|name| !name.is_empty() && (was == area || (was.1, was.3) == (area.1, area.3))).cloned();
             let held = || self.heading_in(table, cell).ok().flatten();
             heading(table.on, cell).or_else(kept).or_else(held).unwrap_or_default()
         };
@@ -397,7 +398,7 @@ impl LiveSheet {
         let column = table.table.area.1 + at as u32;
         let cell = (table.table.area.0, column);
         self.book.state().copied = None;
-        self.write_cell(cell, heading, false, Some(cell), cell)?;
+        self.write_cell(cell, heading, super::Written::default(), Some(cell), cell)?;
         let others = self.book.headings_follow(which, (column, column), table.table.area.3, false).map_err(|error| self.book.stop_table(&error.description))?;
         let own = (cell.0, cell.1, cell.0, cell.1);
         others.into_iter().chain([own]).try_for_each(|cell| self.book.raise(Event::Change, self.at, &[cell]))

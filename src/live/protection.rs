@@ -10,7 +10,7 @@ use crate::error::{VbaError, VbaResult};
 use crate::objects::bind;
 use crate::variant::{Range, Variant, Worksheet, MAX_COLUMNS, MAX_ROWS};
 
-const LOCKED: &str = "The cell or chart you're trying to change is on a protected sheet. To make a change, unprotect the sheet. You might be requested to enter a password.";
+pub(super) const LOCKED: &str = "The cell or chart you're trying to change is on a protected sheet. To make a change, unprotect the sheet. You might be requested to enter a password.";
 const COMMAND: &str = "You cannot use this command on a protected sheet. To use this command, you must first unprotect the sheet (Review tab, Protect group, Unprotect Sheet button). You may be prompted for a password.";
 const WRONG: &str = "The password you supplied is not correct. Verify that the CAPS LOCK key is off and be sure to use the correct capitalization.";
 
@@ -349,12 +349,21 @@ impl LiveSheet {
             "columnwidth" | "rowheight" | "hidden" | "autofit" if of_columns => Some(Allows::FormattingColumns),
             "columnwidth" => Some(Allows::FormattingColumns),
             "rowheight" | "hidden" | "autofit" => Some(Allows::FormattingRows),
-            "locked" | "mergecells" | "addcomment" | "clearcomments" => None,
+            "outlinelevel" => return Ok(()),
+            "clearcomments" | "clearnotes" if self.book.has_notes_in(self.at, &areas(range)?) => {
+                return Err(failed("Codcel can't tell whether Excel clears comments on a protected sheet"));
+            }
+            "clearcomments" | "clearnotes" => return Ok(()),
+            "locked" | "showdetail" | "mergecells" => None,
             _ => Some(Allows::FormattingCells),
         };
         match needs {
             Some(needs) if self.book.allows(self.at, needs) => Ok(()),
-            _ => Err(failed(&format!("Unable to set the {member} property of the Range class"))),
+            _ => {
+                let spelt = ["ColumnWidth", "RowHeight", "Hidden", "Locked", "ShowDetail", "MergeCells", "NumberFormat", "HorizontalAlignment", "VerticalAlignment", "WrapText"];
+                let member = spelt.into_iter().find(|name| name.eq_ignore_ascii_case(member)).unwrap_or(member);
+                Err(failed(&format!("Unable to set the {member} property of the Range class")))
+            }
         }
     }
 
@@ -370,7 +379,7 @@ impl LiveSheet {
         let columns = areas.iter().all(|a| (a.0, a.2) == (1, last_row));
         let of_lines = |of_rows: Allows, of_columns: Allows| (rows && self.book.allows(self.at, of_rows)) || (columns && self.book.allows(self.at, of_columns));
         match member {
-            "autofilter" | "texttocolumns" => Err(failed(COMMAND)),
+            "autofilter" | "texttocolumns" | "group" | "ungroup" | "clearoutline" => Err(failed(COMMAND)),
             "merge" | "unmerge" | "removeduplicates" | "dataseries" => refused(),
             "filldown" | "fillup" | "fillleft" | "fillright" => self.book.check_unlocked(self.at, &areas),
             "insert" if !of_lines(Allows::InsertingRows, Allows::InsertingColumns) => refused(),

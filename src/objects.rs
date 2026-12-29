@@ -195,7 +195,7 @@ impl DictionaryData {
             Variant::Object(Object::FileSystem) => Key::Object(3),
             Variant::Object(Object::Workbook) => Key::Object(4),
             Variant::Object(Object::Net(net)) => Key::Object(net.address()),
-            Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_) | Object::Sort(_) | Object::Shape(_)) => {
+            Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_) | Object::Sort(_) | Object::Shape(_) | Object::Drawing(_)) => {
                 Key::Unique(UNIQUE.fetch_add(1, Ordering::Relaxed))
             }
             // Excel: a LongLong can't be a key (error 5).
@@ -453,6 +453,7 @@ fn call_with(
         },
         Object::Sort(sort) => sort.call(&member, args, named),
         Object::Shape(shape) => shape.call(&member, args, named),
+        Object::Drawing(drawing) => drawing.call(&member, args, named),
         Object::Worksheet(sheet) => match member.as_str() {
             "delete" | "move" | "copy" => {
                 crate::live::call_sheet(sheet, &member, args, named)?;
@@ -467,10 +468,17 @@ fn call_with(
                 no_arguments(args, named)?;
                 crate::live::sheet_sort(sheet)
             }
+            "outline" => {
+                no_arguments(args, named)?;
+                crate::live::sheet_outline(sheet)
+            }
+            // `xlWorksheet`
+            "type" => no_arguments(args, named).map(|()| Variant::Long(-4167)),
             "autofilter" | "autofiltermode" | "filtermode" | "showalldata" => {
                 no_arguments(args, named)?;
                 crate::live::sheet_filter(sheet, &member)
             }
+            "chartobjects" => crate::live::chart_objects(sheet, args, named),
             shapes if crate::live::COLLECTIONS.contains(&shapes) => crate::live::shapes(sheet, shapes, args, named),
             "name" => {
                 no_arguments(args, named)?;
@@ -504,7 +512,7 @@ fn call_with(
                 no_arguments(args, named)?;
                 list.delete().map(|()| Variant::Empty)
             }
-            "autofilter" | "showautofilter" => {
+            "autofilter" | "showautofilter" | "sort" => {
                 no_arguments(args, named)?;
                 list.filter(&member)
             }
@@ -517,6 +525,7 @@ fn call_with(
             name.delete().map(|()| Variant::Empty)
         }
         Object::Name(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
+        Object::Attached(attached) if attached.is_changed_by(&member) => attached.change(&member, args, named),
         Object::Attached(attached) => {
             no_arguments(args, named)?;
             attached.call(&member)
@@ -691,7 +700,8 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         Object::List(list) if args.is_empty() && matches!(member.as_str(), "showtotals" | "totalscalculation") => list.set_totals(&member, &value),
         Object::List(list) if args.is_empty() && crate::tables::STYLES.contains(&member.as_str()) => list.style(),
         Object::Sort(_) => Err(VbaError::new(WRONG_ARGUMENTS)),
-        Object::Shape(shape) => shape.assign(&member),
+        Object::Shape(shape) => shape.assign(&member, &value),
+        Object::Drawing(drawing) => drawing.assign(&member, &value),
         // `c(1) = x`: Item has no Let.
         Object::RegExp(regexp) if args.is_empty() => regexp.assign(&member, &value),
         Object::RegExp(_) | Object::Matches(_) | Object::Match(_) | Object::SubMatches(_) => {
@@ -714,6 +724,7 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
             }
             crate::cells::Attached::Interior(_) => change_cell("interior"),
             crate::cells::Attached::Font(_) => change_cell("font"),
+            crate::cells::Attached::Comment(_) => attached.assign(&member, &value),
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
         Object::Worksheet(on) if on.sheet.live().is_some_and(|live| !live.is_calculating()) => {
@@ -729,13 +740,13 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
 
 /// A function called from a cell changes a Range's `member`: Excel raises
 /// error 1004 for what is in the cell and its fill, and passes over the rest.
-fn change_cell(member: &str) -> VbaResult<()> {
+pub(crate) fn change_cell(member: &str) -> VbaResult<()> {
     match member {
         "value" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" | "formulaarray"
         | "item" | "interior" | "addcomment" => Err(range::application_error()),
         "font" | "fontcolor" | "borders" | "numberformat" | "numberformatlocal" | "columnwidth" | "rowheight" | "hidden"
-        | "horizontalalignment" | "verticalalignment" | "wraptext" | "locked" | "indentlevel" | "orientation"
-        | "shrinktofit" | "style" | "select" | "activate" | "autofit" | "clearformats" | "clearcomments" | "calculate" => Ok(()),
+        | "horizontalalignment" | "verticalalignment" | "wraptext" | "locked" | "formulahidden" | "indentlevel" | "orientation"
+        | "shrinktofit" | "style" | "select" | "activate" | "autofit" | "clearformats" | "clearcomments" | "clearnotes" | "calculate" => Ok(()),
         _ => Err(VbaError::new(NO_SUCH_MEMBER)),
     }
 }

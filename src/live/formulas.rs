@@ -10,7 +10,7 @@
 use super::calculation::{Calculation, Key};
 use super::moves::{failed, Content, Put, LAST_COLUMN, LAST_ROW};
 use super::tables::LiveTable;
-use super::{AnyError, Area, LiveWorkbook, Look, Place};
+use super::{arrays, AnyError, Area, LiveWorkbook, Look, Place};
 use crate::error::{VbaError, VbaResult, ENDED};
 use crate::range::column_letters;
 use codcel_calculation_engine::excel_error::ExcelError;
@@ -111,11 +111,13 @@ struct Reference {
     columns: Option<Lines>,
     /// Written as one cell.
     one: bool,
+    /// `F2#`: all that the dynamic array formula in the cell fills.
+    spill: bool,
 }
 
 impl Reference {
     /// `c` for a cell, `5x2` for cells of a fixed size, `v` for a size that depends on the cell with
-    /// the formula, `:2` and `3:` for whole columns and rows.
+    /// the formula, `:2` and `3:` for whole columns and rows, and `#` for the cells a formula fills.
     fn shape(&self) -> String {
         let size = |lines: Lines| (lines.0.fixed == lines.1.fixed).then(|| (lines.0.at - lines.1.at).abs() + 1);
         match (self.takes, self.rows, self.columns) {
@@ -123,6 +125,7 @@ impl Reference {
             (Takes::Column, ..) => "column".to_string(),
             (Takes::Rows, ..) => "rows".to_string(),
             (Takes::Columns, ..) => "columns".to_string(),
+            _ if self.spill => "#".to_string(),
             _ if self.one => "c".to_string(),
             (_, rows, columns) => match (rows.map(size), columns.map(size)) {
                 (Some(Some(rows)), Some(Some(columns))) => format!("{rows}x{columns}"),
@@ -284,7 +287,7 @@ impl<'a> Text<'a> {
         }
         let one = last.is_none() && first.0.is_some() && first.1.is_some();
         let last = last.unwrap_or(first);
-        Some(Reference { sheet, takes: Takes::Cells, rows: first.0.zip(last.0), columns: first.1.zip(last.1), one })
+        Some(Reference { sheet, takes: Takes::Cells, rows: first.0.zip(last.0), columns: first.1.zip(last.1), one, spill: false })
     }
 
     fn spaces(&mut self) -> &'a str {
@@ -342,7 +345,7 @@ impl<'a> Text<'a> {
         };
         let of_one = matches!(takes, Takes::Row | Takes::Column);
         let is_written = written.is_some();
-        let here = || Reference { sheet: None, takes, rows: Some((Line::HERE, Line::HERE)), columns: Some((Line::HERE, Line::HERE)), one: true };
+        let here = || Reference { sheet: None, takes, rows: Some((Line::HERE, Line::HERE)), columns: Some((Line::HERE, Line::HERE)), one: true, spill: false };
         let found = written.filter(|r| r.one || !of_one).or_else(|| (of_one && !is_written).then(here)).filter(|_| self.next() == Some(')'));
         self.at = if found.is_some() { self.at + 1 } else { from };
         found.map(|reference| (Reference { takes, ..reference }, span))
@@ -350,6 +353,22 @@ impl<'a> Text<'a> {
 }
 
 impl Parsed {
+    pub(super) fn pattern(&self) -> &str {
+        &self.pattern
+    }
+
+    /// What an array formula in the cell `at` gives: a list with the direction its function gives it, if that is known.
+    pub(super) fn shaped(&self, value: Value, at: Place) -> Value {
+        let items = match value {
+            Value::VecValue(items) if is_one_call(&self.pattern, OF_LISTS) => items,
+            value => return value,
+        };
+        // `FREQUENCY` gives a column, the others the shape of what they are given.
+        let is_row = |area: Area| area.0 == area.2 && area.1 != area.3;
+        let across = !is_one_call(&self.pattern, &OF_LISTS[..1]) && self.references.first().and_then(|r| r.area(at)).is_some_and(is_row);
+        Value::AreaValue(if across { vec![items] } else { items.into_iter().map(|item| vec![item]).collect() })
+    }
+
     /// Takes `formula` apart. What isn't understood stays text, which no formula in the code has.
     pub(super) fn read(formula: &str) -> Parsed {
         Parsed::read_with(formula, None)
@@ -385,6 +404,10 @@ impl Parsed {
                     let sheet = text.sheet();
                     let start = text.at;
                     match text.reference(sheet) {
+                        Some(reference) if reference.one && text.next() == Some('#') => {
+                            found.refer(Reference { spill: true, ..reference }, Some((from, start, text.at)));
+                            found.show(text.take(1));
+                        }
                         Some(reference) => found.refer(reference, Some((from, start, text.at))),
                         // A name of a sheet, `Data!Rate`.
                         None if text.at > from => found.add(&formula[from..text.at]),
@@ -488,7 +511,7 @@ fn cells_of(word: &str, text: &mut Text<'_>, names: &Names) -> Option<(Reference
         let is_line = |(first, last): (u32, u32)| first == last && ((table.headings && first == table.area.0) || (table.totals && first == table.area.2));
         let one = columns.0 == columns.1 && rows.is_none_or(is_line);
         let rows = rows.map_or(Some((Line::HERE, Line::HERE)), fixed);
-        let reference = Reference { sheet: Some(table.sheet.clone()), takes: Takes::Cells, rows, columns: fixed(columns), one };
+        let reference = Reference { sheet: Some(table.sheet.clone()), takes: Takes::Cells, rows, columns: fixed(columns), one, spill: false };
         return Some((reference, format!("{}{inside}", table.name)));
     }
     let name = names.get(&word.to_lowercase()).filter(|_| text.next() != Some('['))?;
@@ -496,7 +519,7 @@ fn cells_of(word: &str, text: &mut Text<'_>, names: &Names) -> Option<(Reference
     // Whole columns have no rows.
     let rows = if (top, bottom) == (1, LAST_ROW) { None } else { fixed((top, bottom)) };
     let columns = if (left, right) == (1, LAST_COLUMN) { None } else { fixed((left, right)) };
-    Some((Reference { sheet: Some(name.on.clone()), takes: Takes::Cells, rows, columns, one: name.one }, name.name.clone()))
+    Some((Reference { sheet: Some(name.on.clone()), takes: Takes::Cells, rows, columns, one: name.one, spill: false }, name.name.clone()))
 }
 
 impl Reference {
@@ -668,6 +691,9 @@ impl LiveWorkbook {
     pub(super) fn text_moved(
         &self, (text, parsed): (&str, &Parsed), (sheet, at): Key, (target, to): Key, moved: &dyn Fn(usize, Area) -> Result<(usize, Area), Lost>,
     ) -> Result<String, Lost> {
+        // The references of an array are those of its first cell.
+        let (kept, text) = arrays::split(text);
+        let (at, to) = kept.part.map_or((at, to), |part| (part.first(at), part.first(to)));
         let (mut out, mut from) = (String::with_capacity(text.len()), 0);
         for (reference, span) in parsed.references.iter().zip(&parsed.spans) {
             let Some((prefix, first, last)) = *span else { continue };
@@ -692,13 +718,14 @@ impl LiveWorkbook {
             from = last;
         }
         out.push_str(&text[from..]);
-        Ok(out)
+        Ok(arrays::with_kept(&out, kept))
     }
 }
 
 impl Parsed {
     /// `text`, which this is of, with `name` for the sheets that `is_it` says.
     pub(super) fn with_sheet(&self, text: &str, name: &str, is_it: impl Fn(&str) -> bool) -> String {
+        let (kept, text) = arrays::split(text);
         let (mut out, mut from) = (String::with_capacity(text.len()), 0);
         for (reference, span) in self.references.iter().zip(&self.spans) {
             let Some((prefix, first, _)) = *span else { continue };
@@ -709,7 +736,7 @@ impl Parsed {
             }
         }
         out.push_str(&text[from..]);
-        out
+        arrays::with_kept(&out, kept)
     }
 }
 
@@ -728,7 +755,17 @@ impl NewFormula {
 
     /// Whether the macro wrote it with `FormulaArray`.
     pub(super) fn is_array(&self) -> bool {
+        self.is_by_cell() && !self.spills
+    }
+
+    /// Whether it calculates with ranges cell by cell, as an array formula of either kind.
+    fn is_by_cell(&self) -> bool {
         self.text.starts_with(ARRAY)
+    }
+
+    /// The cell its references are written from: its own, or the first of its array.
+    pub(super) fn first(&self, at: Place) -> Place {
+        self.part.map_or(at, |part| part.first(at))
     }
 
     /// The sheets it names.
@@ -747,6 +784,10 @@ pub(super) struct NewFormula {
     which: usize,
     /// The numbers and texts the macro put in, in order.
     values: Vec<Value>,
+    /// Which cell of an array it is in, for one of several cells.
+    pub(super) part: Option<arrays::Part>,
+    /// Whether it is a dynamic array formula, which fills the cells it needs.
+    pub(super) spills: bool,
 }
 
 /// What the formulas in the code are, and which of them have been looked for.
@@ -929,7 +970,28 @@ impl LiveWorkbook {
     }
 
     fn known_as(known: &'static [WrittenFormula], text: &str, names: Option<&Names>, start: &str) -> Option<Arc<NewFormula>> {
-        let mut parsed = Parsed::read_with(text, names);
+        let (kept, formula) = arrays::split(text);
+        if kept.spills {
+            // Unless it is the same to Excel as a plain one, which the generator then has it as.
+            let plain = formula.trim_start_matches(ARRAY);
+            let known_plain = || Self::known_of(known, plain, (plain, arrays::Kept::default()), names, start).filter(|found| known[found.which].refused.is_empty());
+            if super::implicit::has_none(Parsed::read_with(plain, names).pattern()) {
+                if let Some(found) = known_plain() {
+                    return Some(found);
+                }
+            }
+            let dynamic = Self::known_of(known, text, (&formula, kept), names, start);
+            let is_taken = |found: &Arc<NewFormula>| known[found.which].refused.is_empty();
+            if dynamic.as_ref().is_some_and(is_taken) {
+                return dynamic;
+            }
+            return known_plain().or(dynamic);
+        }
+        Self::known_of(known, text, (&formula, kept), names, start)
+    }
+
+    fn known_of(known: &'static [WrittenFormula], text: &str, (formula, kept): (&str, arrays::Kept), names: Option<&Names>, start: &str) -> Option<Arc<NewFormula>> {
+        let mut parsed = Parsed::read_with(formula, names);
         parsed.pattern.insert_str(0, start);
         let same = known.iter().position(|f| f.pattern == parsed.pattern && f.refused.is_empty()).map(|which| (which, Vec::new()));
         let like = |refused: bool| {
@@ -937,7 +999,7 @@ impl LiveWorkbook {
             those.find_map(|(which, f)| Some((which, values_in(f.pattern, &parsed.pattern)?)))
         };
         let found = same.or_else(|| like(false)).or_else(|| like(true));
-        found.map(|(which, values)| Arc::new(NewFormula { text: text.to_string(), parsed, which, values }))
+        found.map(|(which, values)| Arc::new(NewFormula { text: text.to_string(), parsed, which, values, part: kept.part, spills: kept.spills }))
     }
 
     /// The names refer to other cells from now on.
@@ -953,6 +1015,7 @@ impl LiveWorkbook {
         if !refused.is_empty() {
             return Some(refused.to_string());
         }
+        let at = new.first(at);
         for reference in &new.parsed.references {
             let on = match &reference.sheet {
                 None => sheet,
@@ -979,6 +1042,7 @@ impl LiveWorkbook {
     /// Its text without `=`, as `Formula` or `FormulaR1C1` has it.
     pub(super) fn new_text(&self, new: &NewFormula, at: Place, r1c1: bool) -> String {
         let words = self.state().written.known[new.which].words;
+        let at = new.first(at);
         let written = |part: &Part| match part {
             Part::Text(text) => text.clone(),
             Part::Word(number) => words.get(*number).copied().unwrap_or_default().to_string(),
@@ -997,6 +1061,7 @@ impl LiveWorkbook {
 
     /// The cells a new formula refers to, each with its sheet.
     pub(super) fn referred_by(&self, new: &NewFormula, sheet: usize, at: Place) -> Vec<(usize, Area)> {
+        let at = new.first(at);
         let cells = |r: &Reference| {
             let on = r.sheet.as_ref().map_or(Some(sheet), |name| self.position(name))?;
             Some((on, r.area(at)?))
@@ -1066,6 +1131,10 @@ impl LiveWorkbook {
 
     /// Calculates every new formula, for the errors of those nothing has read.
     pub(super) fn calculate_new(&self) {
+        // Nothing may have read a cell since the last change. Its error has stopped the macro.
+        if self.settle().is_err() {
+            return;
+        }
         let cells: Vec<Key> = {
             let state = self.state();
             state.sheets.iter().enumerate().flat_map(|(sheet, cells)| cells.new.keys().map(move |at| (sheet, *at))).collect()
@@ -1082,19 +1151,107 @@ impl LiveWorkbook {
     }
 }
 
+/// Functions that give a list of numbers.
+const OF_LISTS: &[&str] = &["FREQUENCY", "TREND", "GROWTH"];
+
+/// Whether the pattern of an array formula is one call of one of `functions` and nothing else.
+pub(super) fn is_one_call(pattern: &str, functions: &[&str]) -> bool {
+    let formula = pattern.trim_start_matches(ARRAY);
+    let Some(open) = formula.find('(').filter(|open| functions.contains(&&formula[..*open])) else { return false };
+    let (mut depth, mut quoted) = (0, false);
+    for (at, c) in formula.char_indices().skip_while(|(at, _)| *at < open) {
+        match c {
+            '"' => quoted = !quoted,
+            '(' if !quoted => depth += 1,
+            ')' if !quoted => depth -= 1,
+            _ => {}
+        }
+        if depth == 0 {
+            return at + 1 == formula.len();
+        }
+    }
+    false
+}
+
 /// How many formulas are calculated one inside another before those they need are done in order.
 const DEEP: usize = 50;
 
 impl Calculation {
     /// The value of a cell with a formula the macro wrote.
     pub(super) fn of_new(self: &Arc<Self>, book: &LiveWorkbook, key: Key, new: &NewFormula) -> VbaResult<Value> {
+        let Some(part) = new.part else {
+            let whole = self.whole_of_new(book, key, new)?;
+            return Ok(if new.spills { self.first_of(book, key, whole, &new.parsed, None) } else { whole });
+        };
+        // Its cells share one calculation.
+        let first = (key.0, part.first(key.1));
+        let found = self.array(first);
+        let whole = match found {
+            Some(whole) => whole,
+            None => {
+                let whole = Arc::new(new.parsed.shaped(self.whole_of_new(book, key, new)?, new.first(key.1)));
+                self.keep_array(first, whole.clone());
+                whole
+            }
+        };
+        part.pick(&whole).ok_or_else(|| book.stop_new(key, new, "Codcel doesn't know whether what it gives is a row or a column"))
+    }
+
+    /// The value of a cell of an array formula in the cells `area`, which the workbook was saved with.
+    pub(super) fn of_saved(self: &Arc<Self>, book: &LiveWorkbook, key: Key, area: Area) -> VbaResult<Value> {
+        let first = (area.0, area.1);
+        let found = self.array((key.0, first));
+        let whole = match found {
+            Some(whole) => whole,
+            None => {
+                let name = book.sheets[key.0].name;
+                let text = book.facts.formula_text(name, first.0, first.1).unwrap_or_default();
+                let parsed = Parsed::read(&crate::cells::relative(&text, first.0, first.1));
+                let whole = Arc::new(parsed.shaped(self.whole_of_saved(book, (key.0, first)), first));
+                self.keep_array((key.0, first), whole.clone());
+                whole
+            }
+        };
+        let value = arrays::Part::of(area, key.1).and_then(|part| part.pick(&whole));
+        value.ok_or_else(|| failed(&format!("Codcel doesn't know whether the array formula in {}!{}{} gives a row or a column", book.tab(key.0), column_letters(first.1), first.0)))
+    }
+
+    /// The value of a cell with a dynamic array formula that the workbook was saved with, filling `area`.
+    pub(super) fn of_saved_spill(self: &Arc<Self>, book: &LiveWorkbook, key: Key, area: Area) -> Value {
+        let parsed = book.saved_parsed(key).unwrap_or_default();
+        let whole = self.whole_of_saved(book, key);
+        self.first_of(book, key, whole, &parsed, Some(area))
+    }
+
+    /// All that the array formula in the cells from `first` gives.
+    fn whole_of_saved(self: &Arc<Self>, book: &LiveWorkbook, first: Key) -> Value {
+        let reader = Arc::new_cyclic(|own: &std::sync::Weak<Reader>| {
+            let mut input = Input::clone(&self.input());
+            input.set_live(own.clone());
+            Reader { by: self.clone(), input, cells: Vec::new(), values: Vec::new(), used: (1, 1), array: Some(first), failed: Mutex::default() }
+        });
+        let result = super::wait((book.calculate)(&reader.input, book.sheets[first.0].name, first.1 .0, first.1 .1));
+        super::plain(result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref()))))
+    }
+
+    /// All that a new formula gives, of which each cell of an array has a part.
+    fn whole_of_new(self: &Arc<Self>, book: &LiveWorkbook, key: Key, new: &NewFormula) -> VbaResult<Value> {
         let formula = book.state().written.known[new.which];
-        match book.is_beside_rows(&new.text, key.1) {
+        match book.is_beside_rows(&new.text, new.first(key.1)) {
             None => {}
             Some(true) => return Ok(Value::Error(ExcelError::Value)),
             Some(false) => return Err(book.stop_new(key, new, "it refers to the row it is in of a table that hasn't got it")),
         }
-        let cells = book.referred_by(new, key.0, key.1);
+        let mut cells = book.referred_by(new, key.0, key.1);
+        for (cells, _) in cells.iter_mut().zip(&new.parsed.references).filter(|(_, reference)| reference.spill) {
+            let first = (cells.0, (cells.1 .0, cells.1 .1));
+            if !book.is_dynamic(first) {
+                return Ok(Value::Error(ExcelError::Ref));
+            }
+            if let Some(area) = book.spill_at(first) {
+                cells.1 = area;
+            }
+        }
         for (number, area) in formula.missed {
             let Some((sheet, whole)) = cells.get(*number) else { continue };
             // The area is counted from the reference's first cell.
@@ -1129,19 +1286,20 @@ impl Calculation {
             input.set_live(own.clone());
             let of = |(sheet, area): &(usize, Area), takes| Meant { sheet: *sheet, area: *area, takes };
             let cells = cells.iter().zip(&new.parsed.references).map(|(cells, r)| of(cells, r.takes)).collect();
-            Reader { by: self.clone(), input, cells, values: new.values.clone(), used, failed: Mutex::default() }
+            Reader { by: self.clone(), input, cells, values: new.values.clone(), used, array: None, failed: Mutex::default() }
         });
-        let result = super::wait((book.calculate)(&reader.input, WRITTEN, new.which as u32 + 1, if new.is_evaluated() || new.is_array() { 2 } else { 1 }));
+        let result = super::wait((book.calculate)(&reader.input, WRITTEN, new.which as u32 + 1, if new.is_evaluated() || new.is_by_cell() { 2 } else { 1 }));
         let failed = reader.failed.lock().unwrap_or_else(PoisonError::into_inner).take();
         if let Some(why) = failed {
             return Err(book.stop_new(key, new, &why));
         }
         // A blank cell shows as 0 where a formula gives it.
-        let shown = |value: Value| if new.is_array() && matches!(value, Value::None) { Value::F64(0.0) } else { value };
+        let shown = |value: Value| if new.is_by_cell() && matches!(value, Value::None) { Value::F64(0.0) } else { value };
         match super::plain(result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref())))) {
             Value::AreaValue(rows) if rows.len() == 1 && rows[0].len() == 1 => Ok(shown(rows[0][0].clone())),
             Value::VecValue(values) if values.len() == 1 => Ok(shown(values[0].clone())),
             value @ (Value::AreaValue(_) | Value::VecValue(_)) if new.is_evaluated() => Ok(value),
+            value @ (Value::AreaValue(_) | Value::VecValue(_)) if new.part.is_some() || new.spills => Ok(value),
             // The cell shows the first.
             value @ (Value::AreaValue(_) | Value::VecValue(_)) if new.is_array() => Ok(shown(super::calculation::first(value))),
             Value::AreaValue(_) | Value::VecValue(_) => Err(book.stop_new(key, new, "it gives more than one value")),
@@ -1207,6 +1365,8 @@ struct Reader {
     /// The numbers and texts in the formula.
     values: Vec<Value>,
     used: Place,
+    /// The first cell of the array formula the workbook was saved with that this calculates, whose own value is all of it.
+    array: Option<Key>,
     /// Why a cell can't be read.
     failed: Mutex<Option<String>>,
 }
@@ -1261,7 +1421,8 @@ impl LiveCells for Reader {
 
     fn written(&self, sheet: &str, row: u32, column: u32) -> Option<Value> {
         // The formula being calculated has no cell of its own.
-        if sheet == WRITTEN { None } else { self.by.written(sheet, row, column) }
+        let is_own = || self.array.is_some_and(|(on, at)| at == (row, column) && self.by.is_of(on, sheet));
+        if sheet == WRITTEN || is_own() { None } else { self.by.written(sheet, row, column) }
     }
 
     fn as_any(self: Arc<Self>) -> Arc<dyn Any + Send + Sync> {

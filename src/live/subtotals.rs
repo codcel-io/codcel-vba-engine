@@ -116,6 +116,9 @@ impl LiveSheet {
             self.book.shift(Shift::new(self.at, (row, 1, row, LAST_COLUMN), true, false, false))?;
             area.2 -= 1;
         }
+        // Its rows are in no group any more.
+        self.book.hidden(self.at, |hidden| hidden.clear_outline(true, (area.0, area.2)));
+        self.book.changed();
         Ok(area)
     }
 
@@ -144,7 +147,7 @@ impl LiveSheet {
                 _ => return Err(refused("with this SummaryBelowData")),
             },
             // Excel goes on as the last time on the sheet.
-            None => self.book.state().sheets[self.at].totals_above,
+            None => self.book.hidden(self.at, |hidden| hidden.outline.above),
         };
         let area = self.to_total(range, error)?;
         if area.0 == area.2 {
@@ -196,7 +199,16 @@ impl LiveSheet {
             let row = top + (if above { *first } else { first + count }) as u32;
             insert(row, 1 + u32::from(for_all))?;
         }
-        self.book.state().sheets[self.at].totals_above = above;
+        // Its rows are in groups now: the totals of each in one, and what they are of in another within it.
+        let last = area.2 + totals.len() as u32;
+        self.book.hidden(self.at, |hidden| {
+            hidden.outline.above = above;
+            hidden.clear_outline(true, (area.0, last));
+            let grand = if above { top } else { last };
+            hidden.outline.set_level(true, (top, last), 3);
+            totals.iter().for_each(|total| hidden.outline.set_level(true, (total.row, total.row), if total.row == grand { 1 } else { 2 }));
+        });
+        self.book.changed();
         // Only these are of the kind they total: Excel takes the number format from the others.
         let look = (!matches!(number, 1 | 4 | 5 | 9)).then_some(Look::General);
         let mut puts = Vec::new();

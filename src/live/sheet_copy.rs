@@ -73,6 +73,8 @@ impl LiveWorkbook {
     /// calculation the values of its formulas.
     #[allow(clippy::type_complexity)]
     fn copied_cells(&self, from: usize, to: usize) -> VbaResult<(Cells, Vec<(Place, codcel_calculation_engine::value::Value)>)> {
+        self.check_moving_spills()?;
+        self.settle()?;
         let hidden = self.hidden(from, |hidden| hidden.clone());
         let (mut cells, used) = {
             let state = self.state();
@@ -87,6 +89,8 @@ impl LiveWorkbook {
             match self.formula_moved((from, at), (to, at), new, ("copy", &area_of))? {
                 Some((text, _)) => {
                     let new = self.check_formula(to, at, &text)?;
+                    cells.has_arrays |= new.as_ref().is_some_and(|new| new.part.is_some());
+                    cells.has_dynamic |= new.as_ref().is_some_and(|new| new.spills);
                     cells.new.extend(new.map(|new| (at, new)));
                     if self.is_manual() {
                         values.push((at, self.shown((from, at))?));
@@ -108,7 +112,7 @@ impl LiveWorkbook {
         cells.hidden = Some(hidden);
         // One of a sheet that is only protected from the user isn't protected.
         cells.protection = cells.protection.filter(|_| !cells.user_only);
-        cells.shapes = Default::default();
+        (cells.shapes, cells.drawn) = Default::default();
         cells.is_copy = true;
         Ok((cells, values))
     }

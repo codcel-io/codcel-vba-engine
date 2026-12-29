@@ -54,13 +54,13 @@ impl Lines {
         next > 0 && self.0[next - 1].1 >= at
     }
 
-    fn is_in(&self, first: u32, last: u32) -> bool {
+    pub(super) fn is_in(&self, first: u32, last: u32) -> bool {
         let next = self.0.partition_point(|(_, end)| *end < first);
         self.0.get(next).is_some_and(|(start, _)| *start <= last)
     }
 
     /// The lines of `first..=last` that aren't among these.
-    fn others(&self, first: u32, last: u32) -> Vec<(u32, u32)> {
+    pub(super) fn others(&self, first: u32, last: u32) -> Vec<(u32, u32)> {
         let mut found = Vec::new();
         let mut from = first;
         for (start, end) in &self.0[self.0.partition_point(|(_, end)| *end < first)..] {
@@ -78,13 +78,18 @@ impl Lines {
         found
     }
 
+    /// The lines of `run` that are among these.
+    pub(super) fn within(&self, run: (u32, u32)) -> Vec<(u32, u32)> {
+        self.0.iter().map(|(first, last)| ((*first).max(run.0), (*last).min(run.1))).filter(|(first, last)| first <= last).collect()
+    }
+
     /// Adds `first..=last`, or takes them out.
-    fn set(&mut self, first: u32, last: u32, on: bool) {
+    pub(super) fn set(&mut self, first: u32, last: u32, on: bool) {
         let rest = self.0.iter().flat_map(|(a, b)| [(*a, (*b).min(first - 1)), ((*a).max(last + 1), *b)]);
         *self = Lines::of(rest.chain(on.then_some((first, last))));
     }
 
-    fn moved(&self, moved: impl Fn((u32, u32)) -> Option<(u32, u32)>) -> Lines {
+    pub(super) fn moved(&self, moved: impl Fn((u32, u32)) -> Option<(u32, u32)>) -> Lines {
         Lines::of(self.0.iter().filter_map(|run| moved(*run)))
     }
 }
@@ -157,6 +162,8 @@ pub(crate) struct Hidden {
     mode: bool,
     /// The rows hidden and whether a filter was on when the workbook was saved.
     was: (Lines, bool),
+    /// The groups of rows and columns.
+    pub(super) outline: super::outline::Outline,
 }
 
 impl Hidden {
@@ -166,9 +173,13 @@ impl Hidden {
         let all = filter.map(|(area, on)| (area, on, String::new())).into_iter().chain(of_tables.iter().cloned());
         let filters: Vec<Filter> = all.map(|(area, on, table)| Filter { saved: on, hides: if on { hides(&area) } else { Lines::default() }, ..Filter::new(&table, area) }).collect();
         let was = (rows.clone(), filters.iter().any(Filter::is_on));
-        let mut hidden = Hidden { rows, columns: Lines::of(columns.iter().copied()), filters, several: false, mode: filter.is_some_and(|(_, on)| on), was };
+        let mut hidden = Hidden { rows, columns: Lines::of(columns.iter().copied()), filters, several: false, mode: filter.is_some_and(|(_, on)| on), was, outline: Default::default() };
         hidden.note_several();
         hidden
+    }
+
+    pub(crate) fn with_outline(self, outline: super::outline::Outline) -> Hidden {
+        Hidden { outline, ..self }
     }
 
     fn note_several(&mut self) {
@@ -280,6 +291,7 @@ impl Hidden {
         let whole = |rows: bool, (first, last): (u32, u32)| if rows { (first, 1, last, LAST_COLUMN) } else { (1, first, LAST_ROW, last) };
         let moved = |rows: bool| move |run| shift.moved(whole(rows, run)).map(|a| if rows { (a.0, a.2) } else { (a.1, a.3) });
         if shift.is_whole() {
+            self.outline.shift(moved(shift.down), shift);
             if shift.down {
                 self.rows = self.rows.moved(moved(true));
                 self.was.0 = self.was.0.moved(moved(true));
