@@ -309,6 +309,53 @@ pub fn let_index(target: &mut Variant, indexes: &[Variant], value: &Variant, set
     }
 }
 
+/// `x(i)(j)`: the indexes of each level, the outer one first.
+pub fn index_path(value: &Variant, path: &[Vec<Variant>]) -> VbaResult<Variant> {
+    let [first, rest @ ..] = path else { return Ok(value.clone()) };
+    if let (Variant::Array(_), [_, ..]) = (value, rest) {
+        return index_path(arrays::element(value, first)?, rest);
+    }
+    let item = index(value, first)?;
+    if rest.is_empty() { Ok(item) } else { index_path(&item, rest) }
+}
+
+/// Writes `x(i)(j) = value` when only arrays lead there. At an object it stops, and gives it with the level it
+/// is at: its members may run VBA, which mustn't happen while a [`Shared`] is locked.
+fn let_in_arrays(target: &mut Variant, path: &[Vec<Variant>], value: &Variant, set: bool) -> VbaResult<Option<(Variant, usize)>> {
+    match (&*target, path) {
+        (Variant::Object(_), _) => Ok(Some((target.clone(), 0))),
+        (_, [first, rest @ ..]) if !rest.is_empty() => {
+            let found = let_in_arrays(arrays::element_mut(target, first)?, rest, value, set)?;
+            Ok(found.map(|(object, level)| (object, level + 1)))
+        }
+        (_, [last]) => let_index(target, last, value, set).map(|()| None),
+        _ => Err(VbaError::type_mismatch()),
+    }
+}
+
+/// `x(i)(j) = value`: an array in an array is changed where it is. What an object gives (a `Collection`'s array)
+/// is a copy, as in VBA.
+pub fn let_path(target: &mut Variant, path: &[Vec<Variant>], value: &Variant, set: bool) -> VbaResult<()> {
+    match let_in_arrays(target, path, value, set)? {
+        Some((object, level)) => let_in_object(object, &path[level..], value, set),
+        None => Ok(()),
+    }
+}
+
+fn let_in_object(mut object: Variant, path: &[Vec<Variant>], value: &Variant, set: bool) -> VbaResult<()> {
+    match path {
+        [last] => let_index(&mut object, last, value, set),
+        [first, rest @ ..] => let_path(&mut index(&object, first)?, rest, value, set),
+        [] => Err(VbaError::type_mismatch()),
+    }
+}
+
+/// After a call that took `x(i)(j)` `ByRef`: its new value put back when only arrays lead there.
+pub fn put_back_path(target: &mut Variant, path: &[Vec<Variant>], value: &Variant) -> VbaResult<()> {
+    let set = matches!(value, Variant::Object(_));
+    let_in_arrays(target, path, value, set).map(|_| ())
+}
+
 /// VBA's `Err` object: set when a handler catches an error, cleared by
 /// `Resume`, `On Error`, `Err.Clear` and by leaving a procedure from its
 /// handler. There is one for the whole call of a worksheet function
@@ -544,6 +591,19 @@ impl Shared {
         let value = settled(std::slice::from_ref(value))?;
         self.write(|v| let_index(v, &indexes, &value[0], false))
     }
+
+    /// `x(i)(j) = value`: [`let_path`].
+    pub fn let_path(&self, path: &[Vec<Variant>], value: &Variant, set: bool) -> VbaResult<()> {
+        if let Some(object) = self.object() {
+            return let_in_object(object, path, value, set);
+        }
+        let path = path.iter().map(|indexes| Ok(settled(indexes)?.into_owned())).collect::<VbaResult<Vec<_>>>()?;
+        let settled = if set { value.clone() } else { settled(std::slice::from_ref(value))?[0].clone() };
+        match self.write(|v| let_in_arrays(v, &path, &settled, set))? {
+            Some((object, level)) => let_in_object(object, &path[level..], value, set),
+            None => Ok(()),
+        }
+    }
 }
 
 /// `values` with the class modules' objects among them read: their default
@@ -610,10 +670,10 @@ pub fn return_without_gosub() -> VbaError {
 /// The items a `For Each` loop has still to visit, for code that runs the
 /// loop a step at a time (a procedure with an error handler).
 #[derive(Debug, Clone, Default)]
-pub struct Each(Option<std::collections::VecDeque<Variant>>);
+pub struct Each(Option<arrays::Items>);
 
 impl Each {
-    pub fn new(items: Vec<Variant>) -> Each {
+    pub fn new(items: impl Into<arrays::Items>) -> Each {
         Each(Some(items.into()))
     }
 
@@ -629,7 +689,7 @@ impl Each {
     /// The next item; None when the loop is done.
     #[allow(clippy::should_implement_trait)]
     pub fn next(&mut self) -> Option<Variant> {
-        self.0.as_mut()?.pop_front()
+        self.0.as_mut()?.next()
     }
 }
 

@@ -453,6 +453,11 @@ fn call_with(
         Object::Sort(sort) => sort.call(&member, args, named),
         Object::Shape(shape) => shape.call(&member, args, named),
         Object::Worksheet(sheet) => match member.as_str() {
+            "delete" | "move" | "copy" => {
+                crate::live::call_sheet(sheet, &member, args, named)?;
+                Ok(if member == "delete" { Variant::Boolean(true) } else { Variant::Empty })
+            }
+            protection if crate::live::PROTECTION.contains(&protection) => crate::live::protect(sheet, protection, args, named),
             "paste" => {
                 crate::live::paste(sheet.sheet.as_ref(), args, named)?;
                 Ok(Variant::Empty)
@@ -460,6 +465,10 @@ fn call_with(
             "sort" => {
                 no_arguments(args, named)?;
                 crate::live::sheet_sort(sheet)
+            }
+            "autofilter" | "autofiltermode" | "filtermode" | "showalldata" => {
+                no_arguments(args, named)?;
+                crate::live::sheet_filter(sheet, &member)
             }
             shapes if crate::live::COLLECTIONS.contains(&shapes) => crate::live::shapes(sheet, shapes, args, named),
             "name" => {
@@ -481,10 +490,23 @@ fn call_with(
                 let mut slots = bind(&["index"], args, named)?;
                 list.item(&required(&mut slots[0])?)
             }
+            "add" => list.add(args, named),
+            "delete" => {
+                no_arguments(args, named)?;
+                list.delete().map(|()| Variant::Empty)
+            }
+            "autofilter" | "showautofilter" => {
+                no_arguments(args, named)?;
+                list.filter(&member)
+            }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
         Object::Net(net) => net.call(&member, args, &named),
         Object::FileSystem => crate::paths::call(&member, &args, &named),
+        Object::Name(name) if member == "delete" => {
+            no_arguments(args, named)?;
+            name.delete().map(|()| Variant::Empty)
+        }
         Object::Name(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
         Object::Attached(attached) => {
             no_arguments(args, named)?;
@@ -654,6 +676,7 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         }
         Object::Net(net) => net.assign(&member, &args, value),
         Object::Sort(sort) if args.is_empty() => sort.assign(&member, &value),
+        Object::List(list) if args.is_empty() && member == "showautofilter" => list.show_filter(&value),
         Object::Sort(_) => Err(VbaError::new(WRONG_ARGUMENTS)),
         Object::Shape(shape) => shape.assign(&member),
         // `c(1) = x`: Item has no Let.
@@ -681,9 +704,10 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
         Object::Worksheet(on) if on.sheet.live().is_some_and(|live| !live.is_calculating()) => {
-            on.sheet.live().map_or(Ok(()), |live| live.change_sheet(&member))
+            on.sheet.live().map_or(Ok(()), |live| live.change_sheet(&member, &value))
         }
         Object::Worksheet(_) if matches!(member.as_str(), "name" | "tab" | "select" | "activate" | "calculate") => Ok(()),
+        Object::Name(name) if args.is_empty() => name.assign(&member, &value),
         Object::Worksheet(_) | Object::Application | Object::WorksheetFunction | Object::List(_) | Object::Name(_) | Object::FileSystem => Err(VbaError::new(NO_SUCH_MEMBER)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }

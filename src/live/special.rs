@@ -10,6 +10,7 @@ use std::collections::BTreeMap;
 const FORMULAS: i32 = -4123;
 const CONSTANTS: i32 = 2;
 const BLANKS: i32 = 4;
+const VISIBLE: i32 = 12;
 
 const NUMBERS: i32 = 1;
 const TEXTS: i32 = 2;
@@ -82,8 +83,19 @@ impl LiveSheet {
         self.book.open(self.at)?;
         let kind = c_lng(&kind.default_value())?;
         let value = value.filter(|v| !matches!(v, Variant::Missing)).map_or(Ok(ANY), |v| c_lng(&v.default_value()))?;
+        if kind == VISIBLE {
+            // One cell stands for the whole sheet.
+            let mut wanted = areas(range)?;
+            if let [one] = wanted[..] {
+                if is_one(one) {
+                    wanted = vec![(1, 1, LAST_ROW, LAST_COLUMN)];
+                }
+            }
+            let found = self.shown_cells(&wanted);
+            return if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) };
+        }
         if !matches!(kind, FORMULAS | CONSTANTS | BLANKS) {
-            return Err(failed("Codcel's SpecialCells finds blanks, constants, formulas and the last cell only"));
+            return Err(failed("Codcel's SpecialCells finds blanks, constants, formulas, visible cells and the last cell only"));
         }
         if kind != BLANKS && value == 0 {
             return Err(failed("Unable to get the SpecialCells property of the Range class"));
@@ -122,7 +134,7 @@ impl LiveSheet {
             let state = self.book.state();
             let cells = &state.sheets[self.at];
             // An error typed into a cell, which the generated code gives as a formula.
-            (cells.is_used(at), cells.new.contains_key(&at) || (cells.formulas.contains(&at) && !self.book.facts.is_constant(self.name(), at.0, at.1)))
+            (cells.is_used(at), cells.new.contains_key(&at) || (cells.formulas.contains(&at) && !self.book.facts.is_constant(self.key(), at.0, at.1)))
         };
         if !used || kind == BLANKS {
             return Ok(!used && kind == BLANKS);

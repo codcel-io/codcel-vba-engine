@@ -190,7 +190,7 @@ impl Instance {
         let member = self.shown().enumerator.ok_or_else(no_such_member)?;
         match self.call(member, Args::new(Vec::new()))? {
             Variant::Object(Object::Instance(other)) if other.address() == self.address() => Err(no_such_member()),
-            items => crate::arrays::for_each(&items),
+            items => crate::arrays::items(&items),
         }
     }
 }
@@ -589,7 +589,7 @@ mod tests {
         assert_eq!(by_name("colour", 3, vec![]), Err(438));
         // No default member, and nothing for `For Each`.
         assert_eq!(crate::convert::c_lng(&node).map_err(|e| e.number), Err(438));
-        assert_eq!(crate::arrays::for_each(&node).map_err(|e| e.number), Err(438));
+        assert_eq!(crate::arrays::items(&node).map_err(|e| e.number), Err(438));
     }
 
     #[test]

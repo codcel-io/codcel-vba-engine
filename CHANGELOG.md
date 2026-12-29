@@ -17,9 +17,50 @@ Code converted by this version of Codcel needs this version of the engine.
   (`live::argument`, `live::given`, `live::read_argument`).
 - Macros: formulas the workbook wasn't saved with, when their text is in a macro's code
   (`LiveWorkbook::with_formulas`, `live::WrittenFormula`, `live::written_area`). `ChangedCell` has the kind `formula`.
-  Row and column numbers, other numbers, texts in quotes and sheet names can be added to the text while the macro runs.
+  Row and column numbers, column letters, the `Address` of a Range, other numbers, logical values, texts in quotes and
+  sheet names can be added to the text while the macro runs.
   The text can be built up in a variable over several statements, in an array of up to three
-  dimensions item by item, and in a `Collection` or `Dictionary`, also by another procedure.
+  dimensions or of other arrays item by item, and in a `Collection` or `Dictionary`, also by another procedure.
+- Macros: `Delete` and `Insert` of rows, columns and cells. The formulas that refer to them, formats and `Range`
+  variables follow, as in Excel.
+- Macros: names follow the cells they refer to (`ChangedCell` has the kind `name`), `Cut` moves the references to the
+  cells that are cut, and whole rows and columns that were cut can be inserted.
+- Macros: `ListRows.Add` and `ListRows(i).Delete`. Values written, pasted or filled just below a table make it longer,
+  with its formulas and the references to all of its rows. `ChangedCell` has the kind `table`.
+- Macros: filters on tables (`ListObject.Range.AutoFilter`, `ListObject.AutoFilter`, `ShowAutoFilter`) and
+  `RemoveDuplicates` in a table.
+- Macros: `Worksheets.Add`, `ws.Name`, `ws.Move`, `ws.Delete` and `ws.Visible`, with the events `NewSheet` and
+  `BeforeDelete`. `ChangedCell` has the kind `sheet`, and `LiveWorkbook::starts_on` finds the sheet a macro starts on.
+- Macros: `Evaluate` and `[…]` of formulas, also put together while the macro runs.
+- Macros: `Range.Text` of cells whose number format or column width the macro changed. Typed text, `Copy` and
+  `AutoFill` give cells the number format Excel gives them (`"Jan 2026"` brings `mmm-yy`).
+- Macros: `ws.Copy` in the workbook. Formulas written by a macro follow a sheet that is renamed.
+- Macros: `Names.Add`, `Range.Name = …`, `Name.RefersTo = …` and `Name.Delete`. A `ChangedCell` of the kind `name`
+  without an address is a name that was deleted.
+- Fixed: `WorksheetFunction.EDate`, `EoMonth`, `WorkDay` and `WorkDay_Intl` give a number, as in Excel. They gave a `Date`.
+- Fixed: a text such as `2/30` or `12-34` that a macro writes to a cell is a month and a year (February 1930), as in Excel,
+  when the month has no such day. It stayed text.
+- Fixed: a worksheet function of a Range of several areas that were whole rows or columns, or an `Intersect` or `Union`
+  with them, read only the first area.
+- Fixed: `RemoveDuplicates` of blank cells raises no `Change` event.
+- Macros: `ws.Protect`, `ws.Unprotect`, `ProtectContents` and the like, `Range.Locked`, and `ThisWorkbook.Protect`.
+- Fixed: a macro that changes a locked cell of a protected sheet gets error 1004, as in Excel. It changed the cell.
+- Fixed: `Text` of a number in the format General rounds a half up, as Excel does (`12345678.5`).
+- Fixed: `End` stops at the first and last row and column of a table, whether blank or hidden.
+- Fixed: a macro that copies all of a table stops with an error, as Excel makes a new table. It copied the cells only.
+- Fixed: `Formula` of a cell in a table gives `[@Units]` or `Sales[@Units]`, as Excel shows it.
+- Macros: `AutoFilter`, `AutoFilterMode`, `FilterMode`, `ShowAllData`, `ws.AutoFilter`, and `SpecialCells` for visible
+  cells. While a filter hides rows, writing, clearing, copying, filling, replacing and deleting change those that show, as
+  in Excel. `SUBTOTAL` and `AGGREGATE` follow the rows the macro hides.
+- Fixed: `End` passes over hidden rows and columns, as in Excel, in functions called from cells too.
+- Fixed: `Subtotal` and `Aggregate` in a macro leave out the rows hidden at that point, not those hidden when the workbook
+  was saved.
+- Fixed: the references of a formula given to several areas (`Range("H3,H5").Formula = "=A2"`) are those of the first
+  cell of them all, as in Excel.
+- Macros: `SpecialCells` raises `SelectionChange` for the cells it finds, as in Excel.
+- `v(i)(j) = x` changes an array in an array (`control::let_path`).
+- Fixed: an item of an array in an array given `ByRef` keeps what the procedure gave it, as in VBA
+  (`control::index_path`, `control::put_back_path`).
 - Fixed: a macro that writes a `String` array to cells (also one from `Split`) puts its items in as text, as Excel does,
   and not as if they were typed. The items of `Date` and `Currency` arrays are numbers, without a new number format.
 - Fixed: setting a `Dictionary`'s `CompareMode` to what it is already is no error when it has entries, as in Excel.

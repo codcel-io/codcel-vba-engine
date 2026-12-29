@@ -2,6 +2,7 @@
 //! format. A formula can only go where the workbook had the same one when it was saved, unless its
 //! text is in a macro's code: the calculations of the generated project are of those formulas.
 
+use super::tables::By;
 use super::formulas::NewFormula;
 use super::{unreadable, within, Area, LiveWorkbook, Place, Range, MOST_CELLS};
 use crate::entry::{number_in, Look};
@@ -53,6 +54,8 @@ pub(super) struct Paste {
     pub(super) operation: i32,
     pub(super) skip_blanks: bool,
     pub(super) transpose: bool,
+    /// By `PasteSpecial`, which pastes the formulas of several areas too.
+    pub(super) special: bool,
 }
 
 pub(super) const PASTE_ALL: i32 = -4104;
@@ -222,8 +225,7 @@ impl LiveWorkbook {
                     None => true,
                     Some(_) if cells.unreadable.contains(&at) => false,
                     Some(Content::Formula(..)) => {
-                        let texts = [cells.new.get(&at), new.as_ref()].map(|new| new.map(|new| &new.text));
-                        cells.formulas.contains(&at) && texts[0] == texts[1]
+                        cells.formulas.contains(&at) && cells.new.get(&at) == new.as_ref()
                     }
                     Some(Content::Value(value)) => {
                         !cells.formulas.contains(&at) && cells.values.get(&at).unwrap_or(&Variant::Empty) == value
@@ -257,7 +259,9 @@ impl LiveWorkbook {
     /// the cell. An error for any other.
     pub(super) fn check_formula(&self, sheet: usize, at: Place, formula: &str) -> VbaResult<Option<Arc<NewFormula>>> {
         let name = self.sheets[sheet].name;
-        if self.facts.r1c1(name, at.0, at.1).is_some_and(|saved| same_formula(&saved, formula)) {
+        // The calculation of the saved formula has the cells its names referred to then.
+        let is_same = self.facts.r1c1(name, at.0, at.1).is_some_and(|saved| same_formula(&saved, formula));
+        if is_same && !self.has_moved_name(formula) {
             return Ok(None);
         }
         let why = match self.known(formula) {
@@ -265,8 +269,9 @@ impl LiveWorkbook {
                 None => return Ok(Some(new)),
                 Some(why) => why,
             },
-            None => "a macro can write a formula whose text Codcel finds by reading its code (a loop of unknown length may add to it 20 times), or put back the one a cell had when the workbook was saved".to_string(),
+            None => "a macro can write a formula whose text Codcel finds by reading its code (a loop of unknown length may add to it 20 times), or one of those a cell had when the workbook was saved".to_string(),
         };
+        let name = self.tab(sheet);
         Err(failed(&format!("Codcel can't put this formula in {name}!{}{}: {why}", column_letters(at.1), at.0)))
     }
 
@@ -286,7 +291,7 @@ impl LiveWorkbook {
     }
 
     /// Pastes the cells of `from` on `to`, and gives the area they fill.
-    pub(super) fn paste(&self, (source, from): (usize, &[Area]), (target, to): (usize, Area), how: &Paste) -> VbaResult<Area> {
+    pub(super) fn paste(&self, (source, from): (usize, &[Area]), (target, to): (usize, Area), how: &Paste) -> VbaResult<Vec<Area>> {
         let (down, across) = runs(from)?;
         let total = |runs: &Runs| runs.iter().map(|(_, count)| count).sum::<u32>();
         let (mut height, mut width) = (total(&down), total(&across));
@@ -314,7 +319,7 @@ impl LiveWorkbook {
         let formats = matches!(kind, PASTE_ALL | PASTE_FORMATS | PASTE_VALUES_AND_FORMATS | PASTE_FORMULAS_AND_FORMATS);
         let values = matches!(kind, PASTE_VALUES | PASTE_VALUES_AND_FORMATS | PASTE_FORMATS);
         if PASTE_NOTHING.contains(&kind) {
-            return Ok(pasted);
+            return Ok(vec![pasted]);
         }
         if !formats && !matches!(kind, PASTE_VALUES | PASTE_FORMULAS) {
             return Err(failed("PasteSpecial method of Range class failed"));
@@ -322,7 +327,18 @@ impl LiveWorkbook {
         if !matches!(how.operation, NO_OPERATION | ADD | SUBTRACT | MULTIPLY | DIVIDE) {
             return Err(failed("PasteSpecial method of Range class failed"));
         }
+        if kind == PASTE_ALL && from.iter().any(|area| self.has_whole_table(source, *area)) {
+            return Err(failed("Codcel can't copy all of a table with its headings, which makes a new table: copy its values, or its DataBodyRange"));
+        }
         let operates = how.operation != NO_OPERATION && kind != PASTE_FORMATS;
+        // While a filter is on one cell goes to the cells that show, and as many as were copied to all.
+        let shown = if (rows, columns) == (height_used, width_used) || !self.filters(target, &[pasted]) {
+            vec![pasted]
+        } else if (height, width) == (1, 1) {
+            self.showing(target, vec![pasted])
+        } else {
+            return Err(failed("Codcel can't paste cells repeated where a filter hides rows"));
+        };
 
         // All of them before the first change: the target may be among them.
         let mut held = Vec::with_capacity((height_used * width_used) as usize);
@@ -334,17 +350,20 @@ impl LiveWorkbook {
                     let look = self.look(&mut self.state().sheets[source], source, at);
                     Held { content: Content::Value(Variant::Empty), look }
                 } else {
-                    self.held(source, at, values)?
+                    // Those of several areas are pasted as their values.
+                    self.held(source, at, values || (from.len() > 1 && !how.special))?
                 };
                 let is_formula = matches!(cell.content, Content::Formula(..));
-                if is_formula && (from.len() > 1 || how.transpose || operates) {
-                    return Err(failed("Codcel can't paste formulas transposed, from several areas or with an operation"));
+                if is_formula && (how.transpose || operates) {
+                    return Err(failed("Codcel can't paste formulas transposed or with an operation"));
                 }
                 held.push(cell);
             }
         }
+        let filled: Vec<Area> = shown.iter().map(|a| (a.0, a.1, a.2.min(to.0 + rows - 1), a.3.min(to.1 + columns - 1))).collect();
+        self.check_unlocked(target, &filled)?;
         let mut puts = Vec::with_capacity((rows * columns) as usize);
-        for row in 0..rows {
+        for row in (0..rows).filter(|row| shown.iter().any(|a| (a.0..=a.2).contains(&(to.0 + row)))) {
             for column in 0..columns {
                 let cell = &held[(row % height_used * width_used + column % width_used) as usize];
                 let at = (to.0 + row, to.1 + column);
@@ -367,8 +386,103 @@ impl LiveWorkbook {
                 puts.push(Put { at, content, look });
             }
         }
+        // What is pasted on a protected sheet doesn't bring it.
+        let locks = if formats && !self.blocks(target) {
+            let from = |at: Place| {
+                let (row, column) = ((at.0 - to.0) % height_used, (at.1 - to.1) % width_used);
+                let (r, c) = if how.transpose { (column, row) } else { (row, column) };
+                (place(&down, r), place(&across, c))
+            };
+            self.locks_of(source, puts.iter().map(|put| (from(put.at), put.at)))
+        } else {
+            Vec::new()
+        };
+        let brought = if formats {
+            let from = |at: Place| {
+                let (row, column) = ((at.0 - to.0) % height_used, (at.1 - to.1) % width_used);
+                let (r, c) = if how.transpose { (column, row) } else { (row, column) };
+                (place(&down, r), place(&across, c))
+            };
+            self.formats_of(source, puts.iter().map(|put| (from(put.at), put.at)))
+        } else {
+            Vec::new()
+        };
         self.put(target, puts)?;
-        Ok(pasted)
+        self.bring_formats(target, brought);
+        self.bring_locks(target, locks);
+        if whole != (false, false) && !how.transpose {
+            self.hide_as_copied((source, &down, &across), (target, pasted), kind)?;
+        }
+        if kind != PASTE_FORMATS {
+            self.tables_follow(target, &shown, By::Pasting)?;
+        }
+        Ok(shown)
+    }
+
+    /// Whole rows and columns copied bring whether they are hidden.
+    fn hide_as_copied(&self, (source, down, across): (usize, &Runs, &Runs), (target, pasted): (usize, Area), kind: i32) -> VbaResult<()> {
+        let rows = (pasted.1, pasted.3) == (1, LAST_COLUMN);
+        let lines = if rows { down } else { across };
+        let count = lines.iter().map(|(_, count)| count).sum::<u32>();
+        let (first, last) = if rows { (pasted.0, pasted.2) } else { (pasted.1, pasted.3) };
+        if count > 2 * self.last(source).0.max(self.last(source).1) || matches!(kind, PASTE_VALUES | PASTE_FORMULAS) {
+            return Ok(());
+        }
+        let is_hidden = |sheet: usize, line: u32| self.hidden(sheet, |of| if rows { of.rows.contains(line) } else { of.columns.contains(line) });
+        let copied: Vec<bool> = (0..count).map(|at| is_hidden(source, place(lines, at))).collect();
+        let targets: Vec<(u32, bool)> = (first..=last).zip(copied.iter().copied().cycle()).collect();
+        let changed: Vec<&(u32, bool)> = targets.iter().filter(|(line, hidden)| is_hidden(target, *line) != *hidden).collect();
+        if changed.is_empty() {
+            return Ok(());
+        }
+        if !matches!(kind, PASTE_ALL | PASTE_FORMATS) {
+            return Err(failed("Codcel can't tell whether Excel hides the rows or columns pasted on"));
+        }
+        self.hidden(target, |of| changed.iter().for_each(|(line, hidden)| of.hide(rows, (*line, *line), *hidden)));
+        self.changed();
+        Ok(())
+    }
+
+    /// `FillDown` and the others while a filter hides some of the rows: from the first that shows to
+    /// the others that do.
+    pub(super) fn fill_showing(&self, sheet: usize, area: Area, method: &str) -> VbaResult<()> {
+        let area = self.in_use(sheet, area);
+        if !self.filters(sheet, &[area]) {
+            return self.fill(sheet, area, method);
+        }
+        let shown = self.showing(sheet, vec![area]);
+        if shown == [area] {
+            return self.fill(sheet, area, method);
+        }
+        if matches!(method, "fillright" | "fillleft") {
+            return shown.into_iter().try_for_each(|area| self.fill(sheet, area, method));
+        }
+        let mut targets: Vec<u32> = shown.iter().flat_map(|a| a.0..=a.2).collect();
+        if method == "fillup" {
+            targets.reverse();
+        }
+        let first = targets.remove(0);
+        let source = if targets.is_empty() {
+            if method == "fillup" {
+                return Err(failed("Codcel can't fill one row up while a filter hides others"));
+            }
+            targets.push(first);
+            first - 1
+        } else {
+            first
+        };
+        if source == 0 {
+            return Err(crate::range::application_error());
+        }
+        if targets.len() as u64 * u64::from(area.3 - area.1 + 1) > MOST_CELLS {
+            return Err(failed("Codcel can't fill so many cells"));
+        }
+        let mut puts = Vec::new();
+        for column in area.1..=area.3 {
+            let held = self.held(sheet, (source, column), false)?;
+            puts.extend(targets.iter().map(|row| Put::held((*row, column), held.clone())));
+        }
+        self.put(sheet, puts)
     }
 
     /// `FillDown` and the others: the first row or column in the rest of `area`; the one before
@@ -397,7 +511,13 @@ impl LiveWorkbook {
             }
             puts.extend(targets.clone().map(|line| Put::held(place(line, other), held.clone())));
         }
-        self.put(sheet, puts)
+        let from = |at: Place| if down { (source, at.1) } else { (at.0, source) };
+        let locks = if self.blocks(sheet) { Vec::new() } else { self.locks_of(sheet, puts.iter().map(|put| (from(put.at), put.at))) };
+        self.bring_locks(sheet, locks);
+        let formats = self.formats_of(sheet, puts.iter().map(|put| (from(put.at), put.at)));
+        self.put(sheet, puts)?;
+        self.bring_formats(sheet, formats);
+        self.tables_follow(sheet, &[(top, left, bottom, right)], By::Filling)
     }
 
     /// `AutoFill`: goes on with the cells of `from` in the rest of `to`, and gives that.
@@ -422,13 +542,23 @@ impl LiveWorkbook {
             .collect::<VbaResult<Vec<_>>>()?;
         let filled = super::series::extend(&held, kind, sides[side] as usize, back)?;
         let mut puts = Vec::new();
+        let mut like = Vec::new();
         for (line, cells) in lines.zip(filled) {
             for (by, (content, look)) in (1..).zip(cells) {
                 let item = if back { items.start() - by } else { items.end() + by };
+                if look.is_some() {
+                    let nth = (by - 1) % (items.end() - items.start() + 1);
+                    like.push((place(line, if back { items.end() - nth } else { items.start() + nth }), place(line, item)));
+                }
                 puts.push(Put { at: place(line, item), content, look });
             }
         }
+        let locks = if self.blocks(sheet) { Vec::new() } else { self.locks_of(sheet, like.iter().copied()) };
+        self.bring_locks(sheet, locks);
+        let formats = self.formats_of(sheet, like.into_iter());
         self.put(sheet, puts)?;
+        self.bring_formats(sheet, formats);
+        self.tables_follow(sheet, &[to], By::Filling)?;
         Ok(Some(match side {
             0 => (to.0, from.1, from.0 - 1, from.3),
             1 => (from.0, to.1, from.2, from.1 - 1),

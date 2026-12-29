@@ -154,6 +154,11 @@ impl Calculation {
         !matches!(&self.view, View::Part(wanted) if !wanted.contains(&key))
     }
 
+    /// Whether it is of the cells as they were at the last calculation.
+    pub(super) fn is_of_last(&self) -> bool {
+        self.view == View::Last
+    }
+
     pub(super) fn is_done(&self, key: Key) -> bool {
         locked(&self.values).contains_key(&key)
     }
@@ -195,7 +200,7 @@ impl Calculation {
     pub(super) fn value_of(&self, key: Key) -> VbaResult<Value> {
         let book = self.book.upgrade().ok_or_else(|| VbaError::with_description(1004, "the macro has ended"))?;
         if book.state().sheets[key.0].unreadable.contains(&key.1) {
-            return Err(super::unreadable(book.sheets[key.0].name, key.1));
+            return Err(super::unreadable(book.tab(key.0), key.1));
         }
         match self.held(&book, key) {
             Some(value) => Ok(calculated_from(&value)),
@@ -209,6 +214,7 @@ impl Calculation {
             return Ok(value.clone());
         }
         let new = self.own.upgrade().zip(self.new_formula(book, key));
+        let total = book.total_since(key);
         if let Some((own, _)) = &new {
             own.prepare(book, key)?;
         }
@@ -237,6 +243,7 @@ impl Calculation {
         }
         let done = Done(book, self);
         let value = match new {
+            _ if total.is_some() => self.of_total(book, key, total.as_deref().unwrap_or_default())?,
             Some((own, new)) => own.of_new(book, key, &new)?,
             None => {
                 let result = wait((book.calculate)(&self.input, sheet, at.0, at.1));
@@ -252,18 +259,21 @@ impl Calculation {
 impl LiveCells for Calculation {
     fn cell(&self, sheet: &str, row: u32, column: u32) -> Value {
         let Some(book) = self.book.upgrade() else { return Value::None };
-        let Some(sheet) = book.position(sheet) else { return Value::None };
+        let Some(sheet) = book.saved_position(sheet) else { return Value::None };
+        if book.is_deleted(sheet) {
+            return Value::Error(ExcelError::Ref);
+        }
         // A formula the macro wrote, which stopped the macro if it can't be calculated.
         self.value_of((sheet, (row, column))).unwrap_or(Value::Error(ExcelError::Value))
     }
 
     fn written(&self, sheet: &str, row: u32, column: u32) -> Option<Value> {
         let book = self.book.upgrade()?;
-        let key = (book.position(sheet)?, (row, column));
+        let key = (book.saved_position(sheet)?, (row, column));
         match (self.held(&book, key), &self.view) {
             (Some(value), _) => Some(calculated_from(&value)),
             (None, View::Part(wanted)) if !wanted.contains(&key) => Some(book.shown(key).unwrap_or(Value::Error(ExcelError::Value))),
-            (None, _) if self.new_formula(&book, key).is_some() => Some(self.formula(&book, key).unwrap_or(Value::Error(ExcelError::Value))),
+            (None, _) if self.new_formula(&book, key).is_some() || book.total_since(key).is_some() => Some(self.formula(&book, key).unwrap_or(Value::Error(ExcelError::Value))),
             _ => None,
         }
     }
@@ -301,6 +311,13 @@ impl LiveWorkbook {
             }
             Some(last) => last.calculated(self, key),
         }
+    }
+
+    /// The value of a text given to `Evaluate` on `sheet`: with manual calculation too it is calculated, from the
+    /// values the cells have.
+    pub(super) fn evaluated_now(&self, sheet: usize, new: &NewFormula) -> VbaResult<Value> {
+        let calculation = if self.is_manual() { Calculation::new(self, View::Part(HashSet::new())) } else { self.now() };
+        calculation.of_new(self, (sheet, (1, 1)), new)
     }
 
     /// The formula cells are calculated again when they are next read; not with manual calculation.
@@ -394,7 +411,7 @@ impl LiveSheet {
 pub fn sheet_of(input: &Input, name: &str) -> Result<Arc<dyn Sheet>, AnyError> {
     let by = calculation_of(input)?;
     let book = by.book.upgrade().ok_or("the macro has ended")?;
-    let at = book.position(name).ok_or_else(|| format!("The macro wasn't given the sheet {name}"))?;
+    let at = book.saved_position(name).filter(|at| !book.is_deleted(*at)).ok_or_else(|| format!("The macro wasn't given the sheet {name}"))?;
     Ok(Arc::new(LiveSheet { book, at, by: Some(by) }))
 }
 

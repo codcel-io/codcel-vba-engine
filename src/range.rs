@@ -18,6 +18,7 @@ use crate::convert::c_lng;
 use crate::error::{VbaError, VbaResult, OBJECT_REQUIRED, OBJECT_NOT_SET};
 use crate::settings;
 use crate::variant::{Array, Object, Range, RangeUnit, Sheet, Variant, Worksheet, MAX_COLUMNS, MAX_ROWS};
+use crate::live::Followed;
 use std::borrow::Cow;
 
 /// Error 91 for a member of Nothing, 424 for a value that isn't an object.
@@ -25,30 +26,43 @@ pub(crate) fn not_a_range(value: &Variant) -> VbaError {
     VbaError::new(if matches!(value, Variant::Object(Object::Nothing)) { OBJECT_NOT_SET } else { OBJECT_REQUIRED })
 }
 
-fn range(value: &Variant) -> VbaResult<&Range> {
+fn range(value: &Variant) -> VbaResult<Cow<'_, Range>> {
     match value {
-        Variant::Object(Object::Range(range)) => check_moved(range).map(|()| range),
+        Variant::Object(Object::Range(range)) => current(range),
         _ => Err(not_a_range(value)),
     }
 }
 
-/// An error for a Range whose cells a macro has cut since: Excel moves it with them.
-pub(crate) fn check_moved(range: &Range) -> VbaResult<()> {
-    let moved = |r: &Range| {
-        let live = r.sheet.as_ref().and_then(|s| s.live());
-        live.is_some_and(|live| live.has_moved(r))
-    };
-    if moved(range) || range.more.iter().any(moved) {
-        return Err(VbaError::with_description(1004, "Codcel can't follow a Range to where its cells were cut to: use the cells there"));
+/// The Range with the cells it has now: those of a variable follow when a macro deletes or inserts
+/// cells. An error for one whose cells were deleted, which Excel no longer knows, or were cut.
+pub(crate) fn current(range: &Range) -> VbaResult<Cow<'_, Range>> {
+    let follow = |r: &Range| r.sheet.as_ref().and_then(|s| s.live()).map_or(Followed::Same, |live| live.followed(r));
+    if range.cuts == 0 && range.more.is_empty() && matches!(follow(range), Followed::Same) {
+        return Ok(Cow::Borrowed(range));
     }
-    Ok(())
+    let (mut now, mut is_same) = (Vec::new(), true);
+    for area in range.areas() {
+        match follow(&area) {
+            Followed::Same => now.push(area),
+            Followed::To(to) => {
+                is_same = false;
+                now.push(area.at(to));
+            }
+            Followed::Deleted => is_same = false,
+            Followed::Cut => return Err(VbaError::with_description(1004, "Codcel can't follow a Range to where its cells were cut to: use the cells there")),
+        }
+    }
+    if is_same {
+        return Ok(Cow::Borrowed(range));
+    }
+    Range::of_areas(now).map(Cow::Owned).ok_or_else(|| VbaError::new(OBJECT_REQUIRED))
 }
 
 /// A Range, or a worksheet as the Range of no cells at its A1, from which
 /// `.Cells(i, j)` and `.Range("B2")` reach cells.
 fn reach(value: &Variant) -> VbaResult<Cow<'_, Range>> {
     match value {
-        Variant::Object(Object::Range(range)) => check_moved(range).map(|()| Cow::Borrowed(range)),
+        Variant::Object(Object::Range(range)) => current(range),
         Variant::Object(Object::Worksheet(sheet)) => Ok(Cow::Owned(sheet.top_left())),
         _ => Err(not_a_range(value)),
     }
@@ -76,7 +90,8 @@ pub fn value(r: &Variant) -> VbaResult<Variant> {
     if let Variant::Object(Object::Match(found)) = r {
         return Ok(found.value());
     }
-    let r = range(r)?.loaded()?;
+    let r = range(r)?;
+    let r = r.loaded()?;
     Ok(r.value())
 }
 
@@ -87,7 +102,8 @@ pub fn value2(r: &Variant) -> VbaResult<Variant> {
         Variant::Currency(c) => Variant::Double(c.to_f64()),
         other => other,
     };
-    let r = range(r)?.loaded()?;
+    let r = range(r)?;
+    let r = r.loaded()?;
     Ok(match r.value() {
         Variant::Array(array) => {
             let Array { bounds, items, element, fixed } = *array;
@@ -99,12 +115,12 @@ pub fn value2(r: &Variant) -> VbaResult<Variant> {
 
 /// `r.Count` and `r.Cells.Count`: the number of cells, a Long.
 pub fn count(r: &Variant) -> VbaResult<Variant> {
-    i32::try_from(size(range(r)?)).map(Variant::Long).map_err(|_| VbaError::overflow())
+    i32::try_from(size(&*range(r)?)).map(Variant::Long).map_err(|_| VbaError::overflow())
 }
 
 /// `r.CountLarge`, a LongLong; a sheet's `ws.Cells.CountLarge` too.
 pub fn count_large(r: &Variant) -> VbaResult<Variant> {
-    Ok(Variant::LongLong(size(range(r)?) as i64))
+    Ok(Variant::LongLong(size(&*range(r)?) as i64))
 }
 
 /// The cells (rows, columns) of every area; one in two areas counts twice.
@@ -135,7 +151,7 @@ pub fn previous(r: &Variant) -> VbaResult<Variant> {
 
 /// `ws.Next`, `ws.Previous`: Nothing past the last and the first sheet.
 fn neighbour(sheet: &Worksheet, by: isize) -> Variant {
-    let sheets = settings::current(|s| s.workbook.sheets.clone());
+    let sheets = sheets();
     let at = sheets.iter().position(|other| other.name() == sheet.name());
     let next = at.and_then(|at| at.checked_add_signed(by)).and_then(|at| sheets.get(at)).cloned();
     Variant::Object(next.map_or(Object::Nothing, |sheet| Object::Worksheet(Worksheet { sheet })))
@@ -213,41 +229,85 @@ pub fn end(r: &Variant, direction: &Variant) -> VbaResult<Variant> {
     };
     crate::live::check_open(sheet.as_ref())?;
     let (last_row, last_column) = sheet.extent().unwrap_or((MAX_ROWS as u32, MAX_COLUMNS as u32));
-    let on_sheet = |r: i64, c: i64| (1..=MAX_ROWS).contains(&r) && (1..=MAX_COLUMNS).contains(&c);
+    let is_line = |line: i64, most: i64| (1..=most).contains(&line);
+    let on_sheet = |r: i64, c: i64| is_line(r, MAX_ROWS) && is_line(c, MAX_COLUMNS);
     // Past the last used row or column every cell is blank.
     let blank = |r: i64, c: i64| {
         r > i64::from(last_row) || c > i64::from(last_column) || sheet.is_blank(r as u32, c as u32)
     };
+    // To Excel the rows and columns hidden aren't there.
+    let hidden = |r: i64, c: i64| if step_row != 0 { crate::cells::is_hidden(sheet.as_ref(), true, r as u32) } else { crate::cells::is_hidden(sheet.as_ref(), false, c as u32) };
+    let next = |r: i64, c: i64| {
+        let (mut r, mut c) = (r + step_row, c + step_column);
+        while on_sheet(r, c) && hidden(r, c) {
+            (r, c) = (r + step_row, c + step_column);
+        }
+        (r, c)
+    };
     let (mut r, mut c) = (i64::from(row), i64::from(column));
-    let next = |r: i64, c: i64| (r + step_row, c + step_column);
     let (nr, nc) = next(r, c);
     if !blank(r, c) && on_sheet(nr, nc) && !blank(nr, nc) {
         while on_sheet(next(r, c).0, next(r, c).1) && !blank(next(r, c).0, next(r, c).1) {
             (r, c) = next(r, c);
         }
     } else {
+        // Where it stops when no cell that way is in use: the last one that shows.
+        let past = |r: i64, c: i64| match (step_row, step_column) {
+            (1, 0) => r > i64::from(last_row),
+            (0, 1) => c > i64::from(last_column),
+            _ => false,
+        };
         loop {
             let (nr, nc) = next(r, c);
             if !on_sheet(nr, nc) {
                 break;
             }
+            if past(nr, nc) {
+                // Every cell from here on is blank.
+                (r, c) = if step_row != 0 { (MAX_ROWS, nc) } else { (nr, MAX_COLUMNS) };
+                while hidden(r, c) {
+                    (r, c) = (r - step_row, c - step_column);
+                }
+                break;
+            }
             // Jump the blank stretch past the last used cell.
-            let (nr, nc) = match (step_row, step_column) {
-                (1, 0) if nr > i64::from(last_row) => (MAX_ROWS, nc),
-                (0, 1) if nc > i64::from(last_column) => (nr, MAX_COLUMNS),
-                (-1, 0) if nr > i64::from(last_row) => (i64::from(last_row), nc),
-                (0, -1) if nc > i64::from(last_column) => (nr, i64::from(last_column)),
+            let (jr, jc) = match (step_row, step_column) {
+                (-1, 0) if nr > i64::from(last_row).max(1) => (i64::from(last_row).max(1), nc),
+                (0, -1) if nc > i64::from(last_column).max(1) => (nr, i64::from(last_column).max(1)),
                 _ => (nr, nc),
             };
-            (r, c) = (nr, nc);
-            if !blank(r, c) || !on_sheet(next(r, c).0, next(r, c).1) {
+            (r, c) = (jr, jc);
+            if hidden(r, c) {
+                // Up to the next that shows; with none, back to the last one there was.
+                let (sr, sc) = next(r, c);
+                if on_sheet(sr, sc) {
+                    (r, c) = (sr, sc);
+                } else {
+                    while hidden(r, c) {
+                        (r, c) = (r - step_row, c - step_column);
+                    }
+                    break;
+                }
+            }
+            if !blank(r, c) {
                 break;
             }
         }
     }
+    // It goes no further than the first or last row or column of a table, whether blank or hidden.
+    let edge = crate::tables::next_edge(sheet.name(), (row, column), (step_row, step_column));
+    if let Some(edge) = edge.map(i64::from) {
+        match (step_row, step_column) {
+            (-1, 0) => r = r.max(edge),
+            (1, 0) => r = r.min(edge),
+            (0, -1) => c = c.max(edge),
+            _ => c = c.min(edge),
+        }
+    }
     let origin = Some((r as u32, c as u32));
     // The value only if the sheet gives it (a formula cell's isn't needed for `.Row`).
-    let range = Range { origin, sheet: Some(sheet.clone()), ..Range::default() };
+    let cuts = sheet.live().map_or(0, crate::live::LiveSheet::cuts);
+    let range = Range { origin, sheet: Some(sheet.clone()), cuts, ..Range::default() };
     if sheet.live().is_some() {
         return Ok(object(Range { size: Some((1, 1)), unread: true, ..range }));
     }
@@ -266,7 +326,7 @@ pub fn item(r: &Variant, i: &Variant, j: Option<&Variant>) -> VbaResult<Variant>
         return if target.unit == RangeUnit::Cells { cells(r, i, j) } else { Err(application_error()) };
     }
     if target.unit != RangeUnit::Cells {
-        return lines(target, i, target.unit);
+        return lines(&target, i, target.unit);
     }
     let width = target.columns().max(1) as i64;
     let index = i64::from(c_lng(i)?) - 1;
@@ -315,7 +375,7 @@ pub fn resize(r: &Variant, rows: Option<&Variant>, columns: Option<&Variant>) ->
 fn area(target: &Variant) -> VbaResult<Cow<'_, Range>> {
     match target {
         Variant::Object(Object::Worksheet(sheet)) => sheet.top_left().block_unread(1, 1, MAX_ROWS, MAX_COLUMNS).map(Cow::Owned),
-        other => range(other).map(Cow::Borrowed),
+        other => range(other),
     }
 }
 
@@ -443,6 +503,7 @@ pub fn current_region(r: &Variant) -> VbaResult<Variant> {
     let target = range(r)?;
     if let (Some(sheet), Some(at)) = (target.sheet.as_ref().filter(|s| s.live().is_some_and(|l| !l.is_calculating())), target.origin) {
         crate::live::check_open(sheet.as_ref())?;
+        sheet.live().map_or(Ok(()), |live| live.check_command())?;
         return area_of(sheet, crate::live::current_region(sheet.as_ref(), at));
     }
     all_cells(r)
@@ -468,8 +529,8 @@ pub fn areas(r: &Variant) -> VbaResult<Variant> {
 }
 
 /// The Ranges `Intersect` and `Union` are given: on one sheet, else error 1004.
-fn on_one_sheet(ranges: &[Variant]) -> VbaResult<Vec<&Range>> {
-    let ranges: Vec<&Range> = ranges.iter().map(range).collect::<VbaResult<_>>()?;
+fn on_one_sheet(ranges: &[Variant]) -> VbaResult<Vec<Cow<'_, Range>>> {
+    let ranges: Vec<Cow<'_, Range>> = ranges.iter().map(range).collect::<VbaResult<_>>()?;
     let sheet = |r: &Range| r.sheet.clone().map(|sheet| Worksheet { sheet });
     match ranges.split_first() {
         Some((first, rest)) if rest.iter().all(|r| sheet(r) == sheet(first)) => Ok(ranges),
@@ -547,14 +608,19 @@ fn one_rectangle(areas: &[Range]) -> VbaResult<Option<(usize, usize, Corners)>> 
     Ok(None)
 }
 
+/// The workbook's sheets, as they are now.
+fn sheets() -> Vec<Arc<dyn Sheet>> {
+    crate::live::sheets_now(&settings::current(|s| s.workbook.sheets.clone()))
+}
+
 /// `Worksheets.Count`.
 pub fn sheets_count() -> Variant {
-    Variant::Long(settings::current(|s| s.workbook.sheets.len()) as i32)
+    Variant::Long(sheets().len() as i32)
 }
 
 /// The sheets, for `For Each ws In Worksheets`.
 pub fn all_sheets() -> Variant {
-    let sheets = settings::current(|s| s.workbook.sheets.clone());
+    let sheets = sheets();
     let sheets = sheets.into_iter().map(|sheet| Variant::Object(Object::Worksheet(Worksheet { sheet }))).collect();
     Variant::Array(Box::new(Array::from_items(1, sheets)))
 }
@@ -567,7 +633,8 @@ pub fn sheet_index(target: &Variant) -> VbaResult<Variant> {
     let Variant::Object(Object::Worksheet(sheet)) = target else {
         return Err(if is_object(target) { no_such_member() } else { not_a_range(target) });
     };
-    let at = settings::current(|s| s.workbook.sheets.iter().position(|other| other.name() == sheet.name()));
+    crate::live::check_there(sheet.sheet.as_ref())?;
+    let at = sheets().iter().position(|other| other.name() == sheet.name());
     let at = at.ok_or_else(|| VbaError::with_description(1004, "The sheet's place in the workbook is not known"))?;
     Ok(Variant::Long(at as i32 + 1))
 }
@@ -679,7 +746,7 @@ pub fn address(
         from,
     };
     let target = range(r)?;
-    let place = if flag(external, false)? { external_place(target)? } else { String::new() };
+    let place = if flag(external, false)? { external_place(&target)? } else { String::new() };
     let areas: Vec<String> =
         target.areas().iter().map(|area| corners_of(area).map(|c| style.area(c))).collect::<VbaResult<_>>()?;
     Ok(Variant::from(format!("{place}{}", areas.join(","))))
@@ -736,11 +803,11 @@ pub fn worksheet(index: &Variant) -> VbaResult<Variant> {
         Variant::String(name) => {
             let name = name.to_string().to_lowercase();
             let caller = workbook.caller.iter().map(|(sheet, _, _)| sheet);
-            workbook.sheets.iter().chain(caller).find(|s| s.name().to_lowercase() == name).cloned()
+            sheets().iter().chain(caller).find(|s| s.name().to_lowercase() == name).cloned()
         }
         other => {
             let n = c_lng(other)?;
-            usize::try_from(n).ok().and_then(|n| n.checked_sub(1)).and_then(|n| workbook.sheets.get(n)).cloned()
+            usize::try_from(n).ok().and_then(|n| n.checked_sub(1)).and_then(|n| sheets().get(n).cloned())
         }
     };
     match sheet {
@@ -756,7 +823,10 @@ pub fn name(target: &Variant) -> VbaResult<Variant> {
         Variant::Object(Object::Name(name)) => Ok(name.name()),
         Variant::Object(Object::Attached(attached)) => attached.call("name"),
         Variant::Object(Object::Shape(shape)) => shape.call("name", vec![], vec![]),
-        Variant::Object(Object::Worksheet(sheet)) => Ok(Variant::from(sheet.name())),
+        Variant::Object(Object::Worksheet(sheet)) => {
+            crate::live::check_there(sheet.sheet.as_ref())?;
+            Ok(Variant::from(sheet.name()))
+        }
         _ if is_object(target) => Err(no_such_member()),
         _ => Err(not_a_range(target)),
     }
@@ -789,7 +859,7 @@ pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) ->
     let corners = |v: &Variant| -> VbaResult<((i64, i64), (i64, i64))> {
         match v {
             Variant::Object(Object::Range(r)) => {
-                check_moved(r)?;
+                let r = current(r)?;
                 let unknown = || VbaError::with_description(1004, "The range's position is not known");
                 let (top, left) = r.origin.ok_or_else(unknown)?;
                 let (top, left) = (i64::from(top), i64::from(left));
@@ -812,7 +882,7 @@ pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) ->
             let areas = parts(',');
             if areas.len() > 1 {
                 let areas = areas.iter().map(|part| sheet_range(target, part, None)).collect::<VbaResult<Vec<_>>>()?;
-                let areas = areas.iter().map(|a| range(a).map(Range::areas)).collect::<VbaResult<Vec<_>>>()?;
+                let areas = areas.iter().map(|a| range(a).map(|a| a.areas())).collect::<VbaResult<Vec<_>>>()?;
                 return Range::of_areas(areas.into_iter().flatten()).map(object).ok_or_else(application_error);
             }
             let crossing = parts(' ');
@@ -873,8 +943,8 @@ fn named_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> Vba
     }
     let workbook = settings::current(|s| s.workbook.clone());
     let own_sheet = match target {
-        Variant::Object(Object::Worksheet(w)) => Some(w.name().to_string()),
-        Variant::Object(Object::Range(r)) => r.sheet.as_ref().map(|s| s.name().to_string()),
+        Variant::Object(Object::Worksheet(w)) => Some(w.sheet.key().to_string()),
+        Variant::Object(Object::Range(r)) => r.sheet.as_ref().map(|s| s.key().to_string()),
         _ => None,
     };
     let find = |wanted: &str| {
@@ -883,15 +953,27 @@ fn named_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> Vba
     };
     let local = own_sheet.as_ref().and_then(|sheet| find(&format!("{sheet}!{text}")));
     let named = local.or_else(|| find(&text));
+    let live = workbook.sheets.iter().find_map(|sheet| sheet.live());
     if named.is_none() {
+        // One a macro added.
+        if let Some((sheet, area)) = live.and_then(|live| live.name_now(&text)) {
+            return area_of(&sheet, area).map(Some);
+        }
         if let Some((sheet, (top, left, bottom, right))) = crate::tables::referred(&text)? {
             let sheet = sheet_given(&workbook, &sheet, &text)?;
             return area_of(&sheet, (top, left, bottom, right)).map(Some);
         }
     }
-    let Some((_, sheet_name, address)) = named else {
+    let Some((name, sheet_name, address)) = named else {
         return Err(VbaError::with_description(1004, not_an_address(&text)));
     };
+    // A macro may have moved its cells.
+    if let Some((sheet, area)) = live.and_then(|live| live.name_now(name)) {
+        return area_of(&sheet, area).map(Some);
+    }
+    if live.is_some_and(|live| live.is_name_deleted(name)) {
+        return Err(VbaError::with_description(1004, not_an_address(&text)));
+    }
     let sheet = sheet_given(&workbook, sheet_name, &text)?;
     let ws = Variant::Object(Object::Worksheet(Worksheet { sheet }));
     sheet_range(&ws, &Variant::from(address.as_str()), None).map(Some)
@@ -901,7 +983,7 @@ fn named_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> Vba
 fn sheet_given(workbook: &settings::Workbook, name: &str, text: &str) -> VbaResult<Arc<dyn Sheet>> {
     let caller = workbook.caller.iter().map(|(sheet, _, _)| sheet);
     let wanted = name.to_lowercase();
-    workbook.sheets.iter().chain(caller).find(|s| s.name().to_lowercase() == wanted).cloned().ok_or_else(|| {
+    workbook.sheets.iter().chain(caller).find(|s| s.key().to_lowercase() == wanted).cloned().ok_or_else(|| {
         let why = format!("The name {text} is on the sheet {name}, which the function wasn't given");
         VbaError::with_description(1004, why)
     })
@@ -911,6 +993,17 @@ fn sheet_given(workbook: &settings::Workbook, name: &str, text: &str) -> VbaResu
 pub(crate) fn area_of(sheet: &Arc<dyn Sheet>, (top, left, bottom, right): (u32, u32, u32, u32)) -> VbaResult<Variant> {
     let corners = (i64::from(top), i64::from(left), i64::from(bottom), i64::from(right));
     absolute(&Worksheet { sheet: sheet.clone() }.top_left(), corners, true).map(object)
+}
+
+/// `$B$2:$C$9`, `$A:$B`, `$2:$4` or `$B$2`.
+pub(crate) fn absolute_address((top, left, bottom, right): (u32, u32, u32, u32)) -> String {
+    let (first, last) = (column_letters(left), column_letters(right));
+    match (i64::from(bottom - top) + 1 == MAX_ROWS, i64::from(right - left) + 1 == MAX_COLUMNS) {
+        (true, _) => format!("${first}:${last}"),
+        (_, true) => format!("${top}:${bottom}"),
+        _ if (top, left) == (bottom, right) => format!("${first}${top}"),
+        _ => format!("${first}${top}:${last}${bottom}"),
+    }
 }
 
 /// The place of `$B$2:$C$9`; None for anything else.

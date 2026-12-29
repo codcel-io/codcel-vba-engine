@@ -142,6 +142,11 @@ pub trait Sheet: Send + Sync {
         ""
     }
 
+    /// The name the workbook was saved with it under, by which the facts of its cells are known.
+    fn key(&self) -> &str {
+        self.name()
+    }
+
     /// The last row and column holding anything (a value or a formula), so a
     /// whole column (`Range("A:A")`) is read only that far; None when not
     /// known (the whole column is then read).
@@ -321,9 +326,10 @@ impl Range {
         if !self.unread {
             return Ok(std::borrow::Cow::Borrowed(self));
         }
-        crate::range::check_moved(self)?;
-        let read = self.read_block(1, 1, self.rows() as i64, self.columns() as i64)?;
-        Ok(std::borrow::Cow::Owned(Range { unit: self.unit, ..read }))
+        let now = crate::range::current(self)?;
+        let read = now.read_block(1, 1, now.rows() as i64, now.columns() as i64)?;
+        // The other areas are read when they are used.
+        Ok(std::borrow::Cow::Owned(Range { unit: self.unit, more: now.more.clone(), ..read }))
     }
 
     /// Whether the Range is on a sheet whose cells a macro changes.
@@ -331,10 +337,24 @@ impl Range {
         self.origin.is_some() && self.sheet.as_ref().is_some_and(|s| s.live().is_some())
     }
 
+    /// The Range as the cells `area` of its sheet, one rectangle, to be read when needed.
+    pub(crate) fn at(&self, (top, left, bottom, right): (u32, u32, u32, u32)) -> Range {
+        let cuts = self.sheet.as_ref().and_then(|s| s.live()).map_or(self.cuts, |live| live.cuts());
+        Range {
+            origin: Some((top, left)),
+            sheet: self.sheet.clone(),
+            size: Some(((bottom - top + 1) as usize, (right - left + 1) as usize)),
+            unit: self.unit,
+            unread: true,
+            cuts,
+            ..Range::default()
+        }
+    }
+
     /// How many cuts a Range made from this one has seen.
     fn stamp(&self) -> usize {
         match self.sheet.as_ref().and_then(|s| s.live()) {
-            Some(live) if !live.has_moved(self) => live.cuts(),
+            Some(live) if matches!(live.followed(self), crate::live::Followed::Same) => live.cuts(),
             _ => self.cuts,
         }
     }
@@ -708,7 +728,11 @@ impl Variant {
     pub fn default_value(&self) -> Variant {
         match self {
             // An unread Range whose cells can't be read is `#REF!`, not blank.
-            Variant::Object(Object::Range(range)) => range.loaded().map_or(Variant::Error(2023), |r| r.value()),
+            Variant::Object(Object::Range(range)) => match range.loaded() {
+                Ok(range) => range.value(),
+                Err(_) if crate::range::current(range).is_err() => self.clone(),
+                Err(_) => Variant::Error(2023),
+            },
             // One without a default member, or whose default member fails, stays the
             // object: what uses it asks again and raises the error.
             Variant::Object(Object::Instance(instance)) => instance.default_value().unwrap_or_else(|_| self.clone()),
@@ -728,6 +752,7 @@ impl Variant {
             Variant::Object(Object::Instance(instance)) => {
                 instance.default_value().err().unwrap_or_else(VbaError::type_mismatch)
             }
+            Variant::Object(Object::Range(range)) => crate::range::current(range).err().unwrap_or_else(VbaError::type_mismatch),
             Variant::Object(Object::RegExp(_) | Object::WorksheetFunction | Object::Attached(_) | Object::Sort(_) | Object::Shape(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
             Variant::Object(
                 Object::Dictionary(_) | Object::Collection(_) | Object::Matches(_) | Object::SubMatches(_),

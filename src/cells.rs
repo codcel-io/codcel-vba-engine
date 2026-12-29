@@ -10,6 +10,8 @@ use std::sync::Arc;
 
 use crate::boundary::{excel_error, from_value, to_cell_value};
 use crate::error::{VbaError, VbaResult};
+use crate::live::Shift;
+use crate::format::rounded;
 use crate::objects::{self, NO_SUCH_MEMBER};
 use crate::range;
 use crate::settings;
@@ -91,6 +93,14 @@ struct Link {
 struct SheetCells {
     name: String,
     visible: i32,
+    /// What is protected and allowed, and the hash of the password.
+    protection: Option<(String, String)>,
+    /// Some users may edit ranges of it while it is protected.
+    edit_ranges: bool,
+    /// Macros can change protected sheets from the start.
+    macros_may: bool,
+    /// The hash of the password the workbook's structure is protected with.
+    structure: Option<String>,
     formulas: HashMap<(u32, u32), String>,
     /// The areas one formula fills, and whether it spilled into them.
     arrays: Vec<(Area, bool)>,
@@ -103,6 +113,14 @@ struct SheetCells {
     widths: Vec<(u32, u32, f64)>,
     hidden_rows: Vec<(u32, u32)>,
     hidden_columns: Vec<(u32, u32)>,
+    /// The names of the workbook that VBA functions its formulas call read, in lower case; `*` for any.
+    reads_names: Vec<String>,
+    /// The formulas of the columns of its tables: the table, the column from 0 and the formula.
+    calculated: Vec<(String, usize, String)>,
+    /// The cells of its filter, and whether it was saved with criteria.
+    filter: Option<(Area, bool)>,
+    /// Those of its tables, with the table's name.
+    table_filters: Vec<(Area, bool, String)>,
     merged: Vec<Area>,
     notes: Vec<((u32, u32), Note)>,
     links: Vec<Link>,
@@ -115,6 +133,12 @@ struct SheetCells {
 pub struct CellFacts {
     sheets: Vec<Arc<SheetCells>>,
 }
+
+/// `xlSheetVisible`.
+const VISIBLE: i32 = -1;
+
+/// The last row and column of a sheet.
+const LAST: (u32, u32) = (MAX_ROWS as u32, MAX_COLUMNS as u32);
 
 fn unescape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
@@ -166,14 +190,114 @@ impl CellFacts {
         self.sheets.iter().flat_map(|s| s.formulas.values().map(|formula| (s.name.as_str(), formula.as_str())))
     }
 
+    /// Every formula, with its sheet and its cell.
+    pub(crate) fn formula_cells(&self) -> impl Iterator<Item = (&str, (u32, u32), &str)> {
+        self.sheets.iter().flat_map(|s| s.formulas.iter().map(|(at, formula)| (s.name.as_str(), *at, formula.as_str())))
+    }
+
+    /// The cells of every array formula, with its sheet.
+    pub(crate) fn array_areas(&self) -> impl Iterator<Item = (&str, Area)> {
+        self.sheets.iter().flat_map(|s| s.arrays.iter().map(|(area, _)| (s.name.as_str(), *area)))
+    }
+
+    /// `Visible` of a sheet, which a new one is.
+    pub(crate) fn visible(&self, sheet: &str) -> i32 {
+        self.sheet(sheet).map_or(VISIBLE, |s| s.visible)
+    }
+
+    pub(crate) fn merged(&self, sheet: &str) -> Vec<Area> {
+        self.sheet(sheet).map(|s| s.merged.clone()).unwrap_or_default()
+    }
+
+    /// The cells with a format of their own.
+    pub(crate) fn styled(&self, sheet: &str) -> Vec<Area> {
+        self.sheet(sheet).map(|s| s.looks.iter().filter(|(_, style)| *style != 0).map(|(area, _)| *area).collect()).unwrap_or_default()
+    }
+
+    /// The formula a table's column has for new rows, as the file has it.
+    pub(crate) fn calculated(&self, table: &str, column: usize) -> Option<String> {
+        let mut all = self.sheets.iter().flat_map(|sheet| &sheet.calculated);
+        all.find(|(name, at, _)| name == table && *at == column).map(|(.., formula)| formula.clone())
+    }
+
+    /// How a sheet was saved protected.
+    pub(crate) fn protection(&self, sheet: &str) -> Option<crate::live::Protection> {
+        self.sheet(sheet)?.protection.as_ref().map(|(flags, hash)| crate::live::Protection::saved(flags, hash, self.macros_may()))
+    }
+
+    /// Whether `Workbook_Open` protects the sheets with `UserInterfaceOnly`.
+    pub(crate) fn macros_may(&self) -> bool {
+        self.sheets.iter().any(|sheet| sheet.macros_may)
+    }
+
+    /// Whether some users may edit ranges of the sheet while it is protected.
+    pub(crate) fn has_edit_ranges(&self, sheet: &str) -> bool {
+        self.sheet(sheet).is_some_and(|sheet| sheet.edit_ranges)
+    }
+
+    /// The hash of the password the workbook's structure is protected with; empty for none.
+    pub(crate) fn structure(&self) -> Option<&str> {
+        self.sheets.iter().find_map(|sheet| sheet.structure.as_deref())
+    }
+
+    /// `Locked` of a cell, which a new one has.
+    pub(crate) fn is_locked(&self, sheet: &str, row: u32, column: u32) -> bool {
+        self.sheet(sheet).is_none_or(|s| s.style(row, column).locked)
+    }
+
+    /// Whether some cell isn't locked.
+    pub(crate) fn has_unlocked(&self) -> bool {
+        self.sheets.iter().any(|sheet| sheet.styles.values().any(|style| !style.locked))
+    }
+
+    /// The last row and column with a format of their own: those after them are all like the next.
+    pub(crate) fn last_look(&self, sheet: &str) -> (u32, u32) {
+        let Some(sheet) = self.sheet(sheet) else { return (0, 0) };
+        // A whole row or column goes on as it starts.
+        let of = |first: u32, last: u32, most: u32| if last == most { first } else { last };
+        let rows = sheet.looks.iter().map(|(a, _)| of(a.0, a.2, LAST.0)).chain(sheet.rows.iter().map(|(a, b, _)| of(*a, *b, LAST.0)));
+        let columns = sheet.looks.iter().map(|(a, _)| of(a.1, a.3, LAST.1)).chain(sheet.columns.iter().map(|(a, b, _)| of(*a, *b, LAST.1)));
+        (rows.max().unwrap_or(0), columns.max().unwrap_or(0))
+    }
+
+    /// Whether a VBA function that a formula calls may read a name, given in lower case.
+    pub(crate) fn reads_name(&self, name: &str) -> bool {
+        self.sheets.iter().flat_map(|sheet| &sheet.reads_names).any(|read| read == name || read == "*")
+    }
+
+    /// The facts with a sheet `to` that looks as `from`. Its formulas are those a macro writes.
+    pub(crate) fn with_copy(&self, from: &str, to: &str) -> CellFacts {
+        let mut sheets = self.sheets.clone();
+        sheets.retain(|sheet| sheet.name != to);
+        if let Some(sheet) = self.sheet(from) {
+            let mut copy = SheetCells { name: to.to_string(), ..SheetCells::clone(sheet) };
+            (copy.formulas, copy.arrays, copy.calculated) = Default::default();
+            (copy.protection, copy.structure, copy.reads_names) = Default::default();
+            sheets.push(Arc::new(copy));
+        }
+        CellFacts { sheets }
+    }
+
+    /// The facts once cells of a sheet have moved. The formulas stay where they were saved.
+    pub(crate) fn shifted(&self, sheet: &str, shift: &Shift) -> CellFacts {
+        let moved = |s: &Arc<SheetCells>| if s.name.eq_ignore_ascii_case(sheet) { Arc::new(s.shifted(shift)) } else { s.clone() };
+        CellFacts { sheets: self.sheets.iter().map(moved).collect() }
+    }
+
     /// The text a cell shows with a value and a number format.
     pub(crate) fn text(&self, sheet: &str, at: (u32, u32), value: &Variant, format: &str) -> VbaResult<String> {
-        let cells = self.sheet(sheet).ok_or_else(|| unknown(sheet))?;
+        let blank = || crate::live::is_new(sheet).then(|| Arc::new(SheetCells::default()));
+        let cells = self.sheet(sheet).cloned().or_else(blank).ok_or_else(|| unknown(sheet))?;
         Ok(shown(value, format, cells.room(at.1)))
     }
 
     fn sheet(&self, name: &str) -> Option<&Arc<SheetCells>> {
         self.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(name))
+    }
+
+    /// How many characters a column has room for.
+    pub(crate) fn room(&self, sheet: &str, column: u32) -> usize {
+        self.sheet(sheet).map_or_else(|| SheetCells::default().room(column), |s| s.room(column))
     }
 
     /// The formula a cell was saved with, in R1C1 form; None for that of an array too.
@@ -200,9 +324,13 @@ impl CellFacts {
         self.sheet(sheet).is_some_and(|s| s.hidden_columns.iter().any(|(a, b)| (*a..=*b).contains(&column)))
     }
 
-    /// Whether one of the rows is hidden.
-    pub(crate) fn hides_rows(&self, sheet: &str, first: u32, last: u32) -> bool {
-        self.sheet(sheet).is_some_and(|s| s.hidden_rows.iter().any(|(a, b)| *a <= last && *b >= first))
+    fn hides_row(&self, sheet: &str, row: u32) -> bool {
+        self.sheet(sheet).is_some_and(|s| s.hidden_rows.iter().any(|(a, b)| (*a..=*b).contains(&row)))
+    }
+
+    /// The rows and columns a sheet hides, and its filter.
+    pub(crate) fn hidden(&self, sheet: &str) -> crate::live::Hidden {
+        self.sheet(sheet).map_or_else(Default::default, |s| crate::live::Hidden::saved(&s.hidden_rows, &s.hidden_columns, s.filter, &s.table_filters))
     }
 }
 
@@ -262,6 +390,14 @@ impl SheetCells {
             "width" => self.widths.push((number(1), number(2), real(3))),
             "hiddenrows" => self.hidden_rows.push((number(1), number(2))),
             "hiddencolumns" => self.hidden_columns.push((number(1), number(2))),
+            "readsname" => self.reads_names.push(text(1)),
+            "calculated" => self.calculated.push((text(1), number(2) as usize, text(3))),
+            "filter" => self.filter = Some((area, is(5))),
+            "tablefilter" => self.table_filters.push((area, is(5), text(6))),
+            "macrosmay" => self.macros_may = true,
+            "editranges" => self.edit_ranges = true,
+            "protection" => self.protection = Some((text(1), text(2))),
+            "structure" => self.structure = Some(text(1)),
             "merged" => {
                 reached = (area.2, area.3);
                 self.merged.push(area);
@@ -281,6 +417,40 @@ impl SheetCells {
         let of_cell = self.looks.iter().find(|(area, _)| holds(area)).map(|(_, style)| *style);
         let number = of_cell.or_else(|| line(&self.rows, row)).or_else(|| line(&self.columns, column)).unwrap_or(0);
         self.styles.get(&number).cloned().unwrap_or_default()
+    }
+
+    fn shifted(&self, shift: &Shift) -> SheetCells {
+        let mut now = self.clone();
+        if !shift.is_whole() {
+            // The format of a row or a column stays with the cells that move out of it.
+            now.looks.extend(now.rows.drain(..).map(|(first, last, style)| ((first, 1, last, LAST.1), style)));
+            now.looks.extend(now.columns.drain(..).map(|(first, last, style)| ((1, first, LAST.0, last), style)));
+        }
+        // `looks` has whole rows and columns here, which stay whole where they are cut in two.
+        now.looks = now.looks.iter().flat_map(|(area, style)| shift.pieces(*area).into_iter().map(move |area| (area, *style))).collect();
+        now.merged = now.merged.iter().filter_map(|area| shift.moved(*area)).collect();
+        let cell = |at: (u32, u32)| shift.moved((at.0, at.1, at.0, at.1)).map(|area| (area.0, area.1));
+        now.notes = now.notes.into_iter().filter_map(|(at, note)| Some((cell(at)?, note))).collect();
+        now.links = now.links.into_iter().filter_map(|link| Some(Link { area: shift.moved(link.area)?, ..link })).collect();
+        if shift.is_whole() {
+            let is_rows = shift.is_of_rows();
+            let line = |first: u32, last: u32| if is_rows { (first, 1, last, LAST.1) } else { (1, first, LAST.0, last) };
+            let of = move |area: Area| if is_rows { (area.0, area.2) } else { (area.1, area.3) };
+            let pieces = |first: u32, last: u32| shift.pieces(line(first, last)).into_iter().map(of);
+            let lines = if is_rows { &mut now.rows } else { &mut now.columns };
+            *lines = lines.iter().flat_map(|(first, last, style)| pieces(*first, *last).map(move |(a, b)| (a, b, *style))).collect();
+            let hidden = if is_rows { &mut now.hidden_rows } else { &mut now.hidden_columns };
+            *hidden = hidden.iter().filter_map(|(first, last)| shift.moved(line(*first, *last)).map(of)).collect();
+            if !is_rows {
+                let widths = now.widths.iter().flat_map(|(first, last, width)| {
+                    // The width of the columns not listed.
+                    let lines = if *first == 0 { vec![(0, 0)] } else { pieces(*first, *last).collect() };
+                    lines.into_iter().map(move |(a, b)| (a, b, *width))
+                });
+                now.widths = widths.collect();
+            }
+        }
+        now
     }
 
     /// How many characters a column has room for.
@@ -330,16 +500,22 @@ const PALETTE: [u32; 56] = [
 
 /// A Range's first area, where it is, and what is known of its sheet.
 struct Place<'a> {
-    range: &'a Range,
+    range: Cow<'a, Range>,
     area: Area,
     sheet: Arc<dyn Sheet>,
     cells: Arc<SheetCells>,
 }
 
 fn known(sheet: &Arc<dyn Sheet>) -> VbaResult<Arc<SheetCells>> {
+    // A sheet the macro has added.
+    let blank = || crate::live::is_new(sheet.key()).then(|| Arc::new(SheetCells { visible: VISIBLE, ..SheetCells::default() }));
+    // Those of cells that a macro has moved are where the cells are now.
+    if let Some(shown) = sheet.live().and_then(|live| live.shown_facts()) {
+        return shown.sheet(sheet.key()).cloned().or_else(blank).ok_or_else(|| unknown(sheet.name()));
+    }
     let facts = settings::current(|s| s.workbook.facts.clone());
-    let found = facts.cells.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(sheet.name()));
-    found.cloned().ok_or_else(|| unknown(sheet.name()))
+    let found = facts.cells.sheets.iter().find(|s| s.name.eq_ignore_ascii_case(sheet.key()));
+    found.cloned().or_else(blank).ok_or_else(|| unknown(sheet.name()))
 }
 
 fn unknown(sheet: &str) -> VbaError {
@@ -352,7 +528,7 @@ fn place(target: &Variant) -> VbaResult<Place<'_>> {
         Variant::Object(object) if *object != Object::Nothing => return Err(VbaError::new(NO_SUCH_MEMBER)),
         other => return Err(range::not_a_range(other)),
     };
-    range::check_moved(range)?;
+    let range = range::current(range)?;
     let (Some((top, left)), Some(sheet)) = (range.origin, range.sheet.clone()) else {
         return Err(VbaError::with_description(1004, "Where the Range's cells are is not known"));
     };
@@ -475,10 +651,12 @@ fn number(n: f64) -> String {
 /// constant as it would be typed.
 pub fn formula(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
     let place = place(target)?;
+    let tables = crate::tables::tables_now();
+    let shown = |formula: &str, at: (u32, u32)| crate::tables::as_shown(&tables, formula, place.sheet.name(), at);
     place.values(|row, column, value| {
         Variant::from(match place.formula(row, column) {
-            Some((formula, _)) if r1c1 => format!("={}", relative(&formula, row, column)),
-            Some((formula, _)) => format!("={formula}"),
+            Some((formula, _)) if r1c1 => format!("={}", relative(&shown(&formula, (row, column)), row, column)),
+            Some((formula, _)) => format!("={}", shown(&formula, (row, column))),
             None if place.cells.array_at(row, column).is_some() => String::new(),
             None => constant(value),
         })
@@ -624,6 +802,12 @@ pub fn number_format(target: &Variant) -> VbaResult<Variant> {
 
 /// `r.HorizontalAlignment` and the like.
 pub fn look(target: &Variant, member: &str) -> VbaResult<Variant> {
+    if member == "locked" {
+        let place = place(target)?;
+        if let Some(live) = place.sheet.live() {
+            return live.locked(&place.range);
+        }
+    }
     let place = styled(target)?;
     Ok(match member {
         "horizontalalignment" => place.style(|s| s.horizontal),
@@ -636,7 +820,7 @@ pub fn look(target: &Variant, member: &str) -> VbaResult<Variant> {
 
 /// A value as its cell shows it. General rounds to the column's width; a value
 /// too wide for it in another format is given whole, where Excel gives `####`.
-fn shown(value: &Variant, format: &str, room: usize) -> String {
+pub(crate) fn shown(value: &Variant, format: &str, room: usize) -> String {
     let general = format.eq_ignore_ascii_case("general");
     match value {
         Variant::Empty | Variant::Null | Variant::Missing => return String::new(),
@@ -682,15 +866,19 @@ fn in_general(n: f64, room: usize) -> String {
     let plain = number(size);
     let text = if plain.len() <= room && !plain.contains('E') {
         plain
-    } else if size >= 1e-4 && format!("{size:.0}").len() <= room {
+    } else if size >= 1e-4 && rounded(size, 0).len() <= room {
         let before = format!("{:.0}", size.trunc()).len();
-        trimmed(format!("{size:.*}", room.saturating_sub(before + 1)))
+        trimmed(rounded(size, room.saturating_sub(before + 1)))
     } else {
         let exponent = |text: &str| text.split_once('e').and_then(|(_, e)| e.parse::<i32>().ok()).unwrap_or(0);
         let digits = room.saturating_sub(if exponent(&format!("{size:e}")).abs() > 99 { 5 } else { 4 });
-        let text = format!("{size:.*e}", digits.saturating_sub(2));
-        let by = exponent(&text);
-        let digits = trimmed(text.split('e').next().unwrap_or_default().to_string());
+        let text = format!("{size:.14e}");
+        let digit = |text: &str| text.split('e').next().and_then(|m| m.parse::<f64>().ok()).unwrap_or(0.0);
+        let (digits, more) = match rounded(digit(&text), digits.saturating_sub(2)) {
+            ten if ten.starts_with("10") => ("1".to_string(), 1),
+            digits => (trimmed(digits), 0),
+        };
+        let by = exponent(&text) + more;
         format!("{digits}E{}{:02}", if by < 0 { '-' } else { '+' }, by.abs())
     };
     format!("{sign}{}", text.replace('.', &point))
@@ -702,8 +890,8 @@ pub fn text(target: &Variant) -> VbaResult<Variant> {
         return attached.call("text");
     }
     let place = place(target)?;
-    if place.is_reformatted() {
-        return Err(VbaError::with_description(1004, "Codcel doesn't know the text of a cell whose number format a macro changed"));
+    if let Some(live) = place.sheet.live() {
+        return live.text(&place.range);
     }
     let held = place.range.loaded()?;
     let mut texts = (0..held.rows().max(1).min(held.values.len() + 1)).flat_map(|row| {
@@ -718,16 +906,28 @@ pub fn text(target: &Variant) -> VbaResult<Variant> {
     Ok(if texts.all(|text| text == first) { Variant::from(first) } else { Variant::Null })
 }
 
+/// Whether a row (or a column) is hidden: now, on a macro's sheet, and else as saved, as far as the
+/// workbook's facts say so.
+pub(crate) fn is_hidden(sheet: &dyn Sheet, row: bool, line: u32) -> bool {
+    match sheet.live() {
+        Some(live) if row => live.is_row_hidden(line),
+        Some(live) => live.is_column_hidden(line),
+        None => settings::current(|s| {
+            let cells = &s.workbook.facts.cells;
+            if row { cells.hides_row(sheet.key(), line) } else { cells.hides_column(sheet.key(), line) }
+        }),
+    }
+}
+
 /// `r.EntireRow.Hidden`, `r.EntireColumn.Hidden`: of the first row or column.
 /// Error 1004 for cells that aren't whole rows or columns.
 pub fn hidden(target: &Variant) -> VbaResult<Variant> {
-    let place = styled(target)?;
+    let place = place(target)?;
     let (rows, columns) = (place.range.rows() as i64, place.range.columns() as i64);
-    let is = |lines: &[(u32, u32)], at: u32| lines.iter().any(|(first, last)| (*first..=*last).contains(&at));
     if columns == MAX_COLUMNS {
-        Ok(Variant::Boolean(is(&place.cells.hidden_rows, place.area.0)))
+        Ok(Variant::Boolean(is_hidden(place.sheet.as_ref(), true, place.area.0)))
     } else if rows == MAX_ROWS {
-        Ok(Variant::Boolean(is(&place.cells.hidden_columns, place.area.1)))
+        Ok(Variant::Boolean(is_hidden(place.sheet.as_ref(), false, place.area.1)))
     } else {
         Err(range::application_error())
     }
@@ -772,12 +972,14 @@ pub fn itself(target: &Variant) -> VbaResult<Variant> {
 /// `r.SpecialCells(kind, value)` in a macro, and as [`itself`] in a function called from a cell.
 pub fn special(target: &Variant, kind: &Variant, value: Option<&Variant>) -> VbaResult<Variant> {
     let Variant::Object(Object::Range(range)) = target else { return itself(target) };
-    range::check_moved(range)?;
+    let range = &*range::current(range)?;
     let Some(sheet) = range.sheet.as_ref().filter(|s| s.live().is_some_and(|live| !live.is_calculating())) else { return itself(target) };
+    sheet.live().map_or(Ok(()), |live| live.check_command())?;
     if crate::convert::c_lng(&kind.default_value())? == LAST_CELL {
         return last_cell(target);
     }
     let areas = sheet.live().map_or(Ok(Vec::new()), |live| live.special_cells(range, kind, value))?;
+    sheet.live().map_or(Ok(()), |live| live.looked_at(range, &areas, 1))?;
     crate::live::range_of(sheet, &areas)
 }
 
@@ -792,13 +994,21 @@ pub fn last_cell(target: &Variant) -> VbaResult<Variant> {
     }
     let Variant::Object(Object::Worksheet(on)) = range::parent(target)? else { return Err(range::application_error()) };
     let (_, _, row, column) = on.sheet.used_range().unwrap_or((1, 1, 1, 1));
-    range::area_of(&on.sheet, (row, column, row, column))
+    let last = (row, column, row, column);
+    if let (Variant::Object(Object::Range(given)), Some(live)) = (target, on.sheet.live()) {
+        live.looked_at(&*range::current(given)?, &[last], 2)?;
+    }
+    range::area_of(&on.sheet, last)
 }
 
 /// `ws.Visible`.
 pub fn visible(target: &Variant) -> VbaResult<Variant> {
     match target {
-        Variant::Object(Object::Worksheet(sheet)) => Ok(Variant::Long(known(&sheet.sheet)?.visible)),
+        Variant::Object(Object::Worksheet(sheet)) => {
+            crate::live::check_there(sheet.sheet.as_ref())?;
+            let since = sheet.sheet.live().and_then(|live| live.visible());
+            Ok(Variant::Long(since.map_or_else(|| known(&sheet.sheet).map(|cells| cells.visible), Ok)?))
+        }
         Variant::Object(object) if *object != Object::Nothing => Err(VbaError::new(NO_SUCH_MEMBER)),
         other => Err(range::not_a_range(other)),
     }
@@ -838,7 +1048,7 @@ fn attached(attached: Attached) -> Variant {
 /// `r.Interior`, `r.Font`.
 pub fn part(target: &Variant, font: bool) -> VbaResult<Variant> {
     let range = place(target)?.range.clone();
-    Ok(attached(if font { Attached::Font(range) } else { Attached::Interior(range) }))
+    Ok(attached(if font { Attached::Font(range.into_owned()) } else { Attached::Interior(range.into_owned()) }))
 }
 
 fn listed(items: impl IntoIterator<Item = Attached>) -> VbaResult<Variant> {

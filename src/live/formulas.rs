@@ -8,7 +8,8 @@
 //! A formula written is recognised by its text without its references ([`Parsed::pattern`]).
 
 use super::calculation::{Calculation, Key};
-use super::moves::{failed, LAST_COLUMN, LAST_ROW};
+use super::moves::{failed, Content, Put, LAST_COLUMN, LAST_ROW};
+use super::tables::LiveTable;
 use super::{AnyError, Area, LiveWorkbook, Look, Place};
 use crate::error::{VbaError, VbaResult, ENDED};
 use crate::range::column_letters;
@@ -16,6 +17,7 @@ use codcel_calculation_engine::excel_error::ExcelError;
 use codcel_calculation_engine::input::{Input, LiveCells};
 use codcel_calculation_engine::value::Value;
 use std::any::Any;
+use std::collections::HashSet;
 use std::sync::{Arc, Mutex, PoisonError};
 
 /// The sheet with the calculations of the formulas: the first is in row 1, column 1.
@@ -27,7 +29,8 @@ const REFERENCE: &str = "Formula: ";
 #[derive(Debug, Clone, Copy)]
 pub struct WrittenFormula {
     /// Its text without its references, as [`Parsed::pattern`]. What the macro puts in: `«n»` is a range of any
-    /// size, whose first or last row it works out, `«number»` a number and `«text»` a text with its quotes.
+    /// size, whose first or last row it works out, `«number»` a number, `«value»` a number or
+    /// a logical value, and `«text»` a text with its quotes.
     pub pattern: &'static str,
     /// Why Codcel can't calculate it; empty when it can.
     pub refused: &'static str,
@@ -177,11 +180,16 @@ enum Part {
     Reference(usize),
 }
 
+type Span = (usize, usize, usize);
+
 /// A formula in R1C1 form, without `=`, taken apart.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub(super) struct Parsed {
     parts: Vec<Part>,
     references: Vec<Reference>,
+    /// Where each is in the text: where its sheet starts, itself, and where it ends. None for the cell
+    /// `ROW()` means.
+    spans: Vec<Option<Span>>,
     words: usize,
     /// The formula in capitals and without spaces, but for its texts, with `«c»` and the like
     /// ([`Reference::shape`]) for its references. Codcel writes the same for the text in the code.
@@ -314,12 +322,15 @@ impl<'a> Text<'a> {
 
     /// What `ROW()`, `ROW(RC)`, `ROWS(R1C:RC)` and the same of columns give the number of, after
     /// their name: the reference, and whether it is written.
-    fn number_of(&mut self, function: &str) -> Option<(Reference, bool)> {
+    fn number_of(&mut self, function: &str) -> Option<(Reference, Option<Span>)> {
         let from = self.at;
         self.at += 1;
         self.spaces();
+        let prefix = self.at;
         let sheet = self.sheet();
+        let start = self.at;
         let written = self.reference(sheet);
+        let span = written.is_some().then_some((prefix, start, self.at));
         self.spaces();
         let takes = match function {
             "ROW" => Takes::Row,
@@ -332,13 +343,18 @@ impl<'a> Text<'a> {
         let here = || Reference { sheet: None, takes, rows: Some((Line::HERE, Line::HERE)), columns: Some((Line::HERE, Line::HERE)), one: true };
         let found = written.filter(|r| r.one || !of_one).or_else(|| (of_one && !is_written).then(here)).filter(|_| self.next() == Some(')'));
         self.at = if found.is_some() { self.at + 1 } else { from };
-        found.map(|reference| (Reference { takes, ..reference }, is_written))
+        found.map(|reference| (Reference { takes, ..reference }, span))
     }
 }
 
 impl Parsed {
     /// Takes `formula` apart. What isn't understood stays text, which no formula in the code has.
     pub(super) fn read(formula: &str) -> Parsed {
+        Parsed::read_with(formula, None)
+    }
+
+    /// As [`Parsed::read`], with the cells of `names` in place of these names, which stay in the text.
+    fn read_with(formula: &str, names: Option<&Names>) -> Parsed {
         let mut found = Parsed::default();
         let mut text = Text { all: formula, at: 0 };
         while let Some(c) = text.next() {
@@ -360,17 +376,18 @@ impl Parsed {
                         found.pattern.push_str(&text.take(length).to_uppercase());
                         found.show(&number_shown(number));
                     }
-                    None => found.word(&mut text),
+                    None => found.word(&mut text, names),
                 },
                 c if is_word(c) || c == '\'' => {
                     let from = text.at;
                     let sheet = text.sheet();
+                    let start = text.at;
                     match text.reference(sheet) {
-                        Some(reference) => found.refer(reference, true),
+                        Some(reference) => found.refer(reference, Some((from, start, text.at))),
                         // A name of a sheet, `Data!Rate`.
                         None if text.at > from => found.add(&formula[from..text.at]),
                         None if c == '\'' => found.add(text.take(1)),
-                        None => found.word(&mut text),
+                        None => found.word(&mut text, names),
                     }
                 }
                 c => found.add(text.take(c.len_utf8())),
@@ -380,10 +397,14 @@ impl Parsed {
     }
 
     /// A function, a name, a number or a logical value.
-    fn word(&mut self, text: &mut Text<'_>) {
+    fn word(&mut self, text: &mut Text<'_>, names: Option<&Names>) {
         let word = text.while_(is_word);
         let capitals = word.to_uppercase();
         if text.next() != Some('(') {
+            if let Some((reference, shown)) = names.and_then(|names| cells_of(word, text, names)) {
+                self.refer(reference, None);
+                return self.show(&shown);
+            }
             self.pattern.push_str(&capitals);
             if text.next() == Some('[') {
                 self.pattern.push_str(&text.brackets().to_uppercase());
@@ -396,9 +417,29 @@ impl Parsed {
             return;
         }
         let number = if matches!(capitals.as_str(), "ROW" | "COLUMN" | "ROWS" | "COLUMNS") { text.number_of(&capitals) } else { None };
-        let Some((reference, is_written)) = number else { return self.add(&capitals) };
+        let Some((reference, span)) = number else {
+            // `ROWS(Rates)`
+            let from = text.at;
+            let found = names.filter(|_| matches!(capitals.as_str(), "ROWS" | "COLUMNS")).and_then(|names| {
+                text.at += 1;
+                text.spaces();
+                let word = text.while_(is_word);
+                let found = cells_of(word, text, names)?;
+                text.spaces();
+                (text.next() == Some(')')).then_some(found)
+            });
+            let Some((reference, shown)) = found else {
+                text.at = from;
+                return self.add(&capitals);
+            };
+            text.at += 1;
+            self.show(&format!("{capitals}("));
+            self.refer(Reference { takes: if capitals == "ROWS" { Takes::Rows } else { Takes::Columns }, ..reference }, None);
+            self.show(&shown);
+            return self.show(")");
+        };
         self.show(&format!("{capitals}("));
-        self.refer(reference, is_written);
+        self.refer(reference, span);
         self.show(")");
     }
 
@@ -419,12 +460,255 @@ impl Parsed {
         }
     }
 
-    fn refer(&mut self, reference: Reference, is_written: bool) {
+    fn refer(&mut self, reference: Reference, span: Option<Span>) {
         self.pattern.push_str(&format!("«{}»", reference.shape()));
-        if is_written {
+        if span.is_some() {
             self.parts.push(Part::Reference(self.references.len()));
         }
         self.references.push(reference);
+        self.spans.push(span);
+    }
+}
+
+/// The cells of the name or table `word`, with what is in the table's brackets, which `text` comes to next; and
+/// how it is written.
+fn cells_of(word: &str, text: &mut Text<'_>, names: &Names) -> Option<(Reference, String)> {
+    let fixed = |(first, last): (u32, u32)| Some([first, last].map(|at| Line { fixed: true, at: i64::from(at) }).into());
+    if let Some(table) = names.tables.iter().map(|t| &t.table).find(|t| t.name.eq_ignore_ascii_case(word)) {
+        let from = text.at;
+        let inside = if text.next() == Some('[') { text.brackets() } else { "" };
+        let bare = inside.strip_prefix('[').and_then(|inside| inside.strip_suffix(']')).unwrap_or_default();
+        let Some((rows, columns)) = table.part(bare) else {
+            text.at = from;
+            return None;
+        };
+        // A heading or a total is one cell. A column with one row now can get more.
+        let is_line = |(first, last): (u32, u32)| first == last && ((table.headings && first == table.area.0) || (table.totals && first == table.area.2));
+        let one = columns.0 == columns.1 && rows.is_none_or(is_line);
+        let rows = rows.map_or(Some((Line::HERE, Line::HERE)), fixed);
+        let reference = Reference { sheet: Some(table.sheet.clone()), takes: Takes::Cells, rows, columns: fixed(columns), one };
+        return Some((reference, format!("{}{inside}", table.name)));
+    }
+    let name = names.get(&word.to_lowercase()).filter(|_| text.next() != Some('['))?;
+    let (top, left, bottom, right) = name.area;
+    // Whole columns have no rows.
+    let rows = if (top, bottom) == (1, LAST_ROW) { None } else { fixed((top, bottom)) };
+    let columns = if (left, right) == (1, LAST_COLUMN) { None } else { fixed((left, right)) };
+    Some((Reference { sheet: Some(name.on.clone()), takes: Takes::Cells, rows, columns, one: name.one }, name.name.clone()))
+}
+
+impl Reference {
+    /// The same in the cell `at`, to the cells `area`.
+    fn moved_to(&self, area: Area, at: Place) -> Reference {
+        let line = |line: Line, to: u32, own: u32| Line { at: if line.fixed { i64::from(to) } else { i64::from(to) - i64::from(own) }, ..line };
+        let lines = |lines: Option<Lines>, first: u32, last: u32, own: u32| lines.map(|(a, b)| (line(a, first, own), line(b, last, own)));
+        Reference { rows: lines(self.rows, area.0, area.2, at.0), columns: lines(self.columns, area.1, area.3, at.1), ..self.clone() }
+    }
+}
+
+/// A name of the workbook that refers to one range.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct NamedCells {
+    /// As the workbook spells it.
+    pub(super) name: String,
+    /// The name of its sheet, and where that is.
+    pub(super) on: String,
+    pub(super) sheet: usize,
+    pub(super) area: Area,
+    /// It was saved with one cell.
+    pub(super) one: bool,
+}
+
+impl NamedCells {
+    pub(super) fn go(&mut self, sheet: usize, on: &str, area: Area) {
+        (self.sheet, self.area, self.on) = (sheet, area, on.to_string());
+    }
+}
+
+/// The names of the workbook, by their names in lower case, and its tables.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub(super) struct Names {
+    named: std::collections::HashMap<String, NamedCells>,
+    pub(super) tables: Vec<LiveTable>,
+}
+
+impl std::ops::Deref for Names {
+    type Target = std::collections::HashMap<String, NamedCells>;
+
+    fn deref(&self) -> &Self::Target {
+        &self.named
+    }
+}
+
+impl std::ops::DerefMut for Names {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.named
+    }
+}
+
+/// Whether a formula has one of `names`, which are in lower case.
+pub(super) fn has_name(formula: &str, names: &std::collections::HashSet<String>) -> bool {
+    let mut text = Text { all: formula, at: 0 };
+    while let Some(c) = text.next() {
+        match c {
+            '"' | '\'' => drop(text.quoted(c)),
+            c if is_word(c) => {
+                let word = text.while_(is_word).to_lowercase();
+                if text.next() != Some('(') && names.contains(&word) {
+                    return true;
+                }
+            }
+            c => drop(text.take(c.len_utf8())),
+        }
+    }
+    false
+}
+
+/// Why a formula can't have the text Excel gives it when cells move.
+pub(super) enum Lost {
+    /// It refers to cells that are deleted: `#REF!`.
+    Cells,
+    /// Codcel doesn't know what it refers to.
+    Unknown(String),
+    /// Codcel doesn't know what Excel makes of it.
+    Unsure,
+}
+
+impl LiveWorkbook {
+    /// The names that refer to one range each, with the cells they have now. Not those of one sheet.
+    pub(super) fn names(&self) -> Arc<Names> {
+        let now = self.state().names.clone();
+        now.unwrap_or_else(|| self.saved_names())
+    }
+
+    /// The names and tables, with the cells they had when the workbook was saved.
+    pub(super) fn saved_names(&self) -> Arc<Names> {
+        self.saved_names.get_or_init(|| Arc::new(Names { named: self.read_names(), tables: self.saved_tables() })).clone()
+    }
+
+    fn read_names(&self) -> std::collections::HashMap<String, NamedCells> {
+        let facts = self.workbook();
+        // One a sheet has too means other cells there.
+        let locals: Vec<String> = facts.names.iter().filter_map(|(name, _)| Some(name.rsplit_once('!')?.1.to_lowercase())).collect();
+        let named = |(name, refers): &(String, String)| {
+            let lower = name.to_lowercase();
+            if lower.contains("_xlnm.") || lower.contains('!') || locals.contains(&lower) {
+                return None;
+            }
+            let (on, address) = crate::boundary::name_reference(refers)?;
+            let (sheet, area) = (self.saved_position(&on)?, crate::range::area_in(&address)?);
+            Some((lower, NamedCells { name: name.clone(), on, sheet, area, one: super::moves::is_one(area) }))
+        };
+        facts.names.iter().filter_map(named).collect()
+    }
+
+    /// The names whose cells a macro moved, with their cells now.
+    pub(super) fn names_changed(&self) -> Vec<(usize, Area, String)> {
+        let Some(now) = self.state().names.clone() else { return Vec::new() };
+        let saved = self.saved_names();
+        let is_other = |(lower, name): &(&String, &NamedCells)| saved.get(*lower).is_none_or(|was| (was.sheet, was.area) != (name.sheet, name.area));
+        let mut changed: Vec<_> = now.iter().filter(is_other).map(|(_, name)| (name.sheet, name.area, name.name.clone())).collect();
+        changed.sort();
+        changed
+    }
+
+    /// Gives names the cells an earlier run left them with, and calculates the formulas with them again.
+    pub(super) fn apply_names(&self, moved: &[(usize, Area, String)]) -> VbaResult<()> {
+        let mut names = (*self.names()).clone();
+        let mut changed = HashSet::new();
+        for (sheet, area, name) in moved {
+            let lower = name.to_lowercase();
+            if !names.contains_key(&lower) {
+                let one = super::moves::is_one(*area);
+                names.insert(lower.clone(), NamedCells { name: name.clone(), on: String::new(), sheet: *sheet, area: *area, one });
+                continue;
+            }
+            let own = names.get_mut(&lower).ok_or_else(|| failed(&format!("there is no name {name}")))?;
+            own.go(*sheet, self.tab(*sheet), *area);
+            changed.insert(lower);
+        }
+        self.set_names(names);
+        self.calculate_with(changed)
+    }
+
+    /// Calculates the formulas that have one of these names, or tables, with the cells they have now.
+    pub(super) fn calculate_with(&self, changed: HashSet<String>) -> VbaResult<()> {
+        self.state().moved_names.extend(changed.iter().cloned());
+        for (on, at, text) in self.formula_texts() {
+            if has_name(&text, &changed) {
+                self.put(on, vec![Put { at, content: Some(Content::Formula(text, None)), look: None }])?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The cells a name refers to, if a macro has moved any that a name refers to.
+    pub(super) fn name_now(&self, name: &str) -> Option<(usize, Area)> {
+        self.state().names.as_ref()?.get(&name.to_lowercase()).map(|name| (name.sheet, name.area))
+    }
+
+    /// `text`, a formula of the cell `at` in R1C1 form, as Excel writes it when the cell goes to `to`
+    /// and the cells it refers to where `moved` says.
+    pub(super) fn text_moved(
+        &self, (text, parsed): (&str, &Parsed), (sheet, at): Key, (target, to): Key, moved: &dyn Fn(usize, Area) -> Result<(usize, Area), Lost>,
+    ) -> Result<String, Lost> {
+        let (mut out, mut from) = (String::with_capacity(text.len()), 0);
+        for (reference, span) in parsed.references.iter().zip(&parsed.spans) {
+            let Some((prefix, first, last)) = *span else { continue };
+            let on = match &reference.sheet {
+                None => sheet,
+                Some(name) => self.position(name).ok_or_else(|| Lost::Unknown(name.clone()))?,
+            };
+            let area = reference.area(at).ok_or(Lost::Cells)?;
+            let (now_on, area) = moved(on, area)?;
+            // The wrong way round, `B2:B1`, Excel turns it.
+            let ordered = |lines: Option<Lines>, own: u32, most: u32| {
+                lines.map(|(a, b)| if a.of(own, most) > b.of(own, most) { (b, a) } else { (a, b) })
+            };
+            let turned = Reference { rows: ordered(reference.rows, at.0, LAST_ROW), columns: ordered(reference.columns, at.1, LAST_COLUMN), ..reference.clone() };
+            // A sheet that is written stays, and one that isn't is when it has to be.
+            let is_kept = now_on == on && reference.sheet.is_some();
+            out.push_str(&text[from..if is_kept { first } else { prefix }]);
+            if !is_kept && (reference.sheet.is_some() || now_on != target) {
+                out.push_str(&format!("{}!", sheet_shown(self.tab(now_on))));
+            }
+            out.push_str(&turned.moved_to(area, to).written(to, true));
+            from = last;
+        }
+        out.push_str(&text[from..]);
+        Ok(out)
+    }
+}
+
+impl Parsed {
+    /// `text`, which this is of, with `name` for the sheets that `is_it` says.
+    pub(super) fn with_sheet(&self, text: &str, name: &str, is_it: impl Fn(&str) -> bool) -> String {
+        let (mut out, mut from) = (String::with_capacity(text.len()), 0);
+        for (reference, span) in self.references.iter().zip(&self.spans) {
+            let Some((prefix, first, _)) = *span else { continue };
+            if reference.sheet.as_deref().is_some_and(&is_it) {
+                out.push_str(&text[from..prefix]);
+                out.push_str(&format!("{}!", sheet_shown(name)));
+                from = first;
+            }
+        }
+        out.push_str(&text[from..]);
+        out
+    }
+}
+
+/// The start of the pattern of a text given to `Evaluate`, as in the generator.
+const OF_EVALUATED: &str = "«evaluate»";
+
+impl NewFormula {
+    /// Whether it is a text given to `Evaluate`, which Excel calculates as an array formula.
+    fn is_evaluated(&self) -> bool {
+        self.parsed.pattern.starts_with(OF_EVALUATED)
+    }
+
+    /// The sheets it names.
+    pub(super) fn sheets(&self) -> impl Iterator<Item = &str> {
+        self.parsed.references.iter().filter_map(|reference| reference.sheet.as_deref())
     }
 }
 
@@ -433,7 +717,7 @@ impl Parsed {
 pub(super) struct NewFormula {
     /// In R1C1 form, without `=`.
     pub(super) text: String,
-    parsed: Parsed,
+    pub(super) parsed: Parsed,
     /// Which of the formulas in the code it is.
     which: usize,
     /// The numbers and texts the macro put in, in order.
@@ -445,6 +729,13 @@ pub(super) struct NewFormula {
 pub(super) struct Written {
     pub(super) known: &'static [WrittenFormula],
     asked: std::collections::HashMap<String, Option<Arc<NewFormula>>>,
+}
+
+impl Written {
+    /// Forgets the formulas looked for.
+    pub(super) fn forget(&mut self) {
+        self.asked.clear();
+    }
 }
 
 /// The number at the start of `text` and its length, as Excel reads it: 15 digits of it.
@@ -497,13 +788,28 @@ fn number_shown(number: f64) -> String {
 fn values_in(known: &str, found: &str) -> Option<Vec<Value>> {
     let (mut known, mut found) = (known, found);
     let mut values = Vec::new();
+    let number_in = |found: &mut &str| {
+        let digits = found.strip_prefix('-').unwrap_or(found);
+        let (length, number) = number_at(digits)?;
+        let is_negative = digits.len() < found.len();
+        *found = &digits[length..];
+        Some(Value::F64(if is_negative { -number } else { number }))
+    };
     let mut after_word = false;
     while let Some(c) = known.chars().next() {
         if let Some(rest) = known.strip_prefix("«number»") {
-            let digits = found.strip_prefix('-').unwrap_or(found);
-            let (length, number) = number_at(digits)?;
-            values.push(Value::F64(if digits.len() < found.len() { -number } else { number }));
-            (known, found) = (rest, &digits[length..]);
+            values.push(number_in(&mut found)?);
+            known = rest;
+        } else if let Some(rest) = known.strip_prefix("«value»") {
+            let is_end = |after: &str| !after.starts_with(|c| is_word(c) || matches!(c, '(' | '!' | '['));
+            let logical = [("TRUE", true), ("FALSE", false)].into_iter().find_map(|(word, is)| Some((found.strip_prefix(word).filter(|after| is_end(after))?, is)));
+            if let Some((after, is)) = logical {
+                values.push(Value::Bool(is));
+                (known, found) = (rest, after);
+            } else {
+                values.push(number_in(&mut found)?);
+                known = rest;
+            }
         } else if let Some(rest) = known.strip_prefix("«text»") {
             let quoted = if found.starts_with('"') { Text { all: found, at: 0 }.quoted('"') } else { return None };
             let text = quoted.get(1..)?.strip_suffix('"')?.replace("\"\"", "\"");
@@ -516,7 +822,8 @@ fn values_in(known: &str, found: &str) -> Option<Vec<Value>> {
         } else if let Some(rest) = known.strip_prefix("«n»") {
             let (shape, after) = found.strip_prefix('«')?.split_once('»')?;
             let is_size = |n: &str| n.parse::<u32>().is_ok();
-            if shape != "v" && !shape.split_once('x').is_some_and(|(rows, columns)| is_size(rows) && is_size(columns)) {
+            // `rng.Address` is `$B$2` for one cell.
+            if !matches!(shape, "v" | "c") && !shape.split_once('x').is_some_and(|(rows, columns)| is_size(rows) && is_size(columns)) {
                 return None;
             }
             (known, found) = (rest, after);
@@ -546,7 +853,7 @@ fn values_in(known: &str, found: &str) -> Option<Vec<Value>> {
 }
 
 /// `Data` or `'My data'`, as a reference has it.
-fn sheet_shown(name: &str) -> String {
+pub(crate) fn sheet_shown(name: &str) -> String {
     let is_plain = name.chars().all(|c| c.is_alphanumeric() || matches!(c, '_' | '.'))
         && !name.starts_with(|c: char| c.is_ascii_digit() || c == '.')
         && crate::range::cell_address(name).is_none()
@@ -563,24 +870,56 @@ impl LiveWorkbook {
 
     /// The formula of the code that `text`, in R1C1 form, is.
     pub(super) fn known(&self, text: &str) -> Option<Arc<NewFormula>> {
+        self.known_with(text, "")
+    }
+
+    /// [`LiveWorkbook::known`] for a text given to `Evaluate`, of the cell A1.
+    pub(super) fn known_evaluated(&self, text: &str) -> Option<Arc<NewFormula>> {
+        self.known_with(text, OF_EVALUATED)
+    }
+
+    fn known_with(&self, text: &str, start: &str) -> Option<Arc<NewFormula>> {
+        let asked = format!("{start}{text}");
         let mut state = self.state();
-        let written = &mut state.written;
-        if written.known.is_empty() {
+        if state.written.known.is_empty() {
             return None;
         }
-        if let Some(asked) = written.asked.get(text) {
+        if let Some(asked) = state.written.asked.get(&asked) {
             return asked.clone();
         }
-        let parsed = Parsed::read(text);
-        let same = written.known.iter().position(|f| f.pattern == parsed.pattern && f.refused.is_empty()).map(|which| (which, Vec::new()));
+        let names = state.names.clone();
+        let mut found = Self::known_as(state.written.known, text, names.as_deref(), start);
+        // One with a table's cells, `[@Units]*2`, which aren't the same in every row.
+        let is_refused = found.as_ref().is_none_or(|found| !state.written.known[found.which].refused.is_empty());
+        if is_refused && names.is_none() && text.contains('[') {
+            drop(state);
+            let saved = self.saved_names();
+            state = self.state();
+            if !saved.tables.is_empty() {
+                found = Self::known_as(state.written.known, text, Some(&Names { tables: saved.tables.clone(), ..Names::default() }), start).or(found);
+            }
+        }
+        state.written.asked.insert(asked, found.clone());
+        found
+    }
+
+    fn known_as(known: &'static [WrittenFormula], text: &str, names: Option<&Names>, start: &str) -> Option<Arc<NewFormula>> {
+        let mut parsed = Parsed::read_with(text, names);
+        parsed.pattern.insert_str(0, start);
+        let same = known.iter().position(|f| f.pattern == parsed.pattern && f.refused.is_empty()).map(|which| (which, Vec::new()));
         let like = |refused: bool| {
-            let mut those = written.known.iter().enumerate().filter(|(_, f)| f.refused.is_empty() != refused);
+            let mut those = known.iter().enumerate().filter(|(_, f)| f.refused.is_empty() != refused);
             those.find_map(|(which, f)| Some((which, values_in(f.pattern, &parsed.pattern)?)))
         };
         let found = same.or_else(|| like(false)).or_else(|| like(true));
-        let found = found.map(|(which, values)| Arc::new(NewFormula { text: text.to_string(), parsed, which, values }));
-        written.asked.insert(text.to_string(), found.clone());
-        found
+        found.map(|(which, values)| Arc::new(NewFormula { text: text.to_string(), parsed, which, values }))
+    }
+
+    /// The names refer to other cells from now on.
+    pub(super) fn set_names(&self, names: Names) {
+        let mut state = self.state();
+        state.names = Some(Arc::new(names));
+        state.written.forget();
     }
 
     /// Why a formula can't go in the cell `at`, if so.
@@ -621,7 +960,7 @@ impl LiveWorkbook {
             Part::Reference(number) => {
                 let reference = &new.parsed.references[*number];
                 let sheet = reference.sheet.as_ref().map_or(String::new(), |name| {
-                    let own = self.position(name).map_or(name.as_str(), |on| self.sheets[on].name);
+                    let own = self.position(name).map_or(name.as_str(), |on| self.tab(on));
                     format!("{}!", sheet_shown(own))
                 });
                 sheet + &reference.written(at, r1c1)
@@ -681,10 +1020,18 @@ impl LiveWorkbook {
     /// The error of a new formula stops the macro, whatever its `On Error`: Excel has no such error,
     /// and what depends on the cell would be wrong.
     pub(super) fn stop_for(&self, (sheet, at): Key, why: &str) -> VbaError {
-        let place = format!("{}!{}{}", self.sheets[sheet].name, column_letters(at.1), at.0);
+        let place = format!("{}!{}{}", self.tab(sheet), column_letters(at.1), at.0);
         let error = failed(&format!("Codcel can't calculate the formula the macro wrote in {place}: {why}"));
         self.state().stopped.get_or_insert(error);
         VbaError::new(ENDED)
+    }
+
+    /// [`LiveWorkbook::stop_for`] of a formula in the cell `key`, or given to `Evaluate`.
+    fn stop_new(&self, key: Key, new: &NewFormula, why: &str) -> VbaError {
+        if new.is_evaluated() {
+            return self.stop(format!("Codcel can't evaluate {}: {why}", self.new_text(new, (1, 1), false)));
+        }
+        self.stop_for(key, why)
     }
 
     /// Calculates every new formula, for the errors of those nothing has read.
@@ -694,6 +1041,7 @@ impl LiveWorkbook {
             state.sheets.iter().enumerate().flat_map(|(sheet, cells)| cells.new.keys().map(move |at| (sheet, *at))).collect()
         };
         let mut cells = cells;
+        cells.extend(self.totals_since());
         cells.sort_unstable();
         let now = self.now();
         for key in cells {
@@ -717,12 +1065,12 @@ impl Calculation {
             // The area is counted from the reference's first cell.
             let missed = (whole.0 + area.0 - 1, whole.1 + area.1 - 1, whole.2, whole.3);
             if book.is_used_in(*sheet, missed) {
-                return Err(book.stop_for(key, &format!("it refers to whole columns or rows, and there are cells beyond the {} it reads", if area.0 > 1 { format!("{} rows", area.0 - 1) } else { format!("{} columns", area.1 - 1) })));
+                return Err(book.stop_new(key, new, &format!("it refers to whole columns or rows, and there are cells beyond the {} it reads", if area.0 > 1 { format!("{} rows", area.0 - 1) } else { format!("{} columns", area.1 - 1) })));
             }
         }
         let size = |number: usize| cells.get(number).map(|(_, a)| (a.2 - a.0, a.3 - a.1));
         if formula.paired.iter().any(|(a, b)| size(*a) != size(*b)) {
-            return Err(book.stop_for(key, "its ranges have different sizes"));
+            return Err(book.stop_new(key, new, "its ranges have different sizes"));
         }
         let is_whole = |a: &Area| (a.0, a.2) == (1, LAST_ROW) || (a.1, a.3) == (1, LAST_COLUMN);
         let used = cells.iter().filter(|(_, area)| is_whole(area)).map(|(sheet, _)| book.last(*sheet));
@@ -730,11 +1078,11 @@ impl Calculation {
         let value = self.read_by(book, key, new, &cells, used)?;
         // Codcel gives the function the blank cells no further than the cells in use.
         if formula.counts && self.read_by(book, key, new, &cells, (used.0 + 1, used.1 + 1))? != value {
-            return Err(book.stop_for(key, "it counts the blank cells of whole columns or rows"));
+            return Err(book.stop_new(key, new, "it counts the blank cells of whole columns or rows"));
         }
         // `INDEX` past the rows read, which Excel finds blank.
         if !formula.missed.is_empty() && value == Value::Error(ExcelError::Ref) {
-            return Err(book.stop_for(key, "it asks for a cell beyond those it reads of whole columns or rows"));
+            return Err(book.stop_new(key, new, "it asks for a cell beyond those it reads of whole columns or rows"));
         }
         Ok(value)
     }
@@ -748,15 +1096,16 @@ impl Calculation {
             let cells = cells.iter().zip(&new.parsed.references).map(|(cells, r)| of(cells, r.takes)).collect();
             Reader { by: self.clone(), input, cells, values: new.values.clone(), used, failed: Mutex::default() }
         });
-        let result = super::wait((book.calculate)(&reader.input, WRITTEN, new.which as u32 + 1, 1));
+        let result = super::wait((book.calculate)(&reader.input, WRITTEN, new.which as u32 + 1, if new.is_evaluated() { 2 } else { 1 }));
         let failed = reader.failed.lock().unwrap_or_else(PoisonError::into_inner).take();
         if let Some(why) = failed {
-            return Err(book.stop_for(key, &why));
+            return Err(book.stop_new(key, new, &why));
         }
         match super::plain(result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref())))) {
             Value::AreaValue(rows) if rows.len() == 1 && rows[0].len() == 1 => Ok(rows[0][0].clone()),
             Value::VecValue(values) if values.len() == 1 => Ok(values[0].clone()),
-            Value::AreaValue(_) | Value::VecValue(_) => Err(book.stop_for(key, "it gives more than one value")),
+            value @ (Value::AreaValue(_) | Value::VecValue(_)) if new.is_evaluated() => Ok(value),
+            Value::AreaValue(_) | Value::VecValue(_) => Err(book.stop_new(key, new, "it gives more than one value")),
             value => Ok(value),
         }
     }
@@ -945,7 +1294,7 @@ mod tests {
         let is = |found: &str| values_in("SUM(«n»)*«c»", &pattern(found)).is_some();
         assert!(is("SUM(R[-9]C:R[-1]C)*RC[1]"));
         assert!(is("SUM(R2C2:RC2)*R1C1"));
-        assert!(!is("SUM(R2C2)*R1C1"));
+        assert!(is("SUM(R2C2)*R1C1"));
         assert!(!is("SUM(C2)*R1C1"));
         assert!(!is("SUM(R2C2:R5C2)*R1C1:R2C1"));
         assert!(!is("SUM(R2C2:R5C2,R1C1)*R1C1"));
@@ -962,6 +1311,10 @@ mod tests {
         assert_eq!(of("«c»-«number»", "RC--3"), number(-3.0));
         assert_eq!(of("«c»*«number»", "RC* 4"), number(4.0));
         assert_eq!(of("«c»+«number»", "RC+1.5E-20"), number(1.5e-20));
+        assert_eq!(of("IF(«c»>«value»,«value»)", "IF(RC>5,TRUE)"), Some(vec![Value::F64(5.0), Value::Bool(true)]));
+        assert_eq!(of("«c»*«value»", "RC*TRUES"), None);
+        assert_eq!(of("SUM(«number»)", "SUM(TRUE)"), None);
+        assert_eq!(of("SUM(«n»)", "SUM(R2C2)"), Some(vec![]));
         assert_eq!(of("«c»*«number»%", "RC*5%"), number(5.0));
         // More than a number, or none.
         for other in ["RC*5%", "RC*2+3", "RC*R1C1", "RC*RATE", "RC*1,5", "RC*TRUE", "RC*\"5\"", "RC*", "RC*1E400", "RC*5x"] {

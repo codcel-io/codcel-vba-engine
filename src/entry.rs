@@ -461,6 +461,30 @@ fn date_or_time(text: &str, look: Look) -> Option<(f64, Option<Look>)> {
     })
 }
 
+/// The number format Excel gives a cell for a text that is a number or a date, `look` being the kind;
+/// None for one that isn't known, or follows the region.
+pub(crate) fn typed_format(text: &str, look: Look) -> Option<&'static str> {
+    let has_decimals = text.contains('.');
+    match look {
+        Look::Percent => Some(if has_decimals { "0.00%" } else { "0%" }),
+        Look::Scientific => Some("0.00E+00"),
+        Look::Kept if text.contains(',') && !text.contains('$') => Some(if has_decimals { "#,##0.00" } else { "#,##0" }),
+        Look::Date if !text.contains(':') => {
+            let parts: Vec<&str> = text.split(['/', '-', ' ', ',']).filter(|part| !part.is_empty()).collect();
+            // The number after the month, or beside its name: a day, or a year when the month has no such day.
+            let number = parts.iter().rev().find_map(|part| part.parse::<u32>().ok());
+            let is_first = date(text).is_some_and(|serial| crate::dates::serial_date(serial).day() == 1);
+            match (parts.len(), text.contains(|c: char| c.is_ascii_alphabetic())) {
+                (3, true) => Some("d-mmm-yy"),
+                (3, false) => Some("m/d/yyyy"),
+                (2, _) => Some(if is_first && number != Some(1) { "mmm-yy" } else { "d-mmm" }),
+                _ => None,
+            }
+        }
+        _ => None,
+    }
+}
+
 /// `18:30`, `6:15:30 PM`, `6 PM`, and whether it is 24 hours or more.
 fn time(text: &str) -> Option<(f64, bool)> {
     let upper = text.to_ascii_uppercase();
@@ -506,6 +530,14 @@ fn date(text: &str) -> Option<f64> {
         }
     };
     let this_year = || today().year();
+    // `2/28` is a day of this year, and `2/30` is February 1930.
+    let day_or_year = |m: u32, given: &str| {
+        let day = number(given).filter(|day| given.len() <= 2 && NaiveDate::from_ymd_opt(this_year(), m, *day).is_some());
+        match day {
+            Some(day) => Some((this_year(), m, day)),
+            None => Some((year(given)?, m, 1)),
+        }
+    };
     let marked = text.contains(['/', '-']);
     let parts: Vec<&str> = if marked {
         text.split(['/', '-']).map(str::trim).collect()
@@ -518,13 +550,9 @@ fn date(text: &str) -> Option<f64> {
         [d, m, y] if month_named(m).is_some() => (year(y)?, month_named(m)?, number(d)?),
         [y, m, d] if marked && y.len() == 4 => (number(y)? as i32, number(m)?, number(d)?),
         [m, d, y] if marked => (year(y)?, number(m)?, number(d)?),
-        [m, y] if month_named(m).is_some() => match number(y)? {
-            d @ 1..=31 if y.len() <= 2 => (this_year(), month_named(m)?, d),
-            _ => (year(y)?, month_named(m)?, 1),
-        },
+        [m, d] if month_named(m).is_some() => day_or_year(month_named(m)?, d)?,
         [d, m] if month_named(m).is_some() => (this_year(), month_named(m)?, number(d)?),
-        [m, y] if marked && y.len() == 4 => (number(y)? as i32, number(m)?, 1),
-        [m, d] if marked && m.len() <= 2 => (this_year(), number(m)?, number(d)?),
+        [m, d] if marked && m.len() <= 2 => day_or_year(number(m)?, d)?,
         _ => return None,
     };
     if !(1900..=9999).contains(&y) {

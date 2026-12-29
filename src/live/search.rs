@@ -6,7 +6,7 @@
 use super::events::Event;
 use super::moves::{areas, failed};
 use super::select::{flag, whole};
-use super::{within, Area, LiveSheet, Place, MOST_CELLS};
+use super::{within, Area, LiveSheet, LiveWorkbook, Place, MOST_CELLS};
 use crate::convert::c_str;
 use crate::entry::{edits_as, enter, is_formula, Edits, Look};
 use crate::error::{VbaError, VbaResult};
@@ -72,6 +72,58 @@ fn order(given: i32) -> VbaResult<bool> {
         BY_COLUMNS => Ok(true),
         BY_ROWS => Ok(false),
         _ => Err(crate::range::application_error()),
+    }
+}
+
+/// Whether Excel shows a number format given by VBA as the computer's region has it.
+fn follows_region(format: &str) -> bool {
+    format.contains('$') || matches!(format, "h:mm" | "h:mm:ss" | "m/d/yyyy h:mm")
+}
+
+impl LiveWorkbook {
+    /// A cell's number format; None when a macro gave it one that isn't known.
+    fn format_of(&self, sheet: usize, at: Place) -> Option<String> {
+        let mut state = self.state();
+        let cells = &mut state.sheets[sheet];
+        let look = self.look(cells, sheet, at);
+        if cells.unsure.contains(&at) && !matches!(look, Look::General | Look::Text) {
+            return None;
+        }
+        let given = cells.formats.iter().rev().find(|(area, _)| within(area, at)).map(|(_, format)| format.clone());
+        let saved = || self.shown_facts(|facts| facts.number_format(self.sheets[sheet].name, at.0, at.1));
+        if let Some(format) = given.or_else(saved).filter(|format| Look::of(format) == look) {
+            return Some(format);
+        }
+        let format = match look {
+            Look::General => "General",
+            Look::Text => "@",
+            Look::Date => "m/d/yyyy",
+            _ => return None,
+        };
+        Some(format.to_string())
+    }
+
+    /// The number formats that cells of `sheet` give others, a column of cells with the same one together.
+    pub(super) fn formats_of(&self, sheet: usize, cells: impl Iterator<Item = (Place, Place)>) -> Vec<(Area, String)> {
+        let mut given: Vec<(Place, String)> = cells
+            .filter_map(|(from, to)| Some(((to.1, to.0), self.format_of(sheet, from)?)))
+            .filter(|(_, format)| !matches!(Look::of(format), Look::General | Look::Text))
+            .collect();
+        given.sort();
+        let mut areas: Vec<(Area, String)> = Vec::new();
+        for ((column, row), format) in given {
+            match areas.last_mut() {
+                Some((area, last)) if area.1 == column && area.2 + 1 == row && *last == format => area.2 = row,
+                _ => areas.push(((row, column, row, column), format)),
+            }
+        }
+        areas
+    }
+
+    pub(super) fn bring_formats(&self, sheet: usize, formats: Vec<(Area, String)>) {
+        for (area, format) in formats {
+            self.note_format(sheet, area, &format);
+        }
     }
 }
 
@@ -208,7 +260,7 @@ impl LiveSheet {
     }
 
     fn is_match(&self, at: Place, search: &Search, pattern: &[Part]) -> VbaResult<bool> {
-        if !search.formulas && self.is_hidden(at) {
+        if self.is_filtered_out(at.0) || (!search.formulas && self.is_hidden(at)) {
             return Ok(false);
         }
         if pattern.is_empty() {
@@ -228,8 +280,8 @@ impl LiveSheet {
         if let Some(formula) = self.new_formula(at.0, at.1, false) {
             return Ok(format!("={formula}"));
         }
-        if is_formula && !self.book.facts.is_constant(self.name(), at.0, at.1) {
-            return Ok(self.book.facts.formula_text(self.name(), at.0, at.1).unwrap_or_default());
+        if is_formula && !self.book.facts.is_constant(self.key(), at.0, at.1) {
+            return Ok(self.book.facts.formula_text(self.key(), at.0, at.1).unwrap_or_default());
         }
         let edits = match (look, self.format_of(at)) {
             (Look::Percent, _) => Edits::Percent,
@@ -245,7 +297,7 @@ impl LiveSheet {
     }
 
     /// The text a cell in use shows.
-    fn shown_text(&self, at: Place) -> VbaResult<String> {
+    pub(super) fn shown_text(&self, at: Place) -> VbaResult<String> {
         let value = self.cell(at.0, at.1)?;
         if let Variant::Boolean(_) | Variant::Error(_) = value {
             return Ok(crate::cells::constant(&value));
@@ -257,42 +309,80 @@ impl LiveSheet {
             let place = format!("{}!{}{}", self.name(), crate::range::column_letters(at.1), at.0);
             return Err(failed(&format!("Codcel doesn't know the number format a macro gave {place}, so not the text it shows")));
         };
-        self.book.facts.text(self.name(), at, &value, &format)
+        self.book.shown_facts(|facts| facts.text(self.key(), at, &value, &format))
     }
 
     /// A cell's number format as VBA has it; None when a macro gave it one that isn't known.
     pub(crate) fn format_of(&self, at: Place) -> Option<String> {
-        let mut state = self.book.state();
-        let cells = &mut state.sheets[self.at];
-        let look = self.book.look(cells, self.at, at);
-        if cells.unsure.contains(&at) && !matches!(look, Look::General | Look::Text) {
-            return None;
+        // Excel's own date formats follow the region, which is US English for VBA.
+        self.book.format_of(self.at, at).map(|format| match format.as_str() {
+            "mm-dd-yy" => "m/d/yyyy".to_string(),
+            "m/d/yy h:mm" => "m/d/yyyy h:mm".to_string(),
+            _ => format,
+        })
+    }
+
+    /// `range.Text`: what all its cells show, Null when they don't show the same.
+    pub(crate) fn text(&self, range: &Range) -> VbaResult<Variant> {
+        let mut first: Option<String> = None;
+        for area in areas(range)? {
+            // Past the last cell in use they all show nothing, as the one after it does.
+            let used = self.book.used_now(&self.book.state(), self.at).unwrap_or((1, 1, 1, 1));
+            let (bottom, right) = (area.2.min(area.0.max(used.2 + 1)), area.3.min(area.1.max(used.3 + 1)));
+            for at in (area.0..=bottom).flat_map(|row| (area.1..=right).map(move |column| (row, column))) {
+                let text = self.text_of(at)?;
+                if first.get_or_insert_with(|| text.clone()) != &text {
+                    return Ok(Variant::Null);
+                }
+            }
         }
-        let given = cells.formats.iter().rev().find(|(area, _)| within(area, at)).map(|(_, format)| format.clone());
-        let saved = || self.book.facts.number_format(self.name(), at.0, at.1);
-        if let Some(format) = given.or_else(saved).filter(|format| Look::of(format) == look) {
-            // Excel's own date formats follow the region, which is US English for VBA.
-            return Some(match format.as_str() {
-                "mm-dd-yy" => "m/d/yyyy".to_string(),
-                "m/d/yy h:mm" => "m/d/yyyy h:mm".to_string(),
-                _ => format,
-            });
-        }
-        let format = match look {
-            Look::General => "General",
-            Look::Text => "@",
-            Look::Date => "m/d/yyyy",
-            _ => return None,
+        Ok(first.unwrap_or_default().into())
+    }
+
+    /// `cell.Text`: what it shows, with the number format it has now.
+    fn text_of(&self, at: Place) -> VbaResult<String> {
+        let value = self.cell(at.0, at.1)?;
+        let (room, is_given) = {
+            let state = self.book.state();
+            let cells = &state.sheets[self.at];
+            let width = cells.widths.iter().rev().find(|(area, _)| (area.1..=area.3).contains(&at.1)).map(|(_, width)| *width as usize);
+            // In a file this is the region's short date, and written by a macro it is itself.
+            (width, cells.formats.iter().rev().find(|(area, _)| within(area, at)).is_some_and(|(_, format)| format == "mm-dd-yy"))
         };
-        Some(format.to_string())
+        let room = room.unwrap_or_else(|| self.book.shown_facts(|facts| facts.room(self.key(), at.1)));
+        if !self.is_reformatted(at.0, at.1) {
+            let format = self.book.shown_facts(|facts| facts.number_format(self.key(), at.0, at.1)).unwrap_or_else(|| "General".to_string());
+            return Ok(crate::cells::shown(&value, &format, room));
+        }
+        let is_number = matches!(value, Variant::Double(_) | Variant::Date(_) | Variant::Currency(_));
+        let format = self.format_of(at).filter(|format| !is_number || !follows_region(format));
+        let text = match format.as_deref() {
+            Some("m/d/yyyy") if is_given => crate::cells::shown(&value, "mm-dd-yy", room),
+            Some("m/d/yyyy") if is_number => return self.short_date(&value, at),
+            Some(format) => crate::cells::shown(&value, format, room),
+            None if !is_number => crate::cells::shown(&value, "General", room),
+            None => return Err(self.unknown_text(at)),
+        };
+        // A date before 1900, for which Excel shows `####`.
+        if is_number && text.starts_with('#') { Err(self.unknown_text(at)) } else { Ok(text) }
+    }
+
+    /// A whole day in the region's short date, which is what Excel shows for its own date format.
+    fn short_date(&self, value: &Variant, at: Place) -> VbaResult<String> {
+        let day = crate::convert::c_dbl(value)?;
+        if day < 61.0 {
+            return Err(self.unknown_text(at));
+        }
+        Ok(crate::convert::c_str(&Variant::Date(day.floor()))?.to_string_lossy())
+    }
+
+    fn unknown_text(&self, at: Place) -> VbaError {
+        let place = format!("{}!{}{}", self.name(), crate::range::column_letters(at.1), at.0);
+        failed(&format!("Codcel doesn't know the text {place} shows with the number format a macro gave it"))
     }
 
     fn is_hidden(&self, at: Place) -> bool {
-        let state = self.book.state();
-        let given = |rows: bool| state.sheets[self.at].hidden.iter().rev().find(|(of_rows, area, _)| *of_rows == rows && within(area, at)).map(|h| h.2);
-        let name = self.name();
-        given(true).unwrap_or_else(|| self.book.facts.hides_rows(name, at.0, at.0))
-            || given(false).unwrap_or_else(|| self.book.facts.hides_column(name, at.1))
+        self.is_row_hidden(at.0) || self.is_column_hidden(at.1)
     }
 
     /// `range.Replace(What, Replacement, …)`.
@@ -312,10 +402,14 @@ impl LiveSheet {
         };
         let new = text_of(&required(&mut slots[1])?)?;
         self.book.state().search = Some(search.clone());
+        // On a protected sheet Excel replaces nothing, without an error, `UserInterfaceOnly` or not.
+        if self.book.is_protected(self.at) {
+            return Ok(());
+        }
         let pattern = search.pattern();
         let used = self.used_range().unwrap_or((1, 1, 1, 1));
         let mut done = std::collections::HashSet::new();
-        for area in areas(range)? {
+        for area in self.book.showing(self.at, areas(range)?) {
             let area = (area.0, area.1, area.2.min(used.2), area.3.min(used.3));
             if area.0 > area.2 || area.1 > area.3 {
                 continue;
@@ -356,7 +450,7 @@ impl LiveSheet {
         // Text that reads as a number was typed after a `'`, which stays.
         let was_text = matches!(self.cell(at.0, at.1)?, Variant::String(_));
         let quoted = was_text && !matches!(enter(&Variant::from(old), Look::General, false), Ok((Variant::String(_), _)));
-        let saved_quoted = quoted && self.book.facts.is_quoted(self.name(), at.0, at.1);
+        let saved_quoted = quoted && self.book.shown_facts(|facts| facts.is_quoted(self.key(), at.0, at.1));
         let written = self.book.state().sheets[self.at].before.contains_key(&at);
         self.book.change(self.at, at, |look| {
             if look == Look::Text && saved_quoted && written {

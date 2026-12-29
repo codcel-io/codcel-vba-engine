@@ -161,7 +161,7 @@ pub fn unable_to_get(function: &str) -> VbaError {
 
 /// The function's result, or the Excel error it fails with. The outer error
 /// is a VBA error (438 for a function Excel doesn't have).
-fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelError>> {
+pub(crate) fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelError>> {
     let arg = |i: usize| args.get(i).cloned().unwrap_or(Variant::Missing);
     let lower = name.to_ascii_lowercase();
     if let Some(result) = arrays::call(&lower, args) {
@@ -239,7 +239,12 @@ fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelErro
     // `Trend` and `Growth` give a row for a row of new or known values.
     let along_row = matches!(lower.as_str(), "trend" | "growth")
         && [2, 1, 0].iter().find_map(|i| given(args.get(*i))).is_some_and(|v| table(v).len() == 1);
-    Ok(result.map(|value| match value {
+    // A date these give is its number.
+    let number = |value: Variant| match value {
+        Variant::Date(serial) if matches!(lower.as_str(), "edate" | "eomonth" | "workday" | "workday_intl") => Variant::Double(serial),
+        value => value,
+    };
+    Ok(result.map(number).map(|value| match value {
         Variant::Array(array) if along_row && array.bounds.len() == 2 => arrays::transposed(&Variant::Array(array)),
         Variant::Array(_) => value,
         value if arrays::ARRAYS.contains(&lower.as_str()) => arrays::rows_of(vec![vec![value]]),
@@ -263,14 +268,27 @@ fn counted_cells(name: &str, args: &[Variant]) -> Vec<Variant> {
         (matches!(option, Some(1 | 3 | 5 | 7)), false, matches!(option, Some(0..=3)), 2..end)
     };
     let counted = |range: &Range| {
-        let (Some((top, left)), Some(left_out)) = (range.origin, range.sheet.as_ref().and_then(|s| s.left_out())) else { return None };
-        let hidden = hidden || (filtered && left_out.filtered);
+        let (Some((top, left)), Some(sheet)) = (range.origin, range.sheet.as_ref()) else { return None };
+        // A macro's sheet knows which rows are hidden and which cells have totals now.
+        let left_out = match (sheet.left_out(), sheet.live()) {
+            (_, Some(_)) => Default::default(),
+            (Some(left_out), None) => left_out,
+            (None, None) => return None,
+        };
+        let is_total = |row: u32, column: u32| match sheet.live() {
+            Some(live) => live.is_total(row, column),
+            None => left_out.is_total(row, column),
+        };
+        let is_hidden = |row: u32| match sheet.live() {
+            Some(live) => (hidden || filtered) && live.leaves_out(row, hidden),
+            None => (hidden || (filtered && left_out.filtered)) && left_out.is_hidden(row),
+        };
         let mut cells = Vec::new();
         for (row, line) in (top..).zip(&range.values) {
-            if hidden && left_out.is_hidden(row) {
+            if is_hidden(row) {
                 continue;
             }
-            cells.extend((left..).zip(line).filter(|(column, _)| !(totals && left_out.is_total(row, *column))).map(|(_, cell)| cell.clone()));
+            cells.extend((left..).zip(line).filter(|(column, _)| !(totals && is_total(row, *column))).map(|(_, cell)| cell.clone()));
         }
         Some(Variant::Object(Object::Range(Range::new(vec![cells]))))
     };

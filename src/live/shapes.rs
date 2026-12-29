@@ -18,7 +18,7 @@ pub struct SavedShape {
 }
 
 /// What a macro has done to the shapes of a sheet.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub(super) struct Changed {
     /// The cells sorted, or moved up over duplicates: Excel takes the shapes on them along.
     pub(super) sorted: Vec<Area>,
@@ -96,6 +96,9 @@ impl Shape {
             _ => return Err(failed("Codcel finds a shape by its name only, not by its number")),
         };
         let live = self.live()?;
+        if live.is_copy() {
+            return Err(failed("Codcel doesn't know the shapes of a sheet that was copied"));
+        }
         let saved = live.book.sheets[live.at].shapes;
         let at = saved.iter().position(|shape| shape.name.to_lowercase() == name).ok_or_else(|| missing(-2_147_024_809))?;
         Ok(Variant::Object(Object::Shape(Shape { at: Some(at), ..self.clone() })))
@@ -140,6 +143,9 @@ impl Shape {
     pub(crate) fn assign(&self, member: &str) -> VbaResult<()> {
         let at = self.at.ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))?;
         let live = self.live()?;
+        if member == "text" {
+            live.check_drawings()?;
+        }
         let mut state = live.book.state();
         let changed = &mut state.sheets[live.at].shapes;
         match member {

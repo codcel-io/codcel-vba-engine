@@ -27,6 +27,9 @@ pub(super) enum Event {
     SelectionChange,
     Activate,
     Deactivate,
+    /// Of the workbook only.
+    NewSheet,
+    BeforeDelete,
 }
 
 impl Event {
@@ -37,6 +40,8 @@ impl Event {
             Event::SelectionChange => ("selectionchange", "sheetselectionchange"),
             Event::Activate => ("activate", "sheetactivate"),
             Event::Deactivate => ("deactivate", "sheetdeactivate"),
+            Event::NewSheet => ("", "newsheet"),
+            Event::BeforeDelete => ("beforedelete", "sheetbeforedelete"),
         }
     }
 }
@@ -68,6 +73,22 @@ impl LiveWorkbook {
             self.run_handler(handler, arguments)?;
         }
         Ok(())
+    }
+
+    /// The error of a change that Excel refuses once it has raised its events. After a handler it has no text of its own.
+    pub(super) fn refused(&self, changed: &[(usize, Vec<Area>)], error: VbaError) -> VbaError {
+        let (own, books) = Event::Change.names();
+        let is_handled = {
+            let state = self.state();
+            let handles = |sheet: usize| state.handlers.iter().any(|h| (h.sheet == self.sheets[sheet].name && h.event == own) || (h.sheet.is_empty() && h.event == books));
+            !state.events_off && changed.iter().any(|(sheet, _)| handles(*sheet))
+        };
+        for (sheet, areas) in changed {
+            if let Err(e) = self.raise(Event::Change, *sheet, areas) {
+                return e;
+            }
+        }
+        if is_handled { application_error() } else { error }
     }
 
     fn run_handler(&self, handler: &Handler, arguments: Vec<Variant>) -> VbaResult<()> {

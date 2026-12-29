@@ -43,6 +43,14 @@ impl Default for Sorting {
     }
 }
 
+impl Sorting {
+    /// Follows cells that move: `moved` says where, None for those deleted.
+    pub(super) fn moved(&mut self, moved: impl Fn(Area) -> Option<Area>) {
+        self.area = self.area.and_then(&moved);
+        self.fields.retain_mut(|key| moved(key.area).map(|area| key.area = area).is_some());
+    }
+}
+
 /// Where a value comes in Excel's order: numbers, texts, logicals, errors and blanks.
 fn compare(a: &Variant, b: &Variant, key: &SortKey, match_case: bool) -> Ordering {
     let read = |v: &Variant| match v {
@@ -98,7 +106,7 @@ fn identity(value: &Variant) -> String {
 
 impl LiveWorkbook {
     /// The values of `area`, row by row.
-    fn grid(&self, sheet: usize, area: Area) -> VbaResult<Vec<Vec<Variant>>> {
+    pub(super) fn grid(&self, sheet: usize, area: Area) -> VbaResult<Vec<Vec<Variant>>> {
         let value = |at| {
             Ok(match self.held(sheet, at, true)?.content {
                 Content::Value(value) => value,
@@ -117,9 +125,6 @@ impl LiveWorkbook {
             area
         };
         let area = self.in_use(sheet, area);
-        if self.facts.hides_rows(self.sheets[sheet].name, area.0, area.2) {
-            return Err(failed("Codcel can't sort or remove duplicates in cells with hidden rows"));
-        }
         if u64::from(area.2 - area.0 + 1) * u64::from(area.3 - area.1 + 1) > super::MOST_CELLS {
             return Err(failed("Codcel can't sort or compare so many cells"));
         }
@@ -146,6 +151,7 @@ impl LiveWorkbook {
     /// Sorts the rows (or columns) of `area`, and gives the cells sorted, without the headings.
     pub(super) fn sort(&self, sheet: usize, area: Area, keys: &[SortKey], how: &Sorting) -> VbaResult<Area> {
         let area = self.table(sheet, area)?;
+        self.check_sort(sheet, area)?;
         let across = how.orientation == LEFT_TO_RIGHT;
         let inside = |key: &SortKey| {
             key.sheet == sheet
@@ -154,13 +160,23 @@ impl LiveWorkbook {
         if !keys.iter().all(inside) {
             return Err(failed("The sort reference is not valid. Make sure that it's within the data you want to sort, and the first Sort By box isn't the same or blank."));
         }
+        // Hidden rows stay where they are.
+        let hides = self.has_hidden_rows(sheet, area);
+        if (across && self.has_hidden_columns(sheet, area)) || (hides && !across && how.header == GUESS) {
+            return Err(failed("Codcel can't sort across hidden columns, or guess whether the first row is headings when rows are hidden"));
+        }
+        let shown: Vec<usize> = match hides && !across {
+            true => (area.0..=area.2).filter(|row| !self.has_hidden_rows(sheet, (*row, 1, *row, 1))).map(|row| (row - area.0) as usize).collect(),
+            false => Vec::new(),
+        };
         let values = self.grid(sheet, area)?;
         let headings = usize::from(if across { how.header == YES } else { Self::has_headings(how.header, &values)? });
         let lines = if across { area.3 - area.1 + 1 } else { area.2 - area.0 + 1 } as usize;
         let value = |key: &SortKey, line: usize| {
             if across { &values[(key.area.0 - area.0) as usize][line] } else { &values[line][(key.area.1 - area.1) as usize] }
         };
-        let mut order: Vec<usize> = (headings..lines).collect();
+        let places: Vec<usize> = if hides && !across { shown.into_iter().filter(|line| *line >= headings).collect() } else { (headings..lines).collect() };
+        let mut order = places.clone();
         order.sort_by(|a, b| {
             let by = |key: &SortKey| compare(value(key, *a), value(key, *b), key, how.match_case);
             keys.iter().map(by).find(|o| *o != Ordering::Equal).unwrap_or(Ordering::Equal)
@@ -168,7 +184,7 @@ impl LiveWorkbook {
         let others = if across { area.0..=area.2 } else { area.1..=area.3 };
         let place = |line: usize, other: u32| if across { (other, area.1 + line as u32) } else { (area.0 + line as u32, other) };
         let mut puts = Vec::new();
-        for (to, from) in (headings..).zip(order).filter(|(to, from)| to != from) {
+        for (to, from) in places.into_iter().zip(order).filter(|(to, from)| to != from) {
             for other in others.clone() {
                 puts.push(Put::held(place(to, other), self.held(sheet, place(from, other), false)?));
             }
@@ -180,12 +196,21 @@ impl LiveWorkbook {
     }
 
     /// `RemoveDuplicates`: the first of the rows that are the same in `columns` stays, and the
-    /// others move up. No columns: nothing. Gives the cells Excel says it changed, if any.
-    pub(super) fn remove_duplicates(&self, sheet: usize, area: Area, columns: &[i32], header: i32) -> VbaResult<Option<Area>> {
+    /// others move up. No columns: nothing. Gives the cells of its `Change` events.
+    pub(super) fn remove_duplicates(&self, sheet: usize, area: Area, columns: &[i32], header: i32) -> VbaResult<Vec<Area>> {
         if columns.is_empty() {
-            return Ok(None);
+            return Ok(Vec::new());
+        }
+        if self.meets_table(sheet, area) {
+            return self.remove_table_duplicates(sheet, area, columns, header != YES && header != GUESS);
         }
         let area = self.table(sheet, area)?;
+        if self.meets_table(sheet, area) {
+            return Err(failed("Codcel can't remove duplicates in cells of which only some are in a table"));
+        }
+        if self.has_hidden_rows(sheet, area) {
+            return Err(failed("Codcel can't remove duplicates in cells with hidden rows"));
+        }
         let width = (area.3 - area.1 + 1) as usize;
         let columns: Vec<usize> = columns
             .iter()
@@ -194,10 +219,7 @@ impl LiveWorkbook {
             .ok_or_else(crate::range::application_error)?;
         let values = self.grid(sheet, area)?;
         let headings = usize::from(Self::has_headings(header, &values)?);
-        let mut seen = HashSet::new();
-        let kept: Vec<usize> = (headings..values.len())
-            .filter(|row| seen.insert(columns.iter().map(|c| identity(&values[*row][*c])).collect::<Vec<_>>()))
-            .collect();
+        let kept: Vec<usize> = first_of_each(&values[headings..], &columns).into_iter().map(|row| row + headings).collect();
         let mut puts = Vec::new();
         for to in headings..values.len() {
             let from = kept.get(to - headings);
@@ -215,13 +237,20 @@ impl LiveWorkbook {
         if !puts.is_empty() {
             self.state().sheets[sheet].shapes.sorted.push(area);
         }
-        if puts.is_empty() {
-            return Ok(None);
+        // Blank rows are duplicates too, of which none goes.
+        if puts.is_empty() || !puts.iter().any(|put| self.state().sheets[sheet].is_used(put.at)) {
+            return Ok(Vec::new());
         }
         let last = self.last(sheet);
         self.put(sheet, puts)?;
-        Ok(Some((area.0, area.1, area.2.min(last.0).max(area.0), area.3.min(last.1).max(area.1))))
+        Ok(vec![(area.0, area.1, area.2.min(last.0).max(area.0), area.3.min(last.1).max(area.1))])
     }
+}
+
+/// The rows that aren't the same as one before them in these columns.
+pub(super) fn first_of_each(values: &[Vec<Variant>], columns: &[usize]) -> Vec<usize> {
+    let mut seen = HashSet::new();
+    (0..values.len()).filter(|row| seen.insert(columns.iter().map(|c| identity(&values[*row][*c])).collect::<Vec<_>>())).collect()
 }
 
 /// The formula a text would be in the cell at `row`, `column`, in R1C1 form.

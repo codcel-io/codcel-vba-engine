@@ -1,0 +1,195 @@
+# Excel's saved results for the nested-arrays VBA test workbook. Generated; don't edit.
+sheet	nested-arrays	39	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	write_plain
+cell	B2	s	NaWrite
+cell	C2	s	plain
+cell	D2	s	0|z1
+cell	A3	s	write_outside
+cell	B3	s	NaWrite
+cell	C3	s	outside
+cell	D3	s	9|x
+cell	A4	s	write_of_number
+cell	B4	s	NaWrite
+cell	C4	s	of_number
+cell	D4	s	13|5
+cell	A5	s	write_of_text
+cell	B5	s	NaWrite
+cell	C5	s	of_text
+cell	D5	s	13|txt
+cell	A6	s	write_of_empty
+cell	B6	s	NaWrite
+cell	C6	s	of_empty
+cell	D6	s	13|x
+cell	A7	s	write_of_longs
+cell	B7	s	NaWrite
+cell	C7	s	of_longs
+cell	D7	s	0|Long70
+cell	A8	s	write_of_longs_text
+cell	B8	s	NaWrite
+cell	C8	s	of_longs_text
+cell	D8	s	13|0
+cell	A9	s	write_of_strings
+cell	B9	s	NaWrite
+cell	C9	s	of_strings
+cell	D9	s	0|String
+cell	A10	s	write_dictionary
+cell	B10	s	NaWrite
+cell	C10	s	dictionary
+cell	D10	s	0|2
+cell	A11	s	write_missing_key
+cell	B11	s	NaWrite
+cell	C11	s	missing_key
+cell	D11	s	13|1
+cell	A12	s	write_of_collection
+cell	B12	s	NaWrite
+cell	C12	s	of_collection
+cell	D12	s	0|1
+cell	A13	s	write_of_dictionary
+cell	B13	s	NaWrite
+cell	C13	s	of_dictionary
+cell	D13	s	0|2
+cell	A14	s	write_of_dictionary_outside
+cell	B14	s	NaWrite
+cell	C14	s	of_dictionary_outside
+cell	D14	s	9|x
+cell	A15	s	write_of_dictionary_number
+cell	B15	s	NaWrite
+cell	C15	s	of_dictionary_number
+cell	D15	s	13|x
+cell	A16	s	write_collection_in_array
+cell	B16	s	NaWrite
+cell	C16	s	collection_in_array
+cell	D16	s	0|4
+cell	A17	s	write_of_grid
+cell	B17	s	NaWrite
+cell	C17	s	of_grid
+cell	D17	s	0|9
+cell	A18	s	write_three_levels
+cell	B18	s	NaWrite
+cell	C18	s	three_levels
+cell	D18	s	0|3
+cell	A19	s	write_outer_outside
+cell	B19	s	NaWrite
+cell	C19	s	outer_outside
+cell	D19	s	9|x
+cell	A20	s	write_object
+cell	B20	s	NaWrite
+cell	C20	s	object
+cell	D20	s	0|Dictionary
+cell	A21	s	write_dimensions
+cell	B21	s	NaWrite
+cell	C21	s	dimensions
+cell	D21	s	9|x
+cell	A22	s	write_from_other
+cell	B22	s	NaWrite
+cell	C22	s	from_other
+cell	D22	s	0|a
+cell	A23	s	write_copy
+cell	B23	s	NaWrite
+cell	C23	s	copy
+cell	D23	s	0|2z
+cell	A24	s	write_module
+cell	B24	s	NaWrite
+cell	C24	s	module
+cell	D24	s	0|ma
+cell	A25	s	write_module_dictionary
+cell	B25	s	NaWrite
+cell	C25	s	module_dictionary
+cell	D25	s	0|4
+cell	A26	s	byref_item
+cell	B26	s	NaByRef
+cell	C26	s	item
+cell	D26	s	0|9
+cell	A27	s	byref_three_levels
+cell	B27	s	NaByRef
+cell	C27	s	three_levels
+cell	D27	s	0|9
+cell	A28	s	byref_of_collection
+cell	B28	s	NaByRef
+cell	C28	s	of_collection
+cell	D28	s	0|1
+cell	A29	s	byref_whole
+cell	B29	s	NaByRef
+cell	C29	s	whole
+cell	D29	s	0|Integer
+cell	A30	s	byref_in_whole
+cell	B30	s	NaByRef
+cell	C30	s	in_whole
+cell	D30	s	0|f
+cell	A31	s	byref_in_nested
+cell	B31	s	NaByRef
+cell	C31	s	in_nested
+cell	D31	s	0|f
+cell	A32	s	byref_of_longs
+cell	B32	s	NaByRef
+cell	C32	s	of_longs
+cell	D32	s	0|90
+cell	A33	s	byref_of_longs_text
+cell	B33	s	NaByRef
+cell	C33	s	of_longs_text
+cell	D33	s	0|Long12
+cell	A34	s	byref_grown
+cell	B34	s	NaByRef
+cell	C34	s	grown
+cell	D34	s	0|3new
+cell	A35	s	byref_outside
+cell	B35	s	NaByRef
+cell	C35	s	outside
+cell	D35	s	9|x
+cell	A36	s	byref_module
+cell	B36	s	NaByRef
+cell	C36	s	module
+cell	D36	s	0|92
+cell	A37	s	byref_by_value
+cell	B37	s	NaByRef
+cell	C37	s	by_value
+cell	D37	s	0|2
+cell	A38	s	totals_1
+cell	B38	s	NaTotals
+cell	C38	n	1.0
+cell	D38	s	3row 12
+cell	A39	s	totals_7
+cell	B39	s	NaTotals
+cell	C39	n	7.0
+cell	D39	s	420row 72
+case	write_plain	D2	NaWrite(C2)	s	0|z1
+case	write_outside	D3	NaWrite(C3)	s	9|x
+case	write_of_number	D4	NaWrite(C4)	s	13|5
+case	write_of_text	D5	NaWrite(C5)	s	13|txt
+case	write_of_empty	D6	NaWrite(C6)	s	13|x
+case	write_of_longs	D7	NaWrite(C7)	s	0|Long70
+case	write_of_longs_text	D8	NaWrite(C8)	s	13|0
+case	write_of_strings	D9	NaWrite(C9)	s	0|String
+case	write_dictionary	D10	NaWrite(C10)	s	0|2
+case	write_missing_key	D11	NaWrite(C11)	s	13|1
+case	write_of_collection	D12	NaWrite(C12)	s	0|1
+case	write_of_dictionary	D13	NaWrite(C13)	s	0|2
+case	write_of_dictionary_outside	D14	NaWrite(C14)	s	9|x
+case	write_of_dictionary_number	D15	NaWrite(C15)	s	13|x
+case	write_collection_in_array	D16	NaWrite(C16)	s	0|4
+case	write_of_grid	D17	NaWrite(C17)	s	0|9
+case	write_three_levels	D18	NaWrite(C18)	s	0|3
+case	write_outer_outside	D19	NaWrite(C19)	s	9|x
+case	write_object	D20	NaWrite(C20)	s	0|Dictionary
+case	write_dimensions	D21	NaWrite(C21)	s	9|x
+case	write_from_other	D22	NaWrite(C22)	s	0|a
+case	write_copy	D23	NaWrite(C23)	s	0|2z
+case	write_module	D24	NaWrite(C24)	s	0|ma
+case	write_module_dictionary	D25	NaWrite(C25)	s	0|4
+case	byref_item	D26	NaByRef(C26)	s	0|9
+case	byref_three_levels	D27	NaByRef(C27)	s	0|9
+case	byref_of_collection	D28	NaByRef(C28)	s	0|1
+case	byref_whole	D29	NaByRef(C29)	s	0|Integer
+case	byref_in_whole	D30	NaByRef(C30)	s	0|f
+case	byref_in_nested	D31	NaByRef(C31)	s	0|f
+case	byref_of_longs	D32	NaByRef(C32)	s	0|90
+case	byref_of_longs_text	D33	NaByRef(C33)	s	0|Long12
+case	byref_grown	D34	NaByRef(C34)	s	0|3new
+case	byref_outside	D35	NaByRef(C35)	s	9|x
+case	byref_module	D36	NaByRef(C36)	s	0|92
+case	byref_by_value	D37	NaByRef(C37)	s	0|2
+case	totals_1	D38	NaTotals(C38)	s	3row 12
+case	totals_7	D39	NaTotals(C39)	s	420row 72

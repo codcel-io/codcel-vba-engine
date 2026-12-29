@@ -1,0 +1,202 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Codcel
+// SPDX-License-Identifier: MIT OR Apache-2.0
+//
+// This file is part of Codcel (https://codcel.io).
+// See LICENSE-MIT and LICENSE-APACHE in the project root.
+
+//! Names that a macro adds, changes or deletes: `Names.Add`, `Range.Name = …`, `Names("Rates").Delete`.
+
+use super::calculation::on_book;
+use super::formulas::{has_name, NamedCells};
+use super::moves::{areas, failed};
+use super::{Area, LiveWorkbook};
+use crate::convert::c_str;
+use crate::error::{VbaError, VbaResult};
+use crate::objects::bind;
+use crate::range::{absolute_address, area_in};
+use crate::variant::{Object, Range, Variant};
+use std::collections::HashSet;
+
+const WRONG_NAME: &str = "The syntax of this name isn't correct.";
+
+/// `Names.Add Name:="Rates", RefersTo:="=Data!$A$1:$A$9"`: the name.
+pub fn add_name(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
+    let members = [
+        "name", "refersto", "visible", "macrotype", "shortcutkey", "category", "namelocal", "referstolocal", "categorylocal", "referstor1c1", "referstor1c1local",
+    ];
+    let mut slots = bind(&members, args, named)?;
+    let mut take = |at: usize| slots[at].take().filter(|value| *value != Variant::Missing);
+    let name = take(0).or_else(|| take(6)).ok_or_else(|| failed(WRONG_NAME))?;
+    let name = c_str(&name.default_value())?.to_string();
+    let (a1, r1c1) = (take(1).or_else(|| take(7)), take(9).or_else(|| take(10)));
+    let is_r1c1 = a1.is_none();
+    let refers = a1.or(r1c1).ok_or_else(|| failed("Codcel can't add a name without what it refers to"))?;
+    on_book(|book| book.define(&name, &refers, is_r1c1)).unwrap_or_else(|| Err(failed("A function called from a cell can't add a name")))?;
+    crate::facts::name(None, &Variant::from(name.as_str()))
+}
+
+/// `n.Delete`.
+pub(crate) fn delete_name(name: &str) -> VbaResult<()> {
+    on_book(|book| book.delete_name(name)).unwrap_or_else(|| Err(VbaError::new(crate::objects::NO_SUCH_MEMBER)))
+}
+
+/// `n.RefersTo = "=Data!$A$1"`.
+pub(crate) fn redefine(name: &str, refers: &Variant, is_r1c1: bool) -> VbaResult<()> {
+    on_book(|book| book.define(name, refers, is_r1c1)).unwrap_or_else(|| Err(VbaError::new(crate::objects::NO_SUCH_MEMBER)))
+}
+
+/// `r.Name = "Rates"`.
+pub(super) fn name_range(range: &Range, name: &Variant) -> VbaResult<()> {
+    let name = c_str(&name.default_value())?.to_string();
+    let refers = Variant::Object(Object::Range(range.clone()));
+    on_book(|book| book.define(&name, &refers, false)).unwrap_or_else(|| Err(crate::range::application_error()))
+}
+
+/// Whether Excel takes a text for a name.
+fn is_name(text: &str) -> bool {
+    let is_first = |c: char| c.is_alphabetic() || c == '_';
+    let starts = text.chars().next().is_some_and(is_first);
+    let lower = text.to_lowercase();
+    // `R1C1`, `R`, `C5`.
+    let digits = |t: &str| t.trim_start_matches(|c: char| c.is_ascii_digit()).to_string();
+    let is_r1c1 = lower.strip_prefix('r').map(digits).is_some_and(|rest| rest.is_empty() || rest.strip_prefix('c').map(digits).is_some_and(|rest| rest.is_empty()))
+        || lower.strip_prefix('c').map(digits).is_some_and(|rest| rest.is_empty());
+    starts
+        && text.chars().count() <= 255
+        && text.chars().all(|c| is_first(c) || c.is_numeric() || matches!(c, '.' | '?'))
+        && !is_r1c1
+        && crate::range::cell_address(text).is_none()
+}
+
+impl LiveWorkbook {
+    /// The name, as it is written, and its cells, if a macro has changed any name.
+    pub(super) fn named_now(&self, name: &str) -> Option<(String, usize, Area)> {
+        self.state().names.as_ref()?.get(&name.to_lowercase()).map(|name| (name.name.clone(), name.sheet, name.area))
+    }
+
+    pub(super) fn is_name_deleted(&self, name: &str) -> bool {
+        self.state().deleted_names.iter().any(|deleted| deleted.eq_ignore_ascii_case(name))
+    }
+
+    /// The cells that `refers` gives a name.
+    fn cells_given(&self, refers: &Variant, is_r1c1: bool) -> VbaResult<(usize, Area)> {
+        if let Variant::Object(Object::Range(range)) = refers {
+            let sheet = range.sheet.as_ref().and_then(|sheet| sheet.live()).ok_or_else(crate::range::application_error)?;
+            return match areas(range)?.as_slice() {
+                [area] => Ok((sheet.at, *area)),
+                _ => Err(failed("Codcel can't give a name to several areas")),
+            };
+        }
+        let text = c_str(&refers.default_value())?.to_string();
+        let refused = || failed(&format!("Codcel can give a name only to cells, with an absolute address (=Sheet1!$A$1:$B$9), not to {text}"));
+        let formula = text.strip_prefix('=').ok_or_else(refused)?.trim();
+        let (sheet, address) = match crate::boundary::name_reference(formula) {
+            Some((sheet, address)) => (self.position(&sheet).ok_or_else(refused)?, address),
+            None => (self.active().and_then(|sheet| sheet.live().map(|live| live.at)).ok_or_else(refused)?, formula.to_string()),
+        };
+        let area = if is_r1c1 {
+            super::select::r1c1_area(&address)
+        } else {
+            area_in(&address).filter(|area| absolute_address(*area).eq_ignore_ascii_case(&address))
+        };
+        area.map(|area| (sheet, area)).ok_or_else(refused)
+    }
+
+    fn define(&self, name: &str, refers: &Variant, is_r1c1: bool) -> VbaResult<()> {
+        if name.contains('!') {
+            return Err(failed("Codcel can't add a name that belongs to one sheet"));
+        }
+        if !is_name(name) {
+            return Err(failed(WRONG_NAME));
+        }
+        let (sheet, area) = self.cells_given(refers, is_r1c1)?;
+        self.name_cells(name, sheet, area)
+    }
+
+    /// Gives a name to cells: a new one, or one there is, whose formulas are calculated with its new cells.
+    pub(super) fn name_cells(&self, name: &str, sheet: usize, area: Area) -> VbaResult<()> {
+        let lower = name.to_lowercase();
+        let mut names = (*self.names()).clone();
+        match names.get_mut(&lower) {
+            Some(now) if (now.sheet, now.area) == (sheet, area) => {}
+            Some(now) => {
+                now.go(sheet, self.tab(sheet), area);
+                self.check_name_free(&lower, "change")?;
+                self.set_names(names);
+                // Some of the formulas may have it already when one can't be calculated.
+                self.calculate_with(HashSet::from([lower])).map_err(|e| self.stop(e.description))?;
+            }
+            None => {
+                let is_other = |saved: &str| saved.rsplit('!').next().is_some_and(|saved| saved.to_lowercase() == lower);
+                let is_there = !self.is_name_deleted(name) && self.workbook().names.iter().any(|(saved, _)| is_other(saved));
+                if is_there || names.tables.iter().any(|table| table.table.name.to_lowercase() == lower) {
+                    return Err(failed(&format!("Codcel can't change what the name {name} is: it belongs to a sheet or a table, or isn't of one range")));
+                }
+                self.check_unread(&lower, "add")?;
+                let one = super::moves::is_one(area);
+                names.insert(lower, NamedCells { name: name.to_string(), on: self.tab(sheet).to_string(), sheet, area, one });
+                self.state().deleted_names.retain(|deleted| !deleted.eq_ignore_ascii_case(name));
+                self.set_names(names);
+            }
+        }
+        Ok(())
+    }
+
+    pub(super) fn delete_name(&self, name: &str) -> VbaResult<()> {
+        let lower = name.to_lowercase();
+        let mut names = (*self.names()).clone();
+        let Some(gone) = names.remove(&lower) else {
+            return Err(failed(&format!("Codcel can't delete the name {name}: it belongs to a sheet, or isn't of one range")));
+        };
+        self.check_name_free(&lower, "delete")?;
+        self.check_unread(&lower, "delete")?;
+        self.set_names(names);
+        if self.saved_names().contains_key(&lower) {
+            self.state().deleted_names.push(gone.name);
+        }
+        Ok(())
+    }
+
+    /// An error for a name that something else than the formula of a cell has.
+    fn check_name_free(&self, lower: &str, what: &str) -> VbaResult<()> {
+        let refused = |who: &str| Err(failed(&format!("Codcel can't {what} the name {lower}: {who} it")));
+        let (in_names, in_arrays) = self.name_readers(lower);
+        if in_names {
+            return refused("another name or an array formula refers to");
+        }
+        if in_arrays {
+            return refused("a table or an array formula refers to");
+        }
+        if self.facts.reads_name(lower) {
+            return refused("a function of the workbook's VBA reads");
+        }
+        Ok(())
+    }
+
+    /// An error for a name that a formula has, which would be `#NAME?` without it.
+    fn check_unread(&self, lower: &str, what: &str) -> VbaResult<()> {
+        let name = HashSet::from([lower.to_string()]);
+        match self.formula_texts().into_iter().find(|(.., text)| has_name(text, &name)) {
+            Some((on, at, _)) => {
+                let cell = format!("{}!{}{}", self.tab(on), crate::range::column_letters(at.1), at.0);
+                Err(failed(&format!("Codcel can't {what} the name {lower}: the formula in {cell} has it")))
+            }
+            None => Ok(()),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn names_are_told_from_addresses() {
+        for name in ["Rates", "_x", "Q1_2026", "tax.rate", "Año", "RC_1", "ABCD1"] {
+            assert!(is_name(name), "{name}");
+        }
+        for name in ["", "A1", "1st", "two words", "R1C1", "r", "C", "c12", "a-b", "XFD5"] {
+            assert!(!is_name(name), "{name}");
+        }
+    }
+}

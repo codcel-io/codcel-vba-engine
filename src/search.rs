@@ -31,7 +31,7 @@ fn given(value: Option<&Variant>) -> Option<Variant> {
 /// none. Cells are compared by their values' text.
 pub fn find(target: &Variant, what: &Variant, options: &Options<'_>) -> VbaResult<Variant> {
     let Variant::Object(Object::Range(range)) = target else { return Err(crate::range::not_a_range(target)) };
-    crate::range::check_moved(range)?;
+    let range = &*crate::range::current(range)?;
     if let Some(live) = in_macro(range) {
         return live.find(range, what, options);
     }
@@ -108,7 +108,7 @@ pub fn find_again(target: &Variant) -> VbaResult<Variant> {
 /// called from a cell.
 pub fn find_next(target: &Variant, after: Option<&Variant>, previous: bool) -> VbaResult<Variant> {
     let Variant::Object(Object::Range(range)) = target else { return find_again(target) };
-    crate::range::check_moved(range)?;
+    let range = &*crate::range::current(range)?;
     in_macro(range).map_or_else(|| find_again(target), |live| live.find_again(range, after, previous))
 }
 

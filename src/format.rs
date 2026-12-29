@@ -496,6 +496,13 @@ fn fixed(x: f64, decimals: usize) -> (String, String) {
     fixed_text(&double_to_text(x), decimals)
 }
 
+/// `x` (>= 0) with `decimals` decimals, rounded as Excel does: see [`fixed`].
+pub(crate) fn rounded(x: f64, decimals: usize) -> String {
+    let (whole, fraction) = fixed(x, decimals);
+    let whole = if whole.is_empty() { "0" } else { &whole };
+    if fraction.is_empty() { whole.to_string() } else { format!("{whole}.{fraction}") }
+}
+
 /// [`fixed`] of a number's text.
 fn fixed_text(plain: &str, decimals: usize) -> (String, String) {
     let (mantissa, exponent) = match plain.split_once('E') {

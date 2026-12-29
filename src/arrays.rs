@@ -6,7 +6,9 @@
 
 use crate::convert::{c_lng, VbaType};
 use crate::error::{VbaError, VbaResult, ARRAY_LOCKED};
-use crate::variant::{Array, Object, Variant};
+use crate::variant::{Array, Object, Range, Variant};
+use std::borrow::Cow;
+use std::collections::VecDeque;
 
 fn array(value: &Variant) -> VbaResult<&Array> {
     match value {
@@ -163,12 +165,56 @@ pub fn put_back(target: &mut Variant, index: &[Variant], value: &Variant) -> Vba
 /// index fastest, a Range's cells row by row (as one-cell Ranges), a
 /// dictionary's keys, a collection's items. Nothing is error 424, anything
 /// else error 13.
-pub fn for_each(value: &Variant) -> VbaResult<Vec<Variant>> {
+pub fn for_each(value: &Variant) -> VbaResult<Items> {
+    if let Variant::Object(Object::Range(range)) = value {
+        let range = crate::range::current(range)?.into_owned();
+        return Ok(Items { items: cells_of(&range)?.into(), at: 0, range: range.sheet.as_ref().is_some_and(|s| s.live().is_some()).then_some(range) });
+    }
+    items(value).map(Items::from)
+}
+
+fn cells_of(range: &Range) -> VbaResult<Vec<Variant>> {
+    Ok(range.items()?.into_iter().map(|cell| Variant::Object(Object::Range(cell))).collect())
+}
+
+/// What a `For Each` loop has still to visit.
+#[derive(Debug, Clone, Default)]
+pub struct Items {
+    items: VecDeque<Variant>,
+    /// How many were visited.
+    at: usize,
+    /// The cells of a macro's workbook the items are of. When cells are deleted or inserted
+    /// meanwhile, the loop goes on with the next one by its number, as Excel does.
+    range: Option<Range>,
+}
+
+impl From<Vec<Variant>> for Items {
+    fn from(items: Vec<Variant>) -> Items {
+        Items { items: items.into(), at: 0, range: None }
+    }
+}
+
+impl Iterator for Items {
+    type Item = Variant;
+
+    fn next(&mut self) -> Option<Variant> {
+        if let Some(range) = &self.range {
+            // Without the Range the items are of, those left give the error.
+            if let Ok(Cow::Owned(now)) = crate::range::current(range) {
+                self.items = cells_of(&now).unwrap_or_default().into_iter().skip(self.at).collect();
+                self.range = Some(now);
+            }
+        }
+        self.at += 1;
+        self.items.pop_front()
+    }
+}
+
+/// The items of what isn't a Range.
+pub(crate) fn items(value: &Variant) -> VbaResult<Vec<Variant>> {
     match value {
         Variant::Array(array) => Ok(array.items.clone()),
-        Variant::Object(Object::Range(range)) => {
-            Ok(range.items()?.into_iter().map(|cell| Variant::Object(Object::Range(cell))).collect())
-        }
+        Variant::Object(Object::Range(range)) => cells_of(range),
         Variant::Object(Object::Nothing) => Err(VbaError::new(crate::error::OBJECT_REQUIRED)),
         Variant::Object(Object::Instance(instance)) => instance.items(),
         Variant::Object(object) => crate::objects::for_each(object).ok_or_else(VbaError::type_mismatch),
@@ -205,7 +251,7 @@ mod tests {
                 set(&mut a, &[Variant::Long(i), Variant::Long(j)], &Variant::from(format!("{i}{j}"))).unwrap_or_default();
             }
         }
-        let order: Vec<String> = for_each(&a).unwrap_or_default().iter().map(|v| format!("{v:?}")).collect();
+        let order: Vec<String> = for_each(&a).unwrap_or_default().map(|v| format!("{v:?}")).collect();
         assert_eq!(order.join(" "), r#"String("11") String("21") String("12") String("22") String("13") String("23")"#);
     }
 

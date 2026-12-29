@@ -52,8 +52,15 @@ pub fn code_name(target: &Variant) -> VbaResult<Variant> {
             range::not_a_range(target)
         });
     };
+    // Excel gives a new sheet its code name later, once the editor asks for it.
+    if crate::live::is_new(sheet.sheet.key()) {
+        if sheet.sheet.live().is_some_and(|live| live.is_copy()) {
+            return Err(VbaError::with_description(1004, "Codcel doesn't know the CodeName Excel gives a copied sheet"));
+        }
+        return Ok(Variant::from(""));
+    }
     let facts = facts();
-    let found = facts.code_names.iter().find(|(tab, _)| tab == sheet.name());
+    let found = facts.code_names.iter().find(|(tab, _)| tab == sheet.sheet.key());
     let (_, code) = found.ok_or_else(|| VbaError::with_description(1004, "The sheet's code name is not known"))?;
     Ok(Variant::from(code.as_str()))
 }
@@ -68,6 +75,20 @@ pub struct Name {
 impl Name {
     pub(crate) fn name(&self) -> Variant {
         Variant::from(self.name.as_str())
+    }
+
+    pub(crate) fn delete(&self) -> VbaResult<()> {
+        crate::live::delete_name(&self.name)
+    }
+
+    pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
+        match member {
+            "refersto" | "value" | "referstolocal" => crate::live::redefine(&self.name, value, false),
+            "referstor1c1" => crate::live::redefine(&self.name, value, true),
+            // Whether the user sees it.
+            "visible" | "comment" => Ok(()),
+            _ => Err(VbaError::with_description(1004, format!("Codcel can't change a name's {member}"))),
+        }
     }
 
     pub(crate) fn refers_to(&self) -> Variant {
@@ -89,6 +110,20 @@ pub fn name(sheet: Option<&Variant>, index: &Variant) -> VbaResult<Variant> {
         Some(own) => find(&own),
         None => find(&wanted),
     };
+    // A macro may have moved its cells, added or deleted it.
+    let of_book = found.map(|(name, _)| name.as_str()).or_else(|| sheet.is_none().then_some(wanted.as_str()));
+    let of_book = of_book.filter(|name| !name.contains('!'));
+    let live = settings::current(|s| s.workbook.sheets.iter().find_map(|sheet| sheet.live().map(|live| {
+        of_book.map(|name| (live.named_now(name), live.is_name_deleted(name)))
+    })));
+    match live.flatten() {
+        Some((Some((name, sheet, area)), _)) => {
+            let refers_to = format!("{}!{}", crate::live::sheet_shown(sheet.name()), range::absolute_address(area));
+            return Ok(Variant::Object(Object::Name(Name { name, refers_to })));
+        }
+        Some((None, true)) => return Err(VbaError::new(1004)),
+        _ => {}
+    }
     let (name, refers_to) = found.ok_or_else(|| VbaError::new(1004))?;
     Ok(Variant::Object(Object::Name(Name { name: name.clone(), refers_to: refers_to.clone() })))
 }
@@ -150,6 +185,19 @@ pub fn range_or_error(found: VbaResult<Variant>) -> VbaResult<Variant> {
     }
 }
 
+/// `Evaluate` in a macro of a text that is put together while it runs.
+pub fn evaluate_built(sheet: Option<&Variant>, text: &Variant) -> VbaResult<Variant> {
+    let of_cells;
+    let text = match text {
+        Variant::Object(_) => {
+            of_cells = range::value(text)?;
+            &of_cells
+        }
+        text => text,
+    };
+    evaluate(sheet, &crate::convert::to_text(text)?.to_string())
+}
+
 /// `Evaluate("SUM(A1:A3)")` on `sheet`, or the calling cell's: the value of
 /// the cell the formula was given. A row is an array of one dimension.
 pub fn evaluate(sheet: Option<&Variant>, formula: &str) -> VbaResult<Variant> {
@@ -162,7 +210,10 @@ pub fn evaluate(sheet: Option<&Variant>, formula: &str) -> VbaResult<Variant> {
         }
     };
     let Variant::Object(Object::Worksheet(sheet)) = sheet else { return Err(VbaError::new(NO_SUCH_MEMBER)) };
-    let held = format!("{EVALUATED}{}", sheet.name());
+    if let Some(live) = sheet.sheet.live().filter(|live| !live.is_calculating()) {
+        return live.evaluate(formula);
+    }
+    let held = format!("{EVALUATED}{}", sheet.sheet.key());
     let cells: Option<Arc<dyn Sheet>> =
         settings::current(|s| s.workbook.evaluated.iter().find(|e| e.name().eq_ignore_ascii_case(&held)).cloned());
     let row = facts().formulas.iter().position(|f| f == formula);

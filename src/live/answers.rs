@@ -41,7 +41,7 @@ impl LiveWorkbook {
     }
 
     /// Stops the macro with an error that `On Error` doesn't catch.
-    fn stop(&self, text: String) -> VbaError {
+    pub(super) fn stop(&self, text: String) -> VbaError {
         self.state().stopped = Some(VbaError::with_description(1004, text));
         VbaError::new(ENDED)
     }
