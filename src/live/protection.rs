@@ -370,8 +370,8 @@ impl LiveSheet {
         let columns = areas.iter().all(|a| (a.0, a.2) == (1, last_row));
         let of_lines = |of_rows: Allows, of_columns: Allows| (rows && self.book.allows(self.at, of_rows)) || (columns && self.book.allows(self.at, of_columns));
         match member {
-            "autofilter" => Err(failed(COMMAND)),
-            "merge" | "unmerge" | "removeduplicates" => refused(),
+            "autofilter" | "texttocolumns" => Err(failed(COMMAND)),
+            "merge" | "unmerge" | "removeduplicates" | "dataseries" => refused(),
             "filldown" | "fillup" | "fillleft" | "fillright" => self.book.check_unlocked(self.at, &areas),
             "insert" if !of_lines(Allows::InsertingRows, Allows::InsertingColumns) => refused(),
             "insert" if self.book.state().copied.is_some() => {

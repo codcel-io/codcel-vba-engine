@@ -271,7 +271,7 @@ impl LiveSheet {
     }
 
     /// The text a cell in use has in the formula bar.
-    fn edited(&self, at: Place) -> VbaResult<String> {
+    pub(super) fn edited(&self, at: Place) -> VbaResult<String> {
         let (is_formula, look) = {
             let mut state = self.book.state();
             let cells = &mut state.sheets[self.at];
@@ -422,6 +422,9 @@ impl LiveSheet {
                 if !done.insert(at) {
                     continue;
                 }
+                if self.is_new_array(at.0, at.1) {
+                    return Err(failed("Codcel can't replace text in an array formula a macro wrote"));
+                }
                 let old = if pattern.is_empty() { String::new() } else { self.edited(at)? };
                 let text = if pattern.is_empty() {
                     new.clone()
@@ -432,7 +435,9 @@ impl LiveSheet {
                     }
                 };
                 self.retype(at, &old, &text)?;
-                self.book.raise(Event::Change, self.at, &[(at.0, at.1, at.0, at.1)])?;
+                let own = (at.0, at.1, at.0, at.1);
+                self.book.tables_follow(self.at, &[own], super::tables::By::Typing)?;
+                self.book.raise(Event::Change, self.at, &[own])?;
             }
         }
         Ok(())

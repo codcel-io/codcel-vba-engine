@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use crate::convert::c_lng;
-use crate::error::{VbaError, VbaResult, SUBSCRIPT};
+use crate::error::{VbaError, VbaResult, OBJECT_REQUIRED, SUBSCRIPT};
 use crate::objects::NO_SUCH_MEMBER;
 use crate::range;
 use crate::variant::{Object, Sheet, Variant, Worksheet};
@@ -101,15 +101,40 @@ pub struct List {
     part: Part,
 }
 
+/// A table and which it is in a macro, whatever its name is then: 0 where none changes.
+#[derive(Debug, Clone)]
+struct Held {
+    table: Table,
+    id: u32,
+}
+
+impl PartialEq for Held {
+    fn eq(&self, other: &Held) -> bool {
+        self.id == other.id && (self.id != 0 || self.table == other.table)
+    }
+}
+
+impl std::ops::Deref for Held {
+    type Target = Table;
+
+    fn deref(&self) -> &Table {
+        &self.table
+    }
+}
+
+/// How a table looks, which Codcel doesn't keep.
+pub(crate) const STYLES: &[&str] = &["tablestyle", "showtablestylerowstripes", "showtablestylecolumnstripes", "showtablestylefirstcolumn", "showtablestylelastcolumn"];
+
 #[derive(Debug, Clone, PartialEq)]
 enum Part {
     Tables,
-    Table(Table),
-    Columns(Table),
-    /// A column's or row's place, from 0.
-    Column(Table, usize),
-    Rows(Table),
-    Row(Table, usize),
+    Table(Held),
+    Columns(Held),
+    /// A column's place, from 0, and which it is: others may come before it.
+    Column(Held, usize, u32),
+    Rows(Held),
+    /// A row's place, from 0.
+    Row(Held, usize),
 }
 
 impl std::fmt::Debug for List {
@@ -133,34 +158,117 @@ impl List {
         List { sheet: self.sheet.clone(), part }
     }
 
-    /// The same with its table as it is now: a macro may have added or deleted rows since.
-    fn now(&self) -> List {
-        let now = |table: &Table| tables_on(self.sheet.name()).find(|t| t.name == table.name).unwrap_or_else(|| table.clone());
-        self.with(match &self.part {
-            Part::Tables => Part::Tables,
-            Part::Table(t) => Part::Table(now(t)),
-            Part::Columns(t) => Part::Columns(now(t)),
-            Part::Column(t, at) => Part::Column(now(t), *at),
-            Part::Rows(t) => Part::Rows(now(t)),
-            Part::Row(t, at) => Part::Row(now(t), *at),
-        })
+    /// Which columns a table has, by numbers that stay theirs.
+    fn columns_of(&self, table: &Table) -> Vec<u32> {
+        let live = self.sheet.live().map(|live| live.column_ids(&table.name)).filter(|ids| ids.len() == table.columns.len());
+        live.unwrap_or_else(|| (0..table.columns.len() as u32).collect())
     }
 
-    /// `ListRows.Add(Position, AlwaysInsert)`, in a macro.
+    /// The same with its table as it is now: a macro may have named it, and added or deleted rows or columns since.
+    /// Error 424 for one that is no more, and for a column that is deleted.
+    fn now(&self) -> VbaResult<List> {
+        let now = |held: &Held| {
+            let found = tables_on(self.sheet.name()).find(|t| if held.id == 0 { t.name == held.name } else { t.id == held.id });
+            found.or_else(|| (held.id == 0).then(|| held.clone())).ok_or_else(|| VbaError::new(OBJECT_REQUIRED))
+        };
+        Ok(self.with(match &self.part {
+            Part::Tables => Part::Tables,
+            Part::Table(t) => Part::Table(now(t)?),
+            Part::Columns(t) => Part::Columns(now(t)?),
+            Part::Column(t, _, id) => {
+                let table = now(t)?;
+                let at = self.columns_of(&table).iter().position(|own| own == id).ok_or_else(|| VbaError::new(OBJECT_REQUIRED))?;
+                Part::Column(table, at, *id)
+            }
+            Part::Rows(t) => Part::Rows(now(t)?),
+            Part::Row(t, at) => Part::Row(now(t)?, *at),
+        }))
+    }
+
+    fn live(&self) -> VbaResult<&crate::live::LiveSheet> {
+        self.sheet.live().ok_or_else(no_such_member)
+    }
+
+    /// `ListRows.Add(Position, AlwaysInsert)`, `ListColumns.Add(Position)` and `ListObjects.Add(…)`, in a macro.
     pub(crate) fn add(&self, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
-        let Part::Rows(table) = &self.part else {
+        let this = self.now()?;
+        if let Part::Tables = &this.part {
+            let slots = crate::objects::bind(&["sourcetype", "source", "linksource", "xllistobjecthasheaders", "destination", "tablestylename"], args, named)?;
+            let id = self.live()?.add_table(&slots)?;
+            let made = tables_on(self.sheet.name()).find(|t| t.id == id).ok_or_else(|| VbaError::new(OBJECT_REQUIRED))?;
+            return Ok(list(self.with(Part::Table(made))));
+        }
+        if let Part::Columns(table) = &this.part {
+            let slots = crate::objects::bind(&["position"], args, named)?;
+            let position = match slots[0].as_ref().map(Variant::default_value) {
+                Some(Variant::String(_)) => return Err(VbaError::new(SUBSCRIPT)),
+                position => position.map(|position| c_lng(&position)).transpose()?,
+            };
+            let live = self.sheet.live().ok_or_else(no_such_member)?;
+            let id = live.add_table_column(&table.name, position)?;
+            return Ok(list(self.with(Part::Column(table.clone(), 0, id)).now()?));
+        }
+        let Part::Rows(table) = &this.part else {
             return Err(VbaError::with_description(1004, format!("Codcel can't add to {}", self.type_name())));
         };
         let slots = crate::objects::bind(&["position", "alwaysinsert"], args, named)?;
         let position = slots[0].as_ref().map(|position| c_lng(&position.default_value())).transpose()?;
         let live = self.sheet.live().ok_or_else(no_such_member)?;
         let at = live.add_table_row(&table.name, position)?;
-        Ok(list(self.with(Part::Row(table.clone(), at)).now()))
+        Ok(list(self.with(Part::Row(table.clone(), at)).now()?))
     }
 
-    /// `ListRows(2).Delete`, in a macro.
+    /// `ListColumn.Name = "Tax"` and `ListObject.Name = "Stock"`, in a macro.
+    pub(crate) fn rename(&self, member: &str, value: &Variant) -> VbaResult<()> {
+        let this = self.now()?;
+        if let Part::Table(table) = &this.part {
+            return self.live()?.rename_table(table.id, &value.default_value());
+        }
+        if member != "name" {
+            return Err(no_such_member());
+        }
+        let Part::Column(table, _, id) = &this.part else {
+            return Err(VbaError::with_description(1004, format!("Codcel can't change the name of a {}", self.type_name())));
+        };
+        self.sheet.live().ok_or_else(no_such_member)?.rename_table_column(&table.name, *id, &value.default_value())
+    }
+
+    /// `ListObject.Unlist`, in a macro.
+    pub(crate) fn unlist(&self) -> VbaResult<()> {
+        let Part::Table(table) = &self.now()?.part else { return Err(no_such_member()) };
+        self.live()?.unlist_table(table.id)
+    }
+
+    /// `ListObject.Resize`, in a macro.
+    pub(crate) fn resize(&self, range: &Variant) -> VbaResult<()> {
+        let Part::Table(table) = &self.now()?.part else { return Err(no_such_member()) };
+        self.live()?.resize_table(table.id, range)
+    }
+
+    /// `ListObject.ShowTotals = True` and `ListColumn.TotalsCalculation = xlTotalsCalculationSum`, in a macro.
+    pub(crate) fn set_totals(&self, member: &str, value: &Variant) -> VbaResult<()> {
+        match (&self.now()?.part, member) {
+            (Part::Table(table), "showtotals") => self.live()?.set_show_totals(table.id, crate::convert::c_bool(value)?),
+            (Part::Column(table, _, id), "totalscalculation") => self.live()?.set_totals_calculation(table.id, *id, &value.default_value()),
+            _ => Err(no_such_member()),
+        }
+    }
+
+    /// `ListObject.TableStyle = "TableStyleLight9"`, in a macro.
+    pub(crate) fn style(&self) -> VbaResult<()> {
+        if matches!(self.now()?.part, Part::Table(_)) && self.sheet.live().is_some() { Ok(()) } else { Err(no_such_member()) }
+    }
+
+    /// `Delete` of a table, a column or a row, in a macro.
     pub(crate) fn delete(&self) -> VbaResult<()> {
-        let Part::Row(table, at) = &self.part else {
+        let this = self.now()?;
+        if let Part::Table(table) = &this.part {
+            return self.live()?.delete_table(table.id);
+        }
+        if let Part::Column(table, _, id) = &this.part {
+            return self.sheet.live().ok_or_else(no_such_member)?.delete_table_column(&table.name, *id);
+        }
+        let Part::Row(table, at) = &this.part else {
             return Err(VbaError::with_description(1004, format!("Codcel can't delete a {}", self.type_name())));
         };
         self.sheet.live().ok_or_else(no_such_member)?.delete_table_row(&table.name, *at)
@@ -168,13 +276,13 @@ impl List {
 
     /// `ListObject.AutoFilter` and `ShowAutoFilter`, in a macro.
     pub(crate) fn filter(&self, member: &str) -> VbaResult<Variant> {
-        let Part::Table(table) = &self.part else { return Err(no_such_member()) };
+        let Part::Table(table) = &self.now()?.part else { return Err(no_such_member()) };
         crate::live::table_filter(&self.sheet, &table.name, member)
     }
 
     /// `ListObject.ShowAutoFilter = x`, in a macro.
     pub(crate) fn show_filter(&self, value: &Variant) -> VbaResult<()> {
-        let Part::Table(table) = &self.part else { return Err(no_such_member()) };
+        let Part::Table(table) = &self.now()?.part else { return Err(no_such_member()) };
         crate::live::show_table_filter(&self.sheet, &table.name, value)
     }
 
@@ -191,16 +299,21 @@ impl List {
 
     /// Its default member: a table's or column's name.
     pub(crate) fn name(&self) -> VbaResult<Variant> {
+        self.now()?.known_name()
+    }
+
+    /// The same of one that is as it is now.
+    fn known_name(&self) -> VbaResult<Variant> {
         match &self.part {
             Part::Table(table) => Ok(Variant::from(table.name.as_str())),
-            Part::Column(table, at) => Ok(Variant::from(table.columns[*at].as_str())),
+            Part::Column(table, at, _) => Ok(Variant::from(table.columns[*at].as_str())),
             _ => Err(no_such_member()),
         }
     }
 
     pub(crate) fn index(&self) -> VbaResult<Variant> {
-        match &self.part {
-            Part::Column(_, at) | Part::Row(_, at) => Ok(Variant::Long(*at as i32 + 1)),
+        match &self.now()?.part {
+            Part::Column(_, at, _) | Part::Row(_, at) => Ok(Variant::Long(*at as i32 + 1)),
             _ => Err(no_such_member()),
         }
     }
@@ -208,21 +321,22 @@ impl List {
     pub(crate) fn parent(&self) -> Variant {
         match &self.part {
             Part::Tables | Part::Table(_) => Variant::Object(Object::Worksheet(Worksheet { sheet: self.sheet.clone() })),
-            Part::Columns(t) | Part::Column(t, _) | Part::Rows(t) | Part::Row(t, _) => list(self.with(Part::Table(t.clone()))),
+            Part::Columns(t) | Part::Column(t, ..) | Part::Rows(t) | Part::Row(t, _) => list(self.with(Part::Table(t.clone()))),
         }
     }
 
     pub(crate) fn count(&self) -> VbaResult<Variant> {
+        self.now()?;
         self.items().map(|items| Variant::Long(items.len() as i32)).ok_or_else(no_such_member)
     }
 
     /// What `For Each` visits; None for one table, column or row.
     pub(crate) fn items(&self) -> Option<Vec<Variant>> {
-        let this = self.now();
+        let this = self.now().ok()?;
         let all = |parts: Vec<Part>| Some(parts.into_iter().map(|part| list(self.with(part))).collect());
         match &this.part {
             Part::Tables => all(tables_on(self.sheet.name()).map(Part::Table).collect()),
-            Part::Columns(t) => all((0..t.columns.len()).map(|at| Part::Column(t.clone(), at)).collect()),
+            Part::Columns(t) => all(self.columns_of(t).into_iter().enumerate().map(|(at, id)| Part::Column(t.clone(), at, id)).collect()),
             Part::Rows(t) => all((0..t.rows()).map(|at| Part::Row(t.clone(), at)).collect()),
             _ => None,
         }
@@ -230,12 +344,13 @@ impl List {
 
     /// `ListObjects("Rates")`, `ListColumns(2)`: error 9 for one there isn't.
     pub(crate) fn item(&self, index: &Variant) -> VbaResult<Variant> {
+        self.now()?;
         let items = self.items().ok_or_else(no_such_member)?;
         let at = match &index.default_value() {
             Variant::String(name) if !matches!(self.part, Part::Rows(_)) => {
                 let name = name.to_string().to_lowercase();
                 items.iter().position(|item| match item {
-                    Variant::Object(Object::List(l)) => l.name().is_ok_and(|n| n == Variant::from(name.as_str()) || lower(&n) == name),
+                    Variant::Object(Object::List(l)) => l.known_name().is_ok_and(|n| n == Variant::from(name.as_str()) || lower(&n) == name),
                     _ => false,
                 })
             }
@@ -246,11 +361,11 @@ impl List {
 
     /// `Range`: a table's, column's or row's cells, with the headings and totals.
     pub(crate) fn range(&self) -> VbaResult<Variant> {
-        let this = self.now();
+        let this = self.now()?;
         let (area, columns) = match &this.part {
             Part::Row(t, at) if *at >= t.rows() => return Err(range::application_error()),
             Part::Table(t) => (t, None),
-            Part::Column(t, at) => (t, Some(*at as u32)),
+            Part::Column(t, at, _) => (t, Some(*at as u32)),
             Part::Row(t, at) => {
                 let row = t.body().0 + *at as u32;
                 return self.cells(row, t.area.1, row, t.area.3);
@@ -263,10 +378,10 @@ impl List {
 
     /// `DataBodyRange`, `HeaderRowRange`, `TotalsRowRange` and a column's `Total`.
     fn rows(&self, wanted: Rows) -> VbaResult<Variant> {
-        let this = self.now();
+        let this = self.now()?;
         let (table, left, right) = match (&this.part, wanted) {
             (Part::Table(t), Rows::Body | Rows::Headings | Rows::Totals) => (t, t.area.1, t.area.3),
-            (Part::Column(t, at), Rows::Body | Rows::Total) => (t, t.area.1 + *at as u32, t.area.1 + *at as u32),
+            (Part::Column(t, at, _), Rows::Body | Rows::Total) => (t, t.area.1 + *at as u32, t.area.1 + *at as u32),
             _ => return Err(no_such_member()),
         };
         let (first, last) = table.body();
@@ -299,9 +414,9 @@ fn list(list: List) -> Variant {
     Variant::Object(Object::List(list))
 }
 
-fn tables_on(sheet: &str) -> impl Iterator<Item = Table> {
+fn tables_on(sheet: &str) -> impl Iterator<Item = Held> {
     let sheet = sheet.to_lowercase();
-    tables_now().into_iter().filter(move |t| t.sheet.to_lowercase() == sheet)
+    tables_held().into_iter().filter(move |t| t.sheet.to_lowercase() == sheet)
 }
 
 /// The [`List`] whose member is asked for: error 91 for Nothing, 438 for
@@ -340,7 +455,7 @@ pub fn list_rows(target: &Variant) -> VbaResult<Variant> {
 pub fn list_object(target: &Variant) -> VbaResult<Variant> {
     let (row, column) = range::first_cell(target)?;
     let Variant::Object(Object::Worksheet(sheet)) = range::parent(target)? else { return Err(no_such_member()) };
-    let holds = |t: &Table| (t.area.0..=t.area.2).contains(&row) && (t.area.1..=t.area.3).contains(&column);
+    let holds = |t: &Held| (t.area.0..=t.area.2).contains(&row) && (t.area.1..=t.area.3).contains(&column);
     let found = tables_on(sheet.name()).find(holds);
     Ok(found.map_or(Variant::Object(Object::Nothing), |t| list(List { sheet: sheet.sheet.clone(), part: Part::Table(t) })))
 }
@@ -384,15 +499,22 @@ pub fn display_name(target: &Variant) -> VbaResult<Variant> {
 
 /// `t.ShowTotals`.
 pub fn show_totals(target: &Variant) -> VbaResult<Variant> {
-    match &of(target)?.part {
+    match &of(target)?.now()?.part {
         Part::Table(t) => Ok(Variant::Boolean(t.totals)),
         _ => Err(no_such_member()),
     }
 }
 
+/// `c.TotalsCalculation`, in a macro.
+pub fn totals_calculation(target: &Variant) -> VbaResult<Variant> {
+    let this = of(target)?.now()?;
+    let Part::Column(table, _, id) = &this.part else { return Err(no_such_member()) };
+    Ok(Variant::Long(this.live()?.totals_calculation(table.id, *id)?))
+}
+
 /// `t.ShowHeaders`.
 pub fn show_headers(target: &Variant) -> VbaResult<Variant> {
-    match &of(target)?.part {
+    match &of(target)?.now()?.part {
         Part::Table(t) => Ok(Variant::Boolean(t.headings)),
         _ => Err(no_such_member()),
     }
@@ -441,6 +563,15 @@ pub(crate) fn referred(text: &str) -> VbaResult<Option<Place>> {
     Ok(Some((table.sheet.clone(), (top, left, bottom, right))))
 }
 
+/// The same, with which each is.
+fn tables_held() -> Vec<Held> {
+    crate::settings::current(|s| {
+        let live = s.workbook.sheets.iter().find_map(|sheet| sheet.live()).map(|live| live.tables_held());
+        let held = live.unwrap_or_else(|| s.workbook.facts.tables.iter().map(|table| (0, table.clone())).collect());
+        held.into_iter().map(|(id, table)| Held { table, id }).collect()
+    })
+}
+
 /// The workbook's tables, as a macro has them now.
 pub(crate) fn tables_now() -> Vec<Table> {
     crate::settings::current(|s| {
@@ -480,7 +611,10 @@ pub(crate) fn as_shown(tables: &[Table], formula: &str, sheet: &str, at: (u32, u
             let one = rest.strip_prefix('[').and_then(|rest| rest.strip_suffix(']')).filter(|c| is_plain(c));
             return Some(format!("{}[@{}]", name(!is_own), one.unwrap_or(rest)));
         }
-        let is_column = !trimmed.is_empty() && !trimmed.starts_with(['[', '#', '@']);
+        if trimmed.is_empty() {
+            return Some(name(true).to_string());
+        }
+        let is_column = !trimmed.starts_with(['[', '#', '@']);
         Some(format!("{}[{inside}]", name(!(is_own && is_column))))
     })
 }
@@ -490,7 +624,8 @@ pub(crate) fn as_saved(tables: &[Table], formula: &str, sheet: &str, at: (u32, u
     if !formula.contains('[') {
         return formula.to_string();
     }
-    let own = tables.iter().find(|t| holds(t, sheet, at));
+    // Just right of a table too, where a formula makes a new column.
+    let own = tables.iter().find(|t| holds(t, sheet, at)).or_else(|| tables.iter().find(|t| at.1 > 1 && holds(t, sheet, (at.0, at.1 - 1))));
     references(formula, |name, inside| {
         let table = if name.is_empty() { own } else { tables.iter().find(|t| t.name.eq_ignore_ascii_case(name)) }?;
         let trimmed = inside.trim();
@@ -513,6 +648,11 @@ fn holds(table: &Table, sheet: &str, (row, column): (u32, u32)) -> bool {
 
 /// `formula` with what `other` gives for each `name[inside]`, if anything; the name may be empty.
 fn references(formula: &str, other: impl Fn(&str, &str) -> Option<String>) -> String {
+    each_table(formula, |name, inside| inside.and_then(|inside| other(name, inside)))
+}
+
+/// The same for names without brackets too, which can be those of tables: None is what they hold then.
+pub(crate) fn each_table(formula: &str, other: impl Fn(&str, Option<&str>) -> Option<String>) -> String {
     let is_word = |c: char| c.is_alphanumeric() || matches!(c, '_' | '.' | '\\');
     let (mut out, mut rest) = (String::with_capacity(formula.len()), formula);
     while let Some(c) = rest.chars().next() {
@@ -526,7 +666,9 @@ fn references(formula: &str, other: impl Fn(&str, &str) -> Option<String>) -> St
         let after = &rest[name.len()..];
         if !after.starts_with('[') {
             let length = name.len().max(c.len_utf8());
-            out.push_str(&rest[..length]);
+            let is_name = !name.is_empty() && !after.starts_with(['(', '!']) && !out.ends_with('!');
+            let now = if is_name { other(name, None) } else { None };
+            out.push_str(now.as_deref().unwrap_or(&rest[..length]));
             rest = &rest[length..];
             continue;
         }
@@ -540,10 +682,67 @@ fn references(formula: &str, other: impl Fn(&str, &str) -> Option<String>) -> St
         let end = end.map_or(after.len(), |(at, _)| at + 1);
         let whole = &rest[..name.len() + end];
         let inside = after[1..end].strip_suffix(']').unwrap_or(&after[1..end]);
-        out.push_str(&other(name, inside).unwrap_or_else(|| whole.to_string()));
+        out.push_str(&other(name, Some(inside)).unwrap_or_else(|| whole.to_string()));
         rest = &rest[whole.len()..];
     }
     out
+}
+
+/// The name of a column as a reference to a table has it.
+pub(crate) fn escaped(name: &str) -> String {
+    name.chars().flat_map(|c| matches!(c, '[' | ']' | '#' | '\'' | '@').then_some('\'').into_iter().chain([c])).collect()
+}
+
+/// `formula` with the names `f` gives for the columns of `table`, None for those that stay.
+fn each_column(formula: &str, table: &str, f: &dyn Fn(&str) -> Option<String>) -> String {
+    // `[#All],[Units]:[Price]`
+    let listed = |inside: &str| {
+        let (mut out, mut rest) = (String::with_capacity(inside.len()), inside);
+        while let Some(start) = rest.find('[') {
+            let mut is_escaped = false;
+            let end = rest[start + 1..].char_indices().find(|(_, c)| {
+                let ends = !is_escaped && *c == ']';
+                is_escaped = !is_escaped && *c == '\'';
+                ends
+            });
+            let Some((length, _)) = end else { break };
+            let name = &rest[start + 1..start + 1 + length];
+            let other = if name.starts_with('#') { None } else { f(&unescaped(name)).map(|name| escaped(&name)) };
+            out.push_str(&rest[..=start]);
+            out.push_str(other.as_deref().unwrap_or(name));
+            rest = &rest[start + 1 + length..];
+        }
+        out + rest
+    };
+    references(formula, |name, inside| {
+        if !name.eq_ignore_ascii_case(table) {
+            return None;
+        }
+        let trimmed = inside.trim();
+        let now = match trimmed.strip_prefix('@') {
+            Some(rest) if !rest.trim().is_empty() && !rest.trim().starts_with('[') => format!("@[{}]", escaped(&f(&unescaped(rest.trim()))?)),
+            Some(_) => listed(inside),
+            None if trimmed.starts_with('[') => listed(inside),
+            None if trimmed.is_empty() || trimmed.starts_with('#') => return None,
+            None => escaped(&f(&unescaped(trimmed))?),
+        };
+        Some(format!("{name}[{now}]"))
+    })
+}
+
+/// `formula`, as the file has it, with the other names of columns of `table`: (old, new).
+pub(crate) fn with_columns(formula: &str, table: &str, renamed: &[(String, String)]) -> String {
+    each_column(formula, table, &|name| renamed.iter().find(|(old, _)| old.to_lowercase() == name.to_lowercase()).map(|(_, new)| new.clone()))
+}
+
+/// Whether `formula` has the name of one of these columns of `table`.
+pub(crate) fn names_column(formula: &str, table: &str, columns: &[String]) -> bool {
+    let found = std::cell::Cell::new(false);
+    each_column(formula, table, &|name| {
+        found.set(found.get() || columns.iter().any(|column| column.to_lowercase() == name.to_lowercase()));
+        None
+    });
+    found.get()
 }
 
 /// A column's name as written in a reference: `'` before `[`, `]`, `#`, `'` or
@@ -582,5 +781,25 @@ mod tests {
             assert_eq!(as_saved(&tables, elsewhere, "Data", (4, 9)), saved);
         }
         assert_eq!(as_saved(&tables, "R[-1]C+RC[-2]", "Data", (4, 5)), "R[-1]C+RC[-2]");
+        // Just right of the table, and further away.
+        assert_eq!(as_saved(&tables, "[@Units]", "Data", (4, 6)), "Sales[[#This Row],[Units]]");
+        assert_eq!(as_saved(&tables, "[@Units]", "Data", (4, 7)), "[@Units]");
+    }
+
+    #[test]
+    fn formulas_get_the_new_names_of_columns() {
+        let renamed = [("Units".to_string(), "Net [#1]".to_string()), ("Net#".to_string(), "Units".to_string())];
+        for (before, after) in [
+            ("SUM(Sales[Units])", "SUM(Sales[Net '['#1']])"),
+            ("SUM(sales[UNITS])+Units", "SUM(sales[Net '['#1']])+Units"),
+            ("Sales[[#This Row],[Units]]*2", "Sales[[#This Row],[Net '['#1']]]*2"),
+            ("Sales[@Units]", "Sales[@[Net '['#1']]]"),
+            // Two that change names at once.
+            ("SUM(Sales[[Net'#]:[Units]])", "SUM(Sales[[Units]:[Net '['#1']]])"),
+            ("Stock[Units]&\"Sales[Units]\"&Sales[Price]&Sales[#All]", "Stock[Units]&\"Sales[Units]\"&Sales[Price]&Sales[#All]"),
+        ] {
+            assert_eq!(with_columns(before, "Sales", &renamed), after);
+            assert_eq!(names_column(before, "Sales", &["units".to_string()]), before != after, "{before}");
+        }
     }
 }

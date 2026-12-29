@@ -17,7 +17,7 @@ use std::sync::Arc;
 const COPYING: i32 = 1;
 const CUTTING: i32 = 2;
 
-const ONE_AREA: &str = "This can't be done on a multiple range selection.\n\nSelect a single range and try again.";
+pub(super) const ONE_AREA: &str = "This can't be done on a multiple range selection.\n\nSelect a single range and try again.";
 
 /// The cells selected on a sheet.
 #[derive(Debug, Clone)]
@@ -151,7 +151,7 @@ pub(super) fn flag(slot: &Option<Variant>, default: bool) -> VbaResult<bool> {
 }
 
 /// The sheet and the areas of a Range given as an argument, of the same workbook.
-fn given(book: &LiveWorkbook, value: &Variant) -> VbaResult<(usize, Vec<Area>)> {
+pub(super) fn given(book: &LiveWorkbook, value: &Variant) -> VbaResult<(usize, Vec<Area>)> {
     let Variant::Object(Object::Range(range)) = value else { return Err(application_error()) };
     let range = &*range::current(range)?;
     let at = range.sheet.as_ref().and_then(|s| s.live()).map(|live| live.at).ok_or_else(application_error)?;
@@ -171,7 +171,7 @@ fn custom(slot: &Option<Variant>) -> VbaResult<Vec<String>> {
 
 /// The members of a Range that `call` does.
 pub(crate) const METHODS: &[&str] = &[
-    "copy", "cut", "replace", "pastespecial", "filldown", "fillup", "fillleft", "fillright", "autofill", "sort", "removeduplicates", "merge", "unmerge", "delete", "insert", "autofilter",
+    "copy", "cut", "replace", "pastespecial", "filldown", "fillup", "fillleft", "fillright", "autofill", "dataseries", "subtotal", "removesubtotal", "sort", "removeduplicates", "texttocolumns", "merge", "unmerge", "delete", "insert", "autofilter", "advancedfilter",
     "clear", "clearcontents", "clearformats", "clearcomments", "select", "activate", "autofit", "calculate",
 ];
 
@@ -263,7 +263,10 @@ impl LiveSheet {
             orientation: whole(&slots[10], 1)?,
             ..sorting.clone()
         };
-        let sorted = self.book.sort(self.at, area, &keys, &how)?;
+        let sorted = match self.book.rows_to_sort(self.at, area, &how)? {
+            Some(rows) => self.book.sort(self.at, rows, &keys, &Sorting { header: super::sorting::NO, ..how })?,
+            None => self.book.sort(self.at, area, &keys, &how)?,
+        };
         sorting.area = Some(sorted);
         // Excel selects them for a moment.
         if let Some(shown) = self.book.hidden(self.at, |hidden| hidden.filtered_part(sorted)) {
@@ -377,7 +380,12 @@ impl LiveSheet {
                     _ => return Err(failed("AutoFill method of Range class failed")),
                 }
             }
+            "dataseries" => return self.data_series(range, args, named),
+            "subtotal" => return self.subtotal(range, args, named),
+            "removesubtotal" => return self.remove_subtotal(range, args, named),
             "sort" => self.sort_range(range, args, named)?,
+            "advancedfilter" => self.advanced_filter(range, args, named)?,
+            "texttocolumns" => self.text_to_columns(range, args, named)?,
             "removeduplicates" => {
                 let slots = bind(&["columns", "header"], args, named)?;
                 let columns = match slots[0].as_ref().map(Variant::default_value) {

@@ -2,8 +2,8 @@
 //! deleted rows make it shorter. References to all of its rows follow, the new rows get the columns' formulas,
 //! and `Rates[Price]` in a formula is the cells the table has now.
 //!
-//! What Excel does was measured with 5,600 random references. What isn't done is an error: a new or a renamed
-//! column, and a table without headings.
+//! What Excel does was measured with 5,600 random references. What isn't done is an error: a table without
+//! headings, and a formula written just below a table. Columns are in `columns.rs`.
 
 use super::events::Event;
 use super::formulas::Lost;
@@ -16,7 +16,7 @@ use crate::variant::Variant;
 
 /// The formula that all the cells of a column have, and new ones get.
 #[derive(Debug, Clone, PartialEq)]
-enum Calculated {
+pub(super) enum Calculated {
     None,
     /// In R1C1 form.
     Formula(String),
@@ -30,7 +30,15 @@ pub(super) struct LiveTable {
     pub(super) table: Table,
     /// Its sheet.
     pub(super) on: usize,
-    columns: Vec<Calculated>,
+    pub(super) columns: Vec<Calculated>,
+    /// Which column each is: the numbers stay when others come and go.
+    pub(super) ids: Vec<u32>,
+    /// Which table it is, whatever its name.
+    pub(super) id: u32,
+    /// The name it was saved with; None for one a macro made.
+    pub(super) was: Option<String>,
+    /// What its row of totals has while it is hidden.
+    pub(super) kept: super::totals_row::Kept,
 }
 
 /// What put cells just below a table.
@@ -38,6 +46,8 @@ pub(super) struct LiveTable {
 pub(super) enum By {
     /// An assignment.
     Typing,
+    /// One of an array, or of the values of other cells.
+    Listing,
     Pasting,
     Filling,
 }
@@ -72,12 +82,16 @@ impl LiveWorkbook {
     /// The tables as the workbook was saved.
     pub(super) fn saved_tables(&self) -> Vec<LiveTable> {
         let facts = self.workbook();
-        let live = |table: &Table| {
+        // Without their numbers, which a file always has, they are counted.
+        let live = |(at, table): (usize, &Table)| {
             let on = self.saved_position(&table.sheet)?;
             let columns = (0..table.columns.len()).map(|column| self.calculated(table, column)).collect();
-            Some(LiveTable { table: table.clone(), on, columns })
+            let id = self.facts.table_id(&table.name).unwrap_or(at as u32 + 1);
+            let mut kept = super::totals_row::Kept::default();
+            kept.is_unknown = self.facts.had_totals(&table.name);
+            Some(LiveTable { kept, table: table.clone(), on, columns, ids: (0..table.columns.len() as u32).collect(), id, was: Some(table.name.clone()) })
         };
-        facts.tables.iter().filter_map(live).collect()
+        facts.tables.iter().enumerate().filter_map(live).collect()
     }
 
     /// The formula a column was saved with, as most of its cells have it: the file has it for one cell only.
@@ -100,25 +114,63 @@ impl LiveWorkbook {
     pub(super) fn tables_changed(&self) -> Vec<(usize, Area, String)> {
         let Some(names) = self.state().names.clone() else { return Vec::new() };
         let facts = self.workbook();
-        let is_other = |now: &&LiveTable| facts.tables.iter().find(|was| was.name == now.table.name).is_none_or(|was| was.area != now.table.area || was.empty != now.table.empty);
+        let is_other = |now: &&LiveTable| facts.tables.iter().find(|was| was.name == now.table.name).is_none_or(|was| was.sheet != now.table.sheet || was.area != now.table.area || was.empty != now.table.empty || was.totals != now.table.totals);
         names.tables.iter().filter(is_other).map(|now| (now.on, now.table.area, now.table.name.clone())).collect()
     }
 
-    /// Gives tables the cells an earlier run left them with.
-    pub(super) fn apply_tables(&self, changed: &[(usize, Area, String)]) -> VbaResult<()> {
+    /// The rows of totals that weren't there when the workbook was saved, and without cells those that are gone.
+    pub(super) fn totals_changed(&self) -> Vec<(String, Option<(usize, Area)>)> {
+        let Some(names) = self.state().names.clone() else { return Vec::new() };
+        let had = |now: &LiveTable| self.workbook().tables.iter().any(|was| now.was.as_ref() == Some(&was.name) && was.totals);
+        let row = |t: &LiveTable| t.table.totals.then_some((t.on, (t.table.area.2, t.table.area.1, t.table.area.2, t.table.area.3)));
+        names.tables.iter().filter(|now| had(now) != now.table.totals).map(|now| (now.table.name.clone(), row(now))).collect()
+    }
+
+    /// Gives tables the cells and rows of `totals` an earlier run left them with, and the headings that `heading` finds among its changes.
+    /// Gives those that change.
+    pub(super) fn apply_tables(&self, changed: &[(usize, Area, String)], totals: &[(String, bool)], heading: &dyn Fn(usize, Place) -> Option<String>) -> VbaResult<Vec<(usize, Area, String)>> {
         let mut names = (*self.names()).clone();
+        let mut before: Vec<Area> = names.tables.iter().map(|t| t.table.area).collect();
+        let totals_of = |name: &str| totals.iter().find(|(table, _)| table.eq_ignore_ascii_case(name)).map(|(_, has)| *has);
         for (on, area, name) in changed {
             let own = names.tables.iter_mut().find(|t| t.table.name.eq_ignore_ascii_case(name) && t.on == *on);
-            let own = own.ok_or_else(|| failed(&format!("there is no table {name}")))?;
-            let is_whole = (own.table.area.1, own.table.area.3) == (area.1, area.3) || area.3 - area.1 == own.table.area.3 - own.table.area.1;
-            if !is_whole || area.2 - area.0 < u32::from(own.table.headings) + u32::from(own.table.totals) {
+            let Some(own) = own else {
+                if area.2 == area.0 || names.tables.iter().any(|t| t.table.name.eq_ignore_ascii_case(name)) {
+                    return Err(failed(&format!("the table {name} can't have these cells")));
+                }
+                self.made_before(&mut names, *on, *area, name, totals_of(name) == Some(true));
+                continue;
+            };
+            if let Some(has) = totals_of(name) {
+                own.kept.is_unknown = own.table.totals && !has;
+                own.table.totals = has;
+            }
+            if area.2 - area.0 < u32::from(own.table.headings) + u32::from(own.table.totals) {
                 return Err(failed(&format!("the table {name} can't have these cells")));
             }
             own.table.area = *area;
         }
-        self.set_names(names);
-        self.state().moved_names.extend(changed.iter().map(|(.., name)| name.to_lowercase()));
-        Ok(())
+        before.extend(names.tables[before.len()..].iter().map(|t| t.table.area));
+        let mut all = changed.to_vec();
+        for (own, was) in names.tables.iter_mut().zip(before) {
+            let now = self.columns_left(own, was, heading);
+            if now == own.table.columns {
+                continue;
+            }
+            // Those with other names are looked at once their cells are there.
+            let same = |name: &String| own.table.columns.iter().position(|old| old == name).map(|at| own.columns[at].clone());
+            own.columns = now.iter().map(|name| same(name).unwrap_or(Calculated::None)).collect();
+            own.ids = (0..now.len() as u32).collect();
+            own.table.columns = now;
+            if !all.iter().any(|(on, _, name)| *on == own.on && *name == own.table.name) {
+                all.push((own.on, own.table.area, own.table.name.clone()));
+            }
+        }
+        if !all.is_empty() {
+            self.set_names(names);
+            self.state().moved_names.extend(all.iter().map(|(.., name)| name.to_lowercase()));
+        }
+        Ok(all)
     }
 
     /// Once the cells of an earlier run are there: which tables are empty, and which columns still have their formula.
@@ -128,15 +180,31 @@ impl LiveWorkbook {
             let body = own.body();
             let cells: Vec<Place> = (body.1..=body.3).map(|column| (body.0, column)).collect();
             own.table.empty = body.0 == body.2 && cells.iter().all(|at| !self.is_used(own.on, *at));
-            for (column, calculated) in (body.1..=body.3).zip(&mut own.columns) {
+            let was = self.workbook().tables.iter().find(|t| Some(&t.name) == own.was.as_ref()).map(|t| t.columns.clone()).unwrap_or_default();
+            for ((column, calculated), name) in (body.1..=body.3).zip(&mut own.columns).zip(&own.table.columns) {
+                if !was.contains(name) && !own.table.empty {
+                    let texts: Vec<Option<String>> = (body.0..=body.2).map(|row| self.formula_in((own.on, (row, column)))).collect();
+                    *calculated = self.formula_of_all(&texts);
+                    continue;
+                }
                 let Calculated::Formula(formula) = calculated else { continue };
                 let has = |row: u32| self.formula_in((own.on, (row, column))).is_some_and(|text| same_formula(&text, formula));
                 if !own.table.empty && !(body.0..=body.2).any(has) {
-                    *calculated = Calculated::Unsure;
+                    let texts: Vec<Option<String>> = (body.0..=body.2).map(|row| self.formula_in((own.on, (row, column)))).collect();
+                    *calculated = if texts.iter().any(Option::is_some) { self.formula_of_all(&texts) } else { Calculated::Unsure };
                 }
             }
         }
         self.set_names(names);
+    }
+
+    /// The formula of a column all of whose cells have these.
+    pub(super) fn formula_of_all(&self, texts: &[Option<String>]) -> Calculated {
+        match texts.first() {
+            Some(None) if texts.iter().all(Option::is_none) => Calculated::None,
+            Some(Some(first)) if texts.iter().all(|text| text.as_deref().is_some_and(|text| same_formula(text, first))) => Calculated::Formula(first.clone()),
+            _ => Calculated::Unsure,
+        }
     }
 
     pub(super) fn is_used(&self, sheet: usize, at: Place) -> bool {
@@ -144,7 +212,7 @@ impl LiveWorkbook {
     }
 
     /// The formula of a cell in R1C1 form.
-    fn formula_in(&self, (sheet, at): (usize, Place)) -> Option<String> {
+    pub(super) fn formula_in(&self, (sheet, at): (usize, Place)) -> Option<String> {
         if let Some(new) = self.new_in((sheet, at)) {
             return Some(new.text.clone());
         }
@@ -152,8 +220,37 @@ impl LiveWorkbook {
         if has { self.facts.r1c1(self.sheets[sheet].name, at.0, at.1) } else { None }
     }
 
+    /// Whether the formula, in a cell of the row `at` has, is an error as it refers to the row it is in of a table
+    /// that hasn't got it: None when it has, false when Codcel doesn't know what it makes of the error.
+    pub(super) fn is_beside_rows(&self, text: &str, at: Place) -> Option<bool> {
+        if !text.contains('[') {
+            return None;
+        }
+        let names = self.names();
+        let is_beside = std::cell::Cell::new(false);
+        crate::tables::each_table(text, |name, inside| {
+            let own = names.tables.iter().find(|t| t.table.name.eq_ignore_ascii_case(name))?;
+            let body = own.body();
+            let is_row = own.table.part(inside?).is_some_and(|(rows, _)| rows.is_none());
+            is_beside.set(is_beside.get() || (is_row && !(body.0..=body.2).contains(&at.0)));
+            None
+        });
+        is_beside.get().then(|| super::totals::passes_errors_on(text))
+    }
+
+    /// Whether a formula is the text its cell was saved with, `saved`, as Excel shows both: `[@Units]` is
+    /// `Sales[@Units]` in a row the table had before, and stays when the table gets another name.
+    pub(super) fn is_shown_as(&self, text: &str, saved: &str, (sheet, at): (usize, Place)) -> bool {
+        if !text.contains('[') {
+            return super::moves::same_formula(saved, text);
+        }
+        let now: Vec<Table> = self.names().tables.iter().map(|t| t.table.clone()).collect();
+        let now = crate::tables::as_shown(&now, text, self.tab(sheet), at);
+        super::moves::same_formula(&crate::tables::as_shown(&self.workbook().tables, saved, self.sheets[sheet].name, at), &now)
+    }
+
     /// Changes one of the tables.
-    fn change_table(&self, which: usize, change: impl FnOnce(&mut LiveTable)) {
+    pub(super) fn change_table(&self, which: usize, change: impl FnOnce(&mut LiveTable)) {
         let mut names = (*self.names()).clone();
         change(&mut names.tables[which]);
         self.set_names(names);
@@ -161,25 +258,69 @@ impl LiveWorkbook {
 
     /// An error that stops the macro whatever its `On Error`: the cells are changed already, and Excel would
     /// have done more.
-    fn stop_table(&self, why: &str) -> crate::error::VbaError {
+    pub(super) fn stop_table(&self, why: &str) -> crate::error::VbaError {
         self.state().stopped.get_or_insert(failed(why));
         crate::error::VbaError::new(ENDED)
     }
 
     /// What Excel does to the tables of a sheet when a macro has written to the cells `area`: a table just above
-    /// takes them as new rows, and a formula may fill its column.
+    /// takes them as new rows and one just left of them as new columns, and a formula may fill its column.
     pub(super) fn tables_follow(&self, sheet: usize, areas: &[Area], by: By) -> VbaResult<()> {
         // Those of a protected sheet don't get longer.
         if self.blocks(sheet) {
             return Ok(());
         }
         let names = self.names();
-        for (which, table) in names.tables.iter().enumerate().filter(|(_, t)| t.on == sheet) {
+        // The headings that Excel changes have events of their own.
+        let mut headings = Vec::new();
+        for which in (0..names.tables.len()).filter(|which| names.tables[*which].on == sheet) {
             for area in areas {
-                self.table_follows(which, table, *area, areas.len() == 1, by)?;
+                let has_totals = names.tables[which].table.totals;
+                if by == By::Filling && has_totals && self.fills_totals(&names.tables[which], *area) {
+                    return Err(self.stop_table(&format!("Codcel can't fill cells into the row of totals of the table {}", names.tables[which].shown())));
+                }
+                let wider = self.widened(which, *area, areas.len() == 1, by).map_err(|error| self.stop_table(&error.description))?;
+                headings.extend(self.totals_follow(which, *area).map_err(|error| self.stop_table(&error.description))?);
+                headings.extend(wider);
+                self.table_follows(which, &self.names().tables[which], *area, areas.len() == 1, by)?;
             }
         }
-        Ok(())
+        headings.iter().try_for_each(|cell| self.raise(Event::Change, sheet, &[*cell]))
+    }
+
+    /// Whether `area` has cells of a table's row of totals and of the row above, which Excel fills by moving the totals.
+    fn fills_totals(&self, table: &LiveTable, area: Area) -> bool {
+        let whole = table.table.area;
+        area.0 < whole.2 && whole.2 <= area.2 && area.1 <= whole.3 && whole.1 <= area.3
+    }
+
+    /// What the cells `area`, once written, do to the headings and the width of a table: gives the cells of the
+    /// headings that Excel changes itself.
+    fn widened(&self, which: usize, area: Area, alone: bool, by: By) -> VbaResult<Vec<Area>> {
+        let names = self.names();
+        let table = &names.tables[which];
+        let (sheet, whole) = (table.on, table.table.area);
+        let is_beside = whole.0 <= area.0 && area.2 <= whole.2 && whole.1 <= area.1 && area.1 <= whole.3 + 1 && area.3 > whole.3;
+        let is_wider = alone && is_beside && {
+            let columns = whole.3 + 1..=area.3.min(self.last(sheet).1);
+            let is_used = |rows: std::ops::RangeInclusive<u32>, inside: bool| {
+                rows.into_iter().any(|row| columns.clone().any(|column| within(&area, (row, column)) == inside && self.is_used(sheet, (row, column))))
+            };
+            is_used(area.0..=area.2, true) && !is_used(whole.0..=whole.2, false)
+        };
+        let met = (area.1.max(whole.1), area.3.min(whole.3));
+        let has_headings = table.table.headings && met.0 <= met.1 && area.0 <= whole.0 && whole.0 <= area.2;
+        if !is_wider && !has_headings {
+            return Ok(Vec::new());
+        }
+        let right = if is_wider { area.3 } else { whole.3 };
+        // A value in the blank row of a table without rows makes it one, which gets no formulas then.
+        let fills_row = is_wider && table.table.empty && (area.0..=area.2).contains(&table.body().0);
+        let cells = self.headings_follow(which, if has_headings { (area.1, right) } else { (whole.3 + 1, right) }, right, by != By::Typing)?;
+        if fills_row {
+            self.change_table(which, |table| table.table.empty = false);
+        }
+        Ok(cells)
     }
 
     fn table_follows(&self, which: usize, table: &LiveTable, area: Area, alone: bool, by: By) -> VbaResult<()> {
@@ -189,15 +330,6 @@ impl LiveWorkbook {
         let sheet = table.on;
         let met = (area.0.max(whole.0), area.1.max(whole.1), area.2.min(whole.2), area.3.min(whole.3));
         let meets = met.0 <= met.2 && met.1 <= met.3;
-        if meets && table.table.headings && met.0 == whole.0 {
-            for column in met.1..=met.3 {
-                let heading = self.state().sheets[sheet].values.get(&(whole.0, column)).cloned().unwrap_or_default();
-                let text = crate::convert::c_str(&heading).map(|text| text.to_string_lossy()).unwrap_or_default();
-                if text != table.table.columns[(column - whole.1) as usize] {
-                    return Err(self.stop_table(&format!("Codcel can't rename a column of the table {name}")));
-                }
-            }
-        }
         let inside = (met.0.max(body.0), met.1, met.2.min(body.2), met.3);
         if meets && inside.0 <= inside.2 && !table.table.empty {
             for column in inside.1..=inside.3 {
@@ -216,12 +348,6 @@ impl LiveWorkbook {
             let (bottom, right) = self.last(sheet);
             (new.0..=new.2.min(bottom)).flat_map(|row| (new.1..=new.3.min(right)).map(move |column| (row, column))).filter(|at| self.is_used(sheet, *at)).collect::<Vec<_>>()
         };
-        if whole.0 <= area.0 && area.2 <= whole.2 && whole.1 <= area.1 && area.1 <= whole.3 + 1 && area.3 > whole.3 {
-            let new = (area.0, whole.3 + 1, area.2, area.3);
-            if !written(new).is_empty() && blank(whole.0..=whole.2, whole.3 + 1..=area.3) {
-                return Err(self.stop_table(&format!("Codcel can't add a column to the table {name}, as Excel does for a value just right of it")));
-            }
-        }
         let below = whole.1 <= area.1 && area.3 <= whole.3 && whole.0 <= area.0 && area.0 <= last + 1 && area.2 > last;
         if !below || area.2 >= super::moves::LAST_ROW {
             return Ok(());
@@ -235,7 +361,7 @@ impl LiveWorkbook {
         }
         let is_formula = |at: &Place| self.state().sheets[sheet].formulas.contains(at);
         let has_formula = match by {
-            By::Typing => cells.iter().any(is_formula),
+            By::Typing | By::Listing => cells.iter().any(is_formula),
             By::Pasting => cells.iter().all(is_formula),
             By::Filling => false,
         };
@@ -254,11 +380,7 @@ impl LiveWorkbook {
         let texts: Vec<Option<String>> = (inside.0..=inside.2).map(|row| self.formula_in((sheet, (row, column)))).collect();
         if (inside.0, inside.2) == (body.0, body.2) {
             // All of them.
-            let now = match &texts[0] {
-                None if texts.iter().all(Option::is_none) => Calculated::None,
-                Some(first) if texts.iter().all(|text| text.as_deref().is_some_and(|text| same_formula(text, first))) => Calculated::Formula(first.clone()),
-                _ => Calculated::Unsure,
-            };
+            let now = self.formula_of_all(&texts);
             if *own != now {
                 self.change_table(which, |table| table.columns[(column - body.1) as usize] = now);
             }
@@ -284,7 +406,7 @@ impl LiveWorkbook {
     }
 
     /// The table has `count` more rows, below its others, whose cells are there already.
-    fn grow(&self, which: usize, table: &LiveTable, count: u32) -> VbaResult<()> {
+    pub(super) fn grow(&self, which: usize, table: &LiveTable, count: u32) -> VbaResult<()> {
         let (sheet, body) = (table.on, table.body());
         // The number formats that all of a column has, before the names are others.
         let look = |at: Place| self.look(&mut self.state().sheets[sheet], sheet, at);
@@ -315,7 +437,7 @@ impl LiveWorkbook {
 
     /// The table has only its first `count` rows, and references to all of its rows have only these. The cells
     /// below stay where they are.
-    fn shrink(&self, table: &LiveTable, count: u32) -> VbaResult<()> {
+    pub(super) fn shrink(&self, table: &LiveTable, count: u32) -> VbaResult<()> {
         let (on, body) = (table.on, table.body());
         let gone = body.2 - body.0 + 1 - count;
         let area_of = |sheet: usize, area: Area| {
@@ -420,12 +542,21 @@ impl LiveWorkbook {
                 return Err(failed("This won't work because it would move cells in a table on your worksheet."));
             }
             let (first, last) = shift.lines();
+            if shift.adds == Some(whole) {
+                continue;
+            }
             // All of it moves.
             if first <= lines.0 && (shift.is_insert() || last < lines.0) {
                 continue;
             }
             if !shift.down {
-                return refused("Excel would change the columns of");
+                if band != across && band != (1, super::moves::LAST_ROW) {
+                    return Err(failed("This won't work because it would move cells in a table on your worksheet."));
+                }
+                if !table.table.headings || (!shift.is_insert() && first <= lines.0 && lines.1 <= last) {
+                    return refused("it has no headings, or they are all the columns of");
+                }
+                continue;
             }
             if shift.is_insert() {
                 if !table.table.headings || first < body.0 || (first > body.2 && !table.table.totals) || first > body.2 + 1 {
@@ -491,7 +622,7 @@ impl LiveSheet {
         self.book.names().tables.iter().map(|t| t.table.clone()).collect()
     }
 
-    fn table_named(&self, name: &str) -> VbaResult<(usize, LiveTable)> {
+    pub(super) fn table_named(&self, name: &str) -> VbaResult<(usize, LiveTable)> {
         let names = self.book.names();
         let found = names.tables.iter().position(|t| t.table.name == name).map(|which| (which, names.tables[which].clone()));
         found.ok_or_else(|| failed(&format!("Codcel doesn't know the table {name}")))
@@ -588,6 +719,12 @@ mod tests {
     /// Runs `change` with the table Sales in B2:C4 of Data, and gives the error's text and the kinds and
     /// addresses of what changed.
     fn after(change: impl Fn(&Variant) -> VbaResult<()>) -> (String, Vec<String>) {
+        let (error, changed) = after_run(&[], false, change);
+        (error, changed.into_iter().map(|c| format!("{} {}", c.kind, c.address)).collect())
+    }
+
+    /// The same after an earlier run with these changes, and all of what changed.
+    fn after_run(earlier: &[super::super::ChangedCell], totals: bool, change: impl Fn(&Variant) -> VbaResult<()>) -> (String, Vec<super::super::ChangedCell>) {
         const CELLS: &[(u32, u32, SheetCell)] = &[
             (2, 2, SheetCell::Text("Item")), (2, 3, SheetCell::Text("Units")),
             (3, 2, SheetCell::Text("Pear")), (3, 3, SheetCell::Number(1.0)),
@@ -598,14 +735,15 @@ mod tests {
         let input = Input::new("Test", ValueFormat::default());
         let cells = crate::cells::CellFacts::read("sheet\tData\t-1\n");
         let book = LiveWorkbook::new(vec![sheet], Vec::new(), cells.clone(), input, Box::new(|_, _, _, _| Box::pin(std::future::ready(Ok(Value::None)))));
-        let table = Table { name: "Sales".into(), sheet: "Data".into(), area: (2, 2, 4, 3), headings: true, totals: false, empty: false, columns: vec!["Item".into(), "Units".into()] };
+        let table = Table { name: "Sales".into(), sheet: "Data".into(), area: (2, 2, 4, 3), headings: true, totals, empty: false, columns: vec!["Item".into(), "Units".into()] };
         let facts = Arc::new(crate::facts::Facts { tables: vec![table], cells, ..Default::default() });
         let book = book.with_facts(facts.clone()).with_formulas(KNOWN);
         let settings = Settings { workbook: Workbook { facts, ..Workbook::default() }, ..Settings::default() };
+        book.apply(earlier).unwrap();
         let outcome = run(&book, "Data", settings, &[], |settings| {
             crate::settings::enter(settings, || change(&crate::range::active_sheet()?).map(|()| Variant::Empty)).map(|_| ())
         });
-        (outcome.error_text, outcome.changed_cells.into_iter().map(|c| format!("{} {}", c.kind, c.address)).collect())
+        (outcome.error_text, outcome.changed_cells)
     }
 
     fn write(sheet: &Variant, address: &str, member: &str, value: &str) -> VbaResult<()> {
@@ -622,12 +760,134 @@ mod tests {
         }
     }
 
+    /// The headings of the table Sales.
+    fn headings(sheet: &Variant) -> VbaResult<String> {
+        let columns = crate::tables::list_columns(&crate::control::index(&crate::tables::list_objects(sheet)?, &[Variant::Long(1)])?)?;
+        let Variant::Object(crate::variant::Object::List(columns)) = &columns else { return Ok(String::new()) };
+        let names = columns.items().unwrap_or_default().iter().map(|c| Ok(crate::convert::c_str(&c.default_value())?.to_string_lossy())).collect::<VbaResult<Vec<_>>>()?;
+        Ok(names.join("|"))
+    }
+
+    #[test]
+    fn a_table_gets_columns_and_names_and_goes_on_from_them() {
+        let (error, changed) = after_run(&[], false, |sheet| {
+            write(sheet, "D3", "Value", "x")?;
+            assert_eq!(headings(sheet)?, "Item|Units|Column1");
+            write(sheet, "C2", "Value", "Item")?;
+            write(sheet, "E2", "Value", "column1")?;
+            assert_eq!(headings(sheet)?, "Item|Item2|Column1|column12");
+            Ok(())
+        });
+        assert_eq!(error, "");
+        let shown: Vec<String> = changed.iter().map(|c| format!("{} {} {}", c.kind, c.address, c.value)).collect();
+        for expected in ["table B2:E4 Sales", "text C2 Item2", "text D2 Column1", "text D3 x", "text E2 column12"] {
+            assert!(shown.iter().any(|c| c == expected), "{expected}: {shown:?}");
+        }
+        let (error, again) = after_run(&changed, false, |sheet| {
+            assert_eq!(headings(sheet)?, "Item|Item2|Column1|column12");
+            write(sheet, "F2", "Value", "Last")?;
+            assert_eq!(headings(sheet)?, "Item|Item2|Column1|column12|Last");
+            Ok(())
+        });
+        assert!(error.is_empty() && again.iter().any(|c| c.kind == "table" && c.address == "B2:F4"), "{error} {again:?}");
+        // Only another name, which no table with other cells tells of.
+        let (_, renamed) = after_run(&[], false, |sheet| write(sheet, "C2", "Value", "Count"));
+        assert!(renamed.iter().all(|c| c.kind != "table"));
+        let (error, _) = after_run(&renamed, false, |sheet| {
+            assert_eq!(headings(sheet)?, "Item|Count");
+            Ok(())
+        });
+        assert_eq!(error, "");
+    }
+
+    /// The table called `name`, or the workbook's tables for none.
+    fn table(sheet: &Variant, name: &str) -> VbaResult<Variant> {
+        let all = crate::tables::list_objects(sheet)?;
+        if name.is_empty() { Ok(all) } else { crate::control::index(&all, &[name.into()]) }
+    }
+
+    /// `ListObjects.Add(xlSrcRange, Range(address), , headings)`: the name it gets.
+    fn make(sheet: &Variant, address: &str, headings: i32) -> VbaResult<String> {
+        let range = crate::range::sheet_range(sheet, &address.into(), None)?;
+        let args = vec![Variant::Long(1), range, Variant::Missing, Variant::Long(headings)];
+        let made = call(&table(sheet, "")?, "add", args, vec![])?;
+        Ok(crate::convert::c_str(&crate::tables::display_name(&made)?)?.to_string_lossy())
+    }
+
+    fn shown(changed: &[super::super::ChangedCell]) -> Vec<String> {
+        changed.iter().filter(|c| c.kind == "table").map(|c| format!("{}!{} {}", c.sheet, c.address, c.value)).collect()
+    }
+
+    #[test]
+    fn tables_are_made_and_a_later_run_has_them() {
+        let (error, changed) = after_run(&[], false, |sheet| {
+            write(sheet, "F2", "Value", "Tax")?;
+            write(sheet, "F3:G4", "Value", "1")?;
+            assert_eq!(make(sheet, "F2:G4", 1)?, "Table2");
+            assert_eq!(make(sheet, "J2:K3", 2)?, "Table3");
+            call(&table(sheet, "Table2")?, "unlist", vec![], vec![])?;
+            // Its number isn't used again.
+            assert_eq!(make(sheet, "F2:G4", 1)?, "Table4");
+            Ok(())
+        });
+        assert_eq!((error.as_str(), shown(&changed)), ("", vec!["Data!J2:K4 Table3".to_string(), "Data!F2:G4 Table4".to_string()]), "{changed:?}");
+        let (error, _) = after_run(&changed, false, |sheet| {
+            write(sheet, "H2", "Value", "Last")?;
+            let columns = crate::tables::list_columns(&table(sheet, "Table4")?)?;
+            let Variant::Object(crate::variant::Object::List(columns)) = &columns else { panic!("{columns:?}") };
+            assert_eq!(columns.items().unwrap_or_default().len(), 3);
+            Ok(())
+        });
+        assert_eq!(error, "");
+        let (error, changed) = after(|sheet| make(sheet, "C4:D9", 1).map(|_| ()));
+        assert!(error.starts_with("A table can't overlap another table.") && changed.is_empty(), "{error} {changed:?}");
+    }
+
+    #[test]
+    fn tables_get_names_and_sizes_and_go() {
+        let (error, renamed) = after_run(&[], false, |sheet| {
+            let_member(&table(sheet, "Sales")?, "name", vec![], &"Orders".into(), false)?;
+            assert!(table(sheet, "Sales").is_err());
+            Ok(())
+        });
+        assert_eq!((error.as_str(), shown(&renamed)), ("", vec!["!Orders Sales".to_string(), "Data!B2:C4 Orders".to_string()]));
+        let resize = |sheet: &Variant, name: &str, address: &str| {
+            call(&table(sheet, name)?, "resize", vec![crate::range::sheet_range(sheet, &address.into(), None)?], vec![]).map(|_| ())
+        };
+        let (error, resized) = after_run(&renamed, false, |sheet| resize(sheet, "Orders", "B2:D6"));
+        assert_eq!((error.as_str(), shown(&resized)), ("", vec!["!Orders Sales".to_string(), "Data!B2:D6 Orders".to_string()]));
+        for address in ["B3:C5", "B2:C2", "E2:F4"] {
+            assert!(!after(|sheet| resize(sheet, "Sales", address)).0.is_empty(), "{address}");
+        }
+        let (error, gone) = after_run(&[], false, |sheet| call(&table(sheet, "Sales")?, "unlist", vec![], vec![]).map(|_| ()));
+        assert_eq!((error.as_str(), shown(&gone)), ("", vec!["! Sales".to_string()]));
+        // The next value below it is one of a cell.
+        let (error, changed) = after_run(&gone, false, |sheet| write(sheet, "B5", "Value", "Plum"));
+        assert_eq!((error.as_str(), shown(&changed)), ("", vec!["! Sales".to_string()]));
+    }
+
+    #[test]
+    fn a_new_table_gets_the_first_number_that_is_free() {
+        let mut names = super::super::formulas::Names::default();
+        names.numbers.extend([1, 3]);
+        assert_eq!([names.next_number(), names.next_number()], [2, 4]);
+    }
+
+    #[test]
+    fn a_row_of_totals_holds_texts_and_is_not_filled() {
+        let (error, changed) = after_run(&[], true, |sheet| write(sheet, "C4", "Value", "12"));
+        assert!(error.is_empty() && changed.iter().any(|c| (c.kind.as_str(), c.address.as_str(), c.value.as_str()) == ("text", "C4", "12")), "{error} {changed:?}");
+        let fill = |sheet: &Variant| crate::objects::call(&crate::range::sheet_range(sheet, &"C3:C4".into(), None)?, "filldown", vec![], vec![]).map(|_| ());
+        let (error, _) = after_run(&[], true, fill);
+        assert!(error.contains("row of totals"), "{error}");
+        assert_eq!(after_run(&[], false, fill).0, "");
+    }
+
     #[test]
     fn what_a_table_cannot_follow_stops_the_macro() {
         for (address, member, value, why) in [
-            ("D3", "Value", "x", "add a column"),
-            ("D2", "Value", "Price", "add a column"),
-            ("C2", "Value", "Count", "rename a column"),
+            ("D2", "Formula", "=C4*2", "which text"),
+            ("C2", "Value", "12345678901", "so long a number"),
             ("C5", "Formula", "=C4*2", "written just below"),
         ] {
             // Whatever the macro's `On Error` says: the cell is written.
@@ -644,7 +904,8 @@ mod tests {
         for (address, member, why) in [
             ("B3", "delete", "in a table on your worksheet"),
             ("B2:C2", "delete", "the headings"),
-            ("B1:B9", "delete", "the columns of"),
+            ("B1:B9", "delete", "in a table on your worksheet"),
+            ("A1:D9", "delete", "all columns of"),
             ("B3", "removeduplicates", "give all of its cells"),
             ("B3:C3", "cut", "in a table"),
         ] {

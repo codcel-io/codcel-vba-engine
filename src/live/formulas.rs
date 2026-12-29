@@ -312,9 +312,11 @@ impl<'a> Text<'a> {
 
     /// `[Price]`, with the brackets in it.
     fn brackets(&mut self) -> &'a str {
-        let mut depth = 0;
+        let (mut depth, mut escaped) = (0, false);
         let end = self.rest().char_indices().find(|(_, c)| {
-            depth += i32::from(*c == '[') - i32::from(*c == ']');
+            let is_plain = !escaped;
+            escaped = is_plain && *c == '\'';
+            depth += i32::from(is_plain && *c == '[') - i32::from(is_plain && *c == ']');
             depth == 0
         });
         self.take(end.map_or(self.rest().len(), |(at, _)| at + 1))
@@ -530,6 +532,17 @@ impl NamedCells {
 pub(super) struct Names {
     named: std::collections::HashMap<String, NamedCells>,
     pub(super) tables: Vec<LiveTable>,
+    /// The numbers of the tables there have been, also of those that are gone.
+    pub(super) numbers: std::collections::BTreeSet<u32>,
+}
+
+impl Names {
+    /// The number of a new table: the first one that is free.
+    pub(super) fn next_number(&mut self) -> u32 {
+        let id = (1..).find(|n| !self.numbers.contains(n)).unwrap_or_default();
+        self.numbers.insert(id);
+        id
+    }
 }
 
 impl std::ops::Deref for Names {
@@ -583,7 +596,10 @@ impl LiveWorkbook {
 
     /// The names and tables, with the cells they had when the workbook was saved.
     pub(super) fn saved_names(&self) -> Arc<Names> {
-        self.saved_names.get_or_init(|| Arc::new(Names { named: self.read_names(), tables: self.saved_tables() })).clone()
+        self.saved_names.get_or_init(|| {
+            let tables = self.saved_tables();
+            Arc::new(Names { named: self.read_names(), numbers: tables.iter().map(|t| t.id).collect(), tables })
+        }).clone()
     }
 
     fn read_names(&self) -> std::collections::HashMap<String, NamedCells> {
@@ -697,6 +713,10 @@ impl Parsed {
     }
 }
 
+/// What the text of an array formula starts with, `FormulaArray = "=SUM(A1:A9*2)"`: it stays with the formula when
+/// that is copied or moved. As `codcel_vba::convert::ARRAY`.
+pub(super) const ARRAY: char = '\u{E001}';
+
 /// The start of the pattern of a text given to `Evaluate`, as in the generator.
 const OF_EVALUATED: &str = "«evaluate»";
 
@@ -704,6 +724,11 @@ impl NewFormula {
     /// Whether it is a text given to `Evaluate`, which Excel calculates as an array formula.
     fn is_evaluated(&self) -> bool {
         self.parsed.pattern.starts_with(OF_EVALUATED)
+    }
+
+    /// Whether the macro wrote it with `FormulaArray`.
+    pub(super) fn is_array(&self) -> bool {
+        self.text.starts_with(ARRAY)
     }
 
     /// The sheets it names.
@@ -966,7 +991,8 @@ impl LiveWorkbook {
                 sheet + &reference.written(at, r1c1)
             }
         };
-        new.parsed.parts.iter().map(written).collect()
+        let text: String = new.parsed.parts.iter().map(written).collect();
+        text.strip_prefix(ARRAY).map(str::to_string).unwrap_or(text)
     }
 
     /// The cells a new formula refers to, each with its sheet.
@@ -982,6 +1008,10 @@ impl LiveWorkbook {
     /// which: that decides whether its value is a Date. Only for a cell without a format, or with
     /// one that values replace.
     pub(super) fn format_for(&self, new: &NewFormula, sheet: usize, at: Place) -> Option<(Look, Option<String>)> {
+        // Excel gives a cell none for an array formula.
+        if new.is_array() {
+            return None;
+        }
         let format = self.state().written.known[new.which].format;
         self.taken(format, &self.referred_by(new, sheet, at)).unwrap_or_default()
     }
@@ -1059,6 +1089,11 @@ impl Calculation {
     /// The value of a cell with a formula the macro wrote.
     pub(super) fn of_new(self: &Arc<Self>, book: &LiveWorkbook, key: Key, new: &NewFormula) -> VbaResult<Value> {
         let formula = book.state().written.known[new.which];
+        match book.is_beside_rows(&new.text, key.1) {
+            None => {}
+            Some(true) => return Ok(Value::Error(ExcelError::Value)),
+            Some(false) => return Err(book.stop_new(key, new, "it refers to the row it is in of a table that hasn't got it")),
+        }
         let cells = book.referred_by(new, key.0, key.1);
         for (number, area) in formula.missed {
             let Some((sheet, whole)) = cells.get(*number) else { continue };
@@ -1096,15 +1131,19 @@ impl Calculation {
             let cells = cells.iter().zip(&new.parsed.references).map(|(cells, r)| of(cells, r.takes)).collect();
             Reader { by: self.clone(), input, cells, values: new.values.clone(), used, failed: Mutex::default() }
         });
-        let result = super::wait((book.calculate)(&reader.input, WRITTEN, new.which as u32 + 1, if new.is_evaluated() { 2 } else { 1 }));
+        let result = super::wait((book.calculate)(&reader.input, WRITTEN, new.which as u32 + 1, if new.is_evaluated() || new.is_array() { 2 } else { 1 }));
         let failed = reader.failed.lock().unwrap_or_else(PoisonError::into_inner).take();
         if let Some(why) = failed {
             return Err(book.stop_new(key, new, &why));
         }
+        // A blank cell shows as 0 where a formula gives it.
+        let shown = |value: Value| if new.is_array() && matches!(value, Value::None) { Value::F64(0.0) } else { value };
         match super::plain(result.unwrap_or_else(|e| Value::Error(ExcelError::from_err(e.as_ref())))) {
-            Value::AreaValue(rows) if rows.len() == 1 && rows[0].len() == 1 => Ok(rows[0][0].clone()),
-            Value::VecValue(values) if values.len() == 1 => Ok(values[0].clone()),
+            Value::AreaValue(rows) if rows.len() == 1 && rows[0].len() == 1 => Ok(shown(rows[0][0].clone())),
+            Value::VecValue(values) if values.len() == 1 => Ok(shown(values[0].clone())),
             value @ (Value::AreaValue(_) | Value::VecValue(_)) if new.is_evaluated() => Ok(value),
+            // The cell shows the first.
+            value @ (Value::AreaValue(_) | Value::VecValue(_)) if new.is_array() => Ok(shown(super::calculation::first(value))),
             Value::AreaValue(_) | Value::VecValue(_) => Err(book.stop_new(key, new, "it gives more than one value")),
             value => Ok(value),
         }

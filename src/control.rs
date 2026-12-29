@@ -235,7 +235,6 @@ pub enum ObjectType {
     ListObject,
     ListColumn,
     ListRow,
-    /// No object converted code can hold: always False.
     Workbook,
 }
 
@@ -265,6 +264,7 @@ pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
                         | Object::SubMatches(_)
                         | Object::Application
                         | Object::WorksheetFunction
+                        | Object::Workbook
                         | Object::List(_)
                         | Object::Name(_)
                         | Object::Net(_)
@@ -276,6 +276,7 @@ pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
                 ObjectType::Object
             )
             | (Variant::Object(Object::Application), ObjectType::Application)
+            | (Variant::Object(Object::Workbook), ObjectType::Workbook)
             | (Variant::Object(Object::WorksheetFunction), ObjectType::WorksheetFunction)
     );
     Variant::Boolean(is)

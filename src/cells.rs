@@ -121,6 +121,10 @@ struct SheetCells {
     filter: Option<(Area, bool)>,
     /// Those of its tables, with the table's name.
     table_filters: Vec<(Area, bool, String)>,
+    /// The numbers the file has for the tables, which Excel names new ones by.
+    table_ids: Vec<(u32, String)>,
+    /// The tables whose row of totals was hidden when the workbook was saved.
+    had_totals: Vec<String>,
     merged: Vec<Area>,
     notes: Vec<((u32, u32), Note)>,
     links: Vec<Link>,
@@ -212,6 +216,15 @@ impl CellFacts {
     /// The cells with a format of their own.
     pub(crate) fn styled(&self, sheet: &str) -> Vec<Area> {
         self.sheet(sheet).map(|s| s.looks.iter().filter(|(_, style)| *style != 0).map(|(area, _)| *area).collect()).unwrap_or_default()
+    }
+
+    /// The number the file has for a table.
+    pub(crate) fn table_id(&self, table: &str) -> Option<u32> {
+        self.sheets.iter().flat_map(|sheet| &sheet.table_ids).find(|(_, name)| name == table).map(|(id, _)| *id)
+    }
+
+    pub(crate) fn had_totals(&self, table: &str) -> bool {
+        self.sheets.iter().any(|sheet| sheet.had_totals.iter().any(|name| name == table))
     }
 
     /// The formula a table's column has for new rows, as the file has it.
@@ -394,6 +407,8 @@ impl SheetCells {
             "calculated" => self.calculated.push((text(1), number(2) as usize, text(3))),
             "filter" => self.filter = Some((area, is(5))),
             "tablefilter" => self.table_filters.push((area, is(5), text(6))),
+            "tableid" => self.table_ids.push((number(1), text(2))),
+            "hadtotals" => self.had_totals.push(text(1)),
             "macrosmay" => self.macros_may = true,
             "editranges" => self.edit_ranges = true,
             "protection" => self.protection = Some((text(1), text(2))),
@@ -554,7 +569,7 @@ impl Place<'_> {
     /// The formula of a cell, or the one a macro has written over it.
     fn formula(&self, row: u32, column: u32) -> Option<(Cow<'_, str>, bool)> {
         if let Some(new) = self.sheet.live().and_then(|live| live.new_formula(row, column, false)) {
-            return Some((new.into(), false));
+            return Some((new.into(), self.sheet.live().is_some_and(|live| live.is_new_array(row, column))));
         }
         let gone = self.sheet.live().is_some_and(|live| live.is_overwritten(row, column));
         if gone { None } else { self.cells.formula(row, column).map(|(formula, entered)| (formula.into(), entered)) }
@@ -570,10 +585,13 @@ impl Place<'_> {
             let (top, left) = r.origin?;
             Some((top, left, top + r.rows().max(1) as u32 - 1, left + r.columns().max(1) as u32 - 1))
         }));
+        // A macro may have written beyond the cells saved.
+        let written = self.sheet.live().and_then(|_| self.sheet.extent()).unwrap_or_default();
+        let last = (self.cells.last.0.max(written.0), self.cells.last.1.max(written.1));
         let mut cells = Vec::new();
         for (top, left, bottom, right) in areas {
-            let bottom = bottom.min(top.max(self.cells.last.0 + 1));
-            let right = right.min(left.max(self.cells.last.1 + 1));
+            let bottom = bottom.min(top.max(last.0 + 1));
+            let right = right.min(left.max(last.1 + 1));
             cells.extend((top..=bottom).flat_map(|row| (left..=right).map(move |column| (row, column))));
         }
         cells
@@ -661,6 +679,14 @@ pub fn formula(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
             None => constant(value),
         })
     })
+}
+
+/// `r.FormulaArray`: as `Formula` for one cell. For several with one formula each, Null when they aren't in one array.
+pub fn formula_array(target: &Variant) -> VbaResult<Variant> {
+    if place(target)?.is_one() {
+        return formula(target, false);
+    }
+    Err(VbaError::with_description(1004, "Codcel can read the FormulaArray of one cell"))
 }
 
 /// `r.HasFormula`; `r.HasArray` (`array`). Null when some cells do and some don't.

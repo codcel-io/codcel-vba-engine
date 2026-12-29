@@ -10,6 +10,7 @@ use super::formulas::{has_name, Lost, Names, NewFormula, Parsed};
 use super::moves::{areas, failed, is_one, Content, Paste, Put, LAST_COLUMN, LAST_ROW, NO_OPERATION, PASTE_ALL};
 use super::references::references;
 use super::select::whole;
+use super::tables::LiveTable;
 use super::{unreadable, within, Area, LiveSheet, LiveWorkbook, Place, State};
 use crate::entry::Look;
 use crate::error::VbaResult;
@@ -42,17 +43,24 @@ pub(crate) struct Shift {
     from_after: bool,
     /// The rows of a table that gets the new rows, without its headings.
     pub(super) grows: Option<Area>,
+    /// The cells of a table that gets the new columns wherever they are, also before its first or after its last.
+    pub(super) adds: Option<Area>,
 }
 
 impl Shift {
     pub(super) fn new(sheet: usize, area: Area, down: bool, insert: bool, from_after: bool) -> Shift {
         let (first, left, last, right) = if down { area } else { (area.1, area.0, area.3, area.2) };
-        Shift { sheet, down, first, count: last - first + 1, band: (left, right), insert, from_after, grows: None }
+        Shift { sheet, down, first, count: last - first + 1, band: (left, right), insert, from_after, grows: None, adds: None }
     }
 
     /// A row added to a table, or deleted from it.
     pub(super) fn of_table(sheet: usize, row: Area, body: Area, insert: bool) -> Shift {
         Shift { grows: insert.then_some(body), ..Shift::new(sheet, row, true, insert, row.0 == body.0) }
+    }
+
+    /// A column added to the table with the cells `table`.
+    pub(super) fn of_column(sheet: usize, column: Area, table: Area) -> Shift {
+        Shift { adds: Some(table), ..Shift::new(sheet, column, false, true, column.1 == table.1) }
     }
 
     pub(super) fn is_insert(&self) -> bool {
@@ -188,7 +196,7 @@ impl Shift {
     }
 }
 
-fn meet(a: &Area, b: &Area) -> bool {
+pub(super) fn meet(a: &Area, b: &Area) -> bool {
     a.0 <= b.2 && b.0 <= a.2 && a.1 <= b.3 && b.1 <= a.3
 }
 
@@ -329,22 +337,30 @@ impl LiveWorkbook {
                 Ok(now) if now == (table.on, table.table.area) => continue,
                 Ok(_) => {}
             }
-            let lower = name.to_lowercase();
-            if self.facts.reads_name(&lower) {
-                return refused(format!("a function of the workbook's VBA reads the table {name}, which would change"));
-            }
-            if fixed.of_arrays.contains(&lower) {
-                return refused(format!("an array formula refers to the table {name}, which would change"));
-            }
-            // A name for a table's column, `=Sales[Units]`, matters when a formula uses it.
-            let of_it: HashSet<String> = fixed.of_names.iter().filter(|(_, words)| words.contains(&lower)).map(|(name, _)| name.clone()).collect();
-            if of_it.is_empty() {
-                continue;
-            }
-            let is_used = |words: &Vec<String>| words.iter().any(|word| of_it.contains(word));
-            if fixed.of_names.iter().any(|(_, words)| is_used(words)) || is_used(&fixed.of_arrays) || of_it.iter().any(|name| self.facts.reads_name(name)) || self.formula_texts().iter().any(|(.., text)| has_name(text, &of_it)) {
-                return refused(format!("a name that is used refers to the table {name}, which would change"));
-            }
+            self.check_table(name, &format!("{what} these cells: they are of the table"))?;
+        }
+        Ok(())
+    }
+
+    /// An error when something else than a formula in a cell uses a table that would change. `what` is for the error.
+    pub(super) fn check_table(&self, name: &str, what: &str) -> VbaResult<()> {
+        let refused = |why: &str| Err(failed(&format!("Codcel can't {what} {name}: {why}")));
+        let fixed = self.fixed.get_or_init(|| self.fixed());
+        let lower = name.to_lowercase();
+        if self.facts.reads_name(&lower) {
+            return refused("a function of the workbook's VBA reads it");
+        }
+        if fixed.of_arrays.contains(&lower) {
+            return refused("an array formula refers to it");
+        }
+        // A name for a table's column, `=Sales[Units]`, matters when a formula uses it.
+        let of_it: HashSet<String> = fixed.of_names.iter().filter(|(_, words)| words.contains(&lower)).map(|(name, _)| name.clone()).collect();
+        if of_it.is_empty() {
+            return Ok(());
+        }
+        let is_used = |words: &Vec<String>| words.iter().any(|word| of_it.contains(word));
+        if fixed.of_names.iter().any(|(_, words)| is_used(words)) || is_used(&fixed.of_arrays) || of_it.iter().any(|name| self.facts.reads_name(name)) || self.formula_texts().iter().any(|(.., text)| has_name(text, &of_it)) {
+            return refused("a name that is used refers to it");
         }
         Ok(())
     }
@@ -410,11 +426,18 @@ impl LiveWorkbook {
     pub(super) fn with_names(
         &self, area_of: &dyn Fn(usize, Area) -> Result<(usize, Area), Lost>, change: impl FnOnce(&HashSet<String>) -> VbaResult<()>,
     ) -> VbaResult<()> {
+        self.with_tables(area_of, &[], change)
+    }
+
+    /// The same, with tables that have other columns after it.
+    pub(super) fn with_tables(
+        &self, area_of: &dyn Fn(usize, Area) -> Result<(usize, Area), Lost>, tables: &[(usize, &LiveTable)], change: impl FnOnce(&HashSet<String>) -> VbaResult<()>,
+    ) -> VbaResult<()> {
         let before = {
             let state = self.state();
             (state.names.clone(), state.moved_names.clone())
         };
-        let names = self.move_names(area_of);
+        let names = self.move_names(area_of, tables);
         let done = change(&names);
         if done.is_err() && !names.is_empty() {
             let mut state = self.state();
@@ -495,7 +518,7 @@ impl LiveWorkbook {
 
     /// Whether a new formula is the one its cell was saved with, calculated again because it has a name.
     pub(super) fn is_as_saved(&self, key: (usize, Place), new: &NewFormula) -> bool {
-        self.has_moved_name(&new.text) && self.saved_text(key).is_some_and(|saved| super::moves::same_formula(&saved.0, &new.text))
+        self.has_moved_name(&new.text) && self.saved_text(key).is_some_and(|saved| self.is_shown_as(&new.text, &saved.0, key))
     }
 
     /// Whether a formula has a name whose cells aren't those it had when the workbook was saved.
@@ -504,8 +527,9 @@ impl LiveWorkbook {
         !state.moved_names.is_empty() && has_name(formula, &state.moved_names)
     }
 
-    /// Gives the names the cells that `area_of` makes of theirs, and says which names that changes.
-    pub(super) fn move_names(&self, area_of: &dyn Fn(usize, Area) -> Result<(usize, Area), Lost>) -> HashSet<String> {
+    /// Gives the names the cells that `area_of` makes of theirs, and says which names that changes. `tables` are
+    /// those that become others.
+    fn move_names(&self, area_of: &dyn Fn(usize, Area) -> Result<(usize, Area), Lost>, tables: &[(usize, &LiveTable)]) -> HashSet<String> {
         let names = self.names();
         let mut changed = HashSet::new();
         let mut now: Names = (*names).clone();
@@ -523,6 +547,10 @@ impl LiveWorkbook {
                     changed.insert(table.table.name.to_lowercase());
                 }
             }
+        }
+        for (which, table) in tables {
+            now.tables[*which] = LiveTable::clone(table);
+            changed.insert(table.table.name.to_lowercase());
         }
         if !changed.is_empty() {
             self.set_names(now);
@@ -545,8 +573,9 @@ impl LiveWorkbook {
         text
     }
 
-    /// Moves the cells and changes the formulas and names, or nothing when one of them can't be.
-    pub(super) fn shift(&self, shift: Shift) -> VbaResult<()> {
+    /// Moves the cells and changes the formulas and names, or nothing when one of them can't be. Gives the cells of
+    /// the headings that new columns of tables get.
+    pub(super) fn shift(&self, shift: Shift) -> VbaResult<Vec<Area>> {
         let what = if shift.insert { "insert" } else { "delete" };
         self.open(shift.sheet)?;
         // The table that gets new rows, and which.
@@ -563,9 +592,12 @@ impl LiveWorkbook {
         self.check_shift(&shift, what)?;
         // The new texts are looked for with the names as they will be.
         let area_of = |on: usize, area: Area| shift.area(on, area).map(|area| (on, area)).ok_or(Lost::Cells);
-        self.with_names(&area_of, |names| self.shift_with(shift, what, names))?;
-        let Some(grows) = grows else { return Ok(()) };
-        self.rows_inserted(grows).map_err(|error| {
+        let recolumned = self.recolumned(&shift)?;
+        recolumned.iter().try_for_each(|change| self.check_recolumned(change, &shift))?;
+        let tables: Vec<(usize, &LiveTable)> = recolumned.iter().map(|change| (change.which, &change.now)).collect();
+        self.with_tables(&area_of, &tables, |names| self.shift_with(shift, what, names))?;
+        let new = self.put_headings(&recolumned).and_then(|new| grows.map_or(Ok(()), |grows| self.rows_inserted(grows)).map(|()| new));
+        new.map_err(|error| {
             self.state().stopped.get_or_insert(error);
             crate::error::VbaError::new(crate::error::ENDED)
         })
@@ -818,6 +850,9 @@ impl LiveSheet {
             }
         }
         let down = self.way(&places, way, false)?;
+        if !down {
+            places = places.into_iter().map(|area| self.whole_table_columns(area)).collect();
+        }
         let places = apart(places, down)?;
         if let Some(which) = places.iter().find_map(|area| self.book.emptied(self.at, *area)) {
             if places.len() > 1 {
@@ -832,7 +867,7 @@ impl LiveSheet {
             if self.book.hidden(self.at, |hidden| hidden.may_lose_criteria(&shift)) {
                 return Err(failed("Codcel doesn't know which columns the workbook was saved filtered by, so it can't delete one of the filter"));
             }
-            self.book.shift(shift)?;
+            self.delete_columns(shift)?;
         }
         // Without one of its columns the filter is applied again.
         if self.has_filter("") && self.filtered_by() < filtered_by {
@@ -897,8 +932,13 @@ impl LiveSheet {
         let Some((source, from)) = copied else {
             let down = self.way(&places, way, true)?;
             places = apart(places, down)?;
+            let of_tables: Vec<(bool, bool)> = places.iter().map(|area| if down { (false, false) } else { self.inserts_at_table(*area) }).collect();
+            if places.len() > 1 && of_tables.iter().any(|(_, widens)| *widens) {
+                return Err(failed("Codcel can't insert several columns apart in a table"));
+            }
+            let mut headings = Vec::new();
             for area in places.iter().rev() {
-                self.book.shift(Shift::new(self.at, *area, down, true, from_after))?;
+                headings.extend(self.book.shift(Shift::new(self.at, *area, down, true, from_after))?);
             }
             // Each area has its own event once all are there, where it is then.
             let mut now = Vec::new();
@@ -908,7 +948,8 @@ impl LiveSheet {
                 now.push((area.0 + rows, area.1 + columns, area.2 + rows, area.3 + columns));
                 before += if down { area.2 - area.0 } else { area.3 - area.1 } + 1;
             }
-            return now.iter().rev().try_for_each(|area| self.book.raise(Event::Change, self.at, &[*area]));
+            now.iter().rev().chain(&headings).try_for_each(|area| self.book.raise(Event::Change, self.at, &[*area]))?;
+            return if of_tables.iter().any(|(moves, _)| *moves) { self.raise_active() } else { Ok(()) };
         };
         let ([from], [to]) = (&from[..], &places[..]) else { return Err(failed("Codcel can't insert cells copied from, or to, more than one area")) };
         let (from, to) = (*from, *to);
@@ -924,6 +965,10 @@ impl LiveSheet {
             return Err(failed("Codcel can't tell which way Excel moves the cells: give Shift"));
         }
         let shift = Shift::new(self.at, own, is_down(own, way, true)?, true, false);
+        if !shift.down && self.inserts_at_table(own).1 {
+            self.raise_active()?;
+            return Err(failed("Insert method of Range class failed"));
+        }
         let source_now = shift.area(source, from).filter(|now| size(*now) == size(from));
         let source_now = source_now.ok_or_else(|| failed("Codcel can't insert copied cells among themselves"))?;
         self.book.shift(shift)?;
@@ -942,6 +987,12 @@ impl LiveSheet {
 }
 
 impl LiveSheet {
+    /// `SelectionChange` for the active cell, which Excel raises once columns are inserted at a table.
+    fn raise_active(&self) -> VbaResult<()> {
+        let (row, column) = self.book.state().sheets[self.at].selected.cell;
+        self.book.raise(Event::SelectionChange, self.at, &[(row, column, row, column)])
+    }
+
     /// `Rows(2).Cut`, then `Rows(6).Insert`: the rows (or columns) go there, and those between move up.
     fn insert_cut(&self, (source, from): (usize, &[Area]), to: &[Area]) -> VbaResult<()> {
         let ([from], [to]) = (from, to) else { return Err(failed("Codcel can't insert cells cut from, or to, more than one area")) };
@@ -975,7 +1026,7 @@ impl LiveSheet {
             let go = || {
                 let now = blank.moved(*from).ok_or_else(|| failed("Codcel can't insert the cells"))?;
                 self.book.cut((self.at, now), (self.at, area((at, at))))?;
-                self.book.shift(Shift::new(self.at, now, down, false, false))
+                self.book.shift(Shift::new(self.at, now, down, false, false)).map(|_| ())
             };
             go().map_err(|error| {
                 self.book.state().stopped.get_or_insert(error);

@@ -162,8 +162,23 @@ pub fn unable_to_get(function: &str) -> VbaError {
 /// The function's result, or the Excel error it fails with. The outer error
 /// is a VBA error (438 for a function Excel doesn't have).
 pub(crate) fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant, ExcelError>> {
-    let arg = |i: usize| args.get(i).cloned().unwrap_or(Variant::Missing);
     let lower = name.to_ascii_lowercase();
+    // A blank criterion is 0, and doesn't count blank cells.
+    let is_criterion = |i: usize| match lower.as_str() {
+        "countif" | "sumif" | "averageif" => i == 1,
+        "countifs" => i % 2 == 1,
+        "sumifs" | "averageifs" | "maxifs" | "minifs" => i > 0 && i.is_multiple_of(2),
+        _ => false,
+    };
+    let is_blank = |(i, arg): (usize, &Variant)| is_criterion(i) && size_of(args, i) == (1, 1) && single(arg) == Variant::Empty;
+    let with_zeros: Vec<Variant>;
+    let args = if args.iter().enumerate().any(is_blank) {
+        with_zeros = args.iter().enumerate().map(|(i, arg)| if is_blank((i, arg)) { Variant::Double(0.0) } else { arg.clone() }).collect();
+        &with_zeros[..]
+    } else {
+        args
+    };
+    let arg = |i: usize| args.get(i).cloned().unwrap_or(Variant::Missing);
     if let Some(result) = arrays::call(&lower, args) {
         return Ok(result);
     }

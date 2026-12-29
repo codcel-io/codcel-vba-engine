@@ -26,6 +26,9 @@ const DYNAMIC: i32 = 11;
 const ABOVE_AVERAGE: i32 = 33;
 const BELOW_AVERAGE: i32 = 34;
 
+/// The name of the filter of `AdvancedFilter`, which no table can have.
+pub(super) const ADVANCED: &str = "\u{1}";
+
 const FAILED: &str = "AutoFilter method of Range class failed";
 
 /// Rows or columns as sorted runs, no two next to each other: the first and last of each.
@@ -121,16 +124,21 @@ pub(super) struct Filter {
     /// The workbook was saved with criteria, which aren't known.
     saved: bool,
     /// The rows it hides.
-    hides: Lines,
+    pub(super) hides: Lines,
 }
 
 impl Filter {
-    fn new(table: &str, area: Area) -> Filter {
+    pub(super) fn new(table: &str, area: Area) -> Filter {
         Filter { table: table.to_string(), area, fields: BTreeMap::new(), saved: false, hides: Lines::default() }
     }
 
+    /// Whether it is the sheet's own or that of `AdvancedFilter`.
+    fn is_of_sheet(&self) -> bool {
+        self.table.is_empty() || self.table == ADVANCED
+    }
+
     fn is_on(&self) -> bool {
-        self.saved || !self.fields.is_empty()
+        self.saved || !self.fields.is_empty() || self.table == ADVANCED
     }
 }
 
@@ -164,12 +172,12 @@ impl Hidden {
     }
 
     fn note_several(&mut self) {
-        let of_tables = self.filters.iter().filter(|filter| filter.is_on() && !filter.table.is_empty()).count();
-        self.several |= of_tables > 1 || (of_tables == 1 && self.filter("").is_some());
+        let of_tables = self.filters.iter().filter(|filter| filter.is_on() && !filter.is_of_sheet()).count();
+        self.several |= of_tables > 1 || (of_tables == 1 && self.filters.iter().any(Filter::is_of_sheet));
     }
 
     /// The filter of a table, or with no name of the sheet.
-    fn filter(&self, table: &str) -> Option<&Filter> {
+    pub(super) fn filter(&self, table: &str) -> Option<&Filter> {
         self.filters.iter().find(|filter| filter.table.eq_ignore_ascii_case(table))
     }
 
@@ -177,11 +185,48 @@ impl Hidden {
         self.filters.iter().position(|filter| filter.table.eq_ignore_ascii_case(table)).map(|at| self.filters.remove(at))
     }
 
+    /// The filter of a new table, without criteria.
+    pub(super) fn add_filter(&mut self, table: &str, area: Area) {
+        self.take_filter(table);
+        self.filters.push(Filter::new(table, area));
+        self.note_several();
+    }
+
+    pub(super) fn rename_filter(&mut self, from: &str, to: &str) {
+        if let Some(filter) = self.filters.iter_mut().find(|filter| filter.table.eq_ignore_ascii_case(from)) {
+            filter.table = to.to_string();
+        }
+    }
+
+    /// Takes the filter of a table away, whose rows with the cells `area` show again.
+    pub(super) fn drop_filter(&mut self, table: &str, area: Area) {
+        let Some(filter) = self.take_filter(table) else { return };
+        if filter.is_on() {
+            self.mode = false;
+            self.show_all(area);
+        }
+    }
+
     fn set_filter(&mut self, filter: Filter) {
         self.take_filter(&filter.table);
         self.mode = filter.is_on();
         self.filters.push(filter);
         self.note_several();
+    }
+
+    /// Shows the rows again that `AdvancedFilter` left out; says whether there was one.
+    pub(super) fn drop_advanced(&mut self) -> bool {
+        let Some(filter) = self.take_filter(ADVANCED) else { return false };
+        self.mode = false;
+        self.show_all(filter.area);
+        true
+    }
+
+    /// Hides the rows of a filter that don't pass, and shows its others.
+    pub(super) fn apply(&mut self, filter: Filter) {
+        self.show_all(filter.area);
+        self.rows = Lines::of(self.rows.0.iter().chain(&filter.hides.0).copied());
+        self.set_filter(filter);
     }
 
     pub(super) fn has_criteria(&self) -> bool {
@@ -259,7 +304,11 @@ impl Hidden {
         let moved = |(first, last): (u32, u32)| shift.moved((first, 1, last, LAST_COLUMN)).map(|a| (a.0, a.2));
         let heading = shift.moved((filter.area.0, filter.area.1, filter.area.0, filter.area.3));
         match shift.moved(filter.area).filter(|_| heading.is_some()) {
-            Some(area) => {
+            Some(mut area) => {
+                if !filter.table.is_empty() && shift.adds.is_some_and(|own| (own.0, own.1) == (filter.area.0, filter.area.1)) {
+                    // A new first column is one of the table's.
+                    area.1 = filter.area.1;
+                }
                 if shift.is_whole() && shift.down {
                     filter.hides = filter.hides.moved(moved);
                     shift.inserted().into_iter().for_each(|(first, last)| filter.hides.set(first, last, false));
@@ -282,7 +331,7 @@ impl Hidden {
 
     /// Whether `shift` would delete a column of the filter the workbook was saved with.
     pub(super) fn may_lose_criteria(&self, shift: &Shift) -> bool {
-        self.filters.iter().any(|filter| filter.saved && filter.table.is_empty() && !shift.down && !shift.is_beside(filter.area))
+        self.filters.iter().any(|filter| filter.saved && !shift.down && !shift.is_beside(filter.area))
     }
 }
 
@@ -640,6 +689,9 @@ impl LiveSheet {
         // Cells of a table filter that table.
         let first = areas(range)?.first().map_or((0, 0), |a| (a.0, a.1));
         let table = self.book.names().tables.iter().find(|t| t.on == self.at && super::within(&t.table.area, first)).map(|t| t.table.name.clone()).unwrap_or_default();
+        if table.is_empty() {
+            self.book.hidden(self.at, |hidden| hidden.drop_advanced());
+        }
         let old = self.book.hidden(self.at, |hidden| hidden.filter(&table).cloned());
         if slots.iter().all(Option::is_none) && old.is_some() {
             return self.no_filter(&table);
@@ -705,11 +757,7 @@ impl LiveSheet {
             }
         }
         filter.hides = Lines::of((top + 1..).zip(&shows).filter(|(_, shows)| !**shows).map(|(row, _)| (row, row)));
-        self.book.hidden(self.at, |hidden| {
-            hidden.show_all(filter.area);
-            hidden.rows = Lines::of(hidden.rows.0.iter().chain(&filter.hides.0).copied());
-            hidden.set_filter(filter);
-        });
+        self.book.hidden(self.at, |hidden| hidden.apply(filter));
         self.book.changed();
         Ok(())
     }
@@ -780,6 +828,10 @@ impl LiveSheet {
     pub(crate) fn show_all_data(&self) -> VbaResult<()> {
         self.check_one("ShowAllData")?;
         let table = self.active_table();
+        if table.is_empty() && !self.has_filter("") && !self.book.is_protected(self.at) && self.book.hidden(self.at, |hidden| hidden.drop_advanced()) {
+            self.book.changed();
+            return Ok(());
+        }
         if !table.is_empty() && !self.is_filter_on(&table) {
             return Err(failed("ShowAllData method of Worksheet class failed"));
         }
@@ -815,7 +867,12 @@ impl LiveSheet {
 
     /// How many columns the sheet is filtered by.
     pub(super) fn filtered_by(&self) -> usize {
-        self.book.hidden(self.at, |hidden| hidden.filter("").map_or(0, |filter| filter.fields.len()))
+        self.criteria_of("")
+    }
+
+    /// How many columns a table, or with no name the sheet, is filtered by.
+    pub(super) fn criteria_of(&self, table: &str) -> usize {
+        self.book.hidden(self.at, |hidden| hidden.filter(table).map_or(0, |filter| filter.fields.len()))
     }
 
     /// `ws.AutoFilter.ApplyFilter`.

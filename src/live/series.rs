@@ -38,19 +38,20 @@ struct Numbered {
 
 impl Numbered {
     fn of(text: &str) -> Option<Numbered> {
-        let start = text.trim_end_matches(|c: char| c.is_ascii_digit()).len();
-        let (before, digits, after) = if start < text.len() {
-            (&text[..start], &text[start..], "")
-        } else {
-            let end = text.len() - text.trim_start_matches(|c: char| c.is_ascii_digit()).len();
-            ("", &text[..end], &text[end..])
+        // The number at the start with a space after it, `1 of 3` and `1st of 3`; or else the one at the end.
+        let end = text.len() - text.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+        let ending = |digits: &str, after: &str| {
+            let ending = after.get(..2).filter(|e| after[e.len()..].chars().next().is_none_or(|c| !c.is_alphanumeric()));
+            digits.parse().is_ok_and(|number| ending.is_some_and(|e| e.eq_ignore_ascii_case(ending_of(number))))
         };
+        let is_first = end > 0 && (text[end..].starts_with(' ') || ending(&text[..end], &text[end..]));
+        let start = text.trim_end_matches(|c: char| c.is_ascii_digit()).len();
+        let (before, digits, after) = if is_first { ("", &text[..end], &text[end..]) } else { (&text[..start], &text[start..], "") };
         if digits.is_empty() || digits.len() > 15 {
             return None;
         }
         let number = digits.parse().ok()?;
-        let ending = after.get(..2).filter(|e| after[e.len()..].chars().next().is_none_or(|c| !c.is_alphanumeric()));
-        let ordinal = ending.is_some_and(|e| e.eq_ignore_ascii_case(ending_of(number)));
+        let ordinal = ending(digits, after);
         let after = if ordinal { &after[2..] } else { after };
         Some(Numbered { before: before.to_string(), number, digits: digits.len(), after: after.to_string(), ordinal })
     }
@@ -333,4 +334,21 @@ pub(super) fn extend(lines: &[Vec<Held>], kind: i32, count: usize, back: bool) -
         all.push(filled);
     }
     Ok(all)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_text_goes_on_by_one_of_its_numbers() {
+        let next = |text: &str| Numbered::of(text).map(|n| n.with(n.number + 1));
+        for (text, expected) in [
+            ("1 of 3", Some("2 of 3")), ("3rd of 4", Some("4th of 4")), ("12 x", Some("13 x")), ("1 - 2", Some("2 - 2")), ("2025 Q4", Some("2026 Q4")),
+            ("2025-01", Some("2025-02")), ("1of3", Some("1of4")), ("1: 2", Some("1: 3")), ("Week 1 of 5", Some("Week 1 of 6")), ("(1) 2", Some("(1) 3")),
+            ("1st", Some("2nd")), ("99", Some("100")), ("12-x", None), ("Net", None),
+        ] {
+            assert_eq!(next(text).as_deref(), expected, "{text}");
+        }
+    }
 }

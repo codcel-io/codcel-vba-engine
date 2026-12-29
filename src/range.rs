@@ -821,6 +821,8 @@ pub fn name(target: &Variant) -> VbaResult<Variant> {
     match target {
         Variant::Object(Object::List(list)) => list.name(),
         Variant::Object(Object::Name(name)) => Ok(name.name()),
+        Variant::Object(Object::Workbook) if crate::settings::current(|s| !s.workbook.name.is_empty()) => Ok(crate::facts::workbook_name()),
+        Variant::Object(Object::Workbook) => Err(crate::objects::member_of_workbook("Name")),
         Variant::Object(Object::Attached(attached)) => attached.call("name"),
         Variant::Object(Object::Shape(shape)) => shape.call("name", vec![], vec![]),
         Variant::Object(Object::Worksheet(sheet)) => {
@@ -842,6 +844,7 @@ pub fn parent(target: &Variant) -> VbaResult<Variant> {
             Some(sheet) => Ok(Variant::Object(Object::Worksheet(Worksheet { sheet: sheet.clone() }))),
             None => Err(VbaError::with_description(1004, "The range's sheet is not known")),
         },
+        Variant::Object(Object::Worksheet(_)) => Ok(Variant::Object(Object::Workbook)),
         _ if is_object(target) => Err(no_such_member()),
         _ => Err(not_a_range(target)),
     }

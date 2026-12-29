@@ -27,8 +27,16 @@ enum Since {
 
 /// The text with its case folded, and blanks for what is between quotes.
 fn plain(text: &str) -> String {
-    let mut quote = None;
+    let (mut quote, mut depth, mut escaped) = (None, 0, false);
     let hide = |c: char| {
+        // In `[Net '[x']]` the `'` comes before a character of the name.
+        if quote.is_none() && depth > 0 && (escaped || c == '\'') {
+            escaped = !escaped;
+            return " ".repeat(c.len_utf8());
+        }
+        if quote.is_none() {
+            depth += i32::from(c == '[') - i32::from(c == ']');
+        }
         let inside = quote.is_some();
         match quote {
             Some(q) if q == c => quote = None,
@@ -43,6 +51,19 @@ fn plain(text: &str) -> String {
 fn is_total(text: &str) -> bool {
     let plain = plain(text);
     NAMES.iter().any(|name| plain.contains(name))
+}
+
+/// Functions that give the error they are given.
+const PASS_ON: [&str; 27] = [
+    "", "SUM", "ROUND", "ROUNDUP", "ROUNDDOWN", "ABS", "INT", "MAX", "MIN", "PRODUCT", "AVERAGE", "SQRT", "MOD", "TEXT", "LEFT", "RIGHT", "MID", "LEN", "TRIM", "UPPER",
+    "LOWER", "PROPER", "VALUE", "YEAR", "MONTH", "DAY", "DATE",
+];
+
+/// Whether a formula with an error in one of its references is that error whatever the rest is.
+pub(super) fn passes_errors_on(text: &str) -> bool {
+    let plain = plain(text);
+    let word = |at: usize| plain[..at].rsplit(|c: char| !c.is_alphanumeric() && c != '.').next().unwrap_or_default();
+    plain.match_indices('(').all(|(at, _)| PASS_ON.contains(&word(at)))
 }
 
 /// The arguments of `SUBTOTAL(…)`, when the formula is that and nothing else.
@@ -235,6 +256,8 @@ mod tests {
     #[test]
     fn a_total_is_read_from_its_formula() {
         assert_eq!(arguments("SUBTOTAL(9,B2:B10)"), Some(("subtotal", vec!["9", "B2:B10"])));
+        assert_eq!(arguments("SUBTOTAL(9,Sales[Net '[x']])"), Some(("subtotal", vec!["9", "Sales[Net '[x']]"])));
+        assert_eq!(arguments("SUBTOTAL(9,Sales[It''s],'a[b'!B2)"), Some(("subtotal", vec!["9", "Sales[It''s]", "'a[b'!B2"])));
         assert_eq!(arguments("aggregate(14, 5, 'A, b)'!B2:B10, 2)"), Some(("aggregate", vec!["14", "5", "'A, b)'!B2:B10", "2"])));
         assert_eq!(arguments("SUBTOTAL(109,Table1[Net, (all)])"), Some(("subtotal", vec!["109", "Table1[Net, (all)]"])));
         assert_eq!(arguments("SUBTOTAL(9,B2:B10)*2"), None);

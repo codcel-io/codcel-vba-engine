@@ -27,6 +27,22 @@ Code converted by this version of Codcel needs this version of the engine.
   cells that are cut, and whole rows and columns that were cut can be inserted.
 - Macros: `ListRows.Add` and `ListRows(i).Delete`. Values written, pasted or filled just below a table make it longer,
   with its formulas and the references to all of its rows. `ChangedCell` has the kind `table`.
+- Macros: `ListColumns.Add`, `ListColumn.Name` and `ListColumns(i).Delete`. Values written, pasted or filled just right
+  of a table make it wider, and columns inserted in it are its own. New headings, and those written twice or cleared,
+  are the ones Excel gives, and formulas get a column's new name.
+- Macros: `ListObjects.Add`, `ListObject.Name`, `Resize`, `Unlist` and `Delete`. A `ChangedCell` of the kind `table`
+  without a sheet is one that is gone, or that has the name in its address now.
+- Macros: `Range.TextToColumns` and `Range.AdvancedFilter`.
+- Macros: `Range.DataSeries`, `Range.Subtotal` and `Range.RemoveSubtotal`.
+- `HasFormula` and `HasArray` of several cells see the formulas a macro wrote beyond the saved cells.
+- Macros: `Range.FormulaArray` for one cell. A `ChangedCell` of the kind `formula` has it in braces.
+- The workbook as a value (`Object::Workbook`, `objects::check_workbook`), and as the `Parent` of a sheet.
+- Fixed: a blank value as the criterion of `CountIf`, `SumIf` and the others counts the number 0, not blank cells.
+- Fixed: a text such as `Mar 5 2026`, without a comma, stays a text when a macro writes it to a cell.
+- A total has the number format of its column, unless it counts.
+- Fixed: `Range.Sort` of cells of a table sorts the whole table, and stops the macro when Excel would sort its
+  headings too.
+- Macros: `ListObject.ShowTotals` and `ListColumn.TotalsCalculation` (`tables::totals_calculation`).
 - Macros: filters on tables (`ListObject.Range.AutoFilter`, `ListObject.AutoFilter`, `ShowAutoFilter`) and
   `RemoveDuplicates` in a table.
 - Macros: `Worksheets.Add`, `ws.Name`, `ws.Move`, `ws.Delete` and `ws.Visible`, with the events `NewSheet` and

@@ -53,7 +53,7 @@ pub(super) fn name_range(range: &Range, name: &Variant) -> VbaResult<()> {
 }
 
 /// Whether Excel takes a text for a name.
-fn is_name(text: &str) -> bool {
+pub(super) fn is_name(text: &str) -> bool {
     let is_first = |c: char| c.is_alphabetic() || c == '_';
     let starts = text.chars().next().is_some_and(is_first);
     let lower = text.to_lowercase();

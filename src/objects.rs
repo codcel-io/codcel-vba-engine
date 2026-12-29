@@ -193,6 +193,7 @@ impl DictionaryData {
             Variant::Object(Object::Application) => Key::Object(1),
             Variant::Object(Object::WorksheetFunction) => Key::Object(2),
             Variant::Object(Object::FileSystem) => Key::Object(3),
+            Variant::Object(Object::Workbook) => Key::Object(4),
             Variant::Object(Object::Net(net)) => Key::Object(net.address()),
             Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_) | Object::Sort(_) | Object::Shape(_)) => {
                 Key::Unique(UNIQUE.fetch_add(1, Ordering::Relaxed))
@@ -491,6 +492,14 @@ fn call_with(
                 list.item(&required(&mut slots[0])?)
             }
             "add" => list.add(args, named),
+            "unlist" => {
+                no_arguments(args, named)?;
+                list.unlist().map(|()| Variant::Empty)
+            }
+            "resize" => {
+                let mut slots = bind(&["range"], args, named)?;
+                list.resize(&required(&mut slots[0])?).map(|()| Variant::Empty)
+            }
             "delete" => {
                 no_arguments(args, named)?;
                 list.delete().map(|()| Variant::Empty)
@@ -522,6 +531,7 @@ fn call_with(
             worksheet::call(name, &args, worksheet::Form::WorksheetFunction)
         }
         Object::Application | Object::WorksheetFunction => Err(VbaError::new(NO_NAMED_ARGUMENTS)),
+        Object::Workbook => Err(member_of_workbook(name)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }
 }
@@ -677,6 +687,9 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         Object::Net(net) => net.assign(&member, &args, value),
         Object::Sort(sort) if args.is_empty() => sort.assign(&member, &value),
         Object::List(list) if args.is_empty() && member == "showautofilter" => list.show_filter(&value),
+        Object::List(list) if args.is_empty() && matches!(member.as_str(), "name" | "displayname") => list.rename(&member, &value),
+        Object::List(list) if args.is_empty() && matches!(member.as_str(), "showtotals" | "totalscalculation") => list.set_totals(&member, &value),
+        Object::List(list) if args.is_empty() && crate::tables::STYLES.contains(&member.as_str()) => list.style(),
         Object::Sort(_) => Err(VbaError::new(WRONG_ARGUMENTS)),
         Object::Shape(shape) => shape.assign(&member),
         // `c(1) = x`: Item has no Let.
@@ -709,6 +722,7 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         Object::Worksheet(_) if matches!(member.as_str(), "name" | "tab" | "select" | "activate" | "calculate") => Ok(()),
         Object::Name(name) if args.is_empty() => name.assign(&member, &value),
         Object::Worksheet(_) | Object::Application | Object::WorksheetFunction | Object::List(_) | Object::Name(_) | Object::FileSystem => Err(VbaError::new(NO_SUCH_MEMBER)),
+        Object::Workbook => Err(member_of_workbook(&member)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }
 }
@@ -764,6 +778,28 @@ pub fn call_by_name(
 /// `Application`, as a value.
 pub fn application() -> Variant {
     Variant::Object(Object::Application)
+}
+
+/// `ThisWorkbook`, as a value.
+pub fn workbook() -> Variant {
+    Variant::Object(Object::Workbook)
+}
+
+/// Looks at a `Workbook` variable before a statement uses its members, which are written out as
+/// `ThisWorkbook`'s: error 91 for Nothing. `hidden`: the procedure has an `On Error`, which would go on in
+/// the middle of the statement, so the macro stops whatever it says.
+pub fn check_workbook(value: &Variant, hidden: bool) -> VbaResult<()> {
+    let error = match value {
+        Variant::Object(Object::Workbook) => return Ok(()),
+        Variant::Object(Object::Nothing) => VbaError::new(OBJECT_NOT_SET),
+        _ => return Err(crate::live::stop_with(VbaError::new(crate::error::TYPE_MISMATCH))),
+    };
+    Err(if hidden { crate::live::stop_with(error) } else { error })
+}
+
+/// The workbook reached a place that only knows it when the code runs.
+pub(crate) fn member_of_workbook(member: &str) -> VbaError {
+    crate::live::stop_with(VbaError::with_description(NO_SUCH_MEMBER, format!("Codcel can't use {member} of a workbook held as an Object or a Variant")))
 }
 
 /// `WorksheetFunction`, as a value.

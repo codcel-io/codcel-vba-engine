@@ -72,6 +72,8 @@ pub enum Object {
     /// ([`crate::worksheet`]) are found by name.
     Application,
     WorksheetFunction,
+    /// The workbook, held in a variable or given to a procedure: its members are written out in the converted code.
+    Workbook,
     /// A table of the workbook, its columns or rows ([`crate::tables`]).
     List(crate::tables::List),
     /// A defined name ([`crate::facts`]).
@@ -708,6 +710,7 @@ impl Variant {
             Variant::Object(Object::Match(_)) => "Match",
             Variant::Object(Object::SubMatches(_)) => "SubMatches",
             Variant::Object(Object::Application) => "Application",
+            Variant::Object(Object::Workbook) => "Workbook",
             Variant::Object(Object::WorksheetFunction) => "WorksheetFunction",
             Variant::Object(Object::List(list)) => list.type_name(),
             Variant::Object(Object::Name(_)) => "Name",

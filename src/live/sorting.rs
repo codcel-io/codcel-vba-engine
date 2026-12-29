@@ -9,8 +9,9 @@ use crate::variant::Variant;
 use std::cmp::Ordering;
 use std::collections::HashSet;
 
-const GUESS: i32 = 0;
-const YES: i32 = 1;
+pub(super) const GUESS: i32 = 0;
+pub(super) const YES: i32 = 1;
+pub(super) const NO: i32 = 2;
 pub(super) const DESCENDING: i32 = 2;
 pub(super) const LEFT_TO_RIGHT: i32 = 2;
 
@@ -132,7 +133,7 @@ impl LiveWorkbook {
     }
 
     /// Whether the first row is one of headings.
-    fn has_headings(header: i32, values: &[Vec<Variant>]) -> VbaResult<bool> {
+    pub(super) fn has_headings(header: i32, values: &[Vec<Variant>]) -> VbaResult<bool> {
         if header != GUESS {
             return Ok(header == YES);
         }
@@ -146,6 +147,21 @@ impl LiveWorkbook {
             return Ok(false);
         }
         Err(failed("Codcel can't tell whether the first row is headings, which Excel guesses from its format here: give Header as xlYes or xlNo"))
+    }
+
+    /// What `Range.Sort` of cells that are all in one table sorts: all of its rows, without the totals, and with
+    /// `xlNo` its headings among them, which only an error tells of here.
+    pub(super) fn rows_to_sort(&self, sheet: usize, area: Area, how: &Sorting) -> VbaResult<Option<Area>> {
+        let names = self.names();
+        let has = |of: &Area| super::within(of, (area.0, area.1)) && super::within(of, (area.2, area.3));
+        let Some(own) = names.tables.iter().find(|t| t.on == sheet && has(&t.table.area)) else { return Ok(None) };
+        if how.orientation == LEFT_TO_RIGHT || !own.table.headings {
+            return Ok(None);
+        }
+        if how.header == NO {
+            return Err(failed(&format!("Codcel can't sort these cells: without Header:=xlYes Excel sorts the headings of the table {} into its rows", own.table.name)));
+        }
+        Ok(Some(own.body()))
     }
 
     /// Sorts the rows (or columns) of `area`, and gives the cells sorted, without the headings.

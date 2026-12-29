@@ -422,6 +422,14 @@ pub(super) fn on_book<T>(f: impl FnOnce(&LiveWorkbook) -> T) -> Option<T> {
     Some(f(&live.book))
 }
 
+/// An error that stops the macro whatever its `On Error`.
+pub(crate) fn stop_with(error: crate::error::VbaError) -> crate::error::VbaError {
+    match on_book(|book| book.state().stopped.get_or_insert(error.clone()).clone()) {
+        Some(_) => crate::error::VbaError::new(crate::error::ENDED),
+        None => error,
+    }
+}
+
 /// `Application.Calculation`.
 pub fn calculation() -> VbaResult<Variant> {
     let mode = on_book(|book| match book.state() {

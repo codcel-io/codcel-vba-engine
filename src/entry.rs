@@ -428,6 +428,104 @@ fn number(text: &str) -> Option<(f64, Option<Look>)> {
     Some((n, look))
 }
 
+/// Whether the text is a number as typed, also one of money.
+pub(crate) fn plain_or_money(text: &str) -> bool {
+    number(text).is_some()
+}
+
+/// Whether the text is a sum that `TextToColumns` calculates, such as `-5-3-26`.
+pub(crate) fn is_sum(text: &str) -> bool {
+    text.starts_with(['-', '+'])
+        && text.bytes().any(|b| b.is_ascii_digit())
+        && text.bytes().all(|b| b.is_ascii_digit() || b" .+-*/^()%".contains(&b))
+        && number(text).is_none()
+}
+
+/// What a text is as a date whose parts have a given order.
+#[derive(Debug, PartialEq)]
+pub(crate) enum Ordered {
+    /// Its serial number and the number format it brings.
+    Date(f64, &'static str),
+    /// None in this order: Excel reads it as if typed.
+    None,
+    /// One Excel parts in a way that isn't known.
+    Unknown,
+}
+
+/// The date a text is with its parts in the order of `xlMDYFormat` (3), `xlDMYFormat`, `xlYMDFormat`, `xlMYDFormat`,
+/// `xlDYMFormat` and `xlYDMFormat` (8).
+pub(crate) fn ordered_date(text: &str, order: i32) -> Ordered {
+    let text = text.trim_matches(' ');
+    let order = match order {
+        3 => "mdy",
+        4 => "dmy",
+        5 => "ymd",
+        6 => "myd",
+        7 => "dym",
+        _ => "ydm",
+    };
+    if text.starts_with(['-', '+']) {
+        return Ordered::None;
+    }
+    let short = if matches!(order, "mdy" | "myd" | "dym") { "md" } else { "dm" };
+    let is_digits = |part: &str| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit());
+    let mut parts: Vec<&str> = text.split(['/', '-', '.', ' ', ':']).filter(|part| !part.is_empty()).collect();
+    if let [digits] = parts[..] {
+        if !is_digits(digits) {
+            return Ordered::None;
+        }
+        // Without anything between them.
+        let long = |c: char| if c == 'y' { 4 } else { 2 };
+        let widths: Vec<usize> = match digits.len() {
+            4 => vec![2, 2],
+            5 => return Ordered::Unknown,
+            6 => vec![2, 2, 2],
+            8 => order.chars().map(long).collect(),
+            _ => return Ordered::None,
+        };
+        let mut rest = digits;
+        parts = widths.into_iter().map(|width| { let (part, after) = rest.split_at(width); rest = after; part }).collect();
+    }
+    let of = |order: &str| -> Option<(f64, bool)> {
+        let part = |c: char| order.find(c).map(|at| parts[at]);
+        let two = |part: &str| (is_digits(part) && part.len() <= 2).then(|| part.parse::<u32>().ok()).flatten();
+        let year = match part('y') {
+            None => today().year(),
+            Some(year) if !is_digits(year) => return None,
+            Some(year) => match (year.len(), year.parse::<i32>().ok()?) {
+                (1 | 2, year @ 0..=29) => 2000 + year,
+                (1 | 2, year) => 1900 + year,
+                (4, year) if year >= 1900 => year,
+                _ => return None,
+            },
+        };
+        let named = part('y').and_then(|_| month_named(part('m')?));
+        let month = named.or_else(|| two(part('m')?))?;
+        let day = NaiveDate::from_ymd_opt(year, month, two(part('d')?)?)?;
+        Some((date_time_to_serial(day.and_time(chrono::NaiveTime::MIN)), named.is_some()))
+    };
+    match parts[..] {
+        [_, _, _] => match of(order) {
+            Some((day, true)) => Ordered::Date(day, "d-mmm-yy"),
+            Some((day, false)) => Ordered::Date(day, "m/d/yyyy"),
+            None => Ordered::None,
+        },
+        [a, b] if is_digits(a) && is_digits(b) => match (a.len(), b.len()) {
+            (1 | 2, 1 | 2) => of(short).map_or(Ordered::None, |(day, _)| Ordered::Date(day, "d-mmm")),
+            (4, 1 | 2) if order.starts_with('y') => {
+                let first = a.parse().ok().filter(|year| *year >= 1900).and_then(|year| NaiveDate::from_ymd_opt(year, b.parse().ok()?, 1));
+                first.map_or(Ordered::None, |day| Ordered::Date(date_time_to_serial(day.and_time(chrono::NaiveTime::MIN)), "mmm-yy"))
+            }
+            // Excel parts the four digits too.
+            (4, 1 | 2) if order == "dym" => Ordered::Unknown,
+            (1 | 2, 4) if order == "mdy" => Ordered::Unknown,
+            (4, 1 | 2) | (1 | 2, 4) => Ordered::None,
+            _ => Ordered::Unknown,
+        },
+        _ => Ordered::None,
+    }
+}
+
 const MONTHS: [&str; 12] =
     ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
@@ -545,8 +643,8 @@ fn date(text: &str) -> Option<f64> {
         text.split(' ').filter(|p| !p.is_empty()).collect()
     };
     let (y, m, d) = match parts.as_slice() {
-        // `March 5, 2024`.
-        [m, d, y] if !marked && month_named(m).is_some() => (year(y)?, month_named(m)?, number(d.strip_suffix(',').unwrap_or(d))?),
+        // `March 5, 2024`, which is a text without the comma.
+        [m, d, y] if !marked && month_named(m).is_some() => (year(y)?, month_named(m)?, number(d.strip_suffix(',')?)?),
         [d, m, y] if month_named(m).is_some() => (year(y)?, month_named(m)?, number(d)?),
         [y, m, d] if marked && y.len() == 4 => (number(y)? as i32, number(m)?, number(d)?),
         [m, d, y] if marked => (year(y)?, number(m)?, number(d)?),
@@ -569,6 +667,33 @@ fn date(text: &str) -> Option<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dates_are_read_in_the_order_given() {
+        // By the number of the order, 3 to 8.
+        let read = |text: &str| -> Vec<i64> {
+            let serial = |order| match ordered_date(text, order) {
+                Ordered::Date(serial, _) => serial as i64,
+                Ordered::None => 0,
+                Ordered::Unknown => -1,
+            };
+            (3..=8).map(serial).collect()
+        };
+        assert_eq!(read("20260301"), [0, 0, 46082, 0, 256_786, 46025]);
+        assert_eq!(read("260303"), [0, 37706, 46084, 0, 37706, 46084]);
+        assert_eq!(read("5/3/26"), [46145, 46086, 38437, 37767, 0, 0]);
+        assert_eq!(read("2026 3 5"), [0, 0, 46086, 0, 0, 46145]);
+        assert_eq!(read("5-Mar-26"), [0, 46086, 38437, 0, 0, 0]);
+        assert_eq!(read("Mar 5 2026"), [46086, 0, 0, 0, 0, 0]);
+        assert_eq!(read("5//3/2026"), [46145, 46086, 0, 0, 0, 0]);
+        assert_eq!(read("12526"), [-1; 6]);
+        assert_eq!(read("305"), [0; 6]);
+        assert_eq!(read("-3"), [0; 6]);
+        assert_eq!(ordered_date("2026/5", 5), Ordered::Date(46143.0, "mmm-yy"));
+        assert!(matches!(ordered_date("12:30", 3), Ordered::Date(_, "d-mmm")));
+        assert_eq!(ordered_date("12:30", 4), Ordered::None);
+        assert!(is_sum("-5-3-26") && !is_sum("-5") && !is_sum("5-3"));
+    }
 
     #[test]
     fn numbers_in_the_formula_bar() {

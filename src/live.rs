@@ -33,16 +33,21 @@ use std::pin::Pin;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError, RwLock, Weak};
 use std::task::{Context, Poll, Wake, Waker};
 
+mod advanced;
 mod answers;
 mod arguments;
 mod calculation;
+mod columns;
 mod cut;
+mod data_series;
 mod evaluated;
 mod events;
 mod filter;
 mod formulas;
+mod making;
 mod moves;
 mod names;
+mod parting;
 mod password;
 mod protection;
 mod references;
@@ -55,9 +60,12 @@ mod sheets;
 mod shift;
 mod sorting;
 mod special;
+mod subtotals;
 mod tables;
 mod totals;
+mod totals_row;
 
+pub(crate) use calculation::stop_with;
 pub use calculation::{calculate, calculation, calculation_state, set_calculation, sheet_of};
 pub use events::{enable_events, set_enable_events, set_setting, setting, Handler};
 pub use arguments::{argument, given, read as read_argument};
@@ -146,6 +154,8 @@ struct Cells {
     shapes: shapes::Changed,
     /// Whether the macro has merged cells or taken merged ones apart.
     merged: bool,
+    /// Whether the last `Subtotal` put its totals above the rows.
+    totals_above: bool,
     /// The number formats the macro gave, the latest last, and the cells whose format isn't known.
     formats: Vec<(Area, String)>,
     unsure: HashSet<Place>,
@@ -213,6 +223,8 @@ struct State {
     texts: shift::Texts,
     /// The last search.
     search: Option<search::Search>,
+    /// Where the last `TextToColumns` parted texts.
+    parting: parting::Parting,
     answers: answers::Answers,
     /// The formulas in the macros' code.
     written: formulas::Written,
@@ -612,8 +624,17 @@ impl LiveWorkbook {
         // One that is gone has no cells.
         let gone = |name: &String| ChangedCell { kind: NAME.to_string(), value: name.clone(), ..ChangedCell::default() };
         changes.extend(self.state().deleted_names.iter().map(gone));
+        let left = |(name, now): (String, String)| ChangedCell { address: now, kind: TABLE.to_string(), value: name, ..ChangedCell::default() };
+        changes.extend(self.tables_gone().into_iter().map(left));
         let grown = self.tables_changed().into_iter().map(moved).map(|change| ChangedCell { kind: TABLE.to_string(), ..change });
         changes.extend(grown);
+        let rows = self.totals_changed().into_iter().map(|(name, row)| ChangedCell {
+            sheet: row.map(|(on, _)| self.tab(on).to_string()).unwrap_or_default(),
+            address: row.map(|(_, area)| cut::place_of(area)).unwrap_or_default(),
+            kind: TABLE.to_string(),
+            value: name + TOTALS,
+        });
+        changes.extend(rows);
         let tables: Vec<crate::tables::Table> = self.names().tables.iter().map(|t| t.table.clone()).collect();
         for i in self.order() {
             let sheet = self.tab(i);
@@ -624,6 +645,7 @@ impl LiveWorkbook {
                         continue;
                     }
                     let formula = format!("={}", crate::tables::as_shown(&tables, &self.new_text(&new, at, false), sheet, at));
+                    let formula = if new.is_array() { format!("{{{formula}}}") } else { formula };
                     changes.push(ChangedCell { kind: FORMULA.to_string(), value: formula, ..ChangedCell::of(sheet, at, &Variant::Empty) });
                     let value = self.read(i, at).unwrap_or(Variant::Error(error_number(ExcelError::Value)));
                     let whole = from_value(&calculation::first(self.output_of(i, at.0, at.1)));
@@ -652,10 +674,20 @@ impl LiveWorkbook {
     /// Makes the changes of an earlier run, so that a macro goes on from them.
     pub fn apply(&self, changes: &[ChangedCell]) -> Result<(), String> {
         self.apply_sheets(changes.iter().filter(|change| change.kind == SHEET)).map_err(|e| e.description)?;
-        let (mut names, mut tables) = (Vec::new(), Vec::new());
+        let (mut names, mut tables, mut gone, mut totals) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
         for change in changes.iter().filter(|change| change.kind == NAME || change.kind == TABLE) {
             if change.kind == NAME && change.address.is_empty() {
                 self.delete_name(&change.value).map_err(|e| e.description)?;
+                continue;
+            }
+            // A table that has got a row of totals, or has lost it.
+            if let (TABLE, Some(table)) = (change.kind.as_str(), change.value.strip_suffix(TOTALS)) {
+                totals.push((table.to_string(), !change.sheet.is_empty()));
+                continue;
+            }
+            // One that is no more, or has the name that is its address.
+            if change.kind == TABLE && change.sheet.is_empty() {
+                gone.push((change.value.clone(), change.address.clone()));
                 continue;
             }
             let place = || format!("{}!{}", change.sheet, change.address);
@@ -663,8 +695,14 @@ impl LiveWorkbook {
             let area = crate::range::area_in(&change.address).ok_or_else(|| format!("{}: not the address of cells", place()))?;
             if change.kind == NAME { &mut names } else { &mut tables }.push((sheet, area, change.value.clone()));
         }
+        // The headings of tables are in their cells, which come later.
+        let heading = |sheet: usize, at: Place| {
+            let is_it = |change: &&ChangedCell| ![NAME, TABLE, SHEET, FORMULA].contains(&change.kind.as_str()) && self.position(&change.sheet) == Some(sheet) && crate::range::cell_address(&change.address) == Some(at);
+            changes.iter().find(is_it).map(|change| change.value.clone())
+        };
+        self.apply_gone(&gone).map_err(|e| e.description)?;
+        let tables = self.apply_tables(&tables, &totals, &heading).map_err(|e| e.description)?;
         if !tables.is_empty() {
-            self.apply_tables(&tables).map_err(|e| e.description)?;
             self.calculate_with(tables.iter().map(|(.., name)| name.to_lowercase()).collect()).map_err(|e| e.description)?;
         }
         if !names.is_empty() {
@@ -712,8 +750,14 @@ impl LiveWorkbook {
             _ => None,
         };
         let tables: Vec<crate::tables::Table> = self.names().tables.iter().map(|t| t.table.clone()).collect();
-        let text = crate::tables::as_saved(&tables, text, self.tab(sheet), at);
-        let content = Some(Content::Formula(sorting::formula_text(&text, false, at), None));
+        // `{=SUM(A1:A9*2)}`
+        let array = text.strip_prefix("{=").and_then(|text| text.strip_suffix('}'));
+        let text = crate::tables::as_saved(&tables, array.unwrap_or(text), self.tab(sheet), at);
+        let mut formula = sorting::formula_text(&text, false, at);
+        if array.is_some() {
+            formula.insert(0, formulas::ARRAY);
+        }
+        let content = Some(Content::Formula(formula, None));
         self.put(sheet, vec![Put { at, content, look }])
     }
 }
@@ -880,6 +924,52 @@ impl LiveSheet {
         let state = self.book.state();
         let cells = &state.sheets[self.at];
         matches!(cells.before.get(&(row, column)), Some(None)) && !cells.formulas.contains(&(row, column))
+    }
+
+    /// Whether the macro wrote an array formula in the cell.
+    pub(crate) fn is_new_array(&self, row: u32, column: u32) -> bool {
+        self.book.new_in((self.at, (row, column))).is_some_and(|new| new.is_array())
+    }
+
+    /// `range.FormulaArray = "=SUM(B2:B9*C2:C9)"`: an array formula in one cell.
+    fn write_array(&self, range: &Range, first: Place, value: &Variant) -> VbaResult<()> {
+        let value = value.default_value();
+        let areas = moves::areas(range)?;
+        // Excel writes to the first area only.
+        let area = areas[0];
+        let refused = || moves::failed("Unable to set the FormulaArray property of the Range class");
+        let is_one = (area.0, area.1) == (area.2, area.3);
+        if !is_one {
+            return Err(moves::failed("Codcel can write an array formula to one cell, not to several"));
+        }
+        let text = match &value {
+            Variant::String(text) if is_formula(&text.to_string_lossy()) => text.to_string_lossy(),
+            Variant::Array(_) => return Err(moves::failed("Codcel can't write an array of texts with FormulaArray")),
+            _ => return self.write_cell(first, &value, true, Some(first), first),
+        };
+        let is_merged = self.book.shown_facts(|facts| facts.merged(self.name())).iter().any(|merged| within(merged, first));
+        if text.encode_utf16().count() > 255 || is_merged {
+            return Err(refused());
+        }
+        if self.is_merged_since() {
+            return Err(moves::failed("Codcel can't write an array formula to a sheet on which the macro merged cells"));
+        }
+        if self.book.look(&mut self.book.state().sheets[self.at], self.at, first) == Look::Text {
+            return Err(moves::failed("Codcel can't write an array formula to a cell with the format Text"));
+        }
+        let near = |table: &crate::tables::Table| {
+            let (top, left, bottom, right) = table.area;
+            table.sheet.eq_ignore_ascii_case(self.name()) && first.0 >= top && first.0 <= bottom + 1 && first.1 >= left && first.1 <= right + 1
+        };
+        if self.tables_now().iter().any(near) {
+            return Err(moves::failed("Codcel can't write an array formula in a table or beside one"));
+        }
+        let text = crate::tables::as_saved(&self.tables_now(), &text, self.name(), first);
+        // Excel takes both forms.
+        let formula = |r1c1| format!("{}{}", formulas::ARRAY, sorting::formula_text(&text, r1c1, first));
+        let is_known = |formula: &str| self.book.known(formula).is_some_and(|new| self.book.why_not(&new, self.at, first).is_none());
+        let r1c1 = !is_known(&formula(false)) && is_known(&formula(true));
+        self.type_formula(first, formula(r1c1), first)
     }
 
     /// The formula the macro wrote in the cell, without `=`; None for one it was saved with.
@@ -1058,7 +1148,7 @@ pub(crate) fn paste(sheet: &dyn Sheet, args: Vec<Variant>, named: Vec<(&str, Var
 }
 
 /// What a cell gets when a macro writes a value or formula to it.
-const WRITTEN: &[&str] = &["value", "item", "value2", "formula", "formula2", "formulalocal", "formular1c1", "formula2r1c1"];
+const WRITTEN: &[&str] = &["value", "item", "value2", "formula", "formula2", "formulalocal", "formular1c1", "formula2r1c1", "formulaarray"];
 
 /// `range.member = value` in a macro, and `range.member` for a method. None when the Range isn't on
 /// a sheet of a macro's workbook, or a cell's formula calls the function doing it.
@@ -1107,7 +1197,7 @@ pub(crate) fn assign(range: &Range, member: &str, value: &Variant) -> Option<Vba
     // Excel forgets the cells copied, except where only values, sizes or the selection change.
     let keeps_copied = matches!(
         member,
-        "value" | "item" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" | "select" | "activate"
+        "value" | "item" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" | "formulaarray" | "select" | "activate"
             | "calculate" | "columnwidth" | "rowheight" | "autofit" | "hidden" | "interior" | "fontcolor" | "formatconditions" | "addcomment"
     );
     if !keeps_copied {
@@ -1117,6 +1207,7 @@ pub(crate) fn assign(range: &Range, member: &str, value: &Variant) -> Option<Vba
         "value" | "item" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" => {
             each(&|area| live.write(area, first, value, member != "value" && member != "item", member.ends_with("r1c1")))
         }
+        "formulaarray" => live.write_array(range, first, value),
         "name" => names::name_range(range, value),
         "clearcontents" => each(&|area| live.clear(area, true, false)),
         "clear" => each(&|area| live.clear(area, true, true)).and_then(|()| live.cleared(range, true)),
@@ -1198,7 +1289,8 @@ pub(crate) fn assign(range: &Range, member: &str, value: &Variant) -> Option<Vba
     let changes = WRITTEN.contains(&member) || matches!(member, "clearcontents" | "clear" | "clearformats");
     Some(match done {
         Ok(()) if changes => moves::areas(range).and_then(|areas| {
-            live.book.tables_follow(live.at, &areas, tables::By::Typing)?;
+            let is_list = WRITTEN.contains(&member) && matches!(value, Variant::Array(_) | Variant::Object(_));
+            live.book.tables_follow(live.at, &areas, if is_list { tables::By::Listing } else { tables::By::Typing })?;
             live.book.raise(Event::Change, live.at, &areas)
         }),
         done => done,
@@ -1265,6 +1357,8 @@ const FORMULA: &str = "formula";
 const NAME: &str = "name";
 /// The kind of one with the cells of a table that has other rows now.
 const TABLE: &str = "table";
+/// After the name of a table: its row of totals, which it has or hasn't got now.
+const TOTALS: &str = "[#Totals]";
 /// The kind of one that is a sheet, of which there is one for each when a macro has changed the sheets.
 const SHEET: &str = "sheet";
 
