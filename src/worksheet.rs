@@ -279,7 +279,7 @@ pub(crate) fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant
             None => return Err(VbaError::new(438)),
         },
     };
-    // `Trend` and `Growth` give a row for a row of new or known values.
+    // `Trend` and `Growth` give a row for a row of new or known values. A list of results is a column here.
     let along_row = matches!(lower.as_str(), "trend" | "growth")
         && [2, 1, 0].iter().find_map(|i| given(args.get(*i))).is_some_and(|v| table(v).len() == 1);
     // A date these give is its number.
@@ -288,7 +288,7 @@ pub(crate) fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant
         value => value,
     };
     Ok(result.map(number).map(|value| match value {
-        Variant::Array(array) if along_row && array.bounds.len() == 2 => arrays::transposed(&Variant::Array(array)),
+        Variant::Array(array) if along_row && matches!(array.bounds[..], [_, (first, last)] if first == last) => arrays::transposed(&Variant::Array(array)),
         Variant::Array(_) => value,
         value if arrays::ARRAYS.contains(&lower.as_str()) => arrays::rows_of(vec![vec![value]]),
         value => value,
