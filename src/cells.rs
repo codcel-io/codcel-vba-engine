@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use crate::boundary::{excel_error, from_value, to_cell_value};
 use crate::error::{VbaError, VbaResult};
-use crate::live::Shift;
+use crate::live::{faces, Shift};
 use crate::format::rounded;
 use crate::objects::{self, NO_SUCH_MEMBER};
 use crate::range;
@@ -22,36 +22,40 @@ use codcel_calculation_engine::value::Value;
 /// First row and column, last row and column, from 1.
 type Area = (u32, u32, u32, u32);
 
-const NONE: i32 = -4142;
-const AUTOMATIC: i32 = -4105;
+pub(crate) const NONE: i32 = -4142;
+pub(crate) const AUTOMATIC: i32 = -4105;
 
 /// A colour as Excel gives it: None when automatic.
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
-struct Color {
+pub(crate) struct Color {
     /// `0xRRGGBB`.
-    rgb: Option<u32>,
-    theme: Option<i32>,
-    tint: f64,
+    pub(crate) rgb: Option<u32>,
+    pub(crate) theme: Option<i32>,
+    pub(crate) tint: f64,
+    /// The `ColorIndex` a macro gave: two of the palette's colours can be the same.
+    pub(crate) index: Option<i32>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
-struct Style {
+pub(crate) struct Style {
     number_format: String,
-    fill: Color,
-    pattern: i32,
-    font: Color,
-    bold: bool,
-    italic: bool,
-    underline: i32,
-    strikethrough: bool,
-    size: f64,
-    name: String,
-    horizontal: i32,
-    vertical: i32,
-    wrap: bool,
+    pub(crate) fill: Color,
+    pub(crate) pattern: i32,
+    pub(crate) font: Color,
+    pub(crate) bold: bool,
+    pub(crate) italic: bool,
+    pub(crate) underline: i32,
+    pub(crate) strikethrough: bool,
+    pub(crate) size: f64,
+    pub(crate) name: String,
+    pub(crate) horizontal: i32,
+    pub(crate) vertical: i32,
+    pub(crate) wrap: bool,
     locked: bool,
     /// Typed after a `'`.
-    quoted: bool,
+    pub(crate) quoted: bool,
+    /// What isn't known of it after a macro changed it, as `live::faces` has it.
+    pub(crate) unknown: u8,
 }
 
 impl Default for Style {
@@ -72,7 +76,15 @@ impl Default for Style {
             wrap: false,
             locked: true,
             quoted: false,
+            unknown: 0,
         }
+    }
+}
+
+impl Style {
+    /// Whether cells with it look the same, but for their number formats.
+    pub(crate) fn looks_as(&self, other: &Style) -> bool {
+        *self == Style { number_format: self.number_format.clone(), locked: self.locked, quoted: self.quoted, ..other.clone() }
     }
 }
 
@@ -105,16 +117,30 @@ impl Note {
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
-struct Link {
-    area: Area,
+pub(crate) struct Link {
+    pub(crate) area: Area,
     address: String,
     place: String,
     tip: String,
 }
 
+/// What may be entered in cells: a rule of data validation, as calamine's `rule` line has it.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub(crate) struct Rule {
+    areas: Vec<Area>,
+    /// The kind, the style and the operator, by the names the file has.
+    kinds: [String; 3],
+    /// Blanks may stay, the list shows its arrow, and the two messages show.
+    flags: [bool; 4],
+    formulas: [String; 2],
+    messages: [String; 4],
+}
+
 #[derive(Debug, Clone, PartialEq, Default)]
 struct SheetCells {
     name: String,
+    /// The colour of its tab.
+    tab: Option<Color>,
     visible: i32,
     /// What is protected and allowed, and the hash of the password.
     protection: Option<(String, String)>,
@@ -156,6 +182,9 @@ struct SheetCells {
     merged: Vec<Area>,
     notes: Vec<((u32, u32), Note)>,
     links: Vec<Link>,
+    rules: Vec<Rule>,
+    /// Cells whose rule isn't known after what a macro did.
+    without_rules: Vec<Area>,
     /// The last row and column anything here is said of.
     last: (u32, u32),
 }
@@ -250,6 +279,38 @@ impl CellFacts {
         self.sheet(sheet).map(|s| s.looks.iter().filter(|(_, style)| *style != 0).map(|(area, _)| *area).collect()).unwrap_or_default()
     }
 
+    /// Whether whole rows or columns have a format of their own.
+    pub(crate) fn has_styled_lines(&self, sheet: &str) -> bool {
+        self.sheet(sheet).is_some_and(|s| s.rows.iter().chain(&s.columns).any(|(.., style)| *style != 0))
+    }
+
+    /// How a cell looks, without what a macro changed.
+    pub(crate) fn face(&self, sheet: &str, at: (u32, u32)) -> Style {
+        self.sheet(sheet).filter(|s| !s.styles.is_empty()).map_or_else(|| self.normal(sheet), |s| s.style(at.0, at.1))
+    }
+
+    /// The colour a sheet's tab was saved with.
+    pub(crate) fn tab(&self, sheet: &str) -> Option<Color> {
+        self.sheet(sheet)?.tab
+    }
+
+    /// The `ColorIndex` of a colour.
+    pub(crate) fn nearest(&self, sheet: &str, rgb: u32) -> i32 {
+        self.sheet(sheet).map_or_else(|| SheetCells::default().nearest(rgb), |s| s.nearest(rgb))
+    }
+
+    /// How a cell without a format looks.
+    pub(crate) fn normal(&self, sheet: &str) -> Style {
+        let own = self.sheet(sheet).and_then(|s| s.styles.get(&0));
+        own.or_else(|| self.sheets.iter().find_map(|s| s.styles.get(&0))).cloned().unwrap_or_default()
+    }
+
+    /// The colour `ColorIndex` 1 to 56 gives.
+    pub(crate) fn in_palette(&self, sheet: &str, index: i32) -> Option<u32> {
+        let own = self.sheet(sheet).map(|s| &s.palette).filter(|palette| palette.len() == 56);
+        own.map_or(&PALETTE[..], Vec::as_slice).get(usize::try_from(index).ok()?.checked_sub(1)?).copied()
+    }
+
     /// The number the file has for a table.
     pub(crate) fn table_id(&self, table: &str) -> Option<u32> {
         self.sheets.iter().flat_map(|sheet| &sheet.table_ids).find(|(_, name)| name == table).map(|(id, _)| *id)
@@ -328,13 +389,42 @@ impl CellFacts {
         self.sheet(sheet).map_or(&[], |sheet| &sheet.notes)
     }
 
+    pub(crate) fn links(&self, sheet: &str) -> &[Link] {
+        self.sheet(sheet).map_or(&[], |sheet| &sheet.links)
+    }
+
     /// None for a sheet of which nothing is known.
     pub(crate) fn notes_mut(&mut self, sheet: &str) -> Option<&mut Vec<((u32, u32), Note)>> {
+        self.sheet_mut(sheet).map(|sheet| &mut sheet.notes)
+    }
+
+    /// Which rule cells have, when any has one, isn't known any more.
+    pub(crate) fn forget_rules(&mut self, sheet: &str, areas: &[Area]) {
+        if let Some(cells) = self.sheet_mut(sheet) {
+            cells.without_rules.extend(areas);
+        }
+    }
+
+    pub(crate) fn has_rules(&self) -> bool {
+        self.sheets.iter().any(|sheet| !sheet.rules.is_empty() || !sheet.without_rules.is_empty())
+    }
+
+    /// The cells of a sheet that have a rule, in the order of the rules, and those of which it isn't known.
+    pub(crate) fn ruled(&self, sheet: &str) -> (Vec<Area>, &[Area]) {
+        self.sheet(sheet).map_or((Vec::new(), &[]), |s| (s.rules.iter().flat_map(|rule| rule.areas.iter().copied()).collect(), &s.without_rules))
+    }
+
+    /// None for a sheet of which nothing is known.
+    pub(crate) fn links_mut(&mut self, sheet: &str) -> Option<&mut Vec<Link>> {
+        self.sheet_mut(sheet).map(|sheet| &mut sheet.links)
+    }
+
+    fn sheet_mut(&mut self, sheet: &str) -> Option<&mut SheetCells> {
         if self.sheet(sheet).is_none() && crate::live::is_new(sheet) {
             self.sheets.push(Arc::new(SheetCells { name: sheet.to_string(), visible: VISIBLE, ..SheetCells::default() }));
         }
         let found = self.sheets.iter_mut().find(|s| s.name.eq_ignore_ascii_case(sheet))?;
-        Some(&mut Arc::make_mut(found).notes)
+        Some(Arc::make_mut(found))
     }
 
     /// The facts once cells of a sheet have moved. The formulas stay where they were saved.
@@ -407,11 +497,6 @@ impl CellFacts {
         self.arrays(sheet).find(|a| (a.0..=a.2).contains(&row) && (a.1..=a.3).contains(&column))
     }
 
-    /// Whether what a cell was saved with was typed after a `'`.
-    pub(crate) fn is_quoted(&self, sheet: &str, row: u32, column: u32) -> bool {
-        self.sheet(sheet).is_some_and(|s| s.style(row, column).quoted)
-    }
-
     /// Whether a column is hidden.
     pub(crate) fn hides_column(&self, sheet: &str, column: u32) -> bool {
         self.sheet(sheet).is_some_and(|s| s.hidden_columns.iter().any(|(a, b)| (*a..=*b).contains(&column)))
@@ -438,7 +523,7 @@ impl SheetCells {
         let real = |i: usize| fields.get(i).and_then(|f| f.parse::<f64>().ok()).unwrap_or(0.0);
         let is = |i: usize| fields.get(i) == Some(&"true");
         let rgb = |i: usize| fields.get(i).and_then(|f| u32::from_str_radix(f, 16).ok());
-        let color = |i: usize| Color { rgb: rgb(i), theme: fields.get(i + 1).and_then(|f| f.parse().ok()), tint: real(i + 2) };
+        let color = |i: usize| Color { rgb: rgb(i), theme: fields.get(i + 1).and_then(|f| f.parse().ok()), tint: real(i + 2), index: None };
         let area = (number(1), number(2), number(3), number(4));
         let mut reached = (0, 0);
         match fields[0] {
@@ -450,6 +535,7 @@ impl SheetCells {
                 reached = (area.2, area.3);
                 self.arrays.push((area, fields.get(5) == Some(&"dynamic")));
             }
+            "tab" => self.tab = Some(color(1)),
             "palette" => self.palette = (1..fields.len()).filter_map(rgb).collect(),
             "style" => {
                 let style = Style {
@@ -468,6 +554,7 @@ impl SheetCells {
                     wrap: is(18),
                     locked: is(19),
                     quoted: is(20),
+                    unknown: 0,
                 };
                 self.styles.insert(number(1), style);
             }
@@ -505,6 +592,13 @@ impl SheetCells {
                 self.merged.push(area);
             }
             "note" => self.notes.push(((area.0, area.1), Note::new(Some(text(3)), &text(4)))),
+            "rule" => self.rules.push(Rule {
+                kinds: [text(1), text(2), text(3)],
+                flags: std::array::from_fn(|i| fields.get(4).and_then(|f| f.as_bytes().get(i)) == Some(&b'1')),
+                formulas: [text(5), text(6)],
+                messages: std::array::from_fn(|i| text(7 + i)),
+                areas: (11..fields.len()).step_by(4).map(|i| (number(i), number(i + 1), number(i + 2), number(i + 3))).collect(),
+            }),
             "link" => self.links.push(Link { area, address: text(5), place: text(6), tip: text(7) }),
             _ => {}
         }
@@ -534,6 +628,13 @@ impl SheetCells {
         let cell = |at: (u32, u32)| shift.moved((at.0, at.1, at.0, at.1)).map(|area| (area.0, area.1));
         now.notes = now.notes.into_iter().filter_map(|(at, note)| Some((cell(at)?, note))).collect();
         now.links = now.links.into_iter().filter_map(|link| Some(Link { area: shift.moved(link.area)?, ..link })).collect();
+        let of_rules = |areas: &[Area]| areas.iter().filter_map(|area| shift.moved(*area)).collect::<Vec<_>>();
+        for rule in &mut now.rules {
+            rule.areas = of_rules(&rule.areas);
+        }
+        now.without_rules = of_rules(&now.without_rules);
+        // New cells may take the rule of those before them.
+        now.without_rules.extend(shift.new_cells().filter(|_| !now.rules.is_empty()));
         if shift.is_whole() {
             let is_rows = shift.is_of_rows();
             let line = |first: u32, last: u32| if is_rows { (first, 1, last, LAST.1) } else { (1, first, LAST.0, last) };
@@ -638,16 +739,26 @@ fn place(target: &Variant) -> VbaResult<Place<'_>> {
     Ok(Place { range, area, cells: known(&sheet)?, sheet })
 }
 
-/// [`place`], to read how its cells look, which a macro may have changed.
-fn styled(target: &Variant) -> VbaResult<Place<'_>> {
+/// [`place`], to read how its cells look: an error where a macro changed one of `what` in a way that isn't known.
+fn styled(target: &Variant, what: u8) -> VbaResult<Place<'_>> {
     let place = place(target)?;
-    if place.sheet.live().is_some_and(|live| live.is_restyled()) {
-        return Err(VbaError::with_description(1004, "Codcel doesn't keep how cells look after a macro changes it"));
+    if place.sheet.live().is_some() && place.each().iter().any(|(row, column)| place.face(*row, *column).unknown & what != 0) {
+        return Err(VbaError::with_description(1004, "Codcel doesn't know how the cells look after what the macro did"));
     }
     Ok(place)
 }
 
 impl Place<'_> {
+    /// How a cell looks, after what a macro changed.
+    fn face(&self, row: u32, column: u32) -> Style {
+        self.sheet.live().map_or_else(|| self.cells.style(row, column), |live| live.face(row, column))
+    }
+
+    /// What every cell gives; Null when they differ.
+    fn faces<T: PartialEq + Into<Variant>>(&self, of: impl Fn(&Style) -> T) -> Variant {
+        self.same(|row, column| of(&self.face(row, column))).map_or(Variant::Null, Into::into)
+    }
+
     /// Whether a macro has changed the number format of one of the cells.
     fn is_reformatted(&self) -> bool {
         self.sheet.live().is_some_and(|live| self.each().iter().any(|(row, column)| live.is_reformatted(*row, *column)))
@@ -709,7 +820,8 @@ impl Place<'_> {
         }));
         // A macro may have written beyond the cells saved.
         let written = self.sheet.live().and_then(|_| self.sheet.extent()).unwrap_or_default();
-        let last = (self.cells.last.0.max(written.0), self.cells.last.1.max(written.1));
+        let painted = self.sheet.live().map(|live| live.last_face()).unwrap_or_default();
+        let last = (self.cells.last.0.max(written.0).max(painted.0), self.cells.last.1.max(written.1).max(painted.1));
         let mut cells = Vec::new();
         for (top, left, bottom, right) in areas {
             let bottom = bottom.min(top.max(last.0 + 1));
@@ -810,6 +922,10 @@ pub fn formula(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
 /// `r.Formula2`: as `Formula`, with an `@` where that takes one cell of a range. An error where Codcel doesn't know
 /// whether Excel shows one.
 pub fn formula2(target: &Variant, r1c1: bool) -> VbaResult<Variant> {
+    // That of a rule for what a cell takes.
+    if let (Variant::Object(Object::Attached(_)), false) = (target, r1c1) {
+        return objects::call(target, "formula2", vec![], vec![]);
+    }
     let place = place(target)?;
     for (row, column) in place.each() {
         let Some((formula, _)) = place.formula(row, column) else { continue };
@@ -1023,6 +1139,18 @@ pub fn number_format(target: &Variant) -> VbaResult<Variant> {
     Ok(place.style(|s| s.number_format.clone()))
 }
 
+/// `r.PrefixCharacter`: `'` for a text typed after one.
+pub fn prefix_character(target: &Variant) -> VbaResult<Variant> {
+    let place = styled(target, faces::PREFIX)?;
+    let held = place.range.loaded()?;
+    let quoted = |row: u32, column: u32| {
+        let value = held.values.get((row - place.area.0) as usize).and_then(|r| r.get((column - place.area.1) as usize));
+        let is_text = matches!(value, Some(Variant::String(_))) && place.formula(row, column).is_none();
+        is_text && place.face(row, column).quoted
+    };
+    Ok(place.same(quoted).map_or(Variant::Null, |quoted| Variant::from(if quoted { "'" } else { "" })))
+}
+
 /// `r.HorizontalAlignment` and the like.
 pub fn look(target: &Variant, member: &str) -> VbaResult<Variant> {
     if member == "locked" {
@@ -1031,11 +1159,11 @@ pub fn look(target: &Variant, member: &str) -> VbaResult<Variant> {
             return live.locked(&place.range);
         }
     }
-    let place = styled(target)?;
+    let place = styled(target, faces::ALIGNMENT)?;
     Ok(match member {
-        "horizontalalignment" => place.style(|s| s.horizontal),
-        "verticalalignment" => place.style(|s| s.vertical),
-        "wraptext" => place.style(|s| s.wrap),
+        "horizontalalignment" => place.faces(|s| s.horizontal),
+        "verticalalignment" => place.faces(|s| s.vertical),
+        "wraptext" => place.faces(|s| s.wrap),
         "locked" => place.style(|s| s.locked),
         _ => return Err(VbaError::new(NO_SUCH_MEMBER)),
     })
@@ -1063,7 +1191,7 @@ pub(crate) fn shown(value: &Variant, format: &str, room: usize) -> String {
         },
     };
     let made = settings::current_vba_format(|vf, _| {
-        codcel_calculation_engine::text_base::text(value, Value::String(format.to_string()), vf)
+        codcel_calculation_engine::text_base::text(value, Value::String(with_currency(format, &vf.currency_symbol)), vf)
     });
     let one = |value: Value| match value {
         Value::AreaValue(mut rows) if rows.len() == 1 && rows[0].len() == 1 => rows.remove(0).remove(0),
@@ -1074,6 +1202,43 @@ pub(crate) fn shown(value: &Variant, format: &str, room: usize) -> String {
         Ok(Variant::Error(n)) => excel_error(n).display().to_string(),
         _ => String::new(),
     }
+}
+
+/// A number format of VBA, which has `$` for the region's currency, as the region has it.
+fn with_currency(format: &str, currency: &str) -> String {
+    if currency == "$" || currency.is_empty() || !format.contains('$') {
+        return format.to_string();
+    }
+    let currency = format!("\"{currency}\"");
+    // Excel's own have the region's layout, where it goes before the number for a pound.
+    if let Some(at) = crate::entry::MONEY.iter().position(|own| *own == format).filter(|at| *at < 4) {
+        let digits = if at < 2 { "#,##0" } else { "#,##0.00" };
+        let number = if currency.contains('\u{a3}') { format!("{currency}{digits}") } else { format!("{digits} {currency}") };
+        return format!("{number};-{number}");
+    }
+    let mut out = String::new();
+    let mut chars = format.chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '$' => out.push_str(&currency),
+            '\\' | '_' | '*' => {
+                out.push(c);
+                out.extend(chars.next());
+            }
+            '"' | '[' => {
+                out.push(c);
+                let end = if c == '"' { '"' } else { ']' };
+                for c in chars.by_ref() {
+                    out.push(c);
+                    if c == end {
+                        break;
+                    }
+                }
+            }
+            c => out.push(c),
+        }
+    }
+    out
 }
 
 /// A number in the format General, in a cell with room for `room` characters.
@@ -1175,33 +1340,33 @@ pub fn hidden(target: &Variant) -> VbaResult<Variant> {
     }
 }
 
-fn merged_at(cells: &SheetCells, row: u32, column: u32) -> Option<Area> {
-    cells.merged.iter().find(|a| a.0 <= row && row <= a.2 && a.1 <= column && column <= a.3).copied()
+/// The merged cells of a sheet: now, on a macro's, and else as saved, as far as the workbook's facts say so.
+pub(crate) fn merged_on(sheet: &dyn Sheet) -> Vec<Area> {
+    match sheet.live() {
+        Some(live) => live.merged(),
+        None => settings::current(|s| s.workbook.facts.cells.merged(sheet.key())),
+    }
 }
 
-/// [`place`], to read which cells are merged, which a macro may have changed.
-fn merged(target: &Variant) -> VbaResult<Place<'_>> {
-    let place = place(target)?;
-    if place.sheet.live().is_some_and(|live| live.is_merged_since()) {
-        return Err(VbaError::with_description(1004, "Codcel doesn't keep which cells are merged after a macro changes it"));
-    }
-    Ok(place)
+fn merged_at(merged: &[Area], row: u32, column: u32) -> Option<Area> {
+    merged.iter().find(|a| a.0 <= row && row <= a.2 && a.1 <= column && column <= a.3).copied()
 }
 
 /// `r.MergeCells`: Null when some cells are merged and some aren't.
 pub fn merge_cells(target: &Variant) -> VbaResult<Variant> {
-    let place = merged(target)?;
-    let merged = place.same(|row, column| merged_at(&place.cells, row, column).is_some());
+    let place = place(target)?;
+    let merged = merged_on(place.sheet.as_ref());
+    let merged = place.same(|row, column| merged_at(&merged, row, column).is_some());
     Ok(merged.map_or(Variant::Null, Variant::Boolean))
 }
 
 /// `r.MergeArea`: the merged cells a cell is one of, or the cell.
 pub fn merge_area(target: &Variant) -> VbaResult<Variant> {
-    let place = merged(target)?;
+    let place = place(target)?;
     if !place.is_one() {
         return Err(range::application_error());
     }
-    let area = merged_at(&place.cells, place.area.0, place.area.1).unwrap_or(place.area);
+    let area = merged_at(&merged_on(place.sheet.as_ref()), place.area.0, place.area.1).unwrap_or(place.area);
     range::area_of(&place.sheet, area)
 }
 
@@ -1209,6 +1374,17 @@ pub fn merge_area(target: &Variant) -> VbaResult<Variant> {
 /// from a cell, Excel gives the Range itself.
 pub fn itself(target: &Variant) -> VbaResult<Variant> {
     place(target).map(|_| target.clone())
+}
+
+/// `r.Precedents`: as [`itself`] in a function called from a cell. In a macro it is the cells that formulas refer to,
+/// which Codcel doesn't find.
+pub fn precedents(target: &Variant) -> VbaResult<Variant> {
+    if let Variant::Object(Object::Range(range)) = target {
+        if range.sheet.as_ref().and_then(|sheet| sheet.live()).is_some_and(|live| !live.is_calculating()) {
+            return Err(VbaError::with_description(1004, "Codcel can't find the precedents of cells in a macro"));
+        }
+    }
+    itself(target)
 }
 
 /// `r.SpecialCells(kind, value)` in a macro, and as [`itself`] in a function called from a cell.
@@ -1279,6 +1455,12 @@ pub enum Attached {
     Font(Range),
     Comment(CommentAt),
     Hyperlink(LinkAt),
+    /// `r.Validation`.
+    Validation(Range),
+    /// `r.Characters(start, length)`: the letters, or None for what isn't one cell with a text; and whether they are all.
+    Characters(Option<String>, bool),
+    /// `Sheets(Array("A", "B"))`, `ActiveWindow.SelectedSheets`.
+    Sheets(crate::live::SheetsTogether),
 }
 
 /// A comment, and the sheet it is on.
@@ -1306,6 +1488,104 @@ pub fn part(target: &Variant, font: bool) -> VbaResult<Variant> {
     }
     let range = place(target)?.range.clone();
     Ok(attached(if font { Attached::Font(range.into_owned()) } else { Attached::Interior(range.into_owned()) }))
+}
+
+/// `r.Characters(start, length)`, to read: without either, all of the cell's text.
+pub fn characters(target: &Variant, start: Option<&Variant>, length: Option<&Variant>) -> VbaResult<Variant> {
+    let number = |n: Option<&Variant>| {
+        let n = n.filter(|n| !matches!(n, Variant::Missing));
+        n.map(|n| crate::convert::c_lng(&n.default_value())).transpose()
+    };
+    let (start, length) = (number(start)?, number(length)?);
+    let place = place(target)?;
+    let has_formula = place.formula(place.area.0, place.area.1).is_some();
+    let text = match if place.is_one() && !has_formula { target.default_value() } else { Variant::Null } {
+        Variant::String(text) => Some(text.to_string_lossy()),
+        Variant::Empty => Some(String::new()),
+        _ => None,
+    };
+    let units = |text: String| -> Vec<u16> { text.encode_utf16().collect() };
+    let first = usize::try_from(start.unwrap_or(1) - 1).unwrap_or(0);
+    let most = length.map_or(usize::MAX, |n| usize::try_from(n).unwrap_or(0));
+    let part = text.map(|text| String::from_utf16_lossy(&units(text).into_iter().skip(first).take(most).collect::<Vec<_>>()));
+    Ok(attached(Attached::Characters(part, start.is_none() && length.is_none())))
+}
+
+/// `r.Validation`.
+pub fn validation(target: &Variant) -> VbaResult<Variant> {
+    Ok(attached(Attached::Validation(place(target)?.range.clone().into_owned())))
+}
+
+/// Excel's numbers for what the file has names for.
+const KINDS: [&str; 8] = ["none", "whole", "decimal", "list", "date", "time", "textLength", "custom"];
+const STYLES: [&str; 3] = ["stop", "warning", "information"];
+const OPERATORS: [&str; 8] =
+    ["between", "notBetween", "equal", "notEqual", "greaterThan", "lessThan", "greaterThanOrEqual", "lessThanOrEqual"];
+
+/// `r.Validation.Type` and the others. Excel fails for cells without a rule and for cells whose rules differ, but for the
+/// two titles.
+fn rule_of(range: &Range, member: &str) -> VbaResult<Variant> {
+    let target = Variant::Object(Object::Range(range.clone()));
+    let place = place(&target)?;
+    let meets = |a: &Area, b: &Area| a.0 <= b.2 && b.0 <= a.2 && a.1 <= b.3 && b.1 <= a.3;
+    let wanted: Vec<Area> = crate::live::areas_of(&place.range)?;
+    if place.cells.without_rules.iter().any(|area| wanted.iter().any(|a| meets(a, area))) {
+        return Err(VbaError::with_description(1004, "Codcel doesn't know the data validation of cells once a macro has changed it, or has copied, filled or inserted cells"));
+    }
+    let mut meeting = place.cells.rules.iter().filter(|rule| rule.areas.iter().any(|area| wanted.iter().any(|a| meets(a, area))));
+    let size = |a: &Area| u64::from(a.2 - a.0 + 1) * u64::from(a.3 - a.1 + 1);
+    let common = |a: &Area, b: &Area| (a.0.max(b.0), a.1.max(b.1), a.2.min(b.2), a.3.min(b.3));
+    let rule = meeting.next().filter(|_| meeting.next().is_none()).filter(|rule| {
+        wanted.iter().all(|a| rule.areas.iter().filter(|area| meets(a, area)).map(|area| size(&common(a, area))).sum::<u64>() == size(a))
+    });
+    let Some(rule) = rule else {
+        return match member {
+            "inputtitle" | "errortitle" => Ok("".into()),
+            _ => Err(range::application_error()),
+        };
+    };
+    let named = |names: &[&str], i: usize| names.iter().position(|name| *name == rule.kinds[i]).ok_or_else(range::application_error);
+    let long = |n: usize| Variant::Long(n as i32);
+    Ok(match member {
+        "type" => long(named(&KINDS, 0)?),
+        "alertstyle" => long(named(&STYLES, 1)? + 1),
+        "operator" => long(named(&OPERATORS, 2)? + 1),
+        "ignoreblank" => rule.flags[0].into(),
+        "incelldropdown" => rule.flags[1].into(),
+        "showinput" => rule.flags[2].into(),
+        "showerror" => rule.flags[3].into(),
+        "inputtitle" => rule.messages[0].as_str().into(),
+        "inputmessage" => rule.messages[1].as_str().into(),
+        "errortitle" => rule.messages[2].as_str().into(),
+        "errormessage" => rule.messages[3].as_str().into(),
+        "formula1" | "formula2" => {
+            let formula = &rule.formulas[usize::from(member == "formula2")];
+            if formula.is_empty() {
+                return Ok("".into());
+            }
+            if let Some(list) = formula.strip_prefix('"').and_then(|f| f.strip_suffix('"')).filter(|_| rule.kinds[0] == "list") {
+                return Ok(list.replace("\"\"", "\"").into());
+            }
+            let is_time = matches!(rule.kinds[0].as_str(), "date" | "time");
+            if let Ok(number) = formula.parse::<f64>() {
+                if is_time {
+                    return Err(VbaError::with_description(1004, "Codcel doesn't know how Excel shows the date or time of a data validation"));
+                }
+                return Ok(crate::convert::c_str(&Variant::Double(number))?.into());
+            }
+            // Its references are those of the first cell with the rule.
+            let (first, here) = (rule.areas[0], wanted[0]);
+            let is_same = relative(formula, first.0, first.1) == relative(formula, here.0, here.1);
+            let is_first = rule.areas.len() == 1 && (first.0, first.1) == (here.0, here.1);
+            // Excel has the new name of a sheet in it.
+            let is_renamed = formula.contains('!') && settings::current(|s| s.workbook.sheets.iter().any(|sheet| sheet.key() != sheet.name()));
+            if !(is_same || is_first) || is_renamed || place.sheet.live().is_some_and(|live| live.cuts() > 0) {
+                return Err(VbaError::with_description(1004, "Codcel doesn't know the references of this data validation's formula from this cell, or after a macro has moved cells or renamed sheets"));
+            }
+            format!("={formula}").into()
+        }
+        _ => return Err(VbaError::new(NO_SUCH_MEMBER)),
+    })
 }
 
 fn listed(items: impl IntoIterator<Item = Attached>) -> VbaResult<Variant> {
@@ -1410,7 +1690,7 @@ pub fn nth(list: &Variant, index: &Variant, comment: bool) -> VbaResult<Variant>
 /// `r.Hyperlinks`, `ws.Hyperlinks`.
 pub fn hyperlinks(target: &Variant) -> VbaResult<Variant> {
     if settings::current(|s| s.workbook.sheets.iter().find_map(|sheet| sheet.live()).is_some_and(|live| live.has_new_links())) {
-        return Err(VbaError::with_description(1004, "Codcel doesn't know the hyperlinks once a macro has added one"));
+        return Err(VbaError::with_description(1004, "Codcel doesn't know the hyperlinks once a macro has copied, moved, filled or sorted cells that have one"));
     }
     let on = |sheet: Worksheet, links: Vec<Link>| {
         listed(links.into_iter().map(|link| Attached::Hyperlink(LinkAt { sheet: sheet.clone(), link })))
@@ -1425,8 +1705,36 @@ pub fn hyperlinks(target: &Variant) -> VbaResult<Variant> {
     on(Worksheet { sheet: place.sheet.clone() }, links)
 }
 
-/// `ws.Hyperlinks.Add(anchor, address, subaddress, screentip, texttodisplay)`: only what it writes to the first cell,
-/// which is as if typed. The link itself is no result.
+/// `ws.Hyperlinks.Delete`, `r.Hyperlinks.Delete`: the cells also lose their formats, as Excel has it. `keeps` for
+/// `r.ClearHyperlinks`, with which they keep them.
+pub fn delete_hyperlinks(target: &Variant, keeps: bool) -> VbaResult<()> {
+    let list = hyperlinks(target)?;
+    let count = crate::convert::c_lng(&objects::call(&list, "count", Vec::new(), Vec::new())?)?;
+    for i in 1..=count {
+        match objects::call(&list, "item", vec![Variant::Long(i)], Vec::new())? {
+            Variant::Object(Object::Attached(link)) => match &*link {
+                Attached::Hyperlink(link) => link.delete(keeps)?,
+                _ => return Err(VbaError::invalid_call()),
+            },
+            _ => return Err(VbaError::invalid_call()),
+        }
+    }
+    Ok(())
+}
+
+impl LinkAt {
+    fn delete(&self, keeps: bool) -> VbaResult<()> {
+        let live = self.sheet.sheet.live().filter(|live| !live.is_calculating()).ok_or_else(range::application_error)?;
+        live.delete_link(self.link.area)?;
+        if keeps {
+            return Ok(());
+        }
+        objects::let_member(&range::area_of(&self.sheet.sheet, self.link.area)?, "clearformats", Vec::new(), &Variant::Empty, false)
+    }
+}
+
+/// `ws.Hyperlinks.Add(anchor, address, subaddress, screentip, texttodisplay)`: the link, and what it writes to the
+/// first cell, which is as if typed.
 pub fn add_hyperlink(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
     let given = objects::bind(&["anchor", "address", "subaddress", "screentip", "texttodisplay"], args, named)?;
     let [Some(anchor), Some(address), place, tip, shown] = &given[..] else { return Err(VbaError::new(crate::error::ARGUMENT_NOT_OPTIONAL)) };
@@ -1438,11 +1746,12 @@ pub fn add_hyperlink(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResu
         Some(Variant::String(text)) => Ok(text.to_string_lossy().to_string()),
         Some(_) => Err(VbaError::invalid_call()),
     };
-    let (address, place, _, shown) = (text(&Some(address.clone()))?, text(place)?, text(tip)?, text(shown)?);
+    let (address, place, tip, shown) = (text(&Some(address.clone()))?, text(place)?, text(tip)?, text(shown)?);
     let range = range::current(range)?;
     let live = range.sheet.as_ref().and_then(|sheet| sheet.live()).filter(|live| !live.is_calculating());
     let (Some(live), Some(first), Some(sheet)) = (live, range.origin, range.sheet.as_ref()) else { return Err(range::application_error()) };
-    live.add_link()?;
+    let area = (first.0, first.1, first.0 + range.rows().max(1) as u32 - 1, first.1 + range.columns().max(1) as u32 - 1);
+    live.add_link(Link { area, address: address.clone(), place: place.clone(), tip })?;
     if address.is_empty() && place.is_empty() {
         return Ok(());
     }
@@ -1518,6 +1827,8 @@ impl Attached {
     pub(crate) fn is_changed_by(&self, member: &str) -> bool {
         match self {
             Attached::Comment(_) => matches!(member, "text" | "delete"),
+            Attached::Hyperlink(_) => member == "delete",
+            Attached::Validation(_) => matches!(member, "add" | "delete" | "modify"),
             _ => false,
         }
     }
@@ -1526,6 +1837,10 @@ impl Attached {
         match self {
             Attached::Comment(comment) if member == "text" => comment.text(args, named),
             Attached::Comment(comment) => comment.set(None).map(|()| Variant::Empty),
+            Attached::Hyperlink(link) => link.delete(false).map(|()| Variant::Empty),
+            Attached::Validation(range) => {
+                crate::live::assign(range, "validation", &Variant::Empty).unwrap_or(Err(range::application_error())).map(|()| Variant::Empty)
+            }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         }
     }
@@ -1534,6 +1849,7 @@ impl Attached {
     /// text of the box.
     pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
         match (self, member) {
+            (Attached::Validation(range), _) => crate::live::assign(range, "validation", value).unwrap_or(Err(range::application_error())),
             (Attached::Comment(comment), "visible") => comment.note().map(|_| ()),
             (Attached::Comment(comment), "shape") => {
                 comment.set(Some(&crate::convert::c_str(&value.default_value())?.to_string_lossy()))
@@ -1548,6 +1864,9 @@ impl Attached {
             Attached::Font(_) => "Font",
             Attached::Comment(_) => "Comment",
             Attached::Hyperlink(_) => "Hyperlink",
+            Attached::Validation(_) => "Validation",
+            Attached::Characters(..) => "Characters",
+            Attached::Sheets(_) => "Sheets",
         }
     }
 
@@ -1557,41 +1876,47 @@ impl Attached {
         match self {
             Attached::Interior(range) | Attached::Font(range) => {
                 let target = Variant::Object(Object::Range(range.clone()));
-                let place = styled(&target)?;
                 let font = matches!(self, Attached::Font(_));
+                let what = match member {
+                    "parent" => 0,
+                    "color" | "colorindex" | "themecolor" | "tintandshade" => if font { faces::INK } else { faces::FILL },
+                    "pattern" if !font => faces::PATTERN,
+                    _ => faces::FONT,
+                };
+                let place = styled(&target, what)?;
                 let of = |s: &Style| if font { s.font } else { s.fill };
                 Ok(match member {
                     "parent" => target.clone(),
                     "color" => {
                         let blank = if font { 0 } else { 0xFFFFFF };
-                        match place.same(|row, column| of(&place.cells.style(row, column)).rgb.unwrap_or(blank)) {
+                        match place.same(|row, column| of(&place.face(row, column)).rgb.unwrap_or(blank)) {
                             // VBA has red in the lowest byte.
                             Some(rgb) => Variant::Double(f64::from((rgb & 255) << 16 | rgb & 0xFF00 | rgb >> 16)),
                             None if font => Variant::Null,
                             None => Variant::Double(0.0),
                         }
                     }
-                    "colorindex" => place.style(|s| match of(s).rgb {
-                        Some(rgb) => place.cells.nearest(rgb),
+                    "colorindex" => place.faces(|s| match of(s).rgb {
+                        Some(rgb) => of(s).index.unwrap_or_else(|| place.cells.nearest(rgb)),
                         None if font || s.pattern != NONE => AUTOMATIC,
                         None => NONE,
                     }),
-                    "themecolor" if font && place.same(|row, column| place.cells.style(row, column).font.theme.is_some()) == Some(false) => {
+                    "themecolor" if font && place.same(|row, column| place.face(row, column).font.theme.is_some()) == Some(false) => {
                         return Err(VbaError::invalid_call());
                     }
-                    "themecolor" => place.style(|s| match of(s) {
+                    "themecolor" => place.faces(|s| match of(s) {
                         Color { theme: Some(theme), .. } => theme + 1,
                         Color { rgb: None, .. } if !font && s.pattern == NONE => NONE,
                         _ => 0,
                     }),
-                    "tintandshade" => place.style(|s| of(s).tint),
-                    "pattern" if !font => place.style(|s| s.pattern),
-                    "bold" if font => place.style(|s| s.bold),
-                    "italic" if font => place.style(|s| s.italic),
-                    "underline" if font => place.style(|s| s.underline),
-                    "strikethrough" if font => place.style(|s| s.strikethrough),
-                    "size" if font => place.style(|s| s.size),
-                    "name" if font => place.style(|s| s.name.clone()),
+                    "tintandshade" => place.faces(|s| of(s).tint),
+                    "pattern" if !font => place.faces(|s| s.pattern),
+                    "bold" if font => place.faces(|s| s.bold),
+                    "italic" if font => place.faces(|s| s.italic),
+                    "underline" if font => place.faces(|s| s.underline),
+                    "strikethrough" if font => place.faces(|s| s.strikethrough),
+                    "size" if font => place.faces(|s| s.size),
+                    "name" if font => place.faces(|s| s.name.clone()),
                     _ => return no_such(),
                 })
             }
@@ -1604,6 +1929,18 @@ impl Attached {
                         None => Err(VbaError::with_description(1004, "The author of a comment that a macro adds is Excel's user, whom Codcel doesn't know")),
                     },
                     "parent" => range::area_of(&comment.sheet.sheet, (row, column, row, column)),
+                    _ => no_such(),
+                }
+            }
+            Attached::Validation(range) if member == "parent" => Ok(Variant::Object(Object::Range(range.clone()))),
+            Attached::Validation(range) => rule_of(range, member),
+            Attached::Sheets(sheets) => sheets.call(member, Vec::new(), Vec::new()),
+            Attached::Characters(text, is_all) => {
+                let unable = |what: &str| VbaError::with_description(1004, format!("Unable to get the {what} property of the Characters class"));
+                match member {
+                    "text" => text.as_deref().map(Variant::from).ok_or_else(|| unable("Text")),
+                    "count" if !is_all => Err(VbaError::with_description(1004, "Codcel doesn't know the Count of a part of a cell's text: take the Len of its Text")),
+                    "count" => text.as_ref().map(|text| Variant::Long(text.encode_utf16().count() as i32)).ok_or_else(|| unable("Count")),
                     _ => no_such(),
                 }
             }

@@ -32,8 +32,10 @@ pub(crate) enum Look {
     Fraction,
     Date,
     Time,
-    /// Set by writing a Currency or `"$5"`.
+    /// Excel's built-in ones with the region's currency, also set by writing a Currency or `"$5"`.
     Currency,
+    /// One of the user's own with the region's currency in it, `$` to VBA.
+    KeptMoney,
     /// `@`.
     Text,
 }
@@ -41,6 +43,16 @@ pub(crate) enum Look {
 /// Excel's built-in formats a cell of the workbook may have, as written in the file.
 const DATES: &[&str] = &["mm-dd-yy", "m/d/yyyy", "dd/mm/yyyy", "d-mmm-yy", "d-mmm", "mmm-yy", "m/d/yy h:mm", "m/d/yyyy h:mm", "dd/mm/yyyy hh:mm"];
 const TIMES: &[&str] = &["h:mm AM/PM", "h:mm:ss AM/PM", "h:mm", "h:mm:ss", "hh:mm", "hh:mm:ss", "mm:ss", "[h]:mm:ss", "mmss.0", "mm:ss.0"];
+
+/// Excel's built-in formats with the region's currency, as VBA has them.
+pub(crate) const MONEY: &[&str] = &[
+    "$#,##0_);($#,##0)",
+    "$#,##0_);[Red]($#,##0)",
+    "$#,##0.00_);($#,##0.00)",
+    "$#,##0.00_);[Red]($#,##0.00)",
+    r#"_($* #,##0_);_($* (#,##0);_($* "-"_);_(@_)"#,
+    r#"_($* #,##0.00_);_($* (#,##0.00);_($* "-"??_);_(@_)"#,
+];
 
 impl Look {
     /// Of a number format as the workbook's file has it.
@@ -53,7 +65,9 @@ impl Look {
             "# ?/?" | "# ??/??" => Look::Fraction,
             f if DATES.contains(&f) => Look::Date,
             f if TIMES.contains(&f) => Look::Time,
+            f if MONEY.contains(&f) => Look::Currency,
             f if has_date(f) => Look::KeptDate,
+            f if has_currency(f) => Look::KeptMoney,
             _ => Look::Kept,
         }
     }
@@ -83,8 +97,13 @@ impl Look {
         matches!(self, Look::Date | Look::KeptDate)
     }
 
+    /// Whether `.Value` of a number in the cell is a Currency.
+    pub(crate) fn is_money(self) -> bool {
+        matches!(self, Look::Currency | Look::KeptMoney)
+    }
+
     fn is_kept(self) -> bool {
-        matches!(self, Look::Kept | Look::KeptDate | Look::Text)
+        matches!(self, Look::Kept | Look::KeptDate | Look::KeptMoney | Look::Text)
     }
 
     /// The format once a value that brings `new` is written.
@@ -95,15 +114,39 @@ impl Look {
         }
     }
 
+    /// `value`, what the cell holds, as a Range has it: a date is a Date, and money a number with all its digits, which
+    /// `.Value2` and worksheet functions get.
+    pub(crate) fn held(self, value: &Variant) -> Variant {
+        if self.is_money() { value.clone() } else { self.shown(value) }
+    }
+
     /// `value`, what the cell holds, as `.Value` gives it.
     pub(crate) fn shown(self, value: &Variant) -> Variant {
         match value {
             Variant::Double(n) | Variant::Date(n) if self.is_date() => Variant::Date(*n),
-            Variant::Double(n) if self == Look::Currency => Currency::from_f64(*n).map_or(Variant::Double(*n), Variant::Currency),
+            Variant::Double(n) if self.is_money() => Currency::from_f64(*n).map_or(Variant::Double(*n), Variant::Currency),
             Variant::Date(n) => Variant::Double(*n),
             other => other.clone(),
         }
     }
+}
+
+/// Whether a number format that is no date's has the region's currency in its first part.
+fn has_currency(format: &str) -> bool {
+    let mut chars = format.chars();
+    let mut found = false;
+    while let Some(c) = chars.next() {
+        match c {
+            '"' => drop(chars.by_ref().find(|c| *c == '"')),
+            '[' => drop(chars.by_ref().find(|c| *c == ']')),
+            '\\' | '_' | '*' => drop(chars.next()),
+            ';' => break,
+            '@' => return false,
+            '$' => found = true,
+            _ => {}
+        }
+    }
+    found
 }
 
 /// Whether a number format shows a day, a month or a year, in its first part.
@@ -271,7 +314,7 @@ fn date_text(serial: f64) -> String {
 }
 
 /// `1,234.50`.
-fn grouped(n: f64) -> String {
+pub(crate) fn grouped(n: f64) -> String {
     let text = format!("{n:.2}");
     let (whole, part) = text.split_once('.').unwrap_or((&text, "00"));
     let mut out = String::new();
@@ -713,6 +756,8 @@ mod tests {
     fn number_formats() {
         for (format, look) in [
             ("General", Look::General), ("#,##0.00", Look::Kept), ("yyyy-mm-dd", Look::KeptDate), ("mm-dd-yy", Look::Date),
+            ("$#,##0", Look::KeptMoney), ("0.00$", Look::KeptMoney), ("[Red]$0", Look::KeptMoney), ("$#,##0_);($#,##0)", Look::Currency),
+            ("0;$0", Look::Kept), ("\\$0", Look::Kept), ("[$$-409]0", Look::Kept), ("\"a$\"0", Look::Kept), ("$ @", Look::Kept), ("$m/d", Look::KeptDate),
             ("h:mm", Look::Time), ("hh:mm.0", Look::Kept), ("[Red]0", Look::Kept), ("\"day\" 0", Look::Kept),
             ("dd mmm hh:mm", Look::KeptDate), ("[h]:mm", Look::Kept), ("[mm]:ss", Look::Kept), ("[mm]", Look::Kept), ("@", Look::Text), ("0%", Look::Percent),
         ] {

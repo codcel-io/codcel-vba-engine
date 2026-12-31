@@ -259,6 +259,8 @@ pub fn c_cur(value: &Variant) -> VbaResult<Currency> {
         Variant::Currency(c) => Ok(*c),
         Variant::Decimal(d) => d.to_i64(4).map(Currency),
         Variant::LongLong(n) => n.checked_mul(Currency::SCALE).map(Currency).ok_or_else(VbaError::overflow),
+        // The digits as they are written, which a Double may not hold.
+        Variant::String(_) => crate::decimal::Decimal::of(value)?.to_i64(4).map(Currency),
         other => Currency::from_f64(c_dbl(other)?),
     }
 }
@@ -324,7 +326,7 @@ pub fn c_str(value: &Variant) -> VbaResult<VbaString> {
         Variant::LongLong(n) => n.to_string(),
         Variant::Single(n) => return Ok(decimal(text::single_to_text(*n))),
         Variant::Double(n) => return Ok(decimal(text::double_to_text(*n))),
-        Variant::Currency(c) => return Ok(decimal(text::double_to_text(c.to_f64()))),
+        Variant::Currency(c) => return Ok(decimal(c.to_text())),
         Variant::Decimal(d) => return Ok(decimal(d.to_string())),
         Variant::Date(d) => return Ok(Locales::current().text(|regional| crate::format::general_date(*d, regional))),
         Variant::String(s) => return Ok(s.clone()),
@@ -362,6 +364,7 @@ pub fn str(value: &Variant) -> VbaResult<VbaString> {
         Variant::LongLong(n) if *n >= 0 => Ok(VbaString::from(format!(" {n}"))),
         Variant::LongLong(n) => Ok(VbaString::from(n.to_string())),
         Variant::Decimal(d) => Ok(VbaString::from(text::with_sign_column(&d.to_string()))),
+        Variant::Currency(c) => Ok(VbaString::from(text::with_sign_column(&c.to_text()))),
         other => Ok(VbaString::from(text::str_number(number(other, false)?))),
     }
 }

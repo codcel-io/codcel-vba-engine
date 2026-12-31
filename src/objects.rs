@@ -443,11 +443,15 @@ fn call_with(
                 let i = required(&mut slots[0])?;
                 range::item(target, &i, slots[1].as_ref())
             }
+            "goalseek" => {
+                let Object::Range(range) = object(target)? else { return Err(VbaError::new(NO_SUCH_MEMBER)) };
+                crate::live::goal_seek(range, args, named).map(Variant::Boolean)
+            }
             method if crate::live::METHODS.contains(&method) => {
                 let Object::Range(range) = object(target)? else { return Err(VbaError::new(NO_SUCH_MEMBER)) };
                 crate::live::call(range, method, args, named)?;
                 // `Replace` says so whether it finds anything or not.
-                Ok(if method == "replace" { Variant::Boolean(true) } else { Variant::Empty })
+                Ok(if matches!(method, "replace" | "consolidate" | "createnames") { Variant::Boolean(true) } else { Variant::Empty })
             }
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
@@ -478,6 +482,7 @@ fn call_with(
                 no_arguments(args, named)?;
                 crate::live::sheet_filter(sheet, &member)
             }
+            "tab.color" | "tab.colorindex" => crate::live::tab_color(sheet, &member),
             "chartobjects" => crate::live::chart_objects(sheet, args, named),
             shapes if crate::live::COLLECTIONS.contains(&shapes) => crate::live::shapes(sheet, shapes, args, named),
             "name" => {
@@ -526,6 +531,10 @@ fn call_with(
         }
         Object::Name(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
         Object::Attached(attached) if attached.is_changed_by(&member) => attached.change(&member, args, named),
+        Object::Attached(attached) if matches!(&**attached, crate::cells::Attached::Sheets(_)) => match &**attached {
+            crate::cells::Attached::Sheets(sheets) => sheets.call(&member, args, named),
+            _ => Err(VbaError::new(NO_SUCH_MEMBER)),
+        },
         Object::Attached(attached) => {
             no_arguments(args, named)?;
             attached.call(&member)
@@ -714,23 +723,19 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
             crate::cells::Attached::Interior(range) | crate::cells::Attached::Font(range)
                 if range.sheet.as_ref().is_some_and(|s| s.live().is_some()) =>
             {
-                let is_color = matches!(member.as_str(), "color" | "colorindex" | "themecolor" | "tintandshade");
-                let part = match &**attached {
-                    crate::cells::Attached::Interior(_) => "interior",
-                    _ if is_color => "fontcolor",
-                    _ => "font",
-                };
-                crate::live::assign(range, part, &Variant::Empty).unwrap_or(Err(range::application_error()))
+                let part = if matches!(&**attached, crate::cells::Attached::Interior(_)) { "interior" } else { "font" };
+                crate::live::assign(range, &format!("{part}.{member}"), &value).unwrap_or(Err(range::application_error()))
             }
             crate::cells::Attached::Interior(_) => change_cell("interior"),
             crate::cells::Attached::Font(_) => change_cell("font"),
-            crate::cells::Attached::Comment(_) => attached.assign(&member, &value),
+            crate::cells::Attached::Sheets(sheets) => sheets.assign(&member, &value),
+            crate::cells::Attached::Comment(_) | crate::cells::Attached::Validation(_) => attached.assign(&member, &value),
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
         Object::Worksheet(on) if on.sheet.live().is_some_and(|live| !live.is_calculating()) => {
             on.sheet.live().map_or(Ok(()), |live| live.change_sheet(&member, &value))
         }
-        Object::Worksheet(_) if matches!(member.as_str(), "name" | "tab" | "select" | "activate" | "calculate") => Ok(()),
+        Object::Worksheet(_) if matches!(member.as_str(), "name" | "select" | "activate" | "calculate") || member.starts_with("tab.") => Ok(()),
         Object::Name(name) if args.is_empty() => name.assign(&member, &value),
         Object::Worksheet(_) | Object::Application | Object::WorksheetFunction | Object::List(_) | Object::Name(_) | Object::FileSystem => Err(VbaError::new(NO_SUCH_MEMBER)),
         Object::Workbook => Err(member_of_workbook(&member)),
@@ -741,12 +746,12 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
 /// A function called from a cell changes a Range's `member`: Excel raises
 /// error 1004 for what is in the cell and its fill, and passes over the rest.
 pub(crate) fn change_cell(member: &str) -> VbaResult<()> {
-    match member {
+    match member.split_once('.').map_or(member, |(part, _)| part) {
         "value" | "value2" | "formula" | "formula2" | "formulalocal" | "formular1c1" | "formula2r1c1" | "formulaarray"
         | "item" | "interior" | "addcomment" => Err(range::application_error()),
-        "font" | "fontcolor" | "borders" | "numberformat" | "numberformatlocal" | "columnwidth" | "rowheight" | "hidden"
+        "font" | "characters" | "borders" | "numberformat" | "numberformatlocal" | "columnwidth" | "rowheight" | "hidden"
         | "horizontalalignment" | "verticalalignment" | "wraptext" | "locked" | "formulahidden" | "indentlevel" | "orientation"
-        | "shrinktofit" | "style" | "select" | "activate" | "autofit" | "clearformats" | "clearcomments" | "clearnotes" | "calculate" => Ok(()),
+        | "shrinktofit" | "style" | "select" | "activate" | "autofit" | "insertindent" | "clearformats" | "clearcomments" | "clearnotes" | "calculate" => Ok(()),
         _ => Err(VbaError::new(NO_SUCH_MEMBER)),
     }
 }

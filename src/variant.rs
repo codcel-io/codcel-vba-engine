@@ -170,6 +170,11 @@ pub trait Sheet: Send + Sync {
         None
     }
 
+    /// Whether the cell's number format has the region's currency, so that `.Value` of a number is a Currency.
+    fn is_money(&self, _row: u32, _column: u32) -> bool {
+        false
+    }
+
     /// The cells `WorksheetFunction.Subtotal` and `Aggregate` leave out; None
     /// when there are none, or they are not known.
     fn left_out(&self) -> Option<LeftOut> {
@@ -242,6 +247,12 @@ pub struct Range {
     // Public so that other crates can build a Range with `..Range::default()`.
     #[doc(hidden)]
     pub cuts: usize,
+    /// The areas of the sheet that are money ([`Sheet::is_money`]), for a Range without its sheet.
+    #[doc(hidden)]
+    pub money: &'static [(u32, u32, u32, u32)],
+    /// It is what `Selection` or `ActiveCell` gave, whose changes are for every selected sheet.
+    #[doc(hidden)]
+    pub is_selection: bool,
 }
 
 impl std::fmt::Debug for Range {
@@ -283,7 +294,7 @@ impl Range {
 
     /// Its areas, each a rectangle: one for most Ranges.
     pub(crate) fn areas(&self) -> Vec<Range> {
-        let first = Range { more: Vec::new(), ..self.clone() };
+        let first = Range { more: Vec::new(), is_selection: false, ..self.clone() };
         std::iter::once(first).chain(self.more.iter().cloned()).collect()
     }
 
@@ -308,20 +319,40 @@ impl Range {
         self.values.get(row).and_then(|r| r.get(column)).cloned().unwrap_or_default()
     }
 
+    /// Whether `.Value` of the cell at the 0-based `row`, `column` is a Currency when it is a number.
+    fn is_money(&self, row: usize, column: usize) -> bool {
+        let Some((top, left)) = self.origin else { return false };
+        let (row, column) = (top + row as u32, left + column as u32);
+        self.money.iter().any(|area| (area.0..=area.2).contains(&row) && (area.1..=area.3).contains(&column))
+            || self.sheet.as_ref().is_some_and(|sheet| sheet.is_money(row, column))
+    }
+
     /// `Range.Value`: the single cell's value, or a 2-D array (1-based in both
-    /// dimensions) for more than one cell.
-    pub fn value(&self) -> Variant {
+    /// dimensions) for more than one cell. Error 6 for money that a Currency can't hold.
+    pub fn value(&self) -> VbaResult<Variant> {
+        self.values_as(|row, column| match self.held(row, column) {
+            Variant::Double(n) if self.is_money(row, column) => Currency::from_f64(n).map(Variant::Currency),
+            value => Ok(value),
+        })
+    }
+
+    /// As [`Range::value`], with all the digits of money.
+    pub(crate) fn raw_value(&self) -> Variant {
+        self.values_as(|row, column| Ok(self.held(row, column))).unwrap_or_default()
+    }
+
+    fn values_as(&self, held: impl Fn(usize, usize) -> VbaResult<Variant>) -> VbaResult<Variant> {
         if self.rows() == 1 && self.columns() == 1 {
-            return self.held(0, 0);
+            return held(0, 0);
         }
         let bounds = vec![(1, self.rows() as i32), (1, self.columns() as i32)];
         let mut items = Vec::with_capacity(self.rows() * self.columns());
         for column in 0..self.columns() {
             for row in 0..self.rows() {
-                items.push(self.held(row, column));
+                items.push(held(row, column)?);
             }
         }
-        Variant::Array(Box::new(Array { bounds, items, element: VbaType::Variant, fixed: false }))
+        Ok(Variant::Array(Box::new(Array { bounds, items, element: VbaType::Variant, fixed: false })))
     }
 
     /// The Range with its cells' values, read from the sheet when it was made
@@ -351,6 +382,7 @@ impl Range {
             unit: self.unit,
             unread: true,
             cuts,
+            money: self.money,
             ..Range::default()
         }
     }
@@ -377,6 +409,7 @@ impl Range {
             size: Some((rows as usize, columns as usize)),
             unread: true,
             cuts: self.stamp(),
+            money: self.money,
             ..Range::default()
         })
     }
@@ -400,6 +433,7 @@ impl Range {
             origin: self.origin.map(|_| (absolute_row as u32, absolute_column as u32)),
             sheet: self.sheet.clone(),
             cuts: self.cuts,
+            money: self.money,
             ..Range::default()
         })
     }
@@ -477,7 +511,7 @@ impl Range {
         let size = ((read_rows, read_columns) != (rows.max(0), columns.max(0)))
             .then_some((rows.max(0) as usize, columns.max(0) as usize));
         let origin = (origin.0 as u32, origin.1 as u32);
-        Ok(Range { values, origin: self.origin.map(|_| origin), sheet: self.sheet.clone(), size, cuts: self.stamp(), ..Range::default() })
+        Ok(Range { values, origin: self.origin.map(|_| origin), sheet: self.sheet.clone(), size, cuts: self.stamp(), money: self.money, ..Range::default() })
     }
 
     /// What `For Each` gives: every cell, row by row, or every row or column.
@@ -619,6 +653,14 @@ impl Currency {
     pub fn to_f64(self) -> f64 {
         self.0 as f64 / Self::SCALE as f64
     }
+
+    /// All its digits, with a point.
+    pub(crate) fn to_text(self) -> String {
+        let (all, scale) = (self.0.unsigned_abs(), Self::SCALE.unsigned_abs());
+        let sign = if self.0 < 0 { "-" } else { "" };
+        let text = format!("{sign}{}.{:04}", all / scale, all % scale);
+        text.trim_end_matches('0').trim_end_matches('.').to_string()
+    }
 }
 
 /// `VarType` numbers.
@@ -735,7 +777,8 @@ impl Variant {
         match self {
             // An unread Range whose cells can't be read is `#REF!`, not blank.
             Variant::Object(Object::Range(range)) => match range.loaded() {
-                Ok(range) => range.value(),
+                // Money too big for a Currency: what uses it raises the error.
+                Ok(range) => range.value().unwrap_or_else(|_| self.clone()),
                 Err(_) if crate::range::current(range).is_err() => self.clone(),
                 Err(_) => Variant::Error(2023),
             },

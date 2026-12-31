@@ -61,6 +61,49 @@ Code converted by this version of Codcel needs this version of the engine.
   `RemoveDuplicates` in a table.
 - Macros: `Worksheets.Add`, `ws.Name`, `ws.Move`, `ws.Delete` and `ws.Visible`, with the events `NewSheet` and
   `BeforeDelete`. `ChangedCell` has the kind `sheet`, and `LiveWorkbook::starts_on` finds the sheet a macro starts on.
+- Macros: how cells look after a macro changed it: fills, fonts and alignment, which move with the cells.
+- Macros: `AutoFilter` and `SortFields` by the colour of cells and fonts (`SortOnValue.Color`).
+- Macros: `MergeCells`, `MergeArea` and `Offset` after cells were merged, and `Hyperlinks` after some were added.
+- `RemoveDuplicates` compares numbers as they are shown, as Excel does.
+- Macros: `Range.Consolidate`.
+- Macros: `Buttons.Add` and `Shapes.AddFormControl` for buttons, `Shapes(1)`, and changes of the shape that is selected
+  (`live::selected`).
+- Macros: `Range.CreateNames`. `cells::prefix_character` (`Range.PrefixCharacter`).
+- Macros: several sheets selected at once (`live::sheets_together`, `live::selected_sheets`, `ws.Select False`):
+  changes of `Selection` and `ActiveCell` are made on each of them.
+- Macros: `range::range_between` takes a text that names a sheet (`Stock!B2`). `Characters` can be read
+  (`cells::characters`). `Application.InchesToPoints` and `CentimetersToPoints`.
+- Macros: `Range.Validation` as the workbook was saved (`cells::validation`), and `SpecialCells(xlCellTypeAllValidation)`.
+- Fixed: `WorksheetFunction.Count` of an array counted its `Double`, `Date`, `Currency` and `Decimal` items only, so
+  `Count(Array(1, 2, 3))` was 0. A text with a number, a logical and `Empty` count when passed directly, as in Excel.
+- Fixed: `WorksheetFunction.CountA` counts the empty items of an array, as in Excel.
+- Arithmetic on values declared `As Single`, `As Double` or `As Date` has the extra digits VBA has while it works out an
+  expression, and is rounded when it is stored, compared or passed on (`ops::Wide`). `Int(120 * 0.825)` is 98, and
+  `n = 0.425 * 140` gives a `Long` 59, as in Excel. They were 99 and 60.
+- Fixed: a `Single` is compared with a `Double` as a `Single`, so `rate = 0.1` is True for a `Single` of 0.1, and with a
+  `Currency` as a `Currency` (`compare::compare`, `compare::compare_case`). They were False.
+- Fixed: a number in a `Variant` is compared with a typed `String`, or text in quotes, as text, as in Excel:
+  `Range("A1").Value < "9"` is True for 10, and `Range("A1").Value = ".5"` is False for 0.5. They were compared as
+  numbers. A typed number is less than any text in a `Variant` that isn't a number.
+- Fixed: `Format` puts the digits where the pattern has them: `Format(2079460001, "00000 000000")` is `02079 460001`. All
+  of them came before the space. A comma after the last digit divides by a thousand (`"#,##0,"`). It did nothing.
+- Fixed: `Currency` times a `Single`, `Double`, text or `Date` is a `Double`, whose factor keeps all its decimals, and
+  0 divided by `Empty` is error 11. `CCur` of a text reads its digits exactly.
+- Fixed: `IfError` and `IfNa` give a number as a `Double`, as in Excel.
+- Macros: `ws.Copy` of sheets with tables and with cells that names refer to. The copy gets its own, as in Excel. A
+  `ChangedCell` of the kind `name` has the sheet in the name of one that belongs to a sheet.
+- `Application.Undo` raises error 1004 (`live::undo`), as Excel does for what a macro changed.
+- `Range.End` takes 1 to 4 for left, right, up and down. `Application.International` knows `xlRightBrace`, `xlCurrencyCode`
+  and `xlCurrencyBefore`.
+- Fixed: `Range.Precedents` in a macro gave the range itself, which is only right in a function called from a cell. It is
+  error 1004 now (`cells::precedents`).
+- Fixed: a new table on a sheet that the macro made is found by `Range("Table1[Units]")`.
+- Fixed: a `Date` in an array given to `WorkDay` or `NetworkDays` as a holiday is read as Excel reads it, the month first.
+- Fixed: `CountIf` and `CountIfs` with `""` count the blank cells beyond the last used one.
+- Macros: `FillAcrossSheets`, `Application.ReferenceStyle` and `ws.EnableCalculation`.
+- Macros: `Range.GoalSeek`, with Excel's steps, `Application.MaxChange` and `MaxIterations`.
+- Macros: `Range("Rolling")` for a name whose cells `OFFSET` or `INDEX` gives (`live::cells_of_name`).
+- Macros: `Application.Run` with a name that is worked out while the macro runs (`live::macro_to_run`).
 - Macros: `Evaluate` and `[…]` of formulas, also put together while the macro runs.
 - Macros: `Range.Text` of cells whose number format or column width the macro changed. Typed text, `Copy` and
   `AutoFill` give cells the number format Excel gives them (`"Jan 2026"` brings `mmm-yy`).
@@ -163,11 +206,18 @@ Code converted by this version of Codcel needs this version of the engine.
   of the button that runs the macro, and `Shapes` gives a shape's name, text and cells.
 - The .NET collections `ArrayList`, `SortedList`, `Hashtable`, `Queue` and
   `Stack` (`net`), and `FileSystemObject`'s path functions (`paths`).
+- Macros: form controls (`live::SavedControl`): `CheckBoxes`, `OptionButtons`, `DropDowns`, `ListBoxes`, `Spinners`,
+  `ScrollBars` and `Shape.ControlFormat`, with their linked cells and lists.
 
 ### Fixed
 
 - A result of one row from `WorksheetFunction` (`Transpose` of a column, `LinEst`)
   is an array of one dimension, as in Excel.
+- A Currency multiplied by a Single, a Double or a text is a Double, without rounding the other factor to four
+  decimals. 0 (a Single, Double, Date or text) divided by `Empty` is error 11, not 6.
+- `IfError` and `IfNa` give a Double for every kind of number, as in Excel.
+- `ws.Range("Rates")` of a name whose cells are on another sheet is error 1004, as in Excel; `Range("Rates")` finds
+  them. `Range("B2:C9").Range("Own")` counts the cells of the name from B2.
 - `Index` and `Choose` of a Range give its cells, not their values.
 - `IfError`, `Match`, `VLookup`, `Round`, `Large`, `SumIf` and others given an
   array of keys or criteria calculate each of them.
@@ -193,6 +243,14 @@ Code converted by this version of Codcel needs this version of the engine.
 - `VarType` gives a Long, as in Excel.
 - Text with half a character at its end shows it in the cell.
 - `Asc` and `Chr` use the nearest character Windows-1252 has.
+
+### Changed
+
+- `.Value` of a cell with the region's currency in its number format is a Currency, with four decimals, as in Excel
+  (`Sheet::is_money`, `SheetCell::Currency`, `boundary::with_money`). A Range keeps all the digits for `Value2` and
+  worksheet functions. `Range::value` gives a `VbaResult`: error 6 for a number a Currency can't hold.
+- A Date or a Currency given to a worksheet function is text to it, as in Excel, unless its parameter is a Double.
+  `Match` of a Date finds nothing, and `Sum` of an array leaves dates and Currency values out.
 
 ## 0.2.1 - 2026-12-21
 

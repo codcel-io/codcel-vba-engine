@@ -3,7 +3,7 @@
 //!
 //! The result type follows the operands' subtypes (MS-VBAL 5.6.9.3): two
 //! Integers give an Integer, Integer and Single a Single, Long and Single a
-//! Double, anything with Currency a Currency, a Date plus a number a Date;
+//! Double, anything with Currency a Currency (but a Double for `*` with a Single, Double or text), a Date plus a number a Date;
 //! `+ - * /` with a Decimal always give a Decimal.
 //! A Boolean or Empty operand counts as an Integer, a String as a Double
 //! (error 13 if it isn't a number), Null makes the result Null.
@@ -13,6 +13,10 @@
 //! → Double); one whose operands are all typed (`Dim i As Integer`) raises
 //! error 6 (MS-VBAL: an operator with a Variant operand is a Variant operator). The converter knows the
 //! declared types and passes the right one.
+
+mod wide;
+
+pub use wide::{wide_abs, wide_add, wide_div, wide_fix, wide_int, wide_mul, wide_neg, wide_sub, Wide, WideOperand};
 
 use crate::convert::number;
 use crate::decimal::Decimal;
@@ -135,6 +139,11 @@ fn result_kind(a: Kind, b: Kind, op: Op) -> Kind {
         };
     }
     let (low, high) = if a <= b { (a, b) } else { (b, a) };
+    // Currency times a number with decimals, or a text, is a Double.
+    let has_decimals = |kind: Kind| matches!(kind, Kind::Single | Kind::Double);
+    if op == Op::Mul && (a == Kind::Currency && has_decimals(b) || b == Kind::Currency && has_decimals(a)) {
+        return Kind::Double;
+    }
     match high {
         Kind::Single if matches!(low, Kind::Long | Kind::LongLong) => Kind::Double,
         _ => high,
@@ -231,7 +240,8 @@ pub fn mul(a: &Variant, b: &Variant, promote: Promote) -> VbaResult<Variant> {
 }
 
 /// `a / b`: a Double (a Single for Singles with Bytes or Integers). Error 11
-/// dividing by zero, error 6 for `0 / 0` and a result past the Double range.
+/// dividing by zero, error 6 for `0 / 0` and a result past the Double range. A 0 that can have decimals
+/// divided by Empty is error 11.
 pub fn div(a: &Variant, b: &Variant) -> VbaResult<Variant> {
     if let Some(result) = decimal(a, b, Decimal::over) {
         return result;
@@ -240,7 +250,8 @@ pub fn div(a: &Variant, b: &Variant) -> VbaResult<Variant> {
         return Ok(Variant::Null);
     };
     if y == 0.0 {
-        return Err(if x == 0.0 { VbaError::overflow() } else { VbaError::division_by_zero() });
+        let by_empty = matches!(b.default_value(), Variant::Empty) && matches!(ka, Kind::Single | Kind::Double | Kind::Date);
+        return Err(if x == 0.0 && !by_empty { VbaError::overflow() } else { VbaError::division_by_zero() });
     }
     let small = |k: Kind| matches!(k, Kind::Byte | Kind::Integer | Kind::Single);
     if (ka == Kind::Single || kb == Kind::Single) && small(ka) && small(kb) {

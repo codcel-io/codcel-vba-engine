@@ -1,0 +1,515 @@
+# Excel's saved results for the everyday-functions VBA test workbook. Generated; don't edit.
+sheet	everyday-functions	89	7
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	c1
+cell	B2	s	SpellNumber
+cell	C2	n	0.0
+cell	D2	s	No Pounds and No Pence
+cell	A3	s	c2
+cell	B3	s	SpellNumber
+cell	C3	n	1.0
+cell	D3	s	One Pound and No Pence
+cell	A4	s	c3
+cell	B4	s	SpellNumber
+cell	C4	n	1.01
+cell	D4	s	One Pound and One Penny
+cell	A5	s	c4
+cell	B5	s	SpellNumber
+cell	C5	n	15.5
+cell	D5	s	Fifteen Pounds and Fifty  Pence
+cell	A6	s	c5
+cell	B6	s	SpellNumber
+cell	C6	n	1234567.89
+cell	D6	s	One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven Pounds and Eighty Nine Pence
+cell	A7	s	c6
+cell	B7	s	SpellNumber
+cell	C7	n	100000.0
+cell	D7	s	One Hundred  Thousand  Pounds and No Pence
+cell	A8	s	c7
+cell	B8	s	SpellNumber
+cell	C8	n	1000001.1
+cell	D8	s	One Million One Pounds and Ten Pence
+cell	A9	s	c8
+cell	B9	s	SpellNumber
+cell	C9	n	19.19
+cell	D9	s	Nineteen Pounds and Nineteen Pence
+cell	A10	s	c9
+cell	B10	s	SpellNumber
+cell	C10	n	70.7
+cell	D10	s	Seventy  Pounds and Seventy  Pence
+cell	A11	s	c10
+cell	B11	s	Levenshtein
+cell	C11	s	kitten
+cell	D11	s	sitting
+cell	E11	n	3.0
+cell	A12	s	c11
+cell	B12	s	Levenshtein
+cell	C12	s	
+cell	D12	s	abc
+cell	E12	n	3.0
+cell	A13	s	c12
+cell	B13	s	Levenshtein
+cell	C13	s	Same
+cell	D13	s	same
+cell	E13	n	1.0
+cell	A14	s	c13
+cell	B14	s	SortedList
+cell	C14	s	range Data!A1:A7
+cell	D14	s	Apple, fig, fig, pear, pear, plum
+cell	A15	s	c14
+cell	B15	s	SortedList
+cell	C15	s	range Data!B1:B7
+cell	D15	s	-1, 2, 3, 3, 7.5, 10
+cell	A16	s	functions-empty-c15
+cell	B16	s	SortedList
+cell	C16	s	range Data!D1:D2
+cell	D16	s	
+cell	A17	s	c16
+cell	B17	s	SortedList
+cell	C17	s	range Data!B1:B7
+cell	D17	s	/
+cell	E17	s	-1/2/3/3/7.5/10
+cell	A18	s	c17
+cell	B18	s	ConcatIf
+cell	C18	s	range Data!A1:A7
+cell	D18	s	pear
+cell	E18	s	range Data!B1:B7
+cell	F18	s	3;2
+cell	A19	s	functions-empty-c18
+cell	B19	s	ConcatIf
+cell	C19	s	range Data!A1:A7
+cell	D19	s	kiwi
+cell	E19	s	range Data!B1:B7
+cell	F19	s	
+cell	A20	s	c19
+cell	B20	s	ConcatIf
+cell	C20	s	range Data!A1:A7
+cell	D20	s	fig
+cell	E20	s	range Data!B1:B6
+cell	F20	e	#REF!
+cell	A21	s	c20
+cell	B21	s	ConcatIf
+cell	C21	s	range Data!B1:B7
+cell	D21	n	3.0
+cell	E21	s	range Data!A1:A7
+cell	F21	s	 + 
+cell	G21	s	pear + Apple
+cell	A22	s	c21
+cell	B22	s	UniqueCount
+cell	C22	s	range Data!A1:A7
+cell	D22	n	4.0
+cell	A23	s	c22
+cell	B23	s	UniqueCount
+cell	C23	s	range Data!B1:B9
+cell	D23	n	5.0
+cell	A24	s	c23
+cell	B24	s	LuhnOk
+cell	C24	s	4539 1488 0343 6467
+cell	D24	b	TRUE
+cell	A25	s	c24
+cell	B25	s	LuhnOk
+cell	C25	s	8273123273520569
+cell	D25	b	FALSE
+cell	A26	s	c25
+cell	B26	s	LuhnOk
+cell	C26	s	12a
+cell	D26	b	FALSE
+cell	A27	s	c26
+cell	B27	s	LuhnOk
+cell	C27	s	
+cell	D27	b	FALSE
+cell	A28	s	c27
+cell	B28	s	EasterSunday
+cell	C28	n	2024.0
+cell	D28	n	45382.0
+cell	A29	s	c28
+cell	B29	s	EasterSunday
+cell	C29	n	2025.0
+cell	D29	n	45767.0
+cell	A30	s	c29
+cell	B30	s	EasterSunday
+cell	C30	n	2026.0
+cell	D30	n	46117.0
+cell	A31	s	c30
+cell	B31	s	EasterSunday
+cell	C31	n	1999.0
+cell	D31	n	36254.0
+cell	A32	s	c31
+cell	B32	s	IsoWeek
+cell	C32	n	46387.0
+cell	D32	n	53.0
+cell	A33	s	c32
+cell	B33	s	IsoWeek
+cell	C33	n	46023.0
+cell	D33	n	1.0
+cell	A34	s	c33
+cell	B34	s	IsoWeek
+cell	C34	n	45656.0
+cell	D34	n	1.0
+cell	A35	s	c34
+cell	B35	s	IsoWeek
+cell	C35	n	44197.0
+cell	D35	n	53.0
+cell	A36	s	c35
+cell	B36	s	AgeText
+cell	C36	n	29280.0
+cell	D36	n	46387.0
+cell	E36	s	46y 9m 30d
+cell	A37	s	c36
+cell	B37	s	AgeText
+cell	C37	n	36585.0
+cell	D37	n	46081.0
+cell	E37	s	25y 11m 27d
+cell	A38	s	c37
+cell	B38	s	AgeText
+cell	C38	n	46387.0
+cell	D38	n	46387.0
+cell	E38	s	0y 0m 0d
+cell	A39	s	c38
+cell	B39	s	TaxBands
+cell	C39	n	10000.0
+cell	D39	n	0.0
+cell	A40	s	c39
+cell	B40	s	TaxBands
+cell	C40	n	30000.55
+cell	D40	n	3486.11
+cell	A41	s	c40
+cell	B41	s	TaxBands
+cell	C41	n	99999.99
+cell	D41	n	27432.0
+cell	A42	s	c41
+cell	B42	s	TaxBands
+cell	C42	n	250000.0
+cell	D42	n	93675.0
+cell	A43	s	c42
+cell	B43	s	LinearInterp
+cell	C43	n	1.0
+cell	D43	s	range Data!F1:F4
+cell	E43	s	range Data!G1:G4
+cell	F43	n	10.0
+cell	A44	s	c43
+cell	B44	s	LinearInterp
+cell	C44	n	2.5
+cell	D44	s	range Data!F1:F4
+cell	E44	s	range Data!G1:G4
+cell	F44	n	25.0
+cell	A45	s	c44
+cell	B45	s	LinearInterp
+cell	C45	n	10.0
+cell	D45	s	range Data!F1:F4
+cell	E45	s	range Data!G1:G4
+cell	F45	n	40.0
+cell	A46	s	c45
+cell	B46	s	LinearInterp
+cell	C46	n	11.0
+cell	D46	s	range Data!F1:F4
+cell	E46	s	range Data!G1:G4
+cell	F46	e	#N/A
+cell	A47	s	c46
+cell	B47	s	GetNumbers
+cell	C47	s	ab12.5cd7
+cell	D47	s	12.5|7
+cell	A48	s	functions-empty-c47
+cell	B48	s	GetNumbers
+cell	C48	s	none
+cell	D48	s	
+cell	A49	s	c48
+cell	B49	s	GetNumbers
+cell	C49	s	3 of 10
+cell	D49	s	3|10
+cell	A50	s	c49
+cell	B50	s	ToRoman
+cell	C50	n	1994.0
+cell	D50	s	MCMXCIV
+cell	A51	s	c50
+cell	B51	s	ToRoman
+cell	C51	n	49.0
+cell	D51	s	XLIX
+cell	A52	s	c51
+cell	B52	s	ToRoman
+cell	C52	n	3888.0
+cell	D52	s	MMMDCCCLXXXVIII
+cell	A53	s	functions-empty-c52
+cell	B53	s	ToRoman
+cell	C53	n	0.0
+cell	D53	s	
+cell	A54	s	c53
+cell	B54	s	FromRoman
+cell	C54	s	MCMXCIV
+cell	D54	n	1994.0
+cell	A55	s	c54
+cell	B55	s	FromRoman
+cell	C55	s	XLIX
+cell	D55	n	49.0
+cell	A56	s	c55
+cell	B56	s	FromRoman
+cell	C56	s	ABC
+cell	D56	e	#VALUE!
+cell	A57	s	c56
+cell	B57	s	ToBase
+cell	C57	n	255.0
+cell	D57	n	16.0
+cell	E57	s	FF
+cell	A58	s	c57
+cell	B58	s	ToBase
+cell	C58	n	-10.0
+cell	D58	n	2.0
+cell	E58	s	-1010
+cell	A59	s	c58
+cell	B59	s	ToBase
+cell	C59	n	0.0
+cell	D59	n	8.0
+cell	E59	s	0
+cell	A60	s	c59
+cell	B60	s	ToBase
+cell	C60	n	123456789.0
+cell	D60	n	36.0
+cell	E60	s	21I3V9
+cell	A61	s	c60
+cell	B61	s	CsvField
+cell	C61	s	a,"b,c","say ""hi""",,z
+cell	D61	n	1.0
+cell	E61	s	a
+cell	A62	s	c61
+cell	B62	s	CsvField
+cell	C62	s	a,"b,c","say ""hi""",,z
+cell	D62	n	2.0
+cell	E62	s	b,c
+cell	A63	s	c62
+cell	B63	s	CsvField
+cell	C63	s	a,"b,c","say ""hi""",,z
+cell	D63	n	3.0
+cell	E63	s	say "hi"
+cell	A64	s	functions-empty-c63
+cell	B64	s	CsvField
+cell	C64	s	a,"b,c","say ""hi""",,z
+cell	D64	n	4.0
+cell	E64	s	
+cell	A65	s	c64
+cell	B65	s	CsvField
+cell	C65	s	a,"b,c","say ""hi""",,z
+cell	D65	n	5.0
+cell	E65	s	z
+cell	A66	s	c65
+cell	B66	s	CsvField
+cell	C66	s	a,"b,c","say ""hi""",,z
+cell	D66	n	6.0
+cell	E66	s	#5
+cell	A67	s	c66
+cell	B67	s	MatrixPower
+cell	C67	s	range Data!I1:J2
+cell	D67	n	0.0
+cell	E67	s	1 0 0 1
+cell	A68	s	c67
+cell	B68	s	MatrixPower
+cell	C68	s	range Data!I1:J2
+cell	D68	n	1.0
+cell	E68	s	1 1 1 0
+cell	A69	s	c68
+cell	B69	s	MatrixPower
+cell	C69	s	range Data!I1:J2
+cell	D69	n	5.0
+cell	E69	s	8 5 5 3
+cell	A70	s	c69
+cell	B70	s	LoanYears
+cell	C70	n	10000.0
+cell	D70	n	0.05
+cell	E70	n	200.0
+cell	F70	s	4.8 years, last 36.92
+cell	A71	s	c70
+cell	B71	s	LoanYears
+cell	C71	n	10000.0
+cell	D71	n	0.2
+cell	E71	n	100.0
+cell	F71	s	LoanYears: never repaid 513
+cell	A72	s	c71
+cell	B72	s	IsPrime
+cell	C72	n	1.0
+cell	D72	b	FALSE
+cell	A73	s	c72
+cell	B73	s	IsPrime
+cell	C73	n	2.0
+cell	D73	b	TRUE
+cell	A74	s	c73
+cell	B74	s	IsPrime
+cell	C74	n	3.0
+cell	D74	b	TRUE
+cell	A75	s	c74
+cell	B75	s	IsPrime
+cell	C75	n	9.0
+cell	D75	b	FALSE
+cell	A76	s	c75
+cell	B76	s	IsPrime
+cell	C76	n	97.0
+cell	D76	b	TRUE
+cell	A77	s	c76
+cell	B77	s	IsPrime
+cell	C77	n	7919.0
+cell	D77	b	TRUE
+cell	A78	s	c77
+cell	B78	s	IsPrime
+cell	C78	n	1000000.0
+cell	D78	b	FALSE
+cell	A79	s	c78
+cell	B79	s	WordFrequency
+cell	C79	s	The cat, the dog. The end; a cat!
+cell	D79	s	the=3 cat=2 dog=1
+cell	A80	s	c79
+cell	B80	s	WordFrequency
+cell	C80	s	b a b a
+cell	D80	n	1.0
+cell	E80	s	b=2
+cell	A81	s	functions-empty-c80
+cell	B81	s	WordFrequency
+cell	C81	s	
+cell	D81	s	
+cell	A82	s	c81
+cell	B82	s	WorkHours
+cell	C82	n	46023.4
+cell	D82	n	46027.6
+cell	E82	n	21.8
+cell	A83	s	c82
+cell	B83	s	WorkHours
+cell	C83	n	46024.5
+cell	D83	n	46024.45
+cell	E83	n	0.0
+cell	A84	s	c83
+cell	B84	s	WorkHours
+cell	C84	n	46025.1
+cell	D84	n	46026.9
+cell	E84	n	0.0
+cell	A85	s	c84
+cell	B85	s	Soundex
+cell	C85	s	Robert
+cell	D85	s	R163
+cell	A86	s	c85
+cell	B86	s	Soundex
+cell	C86	s	Ashcraft
+cell	D86	s	A261
+cell	A87	s	c86
+cell	B87	s	Soundex
+cell	C87	s	Tymczak
+cell	D87	s	T522
+cell	A88	s	c87
+cell	B88	s	Soundex
+cell	C88	s	Pfister
+cell	D88	s	P236
+cell	A89	s	c88
+cell	B89	s	Soundex
+cell	C89	s	O
+cell	D89	s	O000
+sheet	Data	7	10
+cell	A1	s	pear
+cell	B1	n	3.0
+cell	F1	n	1.0
+cell	G1	n	10.0
+cell	I1	n	1.0
+cell	J1	n	1.0
+cell	A2	s	fig
+cell	B2	n	10.0
+cell	F2	n	2.0
+cell	G2	n	20.0
+cell	I2	n	1.0
+cell	J2	n	0.0
+cell	A3	s	pear
+cell	B3	n	2.0
+cell	F3	n	5.0
+cell	G3	n	50.0
+cell	A4	s	Apple
+cell	B4	n	3.0
+cell	F4	n	10.0
+cell	G4	n	40.0
+cell	B5	n	-1.0
+cell	A6	s	plum
+cell	A7	s	fig
+cell	B7	n	7.5
+case	c1	D2	SpellNumber(C2)	s	No Pounds and No Pence
+case	c2	D3	SpellNumber(C3)	s	One Pound and No Pence
+case	c3	D4	SpellNumber(C4)	s	One Pound and One Penny
+case	c4	D5	SpellNumber(C5)	s	Fifteen Pounds and Fifty  Pence
+case	c5	D6	SpellNumber(C6)	s	One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven Pounds and Eighty Nine Pence
+case	c6	D7	SpellNumber(C7)	s	One Hundred  Thousand  Pounds and No Pence
+case	c7	D8	SpellNumber(C8)	s	One Million One Pounds and Ten Pence
+case	c8	D9	SpellNumber(C9)	s	Nineteen Pounds and Nineteen Pence
+case	c9	D10	SpellNumber(C10)	s	Seventy  Pounds and Seventy  Pence
+case	c10	E11	Levenshtein(C11,D11)	n	3.0
+case	c11	E12	Levenshtein(C12,D12)	n	3.0
+case	c12	E13	Levenshtein(C13,D13)	n	1.0
+case	c13	D14	SortedList(Data!A1:A7)	s	Apple, fig, fig, pear, pear, plum
+case	c14	D15	SortedList(Data!B1:B7)	s	-1, 2, 3, 3, 7.5, 10
+case	functions-empty-c15	D16	SortedList(Data!D1:D2)	s	
+case	c16	E17	SortedList(Data!B1:B7,D17)	s	-1/2/3/3/7.5/10
+case	c17	F18	ConcatIf(Data!A1:A7,D18,Data!B1:B7)	s	3;2
+case	functions-empty-c18	F19	ConcatIf(Data!A1:A7,D19,Data!B1:B7)	s	
+case	c19	F20	ConcatIf(Data!A1:A7,D20,Data!B1:B6)	e	#REF!
+case	c20	G21	ConcatIf(Data!B1:B7,D21,Data!A1:A7,F21)	s	pear + Apple
+case	c21	D22	UniqueCount(Data!A1:A7)	n	4.0
+case	c22	D23	UniqueCount(Data!B1:B9)	n	5.0
+case	c23	D24	LuhnOk(C24)	b	TRUE
+case	c24	D25	LuhnOk(C25)	b	FALSE
+case	c25	D26	LuhnOk(C26)	b	FALSE
+case	c26	D27	LuhnOk(C27)	b	FALSE
+case	c27	D28	EasterSunday(C28)	n	45382.0
+case	c28	D29	EasterSunday(C29)	n	45767.0
+case	c29	D30	EasterSunday(C30)	n	46117.0
+case	c30	D31	EasterSunday(C31)	n	36254.0
+case	c31	D32	IsoWeek(C32)	n	53.0
+case	c32	D33	IsoWeek(C33)	n	1.0
+case	c33	D34	IsoWeek(C34)	n	1.0
+case	c34	D35	IsoWeek(C35)	n	53.0
+case	c35	E36	AgeText(C36,D36)	s	46y 9m 30d
+case	c36	E37	AgeText(C37,D37)	s	25y 11m 27d
+case	c37	E38	AgeText(C38,D38)	s	0y 0m 0d
+case	c38	D39	TaxBands(C39)	n	0.0
+case	c39	D40	TaxBands(C40)	n	3486.11
+case	c40	D41	TaxBands(C41)	n	27432.0
+case	c41	D42	TaxBands(C42)	n	93675.0
+case	c42	F43	LinearInterp(C43,Data!F1:F4,Data!G1:G4)	n	10.0
+case	c43	F44	LinearInterp(C44,Data!F1:F4,Data!G1:G4)	n	25.0
+case	c44	F45	LinearInterp(C45,Data!F1:F4,Data!G1:G4)	n	40.0
+case	c45	F46	LinearInterp(C46,Data!F1:F4,Data!G1:G4)	e	#N/A
+case	c46	D47	GetNumbers(C47)	s	12.5|7
+case	functions-empty-c47	D48	GetNumbers(C48)	s	
+case	c48	D49	GetNumbers(C49)	s	3|10
+case	c49	D50	ToRoman(C50)	s	MCMXCIV
+case	c50	D51	ToRoman(C51)	s	XLIX
+case	c51	D52	ToRoman(C52)	s	MMMDCCCLXXXVIII
+case	functions-empty-c52	D53	ToRoman(C53)	s	
+case	c53	D54	FromRoman(C54)	n	1994.0
+case	c54	D55	FromRoman(C55)	n	49.0
+case	c55	D56	FromRoman(C56)	e	#VALUE!
+case	c56	E57	ToBase(C57,D57)	s	FF
+case	c57	E58	ToBase(C58,D58)	s	-1010
+case	c58	E59	ToBase(C59,D59)	s	0
+case	c59	E60	ToBase(C60,D60)	s	21I3V9
+case	c60	E61	CsvField(C61,D61)	s	a
+case	c61	E62	CsvField(C62,D62)	s	b,c
+case	c62	E63	CsvField(C63,D63)	s	say "hi"
+case	functions-empty-c63	E64	CsvField(C64,D64)	s	
+case	c64	E65	CsvField(C65,D65)	s	z
+case	c65	E66	CsvField(C66,D66)	s	#5
+case	c66	E67	MatrixPower(Data!I1:J2,D67)	s	1 0 0 1
+case	c67	E68	MatrixPower(Data!I1:J2,D68)	s	1 1 1 0
+case	c68	E69	MatrixPower(Data!I1:J2,D69)	s	8 5 5 3
+case	c69	F70	LoanYears(C70,D70,E70)	s	4.8 years, last 36.92
+case	c70	F71	LoanYears(C71,D71,E71)	s	LoanYears: never repaid 513
+case	c71	D72	IsPrime(C72)	b	FALSE
+case	c72	D73	IsPrime(C73)	b	TRUE
+case	c73	D74	IsPrime(C74)	b	TRUE
+case	c74	D75	IsPrime(C75)	b	FALSE
+case	c75	D76	IsPrime(C76)	b	TRUE
+case	c76	D77	IsPrime(C77)	b	TRUE
+case	c77	D78	IsPrime(C78)	b	FALSE
+case	c78	D79	WordFrequency(C79)	s	the=3 cat=2 dog=1
+case	c79	E80	WordFrequency(C80,D80)	s	b=2
+case	functions-empty-c80	D81	WordFrequency(C81)	s	
+case	c81	E82	WorkHours(C82,D82)	n	21.8
+case	c82	E83	WorkHours(C83,D83)	n	0.0
+case	c83	E84	WorkHours(C84,D84)	n	0.0
+case	c84	D85	Soundex(C85)	s	R163
+case	c85	D86	Soundex(C86)	s	A261
+case	c86	D87	Soundex(C87)	s	T522
+case	c87	D88	Soundex(C88)	s	P236
+case	c88	D89	Soundex(C89)	s	O000

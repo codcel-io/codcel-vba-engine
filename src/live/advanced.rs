@@ -273,7 +273,7 @@ impl LiveSheet {
             .zip(to.0 + u32::from(!with_headings)..)
             .flat_map(|(row, onto)| columns.iter().zip(to.1..).map(move |(column, at)| ((row, list.1 + *column as u32), (onto, at))))
             .collect();
-        let formats = self.book.formats_of(self.at, cells.iter().copied());
+        let formats = self.book.formats_of(self.at, sheet, cells.iter().copied());
         let mut puts = Vec::with_capacity(cells.len());
         for (from, at) in &cells {
             let value = self.book.grid(self.at, (from.0, from.1, from.0, from.1))?.remove(0).remove(0);

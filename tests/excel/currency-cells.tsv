@@ -1,0 +1,529 @@
+# Excel's saved results for the currency-cells VBA test workbook. Generated; don't edit.
+sheet	currency-cells	74	7
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	type_a1
+cell	B2	s	MoneyType
+cell	C2	s	range Data!A1
+cell	D2	s	Currency Double
+cell	A3	s	type_b1
+cell	B3	s	MoneyType
+cell	C3	s	range Data!B1
+cell	D3	s	Double Double
+cell	A4	s	type_c1
+cell	B4	s	MoneyType
+cell	C4	s	range Data!C1
+cell	D4	s	Currency Double
+cell	A5	s	type_d1
+cell	B5	s	MoneyType
+cell	C5	s	range Data!D1
+cell	D5	s	Double Double
+cell	A6	s	type_a2
+cell	B6	s	MoneyType
+cell	C6	s	range Data!A2
+cell	D6	s	Currency Double
+cell	A7	s	type_b2
+cell	B7	s	MoneyType
+cell	C7	s	range Data!B2
+cell	D7	s	Double Double
+cell	A8	s	type_c2
+cell	B8	s	MoneyType
+cell	C8	s	range Data!C2
+cell	D8	s	Currency Double
+cell	A9	s	type_a3
+cell	B9	s	MoneyType
+cell	C9	s	range Data!A3
+cell	D9	s	Currency Double
+cell	A10	s	type_b3
+cell	B10	s	MoneyType
+cell	C10	s	range Data!B3
+cell	D10	s	String String
+cell	A11	s	type_c3
+cell	B11	s	MoneyType
+cell	C11	s	range Data!C3
+cell	D11	s	Boolean Boolean
+cell	A12	s	type_d3
+cell	B12	s	MoneyType
+cell	C12	s	range Data!D3
+cell	D12	s	Empty Empty
+cell	A13	s	a1_value
+cell	B13	s	MoneyByType
+cell	C13	s	range Data!A1
+cell	D13	s	value
+cell	E13	n	1234567.9
+cell	A14	s	a1_value2
+cell	B14	s	MoneyByType
+cell	C14	s	range Data!A1
+cell	D14	s	value2
+cell	E14	n	1234567.8900000001
+cell	A15	s	a1_default
+cell	B15	s	MoneyByType
+cell	C15	s	range Data!A1
+cell	D15	s	default
+cell	E15	n	1234567.9
+cell	A16	s	a1_text
+cell	B16	s	MoneyByType
+cell	C16	s	range Data!A1
+cell	D16	s	text
+cell	E16	s	1234.5679|1234.56789
+cell	A17	s	a1_double
+cell	B17	s	MoneyByType
+cell	C17	s	range Data!A1
+cell	D17	s	double
+cell	E17	n	1234.5679
+cell	A18	s	a1_currency
+cell	B18	s	MoneyByType
+cell	C18	s	range Data!A1
+cell	D18	s	currency
+cell	E18	n	1234.5679
+cell	A19	s	a1_sum
+cell	B19	s	MoneyByType
+cell	C19	s	range Data!A1
+cell	D19	s	sum
+cell	E19	n	1234.56789
+cell	A20	s	a1_same
+cell	B20	s	MoneyByType
+cell	C20	s	range Data!A1
+cell	D20	s	same
+cell	E20	b	TRUE
+cell	A21	s	b1_value
+cell	B21	s	MoneyByType
+cell	C21	s	range Data!B1
+cell	D21	s	value
+cell	E21	n	1234567.8900000001
+cell	A22	s	b1_value2
+cell	B22	s	MoneyByType
+cell	C22	s	range Data!B1
+cell	D22	s	value2
+cell	E22	n	1234567.8900000001
+cell	A23	s	b1_default
+cell	B23	s	MoneyByType
+cell	C23	s	range Data!B1
+cell	D23	s	default
+cell	E23	n	1234567.8900000001
+cell	A24	s	b1_text
+cell	B24	s	MoneyByType
+cell	C24	s	range Data!B1
+cell	D24	s	text
+cell	E24	s	1234.56789|1234.56789
+cell	A25	s	b1_double
+cell	B25	s	MoneyByType
+cell	C25	s	range Data!B1
+cell	D25	s	double
+cell	E25	n	1234.56789
+cell	A26	s	b1_currency
+cell	B26	s	MoneyByType
+cell	C26	s	range Data!B1
+cell	D26	s	currency
+cell	E26	n	1234.5679
+cell	A27	s	b1_sum
+cell	B27	s	MoneyByType
+cell	C27	s	range Data!B1
+cell	D27	s	sum
+cell	E27	n	1234.56789
+cell	A28	s	b1_same
+cell	B28	s	MoneyByType
+cell	C28	s	range Data!B1
+cell	D28	s	same
+cell	E28	b	TRUE
+cell	A29	s	c1_value
+cell	B29	s	MoneyByType
+cell	C29	s	range Data!C1
+cell	D29	s	value
+cell	E29	n	0.1
+cell	A30	s	c1_value2
+cell	B30	s	MoneyByType
+cell	C30	s	range Data!C1
+cell	D30	s	value2
+cell	E30	n	0.15
+cell	A31	s	c1_default
+cell	B31	s	MoneyByType
+cell	C31	s	range Data!C1
+cell	D31	s	default
+cell	E31	n	0.1
+cell	A32	s	c1_text
+cell	B32	s	MoneyByType
+cell	C32	s	range Data!C1
+cell	D32	s	text
+cell	E32	s	0.0001|0.00015
+cell	A33	s	c1_double
+cell	B33	s	MoneyByType
+cell	C33	s	range Data!C1
+cell	D33	s	double
+cell	E33	n	0.0001
+cell	A34	s	c1_currency
+cell	B34	s	MoneyByType
+cell	C34	s	range Data!C1
+cell	D34	s	currency
+cell	E34	n	0.0001
+cell	A35	s	c1_sum
+cell	B35	s	MoneyByType
+cell	C35	s	range Data!C1
+cell	D35	s	sum
+cell	E35	n	0.00015
+cell	A36	s	c1_same
+cell	B36	s	MoneyByType
+cell	C36	s	range Data!C1
+cell	D36	s	same
+cell	E36	b	TRUE
+cell	A37	s	a3_value
+cell	B37	s	MoneyByType
+cell	C37	s	range Data!A3
+cell	D37	s	value
+cell	E37	n	2469135.8
+cell	A38	s	a3_value2
+cell	B38	s	MoneyByType
+cell	C38	s	range Data!A3
+cell	D38	s	value2
+cell	E38	n	2469135.7800000003
+cell	A39	s	a3_default
+cell	B39	s	MoneyByType
+cell	C39	s	range Data!A3
+cell	D39	s	default
+cell	E39	n	2469135.8
+cell	A40	s	a3_text
+cell	B40	s	MoneyByType
+cell	C40	s	range Data!A3
+cell	D40	s	text
+cell	E40	s	2469.1358|2469.13578
+cell	A41	s	a3_double
+cell	B41	s	MoneyByType
+cell	C41	s	range Data!A3
+cell	D41	s	double
+cell	E41	n	2469.1358
+cell	A42	s	a3_currency
+cell	B42	s	MoneyByType
+cell	C42	s	range Data!A3
+cell	D42	s	currency
+cell	E42	n	2469.1358
+cell	A43	s	a3_sum
+cell	B43	s	MoneyByType
+cell	C43	s	range Data!A3
+cell	D43	s	sum
+cell	E43	n	2469.13578
+cell	A44	s	a3_same
+cell	B44	s	MoneyByType
+cell	C44	s	range Data!A3
+cell	D44	s	same
+cell	E44	b	TRUE
+cell	A45	s	row_sum
+cell	B45	s	MoneyByType
+cell	C45	s	range Data!A1:D1
+cell	D45	s	sum
+cell	E45	n	2462.012474
+cell	A46	s	row_sumvalue
+cell	B46	s	MoneyByType
+cell	C46	s	range Data!A1:D1
+cell	D46	s	sumvalue
+cell	E46	n	1227.444434
+cell	A47	s	row_loop
+cell	B47	s	MoneyByType
+cell	C47	s	range Data!A1:D1
+cell	D47	s	loop
+cell	E47	n	2462.0124440000004
+cell	A48	s	row_array
+cell	B48	s	MoneyByType
+cell	C48	s	range Data!A1:D1
+cell	D48	s	array
+cell	E48	s	CurrencyDoubleCurrencyDouble
+cell	A49	s	row_cells
+cell	B49	s	MoneyByType
+cell	C49	s	range Data!A1:D1
+cell	D49	s	cells
+cell	E49	s	CurrencyDouble
+cell	A50	s	row_formula
+cell	B50	s	MoneyByType
+cell	C50	s	range Data!A1:D1
+cell	D50	s	formula
+cell	E50	n	2469135.8
+cell	A51	s	row_sheet
+cell	B51	s	MoneyByType
+cell	C51	s	range Data!A1:D1
+cell	D51	s	sheet
+cell	E51	s	CurrencyCurrencyDouble
+cell	A52	s	big_type
+cell	B52	s	MoneyType
+cell	C52	s	range Data!D2
+cell	D52	e	#VALUE!
+cell	A53	s	big_value2
+cell	B53	s	MoneyByType
+cell	C53	s	range Data!D2
+cell	D53	s	value2
+cell	E53	n	1e23
+cell	A54	s	big_value
+cell	B54	s	MoneyByType
+cell	C54	s	range Data!D2
+cell	D54	s	value
+cell	E54	e	#VALUE!
+cell	A55	s	big_double
+cell	B55	s	MoneyAsDouble
+cell	C55	s	range Data!D2
+cell	D55	e	#VALUE!
+cell	A56	s	big_default
+cell	B56	s	MoneyByType
+cell	C56	s	range Data!D2
+cell	D56	s	default
+cell	E56	e	#VALUE!
+cell	A57	s	big_sum
+cell	B57	s	MoneyByType
+cell	C57	s	range Data!C2:D2
+cell	D57	s	sum
+cell	E57	n	1e20
+cell	A58	s	moneyasdouble_a1
+cell	B58	s	MoneyAsDouble
+cell	C58	s	range Data!A1
+cell	D58	n	1234567.9
+cell	A59	s	moneyasvariant_a1
+cell	B59	s	MoneyAsVariant
+cell	C59	s	range Data!A1
+cell	D59	s	Range 1234567.9
+cell	A60	s	moneyascurrency_a1
+cell	B60	s	MoneyAsCurrency
+cell	C60	s	range Data!A1
+cell	D60	n	3703.7037
+cell	A61	s	moneyback_a1
+cell	B61	s	MoneyBack
+cell	C61	s	range Data!A1
+cell	D61	n	1234.56789
+cell	A62	s	moneyasdouble_b1
+cell	B62	s	MoneyAsDouble
+cell	C62	s	range Data!B1
+cell	D62	n	1234567.8900000001
+cell	A63	s	moneyasvariant_b1
+cell	B63	s	MoneyAsVariant
+cell	C63	s	range Data!B1
+cell	D63	s	Range 1234567.89
+cell	A64	s	moneyascurrency_b1
+cell	B64	s	MoneyAsCurrency
+cell	C64	s	range Data!B1
+cell	D64	n	3703.7037
+cell	A65	s	moneyback_b1
+cell	B65	s	MoneyBack
+cell	C65	s	range Data!B1
+cell	D65	n	1234.56789
+cell	A66	s	moneyasdouble_c1
+cell	B66	s	MoneyAsDouble
+cell	C66	s	range Data!C1
+cell	D66	n	0.1
+cell	A67	s	moneyasvariant_c1
+cell	B67	s	MoneyAsVariant
+cell	C67	s	range Data!C1
+cell	D67	s	Range 0.1
+cell	A68	s	moneyascurrency_c1
+cell	B68	s	MoneyAsCurrency
+cell	C68	s	range Data!C1
+cell	D68	n	0.0003
+cell	A69	s	moneyback_c1
+cell	B69	s	MoneyBack
+cell	C69	s	range Data!C1
+cell	D69	n	0.00015
+cell	A70	s	moneyasdouble_a3
+cell	B70	s	MoneyAsDouble
+cell	C70	s	range Data!A3
+cell	D70	n	2469135.8
+cell	A71	s	moneyasvariant_a3
+cell	B71	s	MoneyAsVariant
+cell	C71	s	range Data!A3
+cell	D71	s	Range 2469135.8
+cell	A72	s	moneyascurrency_a3
+cell	B72	s	MoneyAsCurrency
+cell	C72	s	range Data!A3
+cell	D72	n	7407.4074
+cell	A73	s	moneyback_a3
+cell	B73	s	MoneyBack
+cell	C73	s	range Data!A3
+cell	D73	n	2469.13578
+cell	A74	s	list
+cell	B74	s	MoneyList
+cell	C74	s	range Data!A1
+cell	D74	s	range Data!B1
+cell	E74	s	range Data!C1
+cell	F74	n	2.0
+cell	G74	n	2471135.89
+sheet	Data	3	4
+cell	A1	n	1234.56789
+cell	B1	n	1234.56789
+cell	C1	n	0.00015
+cell	D1	n	-7.123456
+cell	A2	n	10.0
+cell	B2	n	0.33333333
+cell	C2	n	0.5
+cell	D2	n	1e20
+cell	A3	n	2469.13578
+cell	B3	s	text
+cell	C3	b	TRUE
+about	sheet\tcurrency-cells\t-1
+about	formula\t2\t4\tMoneyType(Data!A1)
+about	formula\t3\t4\tMoneyType(Data!B1)
+about	formula\t4\t4\tMoneyType(Data!C1)
+about	formula\t5\t4\tMoneyType(Data!D1)
+about	formula\t6\t4\tMoneyType(Data!A2)
+about	formula\t7\t4\tMoneyType(Data!B2)
+about	formula\t8\t4\tMoneyType(Data!C2)
+about	formula\t9\t4\tMoneyType(Data!A3)
+about	formula\t10\t4\tMoneyType(Data!B3)
+about	formula\t11\t4\tMoneyType(Data!C3)
+about	formula\t12\t4\tMoneyType(Data!D3)
+about	formula\t13\t5\tMoneyByType(Data!A1,D13)
+about	formula\t14\t5\tMoneyByType(Data!A1,D14)
+about	formula\t15\t5\tMoneyByType(Data!A1,D15)
+about	formula\t16\t5\tMoneyByType(Data!A1,D16)
+about	formula\t17\t5\tMoneyByType(Data!A1,D17)
+about	formula\t18\t5\tMoneyByType(Data!A1,D18)
+about	formula\t19\t5\tMoneyByType(Data!A1,D19)
+about	formula\t20\t5\tMoneyByType(Data!A1,D20)
+about	formula\t21\t5\tMoneyByType(Data!B1,D21)
+about	formula\t22\t5\tMoneyByType(Data!B1,D22)
+about	formula\t23\t5\tMoneyByType(Data!B1,D23)
+about	formula\t24\t5\tMoneyByType(Data!B1,D24)
+about	formula\t25\t5\tMoneyByType(Data!B1,D25)
+about	formula\t26\t5\tMoneyByType(Data!B1,D26)
+about	formula\t27\t5\tMoneyByType(Data!B1,D27)
+about	formula\t28\t5\tMoneyByType(Data!B1,D28)
+about	formula\t29\t5\tMoneyByType(Data!C1,D29)
+about	formula\t30\t5\tMoneyByType(Data!C1,D30)
+about	formula\t31\t5\tMoneyByType(Data!C1,D31)
+about	formula\t32\t5\tMoneyByType(Data!C1,D32)
+about	formula\t33\t5\tMoneyByType(Data!C1,D33)
+about	formula\t34\t5\tMoneyByType(Data!C1,D34)
+about	formula\t35\t5\tMoneyByType(Data!C1,D35)
+about	formula\t36\t5\tMoneyByType(Data!C1,D36)
+about	formula\t37\t5\tMoneyByType(Data!A3,D37)
+about	formula\t38\t5\tMoneyByType(Data!A3,D38)
+about	formula\t39\t5\tMoneyByType(Data!A3,D39)
+about	formula\t40\t5\tMoneyByType(Data!A3,D40)
+about	formula\t41\t5\tMoneyByType(Data!A3,D41)
+about	formula\t42\t5\tMoneyByType(Data!A3,D42)
+about	formula\t43\t5\tMoneyByType(Data!A3,D43)
+about	formula\t44\t5\tMoneyByType(Data!A3,D44)
+about	formula\t45\t5\tMoneyByType(Data!A1:D1,D45)
+about	formula\t46\t5\tMoneyByType(Data!A1:D1,D46)
+about	formula\t47\t5\tMoneyByType(Data!A1:D1,D47)
+about	formula\t48\t5\tMoneyByType(Data!A1:D1,D48)
+about	formula\t49\t5\tMoneyByType(Data!A1:D1,D49)
+about	formula\t50\t5\tMoneyByType(Data!A1:D1,D50)
+about	formula\t51\t5\tMoneyByType(Data!A1:D1,D51)
+about	formula\t52\t4\tMoneyType(Data!D2)
+about	formula\t53\t5\tMoneyByType(Data!D2,D53)
+about	formula\t54\t5\tMoneyByType(Data!D2,D54)
+about	formula\t55\t4\tMoneyAsDouble(Data!D2)
+about	formula\t56\t5\tMoneyByType(Data!D2,D56)
+about	formula\t57\t5\tMoneyByType(Data!C2:D2,D57)
+about	formula\t58\t4\tMoneyAsDouble(Data!A1)
+about	formula\t59\t4\tMoneyAsVariant(Data!A1)
+about	formula\t60\t4\tMoneyAsCurrency(Data!A1)
+about	formula\t61\t4\tMoneyBack(Data!A1)
+about	formula\t62\t4\tMoneyAsDouble(Data!B1)
+about	formula\t63\t4\tMoneyAsVariant(Data!B1)
+about	formula\t64\t4\tMoneyAsCurrency(Data!B1)
+about	formula\t65\t4\tMoneyBack(Data!B1)
+about	formula\t66\t4\tMoneyAsDouble(Data!C1)
+about	formula\t67\t4\tMoneyAsVariant(Data!C1)
+about	formula\t68\t4\tMoneyAsCurrency(Data!C1)
+about	formula\t69\t4\tMoneyBack(Data!C1)
+about	formula\t70\t4\tMoneyAsDouble(Data!A3)
+about	formula\t71\t4\tMoneyAsVariant(Data!A3)
+about	formula\t72\t4\tMoneyAsCurrency(Data!A3)
+about	formula\t73\t4\tMoneyBack(Data!A3)
+about	formula\t74\t7\tMoneyList(Data!A1,Data!B1,Data!C1,F74)
+about	style\t0\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t1\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\ttrue\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t2\t@\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t7\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\ttrue\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	cells\t1\t1\t1\t3\t1
+about	cells\t2\t3\t73\t3\t7
+about	cells\t13\t4\t51\t4\t2
+about	cells\t53\t4\t54\t4\t2
+about	cells\t56\t4\t57\t4\t2
+about	cells\t74\t3\t74\t5\t7
+about	width\t0\t0\t8.71
+about	width\t1\t1\t19.85546875
+about	width\t2\t2\t16.7109375
+about	sheet\tData\t-1
+about	formula\t3\t1\tA1*2
+about	style\t0\tGeneral\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t3\t$#,##0.00\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t4\t$#,##0.00_);[Red]($#,##0.00)\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t5\t0.00;$0\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	style\t6\t$0\t-\t-\t0\t-4142\t000000\t1\t0\tfalse\tfalse\t-4142\tfalse\t11\tAptos Narrow\t1\t-4107\tfalse\ttrue
+about	cells\t1\t1\t3\t1\t3
+about	cells\t1\t3\t3\t3\t4
+about	cells\t1\t4\t1\t4\t5
+about	cells\t2\t4\t3\t4\t6
+about	cells\t3\t2\t3\t2\t6
+about	width\t0\t0\t8.71
+about	width\t4\t4\t23.42578125
+case	type_a1	D2	MoneyType(Data!A1)	s	Currency Double
+case	type_b1	D3	MoneyType(Data!B1)	s	Double Double
+case	type_c1	D4	MoneyType(Data!C1)	s	Currency Double
+case	type_d1	D5	MoneyType(Data!D1)	s	Double Double
+case	type_a2	D6	MoneyType(Data!A2)	s	Currency Double
+case	type_b2	D7	MoneyType(Data!B2)	s	Double Double
+case	type_c2	D8	MoneyType(Data!C2)	s	Currency Double
+case	type_a3	D9	MoneyType(Data!A3)	s	Currency Double
+case	type_b3	D10	MoneyType(Data!B3)	s	String String
+case	type_c3	D11	MoneyType(Data!C3)	s	Boolean Boolean
+case	type_d3	D12	MoneyType(Data!D3)	s	Empty Empty
+case	a1_value	E13	MoneyByType(Data!A1,D13)	n	1234567.9
+case	a1_value2	E14	MoneyByType(Data!A1,D14)	n	1234567.8900000001
+case	a1_default	E15	MoneyByType(Data!A1,D15)	n	1234567.9
+case	a1_text	E16	MoneyByType(Data!A1,D16)	s	1234.5679|1234.56789
+case	a1_double	E17	MoneyByType(Data!A1,D17)	n	1234.5679
+case	a1_currency	E18	MoneyByType(Data!A1,D18)	n	1234.5679
+case	a1_sum	E19	MoneyByType(Data!A1,D19)	n	1234.56789
+case	a1_same	E20	MoneyByType(Data!A1,D20)	b	TRUE
+case	b1_value	E21	MoneyByType(Data!B1,D21)	n	1234567.8900000001
+case	b1_value2	E22	MoneyByType(Data!B1,D22)	n	1234567.8900000001
+case	b1_default	E23	MoneyByType(Data!B1,D23)	n	1234567.8900000001
+case	b1_text	E24	MoneyByType(Data!B1,D24)	s	1234.56789|1234.56789
+case	b1_double	E25	MoneyByType(Data!B1,D25)	n	1234.56789
+case	b1_currency	E26	MoneyByType(Data!B1,D26)	n	1234.5679
+case	b1_sum	E27	MoneyByType(Data!B1,D27)	n	1234.56789
+case	b1_same	E28	MoneyByType(Data!B1,D28)	b	TRUE
+case	c1_value	E29	MoneyByType(Data!C1,D29)	n	0.1
+case	c1_value2	E30	MoneyByType(Data!C1,D30)	n	0.15
+case	c1_default	E31	MoneyByType(Data!C1,D31)	n	0.1
+case	c1_text	E32	MoneyByType(Data!C1,D32)	s	0.0001|0.00015
+case	c1_double	E33	MoneyByType(Data!C1,D33)	n	0.0001
+case	c1_currency	E34	MoneyByType(Data!C1,D34)	n	0.0001
+case	c1_sum	E35	MoneyByType(Data!C1,D35)	n	0.00015
+case	c1_same	E36	MoneyByType(Data!C1,D36)	b	TRUE
+case	a3_value	E37	MoneyByType(Data!A3,D37)	n	2469135.8
+case	a3_value2	E38	MoneyByType(Data!A3,D38)	n	2469135.7800000003
+case	a3_default	E39	MoneyByType(Data!A3,D39)	n	2469135.8
+case	a3_text	E40	MoneyByType(Data!A3,D40)	s	2469.1358|2469.13578
+case	a3_double	E41	MoneyByType(Data!A3,D41)	n	2469.1358
+case	a3_currency	E42	MoneyByType(Data!A3,D42)	n	2469.1358
+case	a3_sum	E43	MoneyByType(Data!A3,D43)	n	2469.13578
+case	a3_same	E44	MoneyByType(Data!A3,D44)	b	TRUE
+case	row_sum	E45	MoneyByType(Data!A1:D1,D45)	n	2462.012474
+case	row_sumvalue	E46	MoneyByType(Data!A1:D1,D46)	n	1227.444434
+case	row_loop	E47	MoneyByType(Data!A1:D1,D47)	n	2462.0124440000004
+case	row_array	E48	MoneyByType(Data!A1:D1,D48)	s	CurrencyDoubleCurrencyDouble
+case	row_cells	E49	MoneyByType(Data!A1:D1,D49)	s	CurrencyDouble
+case	row_formula	E50	MoneyByType(Data!A1:D1,D50)	n	2469135.8
+case	row_sheet	E51	MoneyByType(Data!A1:D1,D51)	s	CurrencyCurrencyDouble
+case	big_type	D52	MoneyType(Data!D2)	e	#VALUE!
+case	big_value2	E53	MoneyByType(Data!D2,D53)	n	1e23
+case	big_value	E54	MoneyByType(Data!D2,D54)	e	#VALUE!
+case	big_double	D55	MoneyAsDouble(Data!D2)	e	#VALUE!
+case	big_default	E56	MoneyByType(Data!D2,D56)	e	#VALUE!
+case	big_sum	E57	MoneyByType(Data!C2:D2,D57)	n	1e20
+case	moneyasdouble_a1	D58	MoneyAsDouble(Data!A1)	n	1234567.9
+case	moneyasvariant_a1	D59	MoneyAsVariant(Data!A1)	s	Range 1234567.9
+case	moneyascurrency_a1	D60	MoneyAsCurrency(Data!A1)	n	3703.7037
+case	moneyback_a1	D61	MoneyBack(Data!A1)	n	1234.56789
+case	moneyasdouble_b1	D62	MoneyAsDouble(Data!B1)	n	1234567.8900000001
+case	moneyasvariant_b1	D63	MoneyAsVariant(Data!B1)	s	Range 1234567.89
+case	moneyascurrency_b1	D64	MoneyAsCurrency(Data!B1)	n	3703.7037
+case	moneyback_b1	D65	MoneyBack(Data!B1)	n	1234.56789
+case	moneyasdouble_c1	D66	MoneyAsDouble(Data!C1)	n	0.1
+case	moneyasvariant_c1	D67	MoneyAsVariant(Data!C1)	s	Range 0.1
+case	moneyascurrency_c1	D68	MoneyAsCurrency(Data!C1)	n	0.0003
+case	moneyback_c1	D69	MoneyBack(Data!C1)	n	0.00015
+case	moneyasdouble_a3	D70	MoneyAsDouble(Data!A3)	n	2469135.8
+case	moneyasvariant_a3	D71	MoneyAsVariant(Data!A3)	s	Range 2469135.8
+case	moneyascurrency_a3	D72	MoneyAsCurrency(Data!A3)	n	7407.4074
+case	moneyback_a3	D73	MoneyBack(Data!A3)	n	2469.13578
+case	list	G74	MoneyList(Data!A1,Data!B1,Data!C1,F74)	n	2471135.89

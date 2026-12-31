@@ -4,6 +4,7 @@
 //! and the order.
 
 use super::events::Event;
+use super::faces::Carried;
 use super::moves::{areas, failed};
 use super::select::{flag, whole};
 use super::{within, Area, LiveSheet, LiveWorkbook, Place, MOST_CELLS};
@@ -82,7 +83,7 @@ fn follows_region(format: &str) -> bool {
 
 impl LiveWorkbook {
     /// A cell's number format; None when a macro gave it one that isn't known.
-    fn format_of(&self, sheet: usize, at: Place) -> Option<String> {
+    pub(super) fn format_of(&self, sheet: usize, at: Place) -> Option<String> {
         let mut state = self.state();
         let cells = &mut state.sheets[sheet];
         let look = self.look(cells, sheet, at);
@@ -103,10 +104,17 @@ impl LiveWorkbook {
         Some(format.to_string())
     }
 
-    /// The number formats that cells of `sheet` give others, a column of cells with the same one together.
-    pub(super) fn formats_of(&self, sheet: usize, cells: impl Iterator<Item = (Place, Place)>) -> Vec<(Area, String)> {
+    /// The number formats and looks that cells of `sheet` give others of `target`.
+    pub(super) fn formats_of(&self, sheet: usize, target: usize, cells: impl Iterator<Item = (Place, Place)>) -> Carried {
+        let cells: Vec<(Place, Place)> = cells.collect();
+        Carried { formats: self.number_formats_of(sheet, &cells), faces: self.faces_of(sheet, target, cells.into_iter()) }
+    }
+
+    /// The number formats, a column of cells with the same one together.
+    fn number_formats_of(&self, sheet: usize, cells: &[(Place, Place)]) -> Vec<(Area, String)> {
         let mut given: Vec<(Place, String)> = cells
-            .filter_map(|(from, to)| Some(((to.1, to.0), self.format_of(sheet, from)?)))
+            .iter()
+            .filter_map(|(from, to)| Some(((to.1, to.0), self.format_of(sheet, *from)?)))
             .filter(|(_, format)| !matches!(Look::of(format), Look::General | Look::Text))
             .collect();
         given.sort();
@@ -120,10 +128,11 @@ impl LiveWorkbook {
         areas
     }
 
-    pub(super) fn bring_formats(&self, sheet: usize, formats: Vec<(Area, String)>) {
-        for (area, format) in formats {
+    pub(super) fn bring_formats(&self, sheet: usize, carried: Carried) {
+        for (area, format) in carried.formats {
             self.note_format(sheet, area, &format);
         }
+        self.bring_faces(sheet, carried.faces);
     }
 }
 
@@ -287,7 +296,7 @@ impl LiveSheet {
             (Look::Percent, _) => Edits::Percent,
             (Look::Date | Look::KeptDate, _) => Edits::Date,
             (Look::Time, _) => Edits::Time,
-            (Look::Kept, Some(format)) => Edits::of(&format),
+            (Look::Kept | Look::KeptMoney, Some(format)) => Edits::of(&format),
             _ => Edits::Number,
         };
         Ok(match self.cell(at.0, at.1)? {
@@ -340,7 +349,7 @@ impl LiveSheet {
     }
 
     /// `cell.Text`: what it shows, with the number format it has now.
-    fn text_of(&self, at: Place) -> VbaResult<String> {
+    pub(super) fn text_of(&self, at: Place) -> VbaResult<String> {
         let value = self.cell(at.0, at.1)?;
         let (room, is_given) = {
             let state = self.book.state();
@@ -455,13 +464,14 @@ impl LiveSheet {
         // Text that reads as a number was typed after a `'`, which stays.
         let was_text = matches!(self.cell(at.0, at.1)?, Variant::String(_));
         let quoted = was_text && !matches!(enter(&Variant::from(old), Look::General, false), Ok((Variant::String(_), _)));
-        let saved_quoted = quoted && self.book.shown_facts(|facts| facts.is_quoted(self.key(), at.0, at.1));
-        let written = self.book.state().sheets[self.at].before.contains_key(&at);
+        let face = quoted.then(|| self.book.face(self.at, at));
+        let has_prefix = face.as_ref().is_some_and(|face| face.quoted);
+        let is_unknown = face.is_some_and(|face| face.unknown & super::faces::PREFIX != 0);
         self.book.change(self.at, at, |look| {
-            if look == Look::Text && saved_quoted && written {
-                return Err(failed("Codcel can't tell whether a cell with the format Text still has the ' it was saved with"));
+            if look == Look::Text && is_unknown {
+                return Err(failed("Codcel can't tell whether a cell with the format Text has a ' before its text"));
             }
-            if quoted && (look != Look::Text || saved_quoted) {
+            if quoted && (look != Look::Text || has_prefix) {
                 return Ok((Variant::from(text), look));
             }
             let (value, new) = enter(&Variant::from(text), if look == Look::Text { Look::General } else { look }, false)?;

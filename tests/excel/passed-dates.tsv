@@ -1,0 +1,1783 @@
+# Excel's saved results for the passed-dates VBA test workbook. Generated; don't edit.
+sheet	passed-dates	245	22
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	p001
+cell	B2	s	PassedLookup
+cell	C2	s	match
+cell	D2	s	date
+cell	E2	n	45000.0
+cell	F2	s	range T2:T6
+cell	G2	s	range U2:U6
+cell	H2	s	error value 2042
+cell	T2	n	10.0
+cell	U2	n	1.0
+cell	V2	d	44999.0
+cell	A3	s	p002
+cell	B3	s	PassedLookup
+cell	C3	s	match
+cell	D3	s	money
+cell	E3	n	1234.5678
+cell	F3	s	range T2:T6
+cell	G3	s	range U2:U6
+cell	H3	s	error value 2042
+cell	T3	n	1234.5678
+cell	U3	n	2.0
+cell	V3	d	45000.0
+cell	A4	s	p003
+cell	B4	s	PassedLookup
+cell	C4	s	match
+cell	D4	s	number
+cell	E4	n	45000.0
+cell	F4	s	range T2:T6
+cell	G4	s	range U2:U6
+cell	H4	s	Double 4
+cell	T4	n	44000.0
+cell	U4	n	3.0
+cell	V4	d	45000.0
+cell	A5	s	p004
+cell	B5	s	PassedLookup
+cell	C5	s	match near
+cell	D5	s	date
+cell	E5	n	45000.0
+cell	F5	s	range T2:T6
+cell	G5	s	range U2:U6
+cell	H5	s	error value 2042
+cell	T5	n	45000.0
+cell	U5	n	4.0
+cell	V5	d	45001.0
+cell	A6	s	p005
+cell	B6	s	PassedLookup
+cell	C6	s	match near
+cell	D6	s	money
+cell	E6	n	1234.5678
+cell	F6	s	range T2:T6
+cell	G6	s	range U2:U6
+cell	H6	s	error value 2042
+cell	T6	n	45000.5
+cell	U6	n	5.0
+cell	A7	s	p006
+cell	B7	s	PassedLookup
+cell	C7	s	match near
+cell	D7	s	number
+cell	E7	n	45000.0
+cell	F7	s	range T2:T6
+cell	G7	s	range U2:U6
+cell	H7	s	Double 4
+cell	A8	s	p007
+cell	B8	s	PassedLookup
+cell	C8	s	vlookup
+cell	D8	s	date
+cell	E8	n	45000.0
+cell	F8	s	range T2:T6
+cell	G8	s	range U2:U6
+cell	H8	s	error value 2042
+cell	A9	s	p008
+cell	B9	s	PassedLookup
+cell	C9	s	vlookup
+cell	D9	s	money
+cell	E9	n	1234.5678
+cell	F9	s	range T2:T6
+cell	G9	s	range U2:U6
+cell	H9	s	error value 2042
+cell	A10	s	p009
+cell	B10	s	PassedLookup
+cell	C10	s	vlookup
+cell	D10	s	number
+cell	E10	n	45000.0
+cell	F10	s	range T2:T6
+cell	G10	s	range U2:U6
+cell	H10	s	Double 4
+cell	A11	s	p010
+cell	B11	s	PassedLookup
+cell	C11	s	lookup
+cell	D11	s	date
+cell	E11	n	45000.0
+cell	F11	s	range T2:T6
+cell	G11	s	range U2:U6
+cell	H11	s	error value 2042
+cell	A12	s	p011
+cell	B12	s	PassedLookup
+cell	C12	s	lookup
+cell	D12	s	money
+cell	E12	n	1234.5678
+cell	F12	s	range T2:T6
+cell	G12	s	range U2:U6
+cell	H12	s	error value 2042
+cell	A13	s	p012
+cell	B13	s	PassedLookup
+cell	C13	s	lookup
+cell	D13	s	number
+cell	E13	n	45000.0
+cell	F13	s	range T2:T6
+cell	G13	s	range U2:U6
+cell	H13	s	Double 4
+cell	A14	s	p013
+cell	B14	s	PassedLookup
+cell	C14	s	xlookup
+cell	D14	s	date
+cell	E14	n	45000.0
+cell	F14	s	range T2:T6
+cell	G14	s	range U2:U6
+cell	H14	s	String none
+cell	A15	s	p014
+cell	B15	s	PassedLookup
+cell	C15	s	xlookup
+cell	D15	s	money
+cell	E15	n	1234.5678
+cell	F15	s	range T2:T6
+cell	G15	s	range U2:U6
+cell	H15	s	String none
+cell	A16	s	p015
+cell	B16	s	PassedLookup
+cell	C16	s	xlookup
+cell	D16	s	number
+cell	E16	n	45000.0
+cell	F16	s	range T2:T6
+cell	G16	s	range U2:U6
+cell	H16	s	Double 4
+cell	A17	s	p016
+cell	B17	s	PassedLookup
+cell	C17	s	xmatch
+cell	D17	s	date
+cell	E17	n	45000.0
+cell	F17	s	range T2:T6
+cell	G17	s	range U2:U6
+cell	H17	s	error value 2042
+cell	A18	s	p017
+cell	B18	s	PassedLookup
+cell	C18	s	xmatch
+cell	D18	s	money
+cell	E18	n	1234.5678
+cell	F18	s	range T2:T6
+cell	G18	s	range U2:U6
+cell	H18	s	error value 2042
+cell	A19	s	p018
+cell	B19	s	PassedLookup
+cell	C19	s	xmatch
+cell	D19	s	number
+cell	E19	n	45000.0
+cell	F19	s	range T2:T6
+cell	G19	s	range U2:U6
+cell	H19	s	Double 4
+cell	A20	s	p019
+cell	B20	s	PassedLookup
+cell	C20	s	countif
+cell	D20	s	date
+cell	E20	n	45000.0
+cell	F20	s	range T2:T6
+cell	G20	s	range U2:U6
+cell	H20	s	Double 1
+cell	A21	s	p020
+cell	B21	s	PassedLookup
+cell	C21	s	countif
+cell	D21	s	money
+cell	E21	n	1234.5678
+cell	F21	s	range T2:T6
+cell	G21	s	range U2:U6
+cell	H21	s	Double 0
+cell	A22	s	p021
+cell	B22	s	PassedLookup
+cell	C22	s	countif
+cell	D22	s	number
+cell	E22	n	45000.0
+cell	F22	s	range T2:T6
+cell	G22	s	range U2:U6
+cell	H22	s	Double 1
+cell	A23	s	p022
+cell	B23	s	PassedLookup
+cell	C23	s	sumif
+cell	D23	s	date
+cell	E23	n	45000.0
+cell	F23	s	range T2:T6
+cell	G23	s	range U2:U6
+cell	H23	s	Double 4
+cell	A24	s	p023
+cell	B24	s	PassedLookup
+cell	C24	s	sumif
+cell	D24	s	money
+cell	E24	n	1234.5678
+cell	F24	s	range T2:T6
+cell	G24	s	range U2:U6
+cell	H24	s	Double 0
+cell	A25	s	p024
+cell	B25	s	PassedLookup
+cell	C25	s	sumif
+cell	D25	s	number
+cell	E25	n	45000.0
+cell	F25	s	range T2:T6
+cell	G25	s	range U2:U6
+cell	H25	s	Double 4
+cell	A26	s	p025
+cell	B26	s	PassedLookup
+cell	C26	s	sumifs
+cell	D26	s	date
+cell	E26	n	45000.0
+cell	F26	s	range T2:T6
+cell	G26	s	range U2:U6
+cell	H26	s	Double 4
+cell	A27	s	p026
+cell	B27	s	PassedLookup
+cell	C27	s	sumifs
+cell	D27	s	money
+cell	E27	n	1234.5678
+cell	F27	s	range T2:T6
+cell	G27	s	range U2:U6
+cell	H27	s	Double 0
+cell	A28	s	p027
+cell	B28	s	PassedLookup
+cell	C28	s	sumifs
+cell	D28	s	number
+cell	E28	n	45000.0
+cell	F28	s	range T2:T6
+cell	G28	s	range U2:U6
+cell	H28	s	Double 4
+cell	A29	s	p028
+cell	B29	s	PassedLookup
+cell	C29	s	rank
+cell	D29	s	date
+cell	E29	n	45000.0
+cell	F29	s	range T2:T6
+cell	G29	s	range U2:U6
+cell	H29	s	Double 2
+cell	A30	s	p029
+cell	B30	s	PassedLookup
+cell	C30	s	rank
+cell	D30	s	money
+cell	E30	n	1234.5678
+cell	F30	s	range T2:T6
+cell	G30	s	range U2:U6
+cell	H30	s	error value 2042
+cell	A31	s	p030
+cell	B31	s	PassedLookup
+cell	C31	s	rank
+cell	D31	s	number
+cell	E31	n	45000.0
+cell	F31	s	range T2:T6
+cell	G31	s	range U2:U6
+cell	H31	s	Double 2
+cell	A32	s	p031
+cell	B32	s	PassedLookup
+cell	C32	s	typed rank
+cell	D32	s	date
+cell	E32	n	45000.0
+cell	F32	s	range T2:T6
+cell	G32	s	range U2:U6
+cell	H32	s	Double 2
+cell	A33	s	p032
+cell	B33	s	PassedLookup
+cell	C33	s	typed rank
+cell	D33	s	money
+cell	E33	n	1234.5678
+cell	F33	s	range T2:T6
+cell	G33	s	range U2:U6
+cell	H33	s	Double 4
+cell	A34	s	p033
+cell	B34	s	PassedLookup
+cell	C34	s	typed rank
+cell	D34	s	number
+cell	E34	n	45000.0
+cell	F34	s	range T2:T6
+cell	G34	s	range U2:U6
+cell	H34	s	Double 2
+cell	A35	s	p034
+cell	B35	s	PassedLookup
+cell	C35	s	max
+cell	D35	s	date
+cell	E35	n	45000.0
+cell	F35	s	range T2:T6
+cell	G35	s	range U2:U6
+cell	H35	s	Double 45000.5
+cell	A36	s	p035
+cell	B36	s	PassedLookup
+cell	C36	s	max
+cell	D36	s	money
+cell	E36	n	1234.5678
+cell	F36	s	range T2:T6
+cell	G36	s	range U2:U6
+cell	H36	s	Double 45000.5
+cell	A37	s	p036
+cell	B37	s	PassedLookup
+cell	C37	s	max
+cell	D37	s	number
+cell	E37	n	45000.0
+cell	F37	s	range T2:T6
+cell	G37	s	range U2:U6
+cell	H37	s	Double 45000.5
+cell	A38	s	p037
+cell	B38	s	PassedLookup
+cell	C38	s	match long
+cell	D38	s	date
+cell	E38	n	45000.0
+cell	F38	s	range T2:T6
+cell	G38	s	range U2:U6
+cell	H38	s	Double 4
+cell	A39	s	p038
+cell	B39	s	PassedLookup
+cell	C39	s	match long
+cell	D39	s	money
+cell	E39	n	1234.5678
+cell	F39	s	range T2:T6
+cell	G39	s	range U2:U6
+cell	H39	s	error value 2042
+cell	A40	s	p039
+cell	B40	s	PassedLookup
+cell	C40	s	match long
+cell	D40	s	number
+cell	E40	n	45000.0
+cell	F40	s	range T2:T6
+cell	G40	s	range U2:U6
+cell	H40	s	Double 4
+cell	A41	s	p040
+cell	B41	s	PassedLookup
+cell	C41	s	array match
+cell	D41	s	date
+cell	E41	n	45000.0
+cell	F41	s	range T2:T6
+cell	G41	s	range U2:U6
+cell	H41	s	error value 2042
+cell	A42	s	p041
+cell	B42	s	PassedLookup
+cell	C42	s	array match
+cell	D42	s	money
+cell	E42	n	1234.5678
+cell	F42	s	range T2:T6
+cell	G42	s	range U2:U6
+cell	H42	s	error value 2042
+cell	A43	s	p042
+cell	B43	s	PassedLookup
+cell	C43	s	array match
+cell	D43	s	number
+cell	E43	n	45000.0
+cell	F43	s	range T2:T6
+cell	G43	s	range U2:U6
+cell	H43	s	Double 4
+cell	A44	s	p043
+cell	B44	s	PassedValue
+cell	C44	s	ifna
+cell	D44	s	date
+cell	E44	n	45000.0
+cell	F44	s	String 3/15/2023
+cell	A45	s	p044
+cell	B45	s	PassedValue
+cell	C45	s	ifna
+cell	D45	s	date
+cell	E45	n	45000.123456
+cell	F45	s	String 3/15/2023  2:57:47 AM
+cell	A46	s	p045
+cell	B46	s	PassedValue
+cell	C46	s	ifna
+cell	D46	s	money
+cell	E46	n	1234.5678
+cell	F46	s	String $1,234.57 
+cell	A47	s	p046
+cell	B47	s	PassedValue
+cell	C47	s	iferror
+cell	D47	s	date
+cell	E47	n	45000.0
+cell	F47	s	String 3/15/2023
+cell	A48	s	p047
+cell	B48	s	PassedValue
+cell	C48	s	iferror
+cell	D48	s	date
+cell	E48	n	45000.123456
+cell	F48	s	String 3/15/2023  2:57:47 AM
+cell	A49	s	p048
+cell	B49	s	PassedValue
+cell	C49	s	iferror
+cell	D49	s	money
+cell	E49	n	1234.5678
+cell	F49	s	String $1,234.57 
+cell	A50	s	p049
+cell	B50	s	PassedValue
+cell	C50	s	isnumber
+cell	D50	s	date
+cell	E50	n	45000.0
+cell	F50	s	Boolean False
+cell	A51	s	p050
+cell	B51	s	PassedValue
+cell	C51	s	isnumber
+cell	D51	s	date
+cell	E51	n	45000.123456
+cell	F51	s	Boolean False
+cell	A52	s	p051
+cell	B52	s	PassedValue
+cell	C52	s	isnumber
+cell	D52	s	money
+cell	E52	n	1234.5678
+cell	F52	s	Boolean False
+cell	A53	s	p052
+cell	B53	s	PassedValue
+cell	C53	s	istext
+cell	D53	s	date
+cell	E53	n	45000.0
+cell	F53	s	Boolean True
+cell	A54	s	p053
+cell	B54	s	PassedValue
+cell	C54	s	istext
+cell	D54	s	date
+cell	E54	n	45000.123456
+cell	F54	s	Boolean True
+cell	A55	s	p054
+cell	B55	s	PassedValue
+cell	C55	s	istext
+cell	D55	s	money
+cell	E55	n	1234.5678
+cell	F55	s	Boolean True
+cell	A56	s	p055
+cell	B56	s	PassedValue
+cell	C56	s	isnontext
+cell	D56	s	date
+cell	E56	n	45000.0
+cell	F56	s	Boolean False
+cell	A57	s	p056
+cell	B57	s	PassedValue
+cell	C57	s	isnontext
+cell	D57	s	date
+cell	E57	n	45000.123456
+cell	F57	s	Boolean False
+cell	A58	s	p057
+cell	B58	s	PassedValue
+cell	C58	s	isnontext
+cell	D58	s	money
+cell	E58	n	1234.5678
+cell	F58	s	Boolean False
+cell	A59	s	p058
+cell	B59	s	PassedValue
+cell	C59	s	sum
+cell	D59	s	date
+cell	E59	n	45000.0
+cell	F59	s	Double 45000
+cell	A60	s	p059
+cell	B60	s	PassedValue
+cell	C60	s	sum
+cell	D60	s	date
+cell	E60	n	45000.123456
+cell	F60	s	Double 45000.1234606481
+cell	A61	s	p060
+cell	B61	s	PassedValue
+cell	C61	s	sum
+cell	D61	s	money
+cell	E61	n	1234.5678
+cell	F61	s	Double 1234.57
+cell	A62	s	p061
+cell	B62	s	PassedValue
+cell	C62	s	sum two
+cell	D62	s	date
+cell	E62	n	45000.0
+cell	F62	s	Double 45001
+cell	A63	s	p062
+cell	B63	s	PassedValue
+cell	C63	s	sum two
+cell	D63	s	date
+cell	E63	n	45000.123456
+cell	F63	s	Double 45001.1234606481
+cell	A64	s	p063
+cell	B64	s	PassedValue
+cell	C64	s	sum two
+cell	D64	s	money
+cell	E64	n	1234.5678
+cell	F64	s	Double 1235.57
+cell	A65	s	p064
+cell	B65	s	PassedValue
+cell	C65	s	max
+cell	D65	s	date
+cell	E65	n	45000.0
+cell	F65	s	Double 45000
+cell	A66	s	p065
+cell	B66	s	PassedValue
+cell	C66	s	max
+cell	D66	s	date
+cell	E66	n	45000.123456
+cell	F66	s	Double 45000.1234606481
+cell	A67	s	p066
+cell	B67	s	PassedValue
+cell	C67	s	max
+cell	D67	s	money
+cell	E67	n	1234.5678
+cell	F67	s	Double 1234.57
+cell	A68	s	p067
+cell	B68	s	PassedValue
+cell	C68	s	average
+cell	D68	s	date
+cell	E68	n	45000.0
+cell	F68	s	Double 22500.5
+cell	A69	s	p068
+cell	B69	s	PassedValue
+cell	C69	s	average
+cell	D69	s	date
+cell	E69	n	45000.123456
+cell	F69	s	Double 22500.5617303241
+cell	A70	s	p069
+cell	B70	s	PassedValue
+cell	C70	s	average
+cell	D70	s	money
+cell	E70	n	1234.5678
+cell	F70	s	Double 617.785
+cell	A71	s	p070
+cell	B71	s	PassedValue
+cell	C71	s	count
+cell	D71	s	date
+cell	E71	n	45000.0
+cell	F71	s	Double 1
+cell	A72	s	p071
+cell	B72	s	PassedValue
+cell	C72	s	count
+cell	D72	s	date
+cell	E72	n	45000.123456
+cell	F72	s	Double 1
+cell	A73	s	p072
+cell	B73	s	PassedValue
+cell	C73	s	count
+cell	D73	s	money
+cell	E73	n	1234.5678
+cell	F73	s	Double 1
+cell	A74	s	p073
+cell	B74	s	PassedValue
+cell	C74	s	sumproduct
+cell	D74	s	date
+cell	E74	n	45000.0
+cell	F74	s	Double 0
+cell	A75	s	p074
+cell	B75	s	PassedValue
+cell	C75	s	sumproduct
+cell	D75	s	date
+cell	E75	n	45000.123456
+cell	F75	s	Double 0
+cell	A76	s	p075
+cell	B76	s	PassedValue
+cell	C76	s	sumproduct
+cell	D76	s	money
+cell	E76	n	1234.5678
+cell	F76	s	Double 0
+cell	A77	s	p076
+cell	B77	s	PassedValue
+cell	C77	s	choose
+cell	D77	s	date
+cell	E77	n	45000.0
+cell	F77	s	String 3/15/2023
+cell	A78	s	p077
+cell	B78	s	PassedValue
+cell	C78	s	choose
+cell	D78	s	date
+cell	E78	n	45000.123456
+cell	F78	s	String 3/15/2023  2:57:47 AM
+cell	A79	s	p078
+cell	B79	s	PassedValue
+cell	C79	s	choose
+cell	D79	s	money
+cell	E79	n	1234.5678
+cell	F79	s	String $1,234.57 
+cell	A80	s	p079
+cell	B80	s	PassedValue
+cell	C80	s	and
+cell	D80	s	date
+cell	E80	n	45000.0
+cell	F80	s	error value 2015
+cell	A81	s	p080
+cell	B81	s	PassedValue
+cell	C81	s	and
+cell	D81	s	date
+cell	E81	n	45000.123456
+cell	F81	s	error value 2015
+cell	A82	s	p081
+cell	B82	s	PassedValue
+cell	C82	s	and
+cell	D82	s	money
+cell	E82	n	1234.5678
+cell	F82	s	error value 2015
+cell	A83	s	p082
+cell	B83	s	PassedValue
+cell	C83	s	round
+cell	D83	s	date
+cell	E83	n	45000.0
+cell	F83	s	Double 45000
+cell	A84	s	p083
+cell	B84	s	PassedValue
+cell	C84	s	round
+cell	D84	s	date
+cell	E84	n	45000.123456
+cell	F84	s	Double 45000.123
+cell	A85	s	p084
+cell	B85	s	PassedValue
+cell	C85	s	round
+cell	D85	s	money
+cell	E85	n	1234.5678
+cell	F85	s	Double 1234.57
+cell	A86	s	p085
+cell	B86	s	PassedValue
+cell	C86	s	typed round
+cell	D86	s	date
+cell	E86	n	45000.0
+cell	F86	s	Double 45000
+cell	A87	s	p086
+cell	B87	s	PassedValue
+cell	C87	s	typed round
+cell	D87	s	date
+cell	E87	n	45000.123456
+cell	F87	s	Double 45000.123
+cell	A88	s	p087
+cell	B88	s	PassedValue
+cell	C88	s	typed round
+cell	D88	s	money
+cell	E88	n	1234.5678
+cell	F88	s	Double 1234.568
+cell	A89	s	p088
+cell	B89	s	PassedValue
+cell	C89	s	text
+cell	D89	s	date
+cell	E89	n	45000.0
+cell	F89	s	String 45000.0000
+cell	A90	s	p089
+cell	B90	s	PassedValue
+cell	C90	s	text
+cell	D90	s	date
+cell	E90	n	45000.123456
+cell	F90	s	String 45000.1235
+cell	A91	s	p090
+cell	B91	s	PassedValue
+cell	C91	s	text
+cell	D91	s	money
+cell	E91	n	1234.5678
+cell	F91	s	String 1234.5700
+cell	A92	s	p091
+cell	B92	s	PassedValue
+cell	C92	s	trim
+cell	D92	s	date
+cell	E92	n	45000.0
+cell	F92	s	String 3/15/2023
+cell	A93	s	p092
+cell	B93	s	PassedValue
+cell	C93	s	trim
+cell	D93	s	date
+cell	E93	n	45000.123456
+cell	F93	s	String 3/15/2023 2:57:47 AM
+cell	A94	s	p093
+cell	B94	s	PassedValue
+cell	C94	s	trim
+cell	D94	s	money
+cell	E94	n	1234.5678
+cell	F94	s	String $1,234.57
+cell	A95	s	p094
+cell	B95	s	PassedValue
+cell	C95	s	typed trim
+cell	D95	s	date
+cell	E95	n	45000.0
+cell	F95	s	String 15/03/2023
+cell	A96	s	p095
+cell	B96	s	PassedValue
+cell	C96	s	typed trim
+cell	D96	s	date
+cell	E96	n	45000.123456
+cell	F96	s	String 15/03/2023 02:57:47
+cell	A97	s	p096
+cell	B97	s	PassedValue
+cell	C97	s	typed trim
+cell	D97	s	money
+cell	E97	n	1234.5678
+cell	F97	s	String 1234.5678
+cell	A98	s	p097
+cell	B98	s	PassedValue
+cell	C98	s	rept
+cell	D98	s	date
+cell	E98	n	45000.0
+cell	F98	s	String 3/15/20233/15/2023
+cell	A99	s	p098
+cell	B99	s	PassedValue
+cell	C99	s	rept
+cell	D99	s	date
+cell	E99	n	45000.123456
+cell	F99	s	String 3/15/2023  2:57:47 AM3/15/2023  2:57:47 AM
+cell	A100	s	p099
+cell	B100	s	PassedValue
+cell	C100	s	rept
+cell	D100	s	money
+cell	E100	n	1234.5678
+cell	F100	s	String $1,234.57 $1,234.57 
+cell	A101	s	p100
+cell	B101	s	PassedValue
+cell	C101	s	typed rept
+cell	D101	s	date
+cell	E101	n	45000.0
+cell	F101	s	String 15/03/202315/03/2023
+cell	A102	s	p101
+cell	B102	s	PassedValue
+cell	C102	s	typed rept
+cell	D102	s	date
+cell	E102	n	45000.123456
+cell	F102	s	String 15/03/2023 02:57:4715/03/2023 02:57:47
+cell	A103	s	p102
+cell	B103	s	PassedValue
+cell	C103	s	typed rept
+cell	D103	s	money
+cell	E103	n	1234.5678
+cell	F103	s	String 1234.56781234.5678
+cell	A104	s	p103
+cell	B104	s	PassedValue
+cell	C104	s	concat
+cell	D104	s	date
+cell	E104	n	45000.0
+cell	F104	s	String 3/15/2023z3/15/2023
+cell	A105	s	p104
+cell	B105	s	PassedValue
+cell	C105	s	concat
+cell	D105	s	date
+cell	E105	n	45000.123456
+cell	F105	s	String 3/15/2023  2:57:47 AMz3/15/2023  2:57:47 AM
+cell	A106	s	p105
+cell	B106	s	PassedValue
+cell	C106	s	concat
+cell	D106	s	money
+cell	E106	n	1234.5678
+cell	F106	s	String $1,234.57 z$1,234.57 
+cell	A107	s	p106
+cell	B107	s	PassedValue
+cell	C107	s	textjoin
+cell	D107	s	date
+cell	E107	n	45000.0
+cell	F107	s	String 3/15/2023|1
+cell	A108	s	p107
+cell	B108	s	PassedValue
+cell	C108	s	textjoin
+cell	D108	s	date
+cell	E108	n	45000.123456
+cell	F108	s	String 3/15/2023  2:57:47 AM|1
+cell	A109	s	p108
+cell	B109	s	PassedValue
+cell	C109	s	textjoin
+cell	D109	s	money
+cell	E109	n	1234.5678
+cell	F109	s	String $1,234.57 |1
+cell	A110	s	p109
+cell	B110	s	PassedValue
+cell	C110	s	edate
+cell	D110	s	date
+cell	E110	n	45000.0
+cell	F110	s	Double 45031
+cell	A111	s	p110
+cell	B111	s	PassedValue
+cell	C111	s	edate
+cell	D111	s	date
+cell	E111	n	45000.123456
+cell	F111	s	Double 45031
+cell	A112	s	p111
+cell	B112	s	PassedValue
+cell	C112	s	edate
+cell	D112	s	money
+cell	E112	n	1234.5678
+cell	F112	s	Double 1265
+cell	A113	s	p112
+cell	B113	s	PassedValue
+cell	C113	s	weekday
+cell	D113	s	date
+cell	E113	n	45000.0
+cell	F113	s	Double 4
+cell	A114	s	p113
+cell	B114	s	PassedValue
+cell	C114	s	weekday
+cell	D114	s	date
+cell	E114	n	45000.123456
+cell	F114	s	Double 4
+cell	A115	s	p114
+cell	B115	s	PassedValue
+cell	C115	s	weekday
+cell	D115	s	money
+cell	E115	n	1234.5678
+cell	F115	s	Double 2
+cell	A116	s	p115
+cell	B116	s	PassedValue
+cell	C116	s	floor
+cell	D116	s	date
+cell	E116	n	45000.0
+cell	F116	s	Double 45000
+cell	A117	s	p116
+cell	B117	s	PassedValue
+cell	C117	s	floor
+cell	D117	s	date
+cell	E117	n	45000.123456
+cell	F117	s	Double 45000
+cell	A118	s	p117
+cell	B118	s	PassedValue
+cell	C118	s	floor
+cell	D118	s	money
+cell	E118	n	1234.5678
+cell	F118	s	Double 1234
+cell	A119	s	p118
+cell	B119	s	PassedValue
+cell	C119	s	transpose
+cell	D119	s	date
+cell	E119	n	45000.0
+cell	F119	s	String 3/15/2023
+cell	A120	s	p119
+cell	B120	s	PassedValue
+cell	C120	s	transpose
+cell	D120	s	date
+cell	E120	n	45000.123456
+cell	F120	s	String 3/15/2023  2:57:47 AM
+cell	A121	s	p120
+cell	B121	s	PassedValue
+cell	C121	s	transpose
+cell	D121	s	money
+cell	E121	n	1234.5678
+cell	F121	s	String $1,234.57 
+cell	A122	s	p121
+cell	B122	s	PassedValue
+cell	C122	s	find
+cell	D122	s	date
+cell	E122	n	45000.0
+cell	F122	s	Double 1
+cell	A123	s	p122
+cell	B123	s	PassedValue
+cell	C123	s	find
+cell	D123	s	date
+cell	E123	n	45000.123456
+cell	F123	s	Double 1
+cell	A124	s	p123
+cell	B124	s	PassedValue
+cell	C124	s	find
+cell	D124	s	money
+cell	E124	n	1234.5678
+cell	F124	s	Double 5
+cell	A125	s	p124
+cell	B125	s	PassedValue
+cell	C125	s	ifna
+cell	D125	s	date
+cell	E125	n	0.0
+cell	F125	s	String 12:00:00 AM
+cell	A126	s	p125
+cell	B126	s	PassedValue
+cell	C126	s	sum
+cell	D126	s	date
+cell	E126	n	0.0
+cell	F126	s	Double 0
+cell	A127	s	p126
+cell	B127	s	PassedArray
+cell	C127	s	textjoin
+cell	D127	s	date
+cell	E127	n	0.0
+cell	F127	s	String 00:00:00|7|2.5
+cell	A128	s	p127
+cell	B128	s	PassedValue
+cell	C128	s	ifna
+cell	D128	s	date
+cell	E128	n	0.25
+cell	F128	s	String 6:00:00 AM
+cell	A129	s	p128
+cell	B129	s	PassedValue
+cell	C129	s	sum
+cell	D129	s	date
+cell	E129	n	0.25
+cell	F129	s	Double 0.25
+cell	A130	s	p129
+cell	B130	s	PassedArray
+cell	C130	s	textjoin
+cell	D130	s	date
+cell	E130	n	0.25
+cell	F130	s	String 06:00:00|7|2.5
+cell	A131	s	p130
+cell	B131	s	PassedValue
+cell	C131	s	ifna
+cell	D131	s	date
+cell	E131	n	0.999999
+cell	F131	s	String 12:00:00 AM
+cell	A132	s	p131
+cell	B132	s	PassedValue
+cell	C132	s	sum
+cell	D132	s	date
+cell	E132	n	0.999999
+cell	F132	s	Double 0
+cell	A133	s	p132
+cell	B133	s	PassedArray
+cell	C133	s	textjoin
+cell	D133	s	date
+cell	E133	n	0.999999
+cell	F133	s	String 00:00:00|7|2.5
+cell	A134	s	p133
+cell	B134	s	PassedValue
+cell	C134	s	ifna
+cell	D134	s	date
+cell	E134	n	1.0
+cell	F134	s	String 1/1/1900
+cell	A135	s	p134
+cell	B135	s	PassedValue
+cell	C135	s	sum
+cell	D135	s	date
+cell	E135	n	1.0
+cell	F135	s	Double 1
+cell	A136	s	p135
+cell	B136	s	PassedArray
+cell	C136	s	textjoin
+cell	D136	s	date
+cell	E136	n	1.0
+cell	F136	s	String 01/01/1900|7|2.5
+cell	A137	s	p136
+cell	B137	s	PassedValue
+cell	C137	s	ifna
+cell	D137	s	date
+cell	E137	n	1.5
+cell	F137	s	String 1/1/1900  12:00:00 PM
+cell	A138	s	p137
+cell	B138	s	PassedValue
+cell	C138	s	sum
+cell	D138	s	date
+cell	E138	n	1.5
+cell	F138	s	Double 1.5
+cell	A139	s	p138
+cell	B139	s	PassedArray
+cell	C139	s	textjoin
+cell	D139	s	date
+cell	E139	n	1.5
+cell	F139	s	String 01/01/1900  12:00:00|7|2.5
+cell	A140	s	p139
+cell	B140	s	PassedValue
+cell	C140	s	ifna
+cell	D140	s	date
+cell	E140	n	59.0
+cell	F140	s	String 2/28/1900
+cell	A141	s	p140
+cell	B141	s	PassedValue
+cell	C141	s	sum
+cell	D141	s	date
+cell	E141	n	59.0
+cell	F141	s	Double 59
+cell	A142	s	p141
+cell	B142	s	PassedArray
+cell	C142	s	textjoin
+cell	D142	s	date
+cell	E142	n	59.0
+cell	F142	s	String 28/02/1900|7|2.5
+cell	A143	s	p142
+cell	B143	s	PassedValue
+cell	C143	s	ifna
+cell	D143	s	date
+cell	E143	n	60.0
+cell	F143	s	String 2/29/1900
+cell	A144	s	p143
+cell	B144	s	PassedValue
+cell	C144	s	sum
+cell	D144	s	date
+cell	E144	n	60.0
+cell	F144	s	Double 60
+cell	A145	s	p144
+cell	B145	s	PassedArray
+cell	C145	s	textjoin
+cell	D145	s	date
+cell	E145	n	60.0
+cell	F145	s	String 29/02/1900|7|2.5
+cell	A146	s	p145
+cell	B146	s	PassedValue
+cell	C146	s	ifna
+cell	D146	s	date
+cell	E146	n	61.0
+cell	F146	s	String 3/1/1900
+cell	A147	s	p146
+cell	B147	s	PassedValue
+cell	C147	s	sum
+cell	D147	s	date
+cell	E147	n	61.0
+cell	F147	s	Double 61
+cell	A148	s	p147
+cell	B148	s	PassedArray
+cell	C148	s	textjoin
+cell	D148	s	date
+cell	E148	n	61.0
+cell	F148	s	String 01/03/1900|7|2.5
+cell	A149	s	p148
+cell	B149	s	PassedValue
+cell	C149	s	ifna
+cell	D149	s	date
+cell	E149	n	45000.999999
+cell	F149	s	String 3/15/2023  12:00:00 AM
+cell	A150	s	p149
+cell	B150	s	PassedValue
+cell	C150	s	sum
+cell	D150	s	date
+cell	E150	n	45000.999999
+cell	F150	s	Double 45000
+cell	A151	s	p150
+cell	B151	s	PassedArray
+cell	C151	s	textjoin
+cell	D151	s	date
+cell	E151	n	45000.999999
+cell	F151	s	String 15/03/2023  00:00:00|7|2.5
+cell	A152	s	p151
+cell	B152	s	PassedValue
+cell	C152	s	ifna
+cell	D152	s	date
+cell	E152	n	-1.5
+cell	F152	e	#VALUE!
+cell	A153	s	p152
+cell	B153	s	PassedValue
+cell	C153	s	sum
+cell	D153	s	date
+cell	E153	n	-1.5
+cell	F153	e	#VALUE!
+cell	A154	s	p153
+cell	B154	s	PassedArray
+cell	C154	s	textjoin
+cell	D154	s	date
+cell	E154	n	-1.5
+cell	F154	e	#VALUE!
+cell	A155	s	p154
+cell	B155	s	PassedValue
+cell	C155	s	ifna
+cell	D155	s	money
+cell	E155	n	0.0
+cell	F155	s	String $0.00 
+cell	A156	s	p155
+cell	B156	s	PassedValue
+cell	C156	s	sum
+cell	D156	s	money
+cell	E156	n	0.0
+cell	F156	s	Double 0
+cell	A157	s	p156
+cell	B157	s	PassedArray
+cell	C157	s	textjoin
+cell	D157	s	money
+cell	E157	n	0.0
+cell	F157	s	String £0.00|7|2.5
+cell	A158	s	p157
+cell	B158	s	PassedValue
+cell	C158	s	ifna
+cell	D158	s	money
+cell	E158	n	0.005
+cell	F158	s	String $0.01 
+cell	A159	s	p158
+cell	B159	s	PassedValue
+cell	C159	s	sum
+cell	D159	s	money
+cell	E159	n	0.005
+cell	F159	s	Double 0.01
+cell	A160	s	p159
+cell	B160	s	PassedArray
+cell	C160	s	textjoin
+cell	D160	s	money
+cell	E160	n	0.005
+cell	F160	s	String £0.01|7|2.5
+cell	A161	s	p160
+cell	B161	s	PassedValue
+cell	C161	s	ifna
+cell	D161	s	money
+cell	E161	n	-0.004
+cell	F161	s	String ($0.00)
+cell	A162	s	p161
+cell	B162	s	PassedValue
+cell	C162	s	sum
+cell	D162	s	money
+cell	E162	n	-0.004
+cell	F162	s	Double 0
+cell	A163	s	p162
+cell	B163	s	PassedArray
+cell	C163	s	textjoin
+cell	D163	s	money
+cell	E163	n	-0.004
+cell	F163	s	String -£0.00|7|2.5
+cell	A164	s	p163
+cell	B164	s	PassedValue
+cell	C164	s	ifna
+cell	D164	s	money
+cell	E164	n	-1234.5
+cell	F164	s	String ($1,234.50)
+cell	A165	s	p164
+cell	B165	s	PassedValue
+cell	C165	s	sum
+cell	D165	s	money
+cell	E165	n	-1234.5
+cell	F165	s	Double -1234.5
+cell	A166	s	p165
+cell	B166	s	PassedArray
+cell	C166	s	textjoin
+cell	D166	s	money
+cell	E166	n	-1234.5
+cell	F166	s	String -£1,234.50|7|2.5
+cell	A167	s	p166
+cell	B167	s	PassedValue
+cell	C167	s	ifna
+cell	D167	s	money
+cell	E167	n	1234567.895
+cell	F167	s	String $1,234,567.90 
+cell	A168	s	p167
+cell	B168	s	PassedValue
+cell	C168	s	sum
+cell	D168	s	money
+cell	E168	n	1234567.895
+cell	F168	s	Double 1234567.9
+cell	A169	s	p168
+cell	B169	s	PassedArray
+cell	C169	s	textjoin
+cell	D169	s	money
+cell	E169	n	1234567.895
+cell	F169	s	String £1,234,567.90|7|2.5
+cell	A170	s	p169
+cell	B170	s	PassedValue
+cell	C170	s	ifna
+cell	D170	s	decimal
+cell	E170	n	5.0
+cell	F170	s	Double 5
+cell	A171	s	p170
+cell	B171	s	PassedValue
+cell	C171	s	sum
+cell	D171	s	decimal
+cell	E171	n	5.0
+cell	F171	s	Double 5
+cell	A172	s	p171
+cell	B172	s	PassedArray
+cell	C172	s	textjoin
+cell	D172	s	decimal
+cell	E172	n	5.0
+cell	F172	s	String 5|7|2.5
+cell	A173	s	p172
+cell	B173	s	PassedArray
+cell	C173	s	sum
+cell	D173	s	date
+cell	E173	n	45000.0
+cell	F173	s	Double 9.5
+cell	A174	s	p173
+cell	B174	s	PassedArray
+cell	C174	s	sum
+cell	D174	s	money
+cell	E174	n	5.0
+cell	F174	s	Double 9.5
+cell	A175	s	p174
+cell	B175	s	PassedArray
+cell	C175	s	sum
+cell	D175	s	decimal
+cell	E175	n	5.0
+cell	F175	s	Double 14.5
+cell	A176	s	p175
+cell	B176	s	PassedArray
+cell	C176	s	count
+cell	D176	s	date
+cell	E176	n	45000.0
+cell	F176	s	Double 2
+cell	A177	s	p176
+cell	B177	s	PassedArray
+cell	C177	s	count
+cell	D177	s	money
+cell	E177	n	5.0
+cell	F177	s	Double 2
+cell	A178	s	p177
+cell	B178	s	PassedArray
+cell	C178	s	count
+cell	D178	s	decimal
+cell	E178	n	5.0
+cell	F178	s	Double 3
+cell	A179	s	p178
+cell	B179	s	PassedArray
+cell	C179	s	counta
+cell	D179	s	date
+cell	E179	n	45000.0
+cell	F179	s	Double 3
+cell	A180	s	p179
+cell	B180	s	PassedArray
+cell	C180	s	counta
+cell	D180	s	money
+cell	E180	n	5.0
+cell	F180	s	Double 3
+cell	A181	s	p180
+cell	B181	s	PassedArray
+cell	C181	s	counta
+cell	D181	s	decimal
+cell	E181	n	5.0
+cell	F181	s	Double 3
+cell	A182	s	p181
+cell	B182	s	PassedArray
+cell	C182	s	max
+cell	D182	s	date
+cell	E182	n	45000.0
+cell	F182	s	Double 7
+cell	A183	s	p182
+cell	B183	s	PassedArray
+cell	C183	s	max
+cell	D183	s	money
+cell	E183	n	5.0
+cell	F183	s	Double 7
+cell	A184	s	p183
+cell	B184	s	PassedArray
+cell	C184	s	max
+cell	D184	s	decimal
+cell	E184	n	5.0
+cell	F184	s	Double 7
+cell	A185	s	p184
+cell	B185	s	PassedArray
+cell	C185	s	min
+cell	D185	s	date
+cell	E185	n	45000.0
+cell	F185	s	Double 2.5
+cell	A186	s	p185
+cell	B186	s	PassedArray
+cell	C186	s	min
+cell	D186	s	money
+cell	E186	n	5.0
+cell	F186	s	Double 2.5
+cell	A187	s	p186
+cell	B187	s	PassedArray
+cell	C187	s	min
+cell	D187	s	decimal
+cell	E187	n	5.0
+cell	F187	s	Double 2.5
+cell	A188	s	p187
+cell	B188	s	PassedArray
+cell	C188	s	average
+cell	D188	s	date
+cell	E188	n	45000.0
+cell	F188	s	Double 4.75
+cell	A189	s	p188
+cell	B189	s	PassedArray
+cell	C189	s	average
+cell	D189	s	money
+cell	E189	n	5.0
+cell	F189	s	Double 4.75
+cell	A190	s	p189
+cell	B190	s	PassedArray
+cell	C190	s	average
+cell	D190	s	decimal
+cell	E190	n	5.0
+cell	F190	s	Double 4.83333333333333
+cell	A191	s	p190
+cell	B191	s	PassedArray
+cell	C191	s	sumproduct
+cell	D191	s	date
+cell	E191	n	45000.0
+cell	F191	s	Double 55.25
+cell	A192	s	p191
+cell	B192	s	PassedArray
+cell	C192	s	sumproduct
+cell	D192	s	money
+cell	E192	n	5.0
+cell	F192	s	Double 55.25
+cell	A193	s	p192
+cell	B193	s	PassedArray
+cell	C193	s	sumproduct
+cell	D193	s	decimal
+cell	E193	n	5.0
+cell	F193	s	Double 80.25
+cell	A194	s	p193
+cell	B194	s	PassedArray
+cell	C194	s	large
+cell	D194	s	date
+cell	E194	n	45000.0
+cell	F194	s	Double 7
+cell	A195	s	p194
+cell	B195	s	PassedArray
+cell	C195	s	large
+cell	D195	s	money
+cell	E195	n	5.0
+cell	F195	s	Double 7
+cell	A196	s	p195
+cell	B196	s	PassedArray
+cell	C196	s	large
+cell	D196	s	decimal
+cell	E196	n	5.0
+cell	F196	s	Double 7
+cell	A197	s	p196
+cell	B197	s	PassedArray
+cell	C197	s	median
+cell	D197	s	date
+cell	E197	n	45000.0
+cell	F197	s	Double 4.75
+cell	A198	s	p197
+cell	B198	s	PassedArray
+cell	C198	s	median
+cell	D198	s	money
+cell	E198	n	5.0
+cell	F198	s	Double 4.75
+cell	A199	s	p198
+cell	B199	s	PassedArray
+cell	C199	s	median
+cell	D199	s	decimal
+cell	E199	n	5.0
+cell	F199	s	Double 5
+cell	A200	s	p199
+cell	B200	s	PassedArray
+cell	C200	s	index
+cell	D200	s	date
+cell	E200	n	45000.0
+cell	F200	s	String 15/03/2023
+cell	A201	s	p200
+cell	B201	s	PassedArray
+cell	C201	s	index
+cell	D201	s	money
+cell	E201	n	5.0
+cell	F201	s	String £5.00
+cell	A202	s	p201
+cell	B202	s	PassedArray
+cell	C202	s	index
+cell	D202	s	decimal
+cell	E202	n	5.0
+cell	F202	s	Double 5
+cell	A203	s	p202
+cell	B203	s	PassedArray
+cell	C203	s	transpose
+cell	D203	s	date
+cell	E203	n	45000.0
+cell	F203	s	String 15/03/2023
+cell	A204	s	p203
+cell	B204	s	PassedArray
+cell	C204	s	transpose
+cell	D204	s	money
+cell	E204	n	5.0
+cell	F204	s	String £5.00
+cell	A205	s	p204
+cell	B205	s	PassedArray
+cell	C205	s	transpose
+cell	D205	s	decimal
+cell	E205	n	5.0
+cell	F205	s	Double 5
+cell	A206	s	p205
+cell	B206	s	PassedArray
+cell	C206	s	textjoin
+cell	D206	s	date
+cell	E206	n	45000.0
+cell	F206	s	String 15/03/2023|7|2.5
+cell	A207	s	p206
+cell	B207	s	PassedArray
+cell	C207	s	textjoin
+cell	D207	s	money
+cell	E207	n	5.0
+cell	F207	s	String £5.00|7|2.5
+cell	A208	s	p207
+cell	B208	s	PassedArray
+cell	C208	s	textjoin
+cell	D208	s	decimal
+cell	E208	n	5.0
+cell	F208	s	String 5|7|2.5
+cell	A209	s	p208
+cell	B209	s	PassedArray
+cell	C209	s	match number
+cell	D209	s	date
+cell	E209	n	45000.0
+cell	F209	s	error value 2042
+cell	A210	s	p209
+cell	B210	s	PassedArray
+cell	C210	s	match number
+cell	D210	s	money
+cell	E210	n	5.0
+cell	F210	s	error value 2042
+cell	A211	s	p210
+cell	B211	s	PassedArray
+cell	C211	s	match number
+cell	D211	s	decimal
+cell	E211	n	5.0
+cell	F211	s	Double 1
+cell	A212	s	p211
+cell	B212	s	PassedArray
+cell	C212	s	match itself
+cell	D212	s	date
+cell	E212	n	45000.0
+cell	F212	s	error value 2042
+cell	A213	s	p212
+cell	B213	s	PassedArray
+cell	C213	s	match itself
+cell	D213	s	money
+cell	E213	n	5.0
+cell	F213	s	error value 2042
+cell	A214	s	p213
+cell	B214	s	PassedArray
+cell	C214	s	match itself
+cell	D214	s	decimal
+cell	E214	n	5.0
+cell	F214	s	Double 1
+cell	A215	s	p214
+cell	B215	s	PassedArray
+cell	C215	s	round
+cell	D215	s	date
+cell	E215	n	45000.0
+cell	F215	s	Double 7
+cell	A216	s	p215
+cell	B216	s	PassedArray
+cell	C216	s	round
+cell	D216	s	money
+cell	E216	n	5.0
+cell	F216	s	Double 7
+cell	A217	s	p216
+cell	B217	s	PassedArray
+cell	C217	s	round
+cell	D217	s	decimal
+cell	E217	n	5.0
+cell	F217	s	Double 7
+cell	A218	s	p217
+cell	B218	s	PassedCells
+cell	C218	s	max
+cell	D218	s	range V2:V5
+cell	E218	s	Double 45001
+cell	A219	s	p218
+cell	B219	s	PassedCells
+cell	C219	s	max values
+cell	D219	s	range V2:V5
+cell	E219	s	Double 0
+cell	A220	s	p219
+cell	B220	s	PassedCells
+cell	C220	s	max value2
+cell	D220	s	range V2:V5
+cell	E220	s	Double 45001
+cell	A221	s	p220
+cell	B221	s	PassedCells
+cell	C221	s	match value
+cell	D221	s	range V2:V5
+cell	E221	s	error value 2042
+cell	A222	s	p221
+cell	B222	s	PassedCells
+cell	C222	s	match value2
+cell	D222	s	range V2:V5
+cell	E222	s	Double 2
+cell	A223	s	p222
+cell	B223	s	PassedCells
+cell	C223	s	match range
+cell	D223	s	range V2:V5
+cell	E223	s	Double 2
+cell	A224	s	p223
+cell	B224	s	PassedCells
+cell	C224	s	transpose
+cell	D224	s	range V2:V5
+cell	E224	s	String 14/03/2023
+cell	A225	s	p224
+cell	B225	s	PassedCells
+cell	C225	s	transpose range
+cell	D225	s	range V2:V5
+cell	E225	s	Double 44999
+cell	A226	s	p225
+cell	B226	s	PassedCells
+cell	C226	s	index
+cell	D226	s	range V2:V5
+cell	E226	s	String 15/03/2023
+cell	A227	s	p226
+cell	B227	s	PassedCells
+cell	C227	s	index range
+cell	D227	s	range V2:V5
+cell	E227	s	Date 15/03/2023
+cell	A228	s	p227
+cell	B228	s	PassedCells
+cell	C228	s	countif
+cell	D228	s	range V2:V5
+cell	E228	s	Double 2
+cell	A229	s	p228
+cell	B229	s	CountedValues
+cell	C229	s	true
+cell	D229	s	range T1:T8
+cell	E229	s	Double 1
+cell	A230	s	p229
+cell	B230	s	CountedValues
+cell	C230	s	text
+cell	D230	s	range T1:T8
+cell	E230	s	Double 1
+cell	A231	s	p230
+cell	B231	s	CountedValues
+cell	C231	s	empty
+cell	D231	s	range T1:T8
+cell	E231	s	Double 1
+cell	A232	s	p231
+cell	B232	s	CountedValues
+cell	C232	s	error
+cell	D232	s	range T1:T8
+cell	E232	s	Double 0
+cell	A233	s	p232
+cell	B233	s	CountedValues
+cell	C233	s	kinds
+cell	D233	s	range T1:T8
+cell	E233	s	Double 5
+cell	A234	s	p233
+cell	B234	s	CountedValues
+cell	C234	s	whole numbers
+cell	D234	s	range T1:T8
+cell	E234	s	Double 3
+cell	A235	s	p234
+cell	B235	s	CountedValues
+cell	C235	s	mixed
+cell	D235	s	range T1:T8
+cell	E235	s	Double 4
+cell	A236	s	p235
+cell	B236	s	CountedValues
+cell	C236	s	integers
+cell	D236	s	range T1:T8
+cell	E236	s	Double 3
+cell	A237	s	p236
+cell	B237	s	CountedValues
+cell	C237	s	booleans
+cell	D237	s	range T1:T8
+cell	E237	s	Double 0
+cell	A238	s	p237
+cell	B238	s	CountedValues
+cell	C238	s	dates
+cell	D238	s	range T1:T8
+cell	E238	s	Double 0
+cell	A239	s	p238
+cell	B239	s	CountedValues
+cell	C239	s	cells
+cell	D239	s	range T1:T8
+cell	E239	s	Double 5
+cell	A240	s	p239
+cell	B240	s	CountedValues
+cell	C240	s	cell values
+cell	D240	s	range T1:T8
+cell	E240	s	Double 5
+cell	A241	s	p240
+cell	B241	s	CountedValues
+cell	C241	s	all empty
+cell	D241	s	range T1:T8
+cell	E241	s	Double 1
+cell	A242	s	p241
+cell	B242	s	CountedValues
+cell	C242	s	all mixed
+cell	D242	s	range T1:T8
+cell	E242	s	Double 3
+cell	A243	s	p242
+cell	B243	s	CountedValues
+cell	C243	s	all cells
+cell	D243	s	range T1:T8
+cell	E243	s	Double 5
+cell	A244	s	p243
+cell	B244	s	CountedValues
+cell	C244	s	all cell values
+cell	D244	s	range T1:T8
+cell	E244	s	Double 8
+cell	A245	s	p244
+cell	B245	s	CountedValues
+cell	C245	s	ifna whole
+cell	D245	s	range T1:T8
+cell	E245	s	Double 5
+case	p001	H2	PassedLookup(C2,D2,E2,T2:T6,U2:U6)	s	error value 2042
+case	p002	H3	PassedLookup(C3,D3,E3,T2:T6,U2:U6)	s	error value 2042
+case	p003	H4	PassedLookup(C4,D4,E4,T2:T6,U2:U6)	s	Double 4
+case	p004	H5	PassedLookup(C5,D5,E5,T2:T6,U2:U6)	s	error value 2042
+case	p005	H6	PassedLookup(C6,D6,E6,T2:T6,U2:U6)	s	error value 2042
+case	p006	H7	PassedLookup(C7,D7,E7,T2:T6,U2:U6)	s	Double 4
+case	p007	H8	PassedLookup(C8,D8,E8,T2:T6,U2:U6)	s	error value 2042
+case	p008	H9	PassedLookup(C9,D9,E9,T2:T6,U2:U6)	s	error value 2042
+case	p009	H10	PassedLookup(C10,D10,E10,T2:T6,U2:U6)	s	Double 4
+case	p010	H11	PassedLookup(C11,D11,E11,T2:T6,U2:U6)	s	error value 2042
+case	p011	H12	PassedLookup(C12,D12,E12,T2:T6,U2:U6)	s	error value 2042
+case	p012	H13	PassedLookup(C13,D13,E13,T2:T6,U2:U6)	s	Double 4
+case	p013	H14	PassedLookup(C14,D14,E14,T2:T6,U2:U6)	s	String none
+case	p014	H15	PassedLookup(C15,D15,E15,T2:T6,U2:U6)	s	String none
+case	p015	H16	PassedLookup(C16,D16,E16,T2:T6,U2:U6)	s	Double 4
+case	p016	H17	PassedLookup(C17,D17,E17,T2:T6,U2:U6)	s	error value 2042
+case	p017	H18	PassedLookup(C18,D18,E18,T2:T6,U2:U6)	s	error value 2042
+case	p018	H19	PassedLookup(C19,D19,E19,T2:T6,U2:U6)	s	Double 4
+case	p019	H20	PassedLookup(C20,D20,E20,T2:T6,U2:U6)	s	Double 1
+case	p020	H21	PassedLookup(C21,D21,E21,T2:T6,U2:U6)	s	Double 0
+case	p021	H22	PassedLookup(C22,D22,E22,T2:T6,U2:U6)	s	Double 1
+case	p022	H23	PassedLookup(C23,D23,E23,T2:T6,U2:U6)	s	Double 4
+case	p023	H24	PassedLookup(C24,D24,E24,T2:T6,U2:U6)	s	Double 0
+case	p024	H25	PassedLookup(C25,D25,E25,T2:T6,U2:U6)	s	Double 4
+case	p025	H26	PassedLookup(C26,D26,E26,T2:T6,U2:U6)	s	Double 4
+case	p026	H27	PassedLookup(C27,D27,E27,T2:T6,U2:U6)	s	Double 0
+case	p027	H28	PassedLookup(C28,D28,E28,T2:T6,U2:U6)	s	Double 4
+case	p028	H29	PassedLookup(C29,D29,E29,T2:T6,U2:U6)	s	Double 2
+case	p029	H30	PassedLookup(C30,D30,E30,T2:T6,U2:U6)	s	error value 2042
+case	p030	H31	PassedLookup(C31,D31,E31,T2:T6,U2:U6)	s	Double 2
+case	p031	H32	PassedLookup(C32,D32,E32,T2:T6,U2:U6)	s	Double 2
+case	p032	H33	PassedLookup(C33,D33,E33,T2:T6,U2:U6)	s	Double 4
+case	p033	H34	PassedLookup(C34,D34,E34,T2:T6,U2:U6)	s	Double 2
+case	p034	H35	PassedLookup(C35,D35,E35,T2:T6,U2:U6)	s	Double 45000.5
+case	p035	H36	PassedLookup(C36,D36,E36,T2:T6,U2:U6)	s	Double 45000.5
+case	p036	H37	PassedLookup(C37,D37,E37,T2:T6,U2:U6)	s	Double 45000.5
+case	p037	H38	PassedLookup(C38,D38,E38,T2:T6,U2:U6)	s	Double 4
+case	p038	H39	PassedLookup(C39,D39,E39,T2:T6,U2:U6)	s	error value 2042
+case	p039	H40	PassedLookup(C40,D40,E40,T2:T6,U2:U6)	s	Double 4
+case	p040	H41	PassedLookup(C41,D41,E41,T2:T6,U2:U6)	s	error value 2042
+case	p041	H42	PassedLookup(C42,D42,E42,T2:T6,U2:U6)	s	error value 2042
+case	p042	H43	PassedLookup(C43,D43,E43,T2:T6,U2:U6)	s	Double 4
+case	p043	F44	PassedValue(C44,D44,E44)	s	String 3/15/2023
+case	p044	F45	PassedValue(C45,D45,E45)	s	String 3/15/2023  2:57:47 AM
+case	p045	F46	PassedValue(C46,D46,E46)	s	String $1,234.57 
+case	p046	F47	PassedValue(C47,D47,E47)	s	String 3/15/2023
+case	p047	F48	PassedValue(C48,D48,E48)	s	String 3/15/2023  2:57:47 AM
+case	p048	F49	PassedValue(C49,D49,E49)	s	String $1,234.57 
+case	p049	F50	PassedValue(C50,D50,E50)	s	Boolean False
+case	p050	F51	PassedValue(C51,D51,E51)	s	Boolean False
+case	p051	F52	PassedValue(C52,D52,E52)	s	Boolean False
+case	p052	F53	PassedValue(C53,D53,E53)	s	Boolean True
+case	p053	F54	PassedValue(C54,D54,E54)	s	Boolean True
+case	p054	F55	PassedValue(C55,D55,E55)	s	Boolean True
+case	p055	F56	PassedValue(C56,D56,E56)	s	Boolean False
+case	p056	F57	PassedValue(C57,D57,E57)	s	Boolean False
+case	p057	F58	PassedValue(C58,D58,E58)	s	Boolean False
+case	p058	F59	PassedValue(C59,D59,E59)	s	Double 45000
+case	p059	F60	PassedValue(C60,D60,E60)	s	Double 45000.1234606481
+case	p060	F61	PassedValue(C61,D61,E61)	s	Double 1234.57
+case	p061	F62	PassedValue(C62,D62,E62)	s	Double 45001
+case	p062	F63	PassedValue(C63,D63,E63)	s	Double 45001.1234606481
+case	p063	F64	PassedValue(C64,D64,E64)	s	Double 1235.57
+case	p064	F65	PassedValue(C65,D65,E65)	s	Double 45000
+case	p065	F66	PassedValue(C66,D66,E66)	s	Double 45000.1234606481
+case	p066	F67	PassedValue(C67,D67,E67)	s	Double 1234.57
+case	p067	F68	PassedValue(C68,D68,E68)	s	Double 22500.5
+case	p068	F69	PassedValue(C69,D69,E69)	s	Double 22500.5617303241
+case	p069	F70	PassedValue(C70,D70,E70)	s	Double 617.785
+case	p070	F71	PassedValue(C71,D71,E71)	s	Double 1
+case	p071	F72	PassedValue(C72,D72,E72)	s	Double 1
+case	p072	F73	PassedValue(C73,D73,E73)	s	Double 1
+case	p073	F74	PassedValue(C74,D74,E74)	s	Double 0
+case	p074	F75	PassedValue(C75,D75,E75)	s	Double 0
+case	p075	F76	PassedValue(C76,D76,E76)	s	Double 0
+case	p076	F77	PassedValue(C77,D77,E77)	s	String 3/15/2023
+case	p077	F78	PassedValue(C78,D78,E78)	s	String 3/15/2023  2:57:47 AM
+case	p078	F79	PassedValue(C79,D79,E79)	s	String $1,234.57 
+case	p079	F80	PassedValue(C80,D80,E80)	s	error value 2015
+case	p080	F81	PassedValue(C81,D81,E81)	s	error value 2015
+case	p081	F82	PassedValue(C82,D82,E82)	s	error value 2015
+case	p082	F83	PassedValue(C83,D83,E83)	s	Double 45000
+case	p083	F84	PassedValue(C84,D84,E84)	s	Double 45000.123
+case	p084	F85	PassedValue(C85,D85,E85)	s	Double 1234.57
+case	p085	F86	PassedValue(C86,D86,E86)	s	Double 45000
+case	p086	F87	PassedValue(C87,D87,E87)	s	Double 45000.123
+case	p087	F88	PassedValue(C88,D88,E88)	s	Double 1234.568
+case	p088	F89	PassedValue(C89,D89,E89)	s	String 45000.0000
+case	p089	F90	PassedValue(C90,D90,E90)	s	String 45000.1235
+case	p090	F91	PassedValue(C91,D91,E91)	s	String 1234.5700
+case	p091	F92	PassedValue(C92,D92,E92)	s	String 3/15/2023
+case	p092	F93	PassedValue(C93,D93,E93)	s	String 3/15/2023 2:57:47 AM
+case	p093	F94	PassedValue(C94,D94,E94)	s	String $1,234.57
+case	p094	F95	PassedValue(C95,D95,E95)	s	String 15/03/2023
+case	p095	F96	PassedValue(C96,D96,E96)	s	String 15/03/2023 02:57:47
+case	p096	F97	PassedValue(C97,D97,E97)	s	String 1234.5678
+case	p097	F98	PassedValue(C98,D98,E98)	s	String 3/15/20233/15/2023
+case	p098	F99	PassedValue(C99,D99,E99)	s	String 3/15/2023  2:57:47 AM3/15/2023  2:57:47 AM
+case	p099	F100	PassedValue(C100,D100,E100)	s	String $1,234.57 $1,234.57 
+case	p100	F101	PassedValue(C101,D101,E101)	s	String 15/03/202315/03/2023
+case	p101	F102	PassedValue(C102,D102,E102)	s	String 15/03/2023 02:57:4715/03/2023 02:57:47
+case	p102	F103	PassedValue(C103,D103,E103)	s	String 1234.56781234.5678
+case	p103	F104	PassedValue(C104,D104,E104)	s	String 3/15/2023z3/15/2023
+case	p104	F105	PassedValue(C105,D105,E105)	s	String 3/15/2023  2:57:47 AMz3/15/2023  2:57:47 AM
+case	p105	F106	PassedValue(C106,D106,E106)	s	String $1,234.57 z$1,234.57 
+case	p106	F107	PassedValue(C107,D107,E107)	s	String 3/15/2023|1
+case	p107	F108	PassedValue(C108,D108,E108)	s	String 3/15/2023  2:57:47 AM|1
+case	p108	F109	PassedValue(C109,D109,E109)	s	String $1,234.57 |1
+case	p109	F110	PassedValue(C110,D110,E110)	s	Double 45031
+case	p110	F111	PassedValue(C111,D111,E111)	s	Double 45031
+case	p111	F112	PassedValue(C112,D112,E112)	s	Double 1265
+case	p112	F113	PassedValue(C113,D113,E113)	s	Double 4
+case	p113	F114	PassedValue(C114,D114,E114)	s	Double 4
+case	p114	F115	PassedValue(C115,D115,E115)	s	Double 2
+case	p115	F116	PassedValue(C116,D116,E116)	s	Double 45000
+case	p116	F117	PassedValue(C117,D117,E117)	s	Double 45000
+case	p117	F118	PassedValue(C118,D118,E118)	s	Double 1234
+case	p118	F119	PassedValue(C119,D119,E119)	s	String 3/15/2023
+case	p119	F120	PassedValue(C120,D120,E120)	s	String 3/15/2023  2:57:47 AM
+case	p120	F121	PassedValue(C121,D121,E121)	s	String $1,234.57 
+case	p121	F122	PassedValue(C122,D122,E122)	s	Double 1
+case	p122	F123	PassedValue(C123,D123,E123)	s	Double 1
+case	p123	F124	PassedValue(C124,D124,E124)	s	Double 5
+case	p124	F125	PassedValue(C125,D125,E125)	s	String 12:00:00 AM
+case	p125	F126	PassedValue(C126,D126,E126)	s	Double 0
+case	p126	F127	PassedArray(C127,D127,E127)	s	String 00:00:00|7|2.5
+case	p127	F128	PassedValue(C128,D128,E128)	s	String 6:00:00 AM
+case	p128	F129	PassedValue(C129,D129,E129)	s	Double 0.25
+case	p129	F130	PassedArray(C130,D130,E130)	s	String 06:00:00|7|2.5
+case	p130	F131	PassedValue(C131,D131,E131)	s	String 12:00:00 AM
+case	p131	F132	PassedValue(C132,D132,E132)	s	Double 0
+case	p132	F133	PassedArray(C133,D133,E133)	s	String 00:00:00|7|2.5
+case	p133	F134	PassedValue(C134,D134,E134)	s	String 1/1/1900
+case	p134	F135	PassedValue(C135,D135,E135)	s	Double 1
+case	p135	F136	PassedArray(C136,D136,E136)	s	String 01/01/1900|7|2.5
+case	p136	F137	PassedValue(C137,D137,E137)	s	String 1/1/1900  12:00:00 PM
+case	p137	F138	PassedValue(C138,D138,E138)	s	Double 1.5
+case	p138	F139	PassedArray(C139,D139,E139)	s	String 01/01/1900  12:00:00|7|2.5
+case	p139	F140	PassedValue(C140,D140,E140)	s	String 2/28/1900
+case	p140	F141	PassedValue(C141,D141,E141)	s	Double 59
+case	p141	F142	PassedArray(C142,D142,E142)	s	String 28/02/1900|7|2.5
+case	p142	F143	PassedValue(C143,D143,E143)	s	String 2/29/1900
+case	p143	F144	PassedValue(C144,D144,E144)	s	Double 60
+case	p144	F145	PassedArray(C145,D145,E145)	s	String 29/02/1900|7|2.5
+case	p145	F146	PassedValue(C146,D146,E146)	s	String 3/1/1900
+case	p146	F147	PassedValue(C147,D147,E147)	s	Double 61
+case	p147	F148	PassedArray(C148,D148,E148)	s	String 01/03/1900|7|2.5
+case	p148	F149	PassedValue(C149,D149,E149)	s	String 3/15/2023  12:00:00 AM
+case	p149	F150	PassedValue(C150,D150,E150)	s	Double 45000
+case	p150	F151	PassedArray(C151,D151,E151)	s	String 15/03/2023  00:00:00|7|2.5
+case	p151	F152	PassedValue(C152,D152,E152)	e	#VALUE!
+case	p152	F153	PassedValue(C153,D153,E153)	e	#VALUE!
+case	p153	F154	PassedArray(C154,D154,E154)	e	#VALUE!
+case	p154	F155	PassedValue(C155,D155,E155)	s	String $0.00 
+case	p155	F156	PassedValue(C156,D156,E156)	s	Double 0
+case	p156	F157	PassedArray(C157,D157,E157)	s	String £0.00|7|2.5
+case	p157	F158	PassedValue(C158,D158,E158)	s	String $0.01 
+case	p158	F159	PassedValue(C159,D159,E159)	s	Double 0.01
+case	p159	F160	PassedArray(C160,D160,E160)	s	String £0.01|7|2.5
+case	p160	F161	PassedValue(C161,D161,E161)	s	String ($0.00)
+case	p161	F162	PassedValue(C162,D162,E162)	s	Double 0
+case	p162	F163	PassedArray(C163,D163,E163)	s	String -£0.00|7|2.5
+case	p163	F164	PassedValue(C164,D164,E164)	s	String ($1,234.50)
+case	p164	F165	PassedValue(C165,D165,E165)	s	Double -1234.5
+case	p165	F166	PassedArray(C166,D166,E166)	s	String -£1,234.50|7|2.5
+case	p166	F167	PassedValue(C167,D167,E167)	s	String $1,234,567.90 
+case	p167	F168	PassedValue(C168,D168,E168)	s	Double 1234567.9
+case	p168	F169	PassedArray(C169,D169,E169)	s	String £1,234,567.90|7|2.5
+case	p169	F170	PassedValue(C170,D170,E170)	s	Double 5
+case	p170	F171	PassedValue(C171,D171,E171)	s	Double 5
+case	p171	F172	PassedArray(C172,D172,E172)	s	String 5|7|2.5
+case	p172	F173	PassedArray(C173,D173,E173)	s	Double 9.5
+case	p173	F174	PassedArray(C174,D174,E174)	s	Double 9.5
+case	p174	F175	PassedArray(C175,D175,E175)	s	Double 14.5
+case	p175	F176	PassedArray(C176,D176,E176)	s	Double 2
+case	p176	F177	PassedArray(C177,D177,E177)	s	Double 2
+case	p177	F178	PassedArray(C178,D178,E178)	s	Double 3
+case	p178	F179	PassedArray(C179,D179,E179)	s	Double 3
+case	p179	F180	PassedArray(C180,D180,E180)	s	Double 3
+case	p180	F181	PassedArray(C181,D181,E181)	s	Double 3
+case	p181	F182	PassedArray(C182,D182,E182)	s	Double 7
+case	p182	F183	PassedArray(C183,D183,E183)	s	Double 7
+case	p183	F184	PassedArray(C184,D184,E184)	s	Double 7
+case	p184	F185	PassedArray(C185,D185,E185)	s	Double 2.5
+case	p185	F186	PassedArray(C186,D186,E186)	s	Double 2.5
+case	p186	F187	PassedArray(C187,D187,E187)	s	Double 2.5
+case	p187	F188	PassedArray(C188,D188,E188)	s	Double 4.75
+case	p188	F189	PassedArray(C189,D189,E189)	s	Double 4.75
+case	p189	F190	PassedArray(C190,D190,E190)	s	Double 4.83333333333333
+case	p190	F191	PassedArray(C191,D191,E191)	s	Double 55.25
+case	p191	F192	PassedArray(C192,D192,E192)	s	Double 55.25
+case	p192	F193	PassedArray(C193,D193,E193)	s	Double 80.25
+case	p193	F194	PassedArray(C194,D194,E194)	s	Double 7
+case	p194	F195	PassedArray(C195,D195,E195)	s	Double 7
+case	p195	F196	PassedArray(C196,D196,E196)	s	Double 7
+case	p196	F197	PassedArray(C197,D197,E197)	s	Double 4.75
+case	p197	F198	PassedArray(C198,D198,E198)	s	Double 4.75
+case	p198	F199	PassedArray(C199,D199,E199)	s	Double 5
+case	p199	F200	PassedArray(C200,D200,E200)	s	String 15/03/2023
+case	p200	F201	PassedArray(C201,D201,E201)	s	String £5.00
+case	p201	F202	PassedArray(C202,D202,E202)	s	Double 5
+case	p202	F203	PassedArray(C203,D203,E203)	s	String 15/03/2023
+case	p203	F204	PassedArray(C204,D204,E204)	s	String £5.00
+case	p204	F205	PassedArray(C205,D205,E205)	s	Double 5
+case	p205	F206	PassedArray(C206,D206,E206)	s	String 15/03/2023|7|2.5
+case	p206	F207	PassedArray(C207,D207,E207)	s	String £5.00|7|2.5
+case	p207	F208	PassedArray(C208,D208,E208)	s	String 5|7|2.5
+case	p208	F209	PassedArray(C209,D209,E209)	s	error value 2042
+case	p209	F210	PassedArray(C210,D210,E210)	s	error value 2042
+case	p210	F211	PassedArray(C211,D211,E211)	s	Double 1
+case	p211	F212	PassedArray(C212,D212,E212)	s	error value 2042
+case	p212	F213	PassedArray(C213,D213,E213)	s	error value 2042
+case	p213	F214	PassedArray(C214,D214,E214)	s	Double 1
+case	p214	F215	PassedArray(C215,D215,E215)	s	Double 7
+case	p215	F216	PassedArray(C216,D216,E216)	s	Double 7
+case	p216	F217	PassedArray(C217,D217,E217)	s	Double 7
+case	p217	E218	PassedCells(C218,V2:V5)	s	Double 45001
+case	p218	E219	PassedCells(C219,V2:V5)	s	Double 0
+case	p219	E220	PassedCells(C220,V2:V5)	s	Double 45001
+case	p220	E221	PassedCells(C221,V2:V5)	s	error value 2042
+case	p221	E222	PassedCells(C222,V2:V5)	s	Double 2
+case	p222	E223	PassedCells(C223,V2:V5)	s	Double 2
+case	p223	E224	PassedCells(C224,V2:V5)	s	String 14/03/2023
+case	p224	E225	PassedCells(C225,V2:V5)	s	Double 44999
+case	p225	E226	PassedCells(C226,V2:V5)	s	String 15/03/2023
+case	p226	E227	PassedCells(C227,V2:V5)	s	Date 15/03/2023
+case	p227	E228	PassedCells(C228,V2:V5)	s	Double 2
+case	p228	E229	CountedValues(C229,T1:T8)	s	Double 1
+case	p229	E230	CountedValues(C230,T1:T8)	s	Double 1
+case	p230	E231	CountedValues(C231,T1:T8)	s	Double 1
+case	p231	E232	CountedValues(C232,T1:T8)	s	Double 0
+case	p232	E233	CountedValues(C233,T1:T8)	s	Double 5
+case	p233	E234	CountedValues(C234,T1:T8)	s	Double 3
+case	p234	E235	CountedValues(C235,T1:T8)	s	Double 4
+case	p235	E236	CountedValues(C236,T1:T8)	s	Double 3
+case	p236	E237	CountedValues(C237,T1:T8)	s	Double 0
+case	p237	E238	CountedValues(C238,T1:T8)	s	Double 0
+case	p238	E239	CountedValues(C239,T1:T8)	s	Double 5
+case	p239	E240	CountedValues(C240,T1:T8)	s	Double 5
+case	p240	E241	CountedValues(C241,T1:T8)	s	Double 1
+case	p241	E242	CountedValues(C242,T1:T8)	s	Double 3
+case	p242	E243	CountedValues(C243,T1:T8)	s	Double 5
+case	p243	E244	CountedValues(C244,T1:T8)	s	Double 8
+case	p244	E245	CountedValues(C245,T1:T8)	s	Double 5

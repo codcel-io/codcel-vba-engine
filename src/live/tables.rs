@@ -416,6 +416,7 @@ impl LiveWorkbook {
                 (first != Look::General && (body.0..=body.2).all(|row| look((row, column)) == first)).then_some(first)
             })
             .collect();
+        let faces: Vec<_> = (body.1..=body.3).map(|column| self.face_of_all(sheet, (body.0, column, body.2, column))).collect();
         let first = if table.table.empty { body.0 } else { body.2 + 1 };
         let more = if table.table.empty { count - 1 } else { count };
         if more > 0 {
@@ -432,6 +433,13 @@ impl LiveWorkbook {
         let new: Vec<u32> = (first..first + count).collect();
         let puts = looks.iter().zip(body.1..).filter_map(|(look, column)| Some((look.as_ref()?, column))).flat_map(|(look, column)| new.iter().map(move |row| Put { at: (*row, column), content: None, look: Some(*look) }));
         self.put(sheet, puts.collect())?;
+        for (face, column) in faces.into_iter().zip(body.1..) {
+            match face {
+                Some(face) => self.bring_faces(sheet, new.iter().map(|row| ((*row, column), face.clone())).collect()),
+                None => self.forget_faces(sheet, (first, column, first + count - 1, column)),
+            }
+        }
+        self.forget_rules(sheet, &[(first, body.1, first + count - 1, body.3)]);
         self.fill_new_rows(which, &new)
     }
 
@@ -477,7 +485,7 @@ impl LiveWorkbook {
         let given = columns.iter().map(|c| u32::try_from(*c).ok().filter(|c| (1..=width).contains(c)).map(|c| c as usize - 1));
         let given: Vec<usize> = given.collect::<Option<_>>().ok_or_else(crate::range::application_error)?;
         let first = if with_headings { whole.0 } else { body.0 };
-        let kept = super::sorting::first_of_each(&self.grid(sheet, (first, body.1, body.2, body.3))?, &given);
+        let kept = self.first_shown(sheet, (first, body.1), &self.grid(sheet, (first, body.1, body.2, body.3))?, &given)?;
         let rows: Vec<u32> = kept.into_iter().map(|row| first + row as u32).filter(|row| *row >= body.0).collect();
         let count = rows.len() as u32;
         if count == body.2 - body.0 + 1 {
@@ -497,7 +505,13 @@ impl LiveWorkbook {
             let freed = (body.0 + count..=body.2).flat_map(|row| (body.1..=body.3).map(move |column| (row, column)));
             puts.extend(freed.map(|at| Put { at, content: Some(Content::Value(Variant::Empty)), look: Some(Look::General) }));
             self.state().sheets[sheet].shapes.sorted.push(whole);
+            let moved = (body.0..).zip(&rows).filter(|(to, from)| to != *from);
+            let formats = self.formats_of(sheet, sheet, moved.flat_map(|(to, from)| (body.1..=body.3).map(move |column| ((*from, column), (to, column)))));
             self.put(sheet, puts)?;
+            self.bring_formats(sheet, formats);
+            let freed = (body.0 + count, body.1, body.2, body.3);
+            self.note_format(sheet, freed, "General");
+            self.clear_faces(sheet, freed);
             self.gather_notes(sheet, body, &rows);
             Ok(())
         };
@@ -590,7 +604,9 @@ impl LiveWorkbook {
             let from = if *first == body.0 { last + 1 } else { first - 1 };
             let looks: Vec<(u32, Look)> = (body.1..=body.3).map(|column| (column, self.look(&mut self.state().sheets[table.on], table.on, (from, column)))).collect();
             let puts = rows.iter().flat_map(|row| looks.iter().map(move |(column, look)| Put { at: (*row, *column), content: None, look: Some(*look) })).collect();
+            let formats = self.formats_of(table.on, table.on, rows.iter().flat_map(|row| (body.1..=body.3).map(move |column| ((from, column), (*row, column)))));
             self.put(table.on, puts)?;
+            self.bring_formats(table.on, formats);
         }
         self.fill_new_rows(which, &rows)
     }

@@ -62,8 +62,8 @@ impl PartialEq for Drawing {
 pub(super) const CHART: i32 = 3;
 
 /// The members of `ws.Shapes` that add a drawing.
-pub(super) const ADDS: [&str; 11] =
-    ["addchart", "addchart2", "addshape", "addtextbox", "addpicture", "addpicture2", "addline", "addconnector", "addlabel", "addtexteffect", "addcurve"];
+pub(super) const ADDS: [&str; 12] =
+    ["addformcontrol", "addchart", "addchart2", "addshape", "addtextbox", "addpicture", "addpicture2", "addline", "addconnector", "addlabel", "addtexteffect", "addcurve"];
 
 /// `shape.Type`.
 pub(super) fn type_of(kind: i32) -> VbaResult<Variant> {
@@ -104,7 +104,7 @@ fn unknown_look() -> VbaError {
 
 impl LiveSheet {
     /// Whether the sheet's drawing `at` is a chart. The state must not be locked.
-    fn is_chart(&self, at: usize) -> bool {
+    pub(super) fn is_chart(&self, at: usize) -> bool {
         let saved = self.book.sheets[self.at].shapes;
         match saved.get(at) {
             Some(shape) => shape.kind == CHART,
@@ -138,6 +138,11 @@ impl LiveSheet {
 
     pub(super) fn is_gone(&self, at: usize) -> bool {
         self.book.state().sheets[self.at].drawn.gone.contains(&at)
+    }
+
+    /// Whether a macro added a form control: a button of its own.
+    pub(super) fn has_added_control(&self) -> bool {
+        self.book.state().sheets[self.at].drawn.added.contains(&8)
     }
 
     /// The name of a drawing now. None for one that a macro added without giving it one.
@@ -182,9 +187,21 @@ impl LiveSheet {
     }
 }
 
-/// `ws.Shapes.AddChart2(…)`.
-pub(super) fn add_shape(sheet: &Arc<dyn Sheet>, member: &str) -> VbaResult<Variant> {
+/// `msoFormControl`.
+const CONTROL: i32 = 8;
+
+/// `ws.Shapes.AddChart2(…)`, or `ws.Buttons.Add(…)`.
+pub(super) fn add_shape(sheet: &Arc<dyn Sheet>, member: &str, args: &[Variant], named: &[(&str, Variant)]) -> VbaResult<Variant> {
     let kind = match member {
+        "add" => CONTROL,
+        "addformcontrol" => {
+            let given = named.iter().find(|(name, _)| name.eq_ignore_ascii_case("type")).map(|(_, value)| value).or(args.first());
+            // `xlButtonControl`. The others have a value, which may be linked to a cell.
+            if !given.is_some_and(|kind| c_lng(&kind.default_value()).is_ok_and(|kind| kind == 0)) {
+                return Err(failed("Codcel can add only buttons as form controls: others have a value of their own"));
+            }
+            CONTROL
+        }
         "addchart" | "addchart2" => CHART,
         "addshape" => 1,
         "addpicture" | "addpicture2" => 13,

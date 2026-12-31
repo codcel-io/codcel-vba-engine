@@ -3,8 +3,11 @@
 //! How a number and a String compare depends on how each side was declared:
 //! - both Variant: a number is less than any String ("10" < "9" is a string
 //!   compare, `10 < "9"` is True, `1 = "1"` is False);
-//! - one Variant, one typed (`x = 1` with `x` a Variant holding "1"): the
-//!   String is read as a number if it is one, otherwise both compare as text;
+//! - a String in a Variant, a typed number (`x = 1` with `x` a Variant holding
+//!   "1"): the String is read as a number if it is one, otherwise the number is
+//!   less;
+//! - a number in a Variant, a typed String (`Range("A1").Value < "9"`): both
+//!   compare as text, so 10 is less than "9" and 0.5 isn't ".5";
 //! - both typed (`d = s` with `d As Double`, `s As String`): the String is
 //!   read as a number, error 13 if it isn't one.
 //!
@@ -15,7 +18,7 @@
 use crate::convert::{c_str, number};
 use crate::decimal::Decimal;
 use crate::error::{VbaError, VbaResult};
-use crate::variant::Variant;
+use crate::variant::{Currency, Variant};
 use crate::vba_string::VbaString;
 use std::cmp::Ordering;
 
@@ -68,6 +71,17 @@ pub fn compare(
     })
 }
 
+/// `Case b` of a `Select Case a` whose value is declared as other than a
+/// Variant: next to a Double, a Single isn't compared as a Single here.
+pub fn compare_case(
+    op: Comparison, a: &Variant, declared_a: Declared, b: &Variant, declared_b: Declared, mode: CompareMode,
+) -> VbaResult<Variant> {
+    match (a, declared_a, b.default_value()) {
+        (Variant::Double(_), Declared::Typed, Variant::Single(x)) => compare(op, a, declared_a, &Variant::Double(f64::from(x)), declared_b, mode),
+        _ => compare(op, a, declared_a, b, declared_b, mode),
+    }
+}
+
 /// The ordering of `a` and `b`; None when either is Null.
 pub fn order(
     a: &Variant, declared_a: Declared, b: &Variant, declared_b: Declared, mode: CompareMode,
@@ -94,18 +108,41 @@ pub fn order(
             // Both Variant: numbers sort before strings.
             (Declared::Variant, Declared::Variant) if a_text => Ordering::Greater,
             (Declared::Variant, Declared::Variant) => Ordering::Less,
-            (Declared::Typed, Declared::Typed) => numeric(&a, &b)?,
-            _ => match numeric(&a, &b) {
+            (Declared::Typed, Declared::Typed) => numeric(&a, &b, true)?,
+            (Declared::Typed, Declared::Variant) => compare_text(&c_str(&a)?, &c_str(&b)?, mode),
+            (Declared::Variant, Declared::Typed) => match numeric(&a, &b, false) {
                 Ok(ordering) => ordering,
-                Err(_) => compare_text(&c_str(&a)?, &c_str(&b)?, mode),
+                Err(_) if a_text => Ordering::Greater,
+                Err(_) => Ordering::Less,
             },
         };
         return Ok(Some(ordering));
     }
-    numeric(&a, &b).map(Some)
+    numeric(&a, &b, declared_a == Declared::Typed && declared_b == Declared::Typed).map(Some)
 }
 
-fn numeric(a: &Variant, b: &Variant) -> VbaResult<Ordering> {
+/// A Single next to `other`, when that isn't a Single: both are compared as
+/// Singles (`CSng(0.1) = 0.1`), or as Currency next to a Currency. None for
+/// whole numbers, Decimals, and Dates when both are declared so.
+fn single(x: f32, other: &Variant, typed: bool) -> VbaResult<Option<Ordering>> {
+    let y = match other {
+        Variant::Currency(c) => return Ok(Currency::from_f64(f64::from(x)).ok().map(|x| x.0.cmp(&c.0))),
+        Variant::Date(_) if typed => return Ok(None),
+        Variant::Double(_) | Variant::Date(_) | Variant::String(_) => number(other, false)?,
+        _ => return Ok(None),
+    };
+    Ok(x.partial_cmp(&(y as f32)))
+}
+
+fn numeric(a: &Variant, b: &Variant, typed: bool) -> VbaResult<Ordering> {
+    let as_singles = match (a, b) {
+        (Variant::Single(x), _) => single(*x, b, typed)?,
+        (_, Variant::Single(y)) => single(*y, a, typed)?.map(Ordering::reverse),
+        _ => None,
+    };
+    if let Some(ordering) = as_singles {
+        return Ok(ordering);
+    }
     if matches!(a, Variant::Decimal(_)) || matches!(b, Variant::Decimal(_)) {
         // A Single as the Double it is: `CDec(0.1) = CSng(0.1)` is False.
         let decimal = |v: &Variant| match v {
@@ -172,6 +209,21 @@ mod tests {
         assert_eq!(eq("x".into(), V, Variant::Integer(1), Typed), Ok(Variant::Boolean(false)));
         assert_eq!(eq(1.0.into(), Typed, "1.0".into(), Typed), Ok(Variant::Boolean(true)));
         assert_eq!(eq(1.0.into(), Typed, "x".into(), Typed), Err(VbaError::type_mismatch()));
+    }
+
+    /// Measured in Excel.
+    #[test]
+    fn a_number_in_a_variant_is_text_next_to_a_typed_string() {
+        let order = |a: Variant, da, b: Variant, db| order(&a, da, &b, db, CompareMode::Binary).unwrap().unwrap();
+        assert_eq!(order(10.0.into(), V, "9".into(), Typed), Ordering::Less);
+        assert_eq!(order("9".into(), Typed, 10.0.into(), V), Ordering::Greater);
+        assert_eq!(order(10.0.into(), V, "10".into(), Typed), Ordering::Equal);
+        assert_eq!(order(0.5.into(), V, ".5".into(), Typed), Ordering::Greater);
+        assert_eq!(order(Variant::Boolean(true), V, "True".into(), Typed), Ordering::Equal);
+        assert_eq!(order(10.0.into(), Typed, "9".into(), Typed), Ordering::Greater);
+        // The other way round it is a number, and less than any other text.
+        assert_eq!(order("9".into(), V, 10.0.into(), Typed), Ordering::Less);
+        assert_eq!(order("!".into(), V, Variant::Double(-3.0), Typed), Ordering::Greater);
     }
 
     #[test]

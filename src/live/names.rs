@@ -59,7 +59,9 @@ pub(crate) fn names_added(saved: &[(String, String)]) -> VbaResult<(Vec<String>,
         let renamed = |at: usize| !is_new(&at) && (book.is_deleted(at) || !book.tab(at).eq(book.sheets[at].name));
         let refers = |(name, text): &(String, String)| is_static(name) && (name.contains('!') || !crate::live::references::references(text).cells.is_empty());
         let has_names = !saved.is_empty() || !book.names().is_empty();
-        if copied && has_names || (0..book.sheets.len()).any(renamed) && saved.iter().any(refers) {
+        // The copy has names of its own, but Codcel doesn't know which of those that Excel keeps for itself.
+        let has_excels = saved.iter().any(|(name, _)| name.contains("_xlnm."));
+        if copied && has_names && has_excels || (0..book.sheets.len()).any(renamed) && saved.iter().any(refers) {
             return Err(failed("Codcel can't list the names after a sheet is copied, or one is renamed or deleted that has names of its own or is in a name that isn't of one range"));
         }
         for at in 0..book.sheets.len() {
@@ -68,7 +70,8 @@ pub(crate) fn names_added(saved: &[(String, String)]) -> VbaResult<(Vec<String>,
                 return Err(failed("Codcel can't list the names once the macro has filtered a sheet, which Excel keeps in a name"));
             }
         }
-        let added = book.state().names.as_ref().map(|names| names.values().map(|name| name.name.clone()).filter(|name| !is_saved(name)).collect());
+        let written = |(key, name): (&String, &NamedCells)| if key.contains('!') { format!("{}!{}", book.sheets[name.sheet].name, name.name) } else { name.name.clone() };
+        let added = book.state().names.as_ref().map(|names| names.iter().map(written).filter(|name| !is_saved(name)).collect());
         Ok((added.unwrap_or_default(), book.order().into_iter().map(|at| book.sheets[at].name.to_string()).collect()))
     })
     .unwrap_or_else(|| Err(failed("A function called from a cell can't list the names")))
@@ -161,6 +164,9 @@ impl LiveWorkbook {
     pub(super) fn name_cells(&self, name: &str, sheet: usize, area: Area) -> VbaResult<()> {
         let lower = name.to_lowercase();
         let mut names = (*self.names()).clone();
+        if names.is_own_somewhere(&lower) {
+            return Err(failed(&format!("Codcel can't change the name {name}: a copied sheet has one of its own")));
+        }
         match names.get_mut(&lower) {
             Some(now) if (now.sheet, now.area) == (sheet, area) => {}
             Some(now) => {
@@ -189,6 +195,9 @@ impl LiveWorkbook {
     pub(super) fn delete_name(&self, name: &str) -> VbaResult<()> {
         let lower = name.to_lowercase();
         let mut names = (*self.names()).clone();
+        if names.is_own_somewhere(lower.rsplit('!').next().unwrap_or(&lower)) {
+            return Err(failed(&format!("Codcel can't delete the name {name}: a copied sheet has one of its own")));
+        }
         let Some(gone) = names.remove(&lower) else {
             // One of a sheet, or not of cells: a constant, a formula, or cells that are gone.
             let facts = self.workbook();

@@ -1,0 +1,3443 @@
+# Excel's saved results for the money-arithmetic VBA test workbook. Generated; don't edit.
+sheet	money-arithmetic	386	8
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	c1
+cell	B2	s	MoneyWith
+cell	C2	s	9.9951
+cell	D2	s	Currency
+cell	E2	s	+
+cell	F2	s	3
+cell	G2	s	Byte
+cell	H2	s	Currency 12.9951
+cell	A3	s	c2
+cell	B3	s	MoneyWith
+cell	C3	s	3
+cell	D3	s	Byte
+cell	E3	s	+
+cell	F3	s	9.9951
+cell	G3	s	Currency
+cell	H3	s	Currency 12.9951
+cell	A4	s	c3
+cell	B4	s	MoneyWith
+cell	C4	s	9.9951
+cell	D4	s	Currency
+cell	E4	s	-
+cell	F4	s	3
+cell	G4	s	Byte
+cell	H4	s	Currency 6.9951
+cell	A5	s	c4
+cell	B5	s	MoneyWith
+cell	C5	s	3
+cell	D5	s	Byte
+cell	E5	s	-
+cell	F5	s	9.9951
+cell	G5	s	Currency
+cell	H5	s	Currency -6.9951
+cell	A6	s	c5
+cell	B6	s	MoneyWith
+cell	C6	s	9.9951
+cell	D6	s	Currency
+cell	E6	s	*
+cell	F6	s	3
+cell	G6	s	Byte
+cell	H6	s	Currency 29.9853
+cell	A7	s	c6
+cell	B7	s	MoneyWith
+cell	C7	s	3
+cell	D7	s	Byte
+cell	E7	s	*
+cell	F7	s	9.9951
+cell	G7	s	Currency
+cell	H7	s	Currency 29.9853
+cell	A8	s	c7
+cell	B8	s	MoneyWith
+cell	C8	s	9.9951
+cell	D8	s	Currency
+cell	E8	s	/
+cell	F8	s	3
+cell	G8	s	Byte
+cell	H8	s	Double 3.3317
+cell	A9	s	c8
+cell	B9	s	MoneyWith
+cell	C9	s	3
+cell	D9	s	Byte
+cell	E9	s	/
+cell	F9	s	9.9951
+cell	G9	s	Currency
+cell	H9	s	Double 0.300147072065312
+cell	A10	s	c9
+cell	B10	s	MoneyWith
+cell	C10	s	9.9951
+cell	D10	s	Currency
+cell	E10	s	\\
+cell	F10	s	3
+cell	G10	s	Byte
+cell	H10	s	Long 3
+cell	A11	s	c10
+cell	B11	s	MoneyWith
+cell	C11	s	3
+cell	D11	s	Byte
+cell	E11	s	\\
+cell	F11	s	9.9951
+cell	G11	s	Currency
+cell	H11	s	Long 0
+cell	A12	s	c11
+cell	B12	s	MoneyWith
+cell	C12	s	9.9951
+cell	D12	s	Currency
+cell	E12	s	mod
+cell	F12	s	3
+cell	G12	s	Byte
+cell	H12	s	Long 1
+cell	A13	s	c12
+cell	B13	s	MoneyWith
+cell	C13	s	3
+cell	D13	s	Byte
+cell	E13	s	mod
+cell	F13	s	9.9951
+cell	G13	s	Currency
+cell	H13	s	Long 3
+cell	A14	s	c13
+cell	B14	s	MoneyWith
+cell	C14	s	9.9951
+cell	D14	s	Currency
+cell	E14	s	^
+cell	F14	s	3
+cell	G14	s	Byte
+cell	H14	s	Double 998.530720182351
+cell	A15	s	c14
+cell	B15	s	MoneyWith
+cell	C15	s	3
+cell	D15	s	Byte
+cell	E15	s	^
+cell	F15	s	9.9951
+cell	G15	s	Currency
+cell	H15	s	Double 58731.981463232
+cell	A16	s	c15
+cell	B16	s	MoneyWith
+cell	C16	s	9.9951
+cell	D16	s	Currency
+cell	E16	s	=
+cell	F16	s	3
+cell	G16	s	Byte
+cell	H16	s	Boolean False
+cell	A17	s	c16
+cell	B17	s	MoneyWith
+cell	C17	s	3
+cell	D17	s	Byte
+cell	E17	s	=
+cell	F17	s	9.9951
+cell	G17	s	Currency
+cell	H17	s	Boolean False
+cell	A18	s	c17
+cell	B18	s	MoneyWith
+cell	C18	s	9.9951
+cell	D18	s	Currency
+cell	E18	s	<
+cell	F18	s	3
+cell	G18	s	Byte
+cell	H18	s	Boolean False
+cell	A19	s	c18
+cell	B19	s	MoneyWith
+cell	C19	s	3
+cell	D19	s	Byte
+cell	E19	s	<
+cell	F19	s	9.9951
+cell	G19	s	Currency
+cell	H19	s	Boolean True
+cell	A20	s	c19
+cell	B20	s	MoneyWith
+cell	C20	s	9.9951
+cell	D20	s	Currency
+cell	E20	s	+
+cell	F20	s	7
+cell	G20	s	Integer
+cell	H20	s	Currency 16.9951
+cell	A21	s	c20
+cell	B21	s	MoneyWith
+cell	C21	s	7
+cell	D21	s	Integer
+cell	E21	s	+
+cell	F21	s	9.9951
+cell	G21	s	Currency
+cell	H21	s	Currency 16.9951
+cell	A22	s	c21
+cell	B22	s	MoneyWith
+cell	C22	s	9.9951
+cell	D22	s	Currency
+cell	E22	s	-
+cell	F22	s	7
+cell	G22	s	Integer
+cell	H22	s	Currency 2.9951
+cell	A23	s	c22
+cell	B23	s	MoneyWith
+cell	C23	s	7
+cell	D23	s	Integer
+cell	E23	s	-
+cell	F23	s	9.9951
+cell	G23	s	Currency
+cell	H23	s	Currency -2.9951
+cell	A24	s	c23
+cell	B24	s	MoneyWith
+cell	C24	s	9.9951
+cell	D24	s	Currency
+cell	E24	s	*
+cell	F24	s	7
+cell	G24	s	Integer
+cell	H24	s	Currency 69.9657
+cell	A25	s	c24
+cell	B25	s	MoneyWith
+cell	C25	s	7
+cell	D25	s	Integer
+cell	E25	s	*
+cell	F25	s	9.9951
+cell	G25	s	Currency
+cell	H25	s	Currency 69.9657
+cell	A26	s	c25
+cell	B26	s	MoneyWith
+cell	C26	s	9.9951
+cell	D26	s	Currency
+cell	E26	s	/
+cell	F26	s	7
+cell	G26	s	Integer
+cell	H26	s	Double 1.42787142857143
+cell	A27	s	c26
+cell	B27	s	MoneyWith
+cell	C27	s	7
+cell	D27	s	Integer
+cell	E27	s	/
+cell	F27	s	9.9951
+cell	G27	s	Currency
+cell	H27	s	Double 0.700343168152395
+cell	A28	s	c27
+cell	B28	s	MoneyWith
+cell	C28	s	9.9951
+cell	D28	s	Currency
+cell	E28	s	\\
+cell	F28	s	7
+cell	G28	s	Integer
+cell	H28	s	Long 1
+cell	A29	s	c28
+cell	B29	s	MoneyWith
+cell	C29	s	7
+cell	D29	s	Integer
+cell	E29	s	\\
+cell	F29	s	9.9951
+cell	G29	s	Currency
+cell	H29	s	Long 0
+cell	A30	s	c29
+cell	B30	s	MoneyWith
+cell	C30	s	9.9951
+cell	D30	s	Currency
+cell	E30	s	mod
+cell	F30	s	7
+cell	G30	s	Integer
+cell	H30	s	Long 3
+cell	A31	s	c30
+cell	B31	s	MoneyWith
+cell	C31	s	7
+cell	D31	s	Integer
+cell	E31	s	mod
+cell	F31	s	9.9951
+cell	G31	s	Currency
+cell	H31	s	Long 7
+cell	A32	s	c31
+cell	B32	s	MoneyWith
+cell	C32	s	9.9951
+cell	D32	s	Currency
+cell	E32	s	^
+cell	F32	s	7
+cell	G32	s	Integer
+cell	H32	s	Double 9965750.37984303
+cell	A33	s	c32
+cell	B33	s	MoneyWith
+cell	C33	s	7
+cell	D33	s	Integer
+cell	E33	s	^
+cell	F33	s	9.9951
+cell	G33	s	Currency
+cell	H33	s	Double 279794658.844445
+cell	A34	s	c33
+cell	B34	s	MoneyWith
+cell	C34	s	9.9951
+cell	D34	s	Currency
+cell	E34	s	=
+cell	F34	s	7
+cell	G34	s	Integer
+cell	H34	s	Boolean False
+cell	A35	s	c34
+cell	B35	s	MoneyWith
+cell	C35	s	7
+cell	D35	s	Integer
+cell	E35	s	=
+cell	F35	s	9.9951
+cell	G35	s	Currency
+cell	H35	s	Boolean False
+cell	A36	s	c35
+cell	B36	s	MoneyWith
+cell	C36	s	9.9951
+cell	D36	s	Currency
+cell	E36	s	<
+cell	F36	s	7
+cell	G36	s	Integer
+cell	H36	s	Boolean False
+cell	A37	s	c36
+cell	B37	s	MoneyWith
+cell	C37	s	7
+cell	D37	s	Integer
+cell	E37	s	<
+cell	F37	s	9.9951
+cell	G37	s	Currency
+cell	H37	s	Boolean True
+cell	A38	s	c37
+cell	B38	s	MoneyWith
+cell	C38	s	9.9951
+cell	D38	s	Currency
+cell	E38	s	+
+cell	F38	s	70000
+cell	G38	s	Long
+cell	H38	s	Currency 70009.9951
+cell	A39	s	c38
+cell	B39	s	MoneyWith
+cell	C39	s	70000
+cell	D39	s	Long
+cell	E39	s	+
+cell	F39	s	9.9951
+cell	G39	s	Currency
+cell	H39	s	Currency 70009.9951
+cell	A40	s	c39
+cell	B40	s	MoneyWith
+cell	C40	s	9.9951
+cell	D40	s	Currency
+cell	E40	s	-
+cell	F40	s	70000
+cell	G40	s	Long
+cell	H40	s	Currency -69990.0049
+cell	A41	s	c40
+cell	B41	s	MoneyWith
+cell	C41	s	70000
+cell	D41	s	Long
+cell	E41	s	-
+cell	F41	s	9.9951
+cell	G41	s	Currency
+cell	H41	s	Currency 69990.0049
+cell	A42	s	c41
+cell	B42	s	MoneyWith
+cell	C42	s	9.9951
+cell	D42	s	Currency
+cell	E42	s	*
+cell	F42	s	70000
+cell	G42	s	Long
+cell	H42	s	Currency 699657
+cell	A43	s	c42
+cell	B43	s	MoneyWith
+cell	C43	s	70000
+cell	D43	s	Long
+cell	E43	s	*
+cell	F43	s	9.9951
+cell	G43	s	Currency
+cell	H43	s	Currency 699657
+cell	A44	s	c43
+cell	B44	s	MoneyWith
+cell	C44	s	9.9951
+cell	D44	s	Currency
+cell	E44	s	/
+cell	F44	s	70000
+cell	G44	s	Long
+cell	H44	s	Double 1.42787142857143E-04
+cell	A45	s	c44
+cell	B45	s	MoneyWith
+cell	C45	s	70000
+cell	D45	s	Long
+cell	E45	s	/
+cell	F45	s	9.9951
+cell	G45	s	Currency
+cell	H45	s	Double 7003.43168152395
+cell	A46	s	c45
+cell	B46	s	MoneyWith
+cell	C46	s	9.9951
+cell	D46	s	Currency
+cell	E46	s	\\
+cell	F46	s	70000
+cell	G46	s	Long
+cell	H46	s	Long 0
+cell	A47	s	c46
+cell	B47	s	MoneyWith
+cell	C47	s	70000
+cell	D47	s	Long
+cell	E47	s	\\
+cell	F47	s	9.9951
+cell	G47	s	Currency
+cell	H47	s	Long 7000
+cell	A48	s	c47
+cell	B48	s	MoneyWith
+cell	C48	s	9.9951
+cell	D48	s	Currency
+cell	E48	s	mod
+cell	F48	s	70000
+cell	G48	s	Long
+cell	H48	s	Long 10
+cell	A49	s	c48
+cell	B49	s	MoneyWith
+cell	C49	s	70000
+cell	D49	s	Long
+cell	E49	s	mod
+cell	F49	s	9.9951
+cell	G49	s	Currency
+cell	H49	s	Long 0
+cell	A50	s	c49
+cell	B50	s	MoneyWith
+cell	C50	s	9.9951
+cell	D50	s	Currency
+cell	E50	s	^
+cell	F50	s	70000
+cell	G50	s	Long
+cell	H50	s	error 6
+cell	A51	s	c50
+cell	B51	s	MoneyWith
+cell	C51	s	70000
+cell	D51	s	Long
+cell	E51	s	^
+cell	F51	s	9.9951
+cell	G51	s	Currency
+cell	H51	s	Double 2.67448040149241E+48
+cell	A52	s	c51
+cell	B52	s	MoneyWith
+cell	C52	s	9.9951
+cell	D52	s	Currency
+cell	E52	s	=
+cell	F52	s	70000
+cell	G52	s	Long
+cell	H52	s	Boolean False
+cell	A53	s	c52
+cell	B53	s	MoneyWith
+cell	C53	s	70000
+cell	D53	s	Long
+cell	E53	s	=
+cell	F53	s	9.9951
+cell	G53	s	Currency
+cell	H53	s	Boolean False
+cell	A54	s	c53
+cell	B54	s	MoneyWith
+cell	C54	s	9.9951
+cell	D54	s	Currency
+cell	E54	s	<
+cell	F54	s	70000
+cell	G54	s	Long
+cell	H54	s	Boolean True
+cell	A55	s	c54
+cell	B55	s	MoneyWith
+cell	C55	s	70000
+cell	D55	s	Long
+cell	E55	s	<
+cell	F55	s	9.9951
+cell	G55	s	Currency
+cell	H55	s	Boolean False
+cell	A56	s	c55
+cell	B56	s	MoneyWith
+cell	C56	s	9.9951
+cell	D56	s	Currency
+cell	E56	s	+
+cell	F56	s	5
+cell	G56	s	LongLong
+cell	H56	s	Currency 14.9951
+cell	A57	s	c56
+cell	B57	s	MoneyWith
+cell	C57	s	5
+cell	D57	s	LongLong
+cell	E57	s	+
+cell	F57	s	9.9951
+cell	G57	s	Currency
+cell	H57	s	Currency 14.9951
+cell	A58	s	c57
+cell	B58	s	MoneyWith
+cell	C58	s	9.9951
+cell	D58	s	Currency
+cell	E58	s	-
+cell	F58	s	5
+cell	G58	s	LongLong
+cell	H58	s	Currency 4.9951
+cell	A59	s	c58
+cell	B59	s	MoneyWith
+cell	C59	s	5
+cell	D59	s	LongLong
+cell	E59	s	-
+cell	F59	s	9.9951
+cell	G59	s	Currency
+cell	H59	s	Currency -4.9951
+cell	A60	s	c59
+cell	B60	s	MoneyWith
+cell	C60	s	9.9951
+cell	D60	s	Currency
+cell	E60	s	*
+cell	F60	s	5
+cell	G60	s	LongLong
+cell	H60	s	Currency 49.9755
+cell	A61	s	c60
+cell	B61	s	MoneyWith
+cell	C61	s	5
+cell	D61	s	LongLong
+cell	E61	s	*
+cell	F61	s	9.9951
+cell	G61	s	Currency
+cell	H61	s	Currency 49.9755
+cell	A62	s	c61
+cell	B62	s	MoneyWith
+cell	C62	s	9.9951
+cell	D62	s	Currency
+cell	E62	s	/
+cell	F62	s	5
+cell	G62	s	LongLong
+cell	H62	s	Double 1.99902
+cell	A63	s	c62
+cell	B63	s	MoneyWith
+cell	C63	s	5
+cell	D63	s	LongLong
+cell	E63	s	/
+cell	F63	s	9.9951
+cell	G63	s	Currency
+cell	H63	s	Double 0.500245120108853
+cell	A64	s	c63
+cell	B64	s	MoneyWith
+cell	C64	s	9.9951
+cell	D64	s	Currency
+cell	E64	s	\\
+cell	F64	s	5
+cell	G64	s	LongLong
+cell	H64	s	LongLong 2
+cell	A65	s	c64
+cell	B65	s	MoneyWith
+cell	C65	s	5
+cell	D65	s	LongLong
+cell	E65	s	\\
+cell	F65	s	9.9951
+cell	G65	s	Currency
+cell	H65	s	LongLong 0
+cell	A66	s	c65
+cell	B66	s	MoneyWith
+cell	C66	s	9.9951
+cell	D66	s	Currency
+cell	E66	s	mod
+cell	F66	s	5
+cell	G66	s	LongLong
+cell	H66	s	LongLong 0
+cell	A67	s	c66
+cell	B67	s	MoneyWith
+cell	C67	s	5
+cell	D67	s	LongLong
+cell	E67	s	mod
+cell	F67	s	9.9951
+cell	G67	s	Currency
+cell	H67	s	LongLong 5
+cell	A68	s	c67
+cell	B68	s	MoneyWith
+cell	C68	s	9.9951
+cell	D68	s	Currency
+cell	E68	s	^
+cell	F68	s	5
+cell	G68	s	LongLong
+cell	H68	s	Double 99755.2399823799
+cell	A69	s	c68
+cell	B69	s	MoneyWith
+cell	C69	s	5
+cell	D69	s	LongLong
+cell	E69	s	^
+cell	F69	s	9.9951
+cell	G69	s	Currency
+cell	H69	s	Double 9688913.76056105
+cell	A70	s	c69
+cell	B70	s	MoneyWith
+cell	C70	s	9.9951
+cell	D70	s	Currency
+cell	E70	s	=
+cell	F70	s	5
+cell	G70	s	LongLong
+cell	H70	s	Boolean False
+cell	A71	s	c70
+cell	B71	s	MoneyWith
+cell	C71	s	5
+cell	D71	s	LongLong
+cell	E71	s	=
+cell	F71	s	9.9951
+cell	G71	s	Currency
+cell	H71	s	Boolean False
+cell	A72	s	c71
+cell	B72	s	MoneyWith
+cell	C72	s	9.9951
+cell	D72	s	Currency
+cell	E72	s	<
+cell	F72	s	5
+cell	G72	s	LongLong
+cell	H72	s	Boolean False
+cell	A73	s	c72
+cell	B73	s	MoneyWith
+cell	C73	s	5
+cell	D73	s	LongLong
+cell	E73	s	<
+cell	F73	s	9.9951
+cell	G73	s	Currency
+cell	H73	s	Boolean True
+cell	A74	s	c73
+cell	B74	s	MoneyWith
+cell	C74	s	9.9951
+cell	D74	s	Currency
+cell	E74	s	+
+cell	F74	s	0.125
+cell	G74	s	Single
+cell	H74	s	Currency 10.1201
+cell	A75	s	c74
+cell	B75	s	MoneyWith
+cell	C75	s	0.125
+cell	D75	s	Single
+cell	E75	s	+
+cell	F75	s	9.9951
+cell	G75	s	Currency
+cell	H75	s	Currency 10.1201
+cell	A76	s	c75
+cell	B76	s	MoneyWith
+cell	C76	s	9.9951
+cell	D76	s	Currency
+cell	E76	s	-
+cell	F76	s	0.125
+cell	G76	s	Single
+cell	H76	s	Currency 9.8701
+cell	A77	s	c76
+cell	B77	s	MoneyWith
+cell	C77	s	0.125
+cell	D77	s	Single
+cell	E77	s	-
+cell	F77	s	9.9951
+cell	G77	s	Currency
+cell	H77	s	Currency -9.8701
+cell	A78	s	c77
+cell	B78	s	MoneyWith
+cell	C78	s	9.9951
+cell	D78	s	Currency
+cell	E78	s	*
+cell	F78	s	0.125
+cell	G78	s	Single
+cell	H78	s	Double 1.2493875
+cell	A79	s	c78
+cell	B79	s	MoneyWith
+cell	C79	s	0.125
+cell	D79	s	Single
+cell	E79	s	*
+cell	F79	s	9.9951
+cell	G79	s	Currency
+cell	H79	s	Double 1.2493875
+cell	A80	s	c79
+cell	B80	s	MoneyWith
+cell	C80	s	9.9951
+cell	D80	s	Currency
+cell	E80	s	/
+cell	F80	s	0.125
+cell	G80	s	Single
+cell	H80	s	Double 79.9608
+cell	A81	s	c80
+cell	B81	s	MoneyWith
+cell	C81	s	0.125
+cell	D81	s	Single
+cell	E81	s	/
+cell	F81	s	9.9951
+cell	G81	s	Currency
+cell	H81	s	Double 1.25061280027213E-02
+cell	A82	s	c81
+cell	B82	s	MoneyWith
+cell	C82	s	9.9951
+cell	D82	s	Currency
+cell	E82	s	\\
+cell	F82	s	0.125
+cell	G82	s	Single
+cell	H82	s	error 11
+cell	A83	s	c82
+cell	B83	s	MoneyWith
+cell	C83	s	0.125
+cell	D83	s	Single
+cell	E83	s	\\
+cell	F83	s	9.9951
+cell	G83	s	Currency
+cell	H83	s	Long 0
+cell	A84	s	c83
+cell	B84	s	MoneyWith
+cell	C84	s	9.9951
+cell	D84	s	Currency
+cell	E84	s	mod
+cell	F84	s	0.125
+cell	G84	s	Single
+cell	H84	s	error 11
+cell	A85	s	c84
+cell	B85	s	MoneyWith
+cell	C85	s	0.125
+cell	D85	s	Single
+cell	E85	s	mod
+cell	F85	s	9.9951
+cell	G85	s	Currency
+cell	H85	s	Long 0
+cell	A86	s	c85
+cell	B86	s	MoneyWith
+cell	C86	s	9.9951
+cell	D86	s	Currency
+cell	E86	s	^
+cell	F86	s	0.125
+cell	G86	s	Single
+cell	H86	s	Double 1.33343973646048
+cell	A87	s	c86
+cell	B87	s	MoneyWith
+cell	C87	s	0.125
+cell	D87	s	Single
+cell	E87	s	^
+cell	F87	s	9.9951
+cell	G87	s	Currency
+cell	H87	s	Double 9.40860575866169E-10
+cell	A88	s	c87
+cell	B88	s	MoneyWith
+cell	C88	s	9.9951
+cell	D88	s	Currency
+cell	E88	s	=
+cell	F88	s	0.125
+cell	G88	s	Single
+cell	H88	s	Boolean False
+cell	A89	s	c88
+cell	B89	s	MoneyWith
+cell	C89	s	0.125
+cell	D89	s	Single
+cell	E89	s	=
+cell	F89	s	9.9951
+cell	G89	s	Currency
+cell	H89	s	Boolean False
+cell	A90	s	c89
+cell	B90	s	MoneyWith
+cell	C90	s	9.9951
+cell	D90	s	Currency
+cell	E90	s	<
+cell	F90	s	0.125
+cell	G90	s	Single
+cell	H90	s	Boolean False
+cell	A91	s	c90
+cell	B91	s	MoneyWith
+cell	C91	s	0.125
+cell	D91	s	Single
+cell	E91	s	<
+cell	F91	s	9.9951
+cell	G91	s	Currency
+cell	H91	s	Boolean True
+cell	A92	s	c91
+cell	B92	s	MoneyWith
+cell	C92	s	9.9951
+cell	D92	s	Currency
+cell	E92	s	+
+cell	F92	s	0.08125
+cell	G92	s	Double
+cell	H92	s	Currency 10.0764
+cell	A93	s	c92
+cell	B93	s	MoneyWith
+cell	C93	s	0.08125
+cell	D93	s	Double
+cell	E93	s	+
+cell	F93	s	9.9951
+cell	G93	s	Currency
+cell	H93	s	Currency 10.0764
+cell	A94	s	c93
+cell	B94	s	MoneyWith
+cell	C94	s	9.9951
+cell	D94	s	Currency
+cell	E94	s	-
+cell	F94	s	0.08125
+cell	G94	s	Double
+cell	H94	s	Currency 9.9138
+cell	A95	s	c94
+cell	B95	s	MoneyWith
+cell	C95	s	0.08125
+cell	D95	s	Double
+cell	E95	s	-
+cell	F95	s	9.9951
+cell	G95	s	Currency
+cell	H95	s	Currency -9.9138
+cell	A96	s	c95
+cell	B96	s	MoneyWith
+cell	C96	s	9.9951
+cell	D96	s	Currency
+cell	E96	s	*
+cell	F96	s	0.08125
+cell	G96	s	Double
+cell	H96	s	Double 0.812101875
+cell	A97	s	c96
+cell	B97	s	MoneyWith
+cell	C97	s	0.08125
+cell	D97	s	Double
+cell	E97	s	*
+cell	F97	s	9.9951
+cell	G97	s	Currency
+cell	H97	s	Double 0.812101875
+cell	A98	s	c97
+cell	B98	s	MoneyWith
+cell	C98	s	9.9951
+cell	D98	s	Currency
+cell	E98	s	/
+cell	F98	s	0.08125
+cell	G98	s	Double
+cell	H98	s	Double 123.016615384615
+cell	A99	s	c98
+cell	B99	s	MoneyWith
+cell	C99	s	0.08125
+cell	D99	s	Double
+cell	E99	s	/
+cell	F99	s	9.9951
+cell	G99	s	Currency
+cell	H99	s	Double 8.12898320176887E-03
+cell	A100	s	c99
+cell	B100	s	MoneyWith
+cell	C100	s	9.9951
+cell	D100	s	Currency
+cell	E100	s	\\
+cell	F100	s	0.08125
+cell	G100	s	Double
+cell	H100	s	error 11
+cell	A101	s	c100
+cell	B101	s	MoneyWith
+cell	C101	s	0.08125
+cell	D101	s	Double
+cell	E101	s	\\
+cell	F101	s	9.9951
+cell	G101	s	Currency
+cell	H101	s	Long 0
+cell	A102	s	c101
+cell	B102	s	MoneyWith
+cell	C102	s	9.9951
+cell	D102	s	Currency
+cell	E102	s	mod
+cell	F102	s	0.08125
+cell	G102	s	Double
+cell	H102	s	error 11
+cell	A103	s	c102
+cell	B103	s	MoneyWith
+cell	C103	s	0.08125
+cell	D103	s	Double
+cell	E103	s	mod
+cell	F103	s	9.9951
+cell	G103	s	Currency
+cell	H103	s	Long 0
+cell	A104	s	c103
+cell	B104	s	MoneyWith
+cell	C104	s	9.9951
+cell	D104	s	Currency
+cell	E104	s	^
+cell	F104	s	0.08125
+cell	G104	s	Double
+cell	H104	s	Double 1.20568180058704
+cell	A105	s	c104
+cell	B105	s	MoneyWith
+cell	C105	s	0.08125
+cell	D105	s	Double
+cell	E105	s	^
+cell	F105	s	9.9951
+cell	G105	s	Currency
+cell	H105	s	Double 1.26933297385015E-11
+cell	A106	s	c105
+cell	B106	s	MoneyWith
+cell	C106	s	9.9951
+cell	D106	s	Currency
+cell	E106	s	=
+cell	F106	s	0.08125
+cell	G106	s	Double
+cell	H106	s	Boolean False
+cell	A107	s	c106
+cell	B107	s	MoneyWith
+cell	C107	s	0.08125
+cell	D107	s	Double
+cell	E107	s	=
+cell	F107	s	9.9951
+cell	G107	s	Currency
+cell	H107	s	Boolean False
+cell	A108	s	c107
+cell	B108	s	MoneyWith
+cell	C108	s	9.9951
+cell	D108	s	Currency
+cell	E108	s	<
+cell	F108	s	0.08125
+cell	G108	s	Double
+cell	H108	s	Boolean False
+cell	A109	s	c108
+cell	B109	s	MoneyWith
+cell	C109	s	0.08125
+cell	D109	s	Double
+cell	E109	s	<
+cell	F109	s	9.9951
+cell	G109	s	Currency
+cell	H109	s	Boolean True
+cell	A110	s	c109
+cell	B110	s	MoneyWith
+cell	C110	s	9.9951
+cell	D110	s	Currency
+cell	E110	s	+
+cell	F110	s	2.5
+cell	G110	s	Decimal
+cell	H110	s	Decimal 12.4951
+cell	A111	s	c110
+cell	B111	s	MoneyWith
+cell	C111	s	2.5
+cell	D111	s	Decimal
+cell	E111	s	+
+cell	F111	s	9.9951
+cell	G111	s	Currency
+cell	H111	s	Decimal 12.4951
+cell	A112	s	c111
+cell	B112	s	MoneyWith
+cell	C112	s	9.9951
+cell	D112	s	Currency
+cell	E112	s	-
+cell	F112	s	2.5
+cell	G112	s	Decimal
+cell	H112	s	Decimal 7.4951
+cell	A113	s	c112
+cell	B113	s	MoneyWith
+cell	C113	s	2.5
+cell	D113	s	Decimal
+cell	E113	s	-
+cell	F113	s	9.9951
+cell	G113	s	Currency
+cell	H113	s	Decimal -7.4951
+cell	A114	s	c113
+cell	B114	s	MoneyWith
+cell	C114	s	9.9951
+cell	D114	s	Currency
+cell	E114	s	*
+cell	F114	s	2.5
+cell	G114	s	Decimal
+cell	H114	s	Decimal 24.98775
+cell	A115	s	c114
+cell	B115	s	MoneyWith
+cell	C115	s	2.5
+cell	D115	s	Decimal
+cell	E115	s	*
+cell	F115	s	9.9951
+cell	G115	s	Currency
+cell	H115	s	Decimal 24.98775
+cell	A116	s	c115
+cell	B116	s	MoneyWith
+cell	C116	s	9.9951
+cell	D116	s	Currency
+cell	E116	s	/
+cell	F116	s	2.5
+cell	G116	s	Decimal
+cell	H116	s	Decimal 3.99804
+cell	A117	s	c116
+cell	B117	s	MoneyWith
+cell	C117	s	2.5
+cell	D117	s	Decimal
+cell	E117	s	/
+cell	F117	s	9.9951
+cell	G117	s	Currency
+cell	H117	s	Decimal 0.2501225600544266690678432432
+cell	A118	s	c117
+cell	B118	s	MoneyWith
+cell	C118	s	9.9951
+cell	D118	s	Currency
+cell	E118	s	\\
+cell	F118	s	2.5
+cell	G118	s	Decimal
+cell	H118	s	Long 5
+cell	A119	s	c118
+cell	B119	s	MoneyWith
+cell	C119	s	2.5
+cell	D119	s	Decimal
+cell	E119	s	\\
+cell	F119	s	9.9951
+cell	G119	s	Currency
+cell	H119	s	Long 0
+cell	A120	s	c119
+cell	B120	s	MoneyWith
+cell	C120	s	9.9951
+cell	D120	s	Currency
+cell	E120	s	mod
+cell	F120	s	2.5
+cell	G120	s	Decimal
+cell	H120	s	Long 0
+cell	A121	s	c120
+cell	B121	s	MoneyWith
+cell	C121	s	2.5
+cell	D121	s	Decimal
+cell	E121	s	mod
+cell	F121	s	9.9951
+cell	G121	s	Currency
+cell	H121	s	Long 2
+cell	A122	s	c121
+cell	B122	s	MoneyWith
+cell	C122	s	9.9951
+cell	D122	s	Currency
+cell	E122	s	^
+cell	F122	s	2.5
+cell	G122	s	Decimal
+cell	H122	s	Double 315.840529353628
+cell	A123	s	c122
+cell	B123	s	MoneyWith
+cell	C123	s	2.5
+cell	D123	s	Decimal
+cell	E123	s	^
+cell	F123	s	9.9951
+cell	G123	s	Currency
+cell	H123	s	Double 9494.0208397716
+cell	A124	s	c123
+cell	B124	s	MoneyWith
+cell	C124	s	9.9951
+cell	D124	s	Currency
+cell	E124	s	=
+cell	F124	s	2.5
+cell	G124	s	Decimal
+cell	H124	s	Boolean False
+cell	A125	s	c124
+cell	B125	s	MoneyWith
+cell	C125	s	2.5
+cell	D125	s	Decimal
+cell	E125	s	=
+cell	F125	s	9.9951
+cell	G125	s	Currency
+cell	H125	s	Boolean False
+cell	A126	s	c125
+cell	B126	s	MoneyWith
+cell	C126	s	9.9951
+cell	D126	s	Currency
+cell	E126	s	<
+cell	F126	s	2.5
+cell	G126	s	Decimal
+cell	H126	s	Boolean False
+cell	A127	s	c126
+cell	B127	s	MoneyWith
+cell	C127	s	2.5
+cell	D127	s	Decimal
+cell	E127	s	<
+cell	F127	s	9.9951
+cell	G127	s	Currency
+cell	H127	s	Boolean True
+cell	A128	s	c127
+cell	B128	s	MoneyWith
+cell	C128	s	9.9951
+cell	D128	s	Currency
+cell	E128	s	+
+cell	F128	s	46000.5
+cell	G128	s	Date
+cell	H128	s	Date 46010.4951
+cell	A129	s	c128
+cell	B129	s	MoneyWith
+cell	C129	s	46000.5
+cell	D129	s	Date
+cell	E129	s	+
+cell	F129	s	9.9951
+cell	G129	s	Currency
+cell	H129	s	Date 46010.4951
+cell	A130	s	c129
+cell	B130	s	MoneyWith
+cell	C130	s	9.9951
+cell	D130	s	Currency
+cell	E130	s	-
+cell	F130	s	46000.5
+cell	G130	s	Date
+cell	H130	s	Date -45990.5049
+cell	A131	s	c130
+cell	B131	s	MoneyWith
+cell	C131	s	46000.5
+cell	D131	s	Date
+cell	E131	s	-
+cell	F131	s	9.9951
+cell	G131	s	Currency
+cell	H131	s	Date 45990.5049
+cell	A132	s	c131
+cell	B132	s	MoneyWith
+cell	C132	s	9.9951
+cell	D132	s	Currency
+cell	E132	s	*
+cell	F132	s	46000.5
+cell	G132	s	Date
+cell	H132	s	Double 459779.59755
+cell	A133	s	c132
+cell	B133	s	MoneyWith
+cell	C133	s	46000.5
+cell	D133	s	Date
+cell	E133	s	*
+cell	F133	s	9.9951
+cell	G133	s	Currency
+cell	H133	s	Double 459779.59755
+cell	A134	s	c133
+cell	B134	s	MoneyWith
+cell	C134	s	9.9951
+cell	D134	s	Currency
+cell	E134	s	/
+cell	F134	s	46000.5
+cell	G134	s	Date
+cell	H134	s	Double 2.17282420843252E-04
+cell	A135	s	c134
+cell	B135	s	MoneyWith
+cell	C135	s	46000.5
+cell	D135	s	Date
+cell	E135	s	/
+cell	F135	s	9.9951
+cell	G135	s	Currency
+cell	H135	s	Double 4602.30512951346
+cell	A136	s	c135
+cell	B136	s	MoneyWith
+cell	C136	s	9.9951
+cell	D136	s	Currency
+cell	E136	s	\\
+cell	F136	s	46000.5
+cell	G136	s	Date
+cell	H136	s	Long 0
+cell	A137	s	c136
+cell	B137	s	MoneyWith
+cell	C137	s	46000.5
+cell	D137	s	Date
+cell	E137	s	\\
+cell	F137	s	9.9951
+cell	G137	s	Currency
+cell	H137	s	Long 4600
+cell	A138	s	c137
+cell	B138	s	MoneyWith
+cell	C138	s	9.9951
+cell	D138	s	Currency
+cell	E138	s	mod
+cell	F138	s	46000.5
+cell	G138	s	Date
+cell	H138	s	Long 10
+cell	A139	s	c138
+cell	B139	s	MoneyWith
+cell	C139	s	46000.5
+cell	D139	s	Date
+cell	E139	s	mod
+cell	F139	s	9.9951
+cell	G139	s	Currency
+cell	H139	s	Long 0
+cell	A140	s	c139
+cell	B140	s	MoneyWith
+cell	C140	s	9.9951
+cell	D140	s	Currency
+cell	E140	s	^
+cell	F140	s	46000.5
+cell	G140	s	Date
+cell	H140	s	error 6
+cell	A141	s	c140
+cell	B141	s	MoneyWith
+cell	C141	s	46000.5
+cell	D141	s	Date
+cell	E141	s	^
+cell	F141	s	9.9951
+cell	G141	s	Currency
+cell	H141	s	Double 4.02511215499473E+46
+cell	A142	s	c141
+cell	B142	s	MoneyWith
+cell	C142	s	9.9951
+cell	D142	s	Currency
+cell	E142	s	=
+cell	F142	s	46000.5
+cell	G142	s	Date
+cell	H142	s	Boolean False
+cell	A143	s	c142
+cell	B143	s	MoneyWith
+cell	C143	s	46000.5
+cell	D143	s	Date
+cell	E143	s	=
+cell	F143	s	9.9951
+cell	G143	s	Currency
+cell	H143	s	Boolean False
+cell	A144	s	c143
+cell	B144	s	MoneyWith
+cell	C144	s	9.9951
+cell	D144	s	Currency
+cell	E144	s	<
+cell	F144	s	46000.5
+cell	G144	s	Date
+cell	H144	s	Boolean True
+cell	A145	s	c144
+cell	B145	s	MoneyWith
+cell	C145	s	46000.5
+cell	D145	s	Date
+cell	E145	s	<
+cell	F145	s	9.9951
+cell	G145	s	Currency
+cell	H145	s	Boolean False
+cell	A146	s	c145
+cell	B146	s	MoneyWith
+cell	C146	s	9.9951
+cell	D146	s	Currency
+cell	E146	s	+
+cell	F146	s	True
+cell	G146	s	Boolean
+cell	H146	s	Currency 8.9951
+cell	A147	s	c146
+cell	B147	s	MoneyWith
+cell	C147	s	True
+cell	D147	s	Boolean
+cell	E147	s	+
+cell	F147	s	9.9951
+cell	G147	s	Currency
+cell	H147	s	Currency 8.9951
+cell	A148	s	c147
+cell	B148	s	MoneyWith
+cell	C148	s	9.9951
+cell	D148	s	Currency
+cell	E148	s	-
+cell	F148	s	True
+cell	G148	s	Boolean
+cell	H148	s	Currency 10.9951
+cell	A149	s	c148
+cell	B149	s	MoneyWith
+cell	C149	s	True
+cell	D149	s	Boolean
+cell	E149	s	-
+cell	F149	s	9.9951
+cell	G149	s	Currency
+cell	H149	s	Currency -10.9951
+cell	A150	s	c149
+cell	B150	s	MoneyWith
+cell	C150	s	9.9951
+cell	D150	s	Currency
+cell	E150	s	*
+cell	F150	s	True
+cell	G150	s	Boolean
+cell	H150	s	Currency -9.9951
+cell	A151	s	c150
+cell	B151	s	MoneyWith
+cell	C151	s	True
+cell	D151	s	Boolean
+cell	E151	s	*
+cell	F151	s	9.9951
+cell	G151	s	Currency
+cell	H151	s	Currency -9.9951
+cell	A152	s	c151
+cell	B152	s	MoneyWith
+cell	C152	s	9.9951
+cell	D152	s	Currency
+cell	E152	s	/
+cell	F152	s	True
+cell	G152	s	Boolean
+cell	H152	s	Double -9.9951
+cell	A153	s	c152
+cell	B153	s	MoneyWith
+cell	C153	s	True
+cell	D153	s	Boolean
+cell	E153	s	/
+cell	F153	s	9.9951
+cell	G153	s	Currency
+cell	H153	s	Double -0.100049024021771
+cell	A154	s	c153
+cell	B154	s	MoneyWith
+cell	C154	s	9.9951
+cell	D154	s	Currency
+cell	E154	s	\\
+cell	F154	s	True
+cell	G154	s	Boolean
+cell	H154	s	Long -10
+cell	A155	s	c154
+cell	B155	s	MoneyWith
+cell	C155	s	True
+cell	D155	s	Boolean
+cell	E155	s	\\
+cell	F155	s	9.9951
+cell	G155	s	Currency
+cell	H155	s	Long 0
+cell	A156	s	c155
+cell	B156	s	MoneyWith
+cell	C156	s	9.9951
+cell	D156	s	Currency
+cell	E156	s	mod
+cell	F156	s	True
+cell	G156	s	Boolean
+cell	H156	s	Long 0
+cell	A157	s	c156
+cell	B157	s	MoneyWith
+cell	C157	s	True
+cell	D157	s	Boolean
+cell	E157	s	mod
+cell	F157	s	9.9951
+cell	G157	s	Currency
+cell	H157	s	Long -1
+cell	A158	s	c157
+cell	B158	s	MoneyWith
+cell	C158	s	9.9951
+cell	D158	s	Currency
+cell	E158	s	^
+cell	F158	s	True
+cell	G158	s	Boolean
+cell	H158	s	Double 0.100049024021771
+cell	A159	s	c158
+cell	B159	s	MoneyWith
+cell	C159	s	True
+cell	D159	s	Boolean
+cell	E159	s	^
+cell	F159	s	9.9951
+cell	G159	s	Currency
+cell	H159	s	error 5
+cell	A160	s	c159
+cell	B160	s	MoneyWith
+cell	C160	s	9.9951
+cell	D160	s	Currency
+cell	E160	s	=
+cell	F160	s	True
+cell	G160	s	Boolean
+cell	H160	s	Boolean False
+cell	A161	s	c160
+cell	B161	s	MoneyWith
+cell	C161	s	True
+cell	D161	s	Boolean
+cell	E161	s	=
+cell	F161	s	9.9951
+cell	G161	s	Currency
+cell	H161	s	Boolean False
+cell	A162	s	c161
+cell	B162	s	MoneyWith
+cell	C162	s	9.9951
+cell	D162	s	Currency
+cell	E162	s	<
+cell	F162	s	True
+cell	G162	s	Boolean
+cell	H162	s	Boolean False
+cell	A163	s	c162
+cell	B163	s	MoneyWith
+cell	C163	s	True
+cell	D163	s	Boolean
+cell	E163	s	<
+cell	F163	s	9.9951
+cell	G163	s	Currency
+cell	H163	s	Boolean True
+cell	A164	s	c163
+cell	B164	s	MoneyWith
+cell	C164	s	9.9951
+cell	D164	s	Currency
+cell	E164	s	+
+cell	F164	s	0
+cell	G164	s	Empty
+cell	H164	s	Currency 9.9951
+cell	A165	s	c164
+cell	B165	s	MoneyWith
+cell	C165	s	0
+cell	D165	s	Empty
+cell	E165	s	+
+cell	F165	s	9.9951
+cell	G165	s	Currency
+cell	H165	s	Currency 9.9951
+cell	A166	s	c165
+cell	B166	s	MoneyWith
+cell	C166	s	9.9951
+cell	D166	s	Currency
+cell	E166	s	-
+cell	F166	s	0
+cell	G166	s	Empty
+cell	H166	s	Currency 9.9951
+cell	A167	s	c166
+cell	B167	s	MoneyWith
+cell	C167	s	0
+cell	D167	s	Empty
+cell	E167	s	-
+cell	F167	s	9.9951
+cell	G167	s	Currency
+cell	H167	s	Currency -9.9951
+cell	A168	s	c167
+cell	B168	s	MoneyWith
+cell	C168	s	9.9951
+cell	D168	s	Currency
+cell	E168	s	*
+cell	F168	s	0
+cell	G168	s	Empty
+cell	H168	s	Currency 0
+cell	A169	s	c168
+cell	B169	s	MoneyWith
+cell	C169	s	0
+cell	D169	s	Empty
+cell	E169	s	*
+cell	F169	s	9.9951
+cell	G169	s	Currency
+cell	H169	s	Currency 0
+cell	A170	s	c169
+cell	B170	s	MoneyWith
+cell	C170	s	9.9951
+cell	D170	s	Currency
+cell	E170	s	/
+cell	F170	s	0
+cell	G170	s	Empty
+cell	H170	s	error 11
+cell	A171	s	c170
+cell	B171	s	MoneyWith
+cell	C171	s	0
+cell	D171	s	Empty
+cell	E171	s	/
+cell	F171	s	9.9951
+cell	G171	s	Currency
+cell	H171	s	Double 0
+cell	A172	s	c171
+cell	B172	s	MoneyWith
+cell	C172	s	9.9951
+cell	D172	s	Currency
+cell	E172	s	\\
+cell	F172	s	0
+cell	G172	s	Empty
+cell	H172	s	error 11
+cell	A173	s	c172
+cell	B173	s	MoneyWith
+cell	C173	s	0
+cell	D173	s	Empty
+cell	E173	s	\\
+cell	F173	s	9.9951
+cell	G173	s	Currency
+cell	H173	s	Long 0
+cell	A174	s	c173
+cell	B174	s	MoneyWith
+cell	C174	s	9.9951
+cell	D174	s	Currency
+cell	E174	s	mod
+cell	F174	s	0
+cell	G174	s	Empty
+cell	H174	s	error 11
+cell	A175	s	c174
+cell	B175	s	MoneyWith
+cell	C175	s	0
+cell	D175	s	Empty
+cell	E175	s	mod
+cell	F175	s	9.9951
+cell	G175	s	Currency
+cell	H175	s	Long 0
+cell	A176	s	c175
+cell	B176	s	MoneyWith
+cell	C176	s	9.9951
+cell	D176	s	Currency
+cell	E176	s	^
+cell	F176	s	0
+cell	G176	s	Empty
+cell	H176	s	Double 1
+cell	A177	s	c176
+cell	B177	s	MoneyWith
+cell	C177	s	0
+cell	D177	s	Empty
+cell	E177	s	^
+cell	F177	s	9.9951
+cell	G177	s	Currency
+cell	H177	s	Double 0
+cell	A178	s	c177
+cell	B178	s	MoneyWith
+cell	C178	s	9.9951
+cell	D178	s	Currency
+cell	E178	s	=
+cell	F178	s	0
+cell	G178	s	Empty
+cell	H178	s	Boolean False
+cell	A179	s	c178
+cell	B179	s	MoneyWith
+cell	C179	s	0
+cell	D179	s	Empty
+cell	E179	s	=
+cell	F179	s	9.9951
+cell	G179	s	Currency
+cell	H179	s	Boolean False
+cell	A180	s	c179
+cell	B180	s	MoneyWith
+cell	C180	s	9.9951
+cell	D180	s	Currency
+cell	E180	s	<
+cell	F180	s	0
+cell	G180	s	Empty
+cell	H180	s	Boolean False
+cell	A181	s	c180
+cell	B181	s	MoneyWith
+cell	C181	s	0
+cell	D181	s	Empty
+cell	E181	s	<
+cell	F181	s	9.9951
+cell	G181	s	Currency
+cell	H181	s	Boolean True
+cell	A182	s	c181
+cell	B182	s	MoneyWith
+cell	C182	s	9.9951
+cell	D182	s	Currency
+cell	E182	s	+
+cell	F182	s	1.23456
+cell	G182	s	String
+cell	H182	s	Currency 11.2297
+cell	A183	s	c182
+cell	B183	s	MoneyWith
+cell	C183	s	1.23456
+cell	D183	s	String
+cell	E183	s	+
+cell	F183	s	9.9951
+cell	G183	s	Currency
+cell	H183	s	Currency 11.2297
+cell	A184	s	c183
+cell	B184	s	MoneyWith
+cell	C184	s	9.9951
+cell	D184	s	Currency
+cell	E184	s	-
+cell	F184	s	1.23456
+cell	G184	s	String
+cell	H184	s	Currency 8.7605
+cell	A185	s	c184
+cell	B185	s	MoneyWith
+cell	C185	s	1.23456
+cell	D185	s	String
+cell	E185	s	-
+cell	F185	s	9.9951
+cell	G185	s	Currency
+cell	H185	s	Currency -8.7605
+cell	A186	s	c185
+cell	B186	s	MoneyWith
+cell	C186	s	9.9951
+cell	D186	s	Currency
+cell	E186	s	*
+cell	F186	s	1.23456
+cell	G186	s	String
+cell	H186	s	Double 12.339550656
+cell	A187	s	c186
+cell	B187	s	MoneyWith
+cell	C187	s	1.23456
+cell	D187	s	String
+cell	E187	s	*
+cell	F187	s	9.9951
+cell	G187	s	Currency
+cell	H187	s	Double 12.339550656
+cell	A188	s	c187
+cell	B188	s	MoneyWith
+cell	C188	s	9.9951
+cell	D188	s	Currency
+cell	E188	s	/
+cell	F188	s	1.23456
+cell	G188	s	String
+cell	H188	s	Double 8.09608281493002
+cell	A189	s	c188
+cell	B189	s	MoneyWith
+cell	C189	s	1.23456
+cell	D189	s	String
+cell	E189	s	/
+cell	F189	s	9.9951
+cell	G189	s	Currency
+cell	H189	s	Double 0.123516523096317
+cell	A190	s	c189
+cell	B190	s	MoneyWith
+cell	C190	s	9.9951
+cell	D190	s	Currency
+cell	E190	s	\\
+cell	F190	s	1.23456
+cell	G190	s	String
+cell	H190	s	Long 10
+cell	A191	s	c190
+cell	B191	s	MoneyWith
+cell	C191	s	1.23456
+cell	D191	s	String
+cell	E191	s	\\
+cell	F191	s	9.9951
+cell	G191	s	Currency
+cell	H191	s	Long 0
+cell	A192	s	c191
+cell	B192	s	MoneyWith
+cell	C192	s	9.9951
+cell	D192	s	Currency
+cell	E192	s	mod
+cell	F192	s	1.23456
+cell	G192	s	String
+cell	H192	s	Long 0
+cell	A193	s	c192
+cell	B193	s	MoneyWith
+cell	C193	s	1.23456
+cell	D193	s	String
+cell	E193	s	mod
+cell	F193	s	9.9951
+cell	G193	s	Currency
+cell	H193	s	Long 1
+cell	A194	s	c193
+cell	B194	s	MoneyWith
+cell	C194	s	9.9951
+cell	D194	s	Currency
+cell	E194	s	^
+cell	F194	s	1.23456
+cell	G194	s	String
+cell	H194	s	Double 17.1513068135432
+cell	A195	s	c194
+cell	B195	s	MoneyWith
+cell	C195	s	1.23456
+cell	D195	s	String
+cell	E195	s	^
+cell	F195	s	9.9951
+cell	G195	s	Currency
+cell	H195	s	Double 8.21624926598269
+cell	A196	s	c195
+cell	B196	s	MoneyWith
+cell	C196	s	9.9951
+cell	D196	s	Currency
+cell	E196	s	=
+cell	F196	s	1.23456
+cell	G196	s	String
+cell	H196	s	Boolean False
+cell	A197	s	c196
+cell	B197	s	MoneyWith
+cell	C197	s	1.23456
+cell	D197	s	String
+cell	E197	s	=
+cell	F197	s	9.9951
+cell	G197	s	Currency
+cell	H197	s	Boolean False
+cell	A198	s	c197
+cell	B198	s	MoneyWith
+cell	C198	s	9.9951
+cell	D198	s	Currency
+cell	E198	s	<
+cell	F198	s	1.23456
+cell	G198	s	String
+cell	H198	s	Boolean True
+cell	A199	s	c198
+cell	B199	s	MoneyWith
+cell	C199	s	1.23456
+cell	D199	s	String
+cell	E199	s	<
+cell	F199	s	9.9951
+cell	G199	s	Currency
+cell	H199	s	Boolean False
+cell	A200	s	c199
+cell	B200	s	MoneyWith
+cell	C200	s	9.9951
+cell	D200	s	Currency
+cell	E200	s	+
+cell	F200	s	2.3457
+cell	G200	s	Currency
+cell	H200	s	Currency 12.3408
+cell	A201	s	c200
+cell	B201	s	MoneyWith
+cell	C201	s	9.9951
+cell	D201	s	Currency
+cell	E201	s	-
+cell	F201	s	2.3457
+cell	G201	s	Currency
+cell	H201	s	Currency 7.6494
+cell	A202	s	c201
+cell	B202	s	MoneyWith
+cell	C202	s	9.9951
+cell	D202	s	Currency
+cell	E202	s	*
+cell	F202	s	2.3457
+cell	G202	s	Currency
+cell	H202	s	Currency 23.4455
+cell	A203	s	c202
+cell	B203	s	MoneyWith
+cell	C203	s	9.9951
+cell	D203	s	Currency
+cell	E203	s	/
+cell	F203	s	2.3457
+cell	G203	s	Currency
+cell	H203	s	Double 4.2610308223558
+cell	A204	s	c203
+cell	B204	s	MoneyWith
+cell	C204	s	9.9951
+cell	D204	s	Currency
+cell	E204	s	\\
+cell	F204	s	2.3457
+cell	G204	s	Currency
+cell	H204	s	Long 5
+cell	A205	s	c204
+cell	B205	s	MoneyWith
+cell	C205	s	9.9951
+cell	D205	s	Currency
+cell	E205	s	mod
+cell	F205	s	2.3457
+cell	G205	s	Currency
+cell	H205	s	Long 0
+cell	A206	s	c205
+cell	B206	s	MoneyWith
+cell	C206	s	9.9951
+cell	D206	s	Currency
+cell	E206	s	^
+cell	F206	s	2.3457
+cell	G206	s	Currency
+cell	H206	s	Double 221.411769420574
+cell	A207	s	c206
+cell	B207	s	MoneyWith
+cell	C207	s	9.9951
+cell	D207	s	Currency
+cell	E207	s	=
+cell	F207	s	2.3457
+cell	G207	s	Currency
+cell	H207	s	Boolean False
+cell	A208	s	c207
+cell	B208	s	MoneyWith
+cell	C208	s	9.9951
+cell	D208	s	Currency
+cell	E208	s	<
+cell	F208	s	2.3457
+cell	G208	s	Currency
+cell	H208	s	Boolean False
+cell	A209	s	c208
+cell	B209	s	MoneyWith
+cell	C209	s	922337203685.4775
+cell	D209	s	Currency
+cell	E209	s	+
+cell	F209	s	1E+15
+cell	G209	s	Double
+cell	H209	s	error 6
+cell	A210	s	c209
+cell	B210	s	MoneyWith
+cell	C210	s	922337203685.4775
+cell	D210	s	Currency
+cell	E210	s	-
+cell	F210	s	1E+15
+cell	G210	s	Double
+cell	H210	s	error 6
+cell	A211	s	c210
+cell	B211	s	MoneyWith
+cell	C211	s	922337203685.4775
+cell	D211	s	Currency
+cell	E211	s	*
+cell	F211	s	1E+15
+cell	G211	s	Double
+cell	H211	s	Double 9.22337203685478E+26
+cell	A212	s	c211
+cell	B212	s	MoneyWith
+cell	C212	s	922337203685.4775
+cell	D212	s	Currency
+cell	E212	s	/
+cell	F212	s	1E+15
+cell	G212	s	Double
+cell	H212	s	Double 9.22337203685478E-04
+cell	A213	s	c212
+cell	B213	s	MoneyWith
+cell	C213	s	922337203685.4775
+cell	D213	s	Currency
+cell	E213	s	+
+cell	F213	s	0.00005
+cell	G213	s	Double
+cell	H213	s	Currency 922337203685.4776
+cell	A214	s	c213
+cell	B214	s	MoneyWith
+cell	C214	s	922337203685.4775
+cell	D214	s	Currency
+cell	E214	s	-
+cell	F214	s	0.00005
+cell	G214	s	Double
+cell	H214	s	Currency 922337203685.4774
+cell	A215	s	c214
+cell	B215	s	MoneyWith
+cell	C215	s	922337203685.4775
+cell	D215	s	Currency
+cell	E215	s	*
+cell	F215	s	0.00005
+cell	G215	s	Double
+cell	H215	s	Double 46116860.1842739
+cell	A216	s	c215
+cell	B216	s	MoneyWith
+cell	C216	s	922337203685.4775
+cell	D216	s	Currency
+cell	E216	s	/
+cell	F216	s	0.00005
+cell	G216	s	Double
+cell	H216	s	Double 1.84467440737095E+16
+cell	A217	s	c216
+cell	B217	s	MoneyWith
+cell	C217	s	922337203685.4775
+cell	D217	s	Currency
+cell	E217	s	+
+cell	F217	s	0.00015
+cell	G217	s	Single
+cell	H217	s	Currency 922337203685.4777
+cell	A218	s	c217
+cell	B218	s	MoneyWith
+cell	C218	s	922337203685.4775
+cell	D218	s	Currency
+cell	E218	s	-
+cell	F218	s	0.00015
+cell	G218	s	Single
+cell	H218	s	Currency 922337203685.4773
+cell	A219	s	c218
+cell	B219	s	MoneyWith
+cell	C219	s	922337203685.4775
+cell	D219	s	Currency
+cell	E219	s	*
+cell	F219	s	0.00015
+cell	G219	s	Single
+cell	H219	s	Double 138350587.124122
+cell	A220	s	c219
+cell	B220	s	MoneyWith
+cell	C220	s	922337203685.4775
+cell	D220	s	Currency
+cell	E220	s	/
+cell	F220	s	0.00015
+cell	G220	s	Single
+cell	H220	s	Double 6.14891439917876E+15
+cell	A221	s	c220
+cell	B221	s	MoneyWith
+cell	C221	s	922337203685.4775
+cell	D221	s	Currency
+cell	E221	s	+
+cell	F221	s	1E+300
+cell	G221	s	Double
+cell	H221	s	error 6
+cell	A222	s	c221
+cell	B222	s	MoneyWith
+cell	C222	s	922337203685.4775
+cell	D222	s	Currency
+cell	E222	s	-
+cell	F222	s	1E+300
+cell	G222	s	Double
+cell	H222	s	error 6
+cell	A223	s	c222
+cell	B223	s	MoneyWith
+cell	C223	s	922337203685.4775
+cell	D223	s	Currency
+cell	E223	s	*
+cell	F223	s	1E+300
+cell	G223	s	Double
+cell	H223	s	error 6
+cell	A224	s	c223
+cell	B224	s	MoneyWith
+cell	C224	s	922337203685.4775
+cell	D224	s	Currency
+cell	E224	s	/
+cell	F224	s	1E+300
+cell	G224	s	Double
+cell	H224	s	Double 9.22337203685477E-289
+cell	A225	s	c224
+cell	B225	s	MoneyWith
+cell	C225	s	922337203685.4775
+cell	D225	s	Currency
+cell	E225	s	+
+cell	F225	s	900000000000
+cell	G225	s	Double
+cell	H225	s	Currency 1822337203685.4775
+cell	A226	s	c225
+cell	B226	s	MoneyWith
+cell	C226	s	922337203685.4775
+cell	D226	s	Currency
+cell	E226	s	-
+cell	F226	s	900000000000
+cell	G226	s	Double
+cell	H226	s	Currency 22337203685.4775
+cell	A227	s	c226
+cell	B227	s	MoneyWith
+cell	C227	s	922337203685.4775
+cell	D227	s	Currency
+cell	E227	s	*
+cell	F227	s	900000000000
+cell	G227	s	Double
+cell	H227	s	Double 8.3010348331693E+23
+cell	A228	s	c227
+cell	B228	s	MoneyWith
+cell	C228	s	922337203685.4775
+cell	D228	s	Currency
+cell	E228	s	/
+cell	F228	s	900000000000
+cell	G228	s	Double
+cell	H228	s	Double 1.02481911520609
+cell	A229	s	c228
+cell	B229	s	MoneyWith
+cell	C229	s	922337203685.4775
+cell	D229	s	Currency
+cell	E229	s	+
+cell	F229	s	-0.33333
+cell	G229	s	String
+cell	H229	s	Currency 922337203685.1442
+cell	A230	s	c229
+cell	B230	s	MoneyWith
+cell	C230	s	922337203685.4775
+cell	D230	s	Currency
+cell	E230	s	-
+cell	F230	s	-0.33333
+cell	G230	s	String
+cell	H230	s	Currency 922337203685.8108
+cell	A231	s	c230
+cell	B231	s	MoneyWith
+cell	C231	s	922337203685.4775
+cell	D231	s	Currency
+cell	E231	s	*
+cell	F231	s	-0.33333
+cell	G231	s	String
+cell	H231	s	Double -307442660104.48
+cell	A232	s	c231
+cell	B232	s	MoneyWith
+cell	C232	s	922337203685.4775
+cell	D232	s	Currency
+cell	E232	s	/
+cell	F232	s	-0.33333
+cell	G232	s	String
+cell	H232	s	Double -2767039281449.25
+cell	A233	s	z232
+cell	B233	s	MoneyWith
+cell	C233	s	0
+cell	D233	s	Byte
+cell	E233	s	/
+cell	F233	s	0
+cell	G233	s	Empty
+cell	H233	s	error 6
+cell	A234	s	z233
+cell	B234	s	MoneyWith
+cell	C234	s	0
+cell	D234	s	Byte
+cell	E234	s	\\
+cell	F234	s	0
+cell	G234	s	Empty
+cell	H234	s	error 11
+cell	A235	s	z234
+cell	B235	s	MoneyWith
+cell	C235	s	0
+cell	D235	s	Byte
+cell	E235	s	mod
+cell	F235	s	0
+cell	G235	s	Empty
+cell	H235	s	error 11
+cell	A236	s	z235
+cell	B236	s	MoneyWith
+cell	C236	s	0
+cell	D236	s	Byte
+cell	E236	s	/
+cell	F236	s	0
+cell	G236	s	Integer
+cell	H236	s	error 6
+cell	A237	s	z236
+cell	B237	s	MoneyWith
+cell	C237	s	0
+cell	D237	s	Byte
+cell	E237	s	\\
+cell	F237	s	0
+cell	G237	s	Integer
+cell	H237	s	error 11
+cell	A238	s	z237
+cell	B238	s	MoneyWith
+cell	C238	s	0
+cell	D238	s	Byte
+cell	E238	s	mod
+cell	F238	s	0
+cell	G238	s	Integer
+cell	H238	s	error 11
+cell	A239	s	z238
+cell	B239	s	MoneyWith
+cell	C239	s	0
+cell	D239	s	Byte
+cell	E239	s	/
+cell	F239	s	0
+cell	G239	s	Double
+cell	H239	s	error 6
+cell	A240	s	z239
+cell	B240	s	MoneyWith
+cell	C240	s	0
+cell	D240	s	Byte
+cell	E240	s	\\
+cell	F240	s	0
+cell	G240	s	Double
+cell	H240	s	error 11
+cell	A241	s	z240
+cell	B241	s	MoneyWith
+cell	C241	s	0
+cell	D241	s	Byte
+cell	E241	s	mod
+cell	F241	s	0
+cell	G241	s	Double
+cell	H241	s	error 11
+cell	A242	s	z241
+cell	B242	s	MoneyWith
+cell	C242	s	0
+cell	D242	s	Byte
+cell	E242	s	/
+cell	F242	s	0
+cell	G242	s	String
+cell	H242	s	error 6
+cell	A243	s	z242
+cell	B243	s	MoneyWith
+cell	C243	s	0
+cell	D243	s	Byte
+cell	E243	s	\\
+cell	F243	s	0
+cell	G243	s	String
+cell	H243	s	error 11
+cell	A244	s	z243
+cell	B244	s	MoneyWith
+cell	C244	s	0
+cell	D244	s	Byte
+cell	E244	s	mod
+cell	F244	s	0
+cell	G244	s	String
+cell	H244	s	error 11
+cell	A245	s	z244
+cell	B245	s	MoneyWith
+cell	C245	s	0
+cell	D245	s	Integer
+cell	E245	s	/
+cell	F245	s	0
+cell	G245	s	Empty
+cell	H245	s	error 6
+cell	A246	s	z245
+cell	B246	s	MoneyWith
+cell	C246	s	0
+cell	D246	s	Integer
+cell	E246	s	\\
+cell	F246	s	0
+cell	G246	s	Empty
+cell	H246	s	error 11
+cell	A247	s	z246
+cell	B247	s	MoneyWith
+cell	C247	s	0
+cell	D247	s	Integer
+cell	E247	s	mod
+cell	F247	s	0
+cell	G247	s	Empty
+cell	H247	s	error 11
+cell	A248	s	z247
+cell	B248	s	MoneyWith
+cell	C248	s	0
+cell	D248	s	Integer
+cell	E248	s	/
+cell	F248	s	0
+cell	G248	s	Integer
+cell	H248	s	error 6
+cell	A249	s	z248
+cell	B249	s	MoneyWith
+cell	C249	s	0
+cell	D249	s	Integer
+cell	E249	s	\\
+cell	F249	s	0
+cell	G249	s	Integer
+cell	H249	s	error 11
+cell	A250	s	z249
+cell	B250	s	MoneyWith
+cell	C250	s	0
+cell	D250	s	Integer
+cell	E250	s	mod
+cell	F250	s	0
+cell	G250	s	Integer
+cell	H250	s	error 11
+cell	A251	s	z250
+cell	B251	s	MoneyWith
+cell	C251	s	0
+cell	D251	s	Integer
+cell	E251	s	/
+cell	F251	s	0
+cell	G251	s	Double
+cell	H251	s	error 6
+cell	A252	s	z251
+cell	B252	s	MoneyWith
+cell	C252	s	0
+cell	D252	s	Integer
+cell	E252	s	\\
+cell	F252	s	0
+cell	G252	s	Double
+cell	H252	s	error 11
+cell	A253	s	z252
+cell	B253	s	MoneyWith
+cell	C253	s	0
+cell	D253	s	Integer
+cell	E253	s	mod
+cell	F253	s	0
+cell	G253	s	Double
+cell	H253	s	error 11
+cell	A254	s	z253
+cell	B254	s	MoneyWith
+cell	C254	s	0
+cell	D254	s	Integer
+cell	E254	s	/
+cell	F254	s	0
+cell	G254	s	String
+cell	H254	s	error 6
+cell	A255	s	z254
+cell	B255	s	MoneyWith
+cell	C255	s	0
+cell	D255	s	Integer
+cell	E255	s	\\
+cell	F255	s	0
+cell	G255	s	String
+cell	H255	s	error 11
+cell	A256	s	z255
+cell	B256	s	MoneyWith
+cell	C256	s	0
+cell	D256	s	Integer
+cell	E256	s	mod
+cell	F256	s	0
+cell	G256	s	String
+cell	H256	s	error 11
+cell	A257	s	z256
+cell	B257	s	MoneyWith
+cell	C257	s	0
+cell	D257	s	Long
+cell	E257	s	/
+cell	F257	s	0
+cell	G257	s	Empty
+cell	H257	s	error 6
+cell	A258	s	z257
+cell	B258	s	MoneyWith
+cell	C258	s	0
+cell	D258	s	Long
+cell	E258	s	\\
+cell	F258	s	0
+cell	G258	s	Empty
+cell	H258	s	error 11
+cell	A259	s	z258
+cell	B259	s	MoneyWith
+cell	C259	s	0
+cell	D259	s	Long
+cell	E259	s	mod
+cell	F259	s	0
+cell	G259	s	Empty
+cell	H259	s	error 11
+cell	A260	s	z259
+cell	B260	s	MoneyWith
+cell	C260	s	0
+cell	D260	s	Long
+cell	E260	s	/
+cell	F260	s	0
+cell	G260	s	Integer
+cell	H260	s	error 6
+cell	A261	s	z260
+cell	B261	s	MoneyWith
+cell	C261	s	0
+cell	D261	s	Long
+cell	E261	s	\\
+cell	F261	s	0
+cell	G261	s	Integer
+cell	H261	s	error 11
+cell	A262	s	z261
+cell	B262	s	MoneyWith
+cell	C262	s	0
+cell	D262	s	Long
+cell	E262	s	mod
+cell	F262	s	0
+cell	G262	s	Integer
+cell	H262	s	error 11
+cell	A263	s	z262
+cell	B263	s	MoneyWith
+cell	C263	s	0
+cell	D263	s	Long
+cell	E263	s	/
+cell	F263	s	0
+cell	G263	s	Double
+cell	H263	s	error 6
+cell	A264	s	z263
+cell	B264	s	MoneyWith
+cell	C264	s	0
+cell	D264	s	Long
+cell	E264	s	\\
+cell	F264	s	0
+cell	G264	s	Double
+cell	H264	s	error 11
+cell	A265	s	z264
+cell	B265	s	MoneyWith
+cell	C265	s	0
+cell	D265	s	Long
+cell	E265	s	mod
+cell	F265	s	0
+cell	G265	s	Double
+cell	H265	s	error 11
+cell	A266	s	z265
+cell	B266	s	MoneyWith
+cell	C266	s	0
+cell	D266	s	Long
+cell	E266	s	/
+cell	F266	s	0
+cell	G266	s	String
+cell	H266	s	error 6
+cell	A267	s	z266
+cell	B267	s	MoneyWith
+cell	C267	s	0
+cell	D267	s	Long
+cell	E267	s	\\
+cell	F267	s	0
+cell	G267	s	String
+cell	H267	s	error 11
+cell	A268	s	z267
+cell	B268	s	MoneyWith
+cell	C268	s	0
+cell	D268	s	Long
+cell	E268	s	mod
+cell	F268	s	0
+cell	G268	s	String
+cell	H268	s	error 11
+cell	A269	s	z268
+cell	B269	s	MoneyWith
+cell	C269	s	0
+cell	D269	s	LongLong
+cell	E269	s	/
+cell	F269	s	0
+cell	G269	s	Empty
+cell	H269	s	error 6
+cell	A270	s	z269
+cell	B270	s	MoneyWith
+cell	C270	s	0
+cell	D270	s	LongLong
+cell	E270	s	\\
+cell	F270	s	0
+cell	G270	s	Empty
+cell	H270	s	error 11
+cell	A271	s	z270
+cell	B271	s	MoneyWith
+cell	C271	s	0
+cell	D271	s	LongLong
+cell	E271	s	mod
+cell	F271	s	0
+cell	G271	s	Empty
+cell	H271	s	error 11
+cell	A272	s	z271
+cell	B272	s	MoneyWith
+cell	C272	s	0
+cell	D272	s	LongLong
+cell	E272	s	/
+cell	F272	s	0
+cell	G272	s	Integer
+cell	H272	s	error 6
+cell	A273	s	z272
+cell	B273	s	MoneyWith
+cell	C273	s	0
+cell	D273	s	LongLong
+cell	E273	s	\\
+cell	F273	s	0
+cell	G273	s	Integer
+cell	H273	s	error 11
+cell	A274	s	z273
+cell	B274	s	MoneyWith
+cell	C274	s	0
+cell	D274	s	LongLong
+cell	E274	s	mod
+cell	F274	s	0
+cell	G274	s	Integer
+cell	H274	s	error 11
+cell	A275	s	z274
+cell	B275	s	MoneyWith
+cell	C275	s	0
+cell	D275	s	LongLong
+cell	E275	s	/
+cell	F275	s	0
+cell	G275	s	Double
+cell	H275	s	error 6
+cell	A276	s	z275
+cell	B276	s	MoneyWith
+cell	C276	s	0
+cell	D276	s	LongLong
+cell	E276	s	\\
+cell	F276	s	0
+cell	G276	s	Double
+cell	H276	s	error 11
+cell	A277	s	z276
+cell	B277	s	MoneyWith
+cell	C277	s	0
+cell	D277	s	LongLong
+cell	E277	s	mod
+cell	F277	s	0
+cell	G277	s	Double
+cell	H277	s	error 11
+cell	A278	s	z277
+cell	B278	s	MoneyWith
+cell	C278	s	0
+cell	D278	s	LongLong
+cell	E278	s	/
+cell	F278	s	0
+cell	G278	s	String
+cell	H278	s	error 6
+cell	A279	s	z278
+cell	B279	s	MoneyWith
+cell	C279	s	0
+cell	D279	s	LongLong
+cell	E279	s	\\
+cell	F279	s	0
+cell	G279	s	String
+cell	H279	s	error 11
+cell	A280	s	z279
+cell	B280	s	MoneyWith
+cell	C280	s	0
+cell	D280	s	LongLong
+cell	E280	s	mod
+cell	F280	s	0
+cell	G280	s	String
+cell	H280	s	error 11
+cell	A281	s	z280
+cell	B281	s	MoneyWith
+cell	C281	s	0
+cell	D281	s	Single
+cell	E281	s	/
+cell	F281	s	0
+cell	G281	s	Empty
+cell	H281	s	error 11
+cell	A282	s	z281
+cell	B282	s	MoneyWith
+cell	C282	s	0
+cell	D282	s	Single
+cell	E282	s	\\
+cell	F282	s	0
+cell	G282	s	Empty
+cell	H282	s	error 11
+cell	A283	s	z282
+cell	B283	s	MoneyWith
+cell	C283	s	0
+cell	D283	s	Single
+cell	E283	s	mod
+cell	F283	s	0
+cell	G283	s	Empty
+cell	H283	s	error 11
+cell	A284	s	z283
+cell	B284	s	MoneyWith
+cell	C284	s	0
+cell	D284	s	Single
+cell	E284	s	/
+cell	F284	s	0
+cell	G284	s	Integer
+cell	H284	s	error 6
+cell	A285	s	z284
+cell	B285	s	MoneyWith
+cell	C285	s	0
+cell	D285	s	Single
+cell	E285	s	\\
+cell	F285	s	0
+cell	G285	s	Integer
+cell	H285	s	error 11
+cell	A286	s	z285
+cell	B286	s	MoneyWith
+cell	C286	s	0
+cell	D286	s	Single
+cell	E286	s	mod
+cell	F286	s	0
+cell	G286	s	Integer
+cell	H286	s	error 11
+cell	A287	s	z286
+cell	B287	s	MoneyWith
+cell	C287	s	0
+cell	D287	s	Single
+cell	E287	s	/
+cell	F287	s	0
+cell	G287	s	Double
+cell	H287	s	error 6
+cell	A288	s	z287
+cell	B288	s	MoneyWith
+cell	C288	s	0
+cell	D288	s	Single
+cell	E288	s	\\
+cell	F288	s	0
+cell	G288	s	Double
+cell	H288	s	error 11
+cell	A289	s	z288
+cell	B289	s	MoneyWith
+cell	C289	s	0
+cell	D289	s	Single
+cell	E289	s	mod
+cell	F289	s	0
+cell	G289	s	Double
+cell	H289	s	error 11
+cell	A290	s	z289
+cell	B290	s	MoneyWith
+cell	C290	s	0
+cell	D290	s	Single
+cell	E290	s	/
+cell	F290	s	0
+cell	G290	s	String
+cell	H290	s	error 6
+cell	A291	s	z290
+cell	B291	s	MoneyWith
+cell	C291	s	0
+cell	D291	s	Single
+cell	E291	s	\\
+cell	F291	s	0
+cell	G291	s	String
+cell	H291	s	error 11
+cell	A292	s	z291
+cell	B292	s	MoneyWith
+cell	C292	s	0
+cell	D292	s	Single
+cell	E292	s	mod
+cell	F292	s	0
+cell	G292	s	String
+cell	H292	s	error 11
+cell	A293	s	z292
+cell	B293	s	MoneyWith
+cell	C293	s	0
+cell	D293	s	Double
+cell	E293	s	/
+cell	F293	s	0
+cell	G293	s	Empty
+cell	H293	s	error 11
+cell	A294	s	z293
+cell	B294	s	MoneyWith
+cell	C294	s	0
+cell	D294	s	Double
+cell	E294	s	\\
+cell	F294	s	0
+cell	G294	s	Empty
+cell	H294	s	error 11
+cell	A295	s	z294
+cell	B295	s	MoneyWith
+cell	C295	s	0
+cell	D295	s	Double
+cell	E295	s	mod
+cell	F295	s	0
+cell	G295	s	Empty
+cell	H295	s	error 11
+cell	A296	s	z295
+cell	B296	s	MoneyWith
+cell	C296	s	0
+cell	D296	s	Double
+cell	E296	s	/
+cell	F296	s	0
+cell	G296	s	Integer
+cell	H296	s	error 6
+cell	A297	s	z296
+cell	B297	s	MoneyWith
+cell	C297	s	0
+cell	D297	s	Double
+cell	E297	s	\\
+cell	F297	s	0
+cell	G297	s	Integer
+cell	H297	s	error 11
+cell	A298	s	z297
+cell	B298	s	MoneyWith
+cell	C298	s	0
+cell	D298	s	Double
+cell	E298	s	mod
+cell	F298	s	0
+cell	G298	s	Integer
+cell	H298	s	error 11
+cell	A299	s	z298
+cell	B299	s	MoneyWith
+cell	C299	s	0
+cell	D299	s	Double
+cell	E299	s	/
+cell	F299	s	0
+cell	G299	s	Double
+cell	H299	s	error 6
+cell	A300	s	z299
+cell	B300	s	MoneyWith
+cell	C300	s	0
+cell	D300	s	Double
+cell	E300	s	\\
+cell	F300	s	0
+cell	G300	s	Double
+cell	H300	s	error 11
+cell	A301	s	z300
+cell	B301	s	MoneyWith
+cell	C301	s	0
+cell	D301	s	Double
+cell	E301	s	mod
+cell	F301	s	0
+cell	G301	s	Double
+cell	H301	s	error 11
+cell	A302	s	z301
+cell	B302	s	MoneyWith
+cell	C302	s	0
+cell	D302	s	Double
+cell	E302	s	/
+cell	F302	s	0
+cell	G302	s	String
+cell	H302	s	error 6
+cell	A303	s	z302
+cell	B303	s	MoneyWith
+cell	C303	s	0
+cell	D303	s	Double
+cell	E303	s	\\
+cell	F303	s	0
+cell	G303	s	String
+cell	H303	s	error 11
+cell	A304	s	z303
+cell	B304	s	MoneyWith
+cell	C304	s	0
+cell	D304	s	Double
+cell	E304	s	mod
+cell	F304	s	0
+cell	G304	s	String
+cell	H304	s	error 11
+cell	A305	s	z304
+cell	B305	s	MoneyWith
+cell	C305	s	0
+cell	D305	s	Currency
+cell	E305	s	/
+cell	F305	s	0
+cell	G305	s	Empty
+cell	H305	s	error 6
+cell	A306	s	z305
+cell	B306	s	MoneyWith
+cell	C306	s	0
+cell	D306	s	Currency
+cell	E306	s	\\
+cell	F306	s	0
+cell	G306	s	Empty
+cell	H306	s	error 11
+cell	A307	s	z306
+cell	B307	s	MoneyWith
+cell	C307	s	0
+cell	D307	s	Currency
+cell	E307	s	mod
+cell	F307	s	0
+cell	G307	s	Empty
+cell	H307	s	error 11
+cell	A308	s	z307
+cell	B308	s	MoneyWith
+cell	C308	s	0
+cell	D308	s	Currency
+cell	E308	s	/
+cell	F308	s	0
+cell	G308	s	Integer
+cell	H308	s	error 6
+cell	A309	s	z308
+cell	B309	s	MoneyWith
+cell	C309	s	0
+cell	D309	s	Currency
+cell	E309	s	\\
+cell	F309	s	0
+cell	G309	s	Integer
+cell	H309	s	error 11
+cell	A310	s	z309
+cell	B310	s	MoneyWith
+cell	C310	s	0
+cell	D310	s	Currency
+cell	E310	s	mod
+cell	F310	s	0
+cell	G310	s	Integer
+cell	H310	s	error 11
+cell	A311	s	z310
+cell	B311	s	MoneyWith
+cell	C311	s	0
+cell	D311	s	Currency
+cell	E311	s	/
+cell	F311	s	0
+cell	G311	s	Double
+cell	H311	s	error 6
+cell	A312	s	z311
+cell	B312	s	MoneyWith
+cell	C312	s	0
+cell	D312	s	Currency
+cell	E312	s	\\
+cell	F312	s	0
+cell	G312	s	Double
+cell	H312	s	error 11
+cell	A313	s	z312
+cell	B313	s	MoneyWith
+cell	C313	s	0
+cell	D313	s	Currency
+cell	E313	s	mod
+cell	F313	s	0
+cell	G313	s	Double
+cell	H313	s	error 11
+cell	A314	s	z313
+cell	B314	s	MoneyWith
+cell	C314	s	0
+cell	D314	s	Currency
+cell	E314	s	/
+cell	F314	s	0
+cell	G314	s	String
+cell	H314	s	error 6
+cell	A315	s	z314
+cell	B315	s	MoneyWith
+cell	C315	s	0
+cell	D315	s	Currency
+cell	E315	s	\\
+cell	F315	s	0
+cell	G315	s	String
+cell	H315	s	error 11
+cell	A316	s	z315
+cell	B316	s	MoneyWith
+cell	C316	s	0
+cell	D316	s	Currency
+cell	E316	s	mod
+cell	F316	s	0
+cell	G316	s	String
+cell	H316	s	error 11
+cell	A317	s	z316
+cell	B317	s	MoneyWith
+cell	C317	s	0
+cell	D317	s	Decimal
+cell	E317	s	/
+cell	F317	s	0
+cell	G317	s	Empty
+cell	H317	s	error 11
+cell	A318	s	z317
+cell	B318	s	MoneyWith
+cell	C318	s	0
+cell	D318	s	Decimal
+cell	E318	s	\\
+cell	F318	s	0
+cell	G318	s	Empty
+cell	H318	s	error 11
+cell	A319	s	z318
+cell	B319	s	MoneyWith
+cell	C319	s	0
+cell	D319	s	Decimal
+cell	E319	s	mod
+cell	F319	s	0
+cell	G319	s	Empty
+cell	H319	s	error 11
+cell	A320	s	z319
+cell	B320	s	MoneyWith
+cell	C320	s	0
+cell	D320	s	Decimal
+cell	E320	s	/
+cell	F320	s	0
+cell	G320	s	Integer
+cell	H320	s	error 11
+cell	A321	s	z320
+cell	B321	s	MoneyWith
+cell	C321	s	0
+cell	D321	s	Decimal
+cell	E321	s	\\
+cell	F321	s	0
+cell	G321	s	Integer
+cell	H321	s	error 11
+cell	A322	s	z321
+cell	B322	s	MoneyWith
+cell	C322	s	0
+cell	D322	s	Decimal
+cell	E322	s	mod
+cell	F322	s	0
+cell	G322	s	Integer
+cell	H322	s	error 11
+cell	A323	s	z322
+cell	B323	s	MoneyWith
+cell	C323	s	0
+cell	D323	s	Decimal
+cell	E323	s	/
+cell	F323	s	0
+cell	G323	s	Double
+cell	H323	s	error 11
+cell	A324	s	z323
+cell	B324	s	MoneyWith
+cell	C324	s	0
+cell	D324	s	Decimal
+cell	E324	s	\\
+cell	F324	s	0
+cell	G324	s	Double
+cell	H324	s	error 11
+cell	A325	s	z324
+cell	B325	s	MoneyWith
+cell	C325	s	0
+cell	D325	s	Decimal
+cell	E325	s	mod
+cell	F325	s	0
+cell	G325	s	Double
+cell	H325	s	error 11
+cell	A326	s	z325
+cell	B326	s	MoneyWith
+cell	C326	s	0
+cell	D326	s	Decimal
+cell	E326	s	/
+cell	F326	s	0
+cell	G326	s	String
+cell	H326	s	error 11
+cell	A327	s	z326
+cell	B327	s	MoneyWith
+cell	C327	s	0
+cell	D327	s	Decimal
+cell	E327	s	\\
+cell	F327	s	0
+cell	G327	s	String
+cell	H327	s	error 11
+cell	A328	s	z327
+cell	B328	s	MoneyWith
+cell	C328	s	0
+cell	D328	s	Decimal
+cell	E328	s	mod
+cell	F328	s	0
+cell	G328	s	String
+cell	H328	s	error 11
+cell	A329	s	z328
+cell	B329	s	MoneyWith
+cell	C329	s	0
+cell	D329	s	Date
+cell	E329	s	/
+cell	F329	s	0
+cell	G329	s	Empty
+cell	H329	s	error 11
+cell	A330	s	z329
+cell	B330	s	MoneyWith
+cell	C330	s	0
+cell	D330	s	Date
+cell	E330	s	\\
+cell	F330	s	0
+cell	G330	s	Empty
+cell	H330	s	error 11
+cell	A331	s	z330
+cell	B331	s	MoneyWith
+cell	C331	s	0
+cell	D331	s	Date
+cell	E331	s	mod
+cell	F331	s	0
+cell	G331	s	Empty
+cell	H331	s	error 11
+cell	A332	s	z331
+cell	B332	s	MoneyWith
+cell	C332	s	0
+cell	D332	s	Date
+cell	E332	s	/
+cell	F332	s	0
+cell	G332	s	Integer
+cell	H332	s	error 6
+cell	A333	s	z332
+cell	B333	s	MoneyWith
+cell	C333	s	0
+cell	D333	s	Date
+cell	E333	s	\\
+cell	F333	s	0
+cell	G333	s	Integer
+cell	H333	s	error 11
+cell	A334	s	z333
+cell	B334	s	MoneyWith
+cell	C334	s	0
+cell	D334	s	Date
+cell	E334	s	mod
+cell	F334	s	0
+cell	G334	s	Integer
+cell	H334	s	error 11
+cell	A335	s	z334
+cell	B335	s	MoneyWith
+cell	C335	s	0
+cell	D335	s	Date
+cell	E335	s	/
+cell	F335	s	0
+cell	G335	s	Double
+cell	H335	s	error 6
+cell	A336	s	z335
+cell	B336	s	MoneyWith
+cell	C336	s	0
+cell	D336	s	Date
+cell	E336	s	\\
+cell	F336	s	0
+cell	G336	s	Double
+cell	H336	s	error 11
+cell	A337	s	z336
+cell	B337	s	MoneyWith
+cell	C337	s	0
+cell	D337	s	Date
+cell	E337	s	mod
+cell	F337	s	0
+cell	G337	s	Double
+cell	H337	s	error 11
+cell	A338	s	z337
+cell	B338	s	MoneyWith
+cell	C338	s	0
+cell	D338	s	Date
+cell	E338	s	/
+cell	F338	s	0
+cell	G338	s	String
+cell	H338	s	error 6
+cell	A339	s	z338
+cell	B339	s	MoneyWith
+cell	C339	s	0
+cell	D339	s	Date
+cell	E339	s	\\
+cell	F339	s	0
+cell	G339	s	String
+cell	H339	s	error 11
+cell	A340	s	z339
+cell	B340	s	MoneyWith
+cell	C340	s	0
+cell	D340	s	Date
+cell	E340	s	mod
+cell	F340	s	0
+cell	G340	s	String
+cell	H340	s	error 11
+cell	A341	s	z340
+cell	B341	s	MoneyWith
+cell	C341	s	0
+cell	D341	s	Boolean
+cell	E341	s	/
+cell	F341	s	0
+cell	G341	s	Empty
+cell	H341	s	error 6
+cell	A342	s	z341
+cell	B342	s	MoneyWith
+cell	C342	s	0
+cell	D342	s	Boolean
+cell	E342	s	\\
+cell	F342	s	0
+cell	G342	s	Empty
+cell	H342	s	error 11
+cell	A343	s	z342
+cell	B343	s	MoneyWith
+cell	C343	s	0
+cell	D343	s	Boolean
+cell	E343	s	mod
+cell	F343	s	0
+cell	G343	s	Empty
+cell	H343	s	error 11
+cell	A344	s	z343
+cell	B344	s	MoneyWith
+cell	C344	s	0
+cell	D344	s	Boolean
+cell	E344	s	/
+cell	F344	s	0
+cell	G344	s	Integer
+cell	H344	s	error 6
+cell	A345	s	z344
+cell	B345	s	MoneyWith
+cell	C345	s	0
+cell	D345	s	Boolean
+cell	E345	s	\\
+cell	F345	s	0
+cell	G345	s	Integer
+cell	H345	s	error 11
+cell	A346	s	z345
+cell	B346	s	MoneyWith
+cell	C346	s	0
+cell	D346	s	Boolean
+cell	E346	s	mod
+cell	F346	s	0
+cell	G346	s	Integer
+cell	H346	s	error 11
+cell	A347	s	z346
+cell	B347	s	MoneyWith
+cell	C347	s	0
+cell	D347	s	Boolean
+cell	E347	s	/
+cell	F347	s	0
+cell	G347	s	Double
+cell	H347	s	error 6
+cell	A348	s	z347
+cell	B348	s	MoneyWith
+cell	C348	s	0
+cell	D348	s	Boolean
+cell	E348	s	\\
+cell	F348	s	0
+cell	G348	s	Double
+cell	H348	s	error 11
+cell	A349	s	z348
+cell	B349	s	MoneyWith
+cell	C349	s	0
+cell	D349	s	Boolean
+cell	E349	s	mod
+cell	F349	s	0
+cell	G349	s	Double
+cell	H349	s	error 11
+cell	A350	s	z349
+cell	B350	s	MoneyWith
+cell	C350	s	0
+cell	D350	s	Boolean
+cell	E350	s	/
+cell	F350	s	0
+cell	G350	s	String
+cell	H350	s	error 6
+cell	A351	s	z350
+cell	B351	s	MoneyWith
+cell	C351	s	0
+cell	D351	s	Boolean
+cell	E351	s	\\
+cell	F351	s	0
+cell	G351	s	String
+cell	H351	s	error 11
+cell	A352	s	z351
+cell	B352	s	MoneyWith
+cell	C352	s	0
+cell	D352	s	Boolean
+cell	E352	s	mod
+cell	F352	s	0
+cell	G352	s	String
+cell	H352	s	error 11
+cell	A353	s	z352
+cell	B353	s	MoneyWith
+cell	C353	s	0
+cell	D353	s	String
+cell	E353	s	/
+cell	F353	s	0
+cell	G353	s	Empty
+cell	H353	s	error 11
+cell	A354	s	z353
+cell	B354	s	MoneyWith
+cell	C354	s	0
+cell	D354	s	String
+cell	E354	s	\\
+cell	F354	s	0
+cell	G354	s	Empty
+cell	H354	s	error 11
+cell	A355	s	z354
+cell	B355	s	MoneyWith
+cell	C355	s	0
+cell	D355	s	String
+cell	E355	s	mod
+cell	F355	s	0
+cell	G355	s	Empty
+cell	H355	s	error 11
+cell	A356	s	z355
+cell	B356	s	MoneyWith
+cell	C356	s	0
+cell	D356	s	String
+cell	E356	s	/
+cell	F356	s	0
+cell	G356	s	Integer
+cell	H356	s	error 6
+cell	A357	s	z356
+cell	B357	s	MoneyWith
+cell	C357	s	0
+cell	D357	s	String
+cell	E357	s	\\
+cell	F357	s	0
+cell	G357	s	Integer
+cell	H357	s	error 11
+cell	A358	s	z357
+cell	B358	s	MoneyWith
+cell	C358	s	0
+cell	D358	s	String
+cell	E358	s	mod
+cell	F358	s	0
+cell	G358	s	Integer
+cell	H358	s	error 11
+cell	A359	s	z358
+cell	B359	s	MoneyWith
+cell	C359	s	0
+cell	D359	s	String
+cell	E359	s	/
+cell	F359	s	0
+cell	G359	s	Double
+cell	H359	s	error 6
+cell	A360	s	z359
+cell	B360	s	MoneyWith
+cell	C360	s	0
+cell	D360	s	String
+cell	E360	s	\\
+cell	F360	s	0
+cell	G360	s	Double
+cell	H360	s	error 11
+cell	A361	s	z360
+cell	B361	s	MoneyWith
+cell	C361	s	0
+cell	D361	s	String
+cell	E361	s	mod
+cell	F361	s	0
+cell	G361	s	Double
+cell	H361	s	error 11
+cell	A362	s	z361
+cell	B362	s	MoneyWith
+cell	C362	s	0
+cell	D362	s	String
+cell	E362	s	/
+cell	F362	s	0
+cell	G362	s	String
+cell	H362	s	error 6
+cell	A363	s	z362
+cell	B363	s	MoneyWith
+cell	C363	s	0
+cell	D363	s	String
+cell	E363	s	\\
+cell	F363	s	0
+cell	G363	s	String
+cell	H363	s	error 11
+cell	A364	s	z363
+cell	B364	s	MoneyWith
+cell	C364	s	0
+cell	D364	s	String
+cell	E364	s	mod
+cell	F364	s	0
+cell	G364	s	String
+cell	H364	s	error 11
+cell	A365	s	z364
+cell	B365	s	MoneyWith
+cell	C365	s	0
+cell	D365	s	Empty
+cell	E365	s	/
+cell	F365	s	0
+cell	G365	s	Empty
+cell	H365	s	error 6
+cell	A366	s	z365
+cell	B366	s	MoneyWith
+cell	C366	s	0
+cell	D366	s	Empty
+cell	E366	s	\\
+cell	F366	s	0
+cell	G366	s	Empty
+cell	H366	s	error 11
+cell	A367	s	z366
+cell	B367	s	MoneyWith
+cell	C367	s	0
+cell	D367	s	Empty
+cell	E367	s	mod
+cell	F367	s	0
+cell	G367	s	Empty
+cell	H367	s	error 11
+cell	A368	s	z367
+cell	B368	s	MoneyWith
+cell	C368	s	0
+cell	D368	s	Empty
+cell	E368	s	/
+cell	F368	s	0
+cell	G368	s	Integer
+cell	H368	s	error 6
+cell	A369	s	z368
+cell	B369	s	MoneyWith
+cell	C369	s	0
+cell	D369	s	Empty
+cell	E369	s	\\
+cell	F369	s	0
+cell	G369	s	Integer
+cell	H369	s	error 11
+cell	A370	s	z369
+cell	B370	s	MoneyWith
+cell	C370	s	0
+cell	D370	s	Empty
+cell	E370	s	mod
+cell	F370	s	0
+cell	G370	s	Integer
+cell	H370	s	error 11
+cell	A371	s	z370
+cell	B371	s	MoneyWith
+cell	C371	s	0
+cell	D371	s	Empty
+cell	E371	s	/
+cell	F371	s	0
+cell	G371	s	Double
+cell	H371	s	error 6
+cell	A372	s	z371
+cell	B372	s	MoneyWith
+cell	C372	s	0
+cell	D372	s	Empty
+cell	E372	s	\\
+cell	F372	s	0
+cell	G372	s	Double
+cell	H372	s	error 11
+cell	A373	s	z372
+cell	B373	s	MoneyWith
+cell	C373	s	0
+cell	D373	s	Empty
+cell	E373	s	mod
+cell	F373	s	0
+cell	G373	s	Double
+cell	H373	s	error 11
+cell	A374	s	z373
+cell	B374	s	MoneyWith
+cell	C374	s	0
+cell	D374	s	Empty
+cell	E374	s	/
+cell	F374	s	0
+cell	G374	s	String
+cell	H374	s	error 6
+cell	A375	s	z374
+cell	B375	s	MoneyWith
+cell	C375	s	0
+cell	D375	s	Empty
+cell	E375	s	\\
+cell	F375	s	0
+cell	G375	s	String
+cell	H375	s	error 11
+cell	A376	s	z375
+cell	B376	s	MoneyWith
+cell	C376	s	0
+cell	D376	s	Empty
+cell	E376	s	mod
+cell	F376	s	0
+cell	G376	s	String
+cell	H376	s	error 11
+cell	A377	s	v0
+cell	B377	s	VatOf
+cell	C377	n	19.99
+cell	D377	n	0.08125
+cell	E377	s	1.6242|1.6241875|Double|Double|1.6241875|Currency|Double|Double
+cell	A378	s	v1
+cell	B378	s	VatOf
+cell	C378	n	1234.5678
+cell	D378	n	0.2
+cell	E378	s	246.9136|246.91356|Double|Double|100.30863375|Currency|Double|Double
+cell	A379	s	v2
+cell	B379	s	VatOf
+cell	C379	n	0.01
+cell	D379	n	0.175
+cell	E379	s	0.0017|0.00175|Double|Double|0.0008125|Currency|Double|Double
+cell	A380	s	v3
+cell	B380	s	VatOf
+cell	C380	n	-7.77
+cell	D380	n	1.23456789
+cell	E380	s	-9.5926|-9.5925925053|Double|Double|-0.6313125|Currency|Double|Double
+cell	A381	s	v4
+cell	B381	s	VatOf
+cell	C381	n	100.0
+cell	D381	n	0.0
+cell	E381	s	0|0|Double|Double|8.125|Currency|Double|Double
+cell	A382	s	l0
+cell	B382	s	LineTotal
+cell	C382	n	3.0
+cell	D382	s	range Data!A1
+cell	E382	n	59.97
+cell	A383	s	l1
+cell	B383	s	LineTotal
+cell	C383	n	2.5
+cell	D383	s	range Data!A1
+cell	E383	n	49.974999999999994
+cell	A384	s	l2
+cell	B384	s	LineTotal
+cell	C384	n	0.33333
+cell	D384	s	range Data!B1
+cell	E384	n	411.51848477400006
+cell	A385	s	l3
+cell	B385	s	LineTotal
+cell	C385	s	1.5
+cell	D385	s	range Data!B1
+cell	E385	n	1851.8517000000002
+cell	A386	s	l4
+cell	B386	s	LineTotal
+cell	C386	n	3.0
+cell	D386	s	range Data!C1
+cell	E386	n	0.0
+sheet	Data	1	2
+cell	A1	n	19.99
+cell	B1	n	1234.5678
+case	c1	H2	MoneyWith(C2,D2,E2,F2,G2)	s	Currency 12.9951
+case	c2	H3	MoneyWith(C3,D3,E3,F3,G3)	s	Currency 12.9951
+case	c3	H4	MoneyWith(C4,D4,E4,F4,G4)	s	Currency 6.9951
+case	c4	H5	MoneyWith(C5,D5,E5,F5,G5)	s	Currency -6.9951
+case	c5	H6	MoneyWith(C6,D6,E6,F6,G6)	s	Currency 29.9853
+case	c6	H7	MoneyWith(C7,D7,E7,F7,G7)	s	Currency 29.9853
+case	c7	H8	MoneyWith(C8,D8,E8,F8,G8)	s	Double 3.3317
+case	c8	H9	MoneyWith(C9,D9,E9,F9,G9)	s	Double 0.300147072065312
+case	c9	H10	MoneyWith(C10,D10,E10,F10,G10)	s	Long 3
+case	c10	H11	MoneyWith(C11,D11,E11,F11,G11)	s	Long 0
+case	c11	H12	MoneyWith(C12,D12,E12,F12,G12)	s	Long 1
+case	c12	H13	MoneyWith(C13,D13,E13,F13,G13)	s	Long 3
+case	c13	H14	MoneyWith(C14,D14,E14,F14,G14)	s	Double 998.530720182351
+case	c14	H15	MoneyWith(C15,D15,E15,F15,G15)	s	Double 58731.981463232
+case	c15	H16	MoneyWith(C16,D16,E16,F16,G16)	s	Boolean False
+case	c16	H17	MoneyWith(C17,D17,E17,F17,G17)	s	Boolean False
+case	c17	H18	MoneyWith(C18,D18,E18,F18,G18)	s	Boolean False
+case	c18	H19	MoneyWith(C19,D19,E19,F19,G19)	s	Boolean True
+case	c19	H20	MoneyWith(C20,D20,E20,F20,G20)	s	Currency 16.9951
+case	c20	H21	MoneyWith(C21,D21,E21,F21,G21)	s	Currency 16.9951
+case	c21	H22	MoneyWith(C22,D22,E22,F22,G22)	s	Currency 2.9951
+case	c22	H23	MoneyWith(C23,D23,E23,F23,G23)	s	Currency -2.9951
+case	c23	H24	MoneyWith(C24,D24,E24,F24,G24)	s	Currency 69.9657
+case	c24	H25	MoneyWith(C25,D25,E25,F25,G25)	s	Currency 69.9657
+case	c25	H26	MoneyWith(C26,D26,E26,F26,G26)	s	Double 1.42787142857143
+case	c26	H27	MoneyWith(C27,D27,E27,F27,G27)	s	Double 0.700343168152395
+case	c27	H28	MoneyWith(C28,D28,E28,F28,G28)	s	Long 1
+case	c28	H29	MoneyWith(C29,D29,E29,F29,G29)	s	Long 0
+case	c29	H30	MoneyWith(C30,D30,E30,F30,G30)	s	Long 3
+case	c30	H31	MoneyWith(C31,D31,E31,F31,G31)	s	Long 7
+case	c31	H32	MoneyWith(C32,D32,E32,F32,G32)	s	Double 9965750.37984303
+case	c32	H33	MoneyWith(C33,D33,E33,F33,G33)	s	Double 279794658.844445
+case	c33	H34	MoneyWith(C34,D34,E34,F34,G34)	s	Boolean False
+case	c34	H35	MoneyWith(C35,D35,E35,F35,G35)	s	Boolean False
+case	c35	H36	MoneyWith(C36,D36,E36,F36,G36)	s	Boolean False
+case	c36	H37	MoneyWith(C37,D37,E37,F37,G37)	s	Boolean True
+case	c37	H38	MoneyWith(C38,D38,E38,F38,G38)	s	Currency 70009.9951
+case	c38	H39	MoneyWith(C39,D39,E39,F39,G39)	s	Currency 70009.9951
+case	c39	H40	MoneyWith(C40,D40,E40,F40,G40)	s	Currency -69990.0049
+case	c40	H41	MoneyWith(C41,D41,E41,F41,G41)	s	Currency 69990.0049
+case	c41	H42	MoneyWith(C42,D42,E42,F42,G42)	s	Currency 699657
+case	c42	H43	MoneyWith(C43,D43,E43,F43,G43)	s	Currency 699657
+case	c43	H44	MoneyWith(C44,D44,E44,F44,G44)	s	Double 1.42787142857143E-04
+case	c44	H45	MoneyWith(C45,D45,E45,F45,G45)	s	Double 7003.43168152395
+case	c45	H46	MoneyWith(C46,D46,E46,F46,G46)	s	Long 0
+case	c46	H47	MoneyWith(C47,D47,E47,F47,G47)	s	Long 7000
+case	c47	H48	MoneyWith(C48,D48,E48,F48,G48)	s	Long 10
+case	c48	H49	MoneyWith(C49,D49,E49,F49,G49)	s	Long 0
+case	c49	H50	MoneyWith(C50,D50,E50,F50,G50)	s	error 6
+case	c50	H51	MoneyWith(C51,D51,E51,F51,G51)	s	Double 2.67448040149241E+48
+case	c51	H52	MoneyWith(C52,D52,E52,F52,G52)	s	Boolean False
+case	c52	H53	MoneyWith(C53,D53,E53,F53,G53)	s	Boolean False
+case	c53	H54	MoneyWith(C54,D54,E54,F54,G54)	s	Boolean True
+case	c54	H55	MoneyWith(C55,D55,E55,F55,G55)	s	Boolean False
+case	c55	H56	MoneyWith(C56,D56,E56,F56,G56)	s	Currency 14.9951
+case	c56	H57	MoneyWith(C57,D57,E57,F57,G57)	s	Currency 14.9951
+case	c57	H58	MoneyWith(C58,D58,E58,F58,G58)	s	Currency 4.9951
+case	c58	H59	MoneyWith(C59,D59,E59,F59,G59)	s	Currency -4.9951
+case	c59	H60	MoneyWith(C60,D60,E60,F60,G60)	s	Currency 49.9755
+case	c60	H61	MoneyWith(C61,D61,E61,F61,G61)	s	Currency 49.9755
+case	c61	H62	MoneyWith(C62,D62,E62,F62,G62)	s	Double 1.99902
+case	c62	H63	MoneyWith(C63,D63,E63,F63,G63)	s	Double 0.500245120108853
+case	c63	H64	MoneyWith(C64,D64,E64,F64,G64)	s	LongLong 2
+case	c64	H65	MoneyWith(C65,D65,E65,F65,G65)	s	LongLong 0
+case	c65	H66	MoneyWith(C66,D66,E66,F66,G66)	s	LongLong 0
+case	c66	H67	MoneyWith(C67,D67,E67,F67,G67)	s	LongLong 5
+case	c67	H68	MoneyWith(C68,D68,E68,F68,G68)	s	Double 99755.2399823799
+case	c68	H69	MoneyWith(C69,D69,E69,F69,G69)	s	Double 9688913.76056105
+case	c69	H70	MoneyWith(C70,D70,E70,F70,G70)	s	Boolean False
+case	c70	H71	MoneyWith(C71,D71,E71,F71,G71)	s	Boolean False
+case	c71	H72	MoneyWith(C72,D72,E72,F72,G72)	s	Boolean False
+case	c72	H73	MoneyWith(C73,D73,E73,F73,G73)	s	Boolean True
+case	c73	H74	MoneyWith(C74,D74,E74,F74,G74)	s	Currency 10.1201
+case	c74	H75	MoneyWith(C75,D75,E75,F75,G75)	s	Currency 10.1201
+case	c75	H76	MoneyWith(C76,D76,E76,F76,G76)	s	Currency 9.8701
+case	c76	H77	MoneyWith(C77,D77,E77,F77,G77)	s	Currency -9.8701
+case	c77	H78	MoneyWith(C78,D78,E78,F78,G78)	s	Double 1.2493875
+case	c78	H79	MoneyWith(C79,D79,E79,F79,G79)	s	Double 1.2493875
+case	c79	H80	MoneyWith(C80,D80,E80,F80,G80)	s	Double 79.9608
+case	c80	H81	MoneyWith(C81,D81,E81,F81,G81)	s	Double 1.25061280027213E-02
+case	c81	H82	MoneyWith(C82,D82,E82,F82,G82)	s	error 11
+case	c82	H83	MoneyWith(C83,D83,E83,F83,G83)	s	Long 0
+case	c83	H84	MoneyWith(C84,D84,E84,F84,G84)	s	error 11
+case	c84	H85	MoneyWith(C85,D85,E85,F85,G85)	s	Long 0
+case	c85	H86	MoneyWith(C86,D86,E86,F86,G86)	s	Double 1.33343973646048
+case	c86	H87	MoneyWith(C87,D87,E87,F87,G87)	s	Double 9.40860575866169E-10
+case	c87	H88	MoneyWith(C88,D88,E88,F88,G88)	s	Boolean False
+case	c88	H89	MoneyWith(C89,D89,E89,F89,G89)	s	Boolean False
+case	c89	H90	MoneyWith(C90,D90,E90,F90,G90)	s	Boolean False
+case	c90	H91	MoneyWith(C91,D91,E91,F91,G91)	s	Boolean True
+case	c91	H92	MoneyWith(C92,D92,E92,F92,G92)	s	Currency 10.0764
+case	c92	H93	MoneyWith(C93,D93,E93,F93,G93)	s	Currency 10.0764
+case	c93	H94	MoneyWith(C94,D94,E94,F94,G94)	s	Currency 9.9138
+case	c94	H95	MoneyWith(C95,D95,E95,F95,G95)	s	Currency -9.9138
+case	c95	H96	MoneyWith(C96,D96,E96,F96,G96)	s	Double 0.812101875
+case	c96	H97	MoneyWith(C97,D97,E97,F97,G97)	s	Double 0.812101875
+case	c97	H98	MoneyWith(C98,D98,E98,F98,G98)	s	Double 123.016615384615
+case	c98	H99	MoneyWith(C99,D99,E99,F99,G99)	s	Double 8.12898320176887E-03
+case	c99	H100	MoneyWith(C100,D100,E100,F100,G100)	s	error 11
+case	c100	H101	MoneyWith(C101,D101,E101,F101,G101)	s	Long 0
+case	c101	H102	MoneyWith(C102,D102,E102,F102,G102)	s	error 11
+case	c102	H103	MoneyWith(C103,D103,E103,F103,G103)	s	Long 0
+case	c103	H104	MoneyWith(C104,D104,E104,F104,G104)	s	Double 1.20568180058704
+case	c104	H105	MoneyWith(C105,D105,E105,F105,G105)	s	Double 1.26933297385015E-11
+case	c105	H106	MoneyWith(C106,D106,E106,F106,G106)	s	Boolean False
+case	c106	H107	MoneyWith(C107,D107,E107,F107,G107)	s	Boolean False
+case	c107	H108	MoneyWith(C108,D108,E108,F108,G108)	s	Boolean False
+case	c108	H109	MoneyWith(C109,D109,E109,F109,G109)	s	Boolean True
+case	c109	H110	MoneyWith(C110,D110,E110,F110,G110)	s	Decimal 12.4951
+case	c110	H111	MoneyWith(C111,D111,E111,F111,G111)	s	Decimal 12.4951
+case	c111	H112	MoneyWith(C112,D112,E112,F112,G112)	s	Decimal 7.4951
+case	c112	H113	MoneyWith(C113,D113,E113,F113,G113)	s	Decimal -7.4951
+case	c113	H114	MoneyWith(C114,D114,E114,F114,G114)	s	Decimal 24.98775
+case	c114	H115	MoneyWith(C115,D115,E115,F115,G115)	s	Decimal 24.98775
+case	c115	H116	MoneyWith(C116,D116,E116,F116,G116)	s	Decimal 3.99804
+case	c116	H117	MoneyWith(C117,D117,E117,F117,G117)	s	Decimal 0.2501225600544266690678432432
+case	c117	H118	MoneyWith(C118,D118,E118,F118,G118)	s	Long 5
+case	c118	H119	MoneyWith(C119,D119,E119,F119,G119)	s	Long 0
+case	c119	H120	MoneyWith(C120,D120,E120,F120,G120)	s	Long 0
+case	c120	H121	MoneyWith(C121,D121,E121,F121,G121)	s	Long 2
+case	c121	H122	MoneyWith(C122,D122,E122,F122,G122)	s	Double 315.840529353628
+case	c122	H123	MoneyWith(C123,D123,E123,F123,G123)	s	Double 9494.0208397716
+case	c123	H124	MoneyWith(C124,D124,E124,F124,G124)	s	Boolean False
+case	c124	H125	MoneyWith(C125,D125,E125,F125,G125)	s	Boolean False
+case	c125	H126	MoneyWith(C126,D126,E126,F126,G126)	s	Boolean False
+case	c126	H127	MoneyWith(C127,D127,E127,F127,G127)	s	Boolean True
+case	c127	H128	MoneyWith(C128,D128,E128,F128,G128)	s	Date 46010.4951
+case	c128	H129	MoneyWith(C129,D129,E129,F129,G129)	s	Date 46010.4951
+case	c129	H130	MoneyWith(C130,D130,E130,F130,G130)	s	Date -45990.5049
+case	c130	H131	MoneyWith(C131,D131,E131,F131,G131)	s	Date 45990.5049
+case	c131	H132	MoneyWith(C132,D132,E132,F132,G132)	s	Double 459779.59755
+case	c132	H133	MoneyWith(C133,D133,E133,F133,G133)	s	Double 459779.59755
+case	c133	H134	MoneyWith(C134,D134,E134,F134,G134)	s	Double 2.17282420843252E-04
+case	c134	H135	MoneyWith(C135,D135,E135,F135,G135)	s	Double 4602.30512951346
+case	c135	H136	MoneyWith(C136,D136,E136,F136,G136)	s	Long 0
+case	c136	H137	MoneyWith(C137,D137,E137,F137,G137)	s	Long 4600
+case	c137	H138	MoneyWith(C138,D138,E138,F138,G138)	s	Long 10
+case	c138	H139	MoneyWith(C139,D139,E139,F139,G139)	s	Long 0
+case	c139	H140	MoneyWith(C140,D140,E140,F140,G140)	s	error 6
+case	c140	H141	MoneyWith(C141,D141,E141,F141,G141)	s	Double 4.02511215499473E+46
+case	c141	H142	MoneyWith(C142,D142,E142,F142,G142)	s	Boolean False
+case	c142	H143	MoneyWith(C143,D143,E143,F143,G143)	s	Boolean False
+case	c143	H144	MoneyWith(C144,D144,E144,F144,G144)	s	Boolean True
+case	c144	H145	MoneyWith(C145,D145,E145,F145,G145)	s	Boolean False
+case	c145	H146	MoneyWith(C146,D146,E146,F146,G146)	s	Currency 8.9951
+case	c146	H147	MoneyWith(C147,D147,E147,F147,G147)	s	Currency 8.9951
+case	c147	H148	MoneyWith(C148,D148,E148,F148,G148)	s	Currency 10.9951
+case	c148	H149	MoneyWith(C149,D149,E149,F149,G149)	s	Currency -10.9951
+case	c149	H150	MoneyWith(C150,D150,E150,F150,G150)	s	Currency -9.9951
+case	c150	H151	MoneyWith(C151,D151,E151,F151,G151)	s	Currency -9.9951
+case	c151	H152	MoneyWith(C152,D152,E152,F152,G152)	s	Double -9.9951
+case	c152	H153	MoneyWith(C153,D153,E153,F153,G153)	s	Double -0.100049024021771
+case	c153	H154	MoneyWith(C154,D154,E154,F154,G154)	s	Long -10
+case	c154	H155	MoneyWith(C155,D155,E155,F155,G155)	s	Long 0
+case	c155	H156	MoneyWith(C156,D156,E156,F156,G156)	s	Long 0
+case	c156	H157	MoneyWith(C157,D157,E157,F157,G157)	s	Long -1
+case	c157	H158	MoneyWith(C158,D158,E158,F158,G158)	s	Double 0.100049024021771
+case	c158	H159	MoneyWith(C159,D159,E159,F159,G159)	s	error 5
+case	c159	H160	MoneyWith(C160,D160,E160,F160,G160)	s	Boolean False
+case	c160	H161	MoneyWith(C161,D161,E161,F161,G161)	s	Boolean False
+case	c161	H162	MoneyWith(C162,D162,E162,F162,G162)	s	Boolean False
+case	c162	H163	MoneyWith(C163,D163,E163,F163,G163)	s	Boolean True
+case	c163	H164	MoneyWith(C164,D164,E164,F164,G164)	s	Currency 9.9951
+case	c164	H165	MoneyWith(C165,D165,E165,F165,G165)	s	Currency 9.9951
+case	c165	H166	MoneyWith(C166,D166,E166,F166,G166)	s	Currency 9.9951
+case	c166	H167	MoneyWith(C167,D167,E167,F167,G167)	s	Currency -9.9951
+case	c167	H168	MoneyWith(C168,D168,E168,F168,G168)	s	Currency 0
+case	c168	H169	MoneyWith(C169,D169,E169,F169,G169)	s	Currency 0
+case	c169	H170	MoneyWith(C170,D170,E170,F170,G170)	s	error 11
+case	c170	H171	MoneyWith(C171,D171,E171,F171,G171)	s	Double 0
+case	c171	H172	MoneyWith(C172,D172,E172,F172,G172)	s	error 11
+case	c172	H173	MoneyWith(C173,D173,E173,F173,G173)	s	Long 0
+case	c173	H174	MoneyWith(C174,D174,E174,F174,G174)	s	error 11
+case	c174	H175	MoneyWith(C175,D175,E175,F175,G175)	s	Long 0
+case	c175	H176	MoneyWith(C176,D176,E176,F176,G176)	s	Double 1
+case	c176	H177	MoneyWith(C177,D177,E177,F177,G177)	s	Double 0
+case	c177	H178	MoneyWith(C178,D178,E178,F178,G178)	s	Boolean False
+case	c178	H179	MoneyWith(C179,D179,E179,F179,G179)	s	Boolean False
+case	c179	H180	MoneyWith(C180,D180,E180,F180,G180)	s	Boolean False
+case	c180	H181	MoneyWith(C181,D181,E181,F181,G181)	s	Boolean True
+case	c181	H182	MoneyWith(C182,D182,E182,F182,G182)	s	Currency 11.2297
+case	c182	H183	MoneyWith(C183,D183,E183,F183,G183)	s	Currency 11.2297
+case	c183	H184	MoneyWith(C184,D184,E184,F184,G184)	s	Currency 8.7605
+case	c184	H185	MoneyWith(C185,D185,E185,F185,G185)	s	Currency -8.7605
+case	c185	H186	MoneyWith(C186,D186,E186,F186,G186)	s	Double 12.339550656
+case	c186	H187	MoneyWith(C187,D187,E187,F187,G187)	s	Double 12.339550656
+case	c187	H188	MoneyWith(C188,D188,E188,F188,G188)	s	Double 8.09608281493002
+case	c188	H189	MoneyWith(C189,D189,E189,F189,G189)	s	Double 0.123516523096317
+case	c189	H190	MoneyWith(C190,D190,E190,F190,G190)	s	Long 10
+case	c190	H191	MoneyWith(C191,D191,E191,F191,G191)	s	Long 0
+case	c191	H192	MoneyWith(C192,D192,E192,F192,G192)	s	Long 0
+case	c192	H193	MoneyWith(C193,D193,E193,F193,G193)	s	Long 1
+case	c193	H194	MoneyWith(C194,D194,E194,F194,G194)	s	Double 17.1513068135432
+case	c194	H195	MoneyWith(C195,D195,E195,F195,G195)	s	Double 8.21624926598269
+case	c195	H196	MoneyWith(C196,D196,E196,F196,G196)	s	Boolean False
+case	c196	H197	MoneyWith(C197,D197,E197,F197,G197)	s	Boolean False
+case	c197	H198	MoneyWith(C198,D198,E198,F198,G198)	s	Boolean True
+case	c198	H199	MoneyWith(C199,D199,E199,F199,G199)	s	Boolean False
+case	c199	H200	MoneyWith(C200,D200,E200,F200,G200)	s	Currency 12.3408
+case	c200	H201	MoneyWith(C201,D201,E201,F201,G201)	s	Currency 7.6494
+case	c201	H202	MoneyWith(C202,D202,E202,F202,G202)	s	Currency 23.4455
+case	c202	H203	MoneyWith(C203,D203,E203,F203,G203)	s	Double 4.2610308223558
+case	c203	H204	MoneyWith(C204,D204,E204,F204,G204)	s	Long 5
+case	c204	H205	MoneyWith(C205,D205,E205,F205,G205)	s	Long 0
+case	c205	H206	MoneyWith(C206,D206,E206,F206,G206)	s	Double 221.411769420574
+case	c206	H207	MoneyWith(C207,D207,E207,F207,G207)	s	Boolean False
+case	c207	H208	MoneyWith(C208,D208,E208,F208,G208)	s	Boolean False
+case	c208	H209	MoneyWith(C209,D209,E209,F209,G209)	s	error 6
+case	c209	H210	MoneyWith(C210,D210,E210,F210,G210)	s	error 6
+case	c210	H211	MoneyWith(C211,D211,E211,F211,G211)	s	Double 9.22337203685478E+26
+case	c211	H212	MoneyWith(C212,D212,E212,F212,G212)	s	Double 9.22337203685478E-04
+case	c212	H213	MoneyWith(C213,D213,E213,F213,G213)	s	Currency 922337203685.4776
+case	c213	H214	MoneyWith(C214,D214,E214,F214,G214)	s	Currency 922337203685.4774
+case	c214	H215	MoneyWith(C215,D215,E215,F215,G215)	s	Double 46116860.1842739
+case	c215	H216	MoneyWith(C216,D216,E216,F216,G216)	s	Double 1.84467440737095E+16
+case	c216	H217	MoneyWith(C217,D217,E217,F217,G217)	s	Currency 922337203685.4777
+case	c217	H218	MoneyWith(C218,D218,E218,F218,G218)	s	Currency 922337203685.4773
+case	c218	H219	MoneyWith(C219,D219,E219,F219,G219)	s	Double 138350587.124122
+case	c219	H220	MoneyWith(C220,D220,E220,F220,G220)	s	Double 6.14891439917876E+15
+case	c220	H221	MoneyWith(C221,D221,E221,F221,G221)	s	error 6
+case	c221	H222	MoneyWith(C222,D222,E222,F222,G222)	s	error 6
+case	c222	H223	MoneyWith(C223,D223,E223,F223,G223)	s	error 6
+case	c223	H224	MoneyWith(C224,D224,E224,F224,G224)	s	Double 9.22337203685477E-289
+case	c224	H225	MoneyWith(C225,D225,E225,F225,G225)	s	Currency 1822337203685.4775
+case	c225	H226	MoneyWith(C226,D226,E226,F226,G226)	s	Currency 22337203685.4775
+case	c226	H227	MoneyWith(C227,D227,E227,F227,G227)	s	Double 8.3010348331693E+23
+case	c227	H228	MoneyWith(C228,D228,E228,F228,G228)	s	Double 1.02481911520609
+case	c228	H229	MoneyWith(C229,D229,E229,F229,G229)	s	Currency 922337203685.1442
+case	c229	H230	MoneyWith(C230,D230,E230,F230,G230)	s	Currency 922337203685.8108
+case	c230	H231	MoneyWith(C231,D231,E231,F231,G231)	s	Double -307442660104.48
+case	c231	H232	MoneyWith(C232,D232,E232,F232,G232)	s	Double -2767039281449.25
+case	z232	H233	MoneyWith(C233,D233,E233,F233,G233)	s	error 6
+case	z233	H234	MoneyWith(C234,D234,E234,F234,G234)	s	error 11
+case	z234	H235	MoneyWith(C235,D235,E235,F235,G235)	s	error 11
+case	z235	H236	MoneyWith(C236,D236,E236,F236,G236)	s	error 6
+case	z236	H237	MoneyWith(C237,D237,E237,F237,G237)	s	error 11
+case	z237	H238	MoneyWith(C238,D238,E238,F238,G238)	s	error 11
+case	z238	H239	MoneyWith(C239,D239,E239,F239,G239)	s	error 6
+case	z239	H240	MoneyWith(C240,D240,E240,F240,G240)	s	error 11
+case	z240	H241	MoneyWith(C241,D241,E241,F241,G241)	s	error 11
+case	z241	H242	MoneyWith(C242,D242,E242,F242,G242)	s	error 6
+case	z242	H243	MoneyWith(C243,D243,E243,F243,G243)	s	error 11
+case	z243	H244	MoneyWith(C244,D244,E244,F244,G244)	s	error 11
+case	z244	H245	MoneyWith(C245,D245,E245,F245,G245)	s	error 6
+case	z245	H246	MoneyWith(C246,D246,E246,F246,G246)	s	error 11
+case	z246	H247	MoneyWith(C247,D247,E247,F247,G247)	s	error 11
+case	z247	H248	MoneyWith(C248,D248,E248,F248,G248)	s	error 6
+case	z248	H249	MoneyWith(C249,D249,E249,F249,G249)	s	error 11
+case	z249	H250	MoneyWith(C250,D250,E250,F250,G250)	s	error 11
+case	z250	H251	MoneyWith(C251,D251,E251,F251,G251)	s	error 6
+case	z251	H252	MoneyWith(C252,D252,E252,F252,G252)	s	error 11
+case	z252	H253	MoneyWith(C253,D253,E253,F253,G253)	s	error 11
+case	z253	H254	MoneyWith(C254,D254,E254,F254,G254)	s	error 6
+case	z254	H255	MoneyWith(C255,D255,E255,F255,G255)	s	error 11
+case	z255	H256	MoneyWith(C256,D256,E256,F256,G256)	s	error 11
+case	z256	H257	MoneyWith(C257,D257,E257,F257,G257)	s	error 6
+case	z257	H258	MoneyWith(C258,D258,E258,F258,G258)	s	error 11
+case	z258	H259	MoneyWith(C259,D259,E259,F259,G259)	s	error 11
+case	z259	H260	MoneyWith(C260,D260,E260,F260,G260)	s	error 6
+case	z260	H261	MoneyWith(C261,D261,E261,F261,G261)	s	error 11
+case	z261	H262	MoneyWith(C262,D262,E262,F262,G262)	s	error 11
+case	z262	H263	MoneyWith(C263,D263,E263,F263,G263)	s	error 6
+case	z263	H264	MoneyWith(C264,D264,E264,F264,G264)	s	error 11
+case	z264	H265	MoneyWith(C265,D265,E265,F265,G265)	s	error 11
+case	z265	H266	MoneyWith(C266,D266,E266,F266,G266)	s	error 6
+case	z266	H267	MoneyWith(C267,D267,E267,F267,G267)	s	error 11
+case	z267	H268	MoneyWith(C268,D268,E268,F268,G268)	s	error 11
+case	z268	H269	MoneyWith(C269,D269,E269,F269,G269)	s	error 6
+case	z269	H270	MoneyWith(C270,D270,E270,F270,G270)	s	error 11
+case	z270	H271	MoneyWith(C271,D271,E271,F271,G271)	s	error 11
+case	z271	H272	MoneyWith(C272,D272,E272,F272,G272)	s	error 6
+case	z272	H273	MoneyWith(C273,D273,E273,F273,G273)	s	error 11
+case	z273	H274	MoneyWith(C274,D274,E274,F274,G274)	s	error 11
+case	z274	H275	MoneyWith(C275,D275,E275,F275,G275)	s	error 6
+case	z275	H276	MoneyWith(C276,D276,E276,F276,G276)	s	error 11
+case	z276	H277	MoneyWith(C277,D277,E277,F277,G277)	s	error 11
+case	z277	H278	MoneyWith(C278,D278,E278,F278,G278)	s	error 6
+case	z278	H279	MoneyWith(C279,D279,E279,F279,G279)	s	error 11
+case	z279	H280	MoneyWith(C280,D280,E280,F280,G280)	s	error 11
+case	z280	H281	MoneyWith(C281,D281,E281,F281,G281)	s	error 11
+case	z281	H282	MoneyWith(C282,D282,E282,F282,G282)	s	error 11
+case	z282	H283	MoneyWith(C283,D283,E283,F283,G283)	s	error 11
+case	z283	H284	MoneyWith(C284,D284,E284,F284,G284)	s	error 6
+case	z284	H285	MoneyWith(C285,D285,E285,F285,G285)	s	error 11
+case	z285	H286	MoneyWith(C286,D286,E286,F286,G286)	s	error 11
+case	z286	H287	MoneyWith(C287,D287,E287,F287,G287)	s	error 6
+case	z287	H288	MoneyWith(C288,D288,E288,F288,G288)	s	error 11
+case	z288	H289	MoneyWith(C289,D289,E289,F289,G289)	s	error 11
+case	z289	H290	MoneyWith(C290,D290,E290,F290,G290)	s	error 6
+case	z290	H291	MoneyWith(C291,D291,E291,F291,G291)	s	error 11
+case	z291	H292	MoneyWith(C292,D292,E292,F292,G292)	s	error 11
+case	z292	H293	MoneyWith(C293,D293,E293,F293,G293)	s	error 11
+case	z293	H294	MoneyWith(C294,D294,E294,F294,G294)	s	error 11
+case	z294	H295	MoneyWith(C295,D295,E295,F295,G295)	s	error 11
+case	z295	H296	MoneyWith(C296,D296,E296,F296,G296)	s	error 6
+case	z296	H297	MoneyWith(C297,D297,E297,F297,G297)	s	error 11
+case	z297	H298	MoneyWith(C298,D298,E298,F298,G298)	s	error 11
+case	z298	H299	MoneyWith(C299,D299,E299,F299,G299)	s	error 6
+case	z299	H300	MoneyWith(C300,D300,E300,F300,G300)	s	error 11
+case	z300	H301	MoneyWith(C301,D301,E301,F301,G301)	s	error 11
+case	z301	H302	MoneyWith(C302,D302,E302,F302,G302)	s	error 6
+case	z302	H303	MoneyWith(C303,D303,E303,F303,G303)	s	error 11
+case	z303	H304	MoneyWith(C304,D304,E304,F304,G304)	s	error 11
+case	z304	H305	MoneyWith(C305,D305,E305,F305,G305)	s	error 6
+case	z305	H306	MoneyWith(C306,D306,E306,F306,G306)	s	error 11
+case	z306	H307	MoneyWith(C307,D307,E307,F307,G307)	s	error 11
+case	z307	H308	MoneyWith(C308,D308,E308,F308,G308)	s	error 6
+case	z308	H309	MoneyWith(C309,D309,E309,F309,G309)	s	error 11
+case	z309	H310	MoneyWith(C310,D310,E310,F310,G310)	s	error 11
+case	z310	H311	MoneyWith(C311,D311,E311,F311,G311)	s	error 6
+case	z311	H312	MoneyWith(C312,D312,E312,F312,G312)	s	error 11
+case	z312	H313	MoneyWith(C313,D313,E313,F313,G313)	s	error 11
+case	z313	H314	MoneyWith(C314,D314,E314,F314,G314)	s	error 6
+case	z314	H315	MoneyWith(C315,D315,E315,F315,G315)	s	error 11
+case	z315	H316	MoneyWith(C316,D316,E316,F316,G316)	s	error 11
+case	z316	H317	MoneyWith(C317,D317,E317,F317,G317)	s	error 11
+case	z317	H318	MoneyWith(C318,D318,E318,F318,G318)	s	error 11
+case	z318	H319	MoneyWith(C319,D319,E319,F319,G319)	s	error 11
+case	z319	H320	MoneyWith(C320,D320,E320,F320,G320)	s	error 11
+case	z320	H321	MoneyWith(C321,D321,E321,F321,G321)	s	error 11
+case	z321	H322	MoneyWith(C322,D322,E322,F322,G322)	s	error 11
+case	z322	H323	MoneyWith(C323,D323,E323,F323,G323)	s	error 11
+case	z323	H324	MoneyWith(C324,D324,E324,F324,G324)	s	error 11
+case	z324	H325	MoneyWith(C325,D325,E325,F325,G325)	s	error 11
+case	z325	H326	MoneyWith(C326,D326,E326,F326,G326)	s	error 11
+case	z326	H327	MoneyWith(C327,D327,E327,F327,G327)	s	error 11
+case	z327	H328	MoneyWith(C328,D328,E328,F328,G328)	s	error 11
+case	z328	H329	MoneyWith(C329,D329,E329,F329,G329)	s	error 11
+case	z329	H330	MoneyWith(C330,D330,E330,F330,G330)	s	error 11
+case	z330	H331	MoneyWith(C331,D331,E331,F331,G331)	s	error 11
+case	z331	H332	MoneyWith(C332,D332,E332,F332,G332)	s	error 6
+case	z332	H333	MoneyWith(C333,D333,E333,F333,G333)	s	error 11
+case	z333	H334	MoneyWith(C334,D334,E334,F334,G334)	s	error 11
+case	z334	H335	MoneyWith(C335,D335,E335,F335,G335)	s	error 6
+case	z335	H336	MoneyWith(C336,D336,E336,F336,G336)	s	error 11
+case	z336	H337	MoneyWith(C337,D337,E337,F337,G337)	s	error 11
+case	z337	H338	MoneyWith(C338,D338,E338,F338,G338)	s	error 6
+case	z338	H339	MoneyWith(C339,D339,E339,F339,G339)	s	error 11
+case	z339	H340	MoneyWith(C340,D340,E340,F340,G340)	s	error 11
+case	z340	H341	MoneyWith(C341,D341,E341,F341,G341)	s	error 6
+case	z341	H342	MoneyWith(C342,D342,E342,F342,G342)	s	error 11
+case	z342	H343	MoneyWith(C343,D343,E343,F343,G343)	s	error 11
+case	z343	H344	MoneyWith(C344,D344,E344,F344,G344)	s	error 6
+case	z344	H345	MoneyWith(C345,D345,E345,F345,G345)	s	error 11
+case	z345	H346	MoneyWith(C346,D346,E346,F346,G346)	s	error 11
+case	z346	H347	MoneyWith(C347,D347,E347,F347,G347)	s	error 6
+case	z347	H348	MoneyWith(C348,D348,E348,F348,G348)	s	error 11
+case	z348	H349	MoneyWith(C349,D349,E349,F349,G349)	s	error 11
+case	z349	H350	MoneyWith(C350,D350,E350,F350,G350)	s	error 6
+case	z350	H351	MoneyWith(C351,D351,E351,F351,G351)	s	error 11
+case	z351	H352	MoneyWith(C352,D352,E352,F352,G352)	s	error 11
+case	z352	H353	MoneyWith(C353,D353,E353,F353,G353)	s	error 11
+case	z353	H354	MoneyWith(C354,D354,E354,F354,G354)	s	error 11
+case	z354	H355	MoneyWith(C355,D355,E355,F355,G355)	s	error 11
+case	z355	H356	MoneyWith(C356,D356,E356,F356,G356)	s	error 6
+case	z356	H357	MoneyWith(C357,D357,E357,F357,G357)	s	error 11
+case	z357	H358	MoneyWith(C358,D358,E358,F358,G358)	s	error 11
+case	z358	H359	MoneyWith(C359,D359,E359,F359,G359)	s	error 6
+case	z359	H360	MoneyWith(C360,D360,E360,F360,G360)	s	error 11
+case	z360	H361	MoneyWith(C361,D361,E361,F361,G361)	s	error 11
+case	z361	H362	MoneyWith(C362,D362,E362,F362,G362)	s	error 6
+case	z362	H363	MoneyWith(C363,D363,E363,F363,G363)	s	error 11
+case	z363	H364	MoneyWith(C364,D364,E364,F364,G364)	s	error 11
+case	z364	H365	MoneyWith(C365,D365,E365,F365,G365)	s	error 6
+case	z365	H366	MoneyWith(C366,D366,E366,F366,G366)	s	error 11
+case	z366	H367	MoneyWith(C367,D367,E367,F367,G367)	s	error 11
+case	z367	H368	MoneyWith(C368,D368,E368,F368,G368)	s	error 6
+case	z368	H369	MoneyWith(C369,D369,E369,F369,G369)	s	error 11
+case	z369	H370	MoneyWith(C370,D370,E370,F370,G370)	s	error 11
+case	z370	H371	MoneyWith(C371,D371,E371,F371,G371)	s	error 6
+case	z371	H372	MoneyWith(C372,D372,E372,F372,G372)	s	error 11
+case	z372	H373	MoneyWith(C373,D373,E373,F373,G373)	s	error 11
+case	z373	H374	MoneyWith(C374,D374,E374,F374,G374)	s	error 6
+case	z374	H375	MoneyWith(C375,D375,E375,F375,G375)	s	error 11
+case	z375	H376	MoneyWith(C376,D376,E376,F376,G376)	s	error 11
+case	v0	E377	VatOf(C377,D377)	s	1.6242|1.6241875|Double|Double|1.6241875|Currency|Double|Double
+case	v1	E378	VatOf(C378,D378)	s	246.9136|246.91356|Double|Double|100.30863375|Currency|Double|Double
+case	v2	E379	VatOf(C379,D379)	s	0.0017|0.00175|Double|Double|0.0008125|Currency|Double|Double
+case	v3	E380	VatOf(C380,D380)	s	-9.5926|-9.5925925053|Double|Double|-0.6313125|Currency|Double|Double
+case	v4	E381	VatOf(C381,D381)	s	0|0|Double|Double|8.125|Currency|Double|Double
+case	l0	E382	LineTotal(C382,Data!A1)	n	59.97
+case	l1	E383	LineTotal(C383,Data!A1)	n	49.974999999999994
+case	l2	E384	LineTotal(C384,Data!B1)	n	411.51848477400006
+case	l3	E385	LineTotal(C385,Data!B1)	n	1851.8517000000002
+case	l4	E386	LineTotal(C386,Data!C1)	n	0.0

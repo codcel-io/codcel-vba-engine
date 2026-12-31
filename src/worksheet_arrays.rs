@@ -362,17 +362,7 @@ fn within(joined: String) -> Outcome {
 }
 
 fn concat(args: &[Variant]) -> Outcome {
-    // The first is given to Excel as text, which writes a date as month, day and year.
-    let first = match args.first() {
-        Some(Variant::Date(date)) => {
-            let format = if date.fract() == 0.0 { "m/d/yyyy" } else { "m/d/yyyy h:nn:ss AM/PM" };
-            let shown = crate::format::format(&Variant::Date(*date), Some(&Variant::from(format))).map_err(|_| ExcelError::Value)?;
-            let shown = crate::convert::c_str(&shown).map_err(|_| ExcelError::Value)?.to_string();
-            vec![shown.replace(crate::regional::Locales::current().vba.date_separator.as_str(), "/")]
-        }
-        first => texts(first.map(std::slice::from_ref).unwrap_or_default())?,
-    };
-    within(first.concat() + &texts(args.get(1..).unwrap_or_default())?.concat())
+    within(texts(args)?.concat())
 }
 
 fn text_join(args: &[Variant]) -> Outcome {

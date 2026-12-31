@@ -566,11 +566,18 @@ fn format_number(x: f64, exact: Option<&str>, sections: &[&str], decimal: &str, 
     };
     let pieces = pieces(section);
     let percent = pieces.iter().filter(|p| matches!(p, Piece::Percent)).count();
-    let value = value * 100f64.powi(percent as i32);
     let point = pieces.iter().position(|p| matches!(p, Piece::Point));
     let exponent = pieces.iter().position(|p| matches!(p, Piece::Exponent(_)));
     let int_end = point.or(exponent).unwrap_or(pieces.len());
     let placeholder = |p: &Piece| matches!(p, Piece::Zero | Piece::Hash);
+    // A comma after the last digit before the point divides by a thousand.
+    let first_slot = pieces.iter().position(placeholder);
+    let last_int = pieces[..int_end].iter().rposition(placeholder);
+    let thousands = match (last_int, exponent) {
+        (Some(last), None) => pieces[last..int_end].iter().filter(|p| matches!(p, Piece::Comma)).count(),
+        _ => 0,
+    };
+    let value = value * 100f64.powi(percent as i32) / 1000f64.powi(thousands as i32);
     let int_slots = pieces[..int_end].iter().filter(|p| placeholder(p)).count();
     let int_zeros = pieces[..int_end].iter().filter(|p| matches!(p, Piece::Zero)).count();
     let frac_range = point.map_or(0..0, |p| p + 1..exponent.unwrap_or(pieces.len()));
@@ -597,7 +604,7 @@ fn format_number(x: f64, exact: Option<&str>, sections: &[&str], decimal: &str, 
                 Some(text) => {
                     // `text` may have an exponent already (`FormatPercent`).
                     let (digits, e) = text.split_once('E').unwrap_or((text, "0"));
-                    let e = e.parse::<usize>().unwrap_or(0) + 2 * percent;
+                    let e = e.parse::<i32>().unwrap_or(0) + 2 * percent as i32 - 3 * thousands as i32;
                     fixed_text(&format!("{digits}E{e}"), frac_slots.len())
                 },
                 None => fixed(value, frac_slots.len()),
@@ -609,16 +616,18 @@ fn format_number(x: f64, exact: Option<&str>, sections: &[&str], decimal: &str, 
         int_digits.insert(0, '0');
     }
     let all_zeros = int_digits.chars().all(|c| c == '0');
-    if grouping {
-        let mut grouped = String::new();
-        for (k, c) in int_digits.chars().enumerate() {
-            if k > 0 && (int_digits.len() - k) % 3 == 0 {
-                grouped.push_str(group);
+    // The digits fill the placeholders from the right, and those left over go
+    // in the first: `Format(2079460001, "00000 000000")` is "02079 460001".
+    // `places` counts the digits after the ones to write.
+    let mut int_iter = int_digits.chars().rev().enumerate().collect::<Vec<_>>().into_iter().rev().peekable();
+    let mut write_int = |out: &mut String, places: usize| {
+        while let Some((place, digit)) = int_iter.next_if(|(place, _)| *place >= places) {
+            out.push(digit);
+            if grouping && place > 0 && place % 3 == 0 {
+                out.push_str(group);
             }
-            grouped.push(c);
         }
-        int_digits = grouped;
-    }
+    };
     // Decimal digits: '0' slots always show, trailing '#' slots drop zeros.
     let mut frac: Vec<char> = frac_digits.chars().collect();
     let mut k = frac.len();
@@ -630,26 +639,22 @@ fn format_number(x: f64, exact: Option<&str>, sections: &[&str], decimal: &str, 
     // A negative number that rounds to zero shows no sign (`Format(-0.4, "0")` is "0").
     let zero = all_zeros && frac.iter().all(|c| *c == '0');
     let mut out = String::from(if zero { "" } else { sign });
-    let mut int_written = false;
+    let mut int_left = int_slots;
     let mut frac_iter = frac.into_iter();
     for (index, piece) in pieces.iter().enumerate() {
         match piece {
             Piece::Zero | Piece::Hash if index < int_end => {
-                if !int_written {
-                    out.push_str(&int_digits);
-                    int_written = true;
-                }
+                int_left -= 1;
+                write_int(&mut out, int_left);
             }
             Piece::Zero | Piece::Hash => out.extend(frac_iter.next()),
             Piece::Point => {
-                if !int_written {
-                    out.push_str(&int_digits);
-                    int_written = true;
-                }
+                write_int(&mut out, 0);
                 if !frac_digits.is_empty() || frac_slots.is_empty() {
                     out.push_str(decimal);
                 }
             }
+            Piece::Comma if first_slot.is_some_and(|first| index < first) => out.push_str(group),
             Piece::Comma => {}
             Piece::Percent => out.push('%'),
             Piece::Exponent(plus) => {
@@ -882,6 +887,59 @@ fn format_date(serial: f64, section: &str, regional: &Regional, weeks: Weeks) ->
 
 #[cfg(test)]
 mod tests {
+    /// Measured in Excel.
+    #[test]
+    fn a_comma_after_the_digits_divides_by_a_thousand() {
+        let cases = [
+            ("0,", ["0", "1", "1235", "3", "-4"]),
+            ("#,##0,", ["0", "1", "1,235", "3", "-4"]),
+            ("0,,", ["0", "0", "1", "0", "0"]),
+            ("0.0,", ["0.0", "1234.0", "1234567.0", "2500.0", "-3500.0"]),
+            ("0,.0", ["0.0", "1.2", "1234.6", "2.5", "-3.5"]),
+            ("0,\" k\"", ["0 k", "1 k", "1235 k", "3 k", "-4 k"]),
+            ("0,-0", ["0-0", "1,23-4", "1,234,56-7", "2,50-0", "-3,50-0"]),
+            (",0", [",0", ",1234", ",1234567", ",2500", "-,3500"]),
+            ("0%,", ["0%", "123%", "123457%", "250%", "-350%"]),
+            ("#,##0,;(#,##0,)", ["0", "1", "1,235", "3", "(4)"]),
+        ];
+        for (pattern, expected) in cases {
+            for (value, expected) in [0.0, 1234.0, 1_234_567.0, 2500.0, -3500.0].into_iter().zip(expected) {
+                let shown = format(&Variant::Double(value), Some(&Variant::from(pattern)));
+                assert_eq!(shown, Ok(Variant::from(expected)), "{value} as {pattern}");
+            }
+        }
+    }
+
+    /// Measured in Excel.
+    #[test]
+    fn text_between_digits_stays_where_the_pattern_has_it() {
+        let values = [0.0, 5.0, 42.0, 1234.0, 2_079_460_001.0, 12_345_678_901.0, -1234.0, 12.345, -7.5];
+        let cases = [
+            ("00000 000000", ["00000 000000", "00000 000005", "00000 000042", "00000 001234", "02079 460001", "12345 678901", "-00000 001234", "00000 000012", "-00000 000008"]),
+            ("(000) 000-0000", ["(000) 000-0000", "(000) 000-0005", "(000) 000-0042", "(000) 000-1234", "(207) 946-0001", "(1234) 567-8901", "-(000) 000-1234", "(000) 000-0012", "-(000) 000-0008"]),
+            ("00-00", ["00-00", "00-05", "00-42", "12-34", "20794600-01", "123456789-01", "-12-34", "00-12", "-00-08"]),
+            ("##-##", ["-", "-5", "-42", "12-34", "20794600-01", "123456789-01", "-12-34", "-12", "--8"]),
+            ("#,##0 000", ["0, 000", "0, 005", "0, 042", "1, 234", "2,079,460, 001", "12,345,678, 901", "-1, 234", "0, 012", "-0, 008"]),
+            ("0,000-00", ["000,0-00", "000,0-05", "000,0-42", "001,2-34", "2,079,460,0-01", "12,345,678,9-01", "-001,2-34", "000,0-12", "-000,0-08"]),
+            ("#,###-##", ["-", "-5", "-42", "1,2-34", "2,079,460,0-01", "12,345,678,9-01", "-1,2-34", "-12", "--8"]),
+            ("00-00.00-00", ["00-00.00-00", "00-05.00-00", "00-42.00-00", "12-34.00-00", "20794600-01.00-00", "123456789-01.00-00", "-12-34.00-00", "00-12.34-50", "-00-07.50-00"]),
+            ("00-00E+00", ["00-00E+00", "50-00E-03", "42-00E-02", "12-34E+00", "20-79E+06", "12-35E+07", "-12-34E+00", "12-35E-02", "-75-00E-03"]),
+            ("0-0%", ["0-0%", "50-0%", "420-0%", "12340-0%", "20794600010-0%", "123456789010-0%", "-12340-0%", "123-5%", "-75-0%"]),
+            ("##\" x \"##", [" x ", " x 5", " x 42", "12 x 34", "20794600 x 01", "123456789 x 01", "-12 x 34", " x 12", "- x 8"]),
+            ("\\A0\\B0", ["A0B0", "A0B5", "A4B2", "A123B4", "A207946000B1", "A1234567890B1", "-A123B4", "A1B2", "-A0B8"]),
+            ("(#) #", ["() ", "() 5", "(4) 2", "(123) 4", "(207946000) 1", "(1234567890) 1", "-(123) 4", "(1) 2", "-() 8"]),
+            ("# ##0.00", [" 0.00", " 5.00", " 42.00", "1 234.00", "2079460 001.00", "12345678 901.00", "-1 234.00", " 12.35", "- 7.50"]),
+            ("##.##.##", ["..", "5..", "42..", "1234..", "2079460001..", "12345678901..", "-1234..", "12.34.5", "-7.5."]),
+            ("+00 (0) 000", ["+00 (0) 000", "+00 (0) 005", "+00 (0) 042", "+00 (1) 234", "+207946 (0) 001", "+1234567 (8) 901", "-+00 (1) 234", "+00 (0) 012", "-+00 (0) 008"]),
+        ];
+        for (pattern, expected) in cases {
+            for (value, expected) in values.into_iter().zip(expected) {
+                let shown = format(&Variant::Double(value), Some(&Variant::from(pattern)));
+                assert_eq!(shown, Ok(Variant::from(expected)), "{value} as {pattern}");
+            }
+        }
+    }
+
     use super::*;
 
     fn f(value: Variant, fmt: &str) -> String {

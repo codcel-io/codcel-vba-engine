@@ -1,0 +1,1624 @@
+# Excel's saved results for the holiday-arrays VBA test workbook. Generated; don't edit.
+sheet	holiday-arrays	237	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	c1
+cell	B2	s	WithHolidays
+cell	C2	s	WorkDay
+cell	D2	s	dates
+cell	E2	b	FALSE
+cell	F2	s	Double 46120
+cell	A3	s	c2
+cell	B3	s	WithHolidays
+cell	C3	s	WorkDay
+cell	D3	s	dates
+cell	E3	b	TRUE
+cell	F3	s	Double 46120
+cell	A4	s	c3
+cell	B4	s	WithHolidays
+cell	C4	s	WorkDay
+cell	D4	s	doubles
+cell	E4	b	FALSE
+cell	F4	s	Double 46122
+cell	A5	s	c4
+cell	B5	s	WithHolidays
+cell	C5	s	WorkDay
+cell	D5	s	doubles
+cell	E5	b	TRUE
+cell	F5	s	Double 46122
+cell	A6	s	c5
+cell	B6	s	WithHolidays
+cell	C6	s	WorkDay
+cell	D6	s	longs
+cell	E6	b	FALSE
+cell	F6	s	Double 46122
+cell	A7	s	c6
+cell	B7	s	WithHolidays
+cell	C7	s	WorkDay
+cell	D7	s	longs
+cell	E7	b	TRUE
+cell	F7	s	Double 46122
+cell	A8	s	c7
+cell	B8	s	WithHolidays
+cell	C8	s	WorkDay
+cell	D8	s	texts
+cell	E8	b	FALSE
+cell	F8	s	Double 46122
+cell	A9	s	c8
+cell	B9	s	WithHolidays
+cell	C9	s	WorkDay
+cell	D9	s	texts
+cell	E9	b	TRUE
+cell	F9	s	Double 46122
+cell	A10	s	c9
+cell	B10	s	WithHolidays
+cell	C10	s	WorkDay
+cell	D10	s	variants
+cell	E10	b	FALSE
+cell	F10	s	Double 46120
+cell	A11	s	c10
+cell	B11	s	WithHolidays
+cell	C11	s	WorkDay
+cell	D11	s	variants
+cell	E11	b	TRUE
+cell	F11	s	Double 46120
+cell	A12	s	c11
+cell	B12	s	WithHolidays
+cell	C12	s	WorkDay
+cell	D12	s	Array of dates
+cell	E12	b	FALSE
+cell	F12	s	Double 46120
+cell	A13	s	c12
+cell	B13	s	WithHolidays
+cell	C13	s	WorkDay
+cell	D13	s	Array of dates
+cell	E13	b	TRUE
+cell	F13	s	Double 46120
+cell	A14	s	c13
+cell	B14	s	WithHolidays
+cell	C14	s	WorkDay
+cell	D14	s	Array of numbers
+cell	E14	b	FALSE
+cell	F14	s	Double 46122
+cell	A15	s	c14
+cell	B15	s	WithHolidays
+cell	C15	s	WorkDay
+cell	D15	s	Array of numbers
+cell	E15	b	TRUE
+cell	F15	s	Double 46122
+cell	A16	s	c15
+cell	B16	s	WithHolidays
+cell	C16	s	WorkDay
+cell	D16	s	Array of texts
+cell	E16	b	FALSE
+cell	F16	s	Double 46122
+cell	A17	s	c16
+cell	B17	s	WithHolidays
+cell	C17	s	WorkDay
+cell	D17	s	Array of texts
+cell	E17	b	TRUE
+cell	F17	s	Double 46122
+cell	A18	s	c17
+cell	B18	s	WithHolidays
+cell	C18	s	WorkDay
+cell	D18	s	Array of both
+cell	E18	b	FALSE
+cell	F18	s	Double 46121
+cell	A19	s	c18
+cell	B19	s	WithHolidays
+cell	C19	s	WorkDay
+cell	D19	s	Array of both
+cell	E19	b	TRUE
+cell	F19	s	Double 46121
+cell	A20	s	c19
+cell	B20	s	WithHolidays
+cell	C20	s	WorkDay
+cell	D20	s	Array of number first
+cell	E20	b	FALSE
+cell	F20	s	Double 46121
+cell	A21	s	c20
+cell	B21	s	WithHolidays
+cell	C21	s	WorkDay
+cell	D21	s	Array of number first
+cell	E21	b	TRUE
+cell	F21	s	Double 46121
+cell	A22	s	c21
+cell	B22	s	WithHolidays
+cell	C22	s	WorkDay
+cell	D22	s	Array of one
+cell	E22	b	FALSE
+cell	F22	s	Double 46120
+cell	A23	s	c22
+cell	B23	s	WithHolidays
+cell	C23	s	WorkDay
+cell	D23	s	Array of one
+cell	E23	b	TRUE
+cell	F23	s	Double 46120
+cell	A24	s	c23
+cell	B24	s	WithHolidays
+cell	C24	s	WorkDay
+cell	D24	s	Array of one number
+cell	E24	b	FALSE
+cell	F24	s	Double 46121
+cell	A25	s	c24
+cell	B25	s	WithHolidays
+cell	C25	s	WorkDay
+cell	D25	s	Array of one number
+cell	E25	b	TRUE
+cell	F25	s	Double 46121
+cell	A26	s	c25
+cell	B26	s	WithHolidays
+cell	C26	s	WorkDay
+cell	D26	s	down
+cell	E26	b	FALSE
+cell	F26	s	Double 46120
+cell	A27	s	c26
+cell	B27	s	WithHolidays
+cell	C27	s	WorkDay
+cell	D27	s	down
+cell	E27	b	TRUE
+cell	F27	s	Double 46120
+cell	A28	s	c27
+cell	B28	s	WithHolidays
+cell	C28	s	WorkDay
+cell	D28	s	down numbers
+cell	E28	b	FALSE
+cell	F28	s	Double 46122
+cell	A29	s	c28
+cell	B29	s	WithHolidays
+cell	C29	s	WorkDay
+cell	D29	s	down numbers
+cell	E29	b	TRUE
+cell	F29	s	Double 46122
+cell	A30	s	c29
+cell	B30	s	WithHolidays
+cell	C30	s	WorkDay
+cell	D30	s	across
+cell	E30	b	FALSE
+cell	F30	s	Double 46120
+cell	A31	s	c30
+cell	B31	s	WithHolidays
+cell	C31	s	WorkDay
+cell	D31	s	across
+cell	E31	b	TRUE
+cell	F31	s	Double 46120
+cell	A32	s	c31
+cell	B32	s	WithHolidays
+cell	C32	s	WorkDay
+cell	D32	s	days
+cell	E32	b	FALSE
+cell	F32	s	Double 46120
+cell	A33	s	c32
+cell	B33	s	WithHolidays
+cell	C33	s	WorkDay
+cell	D33	s	days
+cell	E33	b	TRUE
+cell	F33	s	Double 46120
+cell	A34	s	c33
+cell	B34	s	WithHolidays
+cell	C34	s	WorkDay
+cell	D34	s	one date
+cell	E34	b	FALSE
+cell	F34	s	Double 46121
+cell	A35	s	c34
+cell	B35	s	WithHolidays
+cell	C35	s	WorkDay
+cell	D35	s	one date
+cell	E35	b	TRUE
+cell	F35	s	Double 46121
+cell	A36	s	c35
+cell	B36	s	WithHolidays
+cell	C36	s	WorkDay
+cell	D36	s	one number
+cell	E36	b	FALSE
+cell	F36	s	Double 46121
+cell	A37	s	c36
+cell	B37	s	WithHolidays
+cell	C37	s	WorkDay
+cell	D37	s	one number
+cell	E37	b	TRUE
+cell	F37	s	Double 46121
+cell	A38	s	c37
+cell	B38	s	WithHolidays
+cell	C38	s	WorkDay
+cell	D38	s	one text
+cell	E38	b	FALSE
+cell	F38	s	Double 46121
+cell	A39	s	c38
+cell	B39	s	WithHolidays
+cell	C39	s	WorkDay
+cell	D39	s	one text
+cell	E39	b	TRUE
+cell	F39	s	Double 46121
+cell	A40	s	c39
+cell	B40	s	WithHolidays
+cell	C40	s	WorkDay
+cell	D40	s	value
+cell	E40	b	FALSE
+cell	F40	s	Double 46122
+cell	A41	s	c40
+cell	B41	s	WithHolidays
+cell	C41	s	WorkDay
+cell	D41	s	value
+cell	E41	b	TRUE
+cell	F41	s	Double 46122
+cell	A42	s	c41
+cell	B42	s	WithHolidays
+cell	C42	s	WorkDay
+cell	D42	s	value2
+cell	E42	b	FALSE
+cell	F42	s	Double 46122
+cell	A43	s	c42
+cell	B43	s	WithHolidays
+cell	C43	s	WorkDay
+cell	D43	s	value2
+cell	E43	b	TRUE
+cell	F43	s	Double 46122
+cell	A44	s	c43
+cell	B44	s	WithHolidays
+cell	C44	s	WorkDay
+cell	D44	s	with blanks
+cell	E44	b	FALSE
+cell	F44	s	Double 46121
+cell	A45	s	c44
+cell	B45	s	WithHolidays
+cell	C45	s	WorkDay
+cell	D45	s	with blanks
+cell	E45	b	TRUE
+cell	F45	s	Double 46121
+cell	A46	s	c45
+cell	B46	s	WithHolidays
+cell	C46	s	WorkDay
+cell	D46	s	with a word
+cell	E46	b	FALSE
+cell	F46	s	error 1004
+cell	A47	s	c46
+cell	B47	s	WithHolidays
+cell	C47	s	WorkDay
+cell	D47	s	with a word
+cell	E47	b	TRUE
+cell	F47	s	Error 2015
+cell	A48	s	c47
+cell	B48	s	WithHolidays
+cell	C48	s	WorkDay
+cell	D48	s	with logical
+cell	E48	b	FALSE
+cell	F48	s	error 1004
+cell	A49	s	c48
+cell	B49	s	WithHolidays
+cell	C49	s	WorkDay
+cell	D49	s	with logical
+cell	E49	b	TRUE
+cell	F49	s	Error 2015
+cell	A50	s	c49
+cell	B50	s	WithHolidays
+cell	C50	s	WorkDay
+cell	D50	s	range
+cell	E50	b	FALSE
+cell	F50	s	Double 46122
+cell	A51	s	c50
+cell	B51	s	WithHolidays
+cell	C51	s	WorkDay
+cell	D51	s	range
+cell	E51	b	TRUE
+cell	F51	s	Double 46122
+cell	A52	s	c51
+cell	B52	s	WithHolidays
+cell	C52	s	NetworkDays
+cell	D52	s	dates
+cell	E52	b	FALSE
+cell	F52	s	Double 8
+cell	A53	s	c52
+cell	B53	s	WithHolidays
+cell	C53	s	NetworkDays
+cell	D53	s	dates
+cell	E53	b	TRUE
+cell	F53	s	Double 8
+cell	A54	s	c53
+cell	B54	s	WithHolidays
+cell	C54	s	NetworkDays
+cell	D54	s	doubles
+cell	E54	b	FALSE
+cell	F54	s	Double 6
+cell	A55	s	c54
+cell	B55	s	WithHolidays
+cell	C55	s	NetworkDays
+cell	D55	s	doubles
+cell	E55	b	TRUE
+cell	F55	s	Double 6
+cell	A56	s	c55
+cell	B56	s	WithHolidays
+cell	C56	s	NetworkDays
+cell	D56	s	longs
+cell	E56	b	FALSE
+cell	F56	s	Double 6
+cell	A57	s	c56
+cell	B57	s	WithHolidays
+cell	C57	s	NetworkDays
+cell	D57	s	longs
+cell	E57	b	TRUE
+cell	F57	s	Double 6
+cell	A58	s	c57
+cell	B58	s	WithHolidays
+cell	C58	s	NetworkDays
+cell	D58	s	texts
+cell	E58	b	FALSE
+cell	F58	s	Double 6
+cell	A59	s	c58
+cell	B59	s	WithHolidays
+cell	C59	s	NetworkDays
+cell	D59	s	texts
+cell	E59	b	TRUE
+cell	F59	s	Double 6
+cell	A60	s	c59
+cell	B60	s	WithHolidays
+cell	C60	s	NetworkDays
+cell	D60	s	variants
+cell	E60	b	FALSE
+cell	F60	s	Double 8
+cell	A61	s	c60
+cell	B61	s	WithHolidays
+cell	C61	s	NetworkDays
+cell	D61	s	variants
+cell	E61	b	TRUE
+cell	F61	s	Double 8
+cell	A62	s	c61
+cell	B62	s	WithHolidays
+cell	C62	s	NetworkDays
+cell	D62	s	Array of dates
+cell	E62	b	FALSE
+cell	F62	s	Double 8
+cell	A63	s	c62
+cell	B63	s	WithHolidays
+cell	C63	s	NetworkDays
+cell	D63	s	Array of dates
+cell	E63	b	TRUE
+cell	F63	s	Double 8
+cell	A64	s	c63
+cell	B64	s	WithHolidays
+cell	C64	s	NetworkDays
+cell	D64	s	Array of numbers
+cell	E64	b	FALSE
+cell	F64	s	Double 6
+cell	A65	s	c64
+cell	B65	s	WithHolidays
+cell	C65	s	NetworkDays
+cell	D65	s	Array of numbers
+cell	E65	b	TRUE
+cell	F65	s	Double 6
+cell	A66	s	c65
+cell	B66	s	WithHolidays
+cell	C66	s	NetworkDays
+cell	D66	s	Array of texts
+cell	E66	b	FALSE
+cell	F66	s	Double 6
+cell	A67	s	c66
+cell	B67	s	WithHolidays
+cell	C67	s	NetworkDays
+cell	D67	s	Array of texts
+cell	E67	b	TRUE
+cell	F67	s	Double 6
+cell	A68	s	c67
+cell	B68	s	WithHolidays
+cell	C68	s	NetworkDays
+cell	D68	s	Array of both
+cell	E68	b	FALSE
+cell	F68	s	Double 7
+cell	A69	s	c68
+cell	B69	s	WithHolidays
+cell	C69	s	NetworkDays
+cell	D69	s	Array of both
+cell	E69	b	TRUE
+cell	F69	s	Double 7
+cell	A70	s	c69
+cell	B70	s	WithHolidays
+cell	C70	s	NetworkDays
+cell	D70	s	Array of number first
+cell	E70	b	FALSE
+cell	F70	s	Double 7
+cell	A71	s	c70
+cell	B71	s	WithHolidays
+cell	C71	s	NetworkDays
+cell	D71	s	Array of number first
+cell	E71	b	TRUE
+cell	F71	s	Double 7
+cell	A72	s	c71
+cell	B72	s	WithHolidays
+cell	C72	s	NetworkDays
+cell	D72	s	Array of one
+cell	E72	b	FALSE
+cell	F72	s	Double 8
+cell	A73	s	c72
+cell	B73	s	WithHolidays
+cell	C73	s	NetworkDays
+cell	D73	s	Array of one
+cell	E73	b	TRUE
+cell	F73	s	Double 8
+cell	A74	s	c73
+cell	B74	s	WithHolidays
+cell	C74	s	NetworkDays
+cell	D74	s	Array of one number
+cell	E74	b	FALSE
+cell	F74	s	Double 7
+cell	A75	s	c74
+cell	B75	s	WithHolidays
+cell	C75	s	NetworkDays
+cell	D75	s	Array of one number
+cell	E75	b	TRUE
+cell	F75	s	Double 7
+cell	A76	s	c75
+cell	B76	s	WithHolidays
+cell	C76	s	NetworkDays
+cell	D76	s	down
+cell	E76	b	FALSE
+cell	F76	s	Double 8
+cell	A77	s	c76
+cell	B77	s	WithHolidays
+cell	C77	s	NetworkDays
+cell	D77	s	down
+cell	E77	b	TRUE
+cell	F77	s	Double 8
+cell	A78	s	c77
+cell	B78	s	WithHolidays
+cell	C78	s	NetworkDays
+cell	D78	s	down numbers
+cell	E78	b	FALSE
+cell	F78	s	Double 6
+cell	A79	s	c78
+cell	B79	s	WithHolidays
+cell	C79	s	NetworkDays
+cell	D79	s	down numbers
+cell	E79	b	TRUE
+cell	F79	s	Double 6
+cell	A80	s	c79
+cell	B80	s	WithHolidays
+cell	C80	s	NetworkDays
+cell	D80	s	across
+cell	E80	b	FALSE
+cell	F80	s	Double 8
+cell	A81	s	c80
+cell	B81	s	WithHolidays
+cell	C81	s	NetworkDays
+cell	D81	s	across
+cell	E81	b	TRUE
+cell	F81	s	Double 8
+cell	A82	s	c81
+cell	B82	s	WithHolidays
+cell	C82	s	NetworkDays
+cell	D82	s	days
+cell	E82	b	FALSE
+cell	F82	s	Double 8
+cell	A83	s	c82
+cell	B83	s	WithHolidays
+cell	C83	s	NetworkDays
+cell	D83	s	days
+cell	E83	b	TRUE
+cell	F83	s	Double 8
+cell	A84	s	c83
+cell	B84	s	WithHolidays
+cell	C84	s	NetworkDays
+cell	D84	s	one date
+cell	E84	b	FALSE
+cell	F84	s	Double 7
+cell	A85	s	c84
+cell	B85	s	WithHolidays
+cell	C85	s	NetworkDays
+cell	D85	s	one date
+cell	E85	b	TRUE
+cell	F85	s	Double 7
+cell	A86	s	c85
+cell	B86	s	WithHolidays
+cell	C86	s	NetworkDays
+cell	D86	s	one number
+cell	E86	b	FALSE
+cell	F86	s	Double 7
+cell	A87	s	c86
+cell	B87	s	WithHolidays
+cell	C87	s	NetworkDays
+cell	D87	s	one number
+cell	E87	b	TRUE
+cell	F87	s	Double 7
+cell	A88	s	c87
+cell	B88	s	WithHolidays
+cell	C88	s	NetworkDays
+cell	D88	s	one text
+cell	E88	b	FALSE
+cell	F88	s	Double 7
+cell	A89	s	c88
+cell	B89	s	WithHolidays
+cell	C89	s	NetworkDays
+cell	D89	s	one text
+cell	E89	b	TRUE
+cell	F89	s	Double 7
+cell	A90	s	c89
+cell	B90	s	WithHolidays
+cell	C90	s	NetworkDays
+cell	D90	s	value
+cell	E90	b	FALSE
+cell	F90	s	Double 6
+cell	A91	s	c90
+cell	B91	s	WithHolidays
+cell	C91	s	NetworkDays
+cell	D91	s	value
+cell	E91	b	TRUE
+cell	F91	s	Double 6
+cell	A92	s	c91
+cell	B92	s	WithHolidays
+cell	C92	s	NetworkDays
+cell	D92	s	value2
+cell	E92	b	FALSE
+cell	F92	s	Double 6
+cell	A93	s	c92
+cell	B93	s	WithHolidays
+cell	C93	s	NetworkDays
+cell	D93	s	value2
+cell	E93	b	TRUE
+cell	F93	s	Double 6
+cell	A94	s	c93
+cell	B94	s	WithHolidays
+cell	C94	s	NetworkDays
+cell	D94	s	with blanks
+cell	E94	b	FALSE
+cell	F94	s	Double 7
+cell	A95	s	c94
+cell	B95	s	WithHolidays
+cell	C95	s	NetworkDays
+cell	D95	s	with blanks
+cell	E95	b	TRUE
+cell	F95	s	Double 7
+cell	A96	s	c95
+cell	B96	s	WithHolidays
+cell	C96	s	NetworkDays
+cell	D96	s	with a word
+cell	E96	b	FALSE
+cell	F96	s	error 1004
+cell	A97	s	c96
+cell	B97	s	WithHolidays
+cell	C97	s	NetworkDays
+cell	D97	s	with a word
+cell	E97	b	TRUE
+cell	F97	s	Error 2015
+cell	A98	s	c97
+cell	B98	s	WithHolidays
+cell	C98	s	NetworkDays
+cell	D98	s	with logical
+cell	E98	b	FALSE
+cell	F98	s	error 1004
+cell	A99	s	c98
+cell	B99	s	WithHolidays
+cell	C99	s	NetworkDays
+cell	D99	s	with logical
+cell	E99	b	TRUE
+cell	F99	s	Error 2015
+cell	A100	s	c99
+cell	B100	s	WithHolidays
+cell	C100	s	NetworkDays
+cell	D100	s	range
+cell	E100	b	FALSE
+cell	F100	s	Double 6
+cell	A101	s	c100
+cell	B101	s	WithHolidays
+cell	C101	s	NetworkDays
+cell	D101	s	range
+cell	E101	b	TRUE
+cell	F101	s	Double 6
+cell	A102	s	c101
+cell	B102	s	WithHolidays
+cell	C102	s	WorkDay_Intl
+cell	D102	s	dates
+cell	E102	b	FALSE
+cell	F102	s	Double 46120
+cell	A103	s	c102
+cell	B103	s	WithHolidays
+cell	C103	s	WorkDay_Intl
+cell	D103	s	dates
+cell	E103	b	TRUE
+cell	F103	s	Double 46120
+cell	A104	s	c103
+cell	B104	s	WithHolidays
+cell	C104	s	WorkDay_Intl
+cell	D104	s	doubles
+cell	E104	b	FALSE
+cell	F104	s	Double 46122
+cell	A105	s	c104
+cell	B105	s	WithHolidays
+cell	C105	s	WorkDay_Intl
+cell	D105	s	doubles
+cell	E105	b	TRUE
+cell	F105	s	Double 46122
+cell	A106	s	c105
+cell	B106	s	WithHolidays
+cell	C106	s	WorkDay_Intl
+cell	D106	s	longs
+cell	E106	b	FALSE
+cell	F106	s	Double 46122
+cell	A107	s	c106
+cell	B107	s	WithHolidays
+cell	C107	s	WorkDay_Intl
+cell	D107	s	longs
+cell	E107	b	TRUE
+cell	F107	s	Double 46122
+cell	A108	s	c107
+cell	B108	s	WithHolidays
+cell	C108	s	WorkDay_Intl
+cell	D108	s	texts
+cell	E108	b	FALSE
+cell	F108	s	Double 46122
+cell	A109	s	c108
+cell	B109	s	WithHolidays
+cell	C109	s	WorkDay_Intl
+cell	D109	s	texts
+cell	E109	b	TRUE
+cell	F109	s	Double 46122
+cell	A110	s	c109
+cell	B110	s	WithHolidays
+cell	C110	s	WorkDay_Intl
+cell	D110	s	variants
+cell	E110	b	FALSE
+cell	F110	s	Double 46120
+cell	A111	s	c110
+cell	B111	s	WithHolidays
+cell	C111	s	WorkDay_Intl
+cell	D111	s	variants
+cell	E111	b	TRUE
+cell	F111	s	Double 46120
+cell	A112	s	c111
+cell	B112	s	WithHolidays
+cell	C112	s	WorkDay_Intl
+cell	D112	s	Array of dates
+cell	E112	b	FALSE
+cell	F112	s	Double 46120
+cell	A113	s	c112
+cell	B113	s	WithHolidays
+cell	C113	s	WorkDay_Intl
+cell	D113	s	Array of dates
+cell	E113	b	TRUE
+cell	F113	s	Double 46120
+cell	A114	s	c113
+cell	B114	s	WithHolidays
+cell	C114	s	WorkDay_Intl
+cell	D114	s	Array of numbers
+cell	E114	b	FALSE
+cell	F114	s	Double 46122
+cell	A115	s	c114
+cell	B115	s	WithHolidays
+cell	C115	s	WorkDay_Intl
+cell	D115	s	Array of numbers
+cell	E115	b	TRUE
+cell	F115	s	Double 46122
+cell	A116	s	c115
+cell	B116	s	WithHolidays
+cell	C116	s	WorkDay_Intl
+cell	D116	s	Array of texts
+cell	E116	b	FALSE
+cell	F116	s	Double 46122
+cell	A117	s	c116
+cell	B117	s	WithHolidays
+cell	C117	s	WorkDay_Intl
+cell	D117	s	Array of texts
+cell	E117	b	TRUE
+cell	F117	s	Double 46122
+cell	A118	s	c117
+cell	B118	s	WithHolidays
+cell	C118	s	WorkDay_Intl
+cell	D118	s	Array of both
+cell	E118	b	FALSE
+cell	F118	s	Double 46121
+cell	A119	s	c118
+cell	B119	s	WithHolidays
+cell	C119	s	WorkDay_Intl
+cell	D119	s	Array of both
+cell	E119	b	TRUE
+cell	F119	s	Double 46121
+cell	A120	s	c119
+cell	B120	s	WithHolidays
+cell	C120	s	WorkDay_Intl
+cell	D120	s	Array of number first
+cell	E120	b	FALSE
+cell	F120	s	Double 46121
+cell	A121	s	c120
+cell	B121	s	WithHolidays
+cell	C121	s	WorkDay_Intl
+cell	D121	s	Array of number first
+cell	E121	b	TRUE
+cell	F121	s	Double 46121
+cell	A122	s	c121
+cell	B122	s	WithHolidays
+cell	C122	s	WorkDay_Intl
+cell	D122	s	Array of one
+cell	E122	b	FALSE
+cell	F122	s	Double 46120
+cell	A123	s	c122
+cell	B123	s	WithHolidays
+cell	C123	s	WorkDay_Intl
+cell	D123	s	Array of one
+cell	E123	b	TRUE
+cell	F123	s	Double 46120
+cell	A124	s	c123
+cell	B124	s	WithHolidays
+cell	C124	s	WorkDay_Intl
+cell	D124	s	Array of one number
+cell	E124	b	FALSE
+cell	F124	s	Double 46121
+cell	A125	s	c124
+cell	B125	s	WithHolidays
+cell	C125	s	WorkDay_Intl
+cell	D125	s	Array of one number
+cell	E125	b	TRUE
+cell	F125	s	Double 46121
+cell	A126	s	c125
+cell	B126	s	WithHolidays
+cell	C126	s	WorkDay_Intl
+cell	D126	s	down
+cell	E126	b	FALSE
+cell	F126	s	Double 46120
+cell	A127	s	c126
+cell	B127	s	WithHolidays
+cell	C127	s	WorkDay_Intl
+cell	D127	s	down
+cell	E127	b	TRUE
+cell	F127	s	Double 46120
+cell	A128	s	c127
+cell	B128	s	WithHolidays
+cell	C128	s	WorkDay_Intl
+cell	D128	s	down numbers
+cell	E128	b	FALSE
+cell	F128	s	Double 46122
+cell	A129	s	c128
+cell	B129	s	WithHolidays
+cell	C129	s	WorkDay_Intl
+cell	D129	s	down numbers
+cell	E129	b	TRUE
+cell	F129	s	Double 46122
+cell	A130	s	c129
+cell	B130	s	WithHolidays
+cell	C130	s	WorkDay_Intl
+cell	D130	s	across
+cell	E130	b	FALSE
+cell	F130	s	Double 46120
+cell	A131	s	c130
+cell	B131	s	WithHolidays
+cell	C131	s	WorkDay_Intl
+cell	D131	s	across
+cell	E131	b	TRUE
+cell	F131	s	Double 46120
+cell	A132	s	c131
+cell	B132	s	WithHolidays
+cell	C132	s	WorkDay_Intl
+cell	D132	s	days
+cell	E132	b	FALSE
+cell	F132	s	Double 46120
+cell	A133	s	c132
+cell	B133	s	WithHolidays
+cell	C133	s	WorkDay_Intl
+cell	D133	s	days
+cell	E133	b	TRUE
+cell	F133	s	Double 46120
+cell	A134	s	c133
+cell	B134	s	WithHolidays
+cell	C134	s	WorkDay_Intl
+cell	D134	s	one date
+cell	E134	b	FALSE
+cell	F134	s	Double 46121
+cell	A135	s	c134
+cell	B135	s	WithHolidays
+cell	C135	s	WorkDay_Intl
+cell	D135	s	one date
+cell	E135	b	TRUE
+cell	F135	s	Double 46121
+cell	A136	s	c135
+cell	B136	s	WithHolidays
+cell	C136	s	WorkDay_Intl
+cell	D136	s	one number
+cell	E136	b	FALSE
+cell	F136	s	Double 46121
+cell	A137	s	c136
+cell	B137	s	WithHolidays
+cell	C137	s	WorkDay_Intl
+cell	D137	s	one number
+cell	E137	b	TRUE
+cell	F137	s	Double 46121
+cell	A138	s	c137
+cell	B138	s	WithHolidays
+cell	C138	s	WorkDay_Intl
+cell	D138	s	one text
+cell	E138	b	FALSE
+cell	F138	s	Double 46121
+cell	A139	s	c138
+cell	B139	s	WithHolidays
+cell	C139	s	WorkDay_Intl
+cell	D139	s	one text
+cell	E139	b	TRUE
+cell	F139	s	Double 46121
+cell	A140	s	c139
+cell	B140	s	WithHolidays
+cell	C140	s	WorkDay_Intl
+cell	D140	s	value
+cell	E140	b	FALSE
+cell	F140	s	Double 46122
+cell	A141	s	c140
+cell	B141	s	WithHolidays
+cell	C141	s	WorkDay_Intl
+cell	D141	s	value
+cell	E141	b	TRUE
+cell	F141	s	Double 46122
+cell	A142	s	c141
+cell	B142	s	WithHolidays
+cell	C142	s	WorkDay_Intl
+cell	D142	s	value2
+cell	E142	b	FALSE
+cell	F142	s	Double 46122
+cell	A143	s	c142
+cell	B143	s	WithHolidays
+cell	C143	s	WorkDay_Intl
+cell	D143	s	value2
+cell	E143	b	TRUE
+cell	F143	s	Double 46122
+cell	A144	s	c143
+cell	B144	s	WithHolidays
+cell	C144	s	WorkDay_Intl
+cell	D144	s	with blanks
+cell	E144	b	FALSE
+cell	F144	s	Double 46121
+cell	A145	s	c144
+cell	B145	s	WithHolidays
+cell	C145	s	WorkDay_Intl
+cell	D145	s	with blanks
+cell	E145	b	TRUE
+cell	F145	s	Double 46121
+cell	A146	s	c145
+cell	B146	s	WithHolidays
+cell	C146	s	WorkDay_Intl
+cell	D146	s	with a word
+cell	E146	b	FALSE
+cell	F146	s	error 1004
+cell	A147	s	c146
+cell	B147	s	WithHolidays
+cell	C147	s	WorkDay_Intl
+cell	D147	s	with a word
+cell	E147	b	TRUE
+cell	F147	s	Error 2015
+cell	A148	s	c147
+cell	B148	s	WithHolidays
+cell	C148	s	WorkDay_Intl
+cell	D148	s	with logical
+cell	E148	b	FALSE
+cell	F148	s	error 1004
+cell	A149	s	c148
+cell	B149	s	WithHolidays
+cell	C149	s	WorkDay_Intl
+cell	D149	s	with logical
+cell	E149	b	TRUE
+cell	F149	s	Error 2015
+cell	A150	s	c149
+cell	B150	s	WithHolidays
+cell	C150	s	WorkDay_Intl
+cell	D150	s	range
+cell	E150	b	FALSE
+cell	F150	s	Double 46122
+cell	A151	s	c150
+cell	B151	s	WithHolidays
+cell	C151	s	WorkDay_Intl
+cell	D151	s	range
+cell	E151	b	TRUE
+cell	F151	s	Double 46122
+cell	A152	s	c151
+cell	B152	s	WithHolidays
+cell	C152	s	NetworkDays_Intl
+cell	D152	s	dates
+cell	E152	b	FALSE
+cell	F152	s	Double 8
+cell	A153	s	c152
+cell	B153	s	WithHolidays
+cell	C153	s	NetworkDays_Intl
+cell	D153	s	dates
+cell	E153	b	TRUE
+cell	F153	s	Double 8
+cell	A154	s	c153
+cell	B154	s	WithHolidays
+cell	C154	s	NetworkDays_Intl
+cell	D154	s	doubles
+cell	E154	b	FALSE
+cell	F154	s	Double 6
+cell	A155	s	c154
+cell	B155	s	WithHolidays
+cell	C155	s	NetworkDays_Intl
+cell	D155	s	doubles
+cell	E155	b	TRUE
+cell	F155	s	Double 6
+cell	A156	s	c155
+cell	B156	s	WithHolidays
+cell	C156	s	NetworkDays_Intl
+cell	D156	s	longs
+cell	E156	b	FALSE
+cell	F156	s	Double 6
+cell	A157	s	c156
+cell	B157	s	WithHolidays
+cell	C157	s	NetworkDays_Intl
+cell	D157	s	longs
+cell	E157	b	TRUE
+cell	F157	s	Double 6
+cell	A158	s	c157
+cell	B158	s	WithHolidays
+cell	C158	s	NetworkDays_Intl
+cell	D158	s	texts
+cell	E158	b	FALSE
+cell	F158	s	Double 6
+cell	A159	s	c158
+cell	B159	s	WithHolidays
+cell	C159	s	NetworkDays_Intl
+cell	D159	s	texts
+cell	E159	b	TRUE
+cell	F159	s	Double 6
+cell	A160	s	c159
+cell	B160	s	WithHolidays
+cell	C160	s	NetworkDays_Intl
+cell	D160	s	variants
+cell	E160	b	FALSE
+cell	F160	s	Double 8
+cell	A161	s	c160
+cell	B161	s	WithHolidays
+cell	C161	s	NetworkDays_Intl
+cell	D161	s	variants
+cell	E161	b	TRUE
+cell	F161	s	Double 8
+cell	A162	s	c161
+cell	B162	s	WithHolidays
+cell	C162	s	NetworkDays_Intl
+cell	D162	s	Array of dates
+cell	E162	b	FALSE
+cell	F162	s	Double 8
+cell	A163	s	c162
+cell	B163	s	WithHolidays
+cell	C163	s	NetworkDays_Intl
+cell	D163	s	Array of dates
+cell	E163	b	TRUE
+cell	F163	s	Double 8
+cell	A164	s	c163
+cell	B164	s	WithHolidays
+cell	C164	s	NetworkDays_Intl
+cell	D164	s	Array of numbers
+cell	E164	b	FALSE
+cell	F164	s	Double 6
+cell	A165	s	c164
+cell	B165	s	WithHolidays
+cell	C165	s	NetworkDays_Intl
+cell	D165	s	Array of numbers
+cell	E165	b	TRUE
+cell	F165	s	Double 6
+cell	A166	s	c165
+cell	B166	s	WithHolidays
+cell	C166	s	NetworkDays_Intl
+cell	D166	s	Array of texts
+cell	E166	b	FALSE
+cell	F166	s	Double 6
+cell	A167	s	c166
+cell	B167	s	WithHolidays
+cell	C167	s	NetworkDays_Intl
+cell	D167	s	Array of texts
+cell	E167	b	TRUE
+cell	F167	s	Double 6
+cell	A168	s	c167
+cell	B168	s	WithHolidays
+cell	C168	s	NetworkDays_Intl
+cell	D168	s	Array of both
+cell	E168	b	FALSE
+cell	F168	s	Double 7
+cell	A169	s	c168
+cell	B169	s	WithHolidays
+cell	C169	s	NetworkDays_Intl
+cell	D169	s	Array of both
+cell	E169	b	TRUE
+cell	F169	s	Double 7
+cell	A170	s	c169
+cell	B170	s	WithHolidays
+cell	C170	s	NetworkDays_Intl
+cell	D170	s	Array of number first
+cell	E170	b	FALSE
+cell	F170	s	Double 7
+cell	A171	s	c170
+cell	B171	s	WithHolidays
+cell	C171	s	NetworkDays_Intl
+cell	D171	s	Array of number first
+cell	E171	b	TRUE
+cell	F171	s	Double 7
+cell	A172	s	c171
+cell	B172	s	WithHolidays
+cell	C172	s	NetworkDays_Intl
+cell	D172	s	Array of one
+cell	E172	b	FALSE
+cell	F172	s	Double 8
+cell	A173	s	c172
+cell	B173	s	WithHolidays
+cell	C173	s	NetworkDays_Intl
+cell	D173	s	Array of one
+cell	E173	b	TRUE
+cell	F173	s	Double 8
+cell	A174	s	c173
+cell	B174	s	WithHolidays
+cell	C174	s	NetworkDays_Intl
+cell	D174	s	Array of one number
+cell	E174	b	FALSE
+cell	F174	s	Double 7
+cell	A175	s	c174
+cell	B175	s	WithHolidays
+cell	C175	s	NetworkDays_Intl
+cell	D175	s	Array of one number
+cell	E175	b	TRUE
+cell	F175	s	Double 7
+cell	A176	s	c175
+cell	B176	s	WithHolidays
+cell	C176	s	NetworkDays_Intl
+cell	D176	s	down
+cell	E176	b	FALSE
+cell	F176	s	Double 8
+cell	A177	s	c176
+cell	B177	s	WithHolidays
+cell	C177	s	NetworkDays_Intl
+cell	D177	s	down
+cell	E177	b	TRUE
+cell	F177	s	Double 8
+cell	A178	s	c177
+cell	B178	s	WithHolidays
+cell	C178	s	NetworkDays_Intl
+cell	D178	s	down numbers
+cell	E178	b	FALSE
+cell	F178	s	Double 6
+cell	A179	s	c178
+cell	B179	s	WithHolidays
+cell	C179	s	NetworkDays_Intl
+cell	D179	s	down numbers
+cell	E179	b	TRUE
+cell	F179	s	Double 6
+cell	A180	s	c179
+cell	B180	s	WithHolidays
+cell	C180	s	NetworkDays_Intl
+cell	D180	s	across
+cell	E180	b	FALSE
+cell	F180	s	Double 8
+cell	A181	s	c180
+cell	B181	s	WithHolidays
+cell	C181	s	NetworkDays_Intl
+cell	D181	s	across
+cell	E181	b	TRUE
+cell	F181	s	Double 8
+cell	A182	s	c181
+cell	B182	s	WithHolidays
+cell	C182	s	NetworkDays_Intl
+cell	D182	s	days
+cell	E182	b	FALSE
+cell	F182	s	Double 8
+cell	A183	s	c182
+cell	B183	s	WithHolidays
+cell	C183	s	NetworkDays_Intl
+cell	D183	s	days
+cell	E183	b	TRUE
+cell	F183	s	Double 8
+cell	A184	s	c183
+cell	B184	s	WithHolidays
+cell	C184	s	NetworkDays_Intl
+cell	D184	s	one date
+cell	E184	b	FALSE
+cell	F184	s	Double 7
+cell	A185	s	c184
+cell	B185	s	WithHolidays
+cell	C185	s	NetworkDays_Intl
+cell	D185	s	one date
+cell	E185	b	TRUE
+cell	F185	s	Double 7
+cell	A186	s	c185
+cell	B186	s	WithHolidays
+cell	C186	s	NetworkDays_Intl
+cell	D186	s	one number
+cell	E186	b	FALSE
+cell	F186	s	Double 7
+cell	A187	s	c186
+cell	B187	s	WithHolidays
+cell	C187	s	NetworkDays_Intl
+cell	D187	s	one number
+cell	E187	b	TRUE
+cell	F187	s	Double 7
+cell	A188	s	c187
+cell	B188	s	WithHolidays
+cell	C188	s	NetworkDays_Intl
+cell	D188	s	one text
+cell	E188	b	FALSE
+cell	F188	s	Double 7
+cell	A189	s	c188
+cell	B189	s	WithHolidays
+cell	C189	s	NetworkDays_Intl
+cell	D189	s	one text
+cell	E189	b	TRUE
+cell	F189	s	Double 7
+cell	A190	s	c189
+cell	B190	s	WithHolidays
+cell	C190	s	NetworkDays_Intl
+cell	D190	s	value
+cell	E190	b	FALSE
+cell	F190	s	Double 6
+cell	A191	s	c190
+cell	B191	s	WithHolidays
+cell	C191	s	NetworkDays_Intl
+cell	D191	s	value
+cell	E191	b	TRUE
+cell	F191	s	Double 6
+cell	A192	s	c191
+cell	B192	s	WithHolidays
+cell	C192	s	NetworkDays_Intl
+cell	D192	s	value2
+cell	E192	b	FALSE
+cell	F192	s	Double 6
+cell	A193	s	c192
+cell	B193	s	WithHolidays
+cell	C193	s	NetworkDays_Intl
+cell	D193	s	value2
+cell	E193	b	TRUE
+cell	F193	s	Double 6
+cell	A194	s	c193
+cell	B194	s	WithHolidays
+cell	C194	s	NetworkDays_Intl
+cell	D194	s	with blanks
+cell	E194	b	FALSE
+cell	F194	s	Double 7
+cell	A195	s	c194
+cell	B195	s	WithHolidays
+cell	C195	s	NetworkDays_Intl
+cell	D195	s	with blanks
+cell	E195	b	TRUE
+cell	F195	s	Double 7
+cell	A196	s	c195
+cell	B196	s	WithHolidays
+cell	C196	s	NetworkDays_Intl
+cell	D196	s	with a word
+cell	E196	b	FALSE
+cell	F196	s	error 1004
+cell	A197	s	c196
+cell	B197	s	WithHolidays
+cell	C197	s	NetworkDays_Intl
+cell	D197	s	with a word
+cell	E197	b	TRUE
+cell	F197	s	Error 2015
+cell	A198	s	c197
+cell	B198	s	WithHolidays
+cell	C198	s	NetworkDays_Intl
+cell	D198	s	with logical
+cell	E198	b	FALSE
+cell	F198	s	error 1004
+cell	A199	s	c198
+cell	B199	s	WithHolidays
+cell	C199	s	NetworkDays_Intl
+cell	D199	s	with logical
+cell	E199	b	TRUE
+cell	F199	s	Error 2015
+cell	A200	s	c199
+cell	B200	s	WithHolidays
+cell	C200	s	NetworkDays_Intl
+cell	D200	s	range
+cell	E200	b	FALSE
+cell	F200	s	Double 6
+cell	A201	s	c200
+cell	B201	s	WithHolidays
+cell	C201	s	NetworkDays_Intl
+cell	D201	s	range
+cell	E201	b	TRUE
+cell	F201	s	Double 6
+cell	A202	s	c201
+cell	B202	s	HolidayRead
+cell	C202	n	46126.0
+cell	D202	s	array
+cell	E202	s	error 1004
+cell	A203	s	c202
+cell	B203	s	HolidayRead
+cell	C203	n	46126.0
+cell	D203	s	typed
+cell	E203	s	error 1004
+cell	A204	s	c203
+cell	B204	s	HolidayRead
+cell	C204	n	46126.0
+cell	D204	s	date
+cell	E204	s	74 186
+cell	A205	s	c204
+cell	B205	s	HolidayRead
+cell	C205	n	46126.0
+cell	D205	s	time
+cell	E205	s	error 1004
+cell	A206	s	c205
+cell	B206	s	HolidayRead
+cell	C206	n	46126.0
+cell	D206	s	text
+cell	E206	s	error 1004
+cell	A207	s	c206
+cell	B207	s	HolidayRead
+cell	C207	n	46126.0
+cell	D207	s	us text
+cell	E207	s	74 186
+cell	A208	s	c207
+cell	B208	s	HolidayRead
+cell	C208	n	46147.0
+cell	D208	s	array
+cell	E208	s	75 185
+cell	A209	s	c208
+cell	B209	s	HolidayRead
+cell	C209	n	46147.0
+cell	D209	s	typed
+cell	E209	s	75 185
+cell	A210	s	c209
+cell	B210	s	HolidayRead
+cell	C210	n	46147.0
+cell	D210	s	date
+cell	E210	s	75 185
+cell	A211	s	c210
+cell	B211	s	HolidayRead
+cell	C211	n	46147.0
+cell	D211	s	time
+cell	E211	s	75 185
+cell	A212	s	c211
+cell	B212	s	HolidayRead
+cell	C212	n	46147.0
+cell	D212	s	text
+cell	E212	s	75 185
+cell	A213	s	c212
+cell	B213	s	HolidayRead
+cell	C213	n	46147.0
+cell	D213	s	us text
+cell	E213	s	75 185
+cell	A214	s	c213
+cell	B214	s	HolidayRead
+cell	C214	n	46115.0
+cell	D214	s	array
+cell	E214	s	74 186
+cell	A215	s	c214
+cell	B215	s	HolidayRead
+cell	C215	n	46115.0
+cell	D215	s	typed
+cell	E215	s	74 186
+cell	A216	s	c215
+cell	B216	s	HolidayRead
+cell	C216	n	46115.0
+cell	D216	s	date
+cell	E216	s	74 186
+cell	A217	s	c216
+cell	B217	s	HolidayRead
+cell	C217	n	46115.0
+cell	D217	s	time
+cell	E217	s	74 186
+cell	A218	s	c217
+cell	B218	s	HolidayRead
+cell	C218	n	46115.0
+cell	D218	s	text
+cell	E218	s	74 186
+cell	A219	s	c218
+cell	B219	s	HolidayRead
+cell	C219	n	46115.0
+cell	D219	s	us text
+cell	E219	s	74 186
+cell	A220	s	c219
+cell	B220	s	HolidayRead
+cell	C220	n	46118.0
+cell	D220	s	array
+cell	E220	s	75 185
+cell	A221	s	c220
+cell	B221	s	HolidayRead
+cell	C221	n	46118.0
+cell	D221	s	typed
+cell	E221	s	75 185
+cell	A222	s	c221
+cell	B222	s	HolidayRead
+cell	C222	n	46118.0
+cell	D222	s	date
+cell	E222	s	74 186
+cell	A223	s	c222
+cell	B223	s	HolidayRead
+cell	C223	n	46118.0
+cell	D223	s	time
+cell	E223	s	75 185
+cell	A224	s	c223
+cell	B224	s	HolidayRead
+cell	C224	n	46118.0
+cell	D224	s	text
+cell	E224	s	75 185
+cell	A225	s	c224
+cell	B225	s	HolidayRead
+cell	C225	n	46118.0
+cell	D225	s	us text
+cell	E225	s	74 186
+cell	A226	s	c225
+cell	B226	s	HolidayRead
+cell	C226	n	46300.0
+cell	D226	s	array
+cell	E226	s	75 186
+cell	A227	s	c226
+cell	B227	s	HolidayRead
+cell	C227	n	46300.0
+cell	D227	s	typed
+cell	E227	s	75 186
+cell	A228	s	c227
+cell	B228	s	HolidayRead
+cell	C228	n	46300.0
+cell	D228	s	date
+cell	E228	s	75 185
+cell	A229	s	c228
+cell	B229	s	HolidayRead
+cell	C229	n	46300.0
+cell	D229	s	time
+cell	E229	s	75 186
+cell	A230	s	c229
+cell	B230	s	HolidayRead
+cell	C230	n	46300.0
+cell	D230	s	text
+cell	E230	s	75 186
+cell	A231	s	c230
+cell	B231	s	HolidayRead
+cell	C231	n	46300.0
+cell	D231	s	us text
+cell	E231	s	75 185
+cell	A232	s	c231
+cell	B232	s	HolidayRead
+cell	C232	n	46101.0
+cell	D232	s	array
+cell	E232	s	error 1004
+cell	A233	s	c232
+cell	B233	s	HolidayRead
+cell	C233	n	46101.0
+cell	D233	s	typed
+cell	E233	s	error 1004
+cell	A234	s	c233
+cell	B234	s	HolidayRead
+cell	C234	n	46101.0
+cell	D234	s	date
+cell	E234	s	74 186
+cell	A235	s	c234
+cell	B235	s	HolidayRead
+cell	C235	n	46101.0
+cell	D235	s	time
+cell	E235	s	error 1004
+cell	A236	s	c235
+cell	B236	s	HolidayRead
+cell	C236	n	46101.0
+cell	D236	s	text
+cell	E236	s	error 1004
+cell	A237	s	c236
+cell	B237	s	HolidayRead
+cell	C237	n	46101.0
+cell	D237	s	us text
+cell	E237	s	74 186
+sheet	Data	2	1
+cell	A1	n	46115.0
+cell	A2	n	46118.0
+case	c1	F2	WithHolidays(C2,D2,E2)	s	Double 46120
+case	c2	F3	WithHolidays(C3,D3,E3)	s	Double 46120
+case	c3	F4	WithHolidays(C4,D4,E4)	s	Double 46122
+case	c4	F5	WithHolidays(C5,D5,E5)	s	Double 46122
+case	c5	F6	WithHolidays(C6,D6,E6)	s	Double 46122
+case	c6	F7	WithHolidays(C7,D7,E7)	s	Double 46122
+case	c7	F8	WithHolidays(C8,D8,E8)	s	Double 46122
+case	c8	F9	WithHolidays(C9,D9,E9)	s	Double 46122
+case	c9	F10	WithHolidays(C10,D10,E10)	s	Double 46120
+case	c10	F11	WithHolidays(C11,D11,E11)	s	Double 46120
+case	c11	F12	WithHolidays(C12,D12,E12)	s	Double 46120
+case	c12	F13	WithHolidays(C13,D13,E13)	s	Double 46120
+case	c13	F14	WithHolidays(C14,D14,E14)	s	Double 46122
+case	c14	F15	WithHolidays(C15,D15,E15)	s	Double 46122
+case	c15	F16	WithHolidays(C16,D16,E16)	s	Double 46122
+case	c16	F17	WithHolidays(C17,D17,E17)	s	Double 46122
+case	c17	F18	WithHolidays(C18,D18,E18)	s	Double 46121
+case	c18	F19	WithHolidays(C19,D19,E19)	s	Double 46121
+case	c19	F20	WithHolidays(C20,D20,E20)	s	Double 46121
+case	c20	F21	WithHolidays(C21,D21,E21)	s	Double 46121
+case	c21	F22	WithHolidays(C22,D22,E22)	s	Double 46120
+case	c22	F23	WithHolidays(C23,D23,E23)	s	Double 46120
+case	c23	F24	WithHolidays(C24,D24,E24)	s	Double 46121
+case	c24	F25	WithHolidays(C25,D25,E25)	s	Double 46121
+case	c25	F26	WithHolidays(C26,D26,E26)	s	Double 46120
+case	c26	F27	WithHolidays(C27,D27,E27)	s	Double 46120
+case	c27	F28	WithHolidays(C28,D28,E28)	s	Double 46122
+case	c28	F29	WithHolidays(C29,D29,E29)	s	Double 46122
+case	c29	F30	WithHolidays(C30,D30,E30)	s	Double 46120
+case	c30	F31	WithHolidays(C31,D31,E31)	s	Double 46120
+case	c31	F32	WithHolidays(C32,D32,E32)	s	Double 46120
+case	c32	F33	WithHolidays(C33,D33,E33)	s	Double 46120
+case	c33	F34	WithHolidays(C34,D34,E34)	s	Double 46121
+case	c34	F35	WithHolidays(C35,D35,E35)	s	Double 46121
+case	c35	F36	WithHolidays(C36,D36,E36)	s	Double 46121
+case	c36	F37	WithHolidays(C37,D37,E37)	s	Double 46121
+case	c37	F38	WithHolidays(C38,D38,E38)	s	Double 46121
+case	c38	F39	WithHolidays(C39,D39,E39)	s	Double 46121
+case	c39	F40	WithHolidays(C40,D40,E40)	s	Double 46122
+case	c40	F41	WithHolidays(C41,D41,E41)	s	Double 46122
+case	c41	F42	WithHolidays(C42,D42,E42)	s	Double 46122
+case	c42	F43	WithHolidays(C43,D43,E43)	s	Double 46122
+case	c43	F44	WithHolidays(C44,D44,E44)	s	Double 46121
+case	c44	F45	WithHolidays(C45,D45,E45)	s	Double 46121
+case	c45	F46	WithHolidays(C46,D46,E46)	s	error 1004
+case	c46	F47	WithHolidays(C47,D47,E47)	s	Error 2015
+case	c47	F48	WithHolidays(C48,D48,E48)	s	error 1004
+case	c48	F49	WithHolidays(C49,D49,E49)	s	Error 2015
+case	c49	F50	WithHolidays(C50,D50,E50)	s	Double 46122
+case	c50	F51	WithHolidays(C51,D51,E51)	s	Double 46122
+case	c51	F52	WithHolidays(C52,D52,E52)	s	Double 8
+case	c52	F53	WithHolidays(C53,D53,E53)	s	Double 8
+case	c53	F54	WithHolidays(C54,D54,E54)	s	Double 6
+case	c54	F55	WithHolidays(C55,D55,E55)	s	Double 6
+case	c55	F56	WithHolidays(C56,D56,E56)	s	Double 6
+case	c56	F57	WithHolidays(C57,D57,E57)	s	Double 6
+case	c57	F58	WithHolidays(C58,D58,E58)	s	Double 6
+case	c58	F59	WithHolidays(C59,D59,E59)	s	Double 6
+case	c59	F60	WithHolidays(C60,D60,E60)	s	Double 8
+case	c60	F61	WithHolidays(C61,D61,E61)	s	Double 8
+case	c61	F62	WithHolidays(C62,D62,E62)	s	Double 8
+case	c62	F63	WithHolidays(C63,D63,E63)	s	Double 8
+case	c63	F64	WithHolidays(C64,D64,E64)	s	Double 6
+case	c64	F65	WithHolidays(C65,D65,E65)	s	Double 6
+case	c65	F66	WithHolidays(C66,D66,E66)	s	Double 6
+case	c66	F67	WithHolidays(C67,D67,E67)	s	Double 6
+case	c67	F68	WithHolidays(C68,D68,E68)	s	Double 7
+case	c68	F69	WithHolidays(C69,D69,E69)	s	Double 7
+case	c69	F70	WithHolidays(C70,D70,E70)	s	Double 7
+case	c70	F71	WithHolidays(C71,D71,E71)	s	Double 7
+case	c71	F72	WithHolidays(C72,D72,E72)	s	Double 8
+case	c72	F73	WithHolidays(C73,D73,E73)	s	Double 8
+case	c73	F74	WithHolidays(C74,D74,E74)	s	Double 7
+case	c74	F75	WithHolidays(C75,D75,E75)	s	Double 7
+case	c75	F76	WithHolidays(C76,D76,E76)	s	Double 8
+case	c76	F77	WithHolidays(C77,D77,E77)	s	Double 8
+case	c77	F78	WithHolidays(C78,D78,E78)	s	Double 6
+case	c78	F79	WithHolidays(C79,D79,E79)	s	Double 6
+case	c79	F80	WithHolidays(C80,D80,E80)	s	Double 8
+case	c80	F81	WithHolidays(C81,D81,E81)	s	Double 8
+case	c81	F82	WithHolidays(C82,D82,E82)	s	Double 8
+case	c82	F83	WithHolidays(C83,D83,E83)	s	Double 8
+case	c83	F84	WithHolidays(C84,D84,E84)	s	Double 7
+case	c84	F85	WithHolidays(C85,D85,E85)	s	Double 7
+case	c85	F86	WithHolidays(C86,D86,E86)	s	Double 7
+case	c86	F87	WithHolidays(C87,D87,E87)	s	Double 7
+case	c87	F88	WithHolidays(C88,D88,E88)	s	Double 7
+case	c88	F89	WithHolidays(C89,D89,E89)	s	Double 7
+case	c89	F90	WithHolidays(C90,D90,E90)	s	Double 6
+case	c90	F91	WithHolidays(C91,D91,E91)	s	Double 6
+case	c91	F92	WithHolidays(C92,D92,E92)	s	Double 6
+case	c92	F93	WithHolidays(C93,D93,E93)	s	Double 6
+case	c93	F94	WithHolidays(C94,D94,E94)	s	Double 7
+case	c94	F95	WithHolidays(C95,D95,E95)	s	Double 7
+case	c95	F96	WithHolidays(C96,D96,E96)	s	error 1004
+case	c96	F97	WithHolidays(C97,D97,E97)	s	Error 2015
+case	c97	F98	WithHolidays(C98,D98,E98)	s	error 1004
+case	c98	F99	WithHolidays(C99,D99,E99)	s	Error 2015
+case	c99	F100	WithHolidays(C100,D100,E100)	s	Double 6
+case	c100	F101	WithHolidays(C101,D101,E101)	s	Double 6
+case	c101	F102	WithHolidays(C102,D102,E102)	s	Double 46120
+case	c102	F103	WithHolidays(C103,D103,E103)	s	Double 46120
+case	c103	F104	WithHolidays(C104,D104,E104)	s	Double 46122
+case	c104	F105	WithHolidays(C105,D105,E105)	s	Double 46122
+case	c105	F106	WithHolidays(C106,D106,E106)	s	Double 46122
+case	c106	F107	WithHolidays(C107,D107,E107)	s	Double 46122
+case	c107	F108	WithHolidays(C108,D108,E108)	s	Double 46122
+case	c108	F109	WithHolidays(C109,D109,E109)	s	Double 46122
+case	c109	F110	WithHolidays(C110,D110,E110)	s	Double 46120
+case	c110	F111	WithHolidays(C111,D111,E111)	s	Double 46120
+case	c111	F112	WithHolidays(C112,D112,E112)	s	Double 46120
+case	c112	F113	WithHolidays(C113,D113,E113)	s	Double 46120
+case	c113	F114	WithHolidays(C114,D114,E114)	s	Double 46122
+case	c114	F115	WithHolidays(C115,D115,E115)	s	Double 46122
+case	c115	F116	WithHolidays(C116,D116,E116)	s	Double 46122
+case	c116	F117	WithHolidays(C117,D117,E117)	s	Double 46122
+case	c117	F118	WithHolidays(C118,D118,E118)	s	Double 46121
+case	c118	F119	WithHolidays(C119,D119,E119)	s	Double 46121
+case	c119	F120	WithHolidays(C120,D120,E120)	s	Double 46121
+case	c120	F121	WithHolidays(C121,D121,E121)	s	Double 46121
+case	c121	F122	WithHolidays(C122,D122,E122)	s	Double 46120
+case	c122	F123	WithHolidays(C123,D123,E123)	s	Double 46120
+case	c123	F124	WithHolidays(C124,D124,E124)	s	Double 46121
+case	c124	F125	WithHolidays(C125,D125,E125)	s	Double 46121
+case	c125	F126	WithHolidays(C126,D126,E126)	s	Double 46120
+case	c126	F127	WithHolidays(C127,D127,E127)	s	Double 46120
+case	c127	F128	WithHolidays(C128,D128,E128)	s	Double 46122
+case	c128	F129	WithHolidays(C129,D129,E129)	s	Double 46122
+case	c129	F130	WithHolidays(C130,D130,E130)	s	Double 46120
+case	c130	F131	WithHolidays(C131,D131,E131)	s	Double 46120
+case	c131	F132	WithHolidays(C132,D132,E132)	s	Double 46120
+case	c132	F133	WithHolidays(C133,D133,E133)	s	Double 46120
+case	c133	F134	WithHolidays(C134,D134,E134)	s	Double 46121
+case	c134	F135	WithHolidays(C135,D135,E135)	s	Double 46121
+case	c135	F136	WithHolidays(C136,D136,E136)	s	Double 46121
+case	c136	F137	WithHolidays(C137,D137,E137)	s	Double 46121
+case	c137	F138	WithHolidays(C138,D138,E138)	s	Double 46121
+case	c138	F139	WithHolidays(C139,D139,E139)	s	Double 46121
+case	c139	F140	WithHolidays(C140,D140,E140)	s	Double 46122
+case	c140	F141	WithHolidays(C141,D141,E141)	s	Double 46122
+case	c141	F142	WithHolidays(C142,D142,E142)	s	Double 46122
+case	c142	F143	WithHolidays(C143,D143,E143)	s	Double 46122
+case	c143	F144	WithHolidays(C144,D144,E144)	s	Double 46121
+case	c144	F145	WithHolidays(C145,D145,E145)	s	Double 46121
+case	c145	F146	WithHolidays(C146,D146,E146)	s	error 1004
+case	c146	F147	WithHolidays(C147,D147,E147)	s	Error 2015
+case	c147	F148	WithHolidays(C148,D148,E148)	s	error 1004
+case	c148	F149	WithHolidays(C149,D149,E149)	s	Error 2015
+case	c149	F150	WithHolidays(C150,D150,E150)	s	Double 46122
+case	c150	F151	WithHolidays(C151,D151,E151)	s	Double 46122
+case	c151	F152	WithHolidays(C152,D152,E152)	s	Double 8
+case	c152	F153	WithHolidays(C153,D153,E153)	s	Double 8
+case	c153	F154	WithHolidays(C154,D154,E154)	s	Double 6
+case	c154	F155	WithHolidays(C155,D155,E155)	s	Double 6
+case	c155	F156	WithHolidays(C156,D156,E156)	s	Double 6
+case	c156	F157	WithHolidays(C157,D157,E157)	s	Double 6
+case	c157	F158	WithHolidays(C158,D158,E158)	s	Double 6
+case	c158	F159	WithHolidays(C159,D159,E159)	s	Double 6
+case	c159	F160	WithHolidays(C160,D160,E160)	s	Double 8
+case	c160	F161	WithHolidays(C161,D161,E161)	s	Double 8
+case	c161	F162	WithHolidays(C162,D162,E162)	s	Double 8
+case	c162	F163	WithHolidays(C163,D163,E163)	s	Double 8
+case	c163	F164	WithHolidays(C164,D164,E164)	s	Double 6
+case	c164	F165	WithHolidays(C165,D165,E165)	s	Double 6
+case	c165	F166	WithHolidays(C166,D166,E166)	s	Double 6
+case	c166	F167	WithHolidays(C167,D167,E167)	s	Double 6
+case	c167	F168	WithHolidays(C168,D168,E168)	s	Double 7
+case	c168	F169	WithHolidays(C169,D169,E169)	s	Double 7
+case	c169	F170	WithHolidays(C170,D170,E170)	s	Double 7
+case	c170	F171	WithHolidays(C171,D171,E171)	s	Double 7
+case	c171	F172	WithHolidays(C172,D172,E172)	s	Double 8
+case	c172	F173	WithHolidays(C173,D173,E173)	s	Double 8
+case	c173	F174	WithHolidays(C174,D174,E174)	s	Double 7
+case	c174	F175	WithHolidays(C175,D175,E175)	s	Double 7
+case	c175	F176	WithHolidays(C176,D176,E176)	s	Double 8
+case	c176	F177	WithHolidays(C177,D177,E177)	s	Double 8
+case	c177	F178	WithHolidays(C178,D178,E178)	s	Double 6
+case	c178	F179	WithHolidays(C179,D179,E179)	s	Double 6
+case	c179	F180	WithHolidays(C180,D180,E180)	s	Double 8
+case	c180	F181	WithHolidays(C181,D181,E181)	s	Double 8
+case	c181	F182	WithHolidays(C182,D182,E182)	s	Double 8
+case	c182	F183	WithHolidays(C183,D183,E183)	s	Double 8
+case	c183	F184	WithHolidays(C184,D184,E184)	s	Double 7
+case	c184	F185	WithHolidays(C185,D185,E185)	s	Double 7
+case	c185	F186	WithHolidays(C186,D186,E186)	s	Double 7
+case	c186	F187	WithHolidays(C187,D187,E187)	s	Double 7
+case	c187	F188	WithHolidays(C188,D188,E188)	s	Double 7
+case	c188	F189	WithHolidays(C189,D189,E189)	s	Double 7
+case	c189	F190	WithHolidays(C190,D190,E190)	s	Double 6
+case	c190	F191	WithHolidays(C191,D191,E191)	s	Double 6
+case	c191	F192	WithHolidays(C192,D192,E192)	s	Double 6
+case	c192	F193	WithHolidays(C193,D193,E193)	s	Double 6
+case	c193	F194	WithHolidays(C194,D194,E194)	s	Double 7
+case	c194	F195	WithHolidays(C195,D195,E195)	s	Double 7
+case	c195	F196	WithHolidays(C196,D196,E196)	s	error 1004
+case	c196	F197	WithHolidays(C197,D197,E197)	s	Error 2015
+case	c197	F198	WithHolidays(C198,D198,E198)	s	error 1004
+case	c198	F199	WithHolidays(C199,D199,E199)	s	Error 2015
+case	c199	F200	WithHolidays(C200,D200,E200)	s	Double 6
+case	c200	F201	WithHolidays(C201,D201,E201)	s	Double 6
+case	c201	E202	HolidayRead(C202,D202)	s	error 1004
+case	c202	E203	HolidayRead(C203,D203)	s	error 1004
+case	c203	E204	HolidayRead(C204,D204)	s	74 186
+case	c204	E205	HolidayRead(C205,D205)	s	error 1004
+case	c205	E206	HolidayRead(C206,D206)	s	error 1004
+case	c206	E207	HolidayRead(C207,D207)	s	74 186
+case	c207	E208	HolidayRead(C208,D208)	s	75 185
+case	c208	E209	HolidayRead(C209,D209)	s	75 185
+case	c209	E210	HolidayRead(C210,D210)	s	75 185
+case	c210	E211	HolidayRead(C211,D211)	s	75 185
+case	c211	E212	HolidayRead(C212,D212)	s	75 185
+case	c212	E213	HolidayRead(C213,D213)	s	75 185
+case	c213	E214	HolidayRead(C214,D214)	s	74 186
+case	c214	E215	HolidayRead(C215,D215)	s	74 186
+case	c215	E216	HolidayRead(C216,D216)	s	74 186
+case	c216	E217	HolidayRead(C217,D217)	s	74 186
+case	c217	E218	HolidayRead(C218,D218)	s	74 186
+case	c218	E219	HolidayRead(C219,D219)	s	74 186
+case	c219	E220	HolidayRead(C220,D220)	s	75 185
+case	c220	E221	HolidayRead(C221,D221)	s	75 185
+case	c221	E222	HolidayRead(C222,D222)	s	74 186
+case	c222	E223	HolidayRead(C223,D223)	s	75 185
+case	c223	E224	HolidayRead(C224,D224)	s	75 185
+case	c224	E225	HolidayRead(C225,D225)	s	74 186
+case	c225	E226	HolidayRead(C226,D226)	s	75 186
+case	c226	E227	HolidayRead(C227,D227)	s	75 186
+case	c227	E228	HolidayRead(C228,D228)	s	75 185
+case	c228	E229	HolidayRead(C229,D229)	s	75 186
+case	c229	E230	HolidayRead(C230,D230)	s	75 186
+case	c230	E231	HolidayRead(C231,D231)	s	75 185
+case	c231	E232	HolidayRead(C232,D232)	s	error 1004
+case	c232	E233	HolidayRead(C233,D233)	s	error 1004
+case	c233	E234	HolidayRead(C234,D234)	s	74 186
+case	c234	E235	HolidayRead(C235,D235)	s	error 1004
+case	c235	E236	HolidayRead(C236,D236)	s	error 1004
+case	c236	E237	HolidayRead(C237,D237)	s	74 186

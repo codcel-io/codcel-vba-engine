@@ -1,6 +1,7 @@
 //! `AutoFilter`, and which rows and columns are hidden. While a filter is on, most of what a macro
 //! does to several cells is done to those that show; when none of them does, to all.
 
+use super::faces::Shade;
 use super::moves::{areas, failed, is_one, LAST_COLUMN, LAST_ROW};
 use super::select::whole;
 use super::shift::Shift;
@@ -22,7 +23,11 @@ const BOTTOM: i32 = 4;
 const TOP_PERCENT: i32 = 5;
 const BOTTOM_PERCENT: i32 = 6;
 const VALUES: i32 = 7;
+const CELL_COLOR: i32 = 8;
+const FONT_COLOR: i32 = 9;
 const DYNAMIC: i32 = 11;
+const NO_FILL: i32 = 12;
+const AUTOMATIC_FONT: i32 = 13;
 const ABOVE_AVERAGE: i32 = 33;
 const BELOW_AVERAGE: i32 = 34;
 
@@ -115,6 +120,8 @@ enum Criterion {
     Texts { texts: HashSet<String>, dates: bool },
     Most { count: f64, percent: bool, bottom: bool },
     Average { above: bool },
+    /// Cells with a colour.
+    Shade(Shade),
 }
 
 /// The filter of a sheet or of a table.
@@ -443,6 +450,16 @@ impl Criterion {
     /// `Criteria1`, `Operator` and `Criteria2`; None shows every row.
     fn read(first: Option<Variant>, operator: i32, second: Option<Variant>) -> VbaResult<Option<Criterion>> {
         let refused = || failed("Codcel can't filter by this Operator");
+        let shade = match (operator, &first) {
+            (NO_FILL, _) => Some(Shade::NoFill),
+            (AUTOMATIC_FONT, _) => Some(Shade::AutomaticInk),
+            (CELL_COLOR | FONT_COLOR, None) => Some(Shade::None),
+            (CELL_COLOR | FONT_COLOR, Some(color)) => Some(Shade::of(operator == FONT_COLOR, c_dbl(&color.default_value())?)),
+            _ => None,
+        };
+        if let Some(shade) = shade {
+            return Ok(Some(Criterion::Shade(shade)));
+        }
         let first = match (first, operator) {
             (None, AND | OR) if second.is_none() => return Ok(None),
             (None, _) => return Err(refused()),
@@ -515,6 +532,8 @@ impl Criterion {
             return Err(failed("Codcel can't filter dates by one as text, which depends on the region: give CLng of the date, with >= and <="));
         }
         Ok(match self {
+            // `apply_filter` looks at the cells for it.
+            Criterion::Shade(_) => vec![false; cells.len()],
             Criterion::Tests { tests, any, .. } => {
                 let passes = |(value, shown): &(Variant, String)| {
                     let mut each = tests.iter().map(|(test, fails)| test.passes(value, shown) != *fails);
@@ -750,6 +769,11 @@ impl LiveSheet {
         let (top, left, bottom, _) = filter.area;
         let mut shows = vec![true; (bottom - top) as usize];
         for (field, criterion) in &filter.fields {
+            if let Criterion::Shade(shade) = criterion {
+                let has = self.book.have_shade(self.at, *shade, (top + 1..=bottom).map(|row| (row, left + field)))?;
+                shows.iter_mut().zip(has).for_each(|(shows, has)| *shows &= has);
+                continue;
+            }
             let of_all = matches!(criterion, Criterion::Most { .. } | Criterion::Average { .. });
             let mut cells = Vec::with_capacity(shows.len());
             for row in top + 1..=bottom {

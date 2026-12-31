@@ -1,0 +1,2754 @@
+# Excel's saved results for the declared-comparisons VBA test workbook. Generated; don't edit.
+sheet	declared-comparisons	437	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	c1
+cell	B2	s	Sides
+cell	C2	s	range Data!A1
+cell	D2	s	9
+cell	E2	s	variant, string
+cell	F2	s	<
+cell	A3	s	c2
+cell	B3	s	Sides
+cell	C3	s	range Data!A1
+cell	D3	s	10
+cell	E3	s	variant, string
+cell	F3	s	=
+cell	A4	s	c3
+cell	B4	s	Sides
+cell	C4	s	range Data!A1
+cell	D4	s	x
+cell	E4	s	variant, string
+cell	F4	s	<
+cell	A5	s	c4
+cell	B5	s	Sides
+cell	C5	s	range Data!A1
+cell	D5	s	10.0
+cell	E5	s	variant, string
+cell	F5	s	<
+cell	A6	s	c5
+cell	B6	s	Sides
+cell	C6	s	range Data!B1
+cell	D6	s	9
+cell	E6	s	variant, string
+cell	F6	s	<
+cell	A7	s	c6
+cell	B7	s	Sides
+cell	C7	s	range Data!B1
+cell	D7	s	10
+cell	E7	s	variant, string
+cell	F7	s	=
+cell	A8	s	c7
+cell	B8	s	Sides
+cell	C8	s	range Data!B1
+cell	D8	s	x
+cell	E8	s	variant, string
+cell	F8	s	<
+cell	A9	s	c8
+cell	B9	s	Sides
+cell	C9	s	range Data!D1
+cell	D9	s	True
+cell	E9	s	variant, string
+cell	F9	s	=
+cell	A10	s	c9
+cell	B10	s	Sides
+cell	C10	s	range Data!E1
+cell	D10	s	.5
+cell	E10	s	variant, string
+cell	F10	s	>
+cell	A11	s	c10
+cell	B11	s	Sides
+cell	C11	s	range Data!E1
+cell	D11	s	0.5
+cell	E11	s	variant, string
+cell	F11	s	=
+cell	A12	s	c11
+cell	B12	s	Sides
+cell	C12	s	range Data!F1
+cell	D12	s	
+cell	E12	s	variant, string
+cell	F12	s	=
+cell	A13	s	c12
+cell	B13	s	Sides
+cell	C13	s	range Data!F1
+cell	D13	s	0
+cell	E13	s	variant, string
+cell	F13	s	<
+cell	A14	s	c13
+cell	B14	s	Sides
+cell	C14	s	range Data!C2
+cell	D14	s	-3
+cell	E14	s	variant, string
+cell	F14	s	=
+cell	A15	s	c14
+cell	B15	s	Sides
+cell	C15	s	range Data!C2
+cell	D15	s	2
+cell	E15	s	variant, string
+cell	F15	s	<
+cell	A16	s	c15
+cell	B16	s	Sides
+cell	C16	s	range Data!C2
+cell	D16	s	!
+cell	E16	s	variant, string
+cell	F16	s	>
+cell	A17	s	c16
+cell	B17	s	Sides
+cell	C17	s	range Data!C2
+cell	D17	s	 
+cell	E17	s	variant, string
+cell	F17	s	>
+cell	A18	s	c17
+cell	B18	s	Sides
+cell	C18	s	range Data!C2
+cell	D18	s	(5)
+cell	E18	s	variant, string
+cell	F18	s	>
+cell	A19	s	c18
+cell	B19	s	Sides
+cell	C19	s	range Data!C2
+cell	D19	s	1,000
+cell	E19	s	variant, string
+cell	F19	s	<
+cell	A20	s	c19
+cell	B20	s	Sides
+cell	C20	s	range Data!C2
+cell	D20	s	-3.0
+cell	E20	s	variant, string
+cell	F20	s	<
+cell	A21	s	c20
+cell	B21	s	Sides
+cell	C21	s	range Data!A1
+cell	D21	s	9
+cell	E21	s	string, variant
+cell	F21	s	>
+cell	A22	s	c21
+cell	B22	s	Sides
+cell	C22	s	range Data!A1
+cell	D22	s	10
+cell	E22	s	string, variant
+cell	F22	s	=
+cell	A23	s	c22
+cell	B23	s	Sides
+cell	C23	s	range Data!A1
+cell	D23	s	x
+cell	E23	s	string, variant
+cell	F23	s	>
+cell	A24	s	c23
+cell	B24	s	Sides
+cell	C24	s	range Data!A1
+cell	D24	s	10.0
+cell	E24	s	string, variant
+cell	F24	s	>
+cell	A25	s	c24
+cell	B25	s	Sides
+cell	C25	s	range Data!B1
+cell	D25	s	9
+cell	E25	s	string, variant
+cell	F25	s	>
+cell	A26	s	c25
+cell	B26	s	Sides
+cell	C26	s	range Data!B1
+cell	D26	s	10
+cell	E26	s	string, variant
+cell	F26	s	=
+cell	A27	s	c26
+cell	B27	s	Sides
+cell	C27	s	range Data!B1
+cell	D27	s	x
+cell	E27	s	string, variant
+cell	F27	s	>
+cell	A28	s	c27
+cell	B28	s	Sides
+cell	C28	s	range Data!D1
+cell	D28	s	True
+cell	E28	s	string, variant
+cell	F28	s	=
+cell	A29	s	c28
+cell	B29	s	Sides
+cell	C29	s	range Data!E1
+cell	D29	s	.5
+cell	E29	s	string, variant
+cell	F29	s	<
+cell	A30	s	c29
+cell	B30	s	Sides
+cell	C30	s	range Data!E1
+cell	D30	s	0.5
+cell	E30	s	string, variant
+cell	F30	s	=
+cell	A31	s	c30
+cell	B31	s	Sides
+cell	C31	s	range Data!F1
+cell	D31	s	
+cell	E31	s	string, variant
+cell	F31	s	=
+cell	A32	s	c31
+cell	B32	s	Sides
+cell	C32	s	range Data!F1
+cell	D32	s	0
+cell	E32	s	string, variant
+cell	F32	s	>
+cell	A33	s	c32
+cell	B33	s	Sides
+cell	C33	s	range Data!C2
+cell	D33	s	-3
+cell	E33	s	string, variant
+cell	F33	s	=
+cell	A34	s	c33
+cell	B34	s	Sides
+cell	C34	s	range Data!C2
+cell	D34	s	2
+cell	E34	s	string, variant
+cell	F34	s	>
+cell	A35	s	c34
+cell	B35	s	Sides
+cell	C35	s	range Data!C2
+cell	D35	s	!
+cell	E35	s	string, variant
+cell	F35	s	<
+cell	A36	s	c35
+cell	B36	s	Sides
+cell	C36	s	range Data!C2
+cell	D36	s	 
+cell	E36	s	string, variant
+cell	F36	s	<
+cell	A37	s	c36
+cell	B37	s	Sides
+cell	C37	s	range Data!C2
+cell	D37	s	(5)
+cell	E37	s	string, variant
+cell	F37	s	<
+cell	A38	s	c37
+cell	B38	s	Sides
+cell	C38	s	range Data!C2
+cell	D38	s	1,000
+cell	E38	s	string, variant
+cell	F38	s	>
+cell	A39	s	c38
+cell	B39	s	Sides
+cell	C39	s	range Data!C2
+cell	D39	s	-3.0
+cell	E39	s	string, variant
+cell	F39	s	>
+cell	A40	s	c39
+cell	B40	s	Sides
+cell	C40	s	range Data!A1
+cell	D40	s	9
+cell	E40	s	cell, string
+cell	F40	s	<
+cell	A41	s	c40
+cell	B41	s	Sides
+cell	C41	s	range Data!A1
+cell	D41	s	10
+cell	E41	s	cell, string
+cell	F41	s	=
+cell	A42	s	c41
+cell	B42	s	Sides
+cell	C42	s	range Data!A1
+cell	D42	s	x
+cell	E42	s	cell, string
+cell	F42	s	<
+cell	A43	s	c42
+cell	B43	s	Sides
+cell	C43	s	range Data!A1
+cell	D43	s	10.0
+cell	E43	s	cell, string
+cell	F43	s	<
+cell	A44	s	c43
+cell	B44	s	Sides
+cell	C44	s	range Data!B1
+cell	D44	s	9
+cell	E44	s	cell, string
+cell	F44	s	<
+cell	A45	s	c44
+cell	B45	s	Sides
+cell	C45	s	range Data!B1
+cell	D45	s	10
+cell	E45	s	cell, string
+cell	F45	s	=
+cell	A46	s	c45
+cell	B46	s	Sides
+cell	C46	s	range Data!B1
+cell	D46	s	x
+cell	E46	s	cell, string
+cell	F46	s	<
+cell	A47	s	c46
+cell	B47	s	Sides
+cell	C47	s	range Data!D1
+cell	D47	s	True
+cell	E47	s	cell, string
+cell	F47	s	=
+cell	A48	s	c47
+cell	B48	s	Sides
+cell	C48	s	range Data!E1
+cell	D48	s	.5
+cell	E48	s	cell, string
+cell	F48	s	>
+cell	A49	s	c48
+cell	B49	s	Sides
+cell	C49	s	range Data!E1
+cell	D49	s	0.5
+cell	E49	s	cell, string
+cell	F49	s	=
+cell	A50	s	c49
+cell	B50	s	Sides
+cell	C50	s	range Data!F1
+cell	D50	s	
+cell	E50	s	cell, string
+cell	F50	s	=
+cell	A51	s	c50
+cell	B51	s	Sides
+cell	C51	s	range Data!F1
+cell	D51	s	0
+cell	E51	s	cell, string
+cell	F51	s	<
+cell	A52	s	c51
+cell	B52	s	Sides
+cell	C52	s	range Data!C2
+cell	D52	s	-3
+cell	E52	s	cell, string
+cell	F52	s	=
+cell	A53	s	c52
+cell	B53	s	Sides
+cell	C53	s	range Data!C2
+cell	D53	s	2
+cell	E53	s	cell, string
+cell	F53	s	<
+cell	A54	s	c53
+cell	B54	s	Sides
+cell	C54	s	range Data!C2
+cell	D54	s	!
+cell	E54	s	cell, string
+cell	F54	s	>
+cell	A55	s	c54
+cell	B55	s	Sides
+cell	C55	s	range Data!C2
+cell	D55	s	 
+cell	E55	s	cell, string
+cell	F55	s	>
+cell	A56	s	c55
+cell	B56	s	Sides
+cell	C56	s	range Data!C2
+cell	D56	s	(5)
+cell	E56	s	cell, string
+cell	F56	s	>
+cell	A57	s	c56
+cell	B57	s	Sides
+cell	C57	s	range Data!C2
+cell	D57	s	1,000
+cell	E57	s	cell, string
+cell	F57	s	<
+cell	A58	s	c57
+cell	B58	s	Sides
+cell	C58	s	range Data!C2
+cell	D58	s	-3.0
+cell	E58	s	cell, string
+cell	F58	s	<
+cell	A59	s	c58
+cell	B59	s	Sides
+cell	C59	s	range Data!A1
+cell	D59	s	9
+cell	E59	s	range, string
+cell	F59	s	<
+cell	A60	s	c59
+cell	B60	s	Sides
+cell	C60	s	range Data!A1
+cell	D60	s	10
+cell	E60	s	range, string
+cell	F60	s	=
+cell	A61	s	c60
+cell	B61	s	Sides
+cell	C61	s	range Data!A1
+cell	D61	s	x
+cell	E61	s	range, string
+cell	F61	s	<
+cell	A62	s	c61
+cell	B62	s	Sides
+cell	C62	s	range Data!A1
+cell	D62	s	10.0
+cell	E62	s	range, string
+cell	F62	s	<
+cell	A63	s	c62
+cell	B63	s	Sides
+cell	C63	s	range Data!B1
+cell	D63	s	9
+cell	E63	s	range, string
+cell	F63	s	<
+cell	A64	s	c63
+cell	B64	s	Sides
+cell	C64	s	range Data!B1
+cell	D64	s	10
+cell	E64	s	range, string
+cell	F64	s	=
+cell	A65	s	c64
+cell	B65	s	Sides
+cell	C65	s	range Data!B1
+cell	D65	s	x
+cell	E65	s	range, string
+cell	F65	s	<
+cell	A66	s	c65
+cell	B66	s	Sides
+cell	C66	s	range Data!D1
+cell	D66	s	True
+cell	E66	s	range, string
+cell	F66	s	=
+cell	A67	s	c66
+cell	B67	s	Sides
+cell	C67	s	range Data!E1
+cell	D67	s	.5
+cell	E67	s	range, string
+cell	F67	s	>
+cell	A68	s	c67
+cell	B68	s	Sides
+cell	C68	s	range Data!E1
+cell	D68	s	0.5
+cell	E68	s	range, string
+cell	F68	s	=
+cell	A69	s	c68
+cell	B69	s	Sides
+cell	C69	s	range Data!F1
+cell	D69	s	
+cell	E69	s	range, string
+cell	F69	s	=
+cell	A70	s	c69
+cell	B70	s	Sides
+cell	C70	s	range Data!F1
+cell	D70	s	0
+cell	E70	s	range, string
+cell	F70	s	<
+cell	A71	s	c70
+cell	B71	s	Sides
+cell	C71	s	range Data!C2
+cell	D71	s	-3
+cell	E71	s	range, string
+cell	F71	s	=
+cell	A72	s	c71
+cell	B72	s	Sides
+cell	C72	s	range Data!C2
+cell	D72	s	2
+cell	E72	s	range, string
+cell	F72	s	<
+cell	A73	s	c72
+cell	B73	s	Sides
+cell	C73	s	range Data!C2
+cell	D73	s	!
+cell	E73	s	range, string
+cell	F73	s	>
+cell	A74	s	c73
+cell	B74	s	Sides
+cell	C74	s	range Data!C2
+cell	D74	s	 
+cell	E74	s	range, string
+cell	F74	s	>
+cell	A75	s	c74
+cell	B75	s	Sides
+cell	C75	s	range Data!C2
+cell	D75	s	(5)
+cell	E75	s	range, string
+cell	F75	s	>
+cell	A76	s	c75
+cell	B76	s	Sides
+cell	C76	s	range Data!C2
+cell	D76	s	1,000
+cell	E76	s	range, string
+cell	F76	s	<
+cell	A77	s	c76
+cell	B77	s	Sides
+cell	C77	s	range Data!C2
+cell	D77	s	-3.0
+cell	E77	s	range, string
+cell	F77	s	<
+cell	A78	s	c77
+cell	B78	s	Sides
+cell	C78	s	range Data!A1
+cell	D78	s	9
+cell	E78	s	value2, string
+cell	F78	s	<
+cell	A79	s	c78
+cell	B79	s	Sides
+cell	C79	s	range Data!A1
+cell	D79	s	10
+cell	E79	s	value2, string
+cell	F79	s	=
+cell	A80	s	c79
+cell	B80	s	Sides
+cell	C80	s	range Data!A1
+cell	D80	s	x
+cell	E80	s	value2, string
+cell	F80	s	<
+cell	A81	s	c80
+cell	B81	s	Sides
+cell	C81	s	range Data!A1
+cell	D81	s	10.0
+cell	E81	s	value2, string
+cell	F81	s	<
+cell	A82	s	c81
+cell	B82	s	Sides
+cell	C82	s	range Data!B1
+cell	D82	s	9
+cell	E82	s	value2, string
+cell	F82	s	<
+cell	A83	s	c82
+cell	B83	s	Sides
+cell	C83	s	range Data!B1
+cell	D83	s	10
+cell	E83	s	value2, string
+cell	F83	s	=
+cell	A84	s	c83
+cell	B84	s	Sides
+cell	C84	s	range Data!B1
+cell	D84	s	x
+cell	E84	s	value2, string
+cell	F84	s	<
+cell	A85	s	c84
+cell	B85	s	Sides
+cell	C85	s	range Data!D1
+cell	D85	s	True
+cell	E85	s	value2, string
+cell	F85	s	=
+cell	A86	s	c85
+cell	B86	s	Sides
+cell	C86	s	range Data!E1
+cell	D86	s	.5
+cell	E86	s	value2, string
+cell	F86	s	>
+cell	A87	s	c86
+cell	B87	s	Sides
+cell	C87	s	range Data!E1
+cell	D87	s	0.5
+cell	E87	s	value2, string
+cell	F87	s	=
+cell	A88	s	c87
+cell	B88	s	Sides
+cell	C88	s	range Data!F1
+cell	D88	s	
+cell	E88	s	value2, string
+cell	F88	s	=
+cell	A89	s	c88
+cell	B89	s	Sides
+cell	C89	s	range Data!F1
+cell	D89	s	0
+cell	E89	s	value2, string
+cell	F89	s	<
+cell	A90	s	c89
+cell	B90	s	Sides
+cell	C90	s	range Data!C2
+cell	D90	s	-3
+cell	E90	s	value2, string
+cell	F90	s	=
+cell	A91	s	c90
+cell	B91	s	Sides
+cell	C91	s	range Data!C2
+cell	D91	s	2
+cell	E91	s	value2, string
+cell	F91	s	<
+cell	A92	s	c91
+cell	B92	s	Sides
+cell	C92	s	range Data!C2
+cell	D92	s	!
+cell	E92	s	value2, string
+cell	F92	s	>
+cell	A93	s	c92
+cell	B93	s	Sides
+cell	C93	s	range Data!C2
+cell	D93	s	 
+cell	E93	s	value2, string
+cell	F93	s	>
+cell	A94	s	c93
+cell	B94	s	Sides
+cell	C94	s	range Data!C2
+cell	D94	s	(5)
+cell	E94	s	value2, string
+cell	F94	s	>
+cell	A95	s	c94
+cell	B95	s	Sides
+cell	C95	s	range Data!C2
+cell	D95	s	1,000
+cell	E95	s	value2, string
+cell	F95	s	<
+cell	A96	s	c95
+cell	B96	s	Sides
+cell	C96	s	range Data!C2
+cell	D96	s	-3.0
+cell	E96	s	value2, string
+cell	F96	s	<
+cell	A97	s	c96
+cell	B97	s	Sides
+cell	C97	s	range Data!A1
+cell	D97	s	9
+cell	E97	s	item, string
+cell	F97	s	<
+cell	A98	s	c97
+cell	B98	s	Sides
+cell	C98	s	range Data!A1
+cell	D98	s	10
+cell	E98	s	item, string
+cell	F98	s	=
+cell	A99	s	c98
+cell	B99	s	Sides
+cell	C99	s	range Data!A1
+cell	D99	s	x
+cell	E99	s	item, string
+cell	F99	s	<
+cell	A100	s	c99
+cell	B100	s	Sides
+cell	C100	s	range Data!A1
+cell	D100	s	10.0
+cell	E100	s	item, string
+cell	F100	s	<
+cell	A101	s	c100
+cell	B101	s	Sides
+cell	C101	s	range Data!B1
+cell	D101	s	9
+cell	E101	s	item, string
+cell	F101	s	<
+cell	A102	s	c101
+cell	B102	s	Sides
+cell	C102	s	range Data!B1
+cell	D102	s	10
+cell	E102	s	item, string
+cell	F102	s	=
+cell	A103	s	c102
+cell	B103	s	Sides
+cell	C103	s	range Data!B1
+cell	D103	s	x
+cell	E103	s	item, string
+cell	F103	s	<
+cell	A104	s	c103
+cell	B104	s	Sides
+cell	C104	s	range Data!D1
+cell	D104	s	True
+cell	E104	s	item, string
+cell	F104	s	=
+cell	A105	s	c104
+cell	B105	s	Sides
+cell	C105	s	range Data!E1
+cell	D105	s	.5
+cell	E105	s	item, string
+cell	F105	s	>
+cell	A106	s	c105
+cell	B106	s	Sides
+cell	C106	s	range Data!E1
+cell	D106	s	0.5
+cell	E106	s	item, string
+cell	F106	s	=
+cell	A107	s	c106
+cell	B107	s	Sides
+cell	C107	s	range Data!F1
+cell	D107	s	
+cell	E107	s	item, string
+cell	F107	s	=
+cell	A108	s	c107
+cell	B108	s	Sides
+cell	C108	s	range Data!F1
+cell	D108	s	0
+cell	E108	s	item, string
+cell	F108	s	<
+cell	A109	s	c108
+cell	B109	s	Sides
+cell	C109	s	range Data!C2
+cell	D109	s	-3
+cell	E109	s	item, string
+cell	F109	s	=
+cell	A110	s	c109
+cell	B110	s	Sides
+cell	C110	s	range Data!C2
+cell	D110	s	2
+cell	E110	s	item, string
+cell	F110	s	<
+cell	A111	s	c110
+cell	B111	s	Sides
+cell	C111	s	range Data!C2
+cell	D111	s	!
+cell	E111	s	item, string
+cell	F111	s	>
+cell	A112	s	c111
+cell	B112	s	Sides
+cell	C112	s	range Data!C2
+cell	D112	s	 
+cell	E112	s	item, string
+cell	F112	s	>
+cell	A113	s	c112
+cell	B113	s	Sides
+cell	C113	s	range Data!C2
+cell	D113	s	(5)
+cell	E113	s	item, string
+cell	F113	s	>
+cell	A114	s	c113
+cell	B114	s	Sides
+cell	C114	s	range Data!C2
+cell	D114	s	1,000
+cell	E114	s	item, string
+cell	F114	s	<
+cell	A115	s	c114
+cell	B115	s	Sides
+cell	C115	s	range Data!C2
+cell	D115	s	-3.0
+cell	E115	s	item, string
+cell	F115	s	<
+cell	A116	s	c115
+cell	B116	s	Sides
+cell	C116	s	range Data!A1
+cell	D116	s	9
+cell	E116	s	variants
+cell	F116	s	<
+cell	A117	s	c116
+cell	B117	s	Sides
+cell	C117	s	range Data!A1
+cell	D117	s	10
+cell	E117	s	variants
+cell	F117	s	<
+cell	A118	s	c117
+cell	B118	s	Sides
+cell	C118	s	range Data!A1
+cell	D118	s	x
+cell	E118	s	variants
+cell	F118	s	<
+cell	A119	s	c118
+cell	B119	s	Sides
+cell	C119	s	range Data!A1
+cell	D119	s	10.0
+cell	E119	s	variants
+cell	F119	s	<
+cell	A120	s	c119
+cell	B120	s	Sides
+cell	C120	s	range Data!B1
+cell	D120	s	9
+cell	E120	s	variants
+cell	F120	s	<
+cell	A121	s	c120
+cell	B121	s	Sides
+cell	C121	s	range Data!B1
+cell	D121	s	10
+cell	E121	s	variants
+cell	F121	s	=
+cell	A122	s	c121
+cell	B122	s	Sides
+cell	C122	s	range Data!B1
+cell	D122	s	x
+cell	E122	s	variants
+cell	F122	s	<
+cell	A123	s	c122
+cell	B123	s	Sides
+cell	C123	s	range Data!D1
+cell	D123	s	True
+cell	E123	s	variants
+cell	F123	s	<
+cell	A124	s	c123
+cell	B124	s	Sides
+cell	C124	s	range Data!E1
+cell	D124	s	.5
+cell	E124	s	variants
+cell	F124	s	<
+cell	A125	s	c124
+cell	B125	s	Sides
+cell	C125	s	range Data!E1
+cell	D125	s	0.5
+cell	E125	s	variants
+cell	F125	s	<
+cell	A126	s	c125
+cell	B126	s	Sides
+cell	C126	s	range Data!F1
+cell	D126	s	
+cell	E126	s	variants
+cell	F126	s	=
+cell	A127	s	c126
+cell	B127	s	Sides
+cell	C127	s	range Data!F1
+cell	D127	s	0
+cell	E127	s	variants
+cell	F127	s	<
+cell	A128	s	c127
+cell	B128	s	Sides
+cell	C128	s	range Data!C2
+cell	D128	s	-3
+cell	E128	s	variants
+cell	F128	s	<
+cell	A129	s	c128
+cell	B129	s	Sides
+cell	C129	s	range Data!C2
+cell	D129	s	2
+cell	E129	s	variants
+cell	F129	s	<
+cell	A130	s	c129
+cell	B130	s	Sides
+cell	C130	s	range Data!C2
+cell	D130	s	!
+cell	E130	s	variants
+cell	F130	s	<
+cell	A131	s	c130
+cell	B131	s	Sides
+cell	C131	s	range Data!C2
+cell	D131	s	 
+cell	E131	s	variants
+cell	F131	s	<
+cell	A132	s	c131
+cell	B132	s	Sides
+cell	C132	s	range Data!C2
+cell	D132	s	(5)
+cell	E132	s	variants
+cell	F132	s	<
+cell	A133	s	c132
+cell	B133	s	Sides
+cell	C133	s	range Data!C2
+cell	D133	s	1,000
+cell	E133	s	variants
+cell	F133	s	<
+cell	A134	s	c133
+cell	B134	s	Sides
+cell	C134	s	range Data!C2
+cell	D134	s	-3.0
+cell	E134	s	variants
+cell	F134	s	<
+cell	A135	s	c134
+cell	B135	s	Sides
+cell	C135	s	range Data!A1
+cell	D135	s	9
+cell	E135	s	double, string
+cell	F135	s	>
+cell	A136	s	c135
+cell	B136	s	Sides
+cell	C136	s	range Data!A1
+cell	D136	s	10
+cell	E136	s	double, string
+cell	F136	s	=
+cell	A137	s	c136
+cell	B137	s	Sides
+cell	C137	s	range Data!A1
+cell	D137	s	x
+cell	E137	s	double, string
+cell	F137	s	error 13
+cell	A138	s	c137
+cell	B138	s	Sides
+cell	C138	s	range Data!A1
+cell	D138	s	10.0
+cell	E138	s	double, string
+cell	F138	s	=
+cell	A139	s	c138
+cell	B139	s	Sides
+cell	C139	s	range Data!B1
+cell	D139	s	9
+cell	E139	s	double, string
+cell	F139	s	>
+cell	A140	s	c139
+cell	B140	s	Sides
+cell	C140	s	range Data!B1
+cell	D140	s	10
+cell	E140	s	double, string
+cell	F140	s	=
+cell	A141	s	c140
+cell	B141	s	Sides
+cell	C141	s	range Data!B1
+cell	D141	s	x
+cell	E141	s	double, string
+cell	F141	s	error 13
+cell	A142	s	c141
+cell	B142	s	Sides
+cell	C142	s	range Data!D1
+cell	D142	s	True
+cell	E142	s	double, string
+cell	F142	s	error 13
+cell	A143	s	c142
+cell	B143	s	Sides
+cell	C143	s	range Data!E1
+cell	D143	s	.5
+cell	E143	s	double, string
+cell	F143	s	=
+cell	A144	s	c143
+cell	B144	s	Sides
+cell	C144	s	range Data!E1
+cell	D144	s	0.5
+cell	E144	s	double, string
+cell	F144	s	=
+cell	A145	s	c144
+cell	B145	s	Sides
+cell	C145	s	range Data!F1
+cell	D145	s	
+cell	E145	s	double, string
+cell	F145	s	error 13
+cell	A146	s	c145
+cell	B146	s	Sides
+cell	C146	s	range Data!F1
+cell	D146	s	0
+cell	E146	s	double, string
+cell	F146	s	=
+cell	A147	s	c146
+cell	B147	s	Sides
+cell	C147	s	range Data!C2
+cell	D147	s	-3
+cell	E147	s	double, string
+cell	F147	s	=
+cell	A148	s	c147
+cell	B148	s	Sides
+cell	C148	s	range Data!C2
+cell	D148	s	2
+cell	E148	s	double, string
+cell	F148	s	<
+cell	A149	s	c148
+cell	B149	s	Sides
+cell	C149	s	range Data!C2
+cell	D149	s	!
+cell	E149	s	double, string
+cell	F149	s	error 13
+cell	A150	s	c149
+cell	B150	s	Sides
+cell	C150	s	range Data!C2
+cell	D150	s	 
+cell	E150	s	double, string
+cell	F150	s	error 13
+cell	A151	s	c150
+cell	B151	s	Sides
+cell	C151	s	range Data!C2
+cell	D151	s	(5)
+cell	E151	s	double, string
+cell	F151	s	>
+cell	A152	s	c151
+cell	B152	s	Sides
+cell	C152	s	range Data!C2
+cell	D152	s	1,000
+cell	E152	s	double, string
+cell	F152	s	<
+cell	A153	s	c152
+cell	B153	s	Sides
+cell	C153	s	range Data!C2
+cell	D153	s	-3.0
+cell	E153	s	double, string
+cell	F153	s	=
+cell	A154	s	c153
+cell	B154	s	Sides
+cell	C154	s	range Data!A1
+cell	D154	s	9
+cell	E154	s	double, variant
+cell	F154	s	>
+cell	A155	s	c154
+cell	B155	s	Sides
+cell	C155	s	range Data!A1
+cell	D155	s	10
+cell	E155	s	double, variant
+cell	F155	s	=
+cell	A156	s	c155
+cell	B156	s	Sides
+cell	C156	s	range Data!A1
+cell	D156	s	x
+cell	E156	s	double, variant
+cell	F156	s	<
+cell	A157	s	c156
+cell	B157	s	Sides
+cell	C157	s	range Data!A1
+cell	D157	s	10.0
+cell	E157	s	double, variant
+cell	F157	s	=
+cell	A158	s	c157
+cell	B158	s	Sides
+cell	C158	s	range Data!B1
+cell	D158	s	9
+cell	E158	s	double, variant
+cell	F158	s	>
+cell	A159	s	c158
+cell	B159	s	Sides
+cell	C159	s	range Data!B1
+cell	D159	s	10
+cell	E159	s	double, variant
+cell	F159	s	=
+cell	A160	s	c159
+cell	B160	s	Sides
+cell	C160	s	range Data!B1
+cell	D160	s	x
+cell	E160	s	double, variant
+cell	F160	s	<
+cell	A161	s	c160
+cell	B161	s	Sides
+cell	C161	s	range Data!D1
+cell	D161	s	True
+cell	E161	s	double, variant
+cell	F161	s	<
+cell	A162	s	c161
+cell	B162	s	Sides
+cell	C162	s	range Data!E1
+cell	D162	s	.5
+cell	E162	s	double, variant
+cell	F162	s	=
+cell	A163	s	c162
+cell	B163	s	Sides
+cell	C163	s	range Data!E1
+cell	D163	s	0.5
+cell	E163	s	double, variant
+cell	F163	s	=
+cell	A164	s	c163
+cell	B164	s	Sides
+cell	C164	s	range Data!F1
+cell	D164	s	
+cell	E164	s	double, variant
+cell	F164	s	<
+cell	A165	s	c164
+cell	B165	s	Sides
+cell	C165	s	range Data!F1
+cell	D165	s	0
+cell	E165	s	double, variant
+cell	F165	s	=
+cell	A166	s	c165
+cell	B166	s	Sides
+cell	C166	s	range Data!C2
+cell	D166	s	-3
+cell	E166	s	double, variant
+cell	F166	s	=
+cell	A167	s	c166
+cell	B167	s	Sides
+cell	C167	s	range Data!C2
+cell	D167	s	2
+cell	E167	s	double, variant
+cell	F167	s	<
+cell	A168	s	c167
+cell	B168	s	Sides
+cell	C168	s	range Data!C2
+cell	D168	s	!
+cell	E168	s	double, variant
+cell	F168	s	<
+cell	A169	s	c168
+cell	B169	s	Sides
+cell	C169	s	range Data!C2
+cell	D169	s	 
+cell	E169	s	double, variant
+cell	F169	s	<
+cell	A170	s	c169
+cell	B170	s	Sides
+cell	C170	s	range Data!C2
+cell	D170	s	(5)
+cell	E170	s	double, variant
+cell	F170	s	>
+cell	A171	s	c170
+cell	B171	s	Sides
+cell	C171	s	range Data!C2
+cell	D171	s	1,000
+cell	E171	s	double, variant
+cell	F171	s	<
+cell	A172	s	c171
+cell	B172	s	Sides
+cell	C172	s	range Data!C2
+cell	D172	s	-3.0
+cell	E172	s	double, variant
+cell	F172	s	=
+cell	A173	s	c172
+cell	B173	s	Sides
+cell	C173	s	range Data!A1
+cell	D173	s	9
+cell	E173	s	double item, string
+cell	F173	s	>
+cell	A174	s	c173
+cell	B174	s	Sides
+cell	C174	s	range Data!A1
+cell	D174	s	10
+cell	E174	s	double item, string
+cell	F174	s	=
+cell	A175	s	c174
+cell	B175	s	Sides
+cell	C175	s	range Data!A1
+cell	D175	s	x
+cell	E175	s	double item, string
+cell	F175	s	error 13
+cell	A176	s	c175
+cell	B176	s	Sides
+cell	C176	s	range Data!A1
+cell	D176	s	10.0
+cell	E176	s	double item, string
+cell	F176	s	=
+cell	A177	s	c176
+cell	B177	s	Sides
+cell	C177	s	range Data!B1
+cell	D177	s	9
+cell	E177	s	double item, string
+cell	F177	s	>
+cell	A178	s	c177
+cell	B178	s	Sides
+cell	C178	s	range Data!B1
+cell	D178	s	10
+cell	E178	s	double item, string
+cell	F178	s	=
+cell	A179	s	c178
+cell	B179	s	Sides
+cell	C179	s	range Data!B1
+cell	D179	s	x
+cell	E179	s	double item, string
+cell	F179	s	error 13
+cell	A180	s	c179
+cell	B180	s	Sides
+cell	C180	s	range Data!D1
+cell	D180	s	True
+cell	E180	s	double item, string
+cell	F180	s	error 13
+cell	A181	s	c180
+cell	B181	s	Sides
+cell	C181	s	range Data!E1
+cell	D181	s	.5
+cell	E181	s	double item, string
+cell	F181	s	=
+cell	A182	s	c181
+cell	B182	s	Sides
+cell	C182	s	range Data!E1
+cell	D182	s	0.5
+cell	E182	s	double item, string
+cell	F182	s	=
+cell	A183	s	c182
+cell	B183	s	Sides
+cell	C183	s	range Data!F1
+cell	D183	s	
+cell	E183	s	double item, string
+cell	F183	s	error 13
+cell	A184	s	c183
+cell	B184	s	Sides
+cell	C184	s	range Data!F1
+cell	D184	s	0
+cell	E184	s	double item, string
+cell	F184	s	=
+cell	A185	s	c184
+cell	B185	s	Sides
+cell	C185	s	range Data!C2
+cell	D185	s	-3
+cell	E185	s	double item, string
+cell	F185	s	=
+cell	A186	s	c185
+cell	B186	s	Sides
+cell	C186	s	range Data!C2
+cell	D186	s	2
+cell	E186	s	double item, string
+cell	F186	s	<
+cell	A187	s	c186
+cell	B187	s	Sides
+cell	C187	s	range Data!C2
+cell	D187	s	!
+cell	E187	s	double item, string
+cell	F187	s	error 13
+cell	A188	s	c187
+cell	B188	s	Sides
+cell	C188	s	range Data!C2
+cell	D188	s	 
+cell	E188	s	double item, string
+cell	F188	s	error 13
+cell	A189	s	c188
+cell	B189	s	Sides
+cell	C189	s	range Data!C2
+cell	D189	s	(5)
+cell	E189	s	double item, string
+cell	F189	s	>
+cell	A190	s	c189
+cell	B190	s	Sides
+cell	C190	s	range Data!C2
+cell	D190	s	1,000
+cell	E190	s	double item, string
+cell	F190	s	<
+cell	A191	s	c190
+cell	B191	s	Sides
+cell	C191	s	range Data!C2
+cell	D191	s	-3.0
+cell	E191	s	double item, string
+cell	F191	s	=
+cell	A192	s	c191
+cell	B192	s	Sides
+cell	C192	s	range Data!A1
+cell	D192	s	9
+cell	E192	s	sum, string
+cell	F192	s	<
+cell	A193	s	c192
+cell	B193	s	Sides
+cell	C193	s	range Data!A1
+cell	D193	s	10
+cell	E193	s	sum, string
+cell	F193	s	=
+cell	A194	s	c193
+cell	B194	s	Sides
+cell	C194	s	range Data!A1
+cell	D194	s	x
+cell	E194	s	sum, string
+cell	F194	s	<
+cell	A195	s	c194
+cell	B195	s	Sides
+cell	C195	s	range Data!A1
+cell	D195	s	10.0
+cell	E195	s	sum, string
+cell	F195	s	<
+cell	A196	s	c195
+cell	B196	s	Sides
+cell	C196	s	range Data!B1
+cell	D196	s	9
+cell	E196	s	sum, string
+cell	F196	s	<
+cell	A197	s	c196
+cell	B197	s	Sides
+cell	C197	s	range Data!B1
+cell	D197	s	10
+cell	E197	s	sum, string
+cell	F197	s	=
+cell	A198	s	c197
+cell	B198	s	Sides
+cell	C198	s	range Data!B1
+cell	D198	s	x
+cell	E198	s	sum, string
+cell	F198	s	<
+cell	A199	s	c198
+cell	B199	s	Sides
+cell	C199	s	range Data!D1
+cell	D199	s	True
+cell	E199	s	sum, string
+cell	F199	s	<
+cell	A200	s	c199
+cell	B200	s	Sides
+cell	C200	s	range Data!E1
+cell	D200	s	.5
+cell	E200	s	sum, string
+cell	F200	s	>
+cell	A201	s	c200
+cell	B201	s	Sides
+cell	C201	s	range Data!E1
+cell	D201	s	0.5
+cell	E201	s	sum, string
+cell	F201	s	=
+cell	A202	s	c201
+cell	B202	s	Sides
+cell	C202	s	range Data!F1
+cell	D202	s	
+cell	E202	s	sum, string
+cell	F202	s	>
+cell	A203	s	c202
+cell	B203	s	Sides
+cell	C203	s	range Data!F1
+cell	D203	s	0
+cell	E203	s	sum, string
+cell	F203	s	=
+cell	A204	s	c203
+cell	B204	s	Sides
+cell	C204	s	range Data!C2
+cell	D204	s	-3
+cell	E204	s	sum, string
+cell	F204	s	=
+cell	A205	s	c204
+cell	B205	s	Sides
+cell	C205	s	range Data!C2
+cell	D205	s	2
+cell	E205	s	sum, string
+cell	F205	s	<
+cell	A206	s	c205
+cell	B206	s	Sides
+cell	C206	s	range Data!C2
+cell	D206	s	!
+cell	E206	s	sum, string
+cell	F206	s	>
+cell	A207	s	c206
+cell	B207	s	Sides
+cell	C207	s	range Data!C2
+cell	D207	s	 
+cell	E207	s	sum, string
+cell	F207	s	>
+cell	A208	s	c207
+cell	B208	s	Sides
+cell	C208	s	range Data!C2
+cell	D208	s	(5)
+cell	E208	s	sum, string
+cell	F208	s	>
+cell	A209	s	c208
+cell	B209	s	Sides
+cell	C209	s	range Data!C2
+cell	D209	s	1,000
+cell	E209	s	sum, string
+cell	F209	s	<
+cell	A210	s	c209
+cell	B210	s	Sides
+cell	C210	s	range Data!C2
+cell	D210	s	-3.0
+cell	E210	s	sum, string
+cell	F210	s	<
+cell	A211	s	c210
+cell	B211	s	Sides
+cell	C211	s	range Data!A1
+cell	D211	s	9
+cell	E211	s	case
+cell	F211	s	<
+cell	A212	s	c211
+cell	B212	s	Sides
+cell	C212	s	range Data!A1
+cell	D212	s	10
+cell	E212	s	case
+cell	F212	s	=
+cell	A213	s	c212
+cell	B213	s	Sides
+cell	C213	s	range Data!A1
+cell	D213	s	x
+cell	E213	s	case
+cell	F213	s	<
+cell	A214	s	c213
+cell	B214	s	Sides
+cell	C214	s	range Data!A1
+cell	D214	s	10.0
+cell	E214	s	case
+cell	F214	s	<
+cell	A215	s	c214
+cell	B215	s	Sides
+cell	C215	s	range Data!B1
+cell	D215	s	9
+cell	E215	s	case
+cell	F215	s	<
+cell	A216	s	c215
+cell	B216	s	Sides
+cell	C216	s	range Data!B1
+cell	D216	s	10
+cell	E216	s	case
+cell	F216	s	=
+cell	A217	s	c216
+cell	B217	s	Sides
+cell	C217	s	range Data!B1
+cell	D217	s	x
+cell	E217	s	case
+cell	F217	s	<
+cell	A218	s	c217
+cell	B218	s	Sides
+cell	C218	s	range Data!D1
+cell	D218	s	True
+cell	E218	s	case
+cell	F218	s	=
+cell	A219	s	c218
+cell	B219	s	Sides
+cell	C219	s	range Data!E1
+cell	D219	s	.5
+cell	E219	s	case
+cell	F219	s	>
+cell	A220	s	c219
+cell	B220	s	Sides
+cell	C220	s	range Data!E1
+cell	D220	s	0.5
+cell	E220	s	case
+cell	F220	s	=
+cell	A221	s	c220
+cell	B221	s	Sides
+cell	C221	s	range Data!F1
+cell	D221	s	
+cell	E221	s	case
+cell	F221	s	=
+cell	A222	s	c221
+cell	B222	s	Sides
+cell	C222	s	range Data!F1
+cell	D222	s	0
+cell	E222	s	case
+cell	F222	s	<
+cell	A223	s	c222
+cell	B223	s	Sides
+cell	C223	s	range Data!C2
+cell	D223	s	-3
+cell	E223	s	case
+cell	F223	s	=
+cell	A224	s	c223
+cell	B224	s	Sides
+cell	C224	s	range Data!C2
+cell	D224	s	2
+cell	E224	s	case
+cell	F224	s	<
+cell	A225	s	c224
+cell	B225	s	Sides
+cell	C225	s	range Data!C2
+cell	D225	s	!
+cell	E225	s	case
+cell	F225	s	>
+cell	A226	s	c225
+cell	B226	s	Sides
+cell	C226	s	range Data!C2
+cell	D226	s	 
+cell	E226	s	case
+cell	F226	s	>
+cell	A227	s	c226
+cell	B227	s	Sides
+cell	C227	s	range Data!C2
+cell	D227	s	(5)
+cell	E227	s	case
+cell	F227	s	>
+cell	A228	s	c227
+cell	B228	s	Sides
+cell	C228	s	range Data!C2
+cell	D228	s	1,000
+cell	E228	s	case
+cell	F228	s	<
+cell	A229	s	c228
+cell	B229	s	Sides
+cell	C229	s	range Data!C2
+cell	D229	s	-3.0
+cell	E229	s	case
+cell	F229	s	<
+cell	A230	s	c229
+cell	B230	s	Sides
+cell	C230	s	range Data!A1
+cell	D230	s	9
+cell	E230	s	case of string
+cell	F230	s	>
+cell	A231	s	c230
+cell	B231	s	Sides
+cell	C231	s	range Data!A1
+cell	D231	s	10
+cell	E231	s	case of string
+cell	F231	s	=
+cell	A232	s	c231
+cell	B232	s	Sides
+cell	C232	s	range Data!A1
+cell	D232	s	x
+cell	E232	s	case of string
+cell	F232	s	>
+cell	A233	s	c232
+cell	B233	s	Sides
+cell	C233	s	range Data!A1
+cell	D233	s	10.0
+cell	E233	s	case of string
+cell	F233	s	>
+cell	A234	s	c233
+cell	B234	s	Sides
+cell	C234	s	range Data!B1
+cell	D234	s	9
+cell	E234	s	case of string
+cell	F234	s	>
+cell	A235	s	c234
+cell	B235	s	Sides
+cell	C235	s	range Data!B1
+cell	D235	s	10
+cell	E235	s	case of string
+cell	F235	s	=
+cell	A236	s	c235
+cell	B236	s	Sides
+cell	C236	s	range Data!B1
+cell	D236	s	x
+cell	E236	s	case of string
+cell	F236	s	>
+cell	A237	s	c236
+cell	B237	s	Sides
+cell	C237	s	range Data!D1
+cell	D237	s	True
+cell	E237	s	case of string
+cell	F237	s	=
+cell	A238	s	c237
+cell	B238	s	Sides
+cell	C238	s	range Data!E1
+cell	D238	s	.5
+cell	E238	s	case of string
+cell	F238	s	<
+cell	A239	s	c238
+cell	B239	s	Sides
+cell	C239	s	range Data!E1
+cell	D239	s	0.5
+cell	E239	s	case of string
+cell	F239	s	=
+cell	A240	s	c239
+cell	B240	s	Sides
+cell	C240	s	range Data!F1
+cell	D240	s	
+cell	E240	s	case of string
+cell	F240	s	=
+cell	A241	s	c240
+cell	B241	s	Sides
+cell	C241	s	range Data!F1
+cell	D241	s	0
+cell	E241	s	case of string
+cell	F241	s	>
+cell	A242	s	c241
+cell	B242	s	Sides
+cell	C242	s	range Data!C2
+cell	D242	s	-3
+cell	E242	s	case of string
+cell	F242	s	=
+cell	A243	s	c242
+cell	B243	s	Sides
+cell	C243	s	range Data!C2
+cell	D243	s	2
+cell	E243	s	case of string
+cell	F243	s	>
+cell	A244	s	c243
+cell	B244	s	Sides
+cell	C244	s	range Data!C2
+cell	D244	s	!
+cell	E244	s	case of string
+cell	F244	s	<
+cell	A245	s	c244
+cell	B245	s	Sides
+cell	C245	s	range Data!C2
+cell	D245	s	 
+cell	E245	s	case of string
+cell	F245	s	<
+cell	A246	s	c245
+cell	B246	s	Sides
+cell	C246	s	range Data!C2
+cell	D246	s	(5)
+cell	E246	s	case of string
+cell	F246	s	<
+cell	A247	s	c246
+cell	B247	s	Sides
+cell	C247	s	range Data!C2
+cell	D247	s	1,000
+cell	E247	s	case of string
+cell	F247	s	>
+cell	A248	s	c247
+cell	B248	s	Sides
+cell	C248	s	range Data!C2
+cell	D248	s	-3.0
+cell	E248	s	case of string
+cell	F248	s	>
+cell	A249	s	c248
+cell	B249	s	Quoted
+cell	C249	s	range Data!A1
+cell	D249	s	9
+cell	E249	s	<
+cell	A250	s	c249
+cell	B250	s	Quoted
+cell	C250	s	range Data!B1
+cell	D250	s	9
+cell	E250	s	<
+cell	A251	s	c250
+cell	B251	s	Quoted
+cell	C251	s	range Data!C1
+cell	D251	s	9
+cell	E251	s	=
+cell	A252	s	c251
+cell	B252	s	Quoted
+cell	C252	s	range Data!D1
+cell	D252	s	9
+cell	E252	s	>
+cell	A253	s	c252
+cell	B253	s	Quoted
+cell	C253	s	range Data!E1
+cell	D253	s	9
+cell	E253	s	<
+cell	A254	s	c253
+cell	B254	s	Quoted
+cell	C254	s	range Data!F1
+cell	D254	s	9
+cell	E254	s	<
+cell	A255	s	c254
+cell	B255	s	Quoted
+cell	C255	s	range Data!C2
+cell	D255	s	9
+cell	E255	s	<
+cell	A256	s	c255
+cell	B256	s	Quoted
+cell	C256	s	range Data!D2
+cell	D256	s	9
+cell	E256	s	=
+cell	A257	s	c256
+cell	B257	s	Quoted
+cell	C257	s	range Data!F2
+cell	D257	s	9
+cell	E257	s	<
+cell	A258	s	c257
+cell	B258	s	Quoted
+cell	C258	s	range Data!A1
+cell	D258	s	10
+cell	E258	s	=
+cell	A259	s	c258
+cell	B259	s	Quoted
+cell	C259	s	range Data!B1
+cell	D259	s	10
+cell	E259	s	=
+cell	A260	s	c259
+cell	B260	s	Quoted
+cell	C260	s	range Data!C1
+cell	D260	s	10
+cell	E260	s	>
+cell	A261	s	c260
+cell	B261	s	Quoted
+cell	C261	s	range Data!D1
+cell	D261	s	10
+cell	E261	s	>
+cell	A262	s	c261
+cell	B262	s	Quoted
+cell	C262	s	range Data!E1
+cell	D262	s	10
+cell	E262	s	<
+cell	A263	s	c262
+cell	B263	s	Quoted
+cell	C263	s	range Data!F1
+cell	D263	s	10
+cell	E263	s	<
+cell	A264	s	c263
+cell	B264	s	Quoted
+cell	C264	s	range Data!C2
+cell	D264	s	10
+cell	E264	s	<
+cell	A265	s	c264
+cell	B265	s	Quoted
+cell	C265	s	range Data!D2
+cell	D265	s	10
+cell	E265	s	>
+cell	A266	s	c265
+cell	B266	s	Quoted
+cell	C266	s	range Data!F2
+cell	D266	s	10
+cell	E266	s	<
+cell	A267	s	c266
+cell	B267	s	Quoted
+cell	C267	s	range Data!A1
+cell	D267	s	true
+cell	E267	s	<
+cell	A268	s	c267
+cell	B268	s	Quoted
+cell	C268	s	range Data!B1
+cell	D268	s	true
+cell	E268	s	<
+cell	A269	s	c268
+cell	B269	s	Quoted
+cell	C269	s	range Data!C1
+cell	D269	s	true
+cell	E269	s	<
+cell	A270	s	c269
+cell	B270	s	Quoted
+cell	C270	s	range Data!D1
+cell	D270	s	true
+cell	E270	s	=
+cell	A271	s	c270
+cell	B271	s	Quoted
+cell	C271	s	range Data!E1
+cell	D271	s	true
+cell	E271	s	<
+cell	A272	s	c271
+cell	B272	s	Quoted
+cell	C272	s	range Data!F1
+cell	D272	s	true
+cell	E272	s	<
+cell	A273	s	c272
+cell	B273	s	Quoted
+cell	C273	s	range Data!C2
+cell	D273	s	true
+cell	E273	s	<
+cell	A274	s	c273
+cell	B274	s	Quoted
+cell	C274	s	range Data!D2
+cell	D274	s	true
+cell	E274	s	<
+cell	A275	s	c274
+cell	B275	s	Quoted
+cell	C275	s	range Data!F2
+cell	D275	s	true
+cell	E275	s	<
+cell	A276	s	c275
+cell	B276	s	Quoted
+cell	C276	s	range Data!A1
+cell	D276	s	empty
+cell	E276	s	>
+cell	A277	s	c276
+cell	B277	s	Quoted
+cell	C277	s	range Data!B1
+cell	D277	s	empty
+cell	E277	s	>
+cell	A278	s	c277
+cell	B278	s	Quoted
+cell	C278	s	range Data!C1
+cell	D278	s	empty
+cell	E278	s	>
+cell	A279	s	c278
+cell	B279	s	Quoted
+cell	C279	s	range Data!D1
+cell	D279	s	empty
+cell	E279	s	>
+cell	A280	s	c279
+cell	B280	s	Quoted
+cell	C280	s	range Data!E1
+cell	D280	s	empty
+cell	E280	s	>
+cell	A281	s	c280
+cell	B281	s	Quoted
+cell	C281	s	range Data!F1
+cell	D281	s	empty
+cell	E281	s	=
+cell	A282	s	c281
+cell	B282	s	Quoted
+cell	C282	s	range Data!C2
+cell	D282	s	empty
+cell	E282	s	>
+cell	A283	s	c282
+cell	B283	s	Quoted
+cell	C283	s	range Data!D2
+cell	D283	s	empty
+cell	E283	s	>
+cell	A284	s	c283
+cell	B284	s	Quoted
+cell	C284	s	range Data!F2
+cell	D284	s	empty
+cell	E284	s	>
+cell	A285	s	c284
+cell	B285	s	Quoted
+cell	C285	s	range Data!A1
+cell	D285	s	zero
+cell	E285	s	>
+cell	A286	s	c285
+cell	B286	s	Quoted
+cell	C286	s	range Data!B1
+cell	D286	s	zero
+cell	E286	s	>
+cell	A287	s	c286
+cell	B287	s	Quoted
+cell	C287	s	range Data!C1
+cell	D287	s	zero
+cell	E287	s	>
+cell	A288	s	c287
+cell	B288	s	Quoted
+cell	C288	s	range Data!D1
+cell	D288	s	zero
+cell	E288	s	>
+cell	A289	s	c288
+cell	B289	s	Quoted
+cell	C289	s	range Data!E1
+cell	D289	s	zero
+cell	E289	s	>
+cell	A290	s	c289
+cell	B290	s	Quoted
+cell	C290	s	range Data!F1
+cell	D290	s	zero
+cell	E290	s	<
+cell	A291	s	c290
+cell	B291	s	Quoted
+cell	C291	s	range Data!C2
+cell	D291	s	zero
+cell	E291	s	<
+cell	A292	s	c291
+cell	B292	s	Quoted
+cell	C292	s	range Data!D2
+cell	D292	s	zero
+cell	E292	s	>
+cell	A293	s	c292
+cell	B293	s	Quoted
+cell	C293	s	range Data!F2
+cell	D293	s	zero
+cell	E293	s	=
+cell	A294	s	c293
+cell	B294	s	Quoted
+cell	C294	s	range Data!A1
+cell	D294	s	number
+cell	E294	s	>
+cell	A295	s	c294
+cell	B295	s	Quoted
+cell	C295	s	range Data!B1
+cell	D295	s	number
+cell	E295	s	>
+cell	A296	s	c295
+cell	B296	s	Quoted
+cell	C296	s	range Data!C1
+cell	D296	s	number
+cell	E296	s	=
+cell	A297	s	c296
+cell	B297	s	Quoted
+cell	C297	s	range Data!D1
+cell	D297	s	number
+cell	E297	s	<
+cell	A298	s	c297
+cell	B298	s	Quoted
+cell	C298	s	range Data!E1
+cell	D298	s	number
+cell	E298	s	<
+cell	A299	s	c298
+cell	B299	s	Quoted
+cell	C299	s	range Data!F1
+cell	D299	s	number
+cell	E299	s	<
+cell	A300	s	c299
+cell	B300	s	Quoted
+cell	C300	s	range Data!C2
+cell	D300	s	number
+cell	E300	s	<
+cell	A301	s	c300
+cell	B301	s	Quoted
+cell	C301	s	range Data!D2
+cell	D301	s	number
+cell	E301	s	=
+cell	A302	s	c301
+cell	B302	s	Quoted
+cell	C302	s	range Data!F2
+cell	D302	s	number
+cell	E302	s	<
+cell	A303	s	c302
+cell	B303	s	Quoted
+cell	C303	s	range Data!A1
+cell	D303	s	to
+cell	E303	s	in
+cell	A304	s	c303
+cell	B304	s	Quoted
+cell	C304	s	range Data!B1
+cell	D304	s	to
+cell	E304	s	in
+cell	A305	s	c304
+cell	B305	s	Quoted
+cell	C305	s	range Data!C1
+cell	D305	s	to
+cell	E305	s	out
+cell	A306	s	c305
+cell	B306	s	Quoted
+cell	C306	s	range Data!D1
+cell	D306	s	to
+cell	E306	s	out
+cell	A307	s	c306
+cell	B307	s	Quoted
+cell	C307	s	range Data!E1
+cell	D307	s	to
+cell	E307	s	out
+cell	A308	s	c307
+cell	B308	s	Quoted
+cell	C308	s	range Data!F1
+cell	D308	s	to
+cell	E308	s	out
+cell	A309	s	c308
+cell	B309	s	Quoted
+cell	C309	s	range Data!C2
+cell	D309	s	to
+cell	E309	s	out
+cell	A310	s	c309
+cell	B310	s	Quoted
+cell	C310	s	range Data!D2
+cell	D310	s	to
+cell	E310	s	out
+cell	A311	s	c310
+cell	B311	s	Quoted
+cell	C311	s	range Data!F2
+cell	D311	s	to
+cell	E311	s	out
+cell	A312	s	c311
+cell	B312	s	DeclaredAs
+cell	C312	s	abs double
+cell	D312	s	number
+cell	A313	s	c312
+cell	B313	s	DeclaredAs
+cell	C313	s	abs long
+cell	D313	s	number
+cell	A314	s	c313
+cell	B314	s	DeclaredAs
+cell	C314	s	abs variant
+cell	D314	s	text
+cell	A315	s	c314
+cell	B315	s	DeclaredAs
+cell	C315	s	int double
+cell	D315	s	number
+cell	A316	s	c315
+cell	B316	s	DeclaredAs
+cell	C316	s	int variant
+cell	D316	s	text
+cell	A317	s	c316
+cell	B317	s	DeclaredAs
+cell	C317	s	fix single
+cell	D317	s	number
+cell	A318	s	c317
+cell	B318	s	DeclaredAs
+cell	C318	s	round
+cell	D318	s	text
+cell	A319	s	c318
+cell	B319	s	DeclaredAs
+cell	C319	s	round digits
+cell	D319	s	text
+cell	A320	s	c319
+cell	B320	s	DeclaredAs
+cell	C320	s	round variant
+cell	D320	s	text
+cell	A321	s	c320
+cell	B321	s	DeclaredAs
+cell	C321	s	sgn
+cell	D321	s	number
+cell	A322	s	c321
+cell	B322	s	DeclaredAs
+cell	C322	s	sqr
+cell	D322	s	number
+cell	A323	s	c322
+cell	B323	s	DeclaredAs
+cell	C323	s	exp
+cell	D323	s	number
+cell	A324	s	c323
+cell	B324	s	DeclaredAs
+cell	C324	s	val
+cell	D324	s	number
+cell	A325	s	c324
+cell	B325	s	DeclaredAs
+cell	C325	s	len
+cell	D325	s	number
+cell	A326	s	c325
+cell	B326	s	DeclaredAs
+cell	C326	s	len variant
+cell	D326	s	text
+cell	A327	s	c326
+cell	B327	s	DeclaredAs
+cell	C327	s	lenb
+cell	D327	s	number
+cell	A328	s	c327
+cell	B328	s	DeclaredAs
+cell	C328	s	instr
+cell	D328	s	number
+cell	A329	s	c328
+cell	B329	s	DeclaredAs
+cell	C329	s	instr start
+cell	D329	s	number
+cell	A330	s	c329
+cell	B330	s	DeclaredAs
+cell	C330	s	instr compare
+cell	D330	s	number
+cell	A331	s	c330
+cell	B331	s	DeclaredAs
+cell	C331	s	instrrev
+cell	D331	s	number
+cell	A332	s	c331
+cell	B332	s	DeclaredAs
+cell	C332	s	asc
+cell	D332	s	number
+cell	A333	s	c332
+cell	B333	s	DeclaredAs
+cell	C333	s	ascw
+cell	D333	s	number
+cell	A334	s	c333
+cell	B334	s	DeclaredAs
+cell	C334	s	strcomp
+cell	D334	s	number
+cell	A335	s	c334
+cell	B335	s	DeclaredAs
+cell	C335	s	ubound
+cell	D335	s	number
+cell	A336	s	c335
+cell	B336	s	DeclaredAs
+cell	C336	s	lbound
+cell	D336	s	number
+cell	A337	s	c336
+cell	B337	s	DeclaredAs
+cell	C337	s	cint
+cell	D337	s	number
+cell	A338	s	c337
+cell	B338	s	DeclaredAs
+cell	C338	s	clng
+cell	D338	s	number
+cell	A339	s	c338
+cell	B339	s	DeclaredAs
+cell	C339	s	cdbl
+cell	D339	s	number
+cell	A340	s	c339
+cell	B340	s	DeclaredAs
+cell	C340	s	ccur
+cell	D340	s	number
+cell	A341	s	c340
+cell	B341	s	DeclaredAs
+cell	C341	s	cdec
+cell	D341	s	text
+cell	A342	s	c341
+cell	B342	s	DeclaredAs
+cell	C342	s	cvar
+cell	D342	s	text
+cell	A343	s	c342
+cell	B343	s	DeclaredAs
+cell	C343	s	cdate
+cell	D343	s	number
+cell	A344	s	c343
+cell	B344	s	DeclaredAs
+cell	C344	s	year
+cell	D344	s	text
+cell	A345	s	c344
+cell	B345	s	DeclaredAs
+cell	C345	s	month
+cell	D345	s	text
+cell	A346	s	c345
+cell	B346	s	DeclaredAs
+cell	C346	s	day
+cell	D346	s	text
+cell	A347	s	c346
+cell	B347	s	DeclaredAs
+cell	C347	s	hour
+cell	D347	s	text
+cell	A348	s	c347
+cell	B348	s	DeclaredAs
+cell	C348	s	minute
+cell	D348	s	text
+cell	A349	s	c348
+cell	B349	s	DeclaredAs
+cell	C349	s	second
+cell	D349	s	text
+cell	A350	s	c349
+cell	B350	s	DeclaredAs
+cell	C350	s	weekday
+cell	D350	s	text
+cell	A351	s	c350
+cell	B351	s	DeclaredAs
+cell	C351	s	datediff
+cell	D351	s	text
+cell	A352	s	c351
+cell	B352	s	DeclaredAs
+cell	C352	s	datepart
+cell	D352	s	text
+cell	A353	s	c352
+cell	B353	s	DeclaredAs
+cell	C353	s	rgb
+cell	D353	s	number
+cell	A354	s	c353
+cell	B354	s	DeclaredAs
+cell	C354	s	vartype
+cell	D354	s	number
+cell	A355	s	c354
+cell	B355	s	DeclaredAs
+cell	C355	s	iif
+cell	D355	s	text
+cell	A356	s	c355
+cell	B356	s	DeclaredAs
+cell	C356	s	iif doubles
+cell	D356	s	text
+cell	A357	s	c356
+cell	B357	s	DeclaredAs
+cell	C357	s	choose
+cell	D357	s	text
+cell	A358	s	c357
+cell	B358	s	DeclaredAs
+cell	C358	s	switch
+cell	D358	s	text
+cell	A359	s	c358
+cell	B359	s	DeclaredAs
+cell	C359	s	sum of variant
+cell	D359	s	text
+cell	A360	s	c359
+cell	B360	s	DeclaredAs
+cell	C360	s	sum of double
+cell	D360	s	number
+cell	A361	s	c360
+cell	B361	s	DeclaredAs
+cell	C361	s	sum of long
+cell	D361	s	number
+cell	A362	s	c361
+cell	B362	s	DeclaredAs
+cell	C362	s	product
+cell	D362	s	text
+cell	A363	s	c362
+cell	B363	s	DeclaredAs
+cell	C363	s	minus
+cell	D363	s	number
+cell	A364	s	c363
+cell	B364	s	DeclaredAs
+cell	C364	s	minus variant
+cell	D364	s	text
+cell	A365	s	c364
+cell	B365	s	DeclaredAs
+cell	C365	s	quotient
+cell	D365	s	text
+cell	A366	s	c365
+cell	B366	s	DeclaredAs
+cell	C366	s	whole quotient
+cell	D366	s	text
+cell	A367	s	c366
+cell	B367	s	DeclaredAs
+cell	C367	s	mod
+cell	D367	s	text
+cell	A368	s	c367
+cell	B368	s	DeclaredAs
+cell	C368	s	mod long
+cell	D368	s	number
+cell	A369	s	c368
+cell	B369	s	DeclaredAs
+cell	C369	s	power
+cell	D369	s	text
+cell	A370	s	c369
+cell	B370	s	DeclaredAs
+cell	C370	s	power double
+cell	D370	s	number
+cell	A371	s	c370
+cell	B371	s	DeclaredAs
+cell	C371	s	and
+cell	D371	s	number
+cell	A372	s	c371
+cell	B372	s	DeclaredAs
+cell	C372	s	and long
+cell	D372	s	number
+cell	A373	s	c372
+cell	B373	s	DeclaredAs
+cell	C373	s	not
+cell	D373	s	number
+cell	A374	s	c373
+cell	B374	s	DeclaredAs
+cell	C374	s	own long
+cell	D374	s	number
+cell	A375	s	c374
+cell	B375	s	DeclaredAs
+cell	C375	s	own any
+cell	D375	s	text
+cell	A376	s	c375
+cell	B376	s	DeclaredAs
+cell	C376	s	brackets
+cell	D376	s	text
+cell	A377	s	c376
+cell	B377	s	DeclaredAs
+cell	C377	s	brackets long
+cell	D377	s	number
+cell	A378	s	c377
+cell	B378	s	DeclaredAs
+cell	C378	s	item
+cell	D378	s	number
+cell	A379	s	c378
+cell	B379	s	DeclaredAs
+cell	C379	s	literal
+cell	D379	s	number
+cell	A380	s	c379
+cell	B380	s	DeclaredAs
+cell	C380	s	wsf sum
+cell	D380	s	number
+cell	A381	s	c380
+cell	B381	s	DeclaredAs
+cell	C381	s	wsf max
+cell	D381	s	number
+cell	A382	s	c381
+cell	B382	s	DeclaredAs
+cell	C382	s	wsf countif
+cell	D382	s	number
+cell	A383	s	c382
+cell	B383	s	DeclaredAs
+cell	C383	s	wsf match
+cell	D383	s	number
+cell	A384	s	c383
+cell	B384	s	DeclaredAs
+cell	C384	s	wsf round
+cell	D384	s	number
+cell	A385	s	c384
+cell	B385	s	DeclaredAs
+cell	C385	s	wsf vlookup
+cell	D385	s	text
+cell	A386	s	c385
+cell	B386	s	DeclaredAs
+cell	C386	s	application sum
+cell	D386	s	text
+cell	A387	s	c386
+cell	B387	s	DeclaredAs
+cell	C387	s	application round
+cell	D387	s	text
+cell	A388	s	c387
+cell	B388	s	DeclaredAs
+cell	C388	s	rows count
+cell	D388	s	number
+cell	A389	s	c388
+cell	B389	s	DeclaredAs
+cell	C389	s	columns count
+cell	D389	s	number
+cell	A390	s	c389
+cell	B390	s	DeclaredAs
+cell	C390	s	count
+cell	D390	s	number
+cell	A391	s	c390
+cell	B391	s	DeclaredAs
+cell	C391	s	row
+cell	D391	s	number
+cell	A392	s	c391
+cell	B392	s	DeclaredAs
+cell	C392	s	column
+cell	D392	s	text
+cell	A393	s	c392
+cell	B393	s	DeclaredAs
+cell	C393	s	sheet rows count
+cell	D393	s	number
+cell	A394	s	c393
+cell	B394	s	DeclaredAs
+cell	C394	s	cells row
+cell	D394	s	number
+cell	A395	s	c394
+cell	B395	s	DeclaredAs
+cell	C395	s	offset row
+cell	D395	s	number
+cell	A396	s	c395
+cell	B396	s	DeclaredAs
+cell	C396	s	late count
+cell	D396	s	text
+cell	A397	s	c396
+cell	B397	s	DeclaredAs
+cell	C397	s	late row
+cell	D397	s	text
+cell	A398	s	c397
+cell	B398	s	DeclaredAs
+cell	C398	s	collection count
+cell	D398	s	number
+cell	A399	s	c398
+cell	B399	s	DeclaredAs
+cell	C399	s	collection item
+cell	D399	s	text
+cell	A400	s	c399
+cell	B400	s	DeclaredAs
+cell	C400	s	dictionary count
+cell	D400	s	text
+cell	A401	s	c400
+cell	B401	s	DeclaredAs
+cell	C401	s	dictionary item
+cell	D401	s	text
+cell	A402	s	c401
+cell	B402	s	DeclaredAs
+cell	C402	s	areas count
+cell	D402	s	number
+cell	A403	s	c402
+cell	B403	s	DeclaredAs
+cell	C403	s	end row
+cell	D403	s	number
+cell	A404	s	c403
+cell	B404	s	DeclaredAs
+cell	C404	s	columnwidth value
+cell	D404	s	text
+cell	A405	s	c405
+cell	B405	s	DeclaredAs
+cell	C405	s	instr variant
+cell	D405	s	text
+cell	A406	s	c406
+cell	B406	s	DeclaredAs
+cell	C406	s	instr variant sought
+cell	D406	s	text
+cell	A407	s	c407
+cell	B407	s	DeclaredAs
+cell	C407	s	instrrev variant
+cell	D407	s	number
+cell	A408	s	c408
+cell	B408	s	DeclaredAs
+cell	C408	s	strcomp variant
+cell	D408	s	text
+cell	A409	s	c409
+cell	B409	s	DeclaredAs
+cell	C409	s	asc variant
+cell	D409	s	number
+cell	A410	s	c410
+cell	B410	s	DeclaredAs
+cell	C410	s	sgn variant
+cell	D410	s	text
+cell	A411	s	c411
+cell	B411	s	DeclaredAs
+cell	C411	s	sqr variant
+cell	D411	s	number
+cell	A412	s	c412
+cell	B412	s	DeclaredAs
+cell	C412	s	val variant
+cell	D412	s	number
+cell	A413	s	c413
+cell	B413	s	DeclaredAs
+cell	C413	s	lenb variant
+cell	D413	s	text
+cell	A414	s	c414
+cell	B414	s	DeclaredAs
+cell	C414	s	abs of sum
+cell	D414	s	text
+cell	A415	s	c415
+cell	B415	s	DeclaredAs
+cell	C415	s	rnd
+cell	D415	s	number
+cell	A416	s	c416
+cell	B416	s	DeclaredAs
+cell	C416	s	timer
+cell	D416	s	number
+cell	A417	s	c417
+cell	B417	s	DeclaredAs
+cell	C417	s	now
+cell	D417	s	text
+cell	A418	s	c418
+cell	B418	s	DeclaredAs
+cell	C418	s	date
+cell	D418	s	text
+cell	A419	s	c419
+cell	B419	s	DeclaredAs
+cell	C419	s	dateserial
+cell	D419	s	text
+cell	A420	s	c420
+cell	B420	s	DeclaredAs
+cell	C420	s	timeserial
+cell	D420	s	text
+cell	A421	s	c421
+cell	B421	s	DeclaredAs
+cell	C421	s	datevalue
+cell	D421	s	text
+cell	A422	s	c422
+cell	B422	s	DeclaredAs
+cell	C422	s	dateadd
+cell	D422	s	text
+cell	A423	s	c423
+cell	B423	s	DeclaredAs
+cell	C423	s	pmt
+cell	D423	s	number
+cell	A424	s	c424
+cell	B424	s	DeclaredAs
+cell	C424	s	isnumeric sum
+cell	D424	s	number
+cell	A425	s	c425
+cell	B425	s	DeclaredAs
+cell	C425	s	active row
+cell	D425	s	text
+cell	A426	s	c426
+cell	B426	s	DeclaredAs
+cell	C426	s	sheet range row
+cell	D426	s	text
+cell	A427	s	c427
+cell	B427	s	DeclaredAs
+cell	C427	s	cells of sheet
+cell	D427	s	text
+cell	A428	s	c428
+cell	B428	s	DeclaredAs
+cell	C428	s	used rows
+cell	D428	s	number
+cell	A429	s	c429
+cell	B429	s	DeclaredAs
+cell	C429	s	sheets count
+cell	D429	s	number
+cell	A430	s	c430
+cell	B430	s	DeclaredAs
+cell	C430	s	sheet index
+cell	D430	s	number
+cell	A431	s	c431
+cell	B431	s	DeclaredAs
+cell	C431	s	areas item
+cell	D431	s	number
+cell	A432	s	c432
+cell	B432	s	DeclaredAs
+cell	C432	s	rows item
+cell	D432	s	text
+cell	A433	s	c433
+cell	B433	s	DeclaredAs
+cell	C433	s	hidden plus
+cell	D433	s	number
+cell	A434	s	c434
+cell	B434	s	DeclaredAs
+cell	C434	s	error number
+cell	D434	s	number
+cell	A435	s	c435
+cell	B435	s	DeclaredAs
+cell	C435	s	split bound
+cell	D435	s	number
+cell	A436	s	c436
+cell	B436	s	DeclaredAs
+cell	C436	s	array bound
+cell	D436	s	number
+cell	A437	s	c437
+cell	B437	s	DeclaredAs
+cell	C437	s	constant
+cell	D437	s	number
+sheet	Data	2	6
+cell	A1	n	10.0
+cell	B1	s	10
+cell	C1	s	9
+cell	D1	b	TRUE
+cell	E1	n	0.5
+cell	A2	n	46027.0
+cell	B2	s	abc
+cell	C2	n	-3.0
+cell	D2	n	9.0
+cell	E2	n	1e20
+cell	F2	n	0.0
+case	c1	F2	Sides(Data!A1,D2,E2)	s	<
+case	c2	F3	Sides(Data!A1,D3,E3)	s	=
+case	c3	F4	Sides(Data!A1,D4,E4)	s	<
+case	c4	F5	Sides(Data!A1,D5,E5)	s	<
+case	c5	F6	Sides(Data!B1,D6,E6)	s	<
+case	c6	F7	Sides(Data!B1,D7,E7)	s	=
+case	c7	F8	Sides(Data!B1,D8,E8)	s	<
+case	c8	F9	Sides(Data!D1,D9,E9)	s	=
+case	c9	F10	Sides(Data!E1,D10,E10)	s	>
+case	c10	F11	Sides(Data!E1,D11,E11)	s	=
+case	c11	F12	Sides(Data!F1,D12,E12)	s	=
+case	c12	F13	Sides(Data!F1,D13,E13)	s	<
+case	c13	F14	Sides(Data!C2,D14,E14)	s	=
+case	c14	F15	Sides(Data!C2,D15,E15)	s	<
+case	c15	F16	Sides(Data!C2,D16,E16)	s	>
+case	c16	F17	Sides(Data!C2,D17,E17)	s	>
+case	c17	F18	Sides(Data!C2,D18,E18)	s	>
+case	c18	F19	Sides(Data!C2,D19,E19)	s	<
+case	c19	F20	Sides(Data!C2,D20,E20)	s	<
+case	c20	F21	Sides(Data!A1,D21,E21)	s	>
+case	c21	F22	Sides(Data!A1,D22,E22)	s	=
+case	c22	F23	Sides(Data!A1,D23,E23)	s	>
+case	c23	F24	Sides(Data!A1,D24,E24)	s	>
+case	c24	F25	Sides(Data!B1,D25,E25)	s	>
+case	c25	F26	Sides(Data!B1,D26,E26)	s	=
+case	c26	F27	Sides(Data!B1,D27,E27)	s	>
+case	c27	F28	Sides(Data!D1,D28,E28)	s	=
+case	c28	F29	Sides(Data!E1,D29,E29)	s	<
+case	c29	F30	Sides(Data!E1,D30,E30)	s	=
+case	c30	F31	Sides(Data!F1,D31,E31)	s	=
+case	c31	F32	Sides(Data!F1,D32,E32)	s	>
+case	c32	F33	Sides(Data!C2,D33,E33)	s	=
+case	c33	F34	Sides(Data!C2,D34,E34)	s	>
+case	c34	F35	Sides(Data!C2,D35,E35)	s	<
+case	c35	F36	Sides(Data!C2,D36,E36)	s	<
+case	c36	F37	Sides(Data!C2,D37,E37)	s	<
+case	c37	F38	Sides(Data!C2,D38,E38)	s	>
+case	c38	F39	Sides(Data!C2,D39,E39)	s	>
+case	c39	F40	Sides(Data!A1,D40,E40)	s	<
+case	c40	F41	Sides(Data!A1,D41,E41)	s	=
+case	c41	F42	Sides(Data!A1,D42,E42)	s	<
+case	c42	F43	Sides(Data!A1,D43,E43)	s	<
+case	c43	F44	Sides(Data!B1,D44,E44)	s	<
+case	c44	F45	Sides(Data!B1,D45,E45)	s	=
+case	c45	F46	Sides(Data!B1,D46,E46)	s	<
+case	c46	F47	Sides(Data!D1,D47,E47)	s	=
+case	c47	F48	Sides(Data!E1,D48,E48)	s	>
+case	c48	F49	Sides(Data!E1,D49,E49)	s	=
+case	c49	F50	Sides(Data!F1,D50,E50)	s	=
+case	c50	F51	Sides(Data!F1,D51,E51)	s	<
+case	c51	F52	Sides(Data!C2,D52,E52)	s	=
+case	c52	F53	Sides(Data!C2,D53,E53)	s	<
+case	c53	F54	Sides(Data!C2,D54,E54)	s	>
+case	c54	F55	Sides(Data!C2,D55,E55)	s	>
+case	c55	F56	Sides(Data!C2,D56,E56)	s	>
+case	c56	F57	Sides(Data!C2,D57,E57)	s	<
+case	c57	F58	Sides(Data!C2,D58,E58)	s	<
+case	c58	F59	Sides(Data!A1,D59,E59)	s	<
+case	c59	F60	Sides(Data!A1,D60,E60)	s	=
+case	c60	F61	Sides(Data!A1,D61,E61)	s	<
+case	c61	F62	Sides(Data!A1,D62,E62)	s	<
+case	c62	F63	Sides(Data!B1,D63,E63)	s	<
+case	c63	F64	Sides(Data!B1,D64,E64)	s	=
+case	c64	F65	Sides(Data!B1,D65,E65)	s	<
+case	c65	F66	Sides(Data!D1,D66,E66)	s	=
+case	c66	F67	Sides(Data!E1,D67,E67)	s	>
+case	c67	F68	Sides(Data!E1,D68,E68)	s	=
+case	c68	F69	Sides(Data!F1,D69,E69)	s	=
+case	c69	F70	Sides(Data!F1,D70,E70)	s	<
+case	c70	F71	Sides(Data!C2,D71,E71)	s	=
+case	c71	F72	Sides(Data!C2,D72,E72)	s	<
+case	c72	F73	Sides(Data!C2,D73,E73)	s	>
+case	c73	F74	Sides(Data!C2,D74,E74)	s	>
+case	c74	F75	Sides(Data!C2,D75,E75)	s	>
+case	c75	F76	Sides(Data!C2,D76,E76)	s	<
+case	c76	F77	Sides(Data!C2,D77,E77)	s	<
+case	c77	F78	Sides(Data!A1,D78,E78)	s	<
+case	c78	F79	Sides(Data!A1,D79,E79)	s	=
+case	c79	F80	Sides(Data!A1,D80,E80)	s	<
+case	c80	F81	Sides(Data!A1,D81,E81)	s	<
+case	c81	F82	Sides(Data!B1,D82,E82)	s	<
+case	c82	F83	Sides(Data!B1,D83,E83)	s	=
+case	c83	F84	Sides(Data!B1,D84,E84)	s	<
+case	c84	F85	Sides(Data!D1,D85,E85)	s	=
+case	c85	F86	Sides(Data!E1,D86,E86)	s	>
+case	c86	F87	Sides(Data!E1,D87,E87)	s	=
+case	c87	F88	Sides(Data!F1,D88,E88)	s	=
+case	c88	F89	Sides(Data!F1,D89,E89)	s	<
+case	c89	F90	Sides(Data!C2,D90,E90)	s	=
+case	c90	F91	Sides(Data!C2,D91,E91)	s	<
+case	c91	F92	Sides(Data!C2,D92,E92)	s	>
+case	c92	F93	Sides(Data!C2,D93,E93)	s	>
+case	c93	F94	Sides(Data!C2,D94,E94)	s	>
+case	c94	F95	Sides(Data!C2,D95,E95)	s	<
+case	c95	F96	Sides(Data!C2,D96,E96)	s	<
+case	c96	F97	Sides(Data!A1,D97,E97)	s	<
+case	c97	F98	Sides(Data!A1,D98,E98)	s	=
+case	c98	F99	Sides(Data!A1,D99,E99)	s	<
+case	c99	F100	Sides(Data!A1,D100,E100)	s	<
+case	c100	F101	Sides(Data!B1,D101,E101)	s	<
+case	c101	F102	Sides(Data!B1,D102,E102)	s	=
+case	c102	F103	Sides(Data!B1,D103,E103)	s	<
+case	c103	F104	Sides(Data!D1,D104,E104)	s	=
+case	c104	F105	Sides(Data!E1,D105,E105)	s	>
+case	c105	F106	Sides(Data!E1,D106,E106)	s	=
+case	c106	F107	Sides(Data!F1,D107,E107)	s	=
+case	c107	F108	Sides(Data!F1,D108,E108)	s	<
+case	c108	F109	Sides(Data!C2,D109,E109)	s	=
+case	c109	F110	Sides(Data!C2,D110,E110)	s	<
+case	c110	F111	Sides(Data!C2,D111,E111)	s	>
+case	c111	F112	Sides(Data!C2,D112,E112)	s	>
+case	c112	F113	Sides(Data!C2,D113,E113)	s	>
+case	c113	F114	Sides(Data!C2,D114,E114)	s	<
+case	c114	F115	Sides(Data!C2,D115,E115)	s	<
+case	c115	F116	Sides(Data!A1,D116,E116)	s	<
+case	c116	F117	Sides(Data!A1,D117,E117)	s	<
+case	c117	F118	Sides(Data!A1,D118,E118)	s	<
+case	c118	F119	Sides(Data!A1,D119,E119)	s	<
+case	c119	F120	Sides(Data!B1,D120,E120)	s	<
+case	c120	F121	Sides(Data!B1,D121,E121)	s	=
+case	c121	F122	Sides(Data!B1,D122,E122)	s	<
+case	c122	F123	Sides(Data!D1,D123,E123)	s	<
+case	c123	F124	Sides(Data!E1,D124,E124)	s	<
+case	c124	F125	Sides(Data!E1,D125,E125)	s	<
+case	c125	F126	Sides(Data!F1,D126,E126)	s	=
+case	c126	F127	Sides(Data!F1,D127,E127)	s	<
+case	c127	F128	Sides(Data!C2,D128,E128)	s	<
+case	c128	F129	Sides(Data!C2,D129,E129)	s	<
+case	c129	F130	Sides(Data!C2,D130,E130)	s	<
+case	c130	F131	Sides(Data!C2,D131,E131)	s	<
+case	c131	F132	Sides(Data!C2,D132,E132)	s	<
+case	c132	F133	Sides(Data!C2,D133,E133)	s	<
+case	c133	F134	Sides(Data!C2,D134,E134)	s	<
+case	c134	F135	Sides(Data!A1,D135,E135)	s	>
+case	c135	F136	Sides(Data!A1,D136,E136)	s	=
+case	c136	F137	Sides(Data!A1,D137,E137)	s	error 13
+case	c137	F138	Sides(Data!A1,D138,E138)	s	=
+case	c138	F139	Sides(Data!B1,D139,E139)	s	>
+case	c139	F140	Sides(Data!B1,D140,E140)	s	=
+case	c140	F141	Sides(Data!B1,D141,E141)	s	error 13
+case	c141	F142	Sides(Data!D1,D142,E142)	s	error 13
+case	c142	F143	Sides(Data!E1,D143,E143)	s	=
+case	c143	F144	Sides(Data!E1,D144,E144)	s	=
+case	c144	F145	Sides(Data!F1,D145,E145)	s	error 13
+case	c145	F146	Sides(Data!F1,D146,E146)	s	=
+case	c146	F147	Sides(Data!C2,D147,E147)	s	=
+case	c147	F148	Sides(Data!C2,D148,E148)	s	<
+case	c148	F149	Sides(Data!C2,D149,E149)	s	error 13
+case	c149	F150	Sides(Data!C2,D150,E150)	s	error 13
+case	c150	F151	Sides(Data!C2,D151,E151)	s	>
+case	c151	F152	Sides(Data!C2,D152,E152)	s	<
+case	c152	F153	Sides(Data!C2,D153,E153)	s	=
+case	c153	F154	Sides(Data!A1,D154,E154)	s	>
+case	c154	F155	Sides(Data!A1,D155,E155)	s	=
+case	c155	F156	Sides(Data!A1,D156,E156)	s	<
+case	c156	F157	Sides(Data!A1,D157,E157)	s	=
+case	c157	F158	Sides(Data!B1,D158,E158)	s	>
+case	c158	F159	Sides(Data!B1,D159,E159)	s	=
+case	c159	F160	Sides(Data!B1,D160,E160)	s	<
+case	c160	F161	Sides(Data!D1,D161,E161)	s	<
+case	c161	F162	Sides(Data!E1,D162,E162)	s	=
+case	c162	F163	Sides(Data!E1,D163,E163)	s	=
+case	c163	F164	Sides(Data!F1,D164,E164)	s	<
+case	c164	F165	Sides(Data!F1,D165,E165)	s	=
+case	c165	F166	Sides(Data!C2,D166,E166)	s	=
+case	c166	F167	Sides(Data!C2,D167,E167)	s	<
+case	c167	F168	Sides(Data!C2,D168,E168)	s	<
+case	c168	F169	Sides(Data!C2,D169,E169)	s	<
+case	c169	F170	Sides(Data!C2,D170,E170)	s	>
+case	c170	F171	Sides(Data!C2,D171,E171)	s	<
+case	c171	F172	Sides(Data!C2,D172,E172)	s	=
+case	c172	F173	Sides(Data!A1,D173,E173)	s	>
+case	c173	F174	Sides(Data!A1,D174,E174)	s	=
+case	c174	F175	Sides(Data!A1,D175,E175)	s	error 13
+case	c175	F176	Sides(Data!A1,D176,E176)	s	=
+case	c176	F177	Sides(Data!B1,D177,E177)	s	>
+case	c177	F178	Sides(Data!B1,D178,E178)	s	=
+case	c178	F179	Sides(Data!B1,D179,E179)	s	error 13
+case	c179	F180	Sides(Data!D1,D180,E180)	s	error 13
+case	c180	F181	Sides(Data!E1,D181,E181)	s	=
+case	c181	F182	Sides(Data!E1,D182,E182)	s	=
+case	c182	F183	Sides(Data!F1,D183,E183)	s	error 13
+case	c183	F184	Sides(Data!F1,D184,E184)	s	=
+case	c184	F185	Sides(Data!C2,D185,E185)	s	=
+case	c185	F186	Sides(Data!C2,D186,E186)	s	<
+case	c186	F187	Sides(Data!C2,D187,E187)	s	error 13
+case	c187	F188	Sides(Data!C2,D188,E188)	s	error 13
+case	c188	F189	Sides(Data!C2,D189,E189)	s	>
+case	c189	F190	Sides(Data!C2,D190,E190)	s	<
+case	c190	F191	Sides(Data!C2,D191,E191)	s	=
+case	c191	F192	Sides(Data!A1,D192,E192)	s	<
+case	c192	F193	Sides(Data!A1,D193,E193)	s	=
+case	c193	F194	Sides(Data!A1,D194,E194)	s	<
+case	c194	F195	Sides(Data!A1,D195,E195)	s	<
+case	c195	F196	Sides(Data!B1,D196,E196)	s	<
+case	c196	F197	Sides(Data!B1,D197,E197)	s	=
+case	c197	F198	Sides(Data!B1,D198,E198)	s	<
+case	c198	F199	Sides(Data!D1,D199,E199)	s	<
+case	c199	F200	Sides(Data!E1,D200,E200)	s	>
+case	c200	F201	Sides(Data!E1,D201,E201)	s	=
+case	c201	F202	Sides(Data!F1,D202,E202)	s	>
+case	c202	F203	Sides(Data!F1,D203,E203)	s	=
+case	c203	F204	Sides(Data!C2,D204,E204)	s	=
+case	c204	F205	Sides(Data!C2,D205,E205)	s	<
+case	c205	F206	Sides(Data!C2,D206,E206)	s	>
+case	c206	F207	Sides(Data!C2,D207,E207)	s	>
+case	c207	F208	Sides(Data!C2,D208,E208)	s	>
+case	c208	F209	Sides(Data!C2,D209,E209)	s	<
+case	c209	F210	Sides(Data!C2,D210,E210)	s	<
+case	c210	F211	Sides(Data!A1,D211,E211)	s	<
+case	c211	F212	Sides(Data!A1,D212,E212)	s	=
+case	c212	F213	Sides(Data!A1,D213,E213)	s	<
+case	c213	F214	Sides(Data!A1,D214,E214)	s	<
+case	c214	F215	Sides(Data!B1,D215,E215)	s	<
+case	c215	F216	Sides(Data!B1,D216,E216)	s	=
+case	c216	F217	Sides(Data!B1,D217,E217)	s	<
+case	c217	F218	Sides(Data!D1,D218,E218)	s	=
+case	c218	F219	Sides(Data!E1,D219,E219)	s	>
+case	c219	F220	Sides(Data!E1,D220,E220)	s	=
+case	c220	F221	Sides(Data!F1,D221,E221)	s	=
+case	c221	F222	Sides(Data!F1,D222,E222)	s	<
+case	c222	F223	Sides(Data!C2,D223,E223)	s	=
+case	c223	F224	Sides(Data!C2,D224,E224)	s	<
+case	c224	F225	Sides(Data!C2,D225,E225)	s	>
+case	c225	F226	Sides(Data!C2,D226,E226)	s	>
+case	c226	F227	Sides(Data!C2,D227,E227)	s	>
+case	c227	F228	Sides(Data!C2,D228,E228)	s	<
+case	c228	F229	Sides(Data!C2,D229,E229)	s	<
+case	c229	F230	Sides(Data!A1,D230,E230)	s	>
+case	c230	F231	Sides(Data!A1,D231,E231)	s	=
+case	c231	F232	Sides(Data!A1,D232,E232)	s	>
+case	c232	F233	Sides(Data!A1,D233,E233)	s	>
+case	c233	F234	Sides(Data!B1,D234,E234)	s	>
+case	c234	F235	Sides(Data!B1,D235,E235)	s	=
+case	c235	F236	Sides(Data!B1,D236,E236)	s	>
+case	c236	F237	Sides(Data!D1,D237,E237)	s	=
+case	c237	F238	Sides(Data!E1,D238,E238)	s	<
+case	c238	F239	Sides(Data!E1,D239,E239)	s	=
+case	c239	F240	Sides(Data!F1,D240,E240)	s	=
+case	c240	F241	Sides(Data!F1,D241,E241)	s	>
+case	c241	F242	Sides(Data!C2,D242,E242)	s	=
+case	c242	F243	Sides(Data!C2,D243,E243)	s	>
+case	c243	F244	Sides(Data!C2,D244,E244)	s	<
+case	c244	F245	Sides(Data!C2,D245,E245)	s	<
+case	c245	F246	Sides(Data!C2,D246,E246)	s	<
+case	c246	F247	Sides(Data!C2,D247,E247)	s	>
+case	c247	F248	Sides(Data!C2,D248,E248)	s	>
+case	c248	E249	Quoted(Data!A1,D249)	s	<
+case	c249	E250	Quoted(Data!B1,D250)	s	<
+case	c250	E251	Quoted(Data!C1,D251)	s	=
+case	c251	E252	Quoted(Data!D1,D252)	s	>
+case	c252	E253	Quoted(Data!E1,D253)	s	<
+case	c253	E254	Quoted(Data!F1,D254)	s	<
+case	c254	E255	Quoted(Data!C2,D255)	s	<
+case	c255	E256	Quoted(Data!D2,D256)	s	=
+case	c256	E257	Quoted(Data!F2,D257)	s	<
+case	c257	E258	Quoted(Data!A1,D258)	s	=
+case	c258	E259	Quoted(Data!B1,D259)	s	=
+case	c259	E260	Quoted(Data!C1,D260)	s	>
+case	c260	E261	Quoted(Data!D1,D261)	s	>
+case	c261	E262	Quoted(Data!E1,D262)	s	<
+case	c262	E263	Quoted(Data!F1,D263)	s	<
+case	c263	E264	Quoted(Data!C2,D264)	s	<
+case	c264	E265	Quoted(Data!D2,D265)	s	>
+case	c265	E266	Quoted(Data!F2,D266)	s	<
+case	c266	E267	Quoted(Data!A1,D267)	s	<
+case	c267	E268	Quoted(Data!B1,D268)	s	<
+case	c268	E269	Quoted(Data!C1,D269)	s	<
+case	c269	E270	Quoted(Data!D1,D270)	s	=
+case	c270	E271	Quoted(Data!E1,D271)	s	<
+case	c271	E272	Quoted(Data!F1,D272)	s	<
+case	c272	E273	Quoted(Data!C2,D273)	s	<
+case	c273	E274	Quoted(Data!D2,D274)	s	<
+case	c274	E275	Quoted(Data!F2,D275)	s	<
+case	c275	E276	Quoted(Data!A1,D276)	s	>
+case	c276	E277	Quoted(Data!B1,D277)	s	>
+case	c277	E278	Quoted(Data!C1,D278)	s	>
+case	c278	E279	Quoted(Data!D1,D279)	s	>
+case	c279	E280	Quoted(Data!E1,D280)	s	>
+case	c280	E281	Quoted(Data!F1,D281)	s	=
+case	c281	E282	Quoted(Data!C2,D282)	s	>
+case	c282	E283	Quoted(Data!D2,D283)	s	>
+case	c283	E284	Quoted(Data!F2,D284)	s	>
+case	c284	E285	Quoted(Data!A1,D285)	s	>
+case	c285	E286	Quoted(Data!B1,D286)	s	>
+case	c286	E287	Quoted(Data!C1,D287)	s	>
+case	c287	E288	Quoted(Data!D1,D288)	s	>
+case	c288	E289	Quoted(Data!E1,D289)	s	>
+case	c289	E290	Quoted(Data!F1,D290)	s	<
+case	c290	E291	Quoted(Data!C2,D291)	s	<
+case	c291	E292	Quoted(Data!D2,D292)	s	>
+case	c292	E293	Quoted(Data!F2,D293)	s	=
+case	c293	E294	Quoted(Data!A1,D294)	s	>
+case	c294	E295	Quoted(Data!B1,D295)	s	>
+case	c295	E296	Quoted(Data!C1,D296)	s	=
+case	c296	E297	Quoted(Data!D1,D297)	s	<
+case	c297	E298	Quoted(Data!E1,D298)	s	<
+case	c298	E299	Quoted(Data!F1,D299)	s	<
+case	c299	E300	Quoted(Data!C2,D300)	s	<
+case	c300	E301	Quoted(Data!D2,D301)	s	=
+case	c301	E302	Quoted(Data!F2,D302)	s	<
+case	c302	E303	Quoted(Data!A1,D303)	s	in
+case	c303	E304	Quoted(Data!B1,D304)	s	in
+case	c304	E305	Quoted(Data!C1,D305)	s	out
+case	c305	E306	Quoted(Data!D1,D306)	s	out
+case	c306	E307	Quoted(Data!E1,D307)	s	out
+case	c307	E308	Quoted(Data!F1,D308)	s	out
+case	c308	E309	Quoted(Data!C2,D309)	s	out
+case	c309	E310	Quoted(Data!D2,D310)	s	out
+case	c310	E311	Quoted(Data!F2,D311)	s	out
+case	c311	D312	DeclaredAs(C312)	s	number
+case	c312	D313	DeclaredAs(C313)	s	number
+case	c313	D314	DeclaredAs(C314)	s	text
+case	c314	D315	DeclaredAs(C315)	s	number
+case	c315	D316	DeclaredAs(C316)	s	text
+case	c316	D317	DeclaredAs(C317)	s	number
+case	c317	D318	DeclaredAs(C318)	s	text
+case	c318	D319	DeclaredAs(C319)	s	text
+case	c319	D320	DeclaredAs(C320)	s	text
+case	c320	D321	DeclaredAs(C321)	s	number
+case	c321	D322	DeclaredAs(C322)	s	number
+case	c322	D323	DeclaredAs(C323)	s	number
+case	c323	D324	DeclaredAs(C324)	s	number
+case	c324	D325	DeclaredAs(C325)	s	number
+case	c325	D326	DeclaredAs(C326)	s	text
+case	c326	D327	DeclaredAs(C327)	s	number
+case	c327	D328	DeclaredAs(C328)	s	number
+case	c328	D329	DeclaredAs(C329)	s	number
+case	c329	D330	DeclaredAs(C330)	s	number
+case	c330	D331	DeclaredAs(C331)	s	number
+case	c331	D332	DeclaredAs(C332)	s	number
+case	c332	D333	DeclaredAs(C333)	s	number
+case	c333	D334	DeclaredAs(C334)	s	number
+case	c334	D335	DeclaredAs(C335)	s	number
+case	c335	D336	DeclaredAs(C336)	s	number
+case	c336	D337	DeclaredAs(C337)	s	number
+case	c337	D338	DeclaredAs(C338)	s	number
+case	c338	D339	DeclaredAs(C339)	s	number
+case	c339	D340	DeclaredAs(C340)	s	number
+case	c340	D341	DeclaredAs(C341)	s	text
+case	c341	D342	DeclaredAs(C342)	s	text
+case	c342	D343	DeclaredAs(C343)	s	number
+case	c343	D344	DeclaredAs(C344)	s	text
+case	c344	D345	DeclaredAs(C345)	s	text
+case	c345	D346	DeclaredAs(C346)	s	text
+case	c346	D347	DeclaredAs(C347)	s	text
+case	c347	D348	DeclaredAs(C348)	s	text
+case	c348	D349	DeclaredAs(C349)	s	text
+case	c349	D350	DeclaredAs(C350)	s	text
+case	c350	D351	DeclaredAs(C351)	s	text
+case	c351	D352	DeclaredAs(C352)	s	text
+case	c352	D353	DeclaredAs(C353)	s	number
+case	c353	D354	DeclaredAs(C354)	s	number
+case	c354	D355	DeclaredAs(C355)	s	text
+case	c355	D356	DeclaredAs(C356)	s	text
+case	c356	D357	DeclaredAs(C357)	s	text
+case	c357	D358	DeclaredAs(C358)	s	text
+case	c358	D359	DeclaredAs(C359)	s	text
+case	c359	D360	DeclaredAs(C360)	s	number
+case	c360	D361	DeclaredAs(C361)	s	number
+case	c361	D362	DeclaredAs(C362)	s	text
+case	c362	D363	DeclaredAs(C363)	s	number
+case	c363	D364	DeclaredAs(C364)	s	text
+case	c364	D365	DeclaredAs(C365)	s	text
+case	c365	D366	DeclaredAs(C366)	s	text
+case	c366	D367	DeclaredAs(C367)	s	text
+case	c367	D368	DeclaredAs(C368)	s	number
+case	c368	D369	DeclaredAs(C369)	s	text
+case	c369	D370	DeclaredAs(C370)	s	number
+case	c370	D371	DeclaredAs(C371)	s	number
+case	c371	D372	DeclaredAs(C372)	s	number
+case	c372	D373	DeclaredAs(C373)	s	number
+case	c373	D374	DeclaredAs(C374)	s	number
+case	c374	D375	DeclaredAs(C375)	s	text
+case	c375	D376	DeclaredAs(C376)	s	text
+case	c376	D377	DeclaredAs(C377)	s	number
+case	c377	D378	DeclaredAs(C378)	s	number
+case	c378	D379	DeclaredAs(C379)	s	number
+case	c379	D380	DeclaredAs(C380)	s	number
+case	c380	D381	DeclaredAs(C381)	s	number
+case	c381	D382	DeclaredAs(C382)	s	number
+case	c382	D383	DeclaredAs(C383)	s	number
+case	c383	D384	DeclaredAs(C384)	s	number
+case	c384	D385	DeclaredAs(C385)	s	text
+case	c385	D386	DeclaredAs(C386)	s	text
+case	c386	D387	DeclaredAs(C387)	s	text
+case	c387	D388	DeclaredAs(C388)	s	number
+case	c388	D389	DeclaredAs(C389)	s	number
+case	c389	D390	DeclaredAs(C390)	s	number
+case	c390	D391	DeclaredAs(C391)	s	number
+case	c391	D392	DeclaredAs(C392)	s	text
+case	c392	D393	DeclaredAs(C393)	s	number
+case	c393	D394	DeclaredAs(C394)	s	number
+case	c394	D395	DeclaredAs(C395)	s	number
+case	c395	D396	DeclaredAs(C396)	s	text
+case	c396	D397	DeclaredAs(C397)	s	text
+case	c397	D398	DeclaredAs(C398)	s	number
+case	c398	D399	DeclaredAs(C399)	s	text
+case	c399	D400	DeclaredAs(C400)	s	text
+case	c400	D401	DeclaredAs(C401)	s	text
+case	c401	D402	DeclaredAs(C402)	s	number
+case	c402	D403	DeclaredAs(C403)	s	number
+case	c403	D404	DeclaredAs(C404)	s	text
+case	c405	D405	DeclaredAs(C405)	s	text
+case	c406	D406	DeclaredAs(C406)	s	text
+case	c407	D407	DeclaredAs(C407)	s	number
+case	c408	D408	DeclaredAs(C408)	s	text
+case	c409	D409	DeclaredAs(C409)	s	number
+case	c410	D410	DeclaredAs(C410)	s	text
+case	c411	D411	DeclaredAs(C411)	s	number
+case	c412	D412	DeclaredAs(C412)	s	number
+case	c413	D413	DeclaredAs(C413)	s	text
+case	c414	D414	DeclaredAs(C414)	s	text
+case	c415	D415	DeclaredAs(C415)	s	number
+case	c416	D416	DeclaredAs(C416)	s	number
+case	c417	D417	DeclaredAs(C417)	s	text
+case	c418	D418	DeclaredAs(C418)	s	text
+case	c419	D419	DeclaredAs(C419)	s	text
+case	c420	D420	DeclaredAs(C420)	s	text
+case	c421	D421	DeclaredAs(C421)	s	text
+case	c422	D422	DeclaredAs(C422)	s	text
+case	c423	D423	DeclaredAs(C423)	s	number
+case	c424	D424	DeclaredAs(C424)	s	number
+case	c425	D425	DeclaredAs(C425)	s	text
+case	c426	D426	DeclaredAs(C426)	s	text
+case	c427	D427	DeclaredAs(C427)	s	text
+case	c428	D428	DeclaredAs(C428)	s	number
+case	c429	D429	DeclaredAs(C429)	s	number
+case	c430	D430	DeclaredAs(C430)	s	number
+case	c431	D431	DeclaredAs(C431)	s	number
+case	c432	D432	DeclaredAs(C432)	s	text
+case	c433	D433	DeclaredAs(C433)	s	number
+case	c434	D434	DeclaredAs(C434)	s	number
+case	c435	D435	DeclaredAs(C435)	s	number
+case	c436	D436	DeclaredAs(C436)	s	number
+case	c437	D437	DeclaredAs(C437)	s	number

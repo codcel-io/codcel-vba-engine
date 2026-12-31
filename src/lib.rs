@@ -25,6 +25,7 @@ pub mod dates;
 pub mod decimal;
 mod entry;
 pub mod error;
+mod extended;
 pub mod facts;
 pub mod financial;
 pub mod format;
@@ -50,6 +51,7 @@ pub mod variant;
 pub mod vba_string;
 pub mod worksheet;
 mod worksheet_arrays;
+mod worksheet_passed;
 pub mod worksheet_table;
 
 pub use compare::{CompareMode, Comparison, Declared};

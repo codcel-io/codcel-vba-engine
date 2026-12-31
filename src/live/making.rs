@@ -72,7 +72,7 @@ impl LiveWorkbook {
     }
 
     /// Whether the workbook has a name or a table called this.
-    fn is_taken(&self, name: &str) -> bool {
+    pub(super) fn is_taken(&self, name: &str) -> bool {
         let lower = name.to_lowercase();
         let names = self.names();
         let is_it = |saved: &str| saved.rsplit('!').next().is_some_and(|saved| saved.to_lowercase() == lower);
@@ -108,8 +108,7 @@ impl LiveWorkbook {
 
     /// An error for cells that can't be a table's: `what` says what is done.
     fn check_cells_of_table(&self, sheet: usize, area: Area, what: &str) -> VbaResult<()> {
-        let is_merged = self.state().sheets[sheet].merged || self.shown_facts(|facts| facts.merged(self.sheets[sheet].name)).iter().any(|merged| meet(merged, &area));
-        if is_merged {
+        if self.has_merged_in(sheet, &area) {
             return Err(refused(&format!("{what}: some of its cells are merged")));
         }
         if self.facts.array_areas().any(|(on, array, _)| self.saved_position(on) == Some(sheet) && meet(&array, &area)) {

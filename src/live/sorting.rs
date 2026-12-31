@@ -1,13 +1,14 @@
 //! `Range.Sort`, a sheet's `Sort` object and `RemoveDuplicates`
 //! (`codcel-tests/vba/macros/macro-sort.bas`).
 
+use super::faces::Shade;
 use super::moves::{failed, is_one, Content, Put};
-use super::{Area, LiveWorkbook};
-use crate::entry::number_in;
+use super::{Area, LiveWorkbook, Place};
+use crate::entry::{number_in, Look};
 use crate::error::VbaResult;
 use crate::variant::Variant;
 use std::cmp::Ordering;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 pub(super) const GUESS: i32 = 0;
 pub(super) const YES: i32 = 1;
@@ -24,6 +25,15 @@ pub(super) struct SortKey {
     pub(super) text_as_numbers: bool,
     /// The texts that come first, in their order.
     pub(super) custom: Vec<String>,
+    /// Not by the values but by a colour, which comes first.
+    pub(super) by: Option<ByColor>,
+}
+
+/// `SortOn` for a colour, and `SortOnValue.Color`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(super) struct ByColor {
+    pub(super) font: bool,
+    pub(super) color: Option<f64>,
 }
 
 pub(super) const WRONG_KEY: &str =
@@ -93,7 +103,7 @@ fn compare(a: &Variant, b: &Variant, key: &SortKey, match_case: bool) -> Orderin
     if key.descending { order.reverse() } else { order }
 }
 
-/// Whether two cells are the same to `RemoveDuplicates`: by value, whatever the case of a text.
+/// Whether two cells are the same, by value, whatever the case of a text.
 fn identity(value: &Variant) -> String {
     match value {
         Variant::Empty => "blank".to_string(),
@@ -180,7 +190,18 @@ impl LiveWorkbook {
         if !keys.iter().all(inside) {
             return Err(failed(WRONG_KEY));
         }
+        let values = self.grid(sheet, area)?;
+        let headings = usize::from(if across { how.header == YES } else { Self::has_headings(how.header, &values)? });
         // Hidden rows stay where they are.
+        let sorted = match (across, headings > 0) {
+            (_, false) => area,
+            (true, true) => (area.0, area.1 + 1, area.2, area.3),
+            (false, true) => (area.0 + 1, area.1, area.2, area.3),
+        };
+        if sorted.0 <= sorted.2 && sorted.1 <= sorted.3 {
+            self.check_not_merged(sheet, &sorted, "sort")?;
+            self.forget_links(sheet, &[sorted]);
+        }
         let hides = self.has_hidden_rows(sheet, area);
         if (across && self.has_hidden_columns(sheet, area)) || (hides && !across && how.header == GUESS) {
             return Err(failed("Codcel can't sort across hidden columns, or guess whether the first row is headings when rows are hidden"));
@@ -189,17 +210,29 @@ impl LiveWorkbook {
             true => (area.0..=area.2).filter(|row| !self.has_hidden_rows(sheet, (*row, 1, *row, 1))).map(|row| (row - area.0) as usize).collect(),
             false => Vec::new(),
         };
-        let values = self.grid(sheet, area)?;
-        let headings = usize::from(if across { how.header == YES } else { Self::has_headings(how.header, &values)? });
         let lines = if across { area.3 - area.1 + 1 } else { area.2 - area.0 + 1 } as usize;
         let value = |key: &SortKey, line: usize| {
             if across { &values[(key.area.0 - area.0) as usize][line] } else { &values[line][(key.area.1 - area.1) as usize] }
         };
         let places: Vec<usize> = if hides && !across { shown.into_iter().filter(|line| *line >= headings).collect() } else { (headings..lines).collect() };
         let mut order = places.clone();
+        // Which lines have the colour, for the keys that are one.
+        let mut colored = Vec::with_capacity(keys.len());
+        for key in keys {
+            let Some(by) = key.by else {
+                colored.push(None);
+                continue;
+            };
+            let color = by.color.ok_or_else(|| failed("Codcel can sort by a colour only with SortOnValue.Color"))?;
+            let cells = (0..lines as u32).map(|line| if across { (key.area.0, area.1 + line) } else { (area.0 + line, key.area.1) });
+            colored.push(Some(self.have_shade(sheet, Shade::of(by.font, color), cells)?));
+        }
         order.sort_by(|a, b| {
-            let by = |key: &SortKey| compare(value(key, *a), value(key, *b), key, how.match_case);
-            keys.iter().map(by).find(|o| *o != Ordering::Equal).unwrap_or(Ordering::Equal)
+            let by = |(key, colored): (&SortKey, &Option<Vec<bool>>)| if let Some(has) = colored {
+                let order = has[*b].cmp(&has[*a]);
+                if key.descending { order.reverse() } else { order }
+            } else { compare(value(key, *a), value(key, *b), key, how.match_case) };
+            keys.iter().zip(&colored).map(by).find(|o| *o != Ordering::Equal).unwrap_or(Ordering::Equal)
         });
         let others = if across { area.0..=area.2 } else { area.1..=area.3 };
         let place = |line: usize, other: u32| if across { (other, area.1 + line as u32) } else { (area.0 + line as u32, other) };
@@ -210,7 +243,9 @@ impl LiveWorkbook {
                 puts.push(Put::held(place(to, other), self.held(sheet, place(from, other), false)?));
             }
         }
+        let formats = self.formats_of(sheet, sheet, moved.iter().copied());
         self.put(sheet, puts)?;
+        self.bring_formats(sheet, formats);
         self.bring_notes(sheet, self.notes_of(sheet, sheet, moved.into_iter()));
         self.state().sheets[sheet].shapes.sorted.push(area);
         let by = headings as u32;
@@ -234,6 +269,8 @@ impl LiveWorkbook {
             return Err(failed("Codcel can't remove duplicates in cells with hidden rows"));
         }
         self.check_no_arrays(sheet, area)?;
+        self.check_not_merged(sheet, &area, "remove duplicates in")?;
+        self.forget_links(sheet, &[area]);
         let width = (area.3 - area.1 + 1) as usize;
         let columns: Vec<usize> = columns
             .iter()
@@ -242,7 +279,8 @@ impl LiveWorkbook {
             .ok_or_else(crate::range::application_error)?;
         let values = self.grid(sheet, area)?;
         let headings = usize::from(Self::has_headings(header, &values)?);
-        let kept: Vec<usize> = first_of_each(&values[headings..], &columns).into_iter().map(|row| row + headings).collect();
+        let kept = self.first_shown(sheet, (area.0 + headings as u32, area.1), &values[headings..], &columns)?;
+        let kept: Vec<usize> = kept.into_iter().map(|row| row + headings).collect();
         let mut puts = Vec::new();
         for to in headings..values.len() {
             let from = kept.get(to - headings);
@@ -253,7 +291,7 @@ impl LiveWorkbook {
                 let at = (area.0 + to as u32, column);
                 puts.push(match from {
                     Some(from) => Put::held(at, self.held(sheet, (area.0 + *from as u32, column), false)?),
-                    None => Put { at, content: Some(Content::Value(Variant::Empty)), look: None },
+                    None => Put { at, content: Some(Content::Value(Variant::Empty)), look: Some(Look::General) },
                 });
             }
         }
@@ -265,13 +303,56 @@ impl LiveWorkbook {
             return Ok(Vec::new());
         }
         let last = self.last(sheet);
+        let rows = kept.iter().map(|row| area.0 + *row as u32).zip(area.0 + headings as u32..).filter(|(from, to)| from != to);
+        let formats = self.formats_of(sheet, sheet, rows.flat_map(|(from, to)| (area.1..=area.3).map(move |column| ((from, column), (to, column)))));
         self.put(sheet, puts)?;
+        self.bring_formats(sheet, formats);
+        let freed = (area.0 + (headings + kept.len()) as u32, area.1, area.2, area.3);
+        self.note_format(sheet, freed, "General");
+        self.clear_faces(sheet, freed);
         self.gather_notes(sheet, (area.0 + headings as u32, area.1, area.2, area.3), &kept.iter().map(|row| area.0 + *row as u32).collect::<Vec<_>>());
         Ok(vec![(area.0, area.1, area.2.min(last.0).max(area.0), area.3.min(last.1).max(area.1))])
     }
 }
 
 impl LiveWorkbook {
+    /// The rows of `values`, whose first cell is `from`, that `RemoveDuplicates` keeps: numbers are the same to it only
+    /// when they are shown in the same way too.
+    pub(super) fn first_shown(&self, sheet: usize, from: Place, values: &[Vec<Variant>], columns: &[usize]) -> VbaResult<Vec<usize>> {
+        // How the numbers of a row are shown; None for one whose format isn't known.
+        let shown = |row: usize| -> Option<Vec<String>> {
+            let text = |column: &usize| {
+                let value = &values[row][*column];
+                if !identity(value).starts_with("number") {
+                    return Some(String::new());
+                }
+                let format = self.format_of(sheet, (from.0 + row as u32, from.1 + *column as u32))?;
+                Some(crate::cells::shown(value, &format, 255))
+            };
+            columns.iter().map(text).collect()
+        };
+        // The rows kept with the same values.
+        let mut seen: HashMap<Vec<String>, Vec<usize>> = HashMap::new();
+        let mut kept = Vec::new();
+        for (row, held) in values.iter().enumerate() {
+            let same = seen.entry(columns.iter().map(|c| identity(&held[*c])).collect()).or_default();
+            if !same.is_empty() {
+                let unsure = || failed("Codcel can't tell whether these rows are duplicates to Excel, which looks at how numbers are shown");
+                let own = shown(row).ok_or_else(unsure)?;
+                let mut is_there = false;
+                for other in same.iter() {
+                    is_there |= shown(*other).ok_or_else(unsure)? == own;
+                }
+                if is_there {
+                    continue;
+                }
+            }
+            same.push(row);
+            kept.push(row);
+        }
+        Ok(kept)
+    }
+
     /// The comments of the rows `kept` go up with them, and those of the others to the rows left free.
     pub(super) fn gather_notes(&self, sheet: usize, area: Area, kept: &[u32]) {
         let is_kept: HashSet<u32> = kept.iter().copied().collect();

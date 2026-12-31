@@ -108,6 +108,11 @@ impl Shift {
         self.first + self.count - 1
     }
 
+    /// The new cells of an insertion.
+    pub(crate) fn new_cells(&self) -> Option<Area> {
+        self.insert.then(|| self.turned((self.first, self.band.0, self.end(), self.band.1)))
+    }
+
     /// The cells deleted or moved.
     pub(super) fn zone(&self) -> Area {
         self.turned((self.first, self.band.0, self.most().0, self.band.1))
@@ -296,8 +301,7 @@ impl LiveWorkbook {
             let (_, left, _, right) = shift.turned(*area);
             meet(area, &zone) && (left < shift.band.0 || right > shift.band.1)
         };
-        let merged = self.shown_facts(|facts| facts.merged(self.sheets[shift.sheet].name));
-        if !shift.is_whole() && (cells.merged || merged.iter().any(is_split)) {
+        if !shift.is_whole() && cells.merged.iter().any(is_split) {
             return refused("some of them are merged".to_string());
         }
         if let Some(at) = cells.unreadable.iter().find(|at| within(&zone, **at)) {
@@ -542,7 +546,7 @@ impl LiveWorkbook {
             let (sheet, area) = area_of(cells.sheet, cells.area).unwrap_or((cells.sheet, cells.area));
             if (sheet, area) != (cells.sheet, cells.area) {
                 cells.go(sheet, self.tab(sheet), area);
-                changed.insert(name.clone());
+                changed.insert(name.rsplit('!').next().unwrap_or(name).to_string());
             }
         }
         for table in &mut now.tables {
@@ -751,6 +755,9 @@ impl LiveWorkbook {
             cells.count(to, true);
         }
 
+        let merged = std::mem::take(&mut state.sheets[sheet].merged);
+        state.sheets[sheet].merged = merged.into_iter().filter_map(|area| shift.moved(area)).filter(|area| !super::moves::is_one(*area)).collect();
+
         // How they look.
         let zone = shift.zone();
         let name = self.sheets[sheet].name;
@@ -767,6 +774,7 @@ impl LiveWorkbook {
         cells.locks = cells.locks.iter().flat_map(|(area, locked)| shift.pieces(*area).into_iter().map(move |area| (area, *locked))).collect();
         cells.broad_looks = cells.broad_looks.iter().flat_map(|(area, look)| shift.pieces(*area).into_iter().map(move |area| (area, *look))).collect();
         cells.formats = cells.formats.iter().flat_map(|(area, format)| shift.pieces(*area).into_iter().map(move |area| (area, format.clone()))).collect();
+        cells.faces.shift(shift);
         if shift.is_whole() {
             cells.widths = cells.widths.iter().flat_map(|(area, width)| shift.pieces(*area).into_iter().map(move |area| (area, *width))).collect();
         }

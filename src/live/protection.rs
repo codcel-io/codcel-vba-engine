@@ -133,7 +133,7 @@ impl LiveWorkbook {
     }
 
     /// `Locked` of a cell.
-    fn is_locked(&self, sheet: usize, at: Place) -> bool {
+    pub(super) fn is_locked(&self, sheet: usize, at: Place) -> bool {
         let given = self.state().sheets[sheet].locks.iter().rev().find(|(area, _)| super::within(area, at)).map(|(_, locked)| *locked);
         given.unwrap_or_else(|| self.shown_facts(|facts| facts.is_locked(self.sheets[sheet].name, at.0, at.1)))
     }
@@ -405,6 +405,9 @@ impl LiveSheet {
     /// `r.Locked = …`.
     pub(super) fn set_locked(&self, range: &Range, value: &Variant) -> VbaResult<()> {
         let locked = c_bool(value)?;
+        if self.book.check_merged(self.at, &areas(range)?).is_err() {
+            return Err(failed("Unable to set the Locked property of the Range class"));
+        }
         areas(range)?.into_iter().for_each(|area| self.book.lock(self.at, area, locked));
         Ok(())
     }

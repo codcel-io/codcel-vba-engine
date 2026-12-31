@@ -138,7 +138,13 @@ fn named_as(facts: &Facts, name: &str) -> VbaResult<Variant> {
     if !name.contains('!') {
         return self::name(None, &Variant::from(name));
     }
-    let (_, refers_to) = facts.names.iter().find(|(saved, _)| saved == name).ok_or_else(|| VbaError::new(1004))?;
+    let Some((_, refers_to)) = facts.names.iter().find(|(saved, _)| saved == name) else {
+        // One of a copy that a macro made.
+        let (sheet, own) = name.rsplit_once('!').ok_or_else(|| VbaError::new(1004))?;
+        let made = settings::current(|s| s.workbook.sheets.iter().find_map(|given| given.live()?.sheet_called(sheet)));
+        let sheet = made.ok_or_else(|| VbaError::new(1004))?;
+        return self::name(Some(&Variant::Object(Object::Worksheet(crate::variant::Worksheet { sheet }))), &Variant::from(own));
+    };
     Ok(Variant::Object(Object::Name(Name { name: name.to_string(), refers_to: refers_to.clone() })))
 }
 
@@ -155,6 +161,14 @@ pub fn name(sheet: Option<&Variant>, index: &Variant) -> VbaResult<Variant> {
         Some(Variant::Object(Object::Worksheet(w))) => Some(format!("{}!{wanted}", w.name().to_lowercase())),
         Some(other) => return Err(range::not_a_range(other)),
     };
+    // One of a copy that a macro made.
+    if let Some(Variant::Object(Object::Worksheet(w))) = sheet {
+        if let Some((name, area)) = w.sheet.live().and_then(|live| live.own_name(&wanted)) {
+            let sheet = crate::live::sheet_shown(w.name());
+            let refers_to = format!("{sheet}!{}", range::absolute_address(area));
+            return Ok(Variant::Object(Object::Name(Name { name: format!("{}!{name}", w.name()), refers_to })));
+        }
+    }
     let facts = facts();
     let find = |wanted: &str| facts.names.iter().find(|(name, _)| shown(&name.to_lowercase()) == wanted && !(name.contains('!') && crate::live::is_name_gone(name)));
     let found = match own {
@@ -200,6 +214,16 @@ pub fn refers_to_range(target: &Variant) -> VbaResult<Variant> {
 }
 
 /// `Application.DecimalSeparator` (3), `ThousandsSeparator` (4).
+/// `Application.InchesToPoints`.
+pub fn inches_to_points(length: &Variant) -> VbaResult<Variant> {
+    Ok(Variant::Double(crate::convert::c_dbl(&length.default_value())? * 72.0))
+}
+
+/// `Application.CentimetersToPoints`.
+pub fn centimeters_to_points(length: &Variant) -> VbaResult<Variant> {
+    Ok(Variant::Double(crate::convert::c_dbl(&length.default_value())? * (72.0 / 2.54)))
+}
+
 pub fn separator(which: i32) -> Variant {
     international(&Variant::Long(which)).unwrap_or_default()
 }
@@ -216,9 +240,12 @@ pub fn international(index: &Variant) -> VbaResult<Variant> {
         // xlListSeparator: Windows gives the semicolon where the comma is taken.
         5 => text(if regional.decimal == "," { ";" } else { "," }),
         12 => text("{"),
+        13 => text("}"),
         15 => text(";"),
         17 => text(&regional.date_separator),
         18 => text(&regional.time_separator),
+        25 => text(&regional.currency_symbol),
+        37 => Variant::Boolean(regional.currency_before),
         32 => Variant::Long(match regional.date_order {
             DateOrder::MonthDayYear => 0,
             DateOrder::DayMonthYear => 1,

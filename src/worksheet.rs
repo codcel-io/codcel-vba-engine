@@ -58,6 +58,8 @@ pub fn call(name: &str, args: &[Variant], form: Form) -> VbaResult<Variant> {
             .collect();
         return call(name, &loaded?, form);
     }
+    let passed = crate::worksheet_passed::as_passed(name, args, form == Form::WorksheetFunction)?;
+    let args = passed.as_deref().unwrap_or(args);
     let several = |a: &Variant| matches!(a, Variant::Object(Object::Range(r)) if !r.more.is_empty());
     let evaluated = if args.iter().any(several) { evaluate_areas(name, args)? } else { evaluate(name, args)? };
     match evaluated {
@@ -68,6 +70,10 @@ pub fn call(name: &str, args: &[Variant], form: Form) -> VbaResult<Variant> {
         // A whole column holds its cells only down to the sheet's last used
         // one: the rest are blank, which COUNTBLANK counts.
         Ok(Variant::Double(n)) if name.eq_ignore_ascii_case("CountBlank") => Ok(Variant::Double(n + unheld(args))),
+        // So do COUNTIF and COUNTIFS when the criteria are true of a blank cell.
+        Ok(Variant::Double(n)) if name.eq_ignore_ascii_case("CountIf") || name.eq_ignore_ascii_case("CountIfs") => {
+            Ok(Variant::Double(n + unheld_counted(name, args)))
+        }
         Ok(value) => Ok(value),
         Err(error) => match form {
             Form::WorksheetFunction => Err(unable_to_get(name)),
@@ -153,6 +159,21 @@ fn unheld(args: &[Variant]) -> f64 {
         .sum()
 }
 
+/// The cells the Ranges of COUNTIF or COUNTIFS don't hold, when a blank cell in each would be counted.
+fn unheld_counted(name: &str, args: &[Variant]) -> f64 {
+    let ranges = || args.iter().step_by(2);
+    let missing = ranges().map(|range| unheld(std::slice::from_ref(range))).fold(f64::INFINITY, f64::min);
+    if !(missing.is_finite() && missing > 0.0) {
+        return 0.0;
+    }
+    let blank = crate::boundary::range(&[vec![Value::None]], (1, 1), None);
+    let probe: Vec<Variant> = args.iter().enumerate().map(|(i, arg)| if i % 2 == 0 { blank.clone() } else { arg.clone() }).collect();
+    match evaluate(name, &probe) {
+        Ok(Ok(Variant::Double(1.0))) => missing,
+        _ => 0.0,
+    }
+}
+
 /// Run-time error 1004, what `WorksheetFunction.X` raises when Excel's
 /// function fails.
 pub fn unable_to_get(function: &str) -> VbaError {
@@ -191,6 +212,8 @@ pub(crate) fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant
             }
         }
     }
+    let holidays = crate::worksheet_passed::holidays_read(&lower, args);
+    let args = holidays.as_deref().unwrap_or(args);
     let one = |args: &[Variant]| evaluate(name, args).unwrap_or(Err(ExcelError::Value));
     if let Some(result) = arrays::for_each(&lower, args, one) {
         return Ok(result);
@@ -206,8 +229,13 @@ pub(crate) fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant
                 engine(codcel_average(n)).map(Variant::Double)
             }
         }),
-        "count" => Ok(Variant::Double(count(args, |v| matches!(v, Variant::Double(_) | Variant::Date(_) | Variant::Currency(_) | Variant::Decimal(_))) as f64)),
-        "counta" => Ok(Variant::Double(count(args, |v| !matches!(v, Variant::Empty)) as f64)),
+        "count" => Ok(Variant::Double(count(args, is_number, |v| scalar(v).is_ok()) as f64)),
+        // An array's blanks count, a sheet's don't.
+        "counta" => {
+            let arrays: usize = args.iter().map(|arg| if let Variant::Array(array) = arg { array.items.len() } else { 0 }).sum();
+            let others: Vec<Variant> = args.iter().filter(|arg| !matches!(arg, Variant::Array(_))).cloned().collect();
+            Ok(Variant::Double((arrays + count(&others, |v| !matches!(v, Variant::Empty), |_| true)) as f64))
+        }
         "power" => power(&arg(0), &arg(1)),
         "round" => arrays::each(&arg(0), |x| {
             let x = scalar(x)?;
@@ -228,13 +256,13 @@ pub(crate) fn evaluate(name: &str, args: &[Variant]) -> VbaResult<Result<Variant
         "isnumber" => Ok(Variant::Boolean(is_number(&single(&arg(0))))),
         "iseven" | "isodd" => parity(&arg(0), name.eq_ignore_ascii_case("iseven")),
         "iferror" => arrays::each(&arg(0), |value| match value {
-            Variant::Error(_) => Ok(single(&arg(1))),
-            value => Ok(value.clone()),
+            Variant::Error(_) => Ok(excels(&single(&arg(1)))),
+            value => Ok(excels(value)),
         }),
         "sumifs" | "countifs" | "averageifs" | "maxifs" | "minifs" => ifs(&lower, args),
         "ifna" => arrays::each(&arg(0), |value| match value {
-            Variant::Error(NA) => Ok(single(&arg(1))),
-            value => Ok(value.clone()),
+            Variant::Error(NA) => Ok(excels(&single(&arg(1)))),
+            value => Ok(excels(value)),
         }),
         "isformula" => crate::cells::is_formula(&arg(0)).map_err(|_| ExcelError::Value),
         // Bytes are characters outside the double-byte languages.
@@ -484,7 +512,7 @@ fn parity(value: &Variant, even: bool) -> Result<Variant, ExcelError> {
 
 /// Excel's `HLOOKUP(key, table, row[, approximate])`.
 fn hlookup(key: &Variant, range: &Variant, row: &Variant, approximate: Option<&Variant>) -> Result<Variant, ExcelError> {
-    let key = to_cell_value(&key.default_value());
+    let key = lookup_key(key);
     let approximate = match given(approximate) {
         None => None,
         Some(v) => Some(scalar(v)? != 0.0),
@@ -504,7 +532,7 @@ fn hlookup(key: &Variant, range: &Variant, row: &Variant, approximate: Option<&V
 
 /// Excel's `LOOKUP(key, vector[, result])`.
 fn lookup(key: &Variant, vector: &Variant, result: Option<&Variant>) -> Result<Variant, ExcelError> {
-    let key = to_cell_value(&key.default_value());
+    let key = lookup_key(key);
     let flat = |v: &Variant| searched(v).into_iter().flatten().collect::<Vec<Value>>();
     engine(codcel_lookup(key, flat(vector), given(result).map(flat))).map(from_engine)
 }
@@ -561,9 +589,16 @@ pub(crate) fn scalar(value: &Variant) -> Result<f64, ExcelError> {
     }
 }
 
-/// `COUNT` and `COUNTA` never fail: they count the elements `counted` accepts.
-fn count(args: &[Variant], counted: impl Fn(&Variant) -> bool) -> usize {
-    args.iter().filter(|a| !matches!(a, Variant::Missing)).flat_map(elements).filter(|v| counted(v)).count()
+/// `COUNT` and `COUNTA` never fail: they count the cells and elements `counted` accepts, and the values passed directly
+/// that `direct` does.
+fn count(args: &[Variant], counted: impl Fn(&Variant) -> bool, direct: impl Fn(&Variant) -> bool) -> usize {
+    args.iter()
+        .map(|arg| match arg {
+            Variant::Missing => 0,
+            Variant::Object(_) | Variant::Array(_) => elements(arg).iter().filter(|v| counted(v)).count(),
+            value => usize::from(direct(value)),
+        })
+        .sum()
 }
 
 /// Excel's `POWER`: `#NUM!` for a negative base with a fractional exponent,
@@ -654,9 +689,15 @@ pub(crate) fn given(arg: Option<&Variant>) -> Option<&Variant> {
     arg.filter(|v| !matches!(v, Variant::Missing))
 }
 
+/// What `VLookup`, `HLookup`, `Match` and `Lookup` look for: 0 for a blank cell or `Empty`, as in formulas.
+/// (`XLookup` and `XMatch` find a blank cell.)
+fn lookup_key(key: &Variant) -> Value {
+    codcel_calculation_engine::lookup_reference_base::blank_as_zero(to_cell_value(&key.default_value()))
+}
+
 /// Excel's `VLOOKUP(key, table, column[, approximate])`.
 fn vlookup(key: &Variant, range: &Variant, column: &Variant, approximate: Option<&Variant>) -> Result<Variant, ExcelError> {
-    let key = to_cell_value(&key.default_value());
+    let key = lookup_key(key);
     let approximate = match given(approximate) {
         None => None,
         Some(v) => Some(scalar(v)? != 0.0),
@@ -679,7 +720,7 @@ fn vlookup(key: &Variant, range: &Variant, column: &Variant, approximate: Option
 /// last value at or below the key in an ascending list; -1 the last value at
 /// or above it in a descending one.
 fn lookup_position(key: &Variant, array: &Variant, match_type: Option<&Variant>) -> Result<Variant, ExcelError> {
-    let key = to_cell_value(&key.default_value());
+    let key = lookup_key(key);
     let kind = match given(match_type) {
         None => 1,
         // A text or error type is #REF! (=MATCH(3, T2:T6, "x") and =MATCH(3, T2:T6, #N/A) are
@@ -694,6 +735,16 @@ fn lookup_position(key: &Variant, array: &Variant, match_type: Option<&Variant>)
         approximate_position(values.len(), values.len(), kind < 0, |i| approximate_order(values.get(i)?, &key))
     };
     found.map(|i| Variant::Double((i + 1) as f64)).ok_or(ExcelError::Na)
+}
+
+/// A value that went through Excel, which has only Doubles for numbers.
+fn excels(value: &Variant) -> Variant {
+    match value {
+        Variant::Byte(_) | Variant::Integer(_) | Variant::Long(_) | Variant::LongLong(_) | Variant::Single(_) | Variant::Decimal(_) => {
+            crate::convert::c_dbl(value).map_or_else(|_| value.clone(), Variant::Double)
+        }
+        value => value.clone(),
+    }
 }
 
 #[cfg(test)]
@@ -719,6 +770,19 @@ mod tests {
         assert_eq!(call("Sum", std::slice::from_ref(&r), Form::Application), Ok(Variant::Error(2042)));
         assert_eq!(call("Sum", &[r], Form::WorksheetFunction).map_err(|e| e.number), Err(1004));
         assert_eq!(call("Mod", &[], Form::WorksheetFunction).map_err(|e| e.number), Err(438));
+    }
+
+    #[test]
+    fn an_empty_key_is_zero() {
+        let table = |key: Variant| range(vec![vec![key, "x".into()], vec![Variant::Empty, "blank".into()]]);
+        let look = |name: &str, table: Variant| call(name, &[Variant::Empty, table, 2.0.into(), false.into()], Form::Application).unwrap();
+        assert_eq!(look("VLookup", table(0.0.into())), "x".into());
+        assert_eq!(look("VLookup", table(5.0.into())), Variant::Error(2042));
+        let across = |key: Variant| range(vec![vec![Variant::Empty, key], vec!["blank".into(), "x".into()]]);
+        assert_eq!(look("HLookup", across(0.0.into())), "x".into());
+        assert_eq!(look("HLookup", across("a".into())), Variant::Error(2042));
+        let column = range(vec![vec![Variant::Empty], vec![0.0.into()]]);
+        assert_eq!(call("Match", &[Variant::Empty, column, 0.0.into()], Form::Application), Ok(Variant::Double(2.0)));
     }
 
     /// Excel's results for `Range("B:B")` and the like (codcel-tests/approximate-lookups).
@@ -799,6 +863,14 @@ mod table_tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn holidays_may_be_an_array_of_dates() {
+        let days = crate::arrays::array_of(0, vec![Variant::Date(46_115.0), Variant::Date(46_118.0)]);
+        let wf = Form::WorksheetFunction;
+        assert_eq!(call("NetworkDays", &[Variant::Date(46_113.0), Variant::Date(46_122.0), days.clone()], wf), Ok(d(6.0)));
+        assert_eq!(call("WorkDay", &[Variant::Date(46_113.0), Variant::Integer(5), days], wf), Ok(d(46_122.0)));
     }
 
     #[test]

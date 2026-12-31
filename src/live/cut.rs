@@ -154,6 +154,7 @@ impl LiveWorkbook {
             self.check_unlocked_for_all(target, pasted)?;
         }
         self.check_cut(&moved)?;
+        self.check_merged(source, &[from])?;
         self.check_arrays(source, &[from], None)?;
         self.check_arrays(target, &[pasted], (source == target).then_some(from))?;
 
@@ -191,9 +192,17 @@ impl LiveWorkbook {
                 self.lock(source, from, true);
             }
             self.bring_locks(target, locks);
+            let formats = self.formats_of(source, target, (0..height).flat_map(|row| (0..width).map(move |column| place(row, column))));
+            self.cut_merged((source, from), (target, pasted));
+            self.forget_links(source, &[from]);
+            self.forget_links(target, &[pasted]);
+            self.forget_rules(source, &[from]);
+            self.forget_rules(target, &[pasted]);
             // Whole arrays move, over cells they were in.
             self.put_checked(target, there, false)?;
             self.put_checked(source, here, false)?;
+            self.clear_faces(source, from);
+            self.bring_formats(target, formats);
             others.into_iter().try_for_each(|(sheet, puts)| self.put(sheet, puts))
         })?;
         self.outline_follows((source, from), (target, pasted));

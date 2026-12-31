@@ -1,0 +1,355 @@
+# Excel's saved results for the everyday-helpers VBA test workbook. Generated; don't edit.
+sheet	everyday-helpers	57	7
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	c1
+cell	B2	s	TestLengths
+cell	C2	n	1.0
+cell	D2	s	-1True
+cell	A3	s	c2
+cell	B3	s	TestLengths
+cell	C3	n	2.0
+cell	D3	s	5False
+cell	A4	s	c3
+cell	B4	s	TestLengths
+cell	C4	n	3.0
+cell	D4	s	-1True
+cell	A5	s	c4
+cell	B5	s	TestLengths
+cell	C5	n	4.0
+cell	D5	s	0True
+cell	A6	s	c5
+cell	B6	s	TestLengths
+cell	C6	n	5.0
+cell	D6	s	0True
+cell	A7	s	c6
+cell	B7	s	TestLengths
+cell	C7	n	6.0
+cell	D7	s	3False
+cell	A8	s	c7
+cell	B8	s	StackTest
+cell	C8	s	3 4 + 2 *
+cell	D8	n	14.0
+cell	A9	s	c8
+cell	B9	s	StackTest
+cell	C9	s	2 3 ^ 1 -
+cell	D9	n	7.0
+cell	A10	s	c9
+cell	B10	s	StackTest
+cell	C10	s	1 2
+cell	D10	s	left 1
+cell	A11	s	c10
+cell	B11	s	StackTest
+cell	C11	s	8 2 /
+cell	D11	n	4.0
+cell	A12	s	c11
+cell	B12	s	StackTest
+cell	C12	s	1 0 /
+cell	D12	e	#VALUE!
+cell	A13	s	c12
+cell	B13	s	Transposed
+cell	C13	s	range Data!A1:C3
+cell	D13	s	fig,pear,Fig|2,4,9|30,10,5|
+cell	A14	s	c13
+cell	B14	s	Transposed
+cell	C14	s	range Data!B2
+cell	D14	s	4|
+cell	A15	s	c14
+cell	B15	s	BinarySearch
+cell	C15	s	range Data!E1:E5
+cell	D15	n	1.0
+cell	E15	n	1.0
+cell	A16	s	c15
+cell	B16	s	BinarySearch
+cell	C16	s	range Data!E1:E5
+cell	D16	n	8.0
+cell	E16	n	3.0
+cell	A17	s	c16
+cell	B17	s	BinarySearch
+cell	C17	s	range Data!E1:E5
+cell	D17	n	20.0
+cell	E17	n	5.0
+cell	A18	s	c17
+cell	B18	s	BinarySearch
+cell	C18	s	range Data!E1:E5
+cell	D18	n	21.0
+cell	E18	n	-6.0
+cell	A19	s	c18
+cell	B19	s	BinarySearch
+cell	C19	s	range Data!E1:E5
+cell	D19	n	0.0
+cell	E19	n	-1.0
+cell	A20	s	c19
+cell	B20	s	Grouped
+cell	C20	s	range Data!A1:A6
+cell	D20	s	range Data!B1:B6
+cell	E20	s	apple:1(4) fig:11(1,3) kiwi:3(6) pear:11(2,5) 
+cell	A21	s	c20
+cell	B21	s	TitleCase
+cell	C21	s	the wind IN the willows  of old
+cell	D21	s	The Wind in the Willows of Old
+cell	A22	s	c21
+cell	B22	s	TitleCase
+cell	C22	s	a TALE
+cell	D22	s	A Tale
+cell	A23	s	c22
+cell	B23	s	Between
+cell	C23	s	x[one] y[two]
+cell	D23	s	[
+cell	E23	s	]
+cell	F23	s	one
+cell	A24	s	c23
+cell	B24	s	Between
+cell	C24	s	x[one] y[two]
+cell	D24	s	[
+cell	E24	s	]
+cell	F24	n	2.0
+cell	G24	s	two
+cell	A25	s	c24
+cell	B25	s	Between
+cell	C25	s	key=value
+cell	D25	s	KEY=
+cell	E25	s	;
+cell	F25	s	value
+cell	A26	s	helpers-empty-c25
+cell	B26	s	Between
+cell	C26	s	none
+cell	D26	s	[
+cell	E26	s	]
+cell	F26	s	
+cell	A27	s	c26
+cell	B27	s	CountChar
+cell	C27	s	Banana
+cell	D27	s	a
+cell	E27	n	3.0
+cell	A28	s	c27
+cell	B28	s	CountChar
+cell	C28	s	BANana
+cell	D28	s	a
+cell	E28	n	3.0
+cell	A29	s	c28
+cell	B29	s	CountChar
+cell	C29	s	BANana
+cell	D29	s	a
+cell	E29	b	TRUE
+cell	F29	n	2.0
+cell	A30	s	c29
+cell	B30	s	CountChar
+cell	C30	s	aaaa
+cell	D30	s	aa
+cell	E30	n	2.0
+cell	A31	s	c30
+cell	B31	s	ReverseWords
+cell	C31	s	one two three
+cell	D31	s	three two one eerht owt eno
+cell	A32	s	c31
+cell	B32	s	ReverseWords
+cell	C32	s	four words are here
+cell	D32	s	here are words four ereh era sdrow ruof
+cell	A33	s	c32
+cell	B33	s	PadBoth
+cell	C33	s	abc
+cell	D33	n	8.0
+cell	E33	s	**abc***
+cell	A34	s	c33
+cell	B34	s	PadBoth
+cell	C34	s	abc
+cell	D34	n	2.0
+cell	E34	s	abc
+cell	A35	s	c34
+cell	B35	s	PadBoth
+cell	C35	s	abc
+cell	D35	n	10.0
+cell	E35	s	-
+cell	F35	s	---abc----
+cell	A36	s	c35
+cell	B36	s	LookupTwo
+cell	C36	s	range Data!A1:C6
+cell	D36	s	fig
+cell	E36	n	2.0
+cell	F36	n	3.0
+cell	G36	n	30.0
+cell	A37	s	c36
+cell	B37	s	LookupTwo
+cell	C37	s	range Data!A1:C6
+cell	D37	s	FIG
+cell	E37	n	9.0
+cell	F37	n	3.0
+cell	G37	n	5.0
+cell	A38	s	c37
+cell	B38	s	LookupTwo
+cell	C38	s	range Data!A1:C6
+cell	D38	s	kiwi
+cell	E38	n	2.0
+cell	F38	n	3.0
+cell	G38	e	#N/A
+cell	A39	s	c38
+cell	B39	s	LastValue
+cell	C39	s	range Data!B1:B9
+cell	D39	n	3.0
+cell	A40	s	c39
+cell	B40	s	LastValue
+cell	C40	s	range Data!H1:H3
+cell	D40	s	none
+cell	A41	s	c40
+cell	B41	s	LastValue
+cell	C41	s	range Data!A1:C3
+cell	D41	n	5.0
+cell	A42	s	c41
+cell	B42	s	WeightedAvg
+cell	C42	s	range Data!B1:B6
+cell	D42	s	range Data!C1:C6
+cell	E42	n	3.7636363636363637
+cell	A43	s	c42
+cell	B43	s	WeightedAvg
+cell	C43	s	range Data!A1:A3
+cell	D43	s	range Data!H1:H3
+cell	E43	n	0.0
+cell	A44	s	c43
+cell	B44	s	Fibonacci
+cell	C44	n	1.0
+cell	D44	n	1.0
+cell	A45	s	c44
+cell	B45	s	Fibonacci
+cell	C45	n	10.0
+cell	D45	n	55.0
+cell	A46	s	c45
+cell	B46	s	Fibonacci
+cell	C46	n	50.0
+cell	D46	n	12586269025.0
+cell	A47	s	c46
+cell	B47	s	Fibonacci
+cell	C47	n	90.0
+cell	D47	n	2.880067194370816e18
+cell	A48	s	c47
+cell	B48	s	HexColour
+cell	C48	n	255.0
+cell	D48	n	128.0
+cell	E48	n	9.0
+cell	F48	s	#FF8009 622847 128
+cell	A49	s	c48
+cell	B49	s	Permutations
+cell	C49	s	abc
+cell	D49	s	6: abc acb bac bca cab cba
+cell	A50	s	c49
+cell	B50	s	Permutations
+cell	C50	s	x
+cell	D50	s	1: x
+cell	A51	s	c50
+cell	B51	s	TimeText
+cell	C51	n	0.0
+cell	D51	s	00:00:00 12:00 AM
+cell	A52	s	c51
+cell	B52	s	TimeText
+cell	C52	n	59.0
+cell	D52	s	00:00:59 12:00 AM
+cell	A53	s	c52
+cell	B53	s	TimeText
+cell	C53	n	3661.0
+cell	D53	s	01:01:01 1:01 AM
+cell	A54	s	c53
+cell	B54	s	TimeText
+cell	C54	n	90061.0
+cell	D54	s	25:01:01 12:01 AM
+cell	A55	s	c54
+cell	B55	s	NthWeekday
+cell	C55	n	2026.0
+cell	D55	n	12.0
+cell	E55	n	2.0
+cell	F55	n	1.0
+cell	G55	n	46363.0
+cell	A56	s	c55
+cell	B56	s	NthWeekday
+cell	C56	n	2026.0
+cell	D56	n	11.0
+cell	E56	n	5.0
+cell	F56	n	4.0
+cell	G56	n	46352.0
+cell	A57	s	c56
+cell	B57	s	NthWeekday
+cell	C57	n	2024.0
+cell	D57	n	2.0
+cell	E57	n	1.0
+cell	F57	n	2.0
+cell	G57	n	45333.0
+sheet	Data	6	5
+cell	A1	s	fig
+cell	B1	n	2.0
+cell	C1	n	30.0
+cell	E1	n	1.0
+cell	A2	s	pear
+cell	B2	n	4.0
+cell	C2	n	10.0
+cell	E2	n	3.0
+cell	A3	s	Fig
+cell	B3	n	9.0
+cell	C3	n	5.0
+cell	E3	n	8.0
+cell	A4	s	apple
+cell	B4	n	1.0
+cell	C4	s	n
+cell	E4	n	13.0
+cell	A5	s	pear
+cell	B5	n	7.0
+cell	C5	n	8.0
+cell	E5	n	20.0
+cell	A6	s	kiwi
+cell	B6	n	3.0
+cell	C6	n	2.0
+case	c1	D2	TestLengths(C2)	s	-1True
+case	c2	D3	TestLengths(C3)	s	5False
+case	c3	D4	TestLengths(C4)	s	-1True
+case	c4	D5	TestLengths(C5)	s	0True
+case	c5	D6	TestLengths(C6)	s	0True
+case	c6	D7	TestLengths(C7)	s	3False
+case	c7	D8	StackTest(C8)	n	14.0
+case	c8	D9	StackTest(C9)	n	7.0
+case	c9	D10	StackTest(C10)	s	left 1
+case	c10	D11	StackTest(C11)	n	4.0
+case	c11	D12	StackTest(C12)	e	#VALUE!
+case	c12	D13	Transposed(Data!A1:C3)	s	fig,pear,Fig|2,4,9|30,10,5|
+case	c13	D14	Transposed(Data!B2)	s	4|
+case	c14	E15	BinarySearch(Data!E1:E5,D15)	n	1.0
+case	c15	E16	BinarySearch(Data!E1:E5,D16)	n	3.0
+case	c16	E17	BinarySearch(Data!E1:E5,D17)	n	5.0
+case	c17	E18	BinarySearch(Data!E1:E5,D18)	n	-6.0
+case	c18	E19	BinarySearch(Data!E1:E5,D19)	n	-1.0
+case	c19	E20	Grouped(Data!A1:A6,Data!B1:B6)	s	apple:1(4) fig:11(1,3) kiwi:3(6) pear:11(2,5) 
+case	c20	D21	TitleCase(C21)	s	The Wind in the Willows of Old
+case	c21	D22	TitleCase(C22)	s	A Tale
+case	c22	F23	Between(C23,D23,E23)	s	one
+case	c23	G24	Between(C24,D24,E24,F24)	s	two
+case	c24	F25	Between(C25,D25,E25)	s	value
+case	helpers-empty-c25	F26	Between(C26,D26,E26)	s	
+case	c26	E27	CountChar(C27,D27)	n	3.0
+case	c27	E28	CountChar(C28,D28)	n	3.0
+case	c28	F29	CountChar(C29,D29,E29)	n	2.0
+case	c29	E30	CountChar(C30,D30)	n	2.0
+case	c30	D31	ReverseWords(C31)	s	three two one eerht owt eno
+case	c31	D32	ReverseWords(C32)	s	here are words four ereh era sdrow ruof
+case	c32	E33	PadBoth(C33,D33)	s	**abc***
+case	c33	E34	PadBoth(C34,D34)	s	abc
+case	c34	F35	PadBoth(C35,D35,E35)	s	---abc----
+case	c35	G36	LookupTwo(Data!A1:C6,D36,E36,F36)	n	30.0
+case	c36	G37	LookupTwo(Data!A1:C6,D37,E37,F37)	n	5.0
+case	c37	G38	LookupTwo(Data!A1:C6,D38,E38,F38)	e	#N/A
+case	c38	D39	LastValue(Data!B1:B9)	n	3.0
+case	c39	D40	LastValue(Data!H1:H3)	s	none
+case	c40	D41	LastValue(Data!A1:C3)	n	5.0
+case	c41	E42	WeightedAvg(Data!B1:B6,Data!C1:C6)	n	3.7636363636363637
+case	c42	E43	WeightedAvg(Data!A1:A3,Data!H1:H3)	n	0.0
+case	c43	D44	Fibonacci(C44)	n	1.0
+case	c44	D45	Fibonacci(C45)	n	55.0
+case	c45	D46	Fibonacci(C46)	n	12586269025.0
+case	c46	D47	Fibonacci(C47)	n	2.880067194370816e18
+case	c47	F48	HexColour(C48,D48,E48)	s	#FF8009 622847 128
+case	c48	D49	Permutations(C49)	s	6: abc acb bac bca cab cba
+case	c49	D50	Permutations(C50)	s	1: x
+case	c50	D51	TimeText(C51)	s	00:00:00 12:00 AM
+case	c51	D52	TimeText(C52)	s	00:00:59 12:00 AM
+case	c52	D53	TimeText(C53)	s	01:01:01 1:01 AM
+case	c53	D54	TimeText(C54)	s	25:01:01 12:01 AM
+case	c54	G55	NthWeekday(C55,D55,E55,F55)	n	46363.0
+case	c55	G56	NthWeekday(C56,D56,E56,F56)	n	46352.0
+case	c56	G57	NthWeekday(C57,D57,E57,F57)	n	45333.0

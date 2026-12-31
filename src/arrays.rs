@@ -170,6 +170,11 @@ pub fn for_each(value: &Variant) -> VbaResult<Items> {
         let range = crate::range::current(range)?.into_owned();
         return Ok(Items { items: cells_of(&range)?.into(), at: 0, range: range.sheet.as_ref().is_some_and(|s| s.live().is_some()).then_some(range) });
     }
+    if let Variant::Object(Object::Attached(attached)) = value {
+        if let crate::cells::Attached::Sheets(sheets) = &**attached {
+            return Ok(sheets.items().into());
+        }
+    }
     items(value).map(Items::from)
 }
 

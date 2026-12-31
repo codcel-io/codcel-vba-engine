@@ -1,0 +1,3363 @@
+# Excel's saved results for the unrounded-arithmetic VBA test workbook. Generated; don't edit.
+sheet	unrounded-arithmetic	485	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	c1
+cell	B2	s	Rest
+cell	C2	n	120.0
+cell	D2	n	0.825
+cell	E2	s	typed
+cell	F2	n	-5.329070518200751e-15
+cell	A3	s	c2
+cell	B3	s	Rest
+cell	C3	n	0.1
+cell	D3	n	0.7
+cell	E3	s	typed
+cell	F3	n	6.661067097207818e-18
+cell	A4	s	c3
+cell	B4	s	Rest
+cell	C4	n	4.35
+cell	D4	n	100.0
+cell	E4	s	typed
+cell	F4	n	2.1316282072803006e-14
+cell	A5	s	c4
+cell	B5	s	Rest
+cell	C5	n	120.0
+cell	D5	n	0.825
+cell	E5	s	right
+cell	F5	n	5.329070518200751e-15
+cell	A6	s	c5
+cell	B6	s	Rest
+cell	C6	n	0.1
+cell	D6	n	0.7
+cell	E6	s	right
+cell	F6	n	-6.661067097207818e-18
+cell	A7	s	c6
+cell	B7	s	Rest
+cell	C7	n	4.35
+cell	D7	n	100.0
+cell	E7	s	right
+cell	F7	n	-2.1316282072803006e-14
+cell	A8	s	c7
+cell	B8	s	Rest
+cell	C8	n	120.0
+cell	D8	n	0.825
+cell	E8	s	brackets
+cell	F8	n	-5.329070518200751e-15
+cell	A9	s	c8
+cell	B9	s	Rest
+cell	C9	n	0.1
+cell	D9	n	0.7
+cell	E9	s	brackets
+cell	F9	n	6.661067097207818e-18
+cell	A10	s	c9
+cell	B10	s	Rest
+cell	C10	n	4.35
+cell	D10	n	100.0
+cell	E10	s	brackets
+cell	F10	n	2.1316282072803006e-14
+cell	A11	s	c10
+cell	B11	s	Rest
+cell	C11	n	120.0
+cell	D11	n	0.825
+cell	E11	s	minus
+cell	F11	n	5.329070518200751e-15
+cell	A12	s	c11
+cell	B12	s	Rest
+cell	C12	n	0.1
+cell	D12	n	0.7
+cell	E12	s	minus
+cell	F12	n	-6.661067097207818e-18
+cell	A13	s	c12
+cell	B13	s	Rest
+cell	C13	n	4.35
+cell	D13	n	100.0
+cell	E13	s	minus
+cell	F13	n	-2.1316282072803006e-14
+cell	A14	s	c13
+cell	B14	s	Rest
+cell	C14	n	120.0
+cell	D14	n	0.825
+cell	E14	s	variant
+cell	F14	n	0.0
+cell	A15	s	c14
+cell	B15	s	Rest
+cell	C15	n	0.1
+cell	D15	n	0.7
+cell	E15	s	variant
+cell	F15	n	0.0
+cell	A16	s	c15
+cell	B16	s	Rest
+cell	C16	n	4.35
+cell	D16	n	100.0
+cell	E16	s	variant
+cell	F16	n	0.0
+cell	A17	s	c16
+cell	B17	s	Rest
+cell	C17	n	120.0
+cell	D17	n	0.825
+cell	E17	s	one variant
+cell	F17	n	0.0
+cell	A18	s	c17
+cell	B18	s	Rest
+cell	C18	n	0.1
+cell	D18	n	0.7
+cell	E18	s	one variant
+cell	F18	n	0.0
+cell	A19	s	c18
+cell	B19	s	Rest
+cell	C19	n	4.35
+cell	D19	n	100.0
+cell	E19	s	one variant
+cell	F19	n	0.0
+cell	A20	s	c19
+cell	B20	s	Rest
+cell	C20	n	120.0
+cell	D20	n	0.825
+cell	E20	s	converted
+cell	F20	n	0.0
+cell	A21	s	c20
+cell	B21	s	Rest
+cell	C21	n	0.1
+cell	D21	n	0.7
+cell	E21	s	converted
+cell	F21	n	0.0
+cell	A22	s	c21
+cell	B22	s	Rest
+cell	C22	n	4.35
+cell	D22	n	100.0
+cell	E22	s	converted
+cell	F22	n	0.0
+cell	A23	s	c22
+cell	B23	s	Rest
+cell	C23	n	120.0
+cell	D23	n	0.825
+cell	E23	s	iif
+cell	F23	n	0.0
+cell	A24	s	c23
+cell	B24	s	Rest
+cell	C24	n	0.1
+cell	D24	n	0.7
+cell	E24	s	iif
+cell	F24	n	0.0
+cell	A25	s	c24
+cell	B25	s	Rest
+cell	C25	n	4.35
+cell	D25	n	100.0
+cell	E25	s	iif
+cell	F25	n	0.0
+cell	A26	s	c25
+cell	B26	s	Rest
+cell	C26	n	120.0
+cell	D26	n	0.825
+cell	E26	s	abs
+cell	F26	n	-5.329070518200751e-15
+cell	A27	s	c26
+cell	B27	s	Rest
+cell	C27	n	0.1
+cell	D27	n	0.7
+cell	E27	s	abs
+cell	F27	n	6.661067097207818e-18
+cell	A28	s	c27
+cell	B28	s	Rest
+cell	C28	n	4.35
+cell	D28	n	100.0
+cell	E28	s	abs
+cell	F28	n	2.1316282072803006e-14
+cell	A29	s	c28
+cell	B29	s	Rest
+cell	C29	n	120.0
+cell	D29	n	0.825
+cell	E29	s	call
+cell	F29	n	-5.329070518200751e-15
+cell	A30	s	c29
+cell	B30	s	Rest
+cell	C30	n	0.1
+cell	D30	n	0.7
+cell	E30	s	call
+cell	F30	n	6.661067097207818e-18
+cell	A31	s	c30
+cell	B31	s	Rest
+cell	C31	n	4.35
+cell	D31	n	100.0
+cell	E31	s	call
+cell	F31	n	2.1316282072803006e-14
+cell	A32	s	c31
+cell	B32	s	Rest
+cell	C32	n	120.0
+cell	D32	n	0.825
+cell	E32	s	double
+cell	F32	n	0.0
+cell	A33	s	c32
+cell	B33	s	Rest
+cell	C33	n	0.1
+cell	D33	n	0.7
+cell	E33	s	double
+cell	F33	n	0.0
+cell	A34	s	c33
+cell	B34	s	Rest
+cell	C34	n	4.35
+cell	D34	n	100.0
+cell	E34	s	double
+cell	F34	n	0.0
+cell	A35	s	c34
+cell	B35	s	Rest
+cell	C35	n	120.0
+cell	D35	n	0.825
+cell	E35	s	power
+cell	F35	n	0.0
+cell	A36	s	c35
+cell	B36	s	Rest
+cell	C36	n	0.1
+cell	D36	n	0.7
+cell	E36	s	power
+cell	F36	n	0.0
+cell	A37	s	c36
+cell	B37	s	Rest
+cell	C37	n	4.35
+cell	D37	n	100.0
+cell	E37	s	power
+cell	F37	n	0.0
+cell	A38	s	c37
+cell	B38	s	Rest
+cell	C38	n	120.0
+cell	D38	n	0.825
+cell	E38	s	sum
+cell	F38	n	-1.0658141036401503e-14
+cell	A39	s	c38
+cell	B39	s	Rest
+cell	C39	n	0.1
+cell	D39	n	0.7
+cell	E39	s	sum
+cell	F39	n	1.3322134194415636e-17
+cell	A40	s	c39
+cell	B40	s	Rest
+cell	C40	n	4.35
+cell	D40	n	100.0
+cell	E40	s	sum
+cell	F40	n	4.263256414560601e-14
+cell	A41	s	c40
+cell	B41	s	Rest
+cell	C41	n	120.0
+cell	D41	n	0.825
+cell	E41	s	quotient
+cell	F41	n	0.0
+cell	A42	s	c41
+cell	B42	s	Rest
+cell	C42	n	0.1
+cell	D42	n	0.7
+cell	E42	s	quotient
+cell	F42	n	0.0
+cell	A43	s	c42
+cell	B43	s	Rest
+cell	C43	n	4.35
+cell	D43	n	100.0
+cell	E43	s	quotient
+cell	F43	n	0.0
+cell	A44	s	c43
+cell	B44	s	Rest
+cell	C44	n	120.0
+cell	D44	n	0.825
+cell	E44	s	back
+cell	F44	n	0.0
+cell	A45	s	c44
+cell	B45	s	Rest
+cell	C45	n	0.1
+cell	D45	n	0.7
+cell	E45	s	back
+cell	F45	n	0.0
+cell	A46	s	c45
+cell	B46	s	Rest
+cell	C46	n	4.35
+cell	D46	n	100.0
+cell	E46	s	back
+cell	F46	n	0.0
+cell	A47	s	c46
+cell	B47	s	Rest
+cell	C47	n	120.0
+cell	D47	n	0.825
+cell	E47	s	single
+cell	F47	n	-5.329070518200751e-15
+cell	A48	s	c47
+cell	B48	s	Rest
+cell	C48	n	0.1
+cell	D48	n	0.7
+cell	E48	s	single
+cell	F48	n	-2.980232244323357e-10
+cell	A49	s	c48
+cell	B49	s	Rest
+cell	C49	n	4.35
+cell	D49	n	100.0
+cell	E49	s	single
+cell	F49	n	-3.552713678800501e-14
+cell	A50	s	c49
+cell	B50	s	Rest
+cell	C50	n	120.0
+cell	D50	n	0.825
+cell	E50	s	date
+cell	F50	n	0.0
+cell	A51	s	c50
+cell	B51	s	Rest
+cell	C51	n	0.1
+cell	D51	n	0.7
+cell	E51	s	date
+cell	F51	n	0.0
+cell	A52	s	c51
+cell	B52	s	Rest
+cell	C52	n	4.35
+cell	D52	n	100.0
+cell	E52	s	date
+cell	F52	n	0.0
+cell	A53	s	c52
+cell	B53	s	Rest
+cell	C53	n	120.0
+cell	D53	n	0.825
+cell	E53	s	text
+cell	F53	n	-5.329070518200751e-15
+cell	A54	s	c53
+cell	B54	s	Rest
+cell	C54	n	0.1
+cell	D54	n	0.7
+cell	E54	s	text
+cell	F54	n	6.661067097207818e-18
+cell	A55	s	c54
+cell	B55	s	Rest
+cell	C55	n	4.35
+cell	D55	n	100.0
+cell	E55	s	text
+cell	F55	n	2.1316282072803006e-14
+cell	A56	s	c55
+cell	B56	s	Rest
+cell	C56	n	1.0
+cell	D56	n	1.0
+cell	E56	s	const
+cell	F56	n	-5.329070518200751e-15
+cell	A57	s	c56
+cell	B57	s	Rest
+cell	C57	n	120.0
+cell	D57	n	0.825
+cell	E57	s	sign
+cell	F57	n	-1.0
+cell	A58	s	c57
+cell	B58	s	Rest
+cell	C58	n	0.1
+cell	D58	n	0.7
+cell	E58	s	sign
+cell	F58	n	1.0
+cell	A59	s	c58
+cell	B59	s	Rest
+cell	C59	n	4.35
+cell	D59	n	100.0
+cell	E59	s	sign
+cell	F59	n	1.0
+cell	A60	s	c59
+cell	B60	s	Rest
+cell	C60	n	120.0
+cell	D60	n	0.825
+cell	E60	s	equal
+cell	F60	s	TrueTrueFalseFalseFalse
+cell	A61	s	c60
+cell	B61	s	Rest
+cell	C61	n	0.1
+cell	D61	n	0.7
+cell	E61	s	equal
+cell	F61	s	TrueTrueFalseFalseFalse
+cell	A62	s	c61
+cell	B62	s	Rest
+cell	C62	n	4.35
+cell	D62	n	100.0
+cell	E62	s	equal
+cell	F62	s	TrueTrueFalseFalseFalse
+cell	A63	s	c62
+cell	B63	s	Rest
+cell	C63	n	120.0
+cell	D63	n	0.825
+cell	E63	s	case
+cell	F63	s	same
+cell	A64	s	c63
+cell	B64	s	Rest
+cell	C64	n	0.1
+cell	D64	n	0.7
+cell	E64	s	case
+cell	F64	s	same
+cell	A65	s	c64
+cell	B65	s	Rest
+cell	C65	n	4.35
+cell	D65	n	100.0
+cell	E65	s	case
+cell	F65	s	same
+cell	A66	s	c65
+cell	B66	s	Whole
+cell	C66	n	140.0
+cell	D66	n	0.425
+cell	E66	s	int
+cell	F66	n	59.0
+cell	A67	s	c66
+cell	B67	s	Whole
+cell	C67	n	325.0
+cell	D67	n	0.62
+cell	E67	s	int
+cell	F67	n	201.0
+cell	A68	s	c67
+cell	B68	s	Whole
+cell	C68	n	330.0
+cell	D68	n	0.05
+cell	E68	s	int
+cell	F68	n	16.0
+cell	A69	s	c68
+cell	B69	s	Whole
+cell	C69	n	385.0
+cell	D69	n	0.1
+cell	E69	s	int
+cell	F69	n	38.0
+cell	A70	s	c69
+cell	B70	s	Whole
+cell	C70	n	120.0
+cell	D70	n	0.825
+cell	E70	s	int
+cell	F70	n	98.0
+cell	A71	s	c70
+cell	B71	s	Whole
+cell	C71	n	0.15
+cell	D71	n	20.0
+cell	E71	s	int
+cell	F71	n	2.0
+cell	A72	s	c71
+cell	B72	s	Whole
+cell	C72	n	140.0
+cell	D72	n	0.425
+cell	E72	s	fix
+cell	F72	n	-59.0
+cell	A73	s	c72
+cell	B73	s	Whole
+cell	C73	n	325.0
+cell	D73	n	0.62
+cell	E73	s	fix
+cell	F73	n	-201.0
+cell	A74	s	c73
+cell	B74	s	Whole
+cell	C74	n	330.0
+cell	D74	n	0.05
+cell	E74	s	fix
+cell	F74	n	-16.0
+cell	A75	s	c74
+cell	B75	s	Whole
+cell	C75	n	385.0
+cell	D75	n	0.1
+cell	E75	s	fix
+cell	F75	n	-38.0
+cell	A76	s	c75
+cell	B76	s	Whole
+cell	C76	n	120.0
+cell	D76	n	0.825
+cell	E76	s	fix
+cell	F76	n	-98.0
+cell	A77	s	c76
+cell	B77	s	Whole
+cell	C77	n	0.15
+cell	D77	n	20.0
+cell	E77	s	fix
+cell	F77	n	-2.0
+cell	A78	s	c77
+cell	B78	s	Whole
+cell	C78	n	140.0
+cell	D78	n	0.425
+cell	E78	s	int minus
+cell	F78	n	-60.0
+cell	A79	s	c78
+cell	B79	s	Whole
+cell	C79	n	325.0
+cell	D79	n	0.62
+cell	E79	s	int minus
+cell	F79	n	-202.0
+cell	A80	s	c79
+cell	B80	s	Whole
+cell	C80	n	330.0
+cell	D80	n	0.05
+cell	E80	s	int minus
+cell	F80	n	-17.0
+cell	A81	s	c80
+cell	B81	s	Whole
+cell	C81	n	385.0
+cell	D81	n	0.1
+cell	E81	s	int minus
+cell	F81	n	-39.0
+cell	A82	s	c81
+cell	B82	s	Whole
+cell	C82	n	120.0
+cell	D82	n	0.825
+cell	E82	s	int minus
+cell	F82	n	-99.0
+cell	A83	s	c82
+cell	B83	s	Whole
+cell	C83	n	0.15
+cell	D83	n	20.0
+cell	E83	s	int minus
+cell	F83	n	-3.0
+cell	A84	s	c83
+cell	B84	s	Whole
+cell	C84	n	140.0
+cell	D84	n	0.425
+cell	E84	s	int half
+cell	F84	n	59.0
+cell	A85	s	c84
+cell	B85	s	Whole
+cell	C85	n	325.0
+cell	D85	n	0.62
+cell	E85	s	int half
+cell	F85	n	201.0
+cell	A86	s	c85
+cell	B86	s	Whole
+cell	C86	n	330.0
+cell	D86	n	0.05
+cell	E86	s	int half
+cell	F86	n	17.0
+cell	A87	s	c86
+cell	B87	s	Whole
+cell	C87	n	385.0
+cell	D87	n	0.1
+cell	E87	s	int half
+cell	F87	n	39.0
+cell	A88	s	c87
+cell	B88	s	Whole
+cell	C88	n	120.0
+cell	D88	n	0.825
+cell	E88	s	int half
+cell	F88	n	99.0
+cell	A89	s	c88
+cell	B89	s	Whole
+cell	C89	n	0.15
+cell	D89	n	20.0
+cell	E89	s	int half
+cell	F89	n	3.0
+cell	A90	s	c89
+cell	B90	s	Whole
+cell	C90	n	140.0
+cell	D90	n	0.425
+cell	E90	s	long
+cell	F90	n	59.0
+cell	A91	s	c90
+cell	B91	s	Whole
+cell	C91	n	325.0
+cell	D91	n	0.62
+cell	E91	s	long
+cell	F91	n	201.0
+cell	A92	s	c91
+cell	B92	s	Whole
+cell	C92	n	330.0
+cell	D92	n	0.05
+cell	E92	s	long
+cell	F92	n	17.0
+cell	A93	s	c92
+cell	B93	s	Whole
+cell	C93	n	385.0
+cell	D93	n	0.1
+cell	E93	s	long
+cell	F93	n	39.0
+cell	A94	s	c93
+cell	B94	s	Whole
+cell	C94	n	120.0
+cell	D94	n	0.825
+cell	E94	s	long
+cell	F94	n	99.0
+cell	A95	s	c94
+cell	B95	s	Whole
+cell	C95	n	0.15
+cell	D95	n	20.0
+cell	E95	s	long
+cell	F95	n	3.0
+cell	A96	s	c95
+cell	B96	s	Whole
+cell	C96	n	140.0
+cell	D96	n	0.425
+cell	E96	s	integer
+cell	F96	n	59.0
+cell	A97	s	c96
+cell	B97	s	Whole
+cell	C97	n	325.0
+cell	D97	n	0.62
+cell	E97	s	integer
+cell	F97	n	201.0
+cell	A98	s	c97
+cell	B98	s	Whole
+cell	C98	n	330.0
+cell	D98	n	0.05
+cell	E98	s	integer
+cell	F98	n	17.0
+cell	A99	s	c98
+cell	B99	s	Whole
+cell	C99	n	385.0
+cell	D99	n	0.1
+cell	E99	s	integer
+cell	F99	n	39.0
+cell	A100	s	c99
+cell	B100	s	Whole
+cell	C100	n	120.0
+cell	D100	n	0.825
+cell	E100	s	integer
+cell	F100	n	99.0
+cell	A101	s	c100
+cell	B101	s	Whole
+cell	C101	n	0.15
+cell	D101	n	20.0
+cell	E101	s	integer
+cell	F101	n	3.0
+cell	A102	s	c101
+cell	B102	s	Whole
+cell	C102	n	140.0
+cell	D102	n	0.425
+cell	E102	s	byte
+cell	F102	n	59.0
+cell	A103	s	c102
+cell	B103	s	Whole
+cell	C103	n	325.0
+cell	D103	n	0.62
+cell	E103	s	byte
+cell	F103	n	201.0
+cell	A104	s	c103
+cell	B104	s	Whole
+cell	C104	n	330.0
+cell	D104	n	0.05
+cell	E104	s	byte
+cell	F104	n	17.0
+cell	A105	s	c104
+cell	B105	s	Whole
+cell	C105	n	385.0
+cell	D105	n	0.1
+cell	E105	s	byte
+cell	F105	n	39.0
+cell	A106	s	c105
+cell	B106	s	Whole
+cell	C106	n	120.0
+cell	D106	n	0.825
+cell	E106	s	byte
+cell	F106	n	99.0
+cell	A107	s	c106
+cell	B107	s	Whole
+cell	C107	n	0.15
+cell	D107	n	20.0
+cell	E107	s	byte
+cell	F107	n	3.0
+cell	A108	s	c107
+cell	B108	s	Whole
+cell	C108	n	140.0
+cell	D108	n	0.425
+cell	E108	s	longlong
+cell	F108	n	59.0
+cell	A109	s	c108
+cell	B109	s	Whole
+cell	C109	n	325.0
+cell	D109	n	0.62
+cell	E109	s	longlong
+cell	F109	n	201.0
+cell	A110	s	c109
+cell	B110	s	Whole
+cell	C110	n	330.0
+cell	D110	n	0.05
+cell	E110	s	longlong
+cell	F110	n	17.0
+cell	A111	s	c110
+cell	B111	s	Whole
+cell	C111	n	385.0
+cell	D111	n	0.1
+cell	E111	s	longlong
+cell	F111	n	39.0
+cell	A112	s	c111
+cell	B112	s	Whole
+cell	C112	n	120.0
+cell	D112	n	0.825
+cell	E112	s	longlong
+cell	F112	n	99.0
+cell	A113	s	c112
+cell	B113	s	Whole
+cell	C113	n	0.15
+cell	D113	n	20.0
+cell	E113	s	longlong
+cell	F113	n	3.0
+cell	A114	s	c113
+cell	B114	s	Whole
+cell	C114	n	140.0
+cell	D114	n	0.425
+cell	E114	s	clng
+cell	F114	n	59.0
+cell	A115	s	c114
+cell	B115	s	Whole
+cell	C115	n	325.0
+cell	D115	n	0.62
+cell	E115	s	clng
+cell	F115	n	201.0
+cell	A116	s	c115
+cell	B116	s	Whole
+cell	C116	n	330.0
+cell	D116	n	0.05
+cell	E116	s	clng
+cell	F116	n	17.0
+cell	A117	s	c116
+cell	B117	s	Whole
+cell	C117	n	385.0
+cell	D117	n	0.1
+cell	E117	s	clng
+cell	F117	n	39.0
+cell	A118	s	c117
+cell	B118	s	Whole
+cell	C118	n	120.0
+cell	D118	n	0.825
+cell	E118	s	clng
+cell	F118	n	99.0
+cell	A119	s	c118
+cell	B119	s	Whole
+cell	C119	n	0.15
+cell	D119	n	20.0
+cell	E119	s	clng
+cell	F119	n	3.0
+cell	A120	s	c119
+cell	B120	s	Whole
+cell	C120	n	140.0
+cell	D120	n	0.425
+cell	E120	s	cint
+cell	F120	n	59.0
+cell	A121	s	c120
+cell	B121	s	Whole
+cell	C121	n	325.0
+cell	D121	n	0.62
+cell	E121	s	cint
+cell	F121	n	201.0
+cell	A122	s	c121
+cell	B122	s	Whole
+cell	C122	n	330.0
+cell	D122	n	0.05
+cell	E122	s	cint
+cell	F122	n	17.0
+cell	A123	s	c122
+cell	B123	s	Whole
+cell	C123	n	385.0
+cell	D123	n	0.1
+cell	E123	s	cint
+cell	F123	n	39.0
+cell	A124	s	c123
+cell	B124	s	Whole
+cell	C124	n	120.0
+cell	D124	n	0.825
+cell	E124	s	cint
+cell	F124	n	99.0
+cell	A125	s	c124
+cell	B125	s	Whole
+cell	C125	n	0.15
+cell	D125	n	20.0
+cell	E125	s	cint
+cell	F125	n	3.0
+cell	A126	s	c125
+cell	B126	s	Whole
+cell	C126	n	140.0
+cell	D126	n	0.425
+cell	E126	s	cbyte
+cell	F126	n	59.0
+cell	A127	s	c126
+cell	B127	s	Whole
+cell	C127	n	325.0
+cell	D127	n	0.62
+cell	E127	s	cbyte
+cell	F127	n	201.0
+cell	A128	s	c127
+cell	B128	s	Whole
+cell	C128	n	330.0
+cell	D128	n	0.05
+cell	E128	s	cbyte
+cell	F128	n	17.0
+cell	A129	s	c128
+cell	B129	s	Whole
+cell	C129	n	385.0
+cell	D129	n	0.1
+cell	E129	s	cbyte
+cell	F129	n	39.0
+cell	A130	s	c129
+cell	B130	s	Whole
+cell	C130	n	120.0
+cell	D130	n	0.825
+cell	E130	s	cbyte
+cell	F130	n	99.0
+cell	A131	s	c130
+cell	B131	s	Whole
+cell	C131	n	0.15
+cell	D131	n	20.0
+cell	E131	s	cbyte
+cell	F131	n	3.0
+cell	A132	s	c131
+cell	B132	s	Whole
+cell	C132	n	140.0
+cell	D132	n	0.425
+cell	E132	s	clng of variant
+cell	F132	n	60.0
+cell	A133	s	c132
+cell	B133	s	Whole
+cell	C133	n	325.0
+cell	D133	n	0.62
+cell	E133	s	clng of variant
+cell	F133	n	202.0
+cell	A134	s	c133
+cell	B134	s	Whole
+cell	C134	n	330.0
+cell	D134	n	0.05
+cell	E134	s	clng of variant
+cell	F134	n	16.0
+cell	A135	s	c134
+cell	B135	s	Whole
+cell	C135	n	385.0
+cell	D135	n	0.1
+cell	E135	s	clng of variant
+cell	F135	n	38.0
+cell	A136	s	c135
+cell	B136	s	Whole
+cell	C136	n	120.0
+cell	D136	n	0.825
+cell	E136	s	clng of variant
+cell	F136	n	99.0
+cell	A137	s	c136
+cell	B137	s	Whole
+cell	C137	n	0.15
+cell	D137	n	20.0
+cell	E137	s	clng of variant
+cell	F137	n	3.0
+cell	A138	s	c137
+cell	B138	s	Whole
+cell	C138	n	140.0
+cell	D138	n	0.425
+cell	E138	s	clng of cdbl
+cell	F138	n	60.0
+cell	A139	s	c138
+cell	B139	s	Whole
+cell	C139	n	325.0
+cell	D139	n	0.62
+cell	E139	s	clng of cdbl
+cell	F139	n	202.0
+cell	A140	s	c139
+cell	B140	s	Whole
+cell	C140	n	330.0
+cell	D140	n	0.05
+cell	E140	s	clng of cdbl
+cell	F140	n	16.0
+cell	A141	s	c140
+cell	B141	s	Whole
+cell	C141	n	385.0
+cell	D141	n	0.1
+cell	E141	s	clng of cdbl
+cell	F141	n	38.0
+cell	A142	s	c141
+cell	B142	s	Whole
+cell	C142	n	120.0
+cell	D142	n	0.825
+cell	E142	s	clng of cdbl
+cell	F142	n	99.0
+cell	A143	s	c142
+cell	B143	s	Whole
+cell	C143	n	0.15
+cell	D143	n	20.0
+cell	E143	s	clng of cdbl
+cell	F143	n	3.0
+cell	A144	s	c143
+cell	B144	s	Whole
+cell	C144	n	140.0
+cell	D144	n	0.425
+cell	E144	s	\\
+cell	F144	n	59.0
+cell	A145	s	c144
+cell	B145	s	Whole
+cell	C145	n	325.0
+cell	D145	n	0.62
+cell	E145	s	\\
+cell	F145	n	201.0
+cell	A146	s	c145
+cell	B146	s	Whole
+cell	C146	n	330.0
+cell	D146	n	0.05
+cell	E146	s	\\
+cell	F146	n	17.0
+cell	A147	s	c146
+cell	B147	s	Whole
+cell	C147	n	385.0
+cell	D147	n	0.1
+cell	E147	s	\\
+cell	F147	n	39.0
+cell	A148	s	c147
+cell	B148	s	Whole
+cell	C148	n	120.0
+cell	D148	n	0.825
+cell	E148	s	\\
+cell	F148	n	99.0
+cell	A149	s	c148
+cell	B149	s	Whole
+cell	C149	n	0.15
+cell	D149	n	20.0
+cell	E149	s	\\
+cell	F149	n	3.0
+cell	A150	s	c149
+cell	B150	s	Whole
+cell	C150	n	140.0
+cell	D150	n	0.425
+cell	E150	s	mod
+cell	F150	n	59.0
+cell	A151	s	c150
+cell	B151	s	Whole
+cell	C151	n	325.0
+cell	D151	n	0.62
+cell	E151	s	mod
+cell	F151	n	201.0
+cell	A152	s	c151
+cell	B152	s	Whole
+cell	C152	n	330.0
+cell	D152	n	0.05
+cell	E152	s	mod
+cell	F152	n	17.0
+cell	A153	s	c152
+cell	B153	s	Whole
+cell	C153	n	385.0
+cell	D153	n	0.1
+cell	E153	s	mod
+cell	F153	n	39.0
+cell	A154	s	c153
+cell	B154	s	Whole
+cell	C154	n	120.0
+cell	D154	n	0.825
+cell	E154	s	mod
+cell	F154	n	99.0
+cell	A155	s	c154
+cell	B155	s	Whole
+cell	C155	n	0.15
+cell	D155	n	20.0
+cell	E155	s	mod
+cell	F155	n	3.0
+cell	A156	s	c155
+cell	B156	s	Whole
+cell	C156	n	140.0
+cell	D156	n	0.425
+cell	E156	s	mod right
+cell	F156	n	56.0
+cell	A157	s	c156
+cell	B157	s	Whole
+cell	C157	n	325.0
+cell	D157	n	0.62
+cell	E157	s	mod right
+cell	F157	n	196.0
+cell	A158	s	c157
+cell	B158	s	Whole
+cell	C158	n	330.0
+cell	D158	n	0.05
+cell	E158	s	mod right
+cell	F158	n	14.0
+cell	A159	s	c158
+cell	B159	s	Whole
+cell	C159	n	385.0
+cell	D159	n	0.1
+cell	E159	s	mod right
+cell	F159	n	25.0
+cell	A160	s	c159
+cell	B160	s	Whole
+cell	C160	n	120.0
+cell	D160	n	0.825
+cell	E160	s	mod right
+cell	F160	n	10.0
+cell	A161	s	c160
+cell	B161	s	Whole
+cell	C161	n	0.15
+cell	D161	n	20.0
+cell	E161	s	mod right
+cell	F161	n	1.0
+cell	A162	s	c161
+cell	B162	s	Whole
+cell	C162	n	140.0
+cell	D162	n	0.425
+cell	E162	s	round
+cell	F162	n	60.0
+cell	A163	s	c162
+cell	B163	s	Whole
+cell	C163	n	325.0
+cell	D163	n	0.62
+cell	E163	s	round
+cell	F163	n	202.0
+cell	A164	s	c163
+cell	B164	s	Whole
+cell	C164	n	330.0
+cell	D164	n	0.05
+cell	E164	s	round
+cell	F164	n	16.0
+cell	A165	s	c164
+cell	B165	s	Whole
+cell	C165	n	385.0
+cell	D165	n	0.1
+cell	E165	s	round
+cell	F165	n	38.0
+cell	A166	s	c165
+cell	B166	s	Whole
+cell	C166	n	120.0
+cell	D166	n	0.825
+cell	E166	s	round
+cell	F166	n	99.0
+cell	A167	s	c166
+cell	B167	s	Whole
+cell	C167	n	0.15
+cell	D167	n	20.0
+cell	E167	s	round
+cell	F167	n	3.0
+cell	A168	s	c167
+cell	B168	s	Whole
+cell	C168	n	140.0
+cell	D168	n	0.425
+cell	E168	s	round 2
+cell	F168	n	0.6
+cell	A169	s	c168
+cell	B169	s	Whole
+cell	C169	n	325.0
+cell	D169	n	0.62
+cell	E169	s	round 2
+cell	F169	n	2.02
+cell	A170	s	c169
+cell	B170	s	Whole
+cell	C170	n	330.0
+cell	D170	n	0.05
+cell	E170	s	round 2
+cell	F170	n	0.16
+cell	A171	s	c170
+cell	B171	s	Whole
+cell	C171	n	385.0
+cell	D171	n	0.1
+cell	E171	s	round 2
+cell	F171	n	0.38
+cell	A172	s	c171
+cell	B172	s	Whole
+cell	C172	n	120.0
+cell	D172	n	0.825
+cell	E172	s	round 2
+cell	F172	n	0.99
+cell	A173	s	c172
+cell	B173	s	Whole
+cell	C173	n	0.15
+cell	D173	n	20.0
+cell	E173	s	round 2
+cell	F173	n	0.03
+cell	A174	s	c173
+cell	B174	s	Whole
+cell	C174	n	140.0
+cell	D174	n	0.425
+cell	E174	s	index
+cell	F174	n	59.0
+cell	A175	s	c174
+cell	B175	s	Whole
+cell	C175	n	325.0
+cell	D175	n	0.62
+cell	E175	s	index
+cell	F175	n	201.0
+cell	A176	s	c175
+cell	B176	s	Whole
+cell	C176	n	330.0
+cell	D176	n	0.05
+cell	E176	s	index
+cell	F176	n	17.0
+cell	A177	s	c176
+cell	B177	s	Whole
+cell	C177	n	385.0
+cell	D177	n	0.1
+cell	E177	s	index
+cell	F177	n	39.0
+cell	A178	s	c177
+cell	B178	s	Whole
+cell	C178	n	120.0
+cell	D178	n	0.825
+cell	E178	s	index
+cell	F178	n	99.0
+cell	A179	s	c178
+cell	B179	s	Whole
+cell	C179	n	0.15
+cell	D179	n	20.0
+cell	E179	s	index
+cell	F179	n	3.0
+cell	A180	s	c179
+cell	B180	s	Whole
+cell	C180	n	140.0
+cell	D180	n	0.425
+cell	E180	s	set index
+cell	F180	s	60-1
+cell	A181	s	c180
+cell	B181	s	Whole
+cell	C181	n	325.0
+cell	D181	n	0.62
+cell	E181	s	set index
+cell	F181	s	202-1
+cell	A182	s	c181
+cell	B182	s	Whole
+cell	C182	n	330.0
+cell	D182	n	0.05
+cell	E182	s	set index
+cell	F182	s	-116
+cell	A183	s	c182
+cell	B183	s	Whole
+cell	C183	n	385.0
+cell	D183	n	0.1
+cell	E183	s	set index
+cell	F183	s	-138
+cell	A184	s	c183
+cell	B184	s	Whole
+cell	C184	n	120.0
+cell	D184	n	0.825
+cell	E184	s	set index
+cell	F184	s	-198
+cell	A185	s	c184
+cell	B185	s	Whole
+cell	C185	n	0.15
+cell	D185	n	20.0
+cell	E185	s	set index
+cell	F185	s	-12
+cell	A186	s	c185
+cell	B186	s	Whole
+cell	C186	n	140.0
+cell	D186	n	0.425
+cell	E186	s	variant index
+cell	F186	n	60.0
+cell	A187	s	c186
+cell	B187	s	Whole
+cell	C187	n	325.0
+cell	D187	n	0.62
+cell	E187	s	variant index
+cell	F187	n	202.0
+cell	A188	s	c187
+cell	B188	s	Whole
+cell	C188	n	330.0
+cell	D188	n	0.05
+cell	E188	s	variant index
+cell	F188	n	16.0
+cell	A189	s	c188
+cell	B189	s	Whole
+cell	C189	n	385.0
+cell	D189	n	0.1
+cell	E189	s	variant index
+cell	F189	n	38.0
+cell	A190	s	c189
+cell	B190	s	Whole
+cell	C190	n	120.0
+cell	D190	n	0.825
+cell	E190	s	variant index
+cell	F190	n	99.0
+cell	A191	s	c190
+cell	B191	s	Whole
+cell	C191	n	0.15
+cell	D191	n	20.0
+cell	E191	s	variant index
+cell	F191	n	3.0
+cell	A192	s	c191
+cell	B192	s	Whole
+cell	C192	n	140.0
+cell	D192	n	0.425
+cell	E192	s	redim
+cell	F192	n	59.0
+cell	A193	s	c192
+cell	B193	s	Whole
+cell	C193	n	325.0
+cell	D193	n	0.62
+cell	E193	s	redim
+cell	F193	n	201.0
+cell	A194	s	c193
+cell	B194	s	Whole
+cell	C194	n	330.0
+cell	D194	n	0.05
+cell	E194	s	redim
+cell	F194	n	17.0
+cell	A195	s	c194
+cell	B195	s	Whole
+cell	C195	n	385.0
+cell	D195	n	0.1
+cell	E195	s	redim
+cell	F195	n	39.0
+cell	A196	s	c195
+cell	B196	s	Whole
+cell	C196	n	120.0
+cell	D196	n	0.825
+cell	E196	s	redim
+cell	F196	n	99.0
+cell	A197	s	c196
+cell	B197	s	Whole
+cell	C197	n	0.15
+cell	D197	n	20.0
+cell	E197	s	redim
+cell	F197	n	3.0
+cell	A198	s	c197
+cell	B198	s	Whole
+cell	C198	n	140.0
+cell	D198	n	0.425
+cell	E198	s	redim lower
+cell	F198	n	59.0
+cell	A199	s	c198
+cell	B199	s	Whole
+cell	C199	n	325.0
+cell	D199	n	0.62
+cell	E199	s	redim lower
+cell	F199	n	201.0
+cell	A200	s	c199
+cell	B200	s	Whole
+cell	C200	n	330.0
+cell	D200	n	0.05
+cell	E200	s	redim lower
+cell	F200	n	17.0
+cell	A201	s	c200
+cell	B201	s	Whole
+cell	C201	n	385.0
+cell	D201	n	0.1
+cell	E201	s	redim lower
+cell	F201	n	39.0
+cell	A202	s	c201
+cell	B202	s	Whole
+cell	C202	n	120.0
+cell	D202	n	0.825
+cell	E202	s	redim lower
+cell	F202	n	99.0
+cell	A203	s	c202
+cell	B203	s	Whole
+cell	C203	n	0.15
+cell	D203	n	20.0
+cell	E203	s	redim lower
+cell	F203	n	3.0
+cell	A204	s	c203
+cell	B204	s	Whole
+cell	C204	n	140.0
+cell	D204	n	0.425
+cell	E204	s	to
+cell	F204	n	59.0
+cell	A205	s	c204
+cell	B205	s	Whole
+cell	C205	n	325.0
+cell	D205	n	0.62
+cell	E205	s	to
+cell	F205	n	201.0
+cell	A206	s	c205
+cell	B206	s	Whole
+cell	C206	n	330.0
+cell	D206	n	0.05
+cell	E206	s	to
+cell	F206	n	17.0
+cell	A207	s	c206
+cell	B207	s	Whole
+cell	C207	n	385.0
+cell	D207	n	0.1
+cell	E207	s	to
+cell	F207	n	39.0
+cell	A208	s	c207
+cell	B208	s	Whole
+cell	C208	n	120.0
+cell	D208	n	0.825
+cell	E208	s	to
+cell	F208	n	99.0
+cell	A209	s	c208
+cell	B209	s	Whole
+cell	C209	n	0.15
+cell	D209	n	20.0
+cell	E209	s	to
+cell	F209	n	3.0
+cell	A210	s	c209
+cell	B210	s	Whole
+cell	C210	n	140.0
+cell	D210	n	0.425
+cell	E210	s	from
+cell	F210	n	59.0
+cell	A211	s	c210
+cell	B211	s	Whole
+cell	C211	n	325.0
+cell	D211	n	0.62
+cell	E211	s	from
+cell	F211	n	201.0
+cell	A212	s	c211
+cell	B212	s	Whole
+cell	C212	n	330.0
+cell	D212	n	0.05
+cell	E212	s	from
+cell	F212	n	17.0
+cell	A213	s	c212
+cell	B213	s	Whole
+cell	C213	n	385.0
+cell	D213	n	0.1
+cell	E213	s	from
+cell	F213	n	39.0
+cell	A214	s	c213
+cell	B214	s	Whole
+cell	C214	n	120.0
+cell	D214	n	0.825
+cell	E214	s	from
+cell	F214	n	99.0
+cell	A215	s	c214
+cell	B215	s	Whole
+cell	C215	n	0.15
+cell	D215	n	20.0
+cell	E215	s	from
+cell	F215	n	3.0
+cell	A216	s	c215
+cell	B216	s	Whole
+cell	C216	n	140.0
+cell	D216	n	0.425
+cell	E216	s	step
+cell	F216	n	944.0
+cell	A217	s	c216
+cell	B217	s	Whole
+cell	C217	n	325.0
+cell	D217	n	0.62
+cell	E217	s	step
+cell	F217	n	804.0
+cell	A218	s	c217
+cell	B218	s	Whole
+cell	C218	n	330.0
+cell	D218	n	0.05
+cell	E218	s	step
+cell	F218	n	986.0
+cell	A219	s	c218
+cell	B219	s	Whole
+cell	C219	n	385.0
+cell	D219	n	0.1
+cell	E219	s	step
+cell	F219	n	975.0
+cell	A220	s	c219
+cell	B220	s	Whole
+cell	C220	n	120.0
+cell	D220	n	0.825
+cell	E220	s	step
+cell	F220	n	990.0
+cell	A221	s	c220
+cell	B221	s	Whole
+cell	C221	n	0.15
+cell	D221	n	20.0
+cell	E221	s	step
+cell	F221	n	999.0
+cell	A222	s	c221
+cell	B222	s	Whole
+cell	C222	n	140.0
+cell	D222	n	0.425
+cell	E222	s	byval
+cell	F222	n	59.0
+cell	A223	s	c222
+cell	B223	s	Whole
+cell	C223	n	325.0
+cell	D223	n	0.62
+cell	E223	s	byval
+cell	F223	n	201.0
+cell	A224	s	c223
+cell	B224	s	Whole
+cell	C224	n	330.0
+cell	D224	n	0.05
+cell	E224	s	byval
+cell	F224	n	17.0
+cell	A225	s	c224
+cell	B225	s	Whole
+cell	C225	n	385.0
+cell	D225	n	0.1
+cell	E225	s	byval
+cell	F225	n	39.0
+cell	A226	s	c225
+cell	B226	s	Whole
+cell	C226	n	120.0
+cell	D226	n	0.825
+cell	E226	s	byval
+cell	F226	n	99.0
+cell	A227	s	c226
+cell	B227	s	Whole
+cell	C227	n	0.15
+cell	D227	n	20.0
+cell	E227	s	byval
+cell	F227	n	3.0
+cell	A228	s	c227
+cell	B228	s	Whole
+cell	C228	n	140.0
+cell	D228	n	0.425
+cell	E228	s	byref
+cell	F228	n	59.0
+cell	A229	s	c228
+cell	B229	s	Whole
+cell	C229	n	325.0
+cell	D229	n	0.62
+cell	E229	s	byref
+cell	F229	n	201.0
+cell	A230	s	c229
+cell	B230	s	Whole
+cell	C230	n	330.0
+cell	D230	n	0.05
+cell	E230	s	byref
+cell	F230	n	17.0
+cell	A231	s	c230
+cell	B231	s	Whole
+cell	C231	n	385.0
+cell	D231	n	0.1
+cell	E231	s	byref
+cell	F231	n	39.0
+cell	A232	s	c231
+cell	B232	s	Whole
+cell	C232	n	120.0
+cell	D232	n	0.825
+cell	E232	s	byref
+cell	F232	n	99.0
+cell	A233	s	c232
+cell	B233	s	Whole
+cell	C233	n	0.15
+cell	D233	n	20.0
+cell	E233	s	byref
+cell	F233	n	3.0
+cell	A234	s	c233
+cell	B234	s	Whole
+cell	C234	n	140.0
+cell	D234	n	0.425
+cell	E234	s	any
+cell	F234	n	59.0
+cell	A235	s	c234
+cell	B235	s	Whole
+cell	C235	n	325.0
+cell	D235	n	0.62
+cell	E235	s	any
+cell	F235	n	201.0
+cell	A236	s	c235
+cell	B236	s	Whole
+cell	C236	n	330.0
+cell	D236	n	0.05
+cell	E236	s	any
+cell	F236	n	16.0
+cell	A237	s	c236
+cell	B237	s	Whole
+cell	C237	n	385.0
+cell	D237	n	0.1
+cell	E237	s	any
+cell	F237	n	38.0
+cell	A238	s	c237
+cell	B238	s	Whole
+cell	C238	n	120.0
+cell	D238	n	0.825
+cell	E238	s	any
+cell	F238	n	99.0
+cell	A239	s	c238
+cell	B239	s	Whole
+cell	C239	n	0.15
+cell	D239	n	20.0
+cell	E239	s	any
+cell	F239	n	3.0
+cell	A240	s	c239
+cell	B240	s	Whole
+cell	C240	n	140.0
+cell	D240	n	0.425
+cell	E240	s	field
+cell	F240	n	59.0
+cell	A241	s	c240
+cell	B241	s	Whole
+cell	C241	n	325.0
+cell	D241	n	0.62
+cell	E241	s	field
+cell	F241	n	201.0
+cell	A242	s	c241
+cell	B242	s	Whole
+cell	C242	n	330.0
+cell	D242	n	0.05
+cell	E242	s	field
+cell	F242	n	17.0
+cell	A243	s	c242
+cell	B243	s	Whole
+cell	C243	n	385.0
+cell	D243	n	0.1
+cell	E243	s	field
+cell	F243	n	39.0
+cell	A244	s	c243
+cell	B244	s	Whole
+cell	C244	n	120.0
+cell	D244	n	0.825
+cell	E244	s	field
+cell	F244	n	99.0
+cell	A245	s	c244
+cell	B245	s	Whole
+cell	C245	n	0.15
+cell	D245	n	20.0
+cell	E245	s	field
+cell	F245	n	3.0
+cell	A246	s	c245
+cell	B246	s	Whole
+cell	C246	n	140.0
+cell	D246	n	0.425
+cell	E246	s	field of item
+cell	F246	n	59.0
+cell	A247	s	c246
+cell	B247	s	Whole
+cell	C247	n	325.0
+cell	D247	n	0.62
+cell	E247	s	field of item
+cell	F247	n	201.0
+cell	A248	s	c247
+cell	B248	s	Whole
+cell	C248	n	330.0
+cell	D248	n	0.05
+cell	E248	s	field of item
+cell	F248	n	17.0
+cell	A249	s	c248
+cell	B249	s	Whole
+cell	C249	n	385.0
+cell	D249	n	0.1
+cell	E249	s	field of item
+cell	F249	n	39.0
+cell	A250	s	c249
+cell	B250	s	Whole
+cell	C250	n	120.0
+cell	D250	n	0.825
+cell	E250	s	field of item
+cell	F250	n	99.0
+cell	A251	s	c250
+cell	B251	s	Whole
+cell	C251	n	0.15
+cell	D251	n	20.0
+cell	E251	s	field of item
+cell	F251	n	3.0
+cell	A252	s	c251
+cell	B252	s	Whole
+cell	C252	n	140.0
+cell	D252	n	0.425
+cell	E252	s	array field
+cell	F252	n	59.0
+cell	A253	s	c252
+cell	B253	s	Whole
+cell	C253	n	325.0
+cell	D253	n	0.62
+cell	E253	s	array field
+cell	F253	n	201.0
+cell	A254	s	c253
+cell	B254	s	Whole
+cell	C254	n	330.0
+cell	D254	n	0.05
+cell	E254	s	array field
+cell	F254	n	17.0
+cell	A255	s	c254
+cell	B255	s	Whole
+cell	C255	n	385.0
+cell	D255	n	0.1
+cell	E255	s	array field
+cell	F255	n	39.0
+cell	A256	s	c255
+cell	B256	s	Whole
+cell	C256	n	120.0
+cell	D256	n	0.825
+cell	E256	s	array field
+cell	F256	n	99.0
+cell	A257	s	c256
+cell	B257	s	Whole
+cell	C257	n	0.15
+cell	D257	n	20.0
+cell	E257	s	array field
+cell	F257	n	3.0
+cell	A258	s	c257
+cell	B258	s	Whole
+cell	C258	n	140.0
+cell	D258	n	0.425
+cell	E258	s	element
+cell	F258	n	59.0
+cell	A259	s	c258
+cell	B259	s	Whole
+cell	C259	n	325.0
+cell	D259	n	0.62
+cell	E259	s	element
+cell	F259	n	201.0
+cell	A260	s	c259
+cell	B260	s	Whole
+cell	C260	n	330.0
+cell	D260	n	0.05
+cell	E260	s	element
+cell	F260	n	17.0
+cell	A261	s	c260
+cell	B261	s	Whole
+cell	C261	n	385.0
+cell	D261	n	0.1
+cell	E261	s	element
+cell	F261	n	39.0
+cell	A262	s	c261
+cell	B262	s	Whole
+cell	C262	n	120.0
+cell	D262	n	0.825
+cell	E262	s	element
+cell	F262	n	99.0
+cell	A263	s	c262
+cell	B263	s	Whole
+cell	C263	n	0.15
+cell	D263	n	20.0
+cell	E263	s	element
+cell	F263	n	3.0
+cell	A264	s	c263
+cell	B264	s	Whole
+cell	C264	n	140.0
+cell	D264	n	0.425
+cell	E264	s	left
+cell	F264	n	59.0
+cell	A265	s	c264
+cell	B265	s	Whole
+cell	C265	n	325.0
+cell	D265	n	0.62
+cell	E265	s	left
+cell	F265	n	201.0
+cell	A266	s	c265
+cell	B266	s	Whole
+cell	C266	n	330.0
+cell	D266	n	0.05
+cell	E266	s	left
+cell	F266	n	17.0
+cell	A267	s	c266
+cell	B267	s	Whole
+cell	C267	n	385.0
+cell	D267	n	0.1
+cell	E267	s	left
+cell	F267	n	39.0
+cell	A268	s	c267
+cell	B268	s	Whole
+cell	C268	n	120.0
+cell	D268	n	0.825
+cell	E268	s	left
+cell	F268	n	99.0
+cell	A269	s	c268
+cell	B269	s	Whole
+cell	C269	n	0.15
+cell	D269	n	20.0
+cell	E269	s	left
+cell	F269	n	3.0
+cell	A270	s	c269
+cell	B270	s	Whole
+cell	C270	n	140.0
+cell	D270	n	0.425
+cell	E270	s	right
+cell	F270	n	59.0
+cell	A271	s	c270
+cell	B271	s	Whole
+cell	C271	n	325.0
+cell	D271	n	0.62
+cell	E271	s	right
+cell	F271	n	201.0
+cell	A272	s	c271
+cell	B272	s	Whole
+cell	C272	n	330.0
+cell	D272	n	0.05
+cell	E272	s	right
+cell	F272	n	17.0
+cell	A273	s	c272
+cell	B273	s	Whole
+cell	C273	n	385.0
+cell	D273	n	0.1
+cell	E273	s	right
+cell	F273	n	39.0
+cell	A274	s	c273
+cell	B274	s	Whole
+cell	C274	n	120.0
+cell	D274	n	0.825
+cell	E274	s	right
+cell	F274	n	99.0
+cell	A275	s	c274
+cell	B275	s	Whole
+cell	C275	n	0.15
+cell	D275	n	20.0
+cell	E275	s	right
+cell	F275	n	3.0
+cell	A276	s	c275
+cell	B276	s	Whole
+cell	C276	n	140.0
+cell	D276	n	0.425
+cell	E276	s	mid
+cell	F276	s	942 60
+cell	A277	s	c276
+cell	B277	s	Whole
+cell	C277	n	325.0
+cell	D277	n	0.62
+cell	E277	s	mid
+cell	F277	s	800 202
+cell	A278	s	c277
+cell	B278	s	Whole
+cell	C278	n	330.0
+cell	D278	n	0.05
+cell	E278	s	mid
+cell	F278	s	984 16
+cell	A279	s	c278
+cell	B279	s	Whole
+cell	C279	n	385.0
+cell	D279	n	0.1
+cell	E279	s	mid
+cell	F279	s	962 38
+cell	A280	s	c279
+cell	B280	s	Whole
+cell	C280	n	120.0
+cell	D280	n	0.825
+cell	E280	s	mid
+cell	F280	s	902 99
+cell	A281	s	c280
+cell	B281	s	Whole
+cell	C281	n	0.15
+cell	D281	n	20.0
+cell	E281	s	mid
+cell	F281	s	998 3
+cell	A282	s	c281
+cell	B282	s	Whole
+cell	C282	n	140.0
+cell	D282	n	0.425
+cell	E282	s	string
+cell	F282	n	59.0
+cell	A283	s	c282
+cell	B283	s	Whole
+cell	C283	n	325.0
+cell	D283	n	0.62
+cell	E283	s	string
+cell	F283	n	201.0
+cell	A284	s	c283
+cell	B284	s	Whole
+cell	C284	n	330.0
+cell	D284	n	0.05
+cell	E284	s	string
+cell	F284	n	17.0
+cell	A285	s	c284
+cell	B285	s	Whole
+cell	C285	n	385.0
+cell	D285	n	0.1
+cell	E285	s	string
+cell	F285	n	39.0
+cell	A286	s	c285
+cell	B286	s	Whole
+cell	C286	n	120.0
+cell	D286	n	0.825
+cell	E286	s	string
+cell	F286	n	99.0
+cell	A287	s	c286
+cell	B287	s	Whole
+cell	C287	n	0.15
+cell	D287	n	20.0
+cell	E287	s	string
+cell	F287	n	3.0
+cell	A288	s	c287
+cell	B288	s	Whole
+cell	C288	n	140.0
+cell	D288	n	0.425
+cell	E288	s	space
+cell	F288	n	59.0
+cell	A289	s	c288
+cell	B289	s	Whole
+cell	C289	n	325.0
+cell	D289	n	0.62
+cell	E289	s	space
+cell	F289	n	201.0
+cell	A290	s	c289
+cell	B290	s	Whole
+cell	C290	n	330.0
+cell	D290	n	0.05
+cell	E290	s	space
+cell	F290	n	17.0
+cell	A291	s	c290
+cell	B291	s	Whole
+cell	C291	n	385.0
+cell	D291	n	0.1
+cell	E291	s	space
+cell	F291	n	39.0
+cell	A292	s	c291
+cell	B292	s	Whole
+cell	C292	n	120.0
+cell	D292	n	0.825
+cell	E292	s	space
+cell	F292	n	99.0
+cell	A293	s	c292
+cell	B293	s	Whole
+cell	C293	n	0.15
+cell	D293	n	20.0
+cell	E293	s	space
+cell	F293	n	3.0
+cell	A294	s	c293
+cell	B294	s	Whole
+cell	C294	n	140.0
+cell	D294	n	0.425
+cell	E294	s	chr
+cell	F294	n	59.0
+cell	A295	s	c294
+cell	B295	s	Whole
+cell	C295	n	325.0
+cell	D295	n	0.62
+cell	E295	s	chr
+cell	F295	n	201.0
+cell	A296	s	c295
+cell	B296	s	Whole
+cell	C296	n	330.0
+cell	D296	n	0.05
+cell	E296	s	chr
+cell	F296	n	17.0
+cell	A297	s	c296
+cell	B297	s	Whole
+cell	C297	n	385.0
+cell	D297	n	0.1
+cell	E297	s	chr
+cell	F297	n	39.0
+cell	A298	s	c297
+cell	B298	s	Whole
+cell	C298	n	120.0
+cell	D298	n	0.825
+cell	E298	s	chr
+cell	F298	n	99.0
+cell	A299	s	c298
+cell	B299	s	Whole
+cell	C299	n	0.15
+cell	D299	n	20.0
+cell	E299	s	chr
+cell	F299	n	3.0
+cell	A300	s	c299
+cell	B300	s	Whole
+cell	C300	n	140.0
+cell	D300	n	0.425
+cell	E300	s	dateserial
+cell	F300	n	18322.0
+cell	A301	s	c300
+cell	B301	s	Whole
+cell	C301	n	325.0
+cell	D301	n	0.62
+cell	E301	s	dateserial
+cell	F301	n	18464.0
+cell	A302	s	c301
+cell	B302	s	Whole
+cell	C302	n	330.0
+cell	D302	n	0.05
+cell	E302	s	dateserial
+cell	F302	n	18280.0
+cell	A303	s	c302
+cell	B303	s	Whole
+cell	C303	n	385.0
+cell	D303	n	0.1
+cell	E303	s	dateserial
+cell	F303	n	18302.0
+cell	A304	s	c303
+cell	B304	s	Whole
+cell	C304	n	120.0
+cell	D304	n	0.825
+cell	E304	s	dateserial
+cell	F304	n	18362.0
+cell	A305	s	c304
+cell	B305	s	Whole
+cell	C305	n	0.15
+cell	D305	n	20.0
+cell	E305	s	dateserial
+cell	F305	n	18266.0
+cell	A306	s	c305
+cell	B306	s	Whole
+cell	C306	n	140.0
+cell	D306	n	0.425
+cell	E306	s	timeserial
+cell	F306	s	0:59
+cell	A307	s	c306
+cell	B307	s	Whole
+cell	C307	n	325.0
+cell	D307	n	0.62
+cell	E307	s	timeserial
+cell	F307	s	3:21
+cell	A308	s	c307
+cell	B308	s	Whole
+cell	C308	n	330.0
+cell	D308	n	0.05
+cell	E308	s	timeserial
+cell	F308	s	0:17
+cell	A309	s	c308
+cell	B309	s	Whole
+cell	C309	n	385.0
+cell	D309	n	0.1
+cell	E309	s	timeserial
+cell	F309	s	0:39
+cell	A310	s	c309
+cell	B310	s	Whole
+cell	C310	n	120.0
+cell	D310	n	0.825
+cell	E310	s	timeserial
+cell	F310	s	1:39
+cell	A311	s	c310
+cell	B311	s	Whole
+cell	C311	n	0.15
+cell	D311	n	20.0
+cell	E311	s	timeserial
+cell	F311	s	0:03
+cell	A312	s	c311
+cell	B312	s	Whole
+cell	C312	n	140.0
+cell	D312	n	0.425
+cell	E312	s	hex
+cell	F312	s	3C
+cell	A313	s	c312
+cell	B313	s	Whole
+cell	C313	n	325.0
+cell	D313	n	0.62
+cell	E313	s	hex
+cell	F313	s	CA
+cell	A314	s	c313
+cell	B314	s	Whole
+cell	C314	n	330.0
+cell	D314	n	0.05
+cell	E314	s	hex
+cell	F314	s	10
+cell	A315	s	c314
+cell	B315	s	Whole
+cell	C315	n	385.0
+cell	D315	n	0.1
+cell	E315	s	hex
+cell	F315	s	26
+cell	A316	s	c315
+cell	B316	s	Whole
+cell	C316	n	120.0
+cell	D316	n	0.825
+cell	E316	s	hex
+cell	F316	s	63
+cell	A317	s	c316
+cell	B317	s	Whole
+cell	C317	n	0.15
+cell	D317	n	20.0
+cell	E317	s	hex
+cell	F317	s	3
+cell	A318	s	c317
+cell	B318	s	Whole
+cell	C318	n	140.0
+cell	D318	n	0.425
+cell	E318	s	dateadd
+cell	F318	n	59.0
+cell	A319	s	c318
+cell	B319	s	Whole
+cell	C319	n	325.0
+cell	D319	n	0.62
+cell	E319	s	dateadd
+cell	F319	n	201.0
+cell	A320	s	c319
+cell	B320	s	Whole
+cell	C320	n	330.0
+cell	D320	n	0.05
+cell	E320	s	dateadd
+cell	F320	n	16.0
+cell	A321	s	c320
+cell	B321	s	Whole
+cell	C321	n	385.0
+cell	D321	n	0.1
+cell	E321	s	dateadd
+cell	F321	n	38.0
+cell	A322	s	c321
+cell	B322	s	Whole
+cell	C322	n	120.0
+cell	D322	n	0.825
+cell	E322	s	dateadd
+cell	F322	n	99.0
+cell	A323	s	c322
+cell	B323	s	Whole
+cell	C323	n	0.15
+cell	D323	n	20.0
+cell	E323	s	dateadd
+cell	F323	n	3.0
+cell	A324	s	c323
+cell	B324	s	Whole
+cell	C324	n	140.0
+cell	D324	n	0.425
+cell	E324	s	weekday
+cell	F324	n	3.0
+cell	A325	s	c324
+cell	B325	s	Whole
+cell	C325	n	325.0
+cell	D325	n	0.62
+cell	E325	s	weekday
+cell	F325	n	5.0
+cell	A326	s	c325
+cell	B326	s	Whole
+cell	C326	n	330.0
+cell	D326	n	0.05
+cell	E326	s	weekday
+cell	F326	n	2.0
+cell	A327	s	c326
+cell	B327	s	Whole
+cell	C327	n	385.0
+cell	D327	n	0.1
+cell	E327	s	weekday
+cell	F327	n	3.0
+cell	A328	s	c327
+cell	B328	s	Whole
+cell	C328	n	120.0
+cell	D328	n	0.825
+cell	E328	s	weekday
+cell	F328	n	1.0
+cell	A329	s	c328
+cell	B329	s	Whole
+cell	C329	n	0.15
+cell	D329	n	20.0
+cell	E329	s	weekday
+cell	F329	n	3.0
+cell	A330	s	c329
+cell	B330	s	Whole
+cell	C330	n	140.0
+cell	D330	n	0.425
+cell	E330	s	format
+cell	F330	s	60
+cell	A331	s	c330
+cell	B331	s	Whole
+cell	C331	n	325.0
+cell	D331	n	0.62
+cell	E331	s	format
+cell	F331	s	202
+cell	A332	s	c331
+cell	B332	s	Whole
+cell	C332	n	330.0
+cell	D332	n	0.05
+cell	E332	s	format
+cell	F332	s	17
+cell	A333	s	c332
+cell	B333	s	Whole
+cell	C333	n	385.0
+cell	D333	n	0.1
+cell	E333	s	format
+cell	F333	s	39
+cell	A334	s	c333
+cell	B334	s	Whole
+cell	C334	n	120.0
+cell	D334	n	0.825
+cell	E334	s	format
+cell	F334	s	99
+cell	A335	s	c334
+cell	B335	s	Whole
+cell	C335	n	0.15
+cell	D335	n	20.0
+cell	E335	s	format
+cell	F335	s	3
+cell	A336	s	c335
+cell	B336	s	Money
+cell	C336	n	679.14
+cell	D336	n	0.2325
+cell	E336	s	stored
+cell	F336	s	157.9001
+cell	A337	s	c336
+cell	B337	s	Money
+cell	C337	n	679.25
+cell	D337	n	0.9894
+cell	E337	s	stored
+cell	F337	s	672.0499
+cell	A338	s	c337
+cell	B338	s	Money
+cell	C338	n	47.65
+cell	D338	n	0.971
+cell	E338	s	stored
+cell	F338	s	46.2681
+cell	A339	s	c338
+cell	B339	s	Money
+cell	C339	n	246.5
+cell	D339	n	0.8705
+cell	E339	s	stored
+cell	F339	s	214.5783
+cell	A340	s	c339
+cell	B340	s	Money
+cell	C340	n	0.1
+cell	D340	n	0.4685
+cell	E340	s	stored
+cell	F340	s	0.0469
+cell	A341	s	c340
+cell	B341	s	Money
+cell	C341	n	718.7
+cell	D341	n	0.0585
+cell	E341	s	stored
+cell	F341	s	42.044
+cell	A342	s	c341
+cell	B342	s	Money
+cell	C342	n	265.3
+cell	D342	n	0.3205
+cell	E342	s	stored
+cell	F342	s	85.0287
+cell	A343	s	c342
+cell	B343	s	Money
+cell	C343	n	698.1
+cell	D343	n	0.7755
+cell	E343	s	stored
+cell	F343	s	541.3765
+cell	A344	s	c343
+cell	B344	s	Money
+cell	C344	n	679.14
+cell	D344	n	0.2325
+cell	E344	s	converted
+cell	F344	s	157.9001
+cell	A345	s	c344
+cell	B345	s	Money
+cell	C345	n	679.25
+cell	D345	n	0.9894
+cell	E345	s	converted
+cell	F345	s	672.0499
+cell	A346	s	c345
+cell	B346	s	Money
+cell	C346	n	47.65
+cell	D346	n	0.971
+cell	E346	s	converted
+cell	F346	s	46.2681
+cell	A347	s	c346
+cell	B347	s	Money
+cell	C347	n	246.5
+cell	D347	n	0.8705
+cell	E347	s	converted
+cell	F347	s	214.5783
+cell	A348	s	c347
+cell	B348	s	Money
+cell	C348	n	0.1
+cell	D348	n	0.4685
+cell	E348	s	converted
+cell	F348	s	0.0469
+cell	A349	s	c348
+cell	B349	s	Money
+cell	C349	n	718.7
+cell	D349	n	0.0585
+cell	E349	s	converted
+cell	F349	s	42.044
+cell	A350	s	c349
+cell	B350	s	Money
+cell	C350	n	265.3
+cell	D350	n	0.3205
+cell	E350	s	converted
+cell	F350	s	85.0287
+cell	A351	s	c350
+cell	B351	s	Money
+cell	C351	n	698.1
+cell	D351	n	0.7755
+cell	E351	s	converted
+cell	F351	s	541.3765
+cell	A352	s	c351
+cell	B352	s	Money
+cell	C352	n	679.14
+cell	D352	n	0.2325
+cell	E352	s	double first
+cell	F352	s	157.9001
+cell	A353	s	c352
+cell	B353	s	Money
+cell	C353	n	679.25
+cell	D353	n	0.9894
+cell	E353	s	double first
+cell	F353	s	672.0499
+cell	A354	s	c353
+cell	B354	s	Money
+cell	C354	n	47.65
+cell	D354	n	0.971
+cell	E354	s	double first
+cell	F354	s	46.2681
+cell	A355	s	c354
+cell	B355	s	Money
+cell	C355	n	246.5
+cell	D355	n	0.8705
+cell	E355	s	double first
+cell	F355	s	214.5783
+cell	A356	s	c355
+cell	B356	s	Money
+cell	C356	n	0.1
+cell	D356	n	0.4685
+cell	E356	s	double first
+cell	F356	s	0.0469
+cell	A357	s	c356
+cell	B357	s	Money
+cell	C357	n	718.7
+cell	D357	n	0.0585
+cell	E357	s	double first
+cell	F357	s	42.044
+cell	A358	s	c357
+cell	B358	s	Money
+cell	C358	n	265.3
+cell	D358	n	0.3205
+cell	E358	s	double first
+cell	F358	s	85.0286
+cell	A359	s	c358
+cell	B359	s	Money
+cell	C359	n	698.1
+cell	D359	n	0.7755
+cell	E359	s	double first
+cell	F359	s	541.3765
+cell	A360	s	c359
+cell	B360	s	Money
+cell	C360	n	679.14
+cell	D360	n	0.2325
+cell	E360	s	variant
+cell	F360	s	157.9
+cell	A361	s	c360
+cell	B361	s	Money
+cell	C361	n	679.25
+cell	D361	n	0.9894
+cell	E361	s	variant
+cell	F361	s	672.0499
+cell	A362	s	c361
+cell	B362	s	Money
+cell	C362	n	47.65
+cell	D362	n	0.971
+cell	E362	s	variant
+cell	F362	s	46.2681
+cell	A363	s	c362
+cell	B363	s	Money
+cell	C363	n	246.5
+cell	D363	n	0.8705
+cell	E363	s	variant
+cell	F363	s	214.5783
+cell	A364	s	c363
+cell	B364	s	Money
+cell	C364	n	0.1
+cell	D364	n	0.4685
+cell	E364	s	variant
+cell	F364	s	0.0469
+cell	A365	s	c364
+cell	B365	s	Money
+cell	C365	n	718.7
+cell	D365	n	0.0585
+cell	E365	s	variant
+cell	F365	s	42.044
+cell	A366	s	c365
+cell	B366	s	Money
+cell	C366	n	265.3
+cell	D366	n	0.3205
+cell	E366	s	variant
+cell	F366	s	85.0286
+cell	A367	s	c366
+cell	B367	s	Money
+cell	C367	n	698.1
+cell	D367	n	0.7755
+cell	E367	s	variant
+cell	F367	s	541.3765
+cell	A368	s	c367
+cell	B368	s	Money
+cell	C368	n	679.14
+cell	D368	n	0.2325
+cell	E368	s	sum
+cell	F368	s	837.0401
+cell	A369	s	c368
+cell	B369	s	Money
+cell	C369	n	679.25
+cell	D369	n	0.9894
+cell	E369	s	sum
+cell	F369	s	1351.2999
+cell	A370	s	c369
+cell	B370	s	Money
+cell	C370	n	47.65
+cell	D370	n	0.971
+cell	E370	s	sum
+cell	F370	s	93.9181
+cell	A371	s	c370
+cell	B371	s	Money
+cell	C371	n	246.5
+cell	D371	n	0.8705
+cell	E371	s	sum
+cell	F371	s	461.0783
+cell	A372	s	c371
+cell	B372	s	Money
+cell	C372	n	0.1
+cell	D372	n	0.4685
+cell	E372	s	sum
+cell	F372	s	0.1469
+cell	A373	s	c372
+cell	B373	s	Money
+cell	C373	n	718.7
+cell	D373	n	0.0585
+cell	E373	s	sum
+cell	F373	s	760.744
+cell	A374	s	c373
+cell	B374	s	Money
+cell	C374	n	265.3
+cell	D374	n	0.3205
+cell	E374	s	sum
+cell	F374	s	350.3287
+cell	A375	s	c374
+cell	B375	s	Money
+cell	C375	n	698.1
+cell	D375	n	0.7755
+cell	E375	s	sum
+cell	F375	s	1239.4765
+cell	A376	s	c375
+cell	B376	s	Money
+cell	C376	n	679.14
+cell	D376	n	0.2325
+cell	E376	s	quotient
+cell	F376	s	2921.0323
+cell	A377	s	c376
+cell	B377	s	Money
+cell	C377	n	679.25
+cell	D377	n	0.9894
+cell	E377	s	quotient
+cell	F377	s	686.5272
+cell	A378	s	c377
+cell	B378	s	Money
+cell	C378	n	47.65
+cell	D378	n	0.971
+cell	E378	s	quotient
+cell	F378	s	49.0731
+cell	A379	s	c378
+cell	B379	s	Money
+cell	C379	n	246.5
+cell	D379	n	0.8705
+cell	E379	s	quotient
+cell	F379	s	283.1706
+cell	A380	s	c379
+cell	B380	s	Money
+cell	C380	n	0.1
+cell	D380	n	0.4685
+cell	E380	s	quotient
+cell	F380	s	0.2134
+cell	A381	s	c380
+cell	B381	s	Money
+cell	C381	n	718.7
+cell	D381	n	0.0585
+cell	E381	s	quotient
+cell	F381	s	12285.4701
+cell	A382	s	c381
+cell	B382	s	Money
+cell	C382	n	265.3
+cell	D382	n	0.3205
+cell	E382	s	quotient
+cell	F382	s	827.7691
+cell	A383	s	c382
+cell	B383	s	Money
+cell	C383	n	698.1
+cell	D383	n	0.7755
+cell	E383	s	quotient
+cell	F383	s	900.1934
+cell	A384	s	c383
+cell	B384	s	Money
+cell	C384	n	679.14
+cell	D384	n	0.2325
+cell	E384	s	doubles
+cell	F384	s	157.9001
+cell	A385	s	c384
+cell	B385	s	Money
+cell	C385	n	679.25
+cell	D385	n	0.9894
+cell	E385	s	doubles
+cell	F385	s	672.0499
+cell	A386	s	c385
+cell	B386	s	Money
+cell	C386	n	47.65
+cell	D386	n	0.971
+cell	E386	s	doubles
+cell	F386	s	46.2681
+cell	A387	s	c386
+cell	B387	s	Money
+cell	C387	n	246.5
+cell	D387	n	0.8705
+cell	E387	s	doubles
+cell	F387	s	214.5783
+cell	A388	s	c387
+cell	B388	s	Money
+cell	C388	n	0.1
+cell	D388	n	0.4685
+cell	E388	s	doubles
+cell	F388	s	0.0469
+cell	A389	s	c388
+cell	B389	s	Money
+cell	C389	n	718.7
+cell	D389	n	0.0585
+cell	E389	s	doubles
+cell	F389	s	42.044
+cell	A390	s	c389
+cell	B390	s	Money
+cell	C390	n	265.3
+cell	D390	n	0.3205
+cell	E390	s	doubles
+cell	F390	s	85.0287
+cell	A391	s	c390
+cell	B391	s	Money
+cell	C391	n	698.1
+cell	D391	n	0.7755
+cell	E391	s	doubles
+cell	F391	s	541.3765
+cell	A392	s	c391
+cell	B392	s	Singles
+cell	C392	n	0.175
+cell	D392	n	0.12
+cell	E392	s	product
+cell	F392	s	9.90000003576279E-02
+cell	A393	s	c392
+cell	B393	s	Singles
+cell	C393	n	0.1
+cell	D393	n	1.0
+cell	E393	s	product
+cell	F393	s	0.899999998509884
+cell	A394	s	c393
+cell	B394	s	Singles
+cell	C394	n	0.3
+cell	D394	n	14.5
+cell	E394	s	product
+cell	F394	s	10.1499998271465
+cell	A395	s	c394
+cell	B395	s	Singles
+cell	C395	n	0.175
+cell	D395	n	0.12
+cell	E395	s	difference
+cell	F395	s	0.825000002980232
+cell	A396	s	c395
+cell	B396	s	Singles
+cell	C396	n	0.1
+cell	D396	n	1.0
+cell	E396	s	difference
+cell	F396	s	0.899999998509884
+cell	A397	s	c396
+cell	B397	s	Singles
+cell	C397	n	0.3
+cell	D397	n	14.5
+cell	E397	s	difference
+cell	F397	s	0.699999988079071
+cell	A398	s	c397
+cell	B398	s	Singles
+cell	C398	n	0.175
+cell	D398	n	0.12
+cell	E398	s	single
+cell	F398	s	0.824999988079071
+cell	A399	s	c398
+cell	B399	s	Singles
+cell	C399	n	0.1
+cell	D399	n	1.0
+cell	E399	s	single
+cell	F399	s	0.899999976158142
+cell	A400	s	c399
+cell	B400	s	Singles
+cell	C400	n	0.3
+cell	D400	n	14.5
+cell	E400	s	single
+cell	F400	s	0.699999988079071
+cell	A401	s	c400
+cell	B401	s	Singles
+cell	C401	n	0.175
+cell	D401	n	0.12
+cell	E401	s	variant
+cell	F401	s	9.89999985694885E-02
+cell	A402	s	c401
+cell	B402	s	Singles
+cell	C402	n	0.1
+cell	D402	n	1.0
+cell	E402	s	variant
+cell	F402	s	0.899999976158142
+cell	A403	s	c402
+cell	B403	s	Singles
+cell	C403	n	0.3
+cell	D403	n	14.5
+cell	E403	s	variant
+cell	F403	s	10.1499998271465
+cell	A404	s	c403
+cell	B404	s	Singles
+cell	C404	n	0.175
+cell	D404	n	0.12
+cell	E404	s	variants
+cell	F404	s	9.89999985694885E-02
+cell	A405	s	c404
+cell	B405	s	Singles
+cell	C405	n	0.1
+cell	D405	n	1.0
+cell	E405	s	variants
+cell	F405	s	0.899999976158142
+cell	A406	s	c405
+cell	B406	s	Singles
+cell	C406	n	0.3
+cell	D406	n	14.5
+cell	E406	s	variants
+cell	F406	s	10.1499998271465
+cell	A407	s	c406
+cell	B407	s	Singles
+cell	C407	n	0.175
+cell	D407	n	0.12
+cell	E407	s	square
+cell	F407	s	3.67499987483025E-03
+cell	A408	s	c407
+cell	B408	s	Singles
+cell	C408	n	0.1
+cell	D408	n	1.0
+cell	E408	s	square
+cell	F408	s	1.00000002980232E-02
+cell	A409	s	c408
+cell	B409	s	Singles
+cell	C409	n	0.3
+cell	D409	n	14.5
+cell	E409	s	square
+cell	F409	s	1.30500010371208
+cell	A410	s	c409
+cell	B410	s	Singles
+cell	C410	n	0.175
+cell	D410	n	0.12
+cell	E410	s	cdbl
+cell	F410	s	0.825000002980232
+cell	A411	s	c410
+cell	B411	s	Singles
+cell	C411	n	0.1
+cell	D411	n	1.0
+cell	E411	s	cdbl
+cell	F411	s	0.899999998509884
+cell	A412	s	c411
+cell	B412	s	Singles
+cell	C412	n	0.3
+cell	D412	n	14.5
+cell	E412	s	cdbl
+cell	F412	s	0.699999988079071
+cell	A413	s	c412
+cell	B413	s	Singles
+cell	C413	n	0.175
+cell	D413	n	0.12
+cell	E413	s	csng
+cell	F413	s	9.89999994635582E-02
+cell	A414	s	c413
+cell	B414	s	Singles
+cell	C414	n	0.1
+cell	D414	n	1.0
+cell	E414	s	csng
+cell	F414	s	0.899999976158142
+cell	A415	s	c414
+cell	B415	s	Singles
+cell	C415	n	0.3
+cell	D415	n	14.5
+cell	E415	s	csng
+cell	F415	s	10.1499996185303
+cell	A416	s	c415
+cell	B416	s	Singles
+cell	C416	n	0.175
+cell	D416	n	0.12
+cell	E416	s	text
+cell	F416	s	0.825
+cell	A417	s	c416
+cell	B417	s	Singles
+cell	C417	n	0.1
+cell	D417	n	1.0
+cell	E417	s	text
+cell	F417	s	0.9
+cell	A418	s	c417
+cell	B418	s	Singles
+cell	C418	n	0.3
+cell	D418	n	14.5
+cell	E418	s	text
+cell	F418	s	0.7
+cell	A419	s	c418
+cell	B419	s	Singles
+cell	C419	n	0.175
+cell	D419	n	0.12
+cell	E419	s	field
+cell	F419	s	0.824999988079071
+cell	A420	s	c419
+cell	B420	s	Singles
+cell	C420	n	0.1
+cell	D420	n	1.0
+cell	E420	s	field
+cell	F420	s	0.899999976158142
+cell	A421	s	c420
+cell	B421	s	Singles
+cell	C421	n	0.3
+cell	D421	n	14.5
+cell	E421	s	field
+cell	F421	s	0.699999988079071
+cell	A422	s	c421
+cell	B422	s	Singles
+cell	C422	n	0.175
+cell	D422	n	0.12
+cell	E422	s	type
+cell	F422	s	SingleDoubleSingleSingleSingleDouble
+cell	A423	s	c422
+cell	B423	s	Singles
+cell	C423	n	0.1
+cell	D423	n	1.0
+cell	E423	s	type
+cell	F423	s	SingleDoubleSingleSingleSingleDouble
+cell	A424	s	c423
+cell	B424	s	Singles
+cell	C424	n	0.3
+cell	D424	n	14.5
+cell	E424	s	type
+cell	F424	s	SingleDoubleSingleSingleSingleDouble
+cell	A425	s	c424
+cell	B425	s	Singles
+cell	C425	n	0.175
+cell	D425	n	0.12
+cell	E425	s	integers
+cell	F425	s	0.549999990633556
+cell	A426	s	c425
+cell	B426	s	Singles
+cell	C426	n	0.1
+cell	D426	n	1.0
+cell	E426	s	integers
+cell	F426	s	0.314285718968936
+cell	A427	s	c426
+cell	B427	s	Singles
+cell	C427	n	0.3
+cell	D427	n	14.5
+cell	E427	s	integers
+cell	F427	s	0.94285718032292
+cell	A428	s	c427
+cell	B428	s	Singles
+cell	C428	n	0.175
+cell	D428	n	0.12
+cell	E428	s	equal
+cell	F428	s	TrueFalseFalse
+cell	A429	s	c428
+cell	B429	s	Singles
+cell	C429	n	0.1
+cell	D429	n	1.0
+cell	E429	s	equal
+cell	F429	s	FalseFalseTrue
+cell	A430	s	c429
+cell	B430	s	Singles
+cell	C430	n	0.3
+cell	D430	n	14.5
+cell	E430	s	equal
+cell	F430	s	FalseFalseFalse
+cell	A431	s	c430
+cell	B431	s	TooLarge
+cell	C431	s	back
+cell	D431	s	1E+308
+cell	A432	s	c431
+cell	B432	s	TooLarge
+cell	C432	s	ratio
+cell	D432	s	1
+cell	A433	s	c432
+cell	B433	s	TooLarge
+cell	C433	s	stored
+cell	D433	s	error 6
+cell	A434	s	c433
+cell	B434	s	TooLarge
+cell	C434	s	variant
+cell	D434	s	error 6
+cell	A435	s	c434
+cell	B435	s	TooLarge
+cell	C435	s	variants
+cell	D435	s	error 6
+cell	A436	s	c435
+cell	B436	s	TooLarge
+cell	C436	s	single back
+cell	D436	s	3.00000000549776E+38
+cell	A437	s	c436
+cell	B437	s	TooLarge
+cell	C437	s	single to double
+cell	D437	s	3.00000000549776E+39
+cell	A438	s	c437
+cell	B438	s	TooLarge
+cell	C438	s	single to variant
+cell	D438	s	error 6
+cell	A439	s	c438
+cell	B439	s	TooLarge
+cell	C439	s	single stored
+cell	D439	s	error 6
+cell	A440	s	c439
+cell	B440	s	TooLarge
+cell	C440	s	small
+cell	D440	s	1
+cell	A441	s	c440
+cell	B441	s	TooLarge
+cell	C441	s	nothing
+cell	D441	s	error 11
+cell	A442	s	c441
+cell	B442	s	TooLarge
+cell	C442	s	neither
+cell	D442	s	error 6
+cell	A443	s	c442
+cell	B443	s	TooLarge
+cell	C443	s	long
+cell	D443	s	error 6
+cell	A444	s	c443
+cell	B444	s	TooLarge
+cell	C444	s	currency
+cell	D444	s	error 6
+cell	A445	s	c444
+cell	B445	s	TooLarge
+cell	C445	s	date
+cell	D445	s	error 6
+cell	A446	s	c445
+cell	B446	s	Sums
+cell	C446	n	5.0
+cell	D446	n	0.1
+cell	E446	s	0.15 0.03 0.340771184227775 0.005
+cell	A447	s	c446
+cell	B447	s	Sums
+cell	C447	n	12.0
+cell	D447	n	0.35
+cell	E447	s	2.73 0.2275 2.48311708434086 0.879666666666667
+cell	A448	s	c447
+cell	B448	s	Sums
+cell	C448	n	100.0
+cell	D448	n	1.1
+cell	E448	s	555.5 5.555 59.5244837580862 609.198333333333
+cell	A449	s	c448
+cell	B449	s	Sums
+cell	C449	n	37.0
+cell	D449	n	19.99
+cell	E449	s	1405.297 37.981 408.549420229569 28079.2266966667
+cell	A450	s	c449
+cell	B450	s	Everyday
+cell	C450	n	8.2
+cell	D450	n	0.175
+cell	E450	s	pence
+cell	F450	n	8.19
+cell	A451	s	c450
+cell	B451	s	Everyday
+cell	C451	n	19.99
+cell	D451	n	0.2
+cell	E451	s	pence
+cell	F451	n	19.98
+cell	A452	s	c451
+cell	B452	s	Everyday
+cell	C452	n	4.35
+cell	D452	n	0.15
+cell	E452	s	pence
+cell	F452	n	4.34
+cell	A453	s	c452
+cell	B453	s	Everyday
+cell	C453	n	1.15
+cell	D453	n	0.05
+cell	E453	s	pence
+cell	F453	n	1.14
+cell	A454	s	c453
+cell	B454	s	Everyday
+cell	C454	n	0.57
+cell	D454	n	0.1
+cell	E454	s	pence
+cell	F454	n	0.56
+cell	A455	s	c454
+cell	B455	s	Everyday
+cell	C455	n	1.1
+cell	D455	n	0.175
+cell	E455	s	pence
+cell	F455	n	1.1
+cell	A456	s	c455
+cell	B456	s	Everyday
+cell	C456	n	8.2
+cell	D456	n	0.175
+cell	E456	s	discount
+cell	F456	n	6.76
+cell	A457	s	c456
+cell	B457	s	Everyday
+cell	C457	n	19.99
+cell	D457	n	0.2
+cell	E457	s	discount
+cell	F457	n	15.99
+cell	A458	s	c457
+cell	B458	s	Everyday
+cell	C458	n	4.35
+cell	D458	n	0.15
+cell	E458	s	discount
+cell	F458	n	3.69
+cell	A459	s	c458
+cell	B459	s	Everyday
+cell	C459	n	1.15
+cell	D459	n	0.05
+cell	E459	s	discount
+cell	F459	n	1.09
+cell	A460	s	c459
+cell	B460	s	Everyday
+cell	C460	n	0.57
+cell	D460	n	0.1
+cell	E460	s	discount
+cell	F460	n	0.51
+cell	A461	s	c460
+cell	B461	s	Everyday
+cell	C461	n	1.1
+cell	D461	n	0.175
+cell	E461	s	discount
+cell	F461	n	0.9
+cell	A462	s	c461
+cell	B462	s	Everyday
+cell	C462	n	8.2
+cell	D462	n	0.175
+cell	E462	s	round up
+cell	F462	n	9.64
+cell	A463	s	c462
+cell	B463	s	Everyday
+cell	C463	n	19.99
+cell	D463	n	0.2
+cell	E463	s	round up
+cell	F463	n	23.99
+cell	A464	s	c463
+cell	B464	s	Everyday
+cell	C464	n	4.35
+cell	D464	n	0.15
+cell	E464	s	round up
+cell	F464	n	5.01
+cell	A465	s	c464
+cell	B465	s	Everyday
+cell	C465	n	1.15
+cell	D465	n	0.05
+cell	E465	s	round up
+cell	F465	n	1.21
+cell	A466	s	c465
+cell	B466	s	Everyday
+cell	C466	n	0.57
+cell	D466	n	0.1
+cell	E466	s	round up
+cell	F466	n	0.63
+cell	A467	s	c466
+cell	B467	s	Everyday
+cell	C467	n	1.1
+cell	D467	n	0.175
+cell	E467	s	round up
+cell	F467	n	1.3
+cell	A468	s	c467
+cell	B468	s	Everyday
+cell	C468	n	8.2
+cell	D468	n	0.175
+cell	E468	s	half up
+cell	F468	n	1.43
+cell	A469	s	c468
+cell	B469	s	Everyday
+cell	C469	n	19.99
+cell	D469	n	0.2
+cell	E469	s	half up
+cell	F469	n	4.0
+cell	A470	s	c469
+cell	B470	s	Everyday
+cell	C470	n	4.35
+cell	D470	n	0.15
+cell	E470	s	half up
+cell	F470	n	0.65
+cell	A471	s	c470
+cell	B471	s	Everyday
+cell	C471	n	1.15
+cell	D471	n	0.05
+cell	E471	s	half up
+cell	F471	n	0.06
+cell	A472	s	c471
+cell	B472	s	Everyday
+cell	C472	n	0.57
+cell	D472	n	0.1
+cell	E472	s	half up
+cell	F472	n	0.06
+cell	A473	s	c472
+cell	B473	s	Everyday
+cell	C473	n	1.1
+cell	D473	n	0.175
+cell	E473	s	half up
+cell	F473	n	0.19
+cell	A474	s	c473
+cell	B474	s	Everyday
+cell	C474	n	8.2
+cell	D474	n	0.175
+cell	E474	s	pounds and pence
+cell	F474	s	8 20
+cell	A475	s	c474
+cell	B475	s	Everyday
+cell	C475	n	19.99
+cell	D475	n	0.2
+cell	E475	s	pounds and pence
+cell	F475	s	19 99
+cell	A476	s	c475
+cell	B476	s	Everyday
+cell	C476	n	4.35
+cell	D476	n	0.15
+cell	E476	s	pounds and pence
+cell	F476	s	4 35
+cell	A477	s	c476
+cell	B477	s	Everyday
+cell	C477	n	1.15
+cell	D477	n	0.05
+cell	E477	s	pounds and pence
+cell	F477	s	1 15
+cell	A478	s	c477
+cell	B478	s	Everyday
+cell	C478	n	0.57
+cell	D478	n	0.1
+cell	E478	s	pounds and pence
+cell	F478	s	0 57
+cell	A479	s	c478
+cell	B479	s	Everyday
+cell	C479	n	1.1
+cell	D479	n	0.175
+cell	E479	s	pounds and pence
+cell	F479	s	1 10
+cell	A480	s	c479
+cell	B480	s	Everyday
+cell	C480	n	8.2
+cell	D480	n	0.175
+cell	E480	s	change
+cell	F480	n	236.0
+cell	A481	s	c480
+cell	B481	s	Everyday
+cell	C481	n	19.99
+cell	D481	n	0.2
+cell	E481	s	change
+cell	F481	n	0.0
+cell	A482	s	c481
+cell	B482	s	Everyday
+cell	C482	n	4.35
+cell	D482	n	0.15
+cell	E482	s	change
+cell	F482	n	312.0
+cell	A483	s	c482
+cell	B483	s	Everyday
+cell	C483	n	1.15
+cell	D483	n	0.05
+cell	E483	s	change
+cell	F483	n	376.0
+cell	A484	s	c483
+cell	B484	s	Everyday
+cell	C484	n	0.57
+cell	D484	n	0.1
+cell	E484	s	change
+cell	F484	n	388.0
+cell	A485	s	c484
+cell	B485	s	Everyday
+cell	C485	n	1.1
+cell	D485	n	0.175
+cell	E485	s	change
+cell	F485	n	377.0
+sheet	Data	1	3
+cell	A1	n	0.1
+cell	B1	n	0.7
+cell	C1	n	120.0
+case	c1	F2	Rest(C2,D2,E2)	n	-5.329070518200751e-15
+case	c2	F3	Rest(C3,D3,E3)	n	6.661067097207818e-18
+case	c3	F4	Rest(C4,D4,E4)	n	2.1316282072803006e-14
+case	c4	F5	Rest(C5,D5,E5)	n	5.329070518200751e-15
+case	c5	F6	Rest(C6,D6,E6)	n	-6.661067097207818e-18
+case	c6	F7	Rest(C7,D7,E7)	n	-2.1316282072803006e-14
+case	c7	F8	Rest(C8,D8,E8)	n	-5.329070518200751e-15
+case	c8	F9	Rest(C9,D9,E9)	n	6.661067097207818e-18
+case	c9	F10	Rest(C10,D10,E10)	n	2.1316282072803006e-14
+case	c10	F11	Rest(C11,D11,E11)	n	5.329070518200751e-15
+case	c11	F12	Rest(C12,D12,E12)	n	-6.661067097207818e-18
+case	c12	F13	Rest(C13,D13,E13)	n	-2.1316282072803006e-14
+case	c13	F14	Rest(C14,D14,E14)	n	0.0
+case	c14	F15	Rest(C15,D15,E15)	n	0.0
+case	c15	F16	Rest(C16,D16,E16)	n	0.0
+case	c16	F17	Rest(C17,D17,E17)	n	0.0
+case	c17	F18	Rest(C18,D18,E18)	n	0.0
+case	c18	F19	Rest(C19,D19,E19)	n	0.0
+case	c19	F20	Rest(C20,D20,E20)	n	0.0
+case	c20	F21	Rest(C21,D21,E21)	n	0.0
+case	c21	F22	Rest(C22,D22,E22)	n	0.0
+case	c22	F23	Rest(C23,D23,E23)	n	0.0
+case	c23	F24	Rest(C24,D24,E24)	n	0.0
+case	c24	F25	Rest(C25,D25,E25)	n	0.0
+case	c25	F26	Rest(C26,D26,E26)	n	-5.329070518200751e-15
+case	c26	F27	Rest(C27,D27,E27)	n	6.661067097207818e-18
+case	c27	F28	Rest(C28,D28,E28)	n	2.1316282072803006e-14
+case	c28	F29	Rest(C29,D29,E29)	n	-5.329070518200751e-15
+case	c29	F30	Rest(C30,D30,E30)	n	6.661067097207818e-18
+case	c30	F31	Rest(C31,D31,E31)	n	2.1316282072803006e-14
+case	c31	F32	Rest(C32,D32,E32)	n	0.0
+case	c32	F33	Rest(C33,D33,E33)	n	0.0
+case	c33	F34	Rest(C34,D34,E34)	n	0.0
+case	c34	F35	Rest(C35,D35,E35)	n	0.0
+case	c35	F36	Rest(C36,D36,E36)	n	0.0
+case	c36	F37	Rest(C37,D37,E37)	n	0.0
+case	c37	F38	Rest(C38,D38,E38)	n	-1.0658141036401503e-14
+case	c38	F39	Rest(C39,D39,E39)	n	1.3322134194415636e-17
+case	c39	F40	Rest(C40,D40,E40)	n	4.263256414560601e-14
+case	c40	F41	Rest(C41,D41,E41)	n	0.0
+case	c41	F42	Rest(C42,D42,E42)	n	0.0
+case	c42	F43	Rest(C43,D43,E43)	n	0.0
+case	c43	F44	Rest(C44,D44,E44)	n	0.0
+case	c44	F45	Rest(C45,D45,E45)	n	0.0
+case	c45	F46	Rest(C46,D46,E46)	n	0.0
+case	c46	F47	Rest(C47,D47,E47)	n	-5.329070518200751e-15
+case	c47	F48	Rest(C48,D48,E48)	n	-2.980232244323357e-10
+case	c48	F49	Rest(C49,D49,E49)	n	-3.552713678800501e-14
+case	c49	F50	Rest(C50,D50,E50)	n	0.0
+case	c50	F51	Rest(C51,D51,E51)	n	0.0
+case	c51	F52	Rest(C52,D52,E52)	n	0.0
+case	c52	F53	Rest(C53,D53,E53)	n	-5.329070518200751e-15
+case	c53	F54	Rest(C54,D54,E54)	n	6.661067097207818e-18
+case	c54	F55	Rest(C55,D55,E55)	n	2.1316282072803006e-14
+case	c55	F56	Rest(C56,D56,E56)	n	-5.329070518200751e-15
+case	c56	F57	Rest(C57,D57,E57)	n	-1.0
+case	c57	F58	Rest(C58,D58,E58)	n	1.0
+case	c58	F59	Rest(C59,D59,E59)	n	1.0
+case	c59	F60	Rest(C60,D60,E60)	s	TrueTrueFalseFalseFalse
+case	c60	F61	Rest(C61,D61,E61)	s	TrueTrueFalseFalseFalse
+case	c61	F62	Rest(C62,D62,E62)	s	TrueTrueFalseFalseFalse
+case	c62	F63	Rest(C63,D63,E63)	s	same
+case	c63	F64	Rest(C64,D64,E64)	s	same
+case	c64	F65	Rest(C65,D65,E65)	s	same
+case	c65	F66	Whole(C66,D66,E66)	n	59.0
+case	c66	F67	Whole(C67,D67,E67)	n	201.0
+case	c67	F68	Whole(C68,D68,E68)	n	16.0
+case	c68	F69	Whole(C69,D69,E69)	n	38.0
+case	c69	F70	Whole(C70,D70,E70)	n	98.0
+case	c70	F71	Whole(C71,D71,E71)	n	2.0
+case	c71	F72	Whole(C72,D72,E72)	n	-59.0
+case	c72	F73	Whole(C73,D73,E73)	n	-201.0
+case	c73	F74	Whole(C74,D74,E74)	n	-16.0
+case	c74	F75	Whole(C75,D75,E75)	n	-38.0
+case	c75	F76	Whole(C76,D76,E76)	n	-98.0
+case	c76	F77	Whole(C77,D77,E77)	n	-2.0
+case	c77	F78	Whole(C78,D78,E78)	n	-60.0
+case	c78	F79	Whole(C79,D79,E79)	n	-202.0
+case	c79	F80	Whole(C80,D80,E80)	n	-17.0
+case	c80	F81	Whole(C81,D81,E81)	n	-39.0
+case	c81	F82	Whole(C82,D82,E82)	n	-99.0
+case	c82	F83	Whole(C83,D83,E83)	n	-3.0
+case	c83	F84	Whole(C84,D84,E84)	n	59.0
+case	c84	F85	Whole(C85,D85,E85)	n	201.0
+case	c85	F86	Whole(C86,D86,E86)	n	17.0
+case	c86	F87	Whole(C87,D87,E87)	n	39.0
+case	c87	F88	Whole(C88,D88,E88)	n	99.0
+case	c88	F89	Whole(C89,D89,E89)	n	3.0
+case	c89	F90	Whole(C90,D90,E90)	n	59.0
+case	c90	F91	Whole(C91,D91,E91)	n	201.0
+case	c91	F92	Whole(C92,D92,E92)	n	17.0
+case	c92	F93	Whole(C93,D93,E93)	n	39.0
+case	c93	F94	Whole(C94,D94,E94)	n	99.0
+case	c94	F95	Whole(C95,D95,E95)	n	3.0
+case	c95	F96	Whole(C96,D96,E96)	n	59.0
+case	c96	F97	Whole(C97,D97,E97)	n	201.0
+case	c97	F98	Whole(C98,D98,E98)	n	17.0
+case	c98	F99	Whole(C99,D99,E99)	n	39.0
+case	c99	F100	Whole(C100,D100,E100)	n	99.0
+case	c100	F101	Whole(C101,D101,E101)	n	3.0
+case	c101	F102	Whole(C102,D102,E102)	n	59.0
+case	c102	F103	Whole(C103,D103,E103)	n	201.0
+case	c103	F104	Whole(C104,D104,E104)	n	17.0
+case	c104	F105	Whole(C105,D105,E105)	n	39.0
+case	c105	F106	Whole(C106,D106,E106)	n	99.0
+case	c106	F107	Whole(C107,D107,E107)	n	3.0
+case	c107	F108	Whole(C108,D108,E108)	n	59.0
+case	c108	F109	Whole(C109,D109,E109)	n	201.0
+case	c109	F110	Whole(C110,D110,E110)	n	17.0
+case	c110	F111	Whole(C111,D111,E111)	n	39.0
+case	c111	F112	Whole(C112,D112,E112)	n	99.0
+case	c112	F113	Whole(C113,D113,E113)	n	3.0
+case	c113	F114	Whole(C114,D114,E114)	n	59.0
+case	c114	F115	Whole(C115,D115,E115)	n	201.0
+case	c115	F116	Whole(C116,D116,E116)	n	17.0
+case	c116	F117	Whole(C117,D117,E117)	n	39.0
+case	c117	F118	Whole(C118,D118,E118)	n	99.0
+case	c118	F119	Whole(C119,D119,E119)	n	3.0
+case	c119	F120	Whole(C120,D120,E120)	n	59.0
+case	c120	F121	Whole(C121,D121,E121)	n	201.0
+case	c121	F122	Whole(C122,D122,E122)	n	17.0
+case	c122	F123	Whole(C123,D123,E123)	n	39.0
+case	c123	F124	Whole(C124,D124,E124)	n	99.0
+case	c124	F125	Whole(C125,D125,E125)	n	3.0
+case	c125	F126	Whole(C126,D126,E126)	n	59.0
+case	c126	F127	Whole(C127,D127,E127)	n	201.0
+case	c127	F128	Whole(C128,D128,E128)	n	17.0
+case	c128	F129	Whole(C129,D129,E129)	n	39.0
+case	c129	F130	Whole(C130,D130,E130)	n	99.0
+case	c130	F131	Whole(C131,D131,E131)	n	3.0
+case	c131	F132	Whole(C132,D132,E132)	n	60.0
+case	c132	F133	Whole(C133,D133,E133)	n	202.0
+case	c133	F134	Whole(C134,D134,E134)	n	16.0
+case	c134	F135	Whole(C135,D135,E135)	n	38.0
+case	c135	F136	Whole(C136,D136,E136)	n	99.0
+case	c136	F137	Whole(C137,D137,E137)	n	3.0
+case	c137	F138	Whole(C138,D138,E138)	n	60.0
+case	c138	F139	Whole(C139,D139,E139)	n	202.0
+case	c139	F140	Whole(C140,D140,E140)	n	16.0
+case	c140	F141	Whole(C141,D141,E141)	n	38.0
+case	c141	F142	Whole(C142,D142,E142)	n	99.0
+case	c142	F143	Whole(C143,D143,E143)	n	3.0
+case	c143	F144	Whole(C144,D144,E144)	n	59.0
+case	c144	F145	Whole(C145,D145,E145)	n	201.0
+case	c145	F146	Whole(C146,D146,E146)	n	17.0
+case	c146	F147	Whole(C147,D147,E147)	n	39.0
+case	c147	F148	Whole(C148,D148,E148)	n	99.0
+case	c148	F149	Whole(C149,D149,E149)	n	3.0
+case	c149	F150	Whole(C150,D150,E150)	n	59.0
+case	c150	F151	Whole(C151,D151,E151)	n	201.0
+case	c151	F152	Whole(C152,D152,E152)	n	17.0
+case	c152	F153	Whole(C153,D153,E153)	n	39.0
+case	c153	F154	Whole(C154,D154,E154)	n	99.0
+case	c154	F155	Whole(C155,D155,E155)	n	3.0
+case	c155	F156	Whole(C156,D156,E156)	n	56.0
+case	c156	F157	Whole(C157,D157,E157)	n	196.0
+case	c157	F158	Whole(C158,D158,E158)	n	14.0
+case	c158	F159	Whole(C159,D159,E159)	n	25.0
+case	c159	F160	Whole(C160,D160,E160)	n	10.0
+case	c160	F161	Whole(C161,D161,E161)	n	1.0
+case	c161	F162	Whole(C162,D162,E162)	n	60.0
+case	c162	F163	Whole(C163,D163,E163)	n	202.0
+case	c163	F164	Whole(C164,D164,E164)	n	16.0
+case	c164	F165	Whole(C165,D165,E165)	n	38.0
+case	c165	F166	Whole(C166,D166,E166)	n	99.0
+case	c166	F167	Whole(C167,D167,E167)	n	3.0
+case	c167	F168	Whole(C168,D168,E168)	n	0.6
+case	c168	F169	Whole(C169,D169,E169)	n	2.02
+case	c169	F170	Whole(C170,D170,E170)	n	0.16
+case	c170	F171	Whole(C171,D171,E171)	n	0.38
+case	c171	F172	Whole(C172,D172,E172)	n	0.99
+case	c172	F173	Whole(C173,D173,E173)	n	0.03
+case	c173	F174	Whole(C174,D174,E174)	n	59.0
+case	c174	F175	Whole(C175,D175,E175)	n	201.0
+case	c175	F176	Whole(C176,D176,E176)	n	17.0
+case	c176	F177	Whole(C177,D177,E177)	n	39.0
+case	c177	F178	Whole(C178,D178,E178)	n	99.0
+case	c178	F179	Whole(C179,D179,E179)	n	3.0
+case	c179	F180	Whole(C180,D180,E180)	s	60-1
+case	c180	F181	Whole(C181,D181,E181)	s	202-1
+case	c181	F182	Whole(C182,D182,E182)	s	-116
+case	c182	F183	Whole(C183,D183,E183)	s	-138
+case	c183	F184	Whole(C184,D184,E184)	s	-198
+case	c184	F185	Whole(C185,D185,E185)	s	-12
+case	c185	F186	Whole(C186,D186,E186)	n	60.0
+case	c186	F187	Whole(C187,D187,E187)	n	202.0
+case	c187	F188	Whole(C188,D188,E188)	n	16.0
+case	c188	F189	Whole(C189,D189,E189)	n	38.0
+case	c189	F190	Whole(C190,D190,E190)	n	99.0
+case	c190	F191	Whole(C191,D191,E191)	n	3.0
+case	c191	F192	Whole(C192,D192,E192)	n	59.0
+case	c192	F193	Whole(C193,D193,E193)	n	201.0
+case	c193	F194	Whole(C194,D194,E194)	n	17.0
+case	c194	F195	Whole(C195,D195,E195)	n	39.0
+case	c195	F196	Whole(C196,D196,E196)	n	99.0
+case	c196	F197	Whole(C197,D197,E197)	n	3.0
+case	c197	F198	Whole(C198,D198,E198)	n	59.0
+case	c198	F199	Whole(C199,D199,E199)	n	201.0
+case	c199	F200	Whole(C200,D200,E200)	n	17.0
+case	c200	F201	Whole(C201,D201,E201)	n	39.0
+case	c201	F202	Whole(C202,D202,E202)	n	99.0
+case	c202	F203	Whole(C203,D203,E203)	n	3.0
+case	c203	F204	Whole(C204,D204,E204)	n	59.0
+case	c204	F205	Whole(C205,D205,E205)	n	201.0
+case	c205	F206	Whole(C206,D206,E206)	n	17.0
+case	c206	F207	Whole(C207,D207,E207)	n	39.0
+case	c207	F208	Whole(C208,D208,E208)	n	99.0
+case	c208	F209	Whole(C209,D209,E209)	n	3.0
+case	c209	F210	Whole(C210,D210,E210)	n	59.0
+case	c210	F211	Whole(C211,D211,E211)	n	201.0
+case	c211	F212	Whole(C212,D212,E212)	n	17.0
+case	c212	F213	Whole(C213,D213,E213)	n	39.0
+case	c213	F214	Whole(C214,D214,E214)	n	99.0
+case	c214	F215	Whole(C215,D215,E215)	n	3.0
+case	c215	F216	Whole(C216,D216,E216)	n	944.0
+case	c216	F217	Whole(C217,D217,E217)	n	804.0
+case	c217	F218	Whole(C218,D218,E218)	n	986.0
+case	c218	F219	Whole(C219,D219,E219)	n	975.0
+case	c219	F220	Whole(C220,D220,E220)	n	990.0
+case	c220	F221	Whole(C221,D221,E221)	n	999.0
+case	c221	F222	Whole(C222,D222,E222)	n	59.0
+case	c222	F223	Whole(C223,D223,E223)	n	201.0
+case	c223	F224	Whole(C224,D224,E224)	n	17.0
+case	c224	F225	Whole(C225,D225,E225)	n	39.0
+case	c225	F226	Whole(C226,D226,E226)	n	99.0
+case	c226	F227	Whole(C227,D227,E227)	n	3.0
+case	c227	F228	Whole(C228,D228,E228)	n	59.0
+case	c228	F229	Whole(C229,D229,E229)	n	201.0
+case	c229	F230	Whole(C230,D230,E230)	n	17.0
+case	c230	F231	Whole(C231,D231,E231)	n	39.0
+case	c231	F232	Whole(C232,D232,E232)	n	99.0
+case	c232	F233	Whole(C233,D233,E233)	n	3.0
+case	c233	F234	Whole(C234,D234,E234)	n	59.0
+case	c234	F235	Whole(C235,D235,E235)	n	201.0
+case	c235	F236	Whole(C236,D236,E236)	n	16.0
+case	c236	F237	Whole(C237,D237,E237)	n	38.0
+case	c237	F238	Whole(C238,D238,E238)	n	99.0
+case	c238	F239	Whole(C239,D239,E239)	n	3.0
+case	c239	F240	Whole(C240,D240,E240)	n	59.0
+case	c240	F241	Whole(C241,D241,E241)	n	201.0
+case	c241	F242	Whole(C242,D242,E242)	n	17.0
+case	c242	F243	Whole(C243,D243,E243)	n	39.0
+case	c243	F244	Whole(C244,D244,E244)	n	99.0
+case	c244	F245	Whole(C245,D245,E245)	n	3.0
+case	c245	F246	Whole(C246,D246,E246)	n	59.0
+case	c246	F247	Whole(C247,D247,E247)	n	201.0
+case	c247	F248	Whole(C248,D248,E248)	n	17.0
+case	c248	F249	Whole(C249,D249,E249)	n	39.0
+case	c249	F250	Whole(C250,D250,E250)	n	99.0
+case	c250	F251	Whole(C251,D251,E251)	n	3.0
+case	c251	F252	Whole(C252,D252,E252)	n	59.0
+case	c252	F253	Whole(C253,D253,E253)	n	201.0
+case	c253	F254	Whole(C254,D254,E254)	n	17.0
+case	c254	F255	Whole(C255,D255,E255)	n	39.0
+case	c255	F256	Whole(C256,D256,E256)	n	99.0
+case	c256	F257	Whole(C257,D257,E257)	n	3.0
+case	c257	F258	Whole(C258,D258,E258)	n	59.0
+case	c258	F259	Whole(C259,D259,E259)	n	201.0
+case	c259	F260	Whole(C260,D260,E260)	n	17.0
+case	c260	F261	Whole(C261,D261,E261)	n	39.0
+case	c261	F262	Whole(C262,D262,E262)	n	99.0
+case	c262	F263	Whole(C263,D263,E263)	n	3.0
+case	c263	F264	Whole(C264,D264,E264)	n	59.0
+case	c264	F265	Whole(C265,D265,E265)	n	201.0
+case	c265	F266	Whole(C266,D266,E266)	n	17.0
+case	c266	F267	Whole(C267,D267,E267)	n	39.0
+case	c267	F268	Whole(C268,D268,E268)	n	99.0
+case	c268	F269	Whole(C269,D269,E269)	n	3.0
+case	c269	F270	Whole(C270,D270,E270)	n	59.0
+case	c270	F271	Whole(C271,D271,E271)	n	201.0
+case	c271	F272	Whole(C272,D272,E272)	n	17.0
+case	c272	F273	Whole(C273,D273,E273)	n	39.0
+case	c273	F274	Whole(C274,D274,E274)	n	99.0
+case	c274	F275	Whole(C275,D275,E275)	n	3.0
+case	c275	F276	Whole(C276,D276,E276)	s	942 60
+case	c276	F277	Whole(C277,D277,E277)	s	800 202
+case	c277	F278	Whole(C278,D278,E278)	s	984 16
+case	c278	F279	Whole(C279,D279,E279)	s	962 38
+case	c279	F280	Whole(C280,D280,E280)	s	902 99
+case	c280	F281	Whole(C281,D281,E281)	s	998 3
+case	c281	F282	Whole(C282,D282,E282)	n	59.0
+case	c282	F283	Whole(C283,D283,E283)	n	201.0
+case	c283	F284	Whole(C284,D284,E284)	n	17.0
+case	c284	F285	Whole(C285,D285,E285)	n	39.0
+case	c285	F286	Whole(C286,D286,E286)	n	99.0
+case	c286	F287	Whole(C287,D287,E287)	n	3.0
+case	c287	F288	Whole(C288,D288,E288)	n	59.0
+case	c288	F289	Whole(C289,D289,E289)	n	201.0
+case	c289	F290	Whole(C290,D290,E290)	n	17.0
+case	c290	F291	Whole(C291,D291,E291)	n	39.0
+case	c291	F292	Whole(C292,D292,E292)	n	99.0
+case	c292	F293	Whole(C293,D293,E293)	n	3.0
+case	c293	F294	Whole(C294,D294,E294)	n	59.0
+case	c294	F295	Whole(C295,D295,E295)	n	201.0
+case	c295	F296	Whole(C296,D296,E296)	n	17.0
+case	c296	F297	Whole(C297,D297,E297)	n	39.0
+case	c297	F298	Whole(C298,D298,E298)	n	99.0
+case	c298	F299	Whole(C299,D299,E299)	n	3.0
+case	c299	F300	Whole(C300,D300,E300)	n	18322.0
+case	c300	F301	Whole(C301,D301,E301)	n	18464.0
+case	c301	F302	Whole(C302,D302,E302)	n	18280.0
+case	c302	F303	Whole(C303,D303,E303)	n	18302.0
+case	c303	F304	Whole(C304,D304,E304)	n	18362.0
+case	c304	F305	Whole(C305,D305,E305)	n	18266.0
+case	c305	F306	Whole(C306,D306,E306)	s	0:59
+case	c306	F307	Whole(C307,D307,E307)	s	3:21
+case	c307	F308	Whole(C308,D308,E308)	s	0:17
+case	c308	F309	Whole(C309,D309,E309)	s	0:39
+case	c309	F310	Whole(C310,D310,E310)	s	1:39
+case	c310	F311	Whole(C311,D311,E311)	s	0:03
+case	c311	F312	Whole(C312,D312,E312)	s	3C
+case	c312	F313	Whole(C313,D313,E313)	s	CA
+case	c313	F314	Whole(C314,D314,E314)	s	10
+case	c314	F315	Whole(C315,D315,E315)	s	26
+case	c315	F316	Whole(C316,D316,E316)	s	63
+case	c316	F317	Whole(C317,D317,E317)	s	3
+case	c317	F318	Whole(C318,D318,E318)	n	59.0
+case	c318	F319	Whole(C319,D319,E319)	n	201.0
+case	c319	F320	Whole(C320,D320,E320)	n	16.0
+case	c320	F321	Whole(C321,D321,E321)	n	38.0
+case	c321	F322	Whole(C322,D322,E322)	n	99.0
+case	c322	F323	Whole(C323,D323,E323)	n	3.0
+case	c323	F324	Whole(C324,D324,E324)	n	3.0
+case	c324	F325	Whole(C325,D325,E325)	n	5.0
+case	c325	F326	Whole(C326,D326,E326)	n	2.0
+case	c326	F327	Whole(C327,D327,E327)	n	3.0
+case	c327	F328	Whole(C328,D328,E328)	n	1.0
+case	c328	F329	Whole(C329,D329,E329)	n	3.0
+case	c329	F330	Whole(C330,D330,E330)	s	60
+case	c330	F331	Whole(C331,D331,E331)	s	202
+case	c331	F332	Whole(C332,D332,E332)	s	17
+case	c332	F333	Whole(C333,D333,E333)	s	39
+case	c333	F334	Whole(C334,D334,E334)	s	99
+case	c334	F335	Whole(C335,D335,E335)	s	3
+case	c335	F336	Money(C336,D336,E336)	s	157.9001
+case	c336	F337	Money(C337,D337,E337)	s	672.0499
+case	c337	F338	Money(C338,D338,E338)	s	46.2681
+case	c338	F339	Money(C339,D339,E339)	s	214.5783
+case	c339	F340	Money(C340,D340,E340)	s	0.0469
+case	c340	F341	Money(C341,D341,E341)	s	42.044
+case	c341	F342	Money(C342,D342,E342)	s	85.0287
+case	c342	F343	Money(C343,D343,E343)	s	541.3765
+case	c343	F344	Money(C344,D344,E344)	s	157.9001
+case	c344	F345	Money(C345,D345,E345)	s	672.0499
+case	c345	F346	Money(C346,D346,E346)	s	46.2681
+case	c346	F347	Money(C347,D347,E347)	s	214.5783
+case	c347	F348	Money(C348,D348,E348)	s	0.0469
+case	c348	F349	Money(C349,D349,E349)	s	42.044
+case	c349	F350	Money(C350,D350,E350)	s	85.0287
+case	c350	F351	Money(C351,D351,E351)	s	541.3765
+case	c351	F352	Money(C352,D352,E352)	s	157.9001
+case	c352	F353	Money(C353,D353,E353)	s	672.0499
+case	c353	F354	Money(C354,D354,E354)	s	46.2681
+case	c354	F355	Money(C355,D355,E355)	s	214.5783
+case	c355	F356	Money(C356,D356,E356)	s	0.0469
+case	c356	F357	Money(C357,D357,E357)	s	42.044
+case	c357	F358	Money(C358,D358,E358)	s	85.0286
+case	c358	F359	Money(C359,D359,E359)	s	541.3765
+case	c359	F360	Money(C360,D360,E360)	s	157.9
+case	c360	F361	Money(C361,D361,E361)	s	672.0499
+case	c361	F362	Money(C362,D362,E362)	s	46.2681
+case	c362	F363	Money(C363,D363,E363)	s	214.5783
+case	c363	F364	Money(C364,D364,E364)	s	0.0469
+case	c364	F365	Money(C365,D365,E365)	s	42.044
+case	c365	F366	Money(C366,D366,E366)	s	85.0286
+case	c366	F367	Money(C367,D367,E367)	s	541.3765
+case	c367	F368	Money(C368,D368,E368)	s	837.0401
+case	c368	F369	Money(C369,D369,E369)	s	1351.2999
+case	c369	F370	Money(C370,D370,E370)	s	93.9181
+case	c370	F371	Money(C371,D371,E371)	s	461.0783
+case	c371	F372	Money(C372,D372,E372)	s	0.1469
+case	c372	F373	Money(C373,D373,E373)	s	760.744
+case	c373	F374	Money(C374,D374,E374)	s	350.3287
+case	c374	F375	Money(C375,D375,E375)	s	1239.4765
+case	c375	F376	Money(C376,D376,E376)	s	2921.0323
+case	c376	F377	Money(C377,D377,E377)	s	686.5272
+case	c377	F378	Money(C378,D378,E378)	s	49.0731
+case	c378	F379	Money(C379,D379,E379)	s	283.1706
+case	c379	F380	Money(C380,D380,E380)	s	0.2134
+case	c380	F381	Money(C381,D381,E381)	s	12285.4701
+case	c381	F382	Money(C382,D382,E382)	s	827.7691
+case	c382	F383	Money(C383,D383,E383)	s	900.1934
+case	c383	F384	Money(C384,D384,E384)	s	157.9001
+case	c384	F385	Money(C385,D385,E385)	s	672.0499
+case	c385	F386	Money(C386,D386,E386)	s	46.2681
+case	c386	F387	Money(C387,D387,E387)	s	214.5783
+case	c387	F388	Money(C388,D388,E388)	s	0.0469
+case	c388	F389	Money(C389,D389,E389)	s	42.044
+case	c389	F390	Money(C390,D390,E390)	s	85.0287
+case	c390	F391	Money(C391,D391,E391)	s	541.3765
+case	c391	F392	Singles(C392,D392,E392)	s	9.90000003576279E-02
+case	c392	F393	Singles(C393,D393,E393)	s	0.899999998509884
+case	c393	F394	Singles(C394,D394,E394)	s	10.1499998271465
+case	c394	F395	Singles(C395,D395,E395)	s	0.825000002980232
+case	c395	F396	Singles(C396,D396,E396)	s	0.899999998509884
+case	c396	F397	Singles(C397,D397,E397)	s	0.699999988079071
+case	c397	F398	Singles(C398,D398,E398)	s	0.824999988079071
+case	c398	F399	Singles(C399,D399,E399)	s	0.899999976158142
+case	c399	F400	Singles(C400,D400,E400)	s	0.699999988079071
+case	c400	F401	Singles(C401,D401,E401)	s	9.89999985694885E-02
+case	c401	F402	Singles(C402,D402,E402)	s	0.899999976158142
+case	c402	F403	Singles(C403,D403,E403)	s	10.1499998271465
+case	c403	F404	Singles(C404,D404,E404)	s	9.89999985694885E-02
+case	c404	F405	Singles(C405,D405,E405)	s	0.899999976158142
+case	c405	F406	Singles(C406,D406,E406)	s	10.1499998271465
+case	c406	F407	Singles(C407,D407,E407)	s	3.67499987483025E-03
+case	c407	F408	Singles(C408,D408,E408)	s	1.00000002980232E-02
+case	c408	F409	Singles(C409,D409,E409)	s	1.30500010371208
+case	c409	F410	Singles(C410,D410,E410)	s	0.825000002980232
+case	c410	F411	Singles(C411,D411,E411)	s	0.899999998509884
+case	c411	F412	Singles(C412,D412,E412)	s	0.699999988079071
+case	c412	F413	Singles(C413,D413,E413)	s	9.89999994635582E-02
+case	c413	F414	Singles(C414,D414,E414)	s	0.899999976158142
+case	c414	F415	Singles(C415,D415,E415)	s	10.1499996185303
+case	c415	F416	Singles(C416,D416,E416)	s	0.825
+case	c416	F417	Singles(C417,D417,E417)	s	0.9
+case	c417	F418	Singles(C418,D418,E418)	s	0.7
+case	c418	F419	Singles(C419,D419,E419)	s	0.824999988079071
+case	c419	F420	Singles(C420,D420,E420)	s	0.899999976158142
+case	c420	F421	Singles(C421,D421,E421)	s	0.699999988079071
+case	c421	F422	Singles(C422,D422,E422)	s	SingleDoubleSingleSingleSingleDouble
+case	c422	F423	Singles(C423,D423,E423)	s	SingleDoubleSingleSingleSingleDouble
+case	c423	F424	Singles(C424,D424,E424)	s	SingleDoubleSingleSingleSingleDouble
+case	c424	F425	Singles(C425,D425,E425)	s	0.549999990633556
+case	c425	F426	Singles(C426,D426,E426)	s	0.314285718968936
+case	c426	F427	Singles(C427,D427,E427)	s	0.94285718032292
+case	c427	F428	Singles(C428,D428,E428)	s	TrueFalseFalse
+case	c428	F429	Singles(C429,D429,E429)	s	FalseFalseTrue
+case	c429	F430	Singles(C430,D430,E430)	s	FalseFalseFalse
+case	c430	D431	TooLarge(C431)	s	1E+308
+case	c431	D432	TooLarge(C432)	s	1
+case	c432	D433	TooLarge(C433)	s	error 6
+case	c433	D434	TooLarge(C434)	s	error 6
+case	c434	D435	TooLarge(C435)	s	error 6
+case	c435	D436	TooLarge(C436)	s	3.00000000549776E+38
+case	c436	D437	TooLarge(C437)	s	3.00000000549776E+39
+case	c437	D438	TooLarge(C438)	s	error 6
+case	c438	D439	TooLarge(C439)	s	error 6
+case	c439	D440	TooLarge(C440)	s	1
+case	c440	D441	TooLarge(C441)	s	error 11
+case	c441	D442	TooLarge(C442)	s	error 6
+case	c442	D443	TooLarge(C443)	s	error 6
+case	c443	D444	TooLarge(C444)	s	error 6
+case	c444	D445	TooLarge(C445)	s	error 6
+case	c445	E446	Sums(C446,D446)	s	0.15 0.03 0.340771184227775 0.005
+case	c446	E447	Sums(C447,D447)	s	2.73 0.2275 2.48311708434086 0.879666666666667
+case	c447	E448	Sums(C448,D448)	s	555.5 5.555 59.5244837580862 609.198333333333
+case	c448	E449	Sums(C449,D449)	s	1405.297 37.981 408.549420229569 28079.2266966667
+case	c449	F450	Everyday(C450,D450,E450)	n	8.19
+case	c450	F451	Everyday(C451,D451,E451)	n	19.98
+case	c451	F452	Everyday(C452,D452,E452)	n	4.34
+case	c452	F453	Everyday(C453,D453,E453)	n	1.14
+case	c453	F454	Everyday(C454,D454,E454)	n	0.56
+case	c454	F455	Everyday(C455,D455,E455)	n	1.1
+case	c455	F456	Everyday(C456,D456,E456)	n	6.76
+case	c456	F457	Everyday(C457,D457,E457)	n	15.99
+case	c457	F458	Everyday(C458,D458,E458)	n	3.69
+case	c458	F459	Everyday(C459,D459,E459)	n	1.09
+case	c459	F460	Everyday(C460,D460,E460)	n	0.51
+case	c460	F461	Everyday(C461,D461,E461)	n	0.9
+case	c461	F462	Everyday(C462,D462,E462)	n	9.64
+case	c462	F463	Everyday(C463,D463,E463)	n	23.99
+case	c463	F464	Everyday(C464,D464,E464)	n	5.01
+case	c464	F465	Everyday(C465,D465,E465)	n	1.21
+case	c465	F466	Everyday(C466,D466,E466)	n	0.63
+case	c466	F467	Everyday(C467,D467,E467)	n	1.3
+case	c467	F468	Everyday(C468,D468,E468)	n	1.43
+case	c468	F469	Everyday(C469,D469,E469)	n	4.0
+case	c469	F470	Everyday(C470,D470,E470)	n	0.65
+case	c470	F471	Everyday(C471,D471,E471)	n	0.06
+case	c471	F472	Everyday(C472,D472,E472)	n	0.06
+case	c472	F473	Everyday(C473,D473,E473)	n	0.19
+case	c473	F474	Everyday(C474,D474,E474)	s	8 20
+case	c474	F475	Everyday(C475,D475,E475)	s	19 99
+case	c475	F476	Everyday(C476,D476,E476)	s	4 35
+case	c476	F477	Everyday(C477,D477,E477)	s	1 15
+case	c477	F478	Everyday(C478,D478,E478)	s	0 57
+case	c478	F479	Everyday(C479,D479,E479)	s	1 10
+case	c479	F480	Everyday(C480,D480,E480)	n	236.0
+case	c480	F481	Everyday(C481,D481,E481)	n	0.0
+case	c481	F482	Everyday(C482,D482,E482)	n	312.0
+case	c482	F483	Everyday(C483,D483,E483)	n	376.0
+case	c483	F484	Everyday(C484,D484,E484)	n	388.0
+case	c484	F485	Everyday(C485,D485,E485)	n	377.0

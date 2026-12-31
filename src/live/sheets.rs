@@ -165,7 +165,7 @@ impl LiveWorkbook {
     }
 
     /// Whether the tab shows.
-    fn shows(&self, at: usize) -> bool {
+    pub(super) fn shows(&self, at: usize) -> bool {
         self.visible_now(at) == VISIBLE
     }
 
@@ -267,8 +267,26 @@ impl LiveWorkbook {
         }
     }
 
+    /// The names of cells of a sheet have its new name.
+    pub(super) fn rename_in_names(&self, at: usize, name: &str) {
+        let names = self.names();
+        if names.values().any(|named| named.sheet == at) || names.tables.iter().any(|table| table.on == at) {
+            let mut names = (*names).clone();
+            names.tables.iter_mut().filter(|table| table.on == at).for_each(|table| table.table.sheet = name.to_string());
+            names.values_mut().filter(|named| named.sheet == at).for_each(|named| named.on = name.to_string());
+            self.set_names(names);
+        }
+    }
+
     /// Takes a sheet out, with its cells.
     fn forget(&self, at: usize) {
+        if self.names().own(at).next().is_some() || self.names().tables.iter().any(|table| table.on == at) {
+            let mut names = (*self.names()).clone();
+            names.tables.retain(|table| table.on != at);
+            let start = super::formulas::own_key(at, "");
+            names.retain(|key, _| !key.starts_with(&start));
+            self.set_names(names);
+        }
         self.tabs[at].deleted.store(true, Ordering::Relaxed);
         self.set_order(self.order().into_iter().filter(|other| *other != at).collect());
         let mut state = self.state();
@@ -296,12 +314,12 @@ impl LiveWorkbook {
             return refused(format!("it is {}", self.sheets[at].closed));
         }
         let names = self.names();
-        if names.tables.iter().any(|t| t.on == at) {
+        if names.tables.iter().any(|t| t.on == at && t.was.is_some()) {
             return refused("it has a table".to_string());
         }
         // No formula has a name the macro added, which stays with the sheet's cells.
         let saved_names = self.saved_names();
-        if names.iter().any(|(lower, name)| name.sheet == at && (what == "delete" || saved_names.contains_key(lower))) {
+        if names.iter().any(|(lower, name)| name.sheet == at && !lower.contains('!') && (what == "delete" || saved_names.contains_key(lower))) {
             return refused("a name refers to it".to_string());
         }
         // The workbook's formulas and names have the name it was saved with.
@@ -372,6 +390,7 @@ impl LiveWorkbook {
             return Err(failed(if kind == WORKSHEET { WHAT } else { "Codcel can only add worksheets" }));
         }
         self.check_structure("Method 'Add' of object 'Sheets'")?;
+        self.check_one_selected("add a sheet")?;
         self.check_formulas("add a sheet")?;
         let from = self.state().active;
         let place = self.place_given(before, after, WHAT)?;
@@ -426,13 +445,11 @@ impl LiveSheet {
         if self.book.tab(self.at) != name {
             self.book.check_formulas("rename a sheet")?;
             self.book.check_unused(self.at, "rename", true)?;
-            self.book.rename_in_formulas(self.at, &name)?;
+            // The formulas are read again with the names as they are now.
+            let before = self.book.tab(self.at).to_string();
+            self.book.rename_in_names(self.at, &name);
+            self.book.rename_in_formulas(self.at, &name).inspect_err(|_| self.book.rename_in_names(self.at, &before))?;
             self.book.tabs[self.at].rename(&name);
-            if self.book.names().values().any(|named| named.sheet == self.at) {
-                let mut names = (*self.book.names()).clone();
-                names.values_mut().filter(|named| named.sheet == self.at).for_each(|named| named.on.clone_from(&name));
-                self.book.set_names(names);
-            }
         }
         Ok(())
     }

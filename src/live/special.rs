@@ -12,6 +12,7 @@ const CONSTANTS: i32 = 2;
 const BLANKS: i32 = 4;
 const VISIBLE: i32 = 12;
 const COMMENTS: i32 = -4144;
+const VALIDATION: i32 = -4174;
 
 const NUMBERS: i32 = 1;
 const TEXTS: i32 = 2;
@@ -106,8 +107,11 @@ impl LiveSheet {
             let found = self.cells_with_notes(&areas(range)?);
             return if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) };
         }
+        if kind == VALIDATION {
+            return self.cells_with_rules(areas(range)?);
+        }
         if !matches!(kind, FORMULAS | CONSTANTS | BLANKS) {
-            return Err(failed("Codcel's SpecialCells finds blanks, constants, formulas, comments, visible cells and the last cell only"));
+            return Err(failed("Codcel's SpecialCells finds blanks, constants, formulas, comments, data validation, visible cells and the last cell only"));
         }
         if kind != BLANKS && value == 0 {
             return Err(failed("Unable to get the SpecialCells property of the Range class"));
@@ -137,7 +141,48 @@ impl LiveSheet {
                 }
             }
         }
+        // A cell of merged ones stands for them all.
+        for merged in self.merged() {
+            let is_in = |(_, columns): (&u32, &Vec<u32>)| columns.iter().any(|column| (merged.1..=merged.3).contains(column));
+            if rows.range(merged.0..=merged.2).any(is_in) {
+                (merged.0..=merged.2).for_each(|row| rows.entry(row).or_default().extend(merged.1..=merged.3));
+            }
+        }
         let found = divided(rows.into_iter().map(|(row, columns)| (row, runs(columns))).collect());
+        if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) }
+    }
+
+    /// The cells that have data validation, in the order of the rules: one cell stands for the whole sheet.
+    fn cells_with_rules(&self, mut wanted: Vec<Area>) -> VbaResult<Vec<Area>> {
+        if let [one] = wanted[..] {
+            if is_one(one) {
+                wanted = vec![(1, 1, LAST_ROW, LAST_COLUMN)];
+            }
+        }
+        let common = |a: &Area, b: &Area| {
+            let area = (a.0.max(b.0), a.1.max(b.1), a.2.min(b.2), a.3.min(b.3));
+            (area.0 <= area.2 && area.1 <= area.3).then_some(area)
+        };
+        let (ruled, unknown) = self.book.shown_facts(|facts| {
+            let (ruled, unknown) = facts.ruled(self.book.sheets[self.at].name);
+            (ruled, unknown.to_vec())
+        });
+        if unknown.iter().any(|area| wanted.iter().any(|a| common(a, area).is_some())) {
+            return Err(failed("Codcel doesn't know which cells have data validation once a macro has changed it, or has copied, filled or inserted cells"));
+        }
+        let mut found: Vec<Area> = Vec::new();
+        let joins = |a: &Area, b: &Area| {
+            let (below, beside) = (a.2 + 1 == b.0 || b.2 + 1 == a.0, a.3 + 1 == b.1 || b.3 + 1 == a.1);
+            (below && (a.1, a.3) == (b.1, b.3)) || (beside && (a.0, a.2) == (b.0, b.2))
+        };
+        for mut area in ruled.iter().flat_map(|area| wanted.iter().filter_map(move |a| common(a, area))) {
+            // One that lies against another makes one area with it, which is then the last.
+            while let Some(at) = found.iter().position(|other| joins(other, &area)) {
+                let other = found.remove(at);
+                area = (area.0.min(other.0), area.1.min(other.1), area.2.max(other.2), area.3.max(other.3));
+            }
+            found.push(area);
+        }
         if found.is_empty() { Err(failed("No cells were found.")) } else { Ok(found) }
     }
 

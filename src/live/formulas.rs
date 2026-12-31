@@ -427,6 +427,10 @@ impl Parsed {
         let capitals = word.to_uppercase();
         if text.next() != Some('(') {
             if let Some((reference, shown)) = names.and_then(|names| cells_of(word, text, names)) {
+                // `@Rate` of one cell is that cell.
+                if reference.one && self.pattern.ends_with('@') {
+                    self.pattern.pop();
+                }
                 self.refer(reference, None);
                 return self.show(&shown);
             }
@@ -568,6 +572,41 @@ impl Names {
     }
 }
 
+/// The key of a name that only the sheet `at` has: Excel gives a copied sheet names of its own for its cells.
+pub(super) fn own_key(at: usize, lower: &str) -> String {
+    format!("{at}!{lower}")
+}
+
+impl Names {
+    /// The names of the workbook that the sheet `at` has of its own, with their keys.
+    pub(super) fn own(&self, at: usize) -> impl Iterator<Item = (&str, &NamedCells)> {
+        self.named.iter().filter_map(move |(key, cells)| {
+            let (sheet, lower) = key.split_once('!')?;
+            (sheet.parse() == Ok(at)).then_some((lower, cells))
+        })
+    }
+
+    /// Whether a sheet has a name of its own that is called this.
+    pub(super) fn is_own_somewhere(&self, lower: &str) -> bool {
+        self.named.keys().any(|key| key.split_once('!').is_some_and(|(_, own)| own == lower))
+    }
+
+    /// The names as the formulas of the sheet `at` have them; None when they are the same as everywhere.
+    fn seen_from(&self, at: usize) -> Option<Names> {
+        let own: Vec<_> = self.own(at).map(|(lower, cells)| (lower.to_string(), cells.clone())).collect();
+        (!own.is_empty()).then(|| {
+            let mut seen = self.clone();
+            seen.named.extend(own);
+            seen
+        })
+    }
+
+    /// The cells of a name in a formula of the sheet `at`.
+    pub(super) fn cells_from(&self, at: usize, lower: &str) -> Option<&NamedCells> {
+        self.named.get(&own_key(at, lower)).or_else(|| self.named.get(lower))
+    }
+}
+
 impl std::ops::Deref for Names {
     type Target = std::collections::HashMap<String, NamedCells>;
 
@@ -646,7 +685,11 @@ impl LiveWorkbook {
         let Some(now) = self.state().names.clone() else { return Vec::new() };
         let saved = self.saved_names();
         let is_other = |(lower, name): &(&String, &NamedCells)| saved.get(*lower).is_none_or(|was| (was.sheet, was.area) != (name.sheet, name.area));
-        let mut changed: Vec<_> = now.iter().filter(is_other).map(|(_, name)| (name.sheet, name.area, name.name.clone())).collect();
+        let mut changed: Vec<_> = now.iter().filter(is_other).map(|(key, name)| {
+            // As Excel writes one of a sheet: `'Data (2)'!Rates`.
+            let shown = if key.contains('!') { format!("{}!{}", super::sheet_shown(self.tab(name.sheet)), name.name) } else { name.name.clone() };
+            (name.sheet, name.area, shown)
+        }).collect();
         changed.sort();
         changed
     }
@@ -656,6 +699,11 @@ impl LiveWorkbook {
         let mut names = (*self.names()).clone();
         let mut changed = HashSet::new();
         for (sheet, area, name) in moved {
+            if let Some((_, own)) = name.rsplit_once('!') {
+                let cells = NamedCells { name: own.to_string(), on: self.tab(*sheet).to_string(), sheet: *sheet, area: *area, one: super::moves::is_one(*area) };
+                names.insert(own_key(*sheet, &own.to_lowercase()), cells);
+                continue;
+            }
             let lower = name.to_lowercase();
             if !names.contains_key(&lower) {
                 let one = super::moves::is_one(*area);
@@ -939,9 +987,24 @@ impl LiveWorkbook {
         self.known_with(text, "")
     }
 
-    /// [`LiveWorkbook::known`] for a text given to `Evaluate`, of the cell A1.
-    pub(super) fn known_evaluated(&self, text: &str) -> Option<Arc<NewFormula>> {
-        self.known_with(text, OF_EVALUATED)
+    /// The same for a formula of the sheet `on`, which may have names of its own.
+    pub(super) fn known_on(&self, text: &str, on: usize) -> Option<Arc<NewFormula>> {
+        self.known_from(text, "", on)
+    }
+
+    /// [`LiveWorkbook::known_on`] for a text given to `Evaluate`, of the cell A1.
+    pub(super) fn known_evaluated(&self, text: &str, on: usize) -> Option<Arc<NewFormula>> {
+        self.known_from(text, OF_EVALUATED, on)
+    }
+
+    fn known_from(&self, text: &str, start: &str, on: usize) -> Option<Arc<NewFormula>> {
+        let state = self.state();
+        let own = state.names.as_ref().and_then(|names| names.seen_from(on));
+        let Some(own) = own else {
+            drop(state);
+            return self.known_with(text, start);
+        };
+        Self::known_as(state.written.known, text, Some(&own), start)
     }
 
     fn known_with(&self, text: &str, start: &str) -> Option<Arc<NewFormula>> {

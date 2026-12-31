@@ -90,9 +90,12 @@ pub fn value(r: &Variant) -> VbaResult<Variant> {
     if let Variant::Object(Object::Match(found)) = r {
         return Ok(found.value());
     }
+    if let Variant::Object(Object::Shape(shape)) = r {
+        return shape.call("value", vec![], vec![]);
+    }
     let r = range(r)?;
     let r = r.loaded()?;
-    Ok(r.value())
+    r.value()
 }
 
 /// `r.Value2`: as `.Value`, but a Date or Currency cell is a Double.
@@ -104,7 +107,7 @@ pub fn value2(r: &Variant) -> VbaResult<Variant> {
     };
     let r = range(r)?;
     let r = r.loaded()?;
-    Ok(match r.value() {
+    Ok(match r.raw_value() {
         Variant::Array(array) => {
             let Array { bounds, items, element, fixed } = *array;
             Variant::Array(Box::new(Array { bounds, items: items.into_iter().map(plain).collect(), element, fixed }))
@@ -221,10 +224,11 @@ pub fn end(r: &Variant, direction: &Variant) -> VbaResult<Variant> {
         return Err(VbaError::with_description(1004, "The range's sheet is not known"));
     };
     let (step_row, step_column): (i64, i64) = match c_lng(direction)? {
-        XL_UP => (-1, 0),
-        XL_DOWN => (1, 0),
-        XL_TO_LEFT => (0, -1),
-        XL_TO_RIGHT => (0, 1),
+        // `End(3)`: the numbers of Excel 4's macros are taken too.
+        XL_UP | 3 => (-1, 0),
+        XL_DOWN | 4 => (1, 0),
+        XL_TO_LEFT | 1 => (0, -1),
+        XL_TO_RIGHT | 2 => (0, 1),
         _ => return Err(application_error()),
     };
     crate::live::check_open(sheet.as_ref())?;
@@ -354,9 +358,20 @@ pub fn offset(r: &Variant, rows: Option<&Variant>, columns: Option<&Variant>) ->
     let (down, right) = (whole(rows, 0)?, whole(columns, 0)?);
     let moved = target.each_area(|area| {
         let (height, width) = (area.rows().max(1) as i64, area.columns().max(1) as i64);
+        if let Some((down, right)) = past_merged(area, (down, right)) {
+            return Ok(Range { unit: area.unit, ..area.block(1 + down, 1 + right, 1, 1)? });
+        }
         Ok(Range { unit: area.unit, ..area.block(1 + down, 1 + right, height, width)? })
     });
     moved.map(object)
+}
+
+/// How far `Offset` goes from merged cells, which it goes past. None for other cells.
+fn past_merged(area: &Range, by: (i64, i64)) -> Option<(i64, i64)> {
+    let ((top, left), sheet) = area.origin.zip(area.sheet.as_ref())?;
+    let merged = crate::cells::merged_on(sheet.as_ref());
+    let last = |first: u32, count: usize| first + count.max(1) as u32 - 1;
+    crate::live::offset_from(&merged, (top, left, last(top, area.rows()), last(left, area.columns())), by)
 }
 
 /// `r.Resize([rowSize], [columnSize])`: the range from the same top-left
@@ -385,7 +400,7 @@ pub fn all_cells(target: &Variant) -> VbaResult<Variant> {
 }
 
 fn in_unit(target: &Range, unit: RangeUnit) -> VbaResult<Variant> {
-    target.each_area(|area| Ok(Range { unit, more: Vec::new(), ..area.clone() })).map(object)
+    target.each_area(|area| Ok(Range { unit, more: Vec::new(), is_selection: false, ..area.clone() })).map(object)
 }
 
 /// `r.Rows`, `r.Rows(2)`, `ws.Rows("2:3")`: a Range that counts and lists rows.
@@ -630,6 +645,9 @@ pub fn sheet_index(target: &Variant) -> VbaResult<Variant> {
     if let Variant::Object(Object::List(list)) = target {
         return list.index();
     }
+    if let Variant::Object(Object::Shape(shape)) = target {
+        return shape.call("index", vec![], vec![]);
+    }
     let Variant::Object(Object::Worksheet(sheet)) = target else {
         return Err(if is_object(target) { no_such_member() } else { not_a_range(target) });
     };
@@ -799,6 +817,9 @@ pub fn active_sheet() -> VbaResult<Variant> {
 pub fn worksheet(index: &Variant) -> VbaResult<Variant> {
     let workbook = settings::current(|s| s.workbook.clone());
     let index = index.default_value();
+    if crate::info::is_array(&index) {
+        return crate::live::sheets_of(&index);
+    }
     let sheet = match &index {
         Variant::String(name) => {
             let name = name.to_string().to_lowercase();
@@ -865,16 +886,138 @@ pub fn parent(target: &Variant) -> VbaResult<Variant> {
 /// `ws.Range("B2")`, `ws.Range("B2:C5")`, `ws.Range(cell1, cell2)`; on a
 /// Range, `r.Range("A1")` counts from its top-left cell, as in Excel. Whole
 /// rows or columns (`A:A`) and names are error 1004.
+///
+/// A text may name the target's sheet (`ws.Range("Data!B2")`), and no other.
 pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> VbaResult<Variant> {
+    if let (Variant::String(text), None | Some(Variant::Missing)) = (first, last) {
+        let text = text.to_string();
+        if let Some(found) = of_named_sheet(target, &text, false) {
+            return found;
+        }
+        let found = range_of(target, first, last)?;
+        // A name of cells on another sheet.
+        let is_of = |own: &str| !matches!(&found, Variant::Object(Object::Range(r)) if r.sheet.as_ref().is_some_and(|s| s.key() != own));
+        return match target {
+            Variant::Object(Object::Worksheet(w)) if !is_of(w.sheet.key()) => Err(no_range(target)),
+            Variant::Object(Object::Range(r)) if r.sheet.as_ref().is_some_and(|s| !is_of(s.key())) => Err(application_error()),
+            _ => Ok(found),
+        };
+    }
+    range_of(target, first, last)
+}
+
+/// `Range("'My Lists'!A1:B2")`: the cells of the sheet the text names, or None where it names none. `target` is
+/// the active sheet where `is_any`, and otherwise the sheet or Range the cells have to be of.
+fn of_named_sheet(target: &Variant, text: &str, is_any: bool) -> Option<VbaResult<Variant>> {
+    let trimmed = text.trim();
+    let bare = trimmed.strip_prefix('=').unwrap_or(trimmed).replace("! ", "!");
+    let (mut address, mut part, mut sheets) = (String::new(), String::new(), Vec::new());
+    let (mut in_quotes, mut depth) = (false, 0u32);
+    let mut is_named = false;
+    for c in bare.chars().chain([',']) {
+        match c {
+            '\'' if depth == 0 => in_quotes = !in_quotes,
+            '[' if !in_quotes => depth += 1,
+            ']' if !in_quotes => depth = depth.saturating_sub(1),
+            '!' if !in_quotes && depth == 0 => {
+                sheets.push(Some(std::mem::take(&mut part)));
+                is_named = true;
+                continue;
+            }
+            ',' | ':' | ' ' if !in_quotes && depth == 0 => {
+                if !is_named && !part.is_empty() {
+                    sheets.push(None);
+                }
+                // The second corner of `Data!B2:C3` is of Data too.
+                is_named = c == ':';
+                address.push_str(&std::mem::take(&mut part));
+                address.push(c);
+                continue;
+            }
+            _ => {}
+        }
+        part.push(c);
+    }
+    address.pop();
+    if sheets.iter().all(Option::is_none) {
+        // `=B2` is B2.
+        return trimmed.starts_with('=').then(|| {
+            let bare = Variant::from(bare.as_str());
+            if is_any { range_between(target, &bare, None) } else { sheet_range(target, &bare, None) }
+        });
+    }
+    Some(cells_of_sheet(target, &sheets, &address, is_any))
+}
+
+/// The cells at `address` of the one sheet that `sheets` name, as written; those without a name are of the target's.
+fn cells_of_sheet(target: &Variant, sheets: &[Option<String>], address: &str, is_any: bool) -> VbaResult<Variant> {
+    let failed = || match target {
+        _ if is_any => no_range_of("_Global"),
+        Variant::Object(Object::Range(_)) => application_error(),
+        _ => no_range(target),
+    };
+    let workbook = settings::current(|s| s.workbook.clone());
+    let own = match target {
+        Variant::Object(Object::Range(r)) => r.sheet.as_ref().map(|sheet| sheet.key().to_string()),
+        Variant::Object(Object::Worksheet(w)) => Some(w.sheet.key().to_string()),
+        _ => None,
+    };
+    let mut wanted = None;
+    for sheet in sheets {
+        let key = match sheet {
+            None => own.clone(),
+            Some(sheet) => {
+                let plain = sheet.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')).map_or(sheet.clone(), |s| s.replace("''", "'"));
+                let name = match plain.strip_prefix('[').and_then(|s| s.split_once(']')) {
+                    Some((book, name)) if book.eq_ignore_ascii_case(&workbook.name) => name.to_string(),
+                    Some(_) => return Err(failed()),
+                    None => plain,
+                };
+                match worksheet(&Variant::from(name.as_str())) {
+                    Ok(Variant::Object(Object::Worksheet(w))) => Some(w.sheet.key().to_string()),
+                    _ => return Err(failed()),
+                }
+            }
+        };
+        if key.is_none() || wanted.as_ref().is_some_and(|wanted| *wanted != key) {
+            return Err(failed());
+        }
+        wanted = Some(key);
+    }
+    let wanted = wanted.flatten().ok_or_else(failed)?;
+    if !is_any && own.as_ref() != Some(&wanted) {
+        return Err(failed());
+    }
+    if address.trim().is_empty() {
+        return Err(failed());
+    }
+    let sheet = if is_any { worksheet(&Variant::from(wanted.as_str()))? } else { target.clone() };
+    // Of a sheet by its name, a name of the workbook may be of any: `Range("Data!Rates")`.
+    let found = if is_any { range_of(&sheet, &Variant::from(address), None) } else { sheet_range(&sheet, &Variant::from(address), None) };
+    found.map_err(|e| if e.number == 1004 { failed() } else { e })
+}
+
+fn range_of(target: &Variant, first: &Variant, last: Option<&Variant>) -> VbaResult<Variant> {
     // A table's row, column or whole: `row.Range(1, 2)` is a cell of its `Range`.
     if let Variant::Object(Object::List(list)) = target {
         return item(&list.range()?, first, last);
     }
+    // One Range is the address its cell holds.
+    if let (Variant::Object(Object::Range(r)), None | Some(Variant::Missing)) = (first, last) {
+        let held = Variant::Object(Object::Range(r.clone())).default_value();
+        let held = Some(held).filter(|v| matches!(v, Variant::String(_))).ok_or_else(|| no_range(target))?;
+        return sheet_range(target, &held, None);
+    }
     let base = reach(target)?;
+    let sheet_of = |r: &Range| r.sheet.as_ref().map(|sheet| sheet.key().to_string());
+    let own_sheet = sheet_of(&base);
     let corners = |v: &Variant| -> VbaResult<((i64, i64), (i64, i64))> {
         match v {
             Variant::Object(Object::Range(r)) => {
                 let r = current(r)?;
+                if sheet_of(&r).zip(own_sheet.clone()).is_some_and(|(sheet, own)| sheet != own) {
+                    return Err(no_range(target));
+                }
                 let unknown = || VbaError::with_description(1004, "The range's position is not known");
                 let (top, left) = r.origin.ok_or_else(unknown)?;
                 let (top, left) = (i64::from(top), i64::from(left));
@@ -896,13 +1039,13 @@ pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) ->
             let parts = |by: char| crate::tables::split(&text, by).into_iter().map(str::trim).filter(|p| !p.is_empty()).map(Variant::from).collect::<Vec<_>>();
             let areas = parts(',');
             if areas.len() > 1 {
-                let areas = areas.iter().map(|part| sheet_range(target, part, None)).collect::<VbaResult<Vec<_>>>()?;
+                let areas = areas.iter().map(|part| range_of(target, part, None)).collect::<VbaResult<Vec<_>>>()?;
                 let areas = areas.iter().map(|a| range(a).map(|a| a.areas())).collect::<VbaResult<Vec<_>>>()?;
                 return Range::of_areas(areas.into_iter().flatten()).map(object).ok_or_else(application_error);
             }
             let crossing = parts(' ');
             if crossing.len() > 1 && crossing.iter().all(|p| !matches!(p, Variant::String(s) if s.to_string().contains('!'))) {
-                let both = crossing.iter().map(|part| sheet_range(target, part, None)).collect::<VbaResult<Vec<_>>>()?;
+                let both = crossing.iter().map(|part| range_of(target, part, None)).collect::<VbaResult<Vec<_>>>()?;
                 return match intersect(&both)? {
                     Variant::Object(Object::Nothing) => Err(application_error()),
                     found => Ok(found),
@@ -917,22 +1060,59 @@ pub fn sheet_range(target: &Variant, first: &Variant, last: Option<&Variant>) ->
     }
     // A name of the workbook (`Range("Rates")`): its range, wherever it is.
     if let Some(named) = named_range(target, first, last)? {
-        return Ok(named);
+        // Its address too counts from the first cell of a Range.
+        let cells = range(&named)?;
+        let is_own = own_sheet.is_some() && sheet_of(&cells) == own_sheet;
+        return match (target, cells.origin) {
+            (Variant::Object(Object::Range(_)), Some((top, left))) if is_own && cells.more.is_empty() => {
+                Ok(object(base.block(i64::from(top), i64::from(left), cells.rows() as i64, cells.columns() as i64)?))
+            }
+            _ => Ok(named),
+        };
     }
     let ((mut top, mut left), (mut bottom, mut right)) = corners(first)?;
     if let Some(last) = last.filter(|v| !matches!(v, Variant::Missing)) {
         let ((t, l), (b, r)) = corners(last)?;
         (top, left, bottom, right) = (top.min(t), left.min(l), bottom.max(b), right.max(r));
     }
-    // An address counts from the target's top-left cell (a sheet's is A1); a
-    // Range object is where it is.
-    let (row, column) = if matches!(first, Variant::Object(_)) {
-        let (origin_row, origin_column) = base.origin.unwrap_or((1, 1));
-        (top - i64::from(origin_row) + 1, left - i64::from(origin_column) + 1)
-    } else {
-        (top, left)
-    };
-    Ok(object(base.block(row, column, bottom - top + 1, right - left + 1)?))
+    // Counted from the target's top-left cell (a sheet's is A1), also where the corners are Ranges:
+    // `Range("B2:D9").Range(Range("A1"), Range("C3"))` is B2:D4.
+    Ok(object(base.block(top, left, bottom - top + 1, right - left + 1)?))
+}
+
+/// `Range(first[, last])` of no sheet in particular: two Ranges of one sheet are cells of that sheet,
+/// any other corners are of the `active` one. One text may name a sheet, or be a name of cells on any.
+pub fn range_between(active: &Variant, first: &Variant, last: Option<&Variant>) -> VbaResult<Variant> {
+    if let (Variant::Object(Object::Range(a)), Some(Variant::Object(Object::Range(b)))) = (first, last) {
+        if let (Some(sheet), Some(other)) = (&a.sheet, &b.sheet) {
+            if sheet.key() == other.key() {
+                return sheet_range(&worksheet(&Variant::from(sheet.key()))?, first, last);
+            }
+            return Err(no_range_of("_Global"));
+        }
+    }
+    if let (Variant::String(text), None | Some(Variant::Missing)) = (first, last) {
+        return match of_named_sheet(active, &text.to_string(), true) {
+            Some(found) => found,
+            None => range_of(active, first, last),
+        };
+    }
+    let of_sheet = no_range_of("_Worksheet").description;
+    sheet_range(active, first, last).map_err(|e| if e.description == of_sheet { no_range_of("_Global") } else { e })
+}
+
+/// `Worksheets("Data").Range(…)`, a member Excel finds when it runs: what it says where there is no such range.
+pub fn found_late(range: VbaResult<Variant>) -> VbaResult<Variant> {
+    range.map_err(|e| if e.description == no_range_of("_Worksheet").description { application_error() } else { e })
+}
+
+/// `Range(…)` whose corners are on another sheet, or whose cell holds no address.
+pub(crate) fn no_range(target: &Variant) -> VbaError {
+    no_range_of(if matches!(target, Variant::Object(Object::Worksheet(_))) { "_Worksheet" } else { "Range" })
+}
+
+pub(crate) fn no_range_of(object: &str) -> VbaError {
+    VbaError::with_description(1004, format!("Method 'Range' of object '{object}' failed"))
 }
 
 /// `B2` as its row and column; None for anything else.
@@ -962,6 +1142,15 @@ fn named_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> Vba
         Variant::Object(Object::Range(r)) => r.sheet.as_ref().map(|s| s.key().to_string()),
         _ => None,
     };
+    let of = match target {
+        Variant::Object(Object::Worksheet(w)) => Some(&w.sheet),
+        Variant::Object(Object::Range(r)) => r.sheet.as_ref(),
+        _ => None,
+    };
+    // One of a copy that a macro made.
+    if let Some((sheet, (_, area))) = of.and_then(|sheet| Some((sheet, sheet.live()?.own_name(&text)?))) {
+        return area_of(sheet, area).map(Some);
+    }
     let find = |wanted: &str| {
         let wanted = wanted.to_lowercase();
         workbook.names.iter().find(|(name, _, _)| name.to_lowercase() == wanted)
@@ -975,7 +1164,9 @@ fn named_range(target: &Variant, first: &Variant, last: Option<&Variant>) -> Vba
             return area_of(&sheet, area).map(Some);
         }
         if let Some((sheet, (top, left, bottom, right))) = crate::tables::referred(&text)? {
-            let sheet = sheet_given(&workbook, &sheet, &text)?;
+            // A table on a sheet that the macro made has the name the sheet has now.
+            let made = live.and_then(|live| live.sheet_called(&sheet));
+            let sheet = made.map_or_else(|| sheet_given(&workbook, &sheet, &text), Ok)?;
             return area_of(&sheet, (top, left, bottom, right)).map(Some);
         }
     }
@@ -1228,6 +1419,13 @@ mod tests {
         assert_eq!(column_of(end(&at(2, "A"), &Variant::Long(XL_TO_RIGHT))), Ok(Variant::Long(3)));
         assert_eq!(column_of(end(&at(2, "Z"), &Variant::Long(XL_TO_LEFT))), Ok(Variant::Long(3)));
         assert_eq!(row_of(end(&at(1, "B"), &up)), Ok(Variant::Long(1)));
+        // `End(3)` is `End(xlUp)`: 1 to 4 are left, right, up and down.
+        let short = |cell: &Variant, way: i16| end(cell, &Variant::Integer(way));
+        assert_eq!(column_of(short(&at(2, "Z"), 1)), Ok(Variant::Long(3)));
+        assert_eq!(column_of(short(&at(2, "A"), 2)), Ok(Variant::Long(3)));
+        assert_eq!(row_of(short(&at(1_048_576, "B"), 3)), Ok(Variant::Long(5)));
+        assert_eq!(row_of(short(&at(1, "B"), 4)), Ok(Variant::Long(5)));
+        assert_eq!(short(&at(1, "B"), 5).map(|_| ()).map_err(|e| e.number), Err(1004));
         // A column given as text must be letters.
         assert_eq!(cells(&ws, &Variant::Long(1), &"1".into()).map(|_| ()).map_err(|e| e.number), Err(13));
     }
@@ -1237,8 +1435,15 @@ mod tests {
         in_workbook(|| {
             let rates = worksheet(&"Rates".into()).unwrap_or_default();
             let data = worksheet(&"Data".into()).unwrap_or_default();
-            let rate = sheet_range(&data, &"rate".into(), None).and_then(|c| value(&c));
+            let rate = range_between(&data, &"rate".into(), None).and_then(|c| value(&c));
             assert_eq!(rate, Ok(Variant::Double(202.0)), "a workbook name, from any sheet");
+            assert_eq!(sheet_range(&data, &"rate".into(), None).map_err(|e| e.number), Err(1004), "of a sheet, only its own");
+            let named = |text: &str| range_between(&data, &text.into(), None).and_then(|c| address(&c, None, None, None, None, None));
+            assert_eq!(named(" ='Rates'!B2:C3"), Ok("$B$2:$C$3".into()));
+            assert_eq!(named("Rates!B2,Rates!C3"), Ok("$B$2,$C$3".into()));
+            assert_eq!(named("Rates!B2,Data!C3").map_err(|e| e.description), Err(no_range_of("_Global").description));
+            assert!(named("[Other.xlsx]Rates!B2").is_err() && named("Nope!B2").is_err() && named("Rates!").is_err());
+            assert_eq!(sheet_range(&data, &"Rates!B2".into(), None).map_err(|e| e.number), Err(1004));
             let local = sheet_range(&data, &"Local".into(), None).unwrap_or_default();
             assert_eq!(address(&local, None, None, None, None, None), Ok("$C$3:$D$4".into()));
             assert_eq!(sheet_range(&rates, &"Local".into(), None).map_err(|e| e.number), Err(1004), "local to Data");

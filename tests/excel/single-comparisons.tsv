@@ -1,0 +1,1404 @@
+# Excel's saved results for the single-comparisons VBA test workbook. Generated; don't edit.
+sheet	single-comparisons	201	6
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	c1
+cell	B2	s	Variants
+cell	C2	s	0.1
+cell	D2	s	0.1
+cell	E2	s	Double
+cell	F2	s	= =
+cell	A3	s	c2
+cell	B3	s	Variants
+cell	C3	s	0.3
+cell	D3	s	0.3
+cell	E3	s	Double
+cell	F3	s	= =
+cell	A4	s	c3
+cell	B4	s	Variants
+cell	C4	s	1.1
+cell	D4	s	1.1000001
+cell	E4	s	Double
+cell	F4	s	< 
+cell	A5	s	c4
+cell	B5	s	Variants
+cell	C5	s	16777216
+cell	D5	s	16777217
+cell	E5	s	Double
+cell	F5	s	= =
+cell	A6	s	c5
+cell	B6	s	Variants
+cell	C6	s	2.5
+cell	D6	s	2.5
+cell	E6	s	Double
+cell	F6	s	= =
+cell	A7	s	c6
+cell	B7	s	Variants
+cell	C7	s	-0.7
+cell	D7	s	-0.7
+cell	E7	s	Double
+cell	F7	s	= =
+cell	A8	s	c7
+cell	B8	s	Variants
+cell	C8	s	0.00004
+cell	D8	s	0.00004
+cell	E8	s	Double
+cell	F8	s	= =
+cell	A9	s	c8
+cell	B9	s	Variants
+cell	C9	s	123456.789
+cell	D9	s	123456.789
+cell	E9	s	Double
+cell	F9	s	= =
+cell	A10	s	c9
+cell	B10	s	Variants
+cell	C10	s	0.1
+cell	D10	s	0.1
+cell	E10	s	Currency
+cell	F10	s	= =
+cell	A11	s	c10
+cell	B11	s	Variants
+cell	C11	s	0.3
+cell	D11	s	0.3
+cell	E11	s	Currency
+cell	F11	s	= =
+cell	A12	s	c11
+cell	B12	s	Variants
+cell	C12	s	1.1
+cell	D12	s	1.1000001
+cell	E12	s	Currency
+cell	F12	s	= =
+cell	A13	s	c12
+cell	B13	s	Variants
+cell	C13	s	16777216
+cell	D13	s	16777217
+cell	E13	s	Currency
+cell	F13	s	< 
+cell	A14	s	c13
+cell	B14	s	Variants
+cell	C14	s	2.5
+cell	D14	s	2.5
+cell	E14	s	Currency
+cell	F14	s	= =
+cell	A15	s	c14
+cell	B15	s	Variants
+cell	C15	s	-0.7
+cell	D15	s	-0.7
+cell	E15	s	Currency
+cell	F15	s	= =
+cell	A16	s	c15
+cell	B16	s	Variants
+cell	C16	s	0.00004
+cell	D16	s	0.00004
+cell	E16	s	Currency
+cell	F16	s	= =
+cell	A17	s	c16
+cell	B17	s	Variants
+cell	C17	s	123456.789
+cell	D17	s	123456.789
+cell	E17	s	Currency
+cell	F17	s	> 
+cell	A18	s	c17
+cell	B18	s	Variants
+cell	C18	s	0.1
+cell	D18	s	0.1
+cell	E18	s	Date
+cell	F18	s	= =
+cell	A19	s	c18
+cell	B19	s	Variants
+cell	C19	s	0.3
+cell	D19	s	0.3
+cell	E19	s	Date
+cell	F19	s	= =
+cell	A20	s	c19
+cell	B20	s	Variants
+cell	C20	s	1.1
+cell	D20	s	1.1000001
+cell	E20	s	Date
+cell	F20	s	< 
+cell	A21	s	c20
+cell	B21	s	Variants
+cell	C21	s	2.5
+cell	D21	s	2.5
+cell	E21	s	Date
+cell	F21	s	= =
+cell	A22	s	c21
+cell	B22	s	Variants
+cell	C22	s	-0.7
+cell	D22	s	-0.7
+cell	E22	s	Date
+cell	F22	s	= =
+cell	A23	s	c22
+cell	B23	s	Variants
+cell	C23	s	0.00004
+cell	D23	s	0.00004
+cell	E23	s	Date
+cell	F23	s	= =
+cell	A24	s	c23
+cell	B24	s	Variants
+cell	C24	s	123456.789
+cell	D24	s	123456.789
+cell	E24	s	Date
+cell	F24	s	= =
+cell	A25	s	c24
+cell	B25	s	Variants
+cell	C25	s	0.1
+cell	D25	s	0.1
+cell	E25	s	Long
+cell	F25	s	> 
+cell	A26	s	c25
+cell	B26	s	Variants
+cell	C26	s	0.3
+cell	D26	s	0.3
+cell	E26	s	Long
+cell	F26	s	> 
+cell	A27	s	c26
+cell	B27	s	Variants
+cell	C27	s	1.1
+cell	D27	s	1.1000001
+cell	E27	s	Long
+cell	F27	s	> 
+cell	A28	s	c27
+cell	B28	s	Variants
+cell	C28	s	16777216
+cell	D28	s	16777217
+cell	E28	s	Long
+cell	F28	s	< 
+cell	A29	s	c28
+cell	B29	s	Variants
+cell	C29	s	2.5
+cell	D29	s	2.5
+cell	E29	s	Long
+cell	F29	s	> 
+cell	A30	s	c29
+cell	B30	s	Variants
+cell	C30	s	-0.7
+cell	D30	s	-0.7
+cell	E30	s	Long
+cell	F30	s	> 
+cell	A31	s	c30
+cell	B31	s	Variants
+cell	C31	s	0.00004
+cell	D31	s	0.00004
+cell	E31	s	Long
+cell	F31	s	> 
+cell	A32	s	c31
+cell	B32	s	Variants
+cell	C32	s	123456.789
+cell	D32	s	123456.789
+cell	E32	s	Long
+cell	F32	s	< 
+cell	A33	s	c32
+cell	B33	s	Variants
+cell	C33	s	0.1
+cell	D33	s	0.1
+cell	E33	s	LongLong
+cell	F33	s	> 
+cell	A34	s	c33
+cell	B34	s	Variants
+cell	C34	s	0.3
+cell	D34	s	0.3
+cell	E34	s	LongLong
+cell	F34	s	> 
+cell	A35	s	c34
+cell	B35	s	Variants
+cell	C35	s	1.1
+cell	D35	s	1.1000001
+cell	E35	s	LongLong
+cell	F35	s	> 
+cell	A36	s	c35
+cell	B36	s	Variants
+cell	C36	s	16777216
+cell	D36	s	16777217
+cell	E36	s	LongLong
+cell	F36	s	< 
+cell	A37	s	c36
+cell	B37	s	Variants
+cell	C37	s	2.5
+cell	D37	s	2.5
+cell	E37	s	LongLong
+cell	F37	s	> 
+cell	A38	s	c37
+cell	B38	s	Variants
+cell	C38	s	-0.7
+cell	D38	s	-0.7
+cell	E38	s	LongLong
+cell	F38	s	> 
+cell	A39	s	c38
+cell	B39	s	Variants
+cell	C39	s	0.00004
+cell	D39	s	0.00004
+cell	E39	s	LongLong
+cell	F39	s	> 
+cell	A40	s	c39
+cell	B40	s	Variants
+cell	C40	s	123456.789
+cell	D40	s	123456.789
+cell	E40	s	LongLong
+cell	F40	s	< 
+cell	A41	s	c40
+cell	B41	s	Variants
+cell	C41	s	0.1
+cell	D41	s	0.1
+cell	E41	s	String
+cell	F41	s	< 
+cell	A42	s	c41
+cell	B42	s	Variants
+cell	C42	s	0.3
+cell	D42	s	0.3
+cell	E42	s	String
+cell	F42	s	< 
+cell	A43	s	c42
+cell	B43	s	Variants
+cell	C43	s	1.1
+cell	D43	s	1.1000001
+cell	E43	s	String
+cell	F43	s	< 
+cell	A44	s	c43
+cell	B44	s	Variants
+cell	C44	s	16777216
+cell	D44	s	16777217
+cell	E44	s	String
+cell	F44	s	< 
+cell	A45	s	c44
+cell	B45	s	Variants
+cell	C45	s	2.5
+cell	D45	s	2.5
+cell	E45	s	String
+cell	F45	s	< 
+cell	A46	s	c45
+cell	B46	s	Variants
+cell	C46	s	-0.7
+cell	D46	s	-0.7
+cell	E46	s	String
+cell	F46	s	< 
+cell	A47	s	c46
+cell	B47	s	Variants
+cell	C47	s	0.00004
+cell	D47	s	0.00004
+cell	E47	s	String
+cell	F47	s	< 
+cell	A48	s	c47
+cell	B48	s	Variants
+cell	C48	s	123456.789
+cell	D48	s	123456.789
+cell	E48	s	String
+cell	F48	s	< 
+cell	A49	s	c48
+cell	B49	s	Variants
+cell	C49	s	0.1
+cell	D49	s	0.1
+cell	E49	s	Boolean
+cell	F49	s	> 
+cell	A50	s	c49
+cell	B50	s	Variants
+cell	C50	s	0.3
+cell	D50	s	0.3
+cell	E50	s	Boolean
+cell	F50	s	> 
+cell	A51	s	c50
+cell	B51	s	Variants
+cell	C51	s	1.1
+cell	D51	s	1.1000001
+cell	E51	s	Boolean
+cell	F51	s	> 
+cell	A52	s	c51
+cell	B52	s	Variants
+cell	C52	s	16777216
+cell	D52	s	16777217
+cell	E52	s	Boolean
+cell	F52	s	> 
+cell	A53	s	c52
+cell	B53	s	Variants
+cell	C53	s	2.5
+cell	D53	s	2.5
+cell	E53	s	Boolean
+cell	F53	s	> 
+cell	A54	s	c53
+cell	B54	s	Variants
+cell	C54	s	-0.7
+cell	D54	s	-0.7
+cell	E54	s	Boolean
+cell	F54	s	> 
+cell	A55	s	c54
+cell	B55	s	Variants
+cell	C55	s	0.00004
+cell	D55	s	0.00004
+cell	E55	s	Boolean
+cell	F55	s	> 
+cell	A56	s	c55
+cell	B56	s	Variants
+cell	C56	s	123456.789
+cell	D56	s	123456.789
+cell	E56	s	Boolean
+cell	F56	s	> 
+cell	A57	s	c56
+cell	B57	s	Variants
+cell	C57	s	0.1
+cell	D57	s	0.1
+cell	E57	s	Byte
+cell	F57	s	> 
+cell	A58	s	c57
+cell	B58	s	Variants
+cell	C58	s	0.3
+cell	D58	s	0.3
+cell	E58	s	Byte
+cell	F58	s	> 
+cell	A59	s	c58
+cell	B59	s	Variants
+cell	C59	s	2.5
+cell	D59	s	2.5
+cell	E59	s	Byte
+cell	F59	s	> 
+cell	A60	s	c59
+cell	B60	s	Variants
+cell	C60	s	0.1
+cell	D60	s	0.1
+cell	E60	s	Decimal
+cell	F60	s	> 
+cell	A61	s	c60
+cell	B61	s	Variants
+cell	C61	s	0.3
+cell	D61	s	0.3
+cell	E61	s	Decimal
+cell	F61	s	> 
+cell	A62	s	c61
+cell	B62	s	Variants
+cell	C62	s	1.1
+cell	D62	s	1.1000001
+cell	E62	s	Decimal
+cell	F62	s	< 
+cell	A63	s	c62
+cell	B63	s	Variants
+cell	C63	s	16777216
+cell	D63	s	16777217
+cell	E63	s	Decimal
+cell	F63	s	< 
+cell	A64	s	c63
+cell	B64	s	Variants
+cell	C64	s	2.5
+cell	D64	s	2.5
+cell	E64	s	Decimal
+cell	F64	s	= =
+cell	A65	s	c64
+cell	B65	s	Variants
+cell	C65	s	-0.7
+cell	D65	s	-0.7
+cell	E65	s	Decimal
+cell	F65	s	> 
+cell	A66	s	c65
+cell	B66	s	Variants
+cell	C66	s	0.00004
+cell	D66	s	0.00004
+cell	E66	s	Decimal
+cell	F66	s	< 
+cell	A67	s	c66
+cell	B67	s	Variants
+cell	C67	s	123456.789
+cell	D67	s	123456.789
+cell	E67	s	Decimal
+cell	F67	s	> 
+cell	A68	s	c67
+cell	B68	s	Variants
+cell	C68	s	0.1
+cell	D68	s	0.1
+cell	E68	s	Empty
+cell	F68	s	> 
+cell	A69	s	c68
+cell	B69	s	Variants
+cell	C69	s	0.3
+cell	D69	s	0.3
+cell	E69	s	Empty
+cell	F69	s	> 
+cell	A70	s	c69
+cell	B70	s	Variants
+cell	C70	s	1.1
+cell	D70	s	1.1000001
+cell	E70	s	Empty
+cell	F70	s	> 
+cell	A71	s	c70
+cell	B71	s	Variants
+cell	C71	s	16777216
+cell	D71	s	16777217
+cell	E71	s	Empty
+cell	F71	s	> 
+cell	A72	s	c71
+cell	B72	s	Variants
+cell	C72	s	2.5
+cell	D72	s	2.5
+cell	E72	s	Empty
+cell	F72	s	> 
+cell	A73	s	c72
+cell	B73	s	Variants
+cell	C73	s	-0.7
+cell	D73	s	-0.7
+cell	E73	s	Empty
+cell	F73	s	< 
+cell	A74	s	c73
+cell	B74	s	Variants
+cell	C74	s	0.00004
+cell	D74	s	0.00004
+cell	E74	s	Empty
+cell	F74	s	> 
+cell	A75	s	c74
+cell	B75	s	Variants
+cell	C75	s	123456.789
+cell	D75	s	123456.789
+cell	E75	s	Empty
+cell	F75	s	> 
+cell	A76	s	c75
+cell	B76	s	Declared
+cell	C76	s	0.1
+cell	D76	s	0.1
+cell	E76	s	Double
+cell	F76	s	= =|= =
+cell	A77	s	c76
+cell	B77	s	Declared
+cell	C77	s	0.3
+cell	D77	s	0.3
+cell	E77	s	Double
+cell	F77	s	= =|= =
+cell	A78	s	c77
+cell	B78	s	Declared
+cell	C78	s	1.1
+cell	D78	s	1.1000001
+cell	E78	s	Double
+cell	F78	s	< |< 
+cell	A79	s	c78
+cell	B79	s	Declared
+cell	C79	s	16777216
+cell	D79	s	16777217
+cell	E79	s	Double
+cell	F79	s	= =|= =
+cell	A80	s	c79
+cell	B80	s	Declared
+cell	C80	s	2.5
+cell	D80	s	2.5
+cell	E80	s	Double
+cell	F80	s	= =|= =
+cell	A81	s	c80
+cell	B81	s	Declared
+cell	C81	s	-0.7
+cell	D81	s	-0.7
+cell	E81	s	Double
+cell	F81	s	= =|= =
+cell	A82	s	c81
+cell	B82	s	Declared
+cell	C82	s	0.00004
+cell	D82	s	0.00004
+cell	E82	s	Double
+cell	F82	s	= =|= =
+cell	A83	s	c82
+cell	B83	s	Declared
+cell	C83	s	123456.789
+cell	D83	s	123456.789
+cell	E83	s	Double
+cell	F83	s	= =|= =
+cell	A84	s	c83
+cell	B84	s	Declared
+cell	C84	s	0.1
+cell	D84	s	0.1
+cell	E84	s	Currency
+cell	F84	s	= =|= =
+cell	A85	s	c84
+cell	B85	s	Declared
+cell	C85	s	0.3
+cell	D85	s	0.3
+cell	E85	s	Currency
+cell	F85	s	= =|= =
+cell	A86	s	c85
+cell	B86	s	Declared
+cell	C86	s	1.1
+cell	D86	s	1.1000001
+cell	E86	s	Currency
+cell	F86	s	= =|= =
+cell	A87	s	c86
+cell	B87	s	Declared
+cell	C87	s	16777216
+cell	D87	s	16777217
+cell	E87	s	Currency
+cell	F87	s	< |< 
+cell	A88	s	c87
+cell	B88	s	Declared
+cell	C88	s	2.5
+cell	D88	s	2.5
+cell	E88	s	Currency
+cell	F88	s	= =|= =
+cell	A89	s	c88
+cell	B89	s	Declared
+cell	C89	s	-0.7
+cell	D89	s	-0.7
+cell	E89	s	Currency
+cell	F89	s	= =|= =
+cell	A90	s	c89
+cell	B90	s	Declared
+cell	C90	s	0.00004
+cell	D90	s	0.00004
+cell	E90	s	Currency
+cell	F90	s	= =|= =
+cell	A91	s	c90
+cell	B91	s	Declared
+cell	C91	s	123456.789
+cell	D91	s	123456.789
+cell	E91	s	Currency
+cell	F91	s	> |> 
+cell	A92	s	c91
+cell	B92	s	Declared
+cell	C92	s	0.1
+cell	D92	s	0.1
+cell	E92	s	Date
+cell	F92	s	> |= =
+cell	A93	s	c92
+cell	B93	s	Declared
+cell	C93	s	0.3
+cell	D93	s	0.3
+cell	E93	s	Date
+cell	F93	s	> |= =
+cell	A94	s	c93
+cell	B94	s	Declared
+cell	C94	s	1.1
+cell	D94	s	1.1000001
+cell	E94	s	Date
+cell	F94	s	< |< 
+cell	A95	s	c94
+cell	B95	s	Declared
+cell	C95	s	2.5
+cell	D95	s	2.5
+cell	E95	s	Date
+cell	F95	s	= =|= =
+cell	A96	s	c95
+cell	B96	s	Declared
+cell	C96	s	-0.7
+cell	D96	s	-0.7
+cell	E96	s	Date
+cell	F96	s	> |= =
+cell	A97	s	c96
+cell	B97	s	Declared
+cell	C97	s	0.00004
+cell	D97	s	0.00004
+cell	E97	s	Date
+cell	F97	s	< |= =
+cell	A98	s	c97
+cell	B98	s	Declared
+cell	C98	s	123456.789
+cell	D98	s	123456.789
+cell	E98	s	Date
+cell	F98	s	> |= =
+cell	A99	s	c98
+cell	B99	s	Declared
+cell	C99	s	0.1
+cell	D99	s	0.1
+cell	E99	s	Long
+cell	F99	s	> |> 
+cell	A100	s	c99
+cell	B100	s	Declared
+cell	C100	s	0.3
+cell	D100	s	0.3
+cell	E100	s	Long
+cell	F100	s	> |> 
+cell	A101	s	c100
+cell	B101	s	Declared
+cell	C101	s	1.1
+cell	D101	s	1.1000001
+cell	E101	s	Long
+cell	F101	s	> |> 
+cell	A102	s	c101
+cell	B102	s	Declared
+cell	C102	s	16777216
+cell	D102	s	16777217
+cell	E102	s	Long
+cell	F102	s	< |< 
+cell	A103	s	c102
+cell	B103	s	Declared
+cell	C103	s	2.5
+cell	D103	s	2.5
+cell	E103	s	Long
+cell	F103	s	> |> 
+cell	A104	s	c103
+cell	B104	s	Declared
+cell	C104	s	-0.7
+cell	D104	s	-0.7
+cell	E104	s	Long
+cell	F104	s	> |> 
+cell	A105	s	c104
+cell	B105	s	Declared
+cell	C105	s	0.00004
+cell	D105	s	0.00004
+cell	E105	s	Long
+cell	F105	s	> |> 
+cell	A106	s	c105
+cell	B106	s	Declared
+cell	C106	s	123456.789
+cell	D106	s	123456.789
+cell	E106	s	Long
+cell	F106	s	< |< 
+cell	A107	s	c106
+cell	B107	s	Declared
+cell	C107	s	0.1
+cell	D107	s	0.1
+cell	E107	s	LongLong
+cell	F107	s	> |> 
+cell	A108	s	c107
+cell	B108	s	Declared
+cell	C108	s	0.3
+cell	D108	s	0.3
+cell	E108	s	LongLong
+cell	F108	s	> |> 
+cell	A109	s	c108
+cell	B109	s	Declared
+cell	C109	s	1.1
+cell	D109	s	1.1000001
+cell	E109	s	LongLong
+cell	F109	s	> |> 
+cell	A110	s	c109
+cell	B110	s	Declared
+cell	C110	s	16777216
+cell	D110	s	16777217
+cell	E110	s	LongLong
+cell	F110	s	< |< 
+cell	A111	s	c110
+cell	B111	s	Declared
+cell	C111	s	2.5
+cell	D111	s	2.5
+cell	E111	s	LongLong
+cell	F111	s	> |> 
+cell	A112	s	c111
+cell	B112	s	Declared
+cell	C112	s	-0.7
+cell	D112	s	-0.7
+cell	E112	s	LongLong
+cell	F112	s	> |> 
+cell	A113	s	c112
+cell	B113	s	Declared
+cell	C113	s	0.00004
+cell	D113	s	0.00004
+cell	E113	s	LongLong
+cell	F113	s	> |> 
+cell	A114	s	c113
+cell	B114	s	Declared
+cell	C114	s	123456.789
+cell	D114	s	123456.789
+cell	E114	s	LongLong
+cell	F114	s	< |< 
+cell	A115	s	c114
+cell	B115	s	Declared
+cell	C115	s	0.1
+cell	D115	s	0.1
+cell	E115	s	String
+cell	F115	s	= =|= =
+cell	A116	s	c115
+cell	B116	s	Declared
+cell	C116	s	0.3
+cell	D116	s	0.3
+cell	E116	s	String
+cell	F116	s	= =|= =
+cell	A117	s	c116
+cell	B117	s	Declared
+cell	C117	s	1.1
+cell	D117	s	1.1000001
+cell	E117	s	String
+cell	F117	s	< |< 
+cell	A118	s	c117
+cell	B118	s	Declared
+cell	C118	s	16777216
+cell	D118	s	16777217
+cell	E118	s	String
+cell	F118	s	= =|< 
+cell	A119	s	c118
+cell	B119	s	Declared
+cell	C119	s	2.5
+cell	D119	s	2.5
+cell	E119	s	String
+cell	F119	s	= =|= =
+cell	A120	s	c119
+cell	B120	s	Declared
+cell	C120	s	-0.7
+cell	D120	s	-0.7
+cell	E120	s	String
+cell	F120	s	= =|= =
+cell	A121	s	c120
+cell	B121	s	Declared
+cell	C121	s	0.00004
+cell	D121	s	0.00004
+cell	E121	s	String
+cell	F121	s	= =|= =
+cell	A122	s	c121
+cell	B122	s	Declared
+cell	C122	s	123456.789
+cell	D122	s	123456.789
+cell	E122	s	String
+cell	F122	s	= =|> 
+cell	A123	s	c122
+cell	B123	s	Declared
+cell	C123	s	0.1
+cell	D123	s	0.1
+cell	E123	s	Boolean
+cell	F123	s	> |> 
+cell	A124	s	c123
+cell	B124	s	Declared
+cell	C124	s	0.3
+cell	D124	s	0.3
+cell	E124	s	Boolean
+cell	F124	s	> |> 
+cell	A125	s	c124
+cell	B125	s	Declared
+cell	C125	s	1.1
+cell	D125	s	1.1000001
+cell	E125	s	Boolean
+cell	F125	s	> |> 
+cell	A126	s	c125
+cell	B126	s	Declared
+cell	C126	s	16777216
+cell	D126	s	16777217
+cell	E126	s	Boolean
+cell	F126	s	> |> 
+cell	A127	s	c126
+cell	B127	s	Declared
+cell	C127	s	2.5
+cell	D127	s	2.5
+cell	E127	s	Boolean
+cell	F127	s	> |> 
+cell	A128	s	c127
+cell	B128	s	Declared
+cell	C128	s	-0.7
+cell	D128	s	-0.7
+cell	E128	s	Boolean
+cell	F128	s	> |> 
+cell	A129	s	c128
+cell	B129	s	Declared
+cell	C129	s	0.00004
+cell	D129	s	0.00004
+cell	E129	s	Boolean
+cell	F129	s	> |> 
+cell	A130	s	c129
+cell	B130	s	Declared
+cell	C130	s	123456.789
+cell	D130	s	123456.789
+cell	E130	s	Boolean
+cell	F130	s	> |> 
+cell	A131	s	c130
+cell	B131	s	Declared
+cell	C131	s	0.1
+cell	D131	s	0.1
+cell	E131	s	Byte
+cell	F131	s	> |> 
+cell	A132	s	c131
+cell	B132	s	Declared
+cell	C132	s	0.3
+cell	D132	s	0.3
+cell	E132	s	Byte
+cell	F132	s	> |> 
+cell	A133	s	c132
+cell	B133	s	Declared
+cell	C133	s	2.5
+cell	D133	s	2.5
+cell	E133	s	Byte
+cell	F133	s	> |> 
+cell	A134	s	c133
+cell	B134	s	Declared
+cell	C134	s	0.1
+cell	D134	s	0.1
+cell	E134	s	Decimal
+cell	F134	s	> 
+cell	A135	s	c134
+cell	B135	s	Declared
+cell	C135	s	0.3
+cell	D135	s	0.3
+cell	E135	s	Decimal
+cell	F135	s	> 
+cell	A136	s	c135
+cell	B136	s	Declared
+cell	C136	s	1.1
+cell	D136	s	1.1000001
+cell	E136	s	Decimal
+cell	F136	s	< 
+cell	A137	s	c136
+cell	B137	s	Declared
+cell	C137	s	16777216
+cell	D137	s	16777217
+cell	E137	s	Decimal
+cell	F137	s	< 
+cell	A138	s	c137
+cell	B138	s	Declared
+cell	C138	s	2.5
+cell	D138	s	2.5
+cell	E138	s	Decimal
+cell	F138	s	= =
+cell	A139	s	c138
+cell	B139	s	Declared
+cell	C139	s	-0.7
+cell	D139	s	-0.7
+cell	E139	s	Decimal
+cell	F139	s	> 
+cell	A140	s	c139
+cell	B140	s	Declared
+cell	C140	s	0.00004
+cell	D140	s	0.00004
+cell	E140	s	Decimal
+cell	F140	s	< 
+cell	A141	s	c140
+cell	B141	s	Declared
+cell	C141	s	123456.789
+cell	D141	s	123456.789
+cell	E141	s	Decimal
+cell	F141	s	> 
+cell	A142	s	c141
+cell	B142	s	Declared
+cell	C142	s	0.1
+cell	D142	s	0.1
+cell	E142	s	Empty
+cell	F142	s	> 
+cell	A143	s	c142
+cell	B143	s	Declared
+cell	C143	s	0.3
+cell	D143	s	0.3
+cell	E143	s	Empty
+cell	F143	s	> 
+cell	A144	s	c143
+cell	B144	s	Declared
+cell	C144	s	1.1
+cell	D144	s	1.1000001
+cell	E144	s	Empty
+cell	F144	s	> 
+cell	A145	s	c144
+cell	B145	s	Declared
+cell	C145	s	16777216
+cell	D145	s	16777217
+cell	E145	s	Empty
+cell	F145	s	> 
+cell	A146	s	c145
+cell	B146	s	Declared
+cell	C146	s	2.5
+cell	D146	s	2.5
+cell	E146	s	Empty
+cell	F146	s	> 
+cell	A147	s	c146
+cell	B147	s	Declared
+cell	C147	s	-0.7
+cell	D147	s	-0.7
+cell	E147	s	Empty
+cell	F147	s	< 
+cell	A148	s	c147
+cell	B148	s	Declared
+cell	C148	s	0.00004
+cell	D148	s	0.00004
+cell	E148	s	Empty
+cell	F148	s	> 
+cell	A149	s	c148
+cell	B149	s	Declared
+cell	C149	s	123456.789
+cell	D149	s	123456.789
+cell	E149	s	Empty
+cell	F149	s	> 
+cell	A150	s	c149
+cell	B150	s	Variants
+cell	C150	s	1E+20
+cell	D150	s	1E+20
+cell	E150	s	Double
+cell	F150	s	= =
+cell	A151	s	c150
+cell	B151	s	Declared
+cell	C151	s	1E+20
+cell	D151	s	1E+20
+cell	E151	s	Double
+cell	F151	s	= =|= =
+cell	A152	s	c151
+cell	B152	s	Variants
+cell	C152	s	1E+20
+cell	D152	s	1E+300
+cell	E152	s	Double
+cell	F152	s	< 
+cell	A153	s	c152
+cell	B153	s	Declared
+cell	C153	s	1E+20
+cell	D153	s	1E+300
+cell	E153	s	Double
+cell	F153	s	< |< 
+cell	A154	s	c153
+cell	B154	s	Variants
+cell	C154	s	3.4E+38
+cell	D154	s	-1E+300
+cell	E154	s	Double
+cell	F154	s	> 
+cell	A155	s	c154
+cell	B155	s	Declared
+cell	C155	s	3.4E+38
+cell	D155	s	-1E+300
+cell	E155	s	Double
+cell	F155	s	> |> 
+cell	A156	s	c155
+cell	B156	s	Declared
+cell	C156	s	1E+20
+cell	D156	s	5
+cell	E156	s	Currency
+cell	F156	s	> |> 
+cell	A157	s	c156
+cell	B157	s	Variants
+cell	C157	s	1E+20
+cell	D157	s	5
+cell	E157	s	Currency
+cell	F157	s	> 
+cell	A158	s	c157
+cell	B158	s	Expressions
+cell	C158	n	0.1
+cell	D158	n	0.1
+cell	E158	s	TrueFalseTrueFalseTrueTrueTrueTrueTrueFalse
+cell	A159	s	c158
+cell	B159	s	Expressions
+cell	C159	n	0.175
+cell	D159	n	0.175
+cell	E159	s	TrueFalseTrueFalseTrueTrueTrueTrueTrueFalse
+cell	A160	s	c159
+cell	B160	s	Expressions
+cell	C160	n	0.3
+cell	D160	n	0.3
+cell	E160	s	TrueFalseTrueTrueTrueTrueTrueTrueTrueFalse
+cell	A161	s	c160
+cell	B161	s	Expressions
+cell	C161	n	2.5
+cell	D161	n	2.5
+cell	E161	s	TrueFalseTrueTrueTrueTrueTrueTrueTrueTrue
+cell	A162	s	c161
+cell	B162	s	Expressions
+cell	C162	n	1234.56
+cell	D162	n	1234.56
+cell	E162	s	TrueFalseTrueFalseTrueTrueFalseTrueTrueFalse
+cell	A163	s	c162
+cell	B163	s	Chosen
+cell	C163	n	0.1
+cell	D163	n	0.1
+cell	E163	s	single, double
+cell	F163	s	same
+cell	A164	s	c163
+cell	B164	s	Chosen
+cell	C164	n	0.3
+cell	D164	n	0.3
+cell	E164	s	single, double
+cell	F164	s	same
+cell	A165	s	c164
+cell	B165	s	Chosen
+cell	C165	n	2.5
+cell	D165	n	2.5
+cell	E165	s	single, double
+cell	F165	s	same
+cell	A166	s	c165
+cell	B166	s	Chosen
+cell	C166	n	0.1
+cell	D166	n	0.1
+cell	E166	s	double, single
+cell	F166	s	other
+cell	A167	s	c166
+cell	B167	s	Chosen
+cell	C167	n	0.3
+cell	D167	n	0.3
+cell	E167	s	double, single
+cell	F167	s	other
+cell	A168	s	c167
+cell	B168	s	Chosen
+cell	C168	n	2.5
+cell	D168	n	2.5
+cell	E168	s	double, single
+cell	F168	s	same
+cell	A169	s	c168
+cell	B169	s	Chosen
+cell	C169	n	0.1
+cell	D169	n	0.1
+cell	E169	s	variant, double
+cell	F169	s	same
+cell	A170	s	c169
+cell	B170	s	Chosen
+cell	C170	n	0.3
+cell	D170	n	0.3
+cell	E170	s	variant, double
+cell	F170	s	same
+cell	A171	s	c170
+cell	B171	s	Chosen
+cell	C171	n	2.5
+cell	D171	n	2.5
+cell	E171	s	variant, double
+cell	F171	s	same
+cell	A172	s	c171
+cell	B172	s	Chosen
+cell	C172	n	0.1
+cell	D172	n	0.1
+cell	E172	s	variant, single
+cell	F172	s	same
+cell	A173	s	c172
+cell	B173	s	Chosen
+cell	C173	n	0.3
+cell	D173	n	0.3
+cell	E173	s	variant, single
+cell	F173	s	same
+cell	A174	s	c173
+cell	B174	s	Chosen
+cell	C174	n	2.5
+cell	D174	n	2.5
+cell	E174	s	variant, single
+cell	F174	s	same
+cell	A175	s	c174
+cell	B175	s	Chosen
+cell	C175	n	0.1
+cell	D175	n	0.1
+cell	E175	s	single, variant
+cell	F175	s	same
+cell	A176	s	c175
+cell	B176	s	Chosen
+cell	C176	n	0.3
+cell	D176	n	0.3
+cell	E176	s	single, variant
+cell	F176	s	same
+cell	A177	s	c176
+cell	B177	s	Chosen
+cell	C177	n	2.5
+cell	D177	n	2.5
+cell	E177	s	single, variant
+cell	F177	s	same
+cell	A178	s	c177
+cell	B178	s	Chosen
+cell	C178	n	0.1
+cell	D178	n	0.1
+cell	E178	s	double, variant
+cell	F178	s	other
+cell	A179	s	c178
+cell	B179	s	Chosen
+cell	C179	n	0.3
+cell	D179	n	0.3
+cell	E179	s	double, variant
+cell	F179	s	other
+cell	A180	s	c179
+cell	B180	s	Chosen
+cell	C180	n	2.5
+cell	D180	n	2.5
+cell	E180	s	double, variant
+cell	F180	s	same
+cell	A181	s	c180
+cell	B181	s	Chosen
+cell	C181	n	0.1
+cell	D181	n	0.1
+cell	E181	s	variants
+cell	F181	s	same
+cell	A182	s	c181
+cell	B182	s	Chosen
+cell	C182	n	0.3
+cell	D182	n	0.3
+cell	E182	s	variants
+cell	F182	s	same
+cell	A183	s	c182
+cell	B183	s	Chosen
+cell	C183	n	2.5
+cell	D183	n	2.5
+cell	E183	s	variants
+cell	F183	s	same
+cell	A184	s	c183
+cell	B184	s	Chosen
+cell	C184	n	0.1
+cell	D184	n	0.1
+cell	E184	s	to
+cell	F184	s	same
+cell	A185	s	c184
+cell	B185	s	Chosen
+cell	C185	n	0.3
+cell	D185	n	0.3
+cell	E185	s	to
+cell	F185	s	same
+cell	A186	s	c185
+cell	B186	s	Chosen
+cell	C186	n	2.5
+cell	D186	n	2.5
+cell	E186	s	to
+cell	F186	s	same
+cell	A187	s	c186
+cell	B187	s	Chosen
+cell	C187	n	0.1
+cell	D187	n	0.1
+cell	E187	s	double to
+cell	F187	s	other
+cell	A188	s	c187
+cell	B188	s	Chosen
+cell	C188	n	0.3
+cell	D188	n	0.3
+cell	E188	s	double to
+cell	F188	s	other
+cell	A189	s	c188
+cell	B189	s	Chosen
+cell	C189	n	2.5
+cell	D189	n	2.5
+cell	E189	s	double to
+cell	F189	s	same
+cell	A190	s	c189
+cell	B190	s	Chosen
+cell	C190	n	0.1
+cell	D190	n	0.1
+cell	E190	s	is
+cell	F190	s	other
+cell	A191	s	c190
+cell	B191	s	Chosen
+cell	C191	n	0.3
+cell	D191	n	0.3
+cell	E191	s	is
+cell	F191	s	other
+cell	A192	s	c191
+cell	B192	s	Chosen
+cell	C192	n	2.5
+cell	D192	n	2.5
+cell	E192	s	is
+cell	F192	s	other
+cell	A193	s	c192
+cell	B193	s	Chosen
+cell	C193	n	0.1
+cell	D193	n	0.1
+cell	E193	s	double is
+cell	F193	s	less
+cell	A194	s	c193
+cell	B194	s	Chosen
+cell	C194	n	0.3
+cell	D194	n	0.3
+cell	E194	s	double is
+cell	F194	s	less
+cell	A195	s	c194
+cell	B195	s	Chosen
+cell	C195	n	2.5
+cell	D195	n	2.5
+cell	E195	s	double is
+cell	F195	s	other
+cell	A196	s	c195
+cell	B196	s	Chosen
+cell	C196	n	0.1
+cell	D196	n	0.1
+cell	E196	s	expression
+cell	F196	s	other
+cell	A197	s	c196
+cell	B197	s	Chosen
+cell	C197	n	0.3
+cell	D197	n	0.3
+cell	E197	s	expression
+cell	F197	s	other
+cell	A198	s	c197
+cell	B198	s	Chosen
+cell	C198	n	2.5
+cell	D198	n	2.5
+cell	E198	s	expression
+cell	F198	s	same
+cell	A199	s	c198
+cell	B199	s	Chosen
+cell	C199	n	0.1
+cell	D199	n	0.1
+cell	E199	s	literal
+cell	F199	s	0.1
+cell	A200	s	c199
+cell	B200	s	Chosen
+cell	C200	n	0.3
+cell	D200	n	0.3
+cell	E200	s	literal
+cell	F200	s	0.3
+cell	A201	s	c200
+cell	B201	s	Chosen
+cell	C201	n	2.5
+cell	D201	n	2.5
+cell	E201	s	literal
+cell	F201	s	other
+sheet	Data	1	3
+cell	A1	n	0.1
+cell	B1	n	0.3
+cell	C1	n	1.1
+case	c1	F2	Variants(C2,D2,E2)	s	= =
+case	c2	F3	Variants(C3,D3,E3)	s	= =
+case	c3	F4	Variants(C4,D4,E4)	s	< 
+case	c4	F5	Variants(C5,D5,E5)	s	= =
+case	c5	F6	Variants(C6,D6,E6)	s	= =
+case	c6	F7	Variants(C7,D7,E7)	s	= =
+case	c7	F8	Variants(C8,D8,E8)	s	= =
+case	c8	F9	Variants(C9,D9,E9)	s	= =
+case	c9	F10	Variants(C10,D10,E10)	s	= =
+case	c10	F11	Variants(C11,D11,E11)	s	= =
+case	c11	F12	Variants(C12,D12,E12)	s	= =
+case	c12	F13	Variants(C13,D13,E13)	s	< 
+case	c13	F14	Variants(C14,D14,E14)	s	= =
+case	c14	F15	Variants(C15,D15,E15)	s	= =
+case	c15	F16	Variants(C16,D16,E16)	s	= =
+case	c16	F17	Variants(C17,D17,E17)	s	> 
+case	c17	F18	Variants(C18,D18,E18)	s	= =
+case	c18	F19	Variants(C19,D19,E19)	s	= =
+case	c19	F20	Variants(C20,D20,E20)	s	< 
+case	c20	F21	Variants(C21,D21,E21)	s	= =
+case	c21	F22	Variants(C22,D22,E22)	s	= =
+case	c22	F23	Variants(C23,D23,E23)	s	= =
+case	c23	F24	Variants(C24,D24,E24)	s	= =
+case	c24	F25	Variants(C25,D25,E25)	s	> 
+case	c25	F26	Variants(C26,D26,E26)	s	> 
+case	c26	F27	Variants(C27,D27,E27)	s	> 
+case	c27	F28	Variants(C28,D28,E28)	s	< 
+case	c28	F29	Variants(C29,D29,E29)	s	> 
+case	c29	F30	Variants(C30,D30,E30)	s	> 
+case	c30	F31	Variants(C31,D31,E31)	s	> 
+case	c31	F32	Variants(C32,D32,E32)	s	< 
+case	c32	F33	Variants(C33,D33,E33)	s	> 
+case	c33	F34	Variants(C34,D34,E34)	s	> 
+case	c34	F35	Variants(C35,D35,E35)	s	> 
+case	c35	F36	Variants(C36,D36,E36)	s	< 
+case	c36	F37	Variants(C37,D37,E37)	s	> 
+case	c37	F38	Variants(C38,D38,E38)	s	> 
+case	c38	F39	Variants(C39,D39,E39)	s	> 
+case	c39	F40	Variants(C40,D40,E40)	s	< 
+case	c40	F41	Variants(C41,D41,E41)	s	< 
+case	c41	F42	Variants(C42,D42,E42)	s	< 
+case	c42	F43	Variants(C43,D43,E43)	s	< 
+case	c43	F44	Variants(C44,D44,E44)	s	< 
+case	c44	F45	Variants(C45,D45,E45)	s	< 
+case	c45	F46	Variants(C46,D46,E46)	s	< 
+case	c46	F47	Variants(C47,D47,E47)	s	< 
+case	c47	F48	Variants(C48,D48,E48)	s	< 
+case	c48	F49	Variants(C49,D49,E49)	s	> 
+case	c49	F50	Variants(C50,D50,E50)	s	> 
+case	c50	F51	Variants(C51,D51,E51)	s	> 
+case	c51	F52	Variants(C52,D52,E52)	s	> 
+case	c52	F53	Variants(C53,D53,E53)	s	> 
+case	c53	F54	Variants(C54,D54,E54)	s	> 
+case	c54	F55	Variants(C55,D55,E55)	s	> 
+case	c55	F56	Variants(C56,D56,E56)	s	> 
+case	c56	F57	Variants(C57,D57,E57)	s	> 
+case	c57	F58	Variants(C58,D58,E58)	s	> 
+case	c58	F59	Variants(C59,D59,E59)	s	> 
+case	c59	F60	Variants(C60,D60,E60)	s	> 
+case	c60	F61	Variants(C61,D61,E61)	s	> 
+case	c61	F62	Variants(C62,D62,E62)	s	< 
+case	c62	F63	Variants(C63,D63,E63)	s	< 
+case	c63	F64	Variants(C64,D64,E64)	s	= =
+case	c64	F65	Variants(C65,D65,E65)	s	> 
+case	c65	F66	Variants(C66,D66,E66)	s	< 
+case	c66	F67	Variants(C67,D67,E67)	s	> 
+case	c67	F68	Variants(C68,D68,E68)	s	> 
+case	c68	F69	Variants(C69,D69,E69)	s	> 
+case	c69	F70	Variants(C70,D70,E70)	s	> 
+case	c70	F71	Variants(C71,D71,E71)	s	> 
+case	c71	F72	Variants(C72,D72,E72)	s	> 
+case	c72	F73	Variants(C73,D73,E73)	s	< 
+case	c73	F74	Variants(C74,D74,E74)	s	> 
+case	c74	F75	Variants(C75,D75,E75)	s	> 
+case	c75	F76	Declared(C76,D76,E76)	s	= =|= =
+case	c76	F77	Declared(C77,D77,E77)	s	= =|= =
+case	c77	F78	Declared(C78,D78,E78)	s	< |< 
+case	c78	F79	Declared(C79,D79,E79)	s	= =|= =
+case	c79	F80	Declared(C80,D80,E80)	s	= =|= =
+case	c80	F81	Declared(C81,D81,E81)	s	= =|= =
+case	c81	F82	Declared(C82,D82,E82)	s	= =|= =
+case	c82	F83	Declared(C83,D83,E83)	s	= =|= =
+case	c83	F84	Declared(C84,D84,E84)	s	= =|= =
+case	c84	F85	Declared(C85,D85,E85)	s	= =|= =
+case	c85	F86	Declared(C86,D86,E86)	s	= =|= =
+case	c86	F87	Declared(C87,D87,E87)	s	< |< 
+case	c87	F88	Declared(C88,D88,E88)	s	= =|= =
+case	c88	F89	Declared(C89,D89,E89)	s	= =|= =
+case	c89	F90	Declared(C90,D90,E90)	s	= =|= =
+case	c90	F91	Declared(C91,D91,E91)	s	> |> 
+case	c91	F92	Declared(C92,D92,E92)	s	> |= =
+case	c92	F93	Declared(C93,D93,E93)	s	> |= =
+case	c93	F94	Declared(C94,D94,E94)	s	< |< 
+case	c94	F95	Declared(C95,D95,E95)	s	= =|= =
+case	c95	F96	Declared(C96,D96,E96)	s	> |= =
+case	c96	F97	Declared(C97,D97,E97)	s	< |= =
+case	c97	F98	Declared(C98,D98,E98)	s	> |= =
+case	c98	F99	Declared(C99,D99,E99)	s	> |> 
+case	c99	F100	Declared(C100,D100,E100)	s	> |> 
+case	c100	F101	Declared(C101,D101,E101)	s	> |> 
+case	c101	F102	Declared(C102,D102,E102)	s	< |< 
+case	c102	F103	Declared(C103,D103,E103)	s	> |> 
+case	c103	F104	Declared(C104,D104,E104)	s	> |> 
+case	c104	F105	Declared(C105,D105,E105)	s	> |> 
+case	c105	F106	Declared(C106,D106,E106)	s	< |< 
+case	c106	F107	Declared(C107,D107,E107)	s	> |> 
+case	c107	F108	Declared(C108,D108,E108)	s	> |> 
+case	c108	F109	Declared(C109,D109,E109)	s	> |> 
+case	c109	F110	Declared(C110,D110,E110)	s	< |< 
+case	c110	F111	Declared(C111,D111,E111)	s	> |> 
+case	c111	F112	Declared(C112,D112,E112)	s	> |> 
+case	c112	F113	Declared(C113,D113,E113)	s	> |> 
+case	c113	F114	Declared(C114,D114,E114)	s	< |< 
+case	c114	F115	Declared(C115,D115,E115)	s	= =|= =
+case	c115	F116	Declared(C116,D116,E116)	s	= =|= =
+case	c116	F117	Declared(C117,D117,E117)	s	< |< 
+case	c117	F118	Declared(C118,D118,E118)	s	= =|< 
+case	c118	F119	Declared(C119,D119,E119)	s	= =|= =
+case	c119	F120	Declared(C120,D120,E120)	s	= =|= =
+case	c120	F121	Declared(C121,D121,E121)	s	= =|= =
+case	c121	F122	Declared(C122,D122,E122)	s	= =|> 
+case	c122	F123	Declared(C123,D123,E123)	s	> |> 
+case	c123	F124	Declared(C124,D124,E124)	s	> |> 
+case	c124	F125	Declared(C125,D125,E125)	s	> |> 
+case	c125	F126	Declared(C126,D126,E126)	s	> |> 
+case	c126	F127	Declared(C127,D127,E127)	s	> |> 
+case	c127	F128	Declared(C128,D128,E128)	s	> |> 
+case	c128	F129	Declared(C129,D129,E129)	s	> |> 
+case	c129	F130	Declared(C130,D130,E130)	s	> |> 
+case	c130	F131	Declared(C131,D131,E131)	s	> |> 
+case	c131	F132	Declared(C132,D132,E132)	s	> |> 
+case	c132	F133	Declared(C133,D133,E133)	s	> |> 
+case	c133	F134	Declared(C134,D134,E134)	s	> 
+case	c134	F135	Declared(C135,D135,E135)	s	> 
+case	c135	F136	Declared(C136,D136,E136)	s	< 
+case	c136	F137	Declared(C137,D137,E137)	s	< 
+case	c137	F138	Declared(C138,D138,E138)	s	= =
+case	c138	F139	Declared(C139,D139,E139)	s	> 
+case	c139	F140	Declared(C140,D140,E140)	s	< 
+case	c140	F141	Declared(C141,D141,E141)	s	> 
+case	c141	F142	Declared(C142,D142,E142)	s	> 
+case	c142	F143	Declared(C143,D143,E143)	s	> 
+case	c143	F144	Declared(C144,D144,E144)	s	> 
+case	c144	F145	Declared(C145,D145,E145)	s	> 
+case	c145	F146	Declared(C146,D146,E146)	s	> 
+case	c146	F147	Declared(C147,D147,E147)	s	< 
+case	c147	F148	Declared(C148,D148,E148)	s	> 
+case	c148	F149	Declared(C149,D149,E149)	s	> 
+case	c149	F150	Variants(C150,D150,E150)	s	= =
+case	c150	F151	Declared(C151,D151,E151)	s	= =|= =
+case	c151	F152	Variants(C152,D152,E152)	s	< 
+case	c152	F153	Declared(C153,D153,E153)	s	< |< 
+case	c153	F154	Variants(C154,D154,E154)	s	> 
+case	c154	F155	Declared(C155,D155,E155)	s	> |> 
+case	c155	F156	Declared(C156,D156,E156)	s	> |> 
+case	c156	F157	Variants(C157,D157,E157)	s	> 
+case	c157	E158	Expressions(C158,D158)	s	TrueFalseTrueFalseTrueTrueTrueTrueTrueFalse
+case	c158	E159	Expressions(C159,D159)	s	TrueFalseTrueFalseTrueTrueTrueTrueTrueFalse
+case	c159	E160	Expressions(C160,D160)	s	TrueFalseTrueTrueTrueTrueTrueTrueTrueFalse
+case	c160	E161	Expressions(C161,D161)	s	TrueFalseTrueTrueTrueTrueTrueTrueTrueTrue
+case	c161	E162	Expressions(C162,D162)	s	TrueFalseTrueFalseTrueTrueFalseTrueTrueFalse
+case	c162	F163	Chosen(C163,D163,E163)	s	same
+case	c163	F164	Chosen(C164,D164,E164)	s	same
+case	c164	F165	Chosen(C165,D165,E165)	s	same
+case	c165	F166	Chosen(C166,D166,E166)	s	other
+case	c166	F167	Chosen(C167,D167,E167)	s	other
+case	c167	F168	Chosen(C168,D168,E168)	s	same
+case	c168	F169	Chosen(C169,D169,E169)	s	same
+case	c169	F170	Chosen(C170,D170,E170)	s	same
+case	c170	F171	Chosen(C171,D171,E171)	s	same
+case	c171	F172	Chosen(C172,D172,E172)	s	same
+case	c172	F173	Chosen(C173,D173,E173)	s	same
+case	c173	F174	Chosen(C174,D174,E174)	s	same
+case	c174	F175	Chosen(C175,D175,E175)	s	same
+case	c175	F176	Chosen(C176,D176,E176)	s	same
+case	c176	F177	Chosen(C177,D177,E177)	s	same
+case	c177	F178	Chosen(C178,D178,E178)	s	other
+case	c178	F179	Chosen(C179,D179,E179)	s	other
+case	c179	F180	Chosen(C180,D180,E180)	s	same
+case	c180	F181	Chosen(C181,D181,E181)	s	same
+case	c181	F182	Chosen(C182,D182,E182)	s	same
+case	c182	F183	Chosen(C183,D183,E183)	s	same
+case	c183	F184	Chosen(C184,D184,E184)	s	same
+case	c184	F185	Chosen(C185,D185,E185)	s	same
+case	c185	F186	Chosen(C186,D186,E186)	s	same
+case	c186	F187	Chosen(C187,D187,E187)	s	other
+case	c187	F188	Chosen(C188,D188,E188)	s	other
+case	c188	F189	Chosen(C189,D189,E189)	s	same
+case	c189	F190	Chosen(C190,D190,E190)	s	other
+case	c190	F191	Chosen(C191,D191,E191)	s	other
+case	c191	F192	Chosen(C192,D192,E192)	s	other
+case	c192	F193	Chosen(C193,D193,E193)	s	less
+case	c193	F194	Chosen(C194,D194,E194)	s	less
+case	c194	F195	Chosen(C195,D195,E195)	s	other
+case	c195	F196	Chosen(C196,D196,E196)	s	other
+case	c196	F197	Chosen(C197,D197,E197)	s	other
+case	c197	F198	Chosen(C198,D198,E198)	s	same
+case	c198	F199	Chosen(C199,D199,E199)	s	0.1
+case	c199	F200	Chosen(C200,D200,E200)	s	0.3
+case	c200	F201	Chosen(C201,D201,E201)	s	other

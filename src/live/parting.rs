@@ -264,9 +264,7 @@ impl LiveSheet {
 
     /// An error for cells whose parts Excel puts in another way.
     fn check_parted(&self, from: Area, block: Area) -> VbaResult<()> {
-        let is_merged = self.book.state().sheets[self.at].merged
-            || self.book.shown_facts(|facts| facts.merged(self.name())).iter().any(|merged| meet(merged, &block) || meet(merged, &from));
-        if is_merged {
+        if self.book.has_merged_in(self.at, &block) || self.book.has_merged_in(self.at, &from) {
             return Err(refused("where cells are merged"));
         }
         let shown = self.book.hidden(self.at, |hidden| hidden.filtered_part(from));

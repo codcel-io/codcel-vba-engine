@@ -154,7 +154,7 @@ impl LiveWorkbook {
     }
 
     /// The sheet and address of the cells of `Rates[Price]`, or of a name, in a formula in the cell `at`.
-    fn cells_named(&self, text: &str, at: super::Place) -> Option<(String, String)> {
+    fn cells_named(&self, text: &str, (on, at): Key) -> Option<(String, String)> {
         let names = self.names();
         let (word, inside) = text.split_once('[').map_or((text, ""), |(word, rest)| (word, rest.strip_suffix(']').unwrap_or(rest)));
         if let Some(own) = names.tables.iter().find(|own| own.table.name.eq_ignore_ascii_case(word)) {
@@ -162,7 +162,7 @@ impl LiveWorkbook {
             let (first, last) = rows.unwrap_or((at.0, at.0));
             return Some((own.table.sheet.clone(), super::cut::place_of((first, columns.0, last, columns.1))));
         }
-        let own = names.get(&text.to_lowercase())?;
+        let own = names.cells_from(on, &text.to_lowercase())?;
         Some((self.tab(own.sheet).to_string(), super::cut::place_of(own.area)))
     }
 
@@ -208,7 +208,7 @@ impl Calculation {
                 continue;
             }
             // The cells of a table or a name are those it has now.
-            let named = book.cells_named(text, key.1);
+            let named = book.cells_named(text, key);
             // A cell of another sheet is asked of that sheet.
             let (name, cells) = match (&named, text.rsplit_once('!')) {
                 (Some((sheet, cells)), _) => (Some(sheet.clone()), cells.as_str()),

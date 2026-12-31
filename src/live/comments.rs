@@ -5,7 +5,7 @@ use super::moves::{failed, is_one};
 use super::protection::LOCKED;
 use super::special::found_in;
 use super::{within, Area, LiveSheet, LiveWorkbook, Place};
-use crate::cells::{CellFacts, Note};
+use crate::cells::{CellFacts, Link, Note};
 use crate::error::VbaResult;
 use std::collections::{BTreeMap, HashMap};
 use std::sync::PoisonError;
@@ -18,11 +18,40 @@ impl LiveWorkbook {
         self.shown_facts(|facts| facts.notes(self.sheets[sheet].name).to_vec())
     }
 
+    fn change_facts<T>(&self, change: impl FnOnce(&mut CellFacts) -> T) -> T {
+        change(self.shown.write().unwrap_or_else(PoisonError::into_inner).get_or_insert_with(|| self.facts.clone()))
+    }
+
     /// None for a sheet of which the comments aren't known.
     fn change_notes<T>(&self, sheet: usize, change: impl FnOnce(&mut Vec<(Place, Note)>) -> T) -> Option<T> {
-        let mut shown = self.shown.write().unwrap_or_else(PoisonError::into_inner);
-        let facts: &mut CellFacts = shown.get_or_insert_with(|| self.facts.clone());
-        facts.notes_mut(self.sheets[sheet].name).map(change)
+        self.change_facts(|facts| facts.notes_mut(self.sheets[sheet].name).map(change))
+    }
+
+    /// None for a sheet of which the hyperlinks aren't known.
+    pub(super) fn change_links<T>(&self, sheet: usize, change: impl FnOnce(&mut Vec<Link>) -> T) -> Option<T> {
+        self.change_facts(|facts| facts.links_mut(self.sheets[sheet].name).map(change))
+    }
+
+    /// The cells of `area` are emptied, and lose their hyperlinks.
+    pub(super) fn drop_links(&self, sheet: usize, area: Area) {
+        let meets = |a: &Area| a.0 <= area.2 && area.0 <= a.2 && a.1 <= area.3 && area.1 <= a.3;
+        if self.shown_facts(|facts| facts.links(self.sheets[sheet].name).iter().any(|link| meets(&link.area))) {
+            self.change_links(sheet, |links| links.retain(|link| !meets(&link.area)));
+        }
+    }
+
+    /// Cells are copied, moved, filled or sorted: which have a hyperlink isn't known where one of them has.
+    pub(super) fn forget_links(&self, sheet: usize, areas: &[Area]) {
+        let meets = |a: &Area, b: &Area| a.0 <= b.2 && b.0 <= a.2 && a.1 <= b.3 && b.1 <= a.3;
+        let has_one = self.shown_facts(|facts| facts.links(self.sheets[sheet].name).iter().any(|link| areas.iter().any(|area| meets(area, &link.area))));
+        self.state().linked |= has_one;
+    }
+
+    /// The data validation of cells changes, in a way that isn't followed.
+    pub(super) fn forget_rules(&self, sheet: usize, areas: &[Area]) {
+        if self.shown_facts(CellFacts::has_rules) {
+            self.change_facts(|facts| facts.forget_rules(self.sheets[sheet].name, areas));
+        }
     }
 
     /// The comments that cells get from others: `pairs` has where each comes from and goes to.
@@ -116,7 +145,9 @@ mod tests {
     fn with(check: impl Fn(&Variant) -> VbaResult<()>) {
         const CELLS: &[(u32, u32, SheetCell)] = &[(1, 1, SheetCell::Number(2.0)), (2, 1, SheetCell::Number(1.0))];
         let sheet = SavedSheet { name: "Data", cells: CELLS, live: &[(1, 1, 100, 100)], ..Default::default() };
-        let facts = CellFacts::read("sheet\tData\t-1\nnote\t2\t1\tsomeone\told\n");
+        let facts = CellFacts::read("sheet\tData\t-1\nnote\t2\t1\tsomeone\told\n\
+            rule\twhole\tstop\tbetween\t1111\t1\tA1\tPick\t\t\t\t2\t2\t5\t2\n\
+            rule\tlist\twarning\tbetween\t0111\t\"a,b\"\t\t\t\t\t\t2\t3\t5\t3\n");
         let input = Input::new("Test", ValueFormat::default());
         let book = LiveWorkbook::new(vec![sheet], Vec::new(), facts.clone(), input, Box::new(|_, _, _, _| Box::pin(std::future::ready(Ok(Value::None)))));
         let settings = Settings { workbook: Workbook { facts: std::sync::Arc::new(crate::facts::Facts { cells: facts, ..Default::default() }), ..Workbook::default() }, ..Settings::default() };
@@ -158,6 +189,28 @@ mod tests {
             assert_eq!(call(&new, "text", vec![], vec![]).unwrap_err().number, 1004);
             let_member(&cell(sheet, "A1:A9")?, "clearcomments", vec![], &Variant::Empty, false)?;
             assert_eq!(comment(&cell(sheet, "A2")?)?, Variant::Object(Object::Nothing));
+            Ok(())
+        });
+    }
+
+    #[test]
+    fn a_macro_reads_data_validation_until_it_changes_it() {
+        with(|sheet| {
+            let read = |at: &str, member: &str| call(&crate::cells::validation(&cell(sheet, at)?)?, member, vec![], vec![]);
+            assert_eq!((read("B2:B3", "type")?, read("C5", "type")?), (Variant::Long(1), Variant::Long(3)));
+            assert_eq!((read("B2", "formula1")?, read("B2", "formula2")?, read("C3", "formula1")?), ("1".into(), "=A1".into(), "a,b".into()));
+            assert_eq!((read("C2", "alertstyle")?, read("C2", "ignoreblank")?, read("B2", "inputtitle")?), (Variant::Long(2), false.into(), "Pick".into()));
+            // The reference is another in this cell.
+            assert!(read("B3", "formula2").is_err());
+            for at in ["A1", "B1:B2", "B2:C2"] {
+                assert_eq!((read(at, "type").unwrap_err().number, read(at, "errortitle")?), (1004, "".into()), "{at}");
+            }
+            let found = || crate::range::address(&crate::cells::special(&cell(sheet, "A1")?, &Variant::Long(-4174), None)?, None, None, None, None, None);
+            assert_eq!(found()?, "$B$2:$C$5".into());
+            let rule = crate::cells::validation(&cell(sheet, "B2")?)?;
+            call(&rule, "delete", vec![], vec![])?;
+            assert!(found().is_err() && read("B2:B3", "type").is_err());
+            assert_eq!((read("B3", "type")?, read("C2", "type")?), (Variant::Long(1), Variant::Long(3)));
             Ok(())
         });
     }

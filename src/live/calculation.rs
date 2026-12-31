@@ -131,7 +131,7 @@ impl Calculation {
         let mut state = book.state();
         if self.view == View::Last {
             if let Some(before) = state.manual.as_ref().and_then(|manual| manual.before.get(&key)) {
-                return before.as_ref().map(|(value, look)| look.shown(value));
+                return before.as_ref().map(|(value, look)| look.held(value));
             }
         }
         let cells = &mut state.sheets[key.0];
@@ -139,7 +139,7 @@ impl Calculation {
             return None;
         }
         let value = cells.values.get(&key.1).cloned().unwrap_or_default();
-        Some(if value == Variant::Empty { value } else { book.look(cells, key.0, key.1).shown(&value) })
+        Some(if value == Variant::Empty { value } else { book.look(cells, key.0, key.1).held(&value) })
     }
 
     /// The value of a formula cell in this view.
@@ -486,6 +486,14 @@ pub fn set_calculation(value: &Variant) -> VbaResult<()> {
         Ok(())
     })
     .unwrap_or(Ok(()))
+}
+
+/// `Application.ReferenceStyle = value`: only as it is, `xlA1`.
+pub fn set_reference_style(value: &Variant) -> VbaResult<()> {
+    match c_lng(&value.default_value())? {
+        1 => Ok(()),
+        _ => Err(VbaError::with_description(1004, "Codcel can't show the columns as numbers (Application.ReferenceStyle = xlR1C1)")),
+    }
 }
 
 /// `Application.CalculationState`: whether a change waits for a calculation.

@@ -164,7 +164,7 @@ impl LiveSheet {
         book.check_unlocked(self.at, &[changed])?;
         let locks = if book.blocks(self.at) { Vec::new() } else { book.locks_of(self.at, like.iter().copied()) };
         book.bring_locks(self.at, locks);
-        let formats = book.formats_of(self.at, like.into_iter());
+        let formats = book.formats_of(self.at, self.at, like.into_iter());
         book.put(self.at, puts)?;
         book.bring_formats(self.at, formats);
         book.tables_follow(self.at, &[changed], By::Filling)?;

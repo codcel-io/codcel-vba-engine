@@ -3,10 +3,12 @@
 
 use super::charts::CHART;
 use super::moves::failed;
+use super::controls::{kind_of, Control, SavedControl, CONTROL_FORMAT};
 use super::{application_error, Area, LiveSheet};
 use crate::error::{VbaError, VbaResult};
 use crate::objects::{no_arguments, no_named, NO_SUCH_MEMBER, WRONG_ARGUMENTS};
 use crate::variant::{Object, Sheet, Variant, Worksheet};
+use std::collections::HashMap;
 use std::sync::Arc;
 
 /// An object on a sheet, as the workbook was saved.
@@ -19,6 +21,8 @@ pub struct SavedShape {
     /// Its `Type`, 0 when it isn't known.
     pub kind: i32,
     pub in_group: bool,
+    /// What a form control shows, where the workbook's code asks for it.
+    pub control: Option<SavedControl>,
 }
 
 /// What a macro has done to the shapes of a sheet.
@@ -28,16 +32,19 @@ pub(super) struct Changed {
     pub(super) sorted: Vec<Area>,
     texts: Vec<usize>,
     pub(super) moved: Vec<usize>,
+    /// The form controls a macro read or changed.
+    pub(super) controls: HashMap<usize, Control>,
 }
 
 /// `ws.Shapes`, or one of them.
 #[derive(Clone)]
 pub struct Shape {
-    sheet: Arc<dyn Sheet>,
+    pub(super) sheet: Arc<dyn Sheet>,
     /// Its position in the sheet's; None for the collection.
-    at: Option<usize>,
-    /// The collection's name: `shapes`, `buttons` or `drawingobjects`.
-    of: &'static str,
+    pub(super) at: Option<usize>,
+    /// The collection's name: `shapes`, `buttons`, `drawingobjects`, one of form controls, or
+    /// `controlformat` for that of a shape.
+    pub(super) of: &'static str,
 }
 
 impl std::fmt::Debug for Shape {
@@ -53,7 +60,8 @@ impl PartialEq for Shape {
 }
 
 /// The collections of a sheet's shapes, `ws.Shapes` and those Excel hides.
-pub(crate) const COLLECTIONS: [&str; 3] = ["shapes", "buttons", "drawingobjects"];
+pub(crate) const COLLECTIONS: [&str; 11] =
+    ["shapes", "buttons", "drawingobjects", "checkboxes", "dropdowns", "groupboxes", "labels", "listboxes", "optionbuttons", "scrollbars", "spinners"];
 
 /// `ws.Shapes`, or with an argument `ws.Shapes(name)`.
 pub(crate) fn shapes(sheet: &Worksheet, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
@@ -65,6 +73,17 @@ pub(crate) fn shapes(sheet: &Worksheet, member: &str, args: Vec<Variant>, named:
     if args.is_empty() && named.is_empty() { Ok(Variant::Object(Object::Shape(all))) } else { all.item(args, named) }
 }
 
+/// The shape of a sheet that is selected; Empty for a chart.
+pub(super) fn selected(sheet: &Arc<dyn Sheet>, live: &LiveSheet, at: usize) -> Variant {
+    if live.is_chart(at) {
+        return Variant::Empty;
+    }
+    match live.book.sheets[live.at].shapes.get(at) {
+        Some(_) => Variant::Object(Object::Shape(Shape::saved(sheet.clone(), at))),
+        None => super::charts::of_shapes(sheet, at),
+    }
+}
+
 pub(super) const NOT_FOUND: &str = "The item with the specified name wasn't found.";
 
 impl Shape {
@@ -73,7 +92,11 @@ impl Shape {
     }
 
     pub(crate) fn type_name(&self) -> &'static str {
+        if let Some((_, one, all)) = kind_of(self.of) {
+            return if self.at.is_some() { one } else { all };
+        }
         match (self.at, self.of) {
+            (Some(_), CONTROL_FORMAT) => "ControlFormat",
             (Some(_), "shapes") => "Shape",
             (Some(_), _) => "Button",
             (None, "shapes") => "Shapes",
@@ -96,13 +119,22 @@ impl Shape {
         let missing = |number| match self.of {
             "shapes" => VbaError::with_description(number, NOT_FOUND),
             "buttons" => failed("Unable to get the Buttons property of the Worksheet class"),
-            _ => failed("Unable to get the DrawingObjects property of the Worksheet class"),
+            "drawingobjects" => failed("Unable to get the DrawingObjects property of the Worksheet class"),
+            of => failed(&format!("Unable to get the {} property of the Worksheet class", kind_of(of).map_or("Shapes", |kind| kind.2))),
         };
         let name = match wanted {
             Variant::String(name) => name.to_string().to_lowercase(),
             // `Application.Caller` when no button runs the macro.
             Variant::Error(_) => return Err(missing(-2_147_352_571)),
-            _ => return Err(failed("Codcel finds a shape by its name only, not by its number")),
+            // Excel has the buttons of a sheet apart from its other shapes.
+            number if self.of == COLLECTIONS[0] || kind_of(self.of).is_some() => {
+                let place = usize::try_from(crate::convert::c_lng(&number)?).ok().and_then(|n| n.checked_sub(1));
+                let all = self.items().ok_or_else(application_error)??;
+                let number = if self.of == COLLECTIONS[0] { -2_147_024_809 } else { 1004 };
+                let missing = || VbaError::with_description(number, "The index into the specified collection is out of bounds.");
+                return place.and_then(|n| all.into_iter().nth(n)).ok_or_else(missing);
+            }
+            _ => return Err(failed("Codcel finds a button by its name only, not by its number")),
         };
         let live = self.live()?;
         if live.is_copy() {
@@ -110,7 +142,13 @@ impl Shape {
         }
         let saved = live.book.sheets[live.at].shapes;
         let at = live.drawing_named(&name, false, missing(-2_147_024_809))?;
-        if saved.get(at).is_none_or(|shape| shape.kind == CHART) {
+        if let Some((kind, ..)) = kind_of(self.of) {
+            match saved.get(at).map(|shape| (shape.kind, shape.control)) {
+                Some((_, Some(control))) if control.kind == kind => {}
+                None | Some((8, None)) => return Err(failed(&format!("Codcel doesn't know the kind of the form control {name}"))),
+                _ => return Err(missing(1004)),
+            }
+        } else if saved.get(at).is_none_or(|shape| shape.kind == CHART) {
             return Ok(super::charts::of_shapes(&self.sheet, at));
         }
         Ok(Variant::Object(Object::Shape(Shape { at: Some(at), ..self.clone() })))
@@ -118,7 +156,15 @@ impl Shape {
 
     /// For `For Each`, `ws.Shapes`.
     pub(crate) fn items(&self) -> Option<VbaResult<Vec<Variant>>> {
-        if self.at.is_some() || self.of != COLLECTIONS[0] {
+        if self.at.is_some() {
+            return None;
+        }
+        if let Some((kind, ..)) = kind_of(self.of) {
+            let all = self.live().and_then(|live| live.controls(kind));
+            let one = |at| Variant::Object(Object::Shape(Shape { at: Some(at), ..self.clone() }));
+            return Some(all.map(|all| all.into_iter().map(one).collect()));
+        }
+        if self.of != COLLECTIONS[0] {
             return None;
         }
         let all = self.live().and_then(|live| Ok((live, live.drawings()?)));
@@ -139,17 +185,45 @@ impl Shape {
                     no_arguments(args, named)?;
                     Ok(Variant::Long(self.live()?.drawings()?.len() as i32))
                 }
-                add if super::charts::ADDS.contains(&add) && self.of == "shapes" => super::charts::add_shape(&self.sheet, add),
+                "count" => {
+                    no_arguments(args, named)?;
+                    let (kind, ..) = kind_of(self.of).ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))?;
+                    Ok(Variant::Long(self.live()?.controls(kind)?.len() as i32))
+                }
+                "delete" if kind_of(self.of).is_some() => {
+                    no_arguments(args, named)?;
+                    let (kind, ..) = kind_of(self.of).ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))?;
+                    let live = self.live()?;
+                    live.controls(kind)?.into_iter().try_for_each(|at| live.delete_drawing(at)).map(|()| Variant::Empty)
+                }
+                "value" => Err(failed(&format!("Unable to get the Value property of the {} class", self.type_name()))),
+                // All of them, without an error where there are none.
+                "delete" if self.of == "drawingobjects" => {
+                    no_arguments(args, named)?;
+                    let live = self.live()?;
+                    if live.book.has_notes_in(live.at, &[(1, 1, u32::MAX, u32::MAX)]) {
+                        return Err(failed("Codcel's DrawingObjects.Delete can't tell whether Excel deletes the comments of the sheet"));
+                    }
+                    live.drawings()?.into_iter().try_for_each(|at| live.delete_drawing(at)).map(|()| Variant::Empty)
+                }
+                add if super::charts::ADDS.contains(&add) && self.of == "shapes" => super::charts::add_shape(&self.sheet, add, &args, &named),
+                "add" if self.of == "buttons" => super::charts::add_shape(&self.sheet, "add", &args, &named),
                 _ => Err(VbaError::new(NO_SUCH_MEMBER)),
             };
         };
-        if !matches!(member, "incrementleft" | "incrementtop" | "scalewidth" | "scaleheight" | "incrementrotation" | "flip" | "zorder" | "select") {
-            no_arguments(args, named)?;
+        if matches!(member, "list" | "additem" | "removeitem") {
+            // `AddItem Text:="x", Index:=1`
+            no_named(&named)?;
+        } else if !matches!(member, "incrementleft" | "incrementtop" | "scalewidth" | "scaleheight" | "incrementrotation" | "flip" | "zorder" | "select") {
+            no_arguments(args.clone(), named)?;
         }
         let live = self.live()?;
         let saved = live.book.sheets[live.at].shapes[at];
         if live.is_gone(at) {
             return Err(failed("The shape has been deleted"));
+        }
+        if let Some(found) = self.control_member(live, at, member, &args) {
+            return found;
         }
         match member {
             "name" => Ok(live.drawing_name(at).unwrap_or_default().as_str().into()),
@@ -187,13 +261,34 @@ impl Shape {
 
     /// A change of how the shape looks, which isn't kept, of its text or of its place.
     pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
-        let at = self.at.ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))?;
+        let Some(at) = self.at else {
+            // `ws.CheckBoxes.Value = xlOff`
+            let ("value" | "listindex", Some(Ok(all)), true) = (member, self.items(), kind_of(self.of).is_some()) else {
+                self.items().filter(|_| kind_of(self.of).is_some()).transpose()?;
+                return Err(VbaError::new(NO_SUCH_MEMBER));
+            };
+            return all.iter().try_for_each(|one| match one {
+                Variant::Object(Object::Shape(one)) => one.assign(member, value),
+                _ => Ok(()),
+            });
+        };
         let live = self.live()?;
+        // `Selection.Characters.Text` and `button.OnAction`, where the code doesn't tell that it is a shape.
+        let member = match member {
+            "caption" | "characters.text" => "text",
+            "left" | "top" | "width" | "height" => "place",
+            "onaction" | "placement" | "visible" | "locked" => "look",
+            part if part.contains('.') => "look",
+            member => member,
+        };
         if member == "text" {
             live.check_drawings()?;
         }
         if live.is_gone(at) {
             return Err(failed("The shape has been deleted"));
+        }
+        if let Some(done) = self.assign_control(live, at, member, value) {
+            return done;
         }
         if member == "name" {
             live.check_drawings()?;
@@ -234,7 +329,7 @@ mod tests {
         with(SHAPES, clicked, check);
     }
 
-    const NONE: SavedShape = SavedShape { name: "", text: "", area: None, kind: 1, in_group: false };
+    const NONE: SavedShape = SavedShape { name: "", text: "", area: None, kind: 1, in_group: false, control: None };
 
     fn with(shapes: &'static [SavedShape], clicked: Option<&str>, check: impl Fn(&Variant) -> VbaResult<()>) {
         const CELLS: &[(u32, u32, SheetCell)] = &[(1, 1, SheetCell::Number(2.0)), (2, 1, SheetCell::Number(1.0))];
@@ -252,6 +347,38 @@ mod tests {
 
     fn shape(sheet: &Variant, name: &str) -> VbaResult<Variant> {
         call(sheet, "Shapes", vec![name.into()], vec![])
+    }
+
+    #[test]
+    fn a_control_goes_with_its_linked_cell() {
+        const BOX: SavedControl = SavedControl { kind: 1, link: Some("$A$1"), list: None, items: &[], value: 1, min: 0, max: 100, steps: (1, 10), first: false, multiple: false };
+        const SHAPES: &[SavedShape] = &[
+            SavedShape { name: "Paid", kind: 8, control: Some(BOX), ..NONE },
+            SavedShape { name: "Region", kind: 8, control: Some(SavedControl { kind: 2, link: None, items: &["North", "South"], value: 2, ..BOX }), ..NONE },
+        ];
+        with(SHAPES, None, |sheet| {
+            let of = |collection: &str, name: &str| call(sheet, collection, vec![name.into()], vec![]);
+            let paid = of("CheckBoxes", "Paid")?;
+            let cell = crate::range::sheet_range(sheet, &"A1".into(), None)?;
+            let_member(&paid, "Value", vec![], &Variant::Long(-4146), false)?;
+            assert_eq!(crate::range::value(&cell)?, Variant::Boolean(false));
+            let_member(&cell, "Value", vec![], &Variant::Double(5.0), false)?;
+            assert_eq!(crate::range::value(&paid)?, Variant::Double(1.0));
+            let region = call(&of("Shapes", "Region")?, "ControlFormat", vec![], vec![])?;
+            assert_eq!(call(&region, "List", vec![call(&region, "ListIndex", vec![], vec![])?], vec![])?, "South".into());
+            call(&region, "RemoveItem", vec![Variant::Long(1)], vec![])?;
+            assert_eq!(call(&region, "ListIndex", vec![], vec![])?, Variant::Long(1));
+            assert_eq!(let_member(&region, "ListIndex", vec![], &Variant::Long(4), false).unwrap_err().number, 1004);
+            // One of another kind, and what a check box doesn't have.
+            assert_eq!(of("CheckBoxes", "Region").unwrap_err().number, 1004);
+            assert_eq!(call(&paid, "ListCount", vec![], vec![]).unwrap_err().number, 438);
+            // All of a kind, and all there are.
+            call(&call(sheet, "CheckBoxes", vec![], vec![])?, "Delete", vec![], vec![])?;
+            assert_eq!(call(&call(sheet, "Shapes", vec![], vec![])?, "Count", vec![], vec![])?, Variant::Long(1));
+            call(&call(sheet, "DrawingObjects", vec![], vec![])?, "Delete", vec![], vec![])?;
+            assert_eq!(call(&call(sheet, "Shapes", vec![], vec![])?, "Count", vec![], vec![])?, Variant::Long(0));
+            Ok(())
+        });
     }
 
     #[test]
@@ -351,6 +478,33 @@ mod tests {
         });
     }
 
+    /// `Selection` is the shape selected where something is changed of it, and no cells where it is read.
+    #[test]
+    fn a_macro_adds_and_changes_a_button() {
+        with(DRAWINGS, None, |sheet| {
+            let button = call(&read(sheet, "Buttons")?, "Add", vec![1.0.into(); 4], vec![])?;
+            for (member, value) in [("OnAction", "Go"), ("Caption", "Run"), ("Name", "btnRun"), ("characters.text", "Run")] {
+                let_member(&button, member, vec![], &value.into(), false)?;
+            }
+            assert_eq!(read(&shape(sheet, "BTNRUN")?, "Type")?, Variant::Long(8));
+            read(&button, "Select")?;
+            assert!(crate::live::selection().is_err());
+            read(&crate::live::selected()?, "Delete")?;
+            assert!(shape(sheet, "btnRun").is_err());
+            // One of the workbook.
+            read(&shape(sheet, "Go")?, "Select")?;
+            let_member(&crate::live::selected()?, "font.bold", vec![], &true.into(), false)?;
+            let_member(&crate::live::selected()?, "Name", vec![], &"Start".into(), false)?;
+            assert_eq!(read(&shape(sheet, "Start")?, "Name")?, "Start".into());
+            // A chart's selection is its area.
+            read(&shape(sheet, "Units")?, "Select")?;
+            assert!(crate::live::selected().is_err());
+            let control = |kind: i32| call(&read(sheet, "Shapes")?, "AddFormControl", vec![kind.into()], vec![]);
+            assert!(control(0).is_ok() && control(1).is_err());
+            Ok(())
+        });
+    }
+
     /// Codcel doesn't follow where Excel moves a shape, or keep a new text.
     #[test]
     fn what_a_macro_changed_of_a_shape_is_not_guessed() {
@@ -367,7 +521,9 @@ mod tests {
             let_member(&far, "place", vec![], &1.0.into(), false)?;
             assert_eq!(call(&far, "BottomRightCell", vec![], vec![]).unwrap_err().number, 1004);
             assert_eq!(call(&shape(sheet, "In a group")?, "TopLeftCell", vec![], vec![]).unwrap_err().number, 1004);
-            assert_eq!(call(sheet, "Shapes", vec![Variant::Long(1)], vec![]).unwrap_err().number, 1004);
+            assert_eq!(read(&call(sheet, "Shapes", vec![Variant::Long(1)], vec![])?, "Name")?, "Go".into());
+            assert_eq!(call(sheet, "Shapes", vec![Variant::Long(9)], vec![]).unwrap_err().number, -2_147_024_809);
+            assert_eq!(call(sheet, "Buttons", vec![Variant::Long(1)], vec![]).unwrap_err().number, 1004);
             Ok(())
         });
     }

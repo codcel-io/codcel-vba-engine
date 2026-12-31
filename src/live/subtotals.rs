@@ -220,6 +220,7 @@ impl LiveSheet {
         }
         let cells: Vec<Place> = puts.iter().filter(|put| matches!(put.content, Some(Content::Formula(..)))).map(|put| put.at).collect();
         self.book.put(self.at, puts)?;
+        totals.iter().for_each(|total| self.embolden((total.row, label_in)));
         for at in cells {
             if look.is_some() {
                 self.book.note_format(self.at, (at.0, at.1, at.0, at.1), "General");

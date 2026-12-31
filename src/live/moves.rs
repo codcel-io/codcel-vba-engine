@@ -2,6 +2,7 @@
 //! format. A formula can only go where the workbook had the same one when it was saved, unless its
 //! text is in a macro's code: the calculations of the generated project are of those formulas.
 
+use super::faces::Carried;
 use super::tables::By;
 use super::formulas::NewFormula;
 use super::{unreadable, within, Area, LiveWorkbook, Place, Range, MOST_CELLS};
@@ -61,7 +62,7 @@ pub(super) struct Paste {
 pub(super) const PASTE_ALL: i32 = -4104;
 const PASTE_VALUES: i32 = -4163;
 pub(super) const PASTE_FORMATS: i32 = -4122;
-const PASTE_FORMULAS: i32 = -4123;
+pub(super) const PASTE_FORMULAS: i32 = -4123;
 const PASTE_VALUES_AND_FORMATS: i32 = 12;
 const PASTE_FORMULAS_AND_FORMATS: i32 = 11;
 /// All but the borders, all with the source's theme, and all with merged conditional formats.
@@ -97,7 +98,7 @@ pub(super) fn same_formula(a: &str, b: &str) -> bool {
 }
 
 /// The areas of a Range, as places.
-pub(super) fn areas(range: &Range) -> VbaResult<Vec<Area>> {
+pub(crate) fn areas(range: &Range) -> VbaResult<Vec<Area>> {
     let area = |r: &Range| {
         let (top, left) = r.origin?;
         Some((top, left, top + r.rows().max(1) as u32 - 1, left + r.columns().max(1) as u32 - 1))
@@ -247,6 +248,9 @@ impl LiveWorkbook {
                 put.content = None;
             } else if let Some(content) = &put.content {
                 self.check(sheet, at, content.is_blank())?;
+                if !content.is_blank() && self.is_covered(sheet, at) {
+                    return Err(failed("Codcel can't fill or move cells to where others are merged"));
+                }
             }
             if put.content.is_some() || put.look.is_some() {
                 changes.push((put, new));
@@ -273,7 +277,7 @@ impl LiveWorkbook {
         if is_same && !self.has_moved_name(formula) {
             return Ok(None);
         }
-        let known = self.known(formula);
+        let known = self.known_on(formula, sheet);
         // `Formula2` with a formula that is the same to Excel as the plain one.
         if let Some(plain) = known.as_ref().filter(|new| new.text != formula) {
             return self.check_formula(sheet, at, &plain.text);
@@ -345,6 +349,13 @@ impl LiveWorkbook {
             return Err(failed("Codcel can't copy all of a table with its headings, which makes a new table: copy its values, or its DataBodyRange"));
         }
         let operates = how.operation != NO_OPERATION && kind != PASTE_FORMATS;
+        let brings = (matches!(kind, PASTE_ALL | PASTE_FORMATS), values || kind == PASTE_ALL);
+        let merged = self.merged_by(&super::merged::Pasted { source: (source, from), to: (target, pasted), named: to, transpose: how.transpose, brings: (brings.0, brings.1 && kind != PASTE_FORMATS) });
+        let merged = if kind == PASTE_COMMENTS { self.merged(target) } else { merged? };
+        let is_merged = self.has_merged_in(target, &pasted) || from.iter().any(|area| self.has_merged_in(source, area));
+        if is_merged && kind != PASTE_COMMENTS && (operates || how.skip_blanks) {
+            return Err(failed("Codcel can't paste with an operation, or without the blanks, where cells are merged"));
+        }
         // While a filter is on one cell goes to the cells that show, and as many as were copied to all.
         let shown = if (rows, columns) == (height_used, width_used) || !self.filters(target, &[pasted]) {
             vec![pasted]
@@ -353,6 +364,9 @@ impl LiveWorkbook {
         } else {
             return Err(failed("Codcel can't paste cells repeated where a filter hides rows"));
         };
+        if is_merged && shown != [pasted] {
+            return Err(failed("Codcel can't paste merged cells where a filter hides rows"));
+        }
 
         // The cell that each of the target's cells is pasted from.
         let origin = |at: Place| {
@@ -421,13 +435,35 @@ impl LiveWorkbook {
         } else {
             Vec::new()
         };
-        let brought = if formats {
-            self.formats_of(source, puts.iter().map(|put| (origin(put.at), put.at)))
+        let mut brought = if formats {
+            self.formats_of(source, target, puts.iter().map(|put| (origin(put.at), put.at)))
         } else {
-            Vec::new()
+            Carried::default()
         };
+        if !brings.0 {
+            // Of these kinds only the number formats go.
+            brought.faces.clear();
+        } else if whole != (false, false) {
+            // The cells after the last one of either sheet.
+            self.forget_faces(target, pasted);
+        }
         let notes = if kind == PASTE_ALL { self.notes_of(source, target, puts.iter().map(|put| (origin(put.at), put.at))) } else { Vec::new() };
-        self.put(target, puts)?;
+        if brings.0 {
+            self.forget_links(source, from);
+            self.forget_links(target, &[pasted]);
+            self.forget_rules(target, &[pasted]);
+        }
+        if is_merged {
+            // Pasted on merged cells, one cell goes to the first of them.
+            for put in puts.iter_mut().filter(|put| super::merged::is_covered(&merged, put.at) && put.content.is_some()) {
+                put.content = Some(Content::Value(Variant::Empty));
+            }
+            let before = self.merged(target);
+            self.set_merged(target, merged);
+            self.put(target, puts).inspect_err(|_| self.set_merged(target, before))?;
+        } else {
+            self.put(target, puts)?;
+        }
         self.bring_formats(target, brought);
         self.bring_notes(target, notes);
         self.bring_locks(target, locks);
@@ -476,6 +512,7 @@ impl LiveWorkbook {
         if !self.filters(sheet, &[area]) {
             return self.fill(sheet, area, method);
         }
+        self.check_not_merged(sheet, &area, "fill")?;
         let shown = self.showing(sheet, vec![area]);
         if shown == [area] {
             return self.fill(sheet, area, method);
@@ -508,12 +545,18 @@ impl LiveWorkbook {
             let held = self.held(sheet, (source, column), false)?;
             puts.extend(targets.iter().map(|row| Put::held((*row, column), held.clone())));
         }
-        self.put(sheet, puts)
+        let formats = self.formats_of(sheet, sheet, puts.iter().map(|put| ((source, put.at.1), put.at)));
+        self.put(sheet, puts)?;
+        self.bring_formats(sheet, formats);
+        Ok(())
     }
 
     /// `FillDown` and the others: the first row or column in the rest of `area`; the one before
     /// it in an area of one.
     pub(super) fn fill(&self, sheet: usize, area: Area, method: &str) -> VbaResult<()> {
+        self.check_not_merged(sheet, &area, "fill")?;
+        self.forget_links(sheet, &[area]);
+        self.forget_rules(sheet, &[area]);
         let (top, left, bottom, right) = self.in_use(sheet, area);
         let down = matches!(method, "filldown" | "fillup");
         let (first, last, most) = if down { (top, bottom, LAST_ROW) } else { (left, right, LAST_COLUMN) };
@@ -542,7 +585,7 @@ impl LiveWorkbook {
         let from = |at: Place| if down { (source, at.1) } else { (at.0, source) };
         let locks = if self.blocks(sheet) { Vec::new() } else { self.locks_of(sheet, puts.iter().map(|put| (from(put.at), put.at))) };
         self.bring_locks(sheet, locks);
-        let formats = self.formats_of(sheet, puts.iter().map(|put| (from(put.at), put.at)));
+        let formats = self.formats_of(sheet, sheet, puts.iter().map(|put| (from(put.at), put.at)));
         self.put(sheet, puts)?;
         self.bring_formats(sheet, formats);
         self.tables_follow(sheet, &[(top, left, bottom, right)], By::Filling)
@@ -558,6 +601,9 @@ impl LiveWorkbook {
             [side] if inside => *side,
             _ => return Err(failed("AutoFill method of Range class failed")),
         };
+        self.check_not_merged(sheet, &to, "fill")?;
+        self.forget_links(sheet, &[from, to]);
+        self.forget_rules(sheet, &[to]);
         let (down, back) = (side % 2 == 0, side < 2);
         let (lines, items) = if down { (from.1..=from.3, from.0..=from.2) } else { (from.0..=from.2, from.1..=from.3) };
         if u64::from(sides[side]) * lines.clone().count() as u64 > MOST_CELLS {
@@ -583,7 +629,7 @@ impl LiveWorkbook {
         }
         let locks = if self.blocks(sheet) { Vec::new() } else { self.locks_of(sheet, like.iter().copied()) };
         self.bring_locks(sheet, locks);
-        let formats = self.formats_of(sheet, like.into_iter());
+        let formats = self.formats_of(sheet, sheet, like.into_iter());
         self.put(sheet, puts)?;
         self.bring_formats(sheet, formats);
         self.tables_follow(sheet, &[to], By::Filling)?;
@@ -599,12 +645,17 @@ impl LiveWorkbook {
     pub(super) fn merge(&self, sheet: usize, area: Area, across: bool) -> VbaResult<()> {
         let blocks: Vec<Area> = if across { (area.0..=area.2).map(|row| (row, area.1, row, area.3)).collect() } else { vec![area] };
         for whole in blocks {
+            // Merged cells it has a part of become a part of it.
+            let whole = super::merged::grown(&self.merged(sheet), whole);
+            if is_one(whole) || self.merged(sheet).contains(&whole) {
+                continue;
+            }
             let block = self.in_use(sheet, whole);
             if (u64::from(block.2 - block.0) + 1) * (u64::from(block.3 - block.1) + 1) > MOST_CELLS {
                 return Err(failed("Codcel can't merge so many cells"));
             }
             self.check_no_arrays(sheet, block)?;
-            let (mut kept, mut puts) = (None, Vec::new());
+            let (mut kept, mut puts, mut like) = (None, Vec::new(), (block.0, block.1));
             for at in (block.0..=block.2).flat_map(|row| (block.1..=block.3).map(move |column| (row, column))) {
                 let is_blank = !self.state().sheets[sheet].is_used(at);
                 if is_blank {
@@ -614,15 +665,26 @@ impl LiveWorkbook {
                 if at != (block.0, block.1) {
                     puts.push(Put { at, content: Some(Content::Value(Variant::Empty)), look: None });
                 }
-                kept.get_or_insert(held);
+                if kept.is_none() {
+                    like = at;
+                    kept = Some(held);
+                }
             }
             puts.extend(kept.map(|held| Put::held((block.0, block.1), held)));
+            // They all get the format of the one whose value stays.
+            let look = self.look(&mut self.state().sheets[sheet], sheet, like);
+            let formats = self.formats_of(sheet, sheet, super::arrays::cells_of(block).map(|at| (like, at)));
+            let face = self.face(sheet, like);
+            self.unmerge(sheet, &[whole]);
             self.put(sheet, puts)?;
+            self.set_looks(sheet, block, look);
+            self.bring_formats(sheet, formats);
+            self.face_whole(sheet, whole, block, face);
+            self.note_merged(sheet, whole);
             // Only that of the first cell stays.
             let lost = [(whole.0, whole.1 + 1, whole.0, whole.3), (whole.0 + 1, whole.1, whole.2, whole.3)];
             self.clear_notes(sheet, &lost);
         }
-        self.state().sheets[sheet].merged = true;
         Ok(())
     }
 }

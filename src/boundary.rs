@@ -105,11 +105,27 @@ pub fn range(values: &[Vec<Value>], origin: (u32, u32), sheet: Option<Arc<dyn Sh
     Variant::Object(Object::Range(Range { values, origin: Some(origin), sheet, ..Range::default() }))
 }
 
+/// A Range from [`range`] with the areas of its sheet whose number format has the region's currency: Excel gives `.Value`
+/// of a number there as a Currency, with four decimals.
+pub fn with_money(range: Variant, money: &'static [(u32, u32, u32, u32)]) -> Variant {
+    match range {
+        Variant::Object(Object::Range(range)) => Variant::Object(Object::Range(Range { money, ..range })),
+        other => other,
+    }
+}
+
+/// Whether a number format, as VBA has it (`$` for the region's currency), makes `.Value` of a number a Currency.
+pub fn is_money_format(format: &str) -> bool {
+    crate::entry::Look::of(format).is_money()
+}
+
 /// A cell of a worksheet, as a generated project lists it for
 /// [`static_sheet`] and [`calculated_sheet`].
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum SheetCell {
     Number(f64),
+    /// A number whose format has the region's currency, so a Currency to VBA.
+    Currency(f64),
     Text(&'static str),
     Bool(bool),
     /// A date and time cell, as its serial.
@@ -135,13 +151,21 @@ pub enum SheetCell {
 impl SheetCell {
     pub(crate) fn variant(&self) -> Variant {
         match *self {
-            SheetCell::Number(n) => Variant::Double(n),
+            SheetCell::Number(n) | SheetCell::Currency(n) => Variant::Double(n),
             SheetCell::Text(s) => Variant::from(s),
             SheetCell::Bool(b) => Variant::Boolean(b),
             SheetCell::Date(d) => Variant::Date(d),
             SheetCell::Error(n) => Variant::Error(n),
             SheetCell::Blank | SheetCell::Unreadable => Variant::Empty,
             SheetCell::Formula(saved) | SheetCell::Table(saved) => saved.variant(),
+        }
+    }
+
+    pub(crate) fn is_money(&self) -> bool {
+        match self {
+            SheetCell::Currency(_) => true,
+            SheetCell::Formula(saved) | SheetCell::Table(saved) => saved.is_money(),
+            _ => false,
         }
     }
 }
@@ -248,6 +272,10 @@ impl Sheet for StaticSheet {
             return matches!(value, Variant::Empty);
         }
         self.cells.binary_search_by(|(r, c, _)| (*r, *c).cmp(&(row, column))).is_err()
+    }
+
+    fn is_money(&self, row: u32, column: u32) -> bool {
+        self.cells.binary_search_by(|(r, c, _)| (*r, *c).cmp(&(row, column))).is_ok_and(|at| self.cells[at].2.is_money())
     }
 
     fn cell(&self, row: u32, column: u32) -> VbaResult<Variant> {
@@ -405,6 +433,10 @@ impl Sheet for UsedSheet {
         Some(self.used)
     }
 
+    fn is_money(&self, row: u32, column: u32) -> bool {
+        self.sheet.is_money(row, column)
+    }
+
     fn left_out(&self) -> Option<LeftOut> {
         self.sheet.left_out()
     }
@@ -444,6 +476,10 @@ impl Sheet for TotalledSheet {
 
     fn left_out(&self) -> Option<LeftOut> {
         Some(self.left_out)
+    }
+
+    fn is_money(&self, row: u32, column: u32) -> bool {
+        self.sheet.is_money(row, column)
     }
 }
 
@@ -537,7 +573,7 @@ fn cell_value(variant: &Variant, top: bool) -> Value {
         Variant::Error(number) => Value::Error(excel_error(*number)),
         Variant::Missing | Variant::Object(Object::Nothing) => Value::Error(ExcelError::Value),
         Variant::Array(array) if top => array_value(array),
-        Variant::Object(Object::Range(range)) if top => match range.loaded().map(|r| r.value()) {
+        Variant::Object(Object::Range(range)) if top => match range.loaded().map(|r| r.raw_value()) {
             Ok(Variant::Array(array)) => array_value(&array),
             Ok(single) => cell_value(&single, false),
             Err(_) => Value::Error(ExcelError::Value),
