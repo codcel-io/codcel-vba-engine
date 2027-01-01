@@ -1,6 +1,6 @@
 //! The order Excel sorts text in: symbols, digits, then letters whatever their
 //! case, with accents and hyphens deciding only between texts otherwise equal
-//! (`codcel-tests/vba/macros/macro-sort.bas`).
+//! (`macros/macro-sort.bas`).
 
 use std::cmp::Ordering;
 

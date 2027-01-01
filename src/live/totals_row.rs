@@ -1,6 +1,6 @@
 //! The row of totals of a table: `ShowTotals` and `TotalsCalculation`. A row that is hidden keeps what it had, and one
 //! that was never there gets `Total` and the total of the last column. What Excel does is in
-//! `codcel-tests/vba/macros/macro-table-totals.bas`.
+//! `macros/macro-table-totals.bas`.
 
 use super::columns::refused;
 use super::events::Event;

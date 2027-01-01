@@ -211,6 +211,7 @@ Code converted by this version of Codcel needs this version of the engine.
 
 ### Fixed
 
+- `WorksheetFunction.Power` has the odd roots of negative numbers, `Power(-8, 1 / 3)` is -2, as in Excel. It was error 1004.
 - A result of one row from `WorksheetFunction` (`Transpose` of a column, `LinEst`)
   is an array of one dimension, as in Excel.
 - A Currency multiplied by a Single, a Double or a text is a Double, without rounding the other factor to four

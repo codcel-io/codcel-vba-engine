@@ -1,6 +1,6 @@
 //! Tables that a macro makes from cells, names, resizes, and turns back into cells. A table that gets another name
 //! changes every formula that has it, and one that is no more leaves addresses in them. What Excel does is in
-//! `codcel-tests/vba/macros/macro-table-making.bas`.
+//! `macros/macro-table-making.bas`.
 
 use super::columns::{refused, Given};
 use super::events::Event;

@@ -1,7 +1,7 @@
 //! Numbers and dates in text, in the workbook's and the caller's locale.
 //!
 //! The expected text follows VBA's rules and the engine's CLDR table. Seven
-//! locales are compared with Excel in `codcel-vba/corpus-tests`
+//! locales are compared with Excel in the corpus tests
 //! (`tests/locale_text.rs`), which lists where the table differs from Windows.
 
 #![allow(clippy::unwrap_used)]

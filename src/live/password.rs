@@ -25,7 +25,7 @@ const START: [u64; 8] = [
 
 fn round(state: &mut [u64; 8], block: &[u8]) {
     let mut words = [0u64; 80];
-    for (word, bytes) in words.iter_mut().zip(block.chunks_exact(8)) {
+    for (word, bytes) in words.iter_mut().zip(block.as_chunks::<8>().0) {
         *word = bytes.iter().fold(0, |word, byte| word << 8 | u64::from(*byte));
     }
     for i in 16..80 {
@@ -56,7 +56,7 @@ fn sha512(data: &[u8]) -> Vec<u8> {
     }
     padded.extend((data.len() as u128 * 8).to_be_bytes());
     let mut state = START;
-    padded.chunks_exact(128).for_each(|block| round(&mut state, block));
+    padded.as_chunks::<128>().0.iter().for_each(|block| round(&mut state, block));
     state.iter().flat_map(|word| word.to_be_bytes()).collect()
 }
 

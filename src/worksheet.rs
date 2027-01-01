@@ -601,8 +601,8 @@ fn count(args: &[Variant], counted: impl Fn(&Variant) -> bool, direct: impl Fn(&
         .sum()
 }
 
-/// Excel's `POWER`: `#NUM!` for a negative base with a fractional exponent,
-/// `#DIV/0!` for 0 to a negative power.
+/// Excel's `POWER`: `#DIV/0!` for 0 to a negative power, and `#NUM!` for a negative base with a fractional
+/// exponent, unless that is an odd root: `Power(-8, 1 / 3)` is -2, unlike with VBA's `^`.
 fn power(base: &Variant, exponent: &Variant) -> Result<Variant, ExcelError> {
     let (x, y) = (scalar(base)?, scalar(exponent)?);
     if x == 0.0 && y == 0.0 {
@@ -610,9 +610,6 @@ fn power(base: &Variant, exponent: &Variant) -> Result<Variant, ExcelError> {
     }
     if x == 0.0 && y < 0.0 {
         return Err(ExcelError::Div0);
-    }
-    if x < 0.0 && y.fract() != 0.0 {
-        return Err(ExcelError::Num);
     }
     let r = engine(codcel_power(x, y))?;
     if r.is_finite() {
@@ -773,6 +770,15 @@ mod tests {
     }
 
     #[test]
+    fn power_has_the_odd_roots_of_negative_numbers() {
+        let power = |x: f64, y: f64| call("Power", &[x.into(), y.into()], Form::WorksheetFunction).map_err(|e| e.number);
+        let root = power(-8.0, 1.0 / 3.0).unwrap();
+        assert!(matches!(root, Variant::Double(root) if (root + 2.0).abs() < 1e-12), "{root:?}");
+        assert_eq!(power(-4.0, 0.5), Err(1004));
+        assert_eq!(power(0.0, -1.0), Err(1004));
+    }
+
+    #[test]
     fn an_empty_key_is_zero() {
         let table = |key: Variant| range(vec![vec![key, "x".into()], vec![Variant::Empty, "blank".into()]]);
         let look = |name: &str, table: Variant| call(name, &[Variant::Empty, table, 2.0.into(), false.into()], Form::Application).unwrap();
@@ -785,7 +791,7 @@ mod tests {
         assert_eq!(call("Match", &[Variant::Empty, column, 0.0.into()], Form::Application), Ok(Variant::Double(2.0)));
     }
 
-    /// Excel's results for `Range("B:B")` and the like (codcel-tests/approximate-lookups).
+    /// Excel's results for `Range("B:B")` and the like (approximate-lookups).
     #[test]
     fn a_whole_column_is_searched_to_its_full_length() {
         let held = |rows: Vec<Vec<Variant>>, size| Variant::Object(Object::Range(Range { size: Some(size), ..Range::new(rows) }));

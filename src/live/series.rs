@@ -1,4 +1,4 @@
-//! `AutoFill`: how Excel goes on with a list of cells (`codcel-tests/vba/macros/macro-fill.bas`).
+//! `AutoFill`: how Excel goes on with a list of cells (`macros/macro-fill.bas`).
 //! Numbers go on as a trend, dates by their days, months or years, texts by the number in them,
 //! and days and months by their names. Anything else is repeated.
 

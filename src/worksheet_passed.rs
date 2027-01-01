@@ -78,7 +78,7 @@ pub(crate) fn holidays_read(name: &str, args: &[Variant]) -> Option<Vec<Variant>
     };
     let Some(Variant::Array(array)) = args.get(at) else { return None };
     let read = |item: &Variant| match item {
-        Variant::String(text) => month_first(&text.to_string_lossy()).map_or_else(|| item.clone(), Variant::Double),
+        Variant::String(text) => month_first(&text.to_string_lossy()).unwrap_or_else(|| item.clone()),
         other => other.clone(),
     };
     let mut args = args.to_vec();
@@ -86,8 +86,8 @@ pub(crate) fn holidays_read(name: &str, args: &[Variant]) -> Option<Vec<Variant>
     Some(args)
 }
 
-/// The day in `4/14/2026`, or in that and a time.
-fn month_first(text: &str) -> Option<f64> {
+/// The day in `4/14/2026`, or in that and a time, and `#VALUE!` for `14/4/2026`. `None` for other text.
+fn month_first(text: &str) -> Option<Variant> {
     let (date, time) = text.trim().split_once(' ').unwrap_or((text.trim(), ""));
     if !time.is_empty() && !time.contains(':') {
         return None;
@@ -97,9 +97,11 @@ fn month_first(text: &str) -> Option<f64> {
     if parts.next().is_some() || !(1900..=9999).contains(&year) {
         return None;
     }
-    let date = chrono::NaiveDate::from_ymd_opt(year as i32, month, day)?;
+    let Some(date) = chrono::NaiveDate::from_ymd_opt(year as i32, month, day) else {
+        return Some(Variant::Error(2015));
+    };
     let serial = (date - chrono::NaiveDate::from_ymd_opt(1899, 12, 30)?).num_days() as f64;
-    Some(if serial < 61.0 { serial - 1.0 } else { serial })
+    Some(Variant::Double(if serial < 61.0 { serial - 1.0 } else { serial }))
 }
 
 /// The day and the second of a Date, as Excel writes it, and whether it writes the time. One that rounds to midnight is that

@@ -1,5 +1,5 @@
 //! `Range.Sort`, a sheet's `Sort` object and `RemoveDuplicates`
-//! (`codcel-tests/vba/macros/macro-sort.bas`).
+//! (`macros/macro-sort.bas`).
 
 use super::faces::Shade;
 use super::moves::{failed, is_one, Content, Put};

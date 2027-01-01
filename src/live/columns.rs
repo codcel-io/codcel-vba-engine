@@ -1,7 +1,7 @@
 //! Columns that tables get and lose, and their headings. `ListColumns.Add` and cells inserted in a table move the
 //! cells after them; a value written just right of a table only makes it wider. Excel gives a new column a
 //! heading, and a heading that is blank or taken another one, and changes the formulas that have the column's
-//! name. What it does is in `codcel-tests/vba/macros/macro-table-columns.bas`.
+//! name. What it does is in `macros/macro-table-columns.bas`.
 
 use super::events::Event;
 use super::moves::{failed, Content, Held, Put};

@@ -4,7 +4,7 @@
 //! `+ - * /` with a Decimal give a Decimal, whatever the other operand is, a
 //! Double or a Date too. A result with more digits than fit loses decimals,
 //! rounded half to even; one whose whole part doesn't fit is error 6. Checked
-//! against Excel in `codcel-tests/vba/semantics/decimal`.
+//! against Excel in `semantics/decimal`.
 
 use crate::regional::Locales;
 use crate::error::{VbaError, VbaResult};

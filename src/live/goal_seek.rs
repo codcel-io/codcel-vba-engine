@@ -1,7 +1,7 @@
 //! `Range.GoalSeek` in a macro: the value of one cell for which the formula in another gives a number.
 //!
 //! The cell is left with the last number tried, not the exact answer, so the numbers tried here are the
-//! ones Excel tries. They were found by logging them (`codcel-tests/vba/macros/macro-goal-seek.bas`).
+//! ones Excel tries. They were found by logging them (`macros/macro-goal-seek.bas`).
 //!
 //! 1. The first step is 1% of the first number, or 0.01 from 0. When that is no nearer the goal, steps go to both
 //!    sides, further away and closer by turns.
