@@ -16,6 +16,8 @@ use std::sync::{Arc, LazyLock, OnceLock, PoisonError};
 
 /// How many sheets a macro can add.
 const MOST_ADDED: usize = 100;
+/// The error where no sheet would be left to show.
+pub(super) const NONE_LEFT: &str = "A workbook must contain at least one visible worksheet. \n\nTo hide, delete, or move the selected sheet(s), you must first insert a new sheet or unhide a sheet that is already hidden.";
 /// The start of the names of the sheets a macro may add, which no workbook has.
 const NEW: &str = "New: ";
 /// `xlSheetVisible`, `xlSheetHidden` and `xlSheetVeryHidden`.
@@ -491,7 +493,7 @@ impl LiveSheet {
         if let Some(word) = &book.referred.get_or_init(|| book.all_referred()).unknown {
             return Err(failed(&format!("Codcel can't delete the sheet {}: it doesn't know the cells of {word}, which a formula refers to", book.tab(self.at))));
         }
-        let Some(next) = book.next_shown(self.at) else { return Err(failed("A workbook must contain at least one visible worksheet. \n\nTo hide, delete, or move the selected sheet(s), you must first insert a new sheet or unhide a sheet that is already hidden.")) };
+        let Some(next) = book.next_shown(self.at) else { return Err(failed(NONE_LEFT)) };
         book.check_formulas("delete a sheet")?;
         book.check_unused(self.at, "delete", false)?;
         book.raise(Event::BeforeDelete, self.at, &[])?;

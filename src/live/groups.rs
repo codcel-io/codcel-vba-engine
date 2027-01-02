@@ -198,18 +198,29 @@ fn live_of(sheet: &Worksheet) -> VbaResult<&LiveSheet> {
     sheet.sheet.live().filter(|live| !live.is_calculating()).ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))
 }
 
-/// `Sheets(Array("A", "B"))`: a member of the sheets themselves.
+/// `Sheets(Array("A", "B"))`: a member of the sheets themselves. And whether they were asked for by name or number,
+/// which Excel's errors tell.
 #[derive(Debug, Clone, PartialEq)]
-pub struct SheetsTogether(Vec<Worksheet>);
+pub struct SheetsTogether(Vec<Worksheet>, bool);
 
 /// `sheets` as an object: `Worksheets.Select`, `Sheets(Array("A", "B")).Copy`.
 pub fn sheets_together(sheets: &Variant) -> VbaResult<Variant> {
+    together(sheets, false)
+}
+
+/// `sheets` as an object where it is the value of `Worksheets`: `Dim all As Sheets: Set all = Worksheets`.
+pub(crate) fn group_in(sheets: &Variant) -> Option<VbaResult<Variant>> {
+    let Variant::Array(items) = sheets else { return None };
+    matches!(items.items.first(), Some(Variant::Object(Object::Worksheet(_)))).then(|| sheets_together(sheets))
+}
+
+fn together(sheets: &Variant, by_index: bool) -> VbaResult<Variant> {
     let mut found = Vec::new();
     for sheet in arrays::for_each(sheets)? {
         let Variant::Object(Object::Worksheet(sheet)) = sheet else { return Err(application_error()) };
         found.push(sheet);
     }
-    Ok(Variant::Object(Object::Attached(Box::new(Attached::Sheets(SheetsTogether(found))))))
+    Ok(Variant::Object(Object::Attached(Box::new(Attached::Sheets(SheetsTogether(found, by_index))))))
 }
 
 /// `ActiveWindow.SelectedSheets`.
@@ -218,7 +229,7 @@ pub fn selected_sheets() -> VbaResult<Variant> {
     let live = sheet.as_ref().and_then(|s| s.live()).filter(|live| !live.is_calculating());
     let live = live.ok_or_else(|| failed("The selected sheets aren't known to a function called from a cell"))?;
     let sheets = live.book.group().into_iter().filter_map(|at| live.book.sheet_at(at)).map(|sheet| Worksheet { sheet }).collect();
-    Ok(Variant::Object(Object::Attached(Box::new(Attached::Sheets(SheetsTogether(sheets))))))
+    Ok(Variant::Object(Object::Attached(Box::new(Attached::Sheets(SheetsTogether(sheets, false))))))
 }
 
 impl SheetsTogether {
@@ -263,6 +274,7 @@ impl SheetsTogether {
             "copy" | "move" => self.put(member, args, named).map(|()| Variant::Empty),
             "fillacrosssheets" => self.fill_across(args, named).map(|()| Variant::Empty),
             "parent" => no_arguments(args, named).map(|()| Variant::Object(Object::Workbook)),
+            "visible" => Err(self.no_visible("get")),
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         }
     }
@@ -306,9 +318,33 @@ impl SheetsTogether {
     pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
         match member {
             "select" => self.select(value),
-            "visible" => self.0.iter().try_for_each(|sheet| live_of(sheet)?.change_sheet("visible", value)),
+            "visible" => self.hide(value),
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         }
+    }
+
+    /// The error of `Visible`, which can't be read.
+    fn no_visible(&self, what: &str) -> VbaError {
+        match self.1 {
+            true => failed(&format!("Unable to {what} the Visible property of the Sheets class")),
+            false => failed("Method 'Visible' of object 'Sheets' failed"),
+        }
+    }
+
+    /// `Worksheets.Visible = False`. Excel can't show several sheets at once, nor hide those of which one is hidden.
+    fn hide(&self, value: &Variant) -> VbaResult<()> {
+        let lives = self.0.iter().map(live_of).collect::<VbaResult<Vec<_>>>()?;
+        let refused = || self.no_visible("set");
+        let first = lives.first().ok_or_else(refused)?;
+        let protected = first.book.check_structure("").is_err();
+        if protected || crate::convert::c_lng(&value.default_value()).ok() != Some(0) || lives.iter().any(|live| !live.is_shown()) {
+            return Err(refused());
+        }
+        let stays = |at: usize| first.book.shows(at) && !lives.iter().any(|live| live.at == at);
+        if !first.book.order().into_iter().any(stays) {
+            return Err(if self.1 { refused() } else { failed(super::sheets::NONE_LEFT) });
+        }
+        self.0.iter().try_for_each(|sheet| live_of(sheet)?.change_sheet("visible", value))
     }
 
     /// The first one named becomes the active sheet, unless they are added to those selected.
@@ -364,5 +400,5 @@ impl SheetsTogether {
 
 /// `Worksheets(index)` of an array of names or numbers.
 pub(crate) fn sheets_of(index: &Variant) -> VbaResult<Variant> {
-    sheets_together(&range::worksheets_in(index)?)
+    together(&range::worksheets_in(index)?, true)
 }

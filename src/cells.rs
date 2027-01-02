@@ -1477,10 +1477,14 @@ pub fn visible(target: &Variant) -> VbaResult<Variant> {
             let since = sheet.sheet.live().and_then(|live| live.visible());
             Ok(Variant::Long(since.map_or_else(|| known(&sheet.sheet).map(|cells| cells.visible), Ok)?))
         }
-        Variant::Object(Object::Attached(attached)) if matches!(&**attached, Attached::Comment(_)) => attached.call("visible"),
+        Variant::Object(Object::Attached(attached)) if matches!(&**attached, Attached::Comment(_) | Attached::Sheets(_)) => attached.call("visible"),
         Variant::Object(Object::Name(_)) => Err(VbaError::with_description(1004, "Codcel doesn't know which names are hidden")),
         Variant::Object(object) if *object != Object::Nothing => Err(VbaError::new(NO_SUCH_MEMBER)),
-        other => Err(range::not_a_range(other)),
+        // `Worksheets.Visible`
+        other => match crate::live::group_in(other) {
+            Some(group) => visible(&group?),
+            None => Err(range::not_a_range(other)),
+        },
     }
 }
 

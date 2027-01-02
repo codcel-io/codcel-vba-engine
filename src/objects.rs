@@ -430,6 +430,9 @@ pub fn call_lending(
 fn call_with(
     target: &Variant, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>, lent: Option<Lent>,
 ) -> VbaResult<Variant> {
+    if let Some(group) = crate::live::group_in(target) {
+        return call_with(&group?, member, args, named, lent);
+    }
     let name = member;
     let member = name.to_ascii_lowercase();
     crate::live::note_change(object(target)?, &member, !args.is_empty() || !named.is_empty(), false);
@@ -663,6 +666,9 @@ fn collection(c: &Collection, member: &str, args: Vec<Variant>, named: Vec<(&str
 /// `target.member(args) = value` (`d.Item(k) = v`, `d(k) = v`, `d.Key(k) =
 /// k2`, `d.CompareMode = vbTextCompare`); `set` for `Set … = object`.
 pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Variant, set: bool) -> VbaResult<()> {
+    if let Some(group) = crate::live::group_in(target) {
+        return let_member(&group?, member, args, value, set);
+    }
     let member = member.to_ascii_lowercase();
     crate::live::note_change(object(target)?, &member, !args.is_empty(), true);
     if let Object::Range(range) = object(target)? {

@@ -120,7 +120,7 @@ pub(crate) use protection::{protect, Protection, MEMBERS as PROTECTION};
 pub use sheets::add_sheet;
 pub(crate) use sheets::{call as call_sheet, check_there, is_new, sheets_now};
 pub use groups::{selected_sheets, sheets_together, SheetsTogether};
-pub(crate) use groups::sheets_of;
+pub(crate) use groups::{group_in, sheets_of};
 pub use select::{active_cell, cut_copy_mode, end_copy_mode, goto, selected, selection, undo, SheetSort};
 
 use calculation::{Calculation, Manual};
