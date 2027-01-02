@@ -121,6 +121,11 @@ impl LiveSheet {
         });
     }
 
+    /// `comment.Visible = visible`.
+    pub(crate) fn show_note(&self, id: u64, visible: bool) {
+        self.book.change_notes(self.at, |notes| notes.iter_mut().filter(|(_, note)| note.id == id).for_each(|(_, note)| note.visible = visible));
+    }
+
     /// `range.SpecialCells(xlCellTypeComments)`.
     pub(super) fn cells_with_notes(&self, wanted: &[Area]) -> Vec<Area> {
         let everywhere = matches!(wanted, [one] if is_one(*one));
@@ -189,6 +194,25 @@ mod tests {
             assert_eq!(call(&new, "text", vec![], vec![]).unwrap_err().number, 1004);
             let_member(&cell(sheet, "A1:A9")?, "clearcomments", vec![], &Variant::Empty, false)?;
             assert_eq!(comment(&cell(sheet, "A2")?)?, Variant::Object(Object::Nothing));
+            Ok(())
+        });
+    }
+
+    #[test]
+    fn a_comment_knows_those_beside_it_and_whether_it_shows() {
+        with(|sheet| {
+            let old = comment(&cell(sheet, "A2")?)?;
+            let new = add_comment(&cell(sheet, "A1")?, Some(&"new".into()))?;
+            let text = |note: &Variant| call(note, "text", vec![], vec![]);
+            assert_eq!(text(&call(&new, "next", vec![], vec![])?)?, "old".into());
+            assert_eq!(text(&call(&old, "previous", vec![], vec![])?)?, "new".into());
+            assert_eq!(call(&old, "next", vec![], vec![])?, Variant::Object(Object::Nothing));
+            assert_eq!(call(&new, "previous", vec![], vec![])?, Variant::Object(Object::Nothing));
+            assert_eq!(call(&new, "visible", vec![], vec![])?, false.into());
+            let_member(&new, "visible", vec![], &true.into(), false)?;
+            // The box it is in looks as it likes.
+            let_member(&new, "box", vec![], &false.into(), false)?;
+            assert_eq!((call(&new, "visible", vec![], vec![])?, call(&old, "visible", vec![], vec![])?), (true.into(), false.into()));
             Ok(())
         });
     }

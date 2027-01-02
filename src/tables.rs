@@ -311,6 +311,14 @@ impl List {
         }
     }
 
+    /// `ListObject.Comment`.
+    pub(crate) fn comment(&self) -> VbaResult<Variant> {
+        match &self.now()?.part {
+            Part::Table(held) => Ok(crate::settings::current(|s| Variant::from(s.workbook.facts.cells.table_comment(held.id, &held.table.name)))),
+            _ => Err(no_such_member()),
+        }
+    }
+
     pub(crate) fn index(&self) -> VbaResult<Variant> {
         match &self.now()?.part {
             Part::Column(_, at, _) | Part::Row(_, at) => Ok(Variant::Long(*at as i32 + 1)),

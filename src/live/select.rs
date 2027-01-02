@@ -755,7 +755,27 @@ impl SheetSort {
         live.book.sort(live.at, body, &keys, &Sorting { header: super::sorting::NO, ..sorting }).map(|_| ())
     }
 
+    /// What it belongs to: the sheet or the table, or the filter or `Sort` it is a part of.
+    fn parent(&self) -> VbaResult<Variant> {
+        match self.part {
+            Part::Filters | Part::Filter(_) => return Ok(self.field(Part::AutoFilter)),
+            Part::Sort if self.by_filter => return Ok(Variant::Object(Object::Sort(SheetSort { part: Part::AutoFilter, by_filter: false, ..self.clone() }))),
+            Part::SortFields => return Ok(self.field(Part::Sort)),
+            Part::SortField(_) | Part::SortOnValue(_) => return Err(failed("Codcel doesn't give what a SortField has")),
+            _ => {}
+        }
+        let sheet = Variant::Object(Object::Worksheet(Worksheet { sheet: self.sheet.clone() }));
+        if self.table.is_empty() {
+            return Ok(sheet);
+        }
+        crate::objects::call(&crate::tables::list_objects(&sheet)?, "item", vec![Variant::from(self.table.as_str())], vec![])
+    }
+
     pub(crate) fn call(&self, member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
+        if member == "parent" {
+            no_arguments(args, named)?;
+            return self.parent();
+        }
         let fields = match self.part {
             Part::Sort => false,
             Part::SortFields => true,
@@ -824,6 +844,7 @@ impl SheetSort {
                     (false, "sortfields") => return Ok(Variant::Object(Object::Sort(SheetSort { part: Part::SortFields, ..self.clone() }))),
                     (false, "header") => return Ok(Variant::Long(sorting().header)),
                     (false, "matchcase") => return Ok(Variant::Boolean(sorting().match_case)),
+                    (false, "sortmethod") => return Ok(Variant::Long(sorting().method)),
                     (false, "orientation") => return Ok(Variant::Long(sorting().orientation)),
                     (false, "rng") => {
                         let area = if self.is_bound() { self.bound_area(live)? } else { sorting().area.ok_or_else(application_error)? };
@@ -872,6 +893,7 @@ impl SheetSort {
             (Part::AutoFilter, "applyfilter") => live.filter_again(table).map(|()| Variant::Empty),
             (Part::AutoFilter, "showalldata") => live.show_all(table).map(|()| Variant::Empty),
             (Part::Filters, "count") => live.filter_area(table).map(|area| Variant::Long((area.3 - area.1 + 1) as i32)),
+            (Part::Filter(index), "count") => live.criteria_in(table, index).map(Variant::Long),
             (Part::Filter(index), "on") => live.is_field_on(table, index).map(Variant::Boolean),
             (Part::Filter(_), "criteria1" | "criteria2" | "operator") => Err(failed("Codcel doesn't give a filter's criteria")),
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
@@ -917,8 +939,10 @@ impl SheetSort {
                 }
                 self.held(live, |sorting| sorting.orientation = orientation);
             }
-            // How Chinese is sorted.
-            "sortmethod" => {}
+            "sortmethod" => {
+                let method = c_lng(&value)?;
+                self.held(live, |sorting| sorting.method = method);
+            }
             _ => return Err(VbaError::new(NO_SUCH_MEMBER)),
         }
         Ok(())

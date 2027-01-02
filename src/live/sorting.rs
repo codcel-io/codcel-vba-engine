@@ -47,13 +47,15 @@ pub(super) struct Sorting {
     pub(super) header: i32,
     pub(super) match_case: bool,
     pub(super) orientation: i32,
+    /// `SortMethod`, how Chinese is sorted.
+    pub(super) method: i32,
     /// `Order1:=` to `Order3:=` of the last `Range.Sort`.
     pub(super) orders: [i32; 3],
 }
 
 impl Default for Sorting {
     fn default() -> Self {
-        Sorting { fields: Vec::new(), area: None, header: GUESS, match_case: false, orientation: 1, orders: [1; 3] }
+        Sorting { fields: Vec::new(), area: None, header: GUESS, match_case: false, orientation: 1, method: 1, orders: [1; 3] }
     }
 }
 

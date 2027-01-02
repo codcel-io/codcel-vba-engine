@@ -114,7 +114,7 @@ pub use environment::environ;
 pub use this_workbook::{follow_hyperlink, is_addin, saved, set_saved, workbook_full_name, workbook_path};
 pub(crate) use this_workbook::{note_change, of_workbook, unsaved};
 pub use names::{add_name, print_names_changed};
-pub(crate) use names::{delete_name, is_name_gone, names_added, redefine};
+pub(crate) use names::{delete_name, is_name_gone, names_added, names_now, redefine};
 pub use protection::protect_workbook;
 pub(crate) use protection::{protect, Protection, MEMBERS as PROTECTION};
 pub use sheets::add_sheet;
@@ -1082,6 +1082,11 @@ impl LiveSheet {
     /// How many times the macro has cut cells.
     pub(crate) fn cuts(&self) -> usize {
         self.book.state().cuts.len()
+    }
+
+    /// Whether the macro has inserted or deleted cells anywhere.
+    pub(crate) fn has_shifted(&self) -> bool {
+        self.book.shown_facts(crate::cells::CellFacts::is_shifted)
     }
 
     /// The cells of a Range's first area now, when the macro has moved them since it was made.

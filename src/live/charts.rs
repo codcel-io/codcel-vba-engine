@@ -112,9 +112,14 @@ impl LiveSheet {
         }
     }
 
-    fn added_kind(&self, at: usize) -> i32 {
+    pub(super) fn added_kind(&self, at: usize) -> i32 {
         let saved = self.book.sheets[self.at].shapes.len();
         self.book.state().sheets[self.at].drawn.added.get(at - saved).copied().unwrap_or_default()
+    }
+
+    /// How many drawings there have been, those deleted too.
+    pub(super) fn drawing_count(&self) -> usize {
+        self.book.sheets[self.at].shapes.len() + self.book.state().sheets[self.at].drawn.added.len()
     }
 
     /// The members of `ws.Shapes`, in order. Excel has the comments among them.
@@ -132,7 +137,7 @@ impl LiveSheet {
         if self.is_copy() {
             return Err(failed("Codcel doesn't know the charts of a sheet that was copied"));
         }
-        let all = self.book.sheets[self.at].shapes.len() + self.book.state().sheets[self.at].drawn.added.len();
+        let all = self.drawing_count();
         Ok((0..all).filter(|at| self.is_chart(*at) && !self.is_gone(*at)).collect())
     }
 
@@ -153,7 +158,7 @@ impl LiveSheet {
 
     /// The drawing with a name, charts only or any. An error where Excel may have given it to a new one.
     pub(super) fn drawing_named(&self, name: &str, charts: bool, missing: VbaError) -> VbaResult<usize> {
-        let count = self.book.sheets[self.at].shapes.len() + self.book.state().sheets[self.at].drawn.added.len();
+        let count = self.drawing_count();
         let there = (0..count).filter(|at| !self.is_gone(*at) && (!charts || self.is_chart(*at)));
         let mut unnamed = false;
         for at in there {

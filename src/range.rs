@@ -93,6 +93,9 @@ pub fn value(r: &Variant) -> VbaResult<Variant> {
     if let Variant::Object(Object::Shape(shape)) = r {
         return shape.call("value", vec![], vec![]);
     }
+    if let Variant::Object(Object::Attached(attached)) = r {
+        return attached.call("value");
+    }
     let r = range(r)?;
     let r = r.loaded()?;
     r.value()
@@ -138,16 +141,20 @@ fn size(r: &Range) -> usize {
 
 /// `r.Next`: the cell to the right of its top-left one.
 pub fn next(r: &Variant) -> VbaResult<Variant> {
-    if let Variant::Object(Object::Worksheet(sheet)) = r {
-        return Ok(neighbour(sheet, 1));
+    match r {
+        Variant::Object(Object::Worksheet(sheet)) => return Ok(neighbour(sheet, 1)),
+        Variant::Object(Object::Attached(attached)) => return attached.call("next"),
+        _ => {}
     }
     range(r)?.cell(1, 2).map(object)
 }
 
 /// `r.Previous`: the cell to the left.
 pub fn previous(r: &Variant) -> VbaResult<Variant> {
-    if let Variant::Object(Object::Worksheet(sheet)) = r {
-        return Ok(neighbour(sheet, -1));
+    match r {
+        Variant::Object(Object::Worksheet(sheet)) => return Ok(neighbour(sheet, -1)),
+        Variant::Object(Object::Attached(attached)) => return attached.call("previous"),
+        _ => {}
     }
     range(r)?.cell(1, 0).map(object)
 }
@@ -652,6 +659,9 @@ pub fn sheet_index(target: &Variant) -> VbaResult<Variant> {
     if let Variant::Object(Object::Shape(shape)) = target {
         return shape.call("index", vec![], vec![]);
     }
+    if let Variant::Object(Object::Name(name)) = target {
+        return name.index();
+    }
     let Variant::Object(Object::Worksheet(sheet)) = target else {
         return Err(if is_object(target) { no_such_member() } else { not_a_range(target) });
     };
@@ -856,6 +866,7 @@ pub fn name(target: &Variant) -> VbaResult<Variant> {
     match target {
         Variant::Object(Object::List(list)) => list.name(),
         Variant::Object(Object::Name(name)) => Ok(name.name()),
+        Variant::Object(Object::Range(range)) => crate::facts::name_of(range),
         Variant::Object(Object::Workbook) if crate::settings::current(|s| !s.workbook.name.is_empty()) => Ok(crate::facts::workbook_name()),
         Variant::Object(Object::Workbook) => Err(crate::objects::member_of_workbook("Name")),
         Variant::Object(Object::Attached(attached)) => attached.call("name"),
@@ -874,6 +885,8 @@ pub fn name(target: &Variant) -> VbaResult<Variant> {
 pub fn parent(target: &Variant) -> VbaResult<Variant> {
     match target {
         Variant::Object(Object::List(list)) => Ok(list.parent()),
+        Variant::Object(Object::Name(name)) => name.parent(),
+        Variant::Object(Object::Sort(sort)) => sort.call("parent", vec![], vec![]),
         Variant::Object(Object::Attached(attached)) => attached.call("parent"),
         Variant::Object(Object::Shape(shape)) => shape.call("parent", vec![], vec![]),
         Variant::Object(Object::Drawing(drawing)) => drawing.call("parent", vec![], vec![]),
@@ -1349,7 +1362,8 @@ mod tests {
             let inner = sheet_range(&block, &"B2".into(), None).unwrap_or_default();
             assert_eq!(address(&inner, None, None, None, None, None), Ok("$C$3".into()));
             assert_eq!(sheet_range(&rates, &"Rates".into(), None).map_err(|e| e.number), Err(1004));
-            assert_eq!(name(&block).map_err(|e| e.number), Err(438));
+            // No name refers to them.
+            assert_eq!(name(&block).map_err(|e| e.number), Err(1004));
         });
     }
 

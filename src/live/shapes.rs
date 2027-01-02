@@ -185,6 +185,16 @@ impl Shape {
                     no_arguments(args, named)?;
                     Ok(Variant::Long(self.live()?.drawings()?.len() as i32))
                 }
+                "count" if matches!(self.of, "buttons" | "drawingobjects") => {
+                    no_arguments(args, named)?;
+                    let live = self.live()?;
+                    let all = if self.of == "buttons" { live.buttons()? } else { live.drawings()? };
+                    Ok(Variant::Long(all.len() as i32))
+                }
+                "parent" => {
+                    no_arguments(args, named)?;
+                    Ok(Variant::Object(Object::Worksheet(Worksheet { sheet: self.sheet.clone() })))
+                }
                 "count" => {
                     no_arguments(args, named)?;
                     let (kind, ..) = kind_of(self.of).ok_or_else(|| VbaError::new(NO_SUCH_MEMBER))?;

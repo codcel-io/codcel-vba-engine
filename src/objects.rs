@@ -534,7 +534,16 @@ fn call_with(
             no_arguments(args, named)?;
             name.delete().map(|()| Variant::Empty)
         }
-        Object::Name(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
+        Object::Name(name) => {
+            no_arguments(args, named)?;
+            match member.as_str() {
+                "name" => Ok(name.name()),
+                "index" => name.index(),
+                "parent" => name.parent(),
+                "comment" => Ok(name.comment()),
+                _ => Err(VbaError::new(NO_SUCH_MEMBER)),
+            }
+        }
         Object::Attached(attached) if attached.is_changed_by(&member) => attached.change(&member, args, named),
         Object::Attached(attached) if matches!(&**attached, crate::cells::Attached::Sheets(_)) => match &**attached {
             crate::cells::Attached::Sheets(sheets) => sheets.call(&member, args, named),

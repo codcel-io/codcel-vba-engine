@@ -117,7 +117,7 @@ enum Criterion {
     /// `dates` when a text is a date, which a cell shows in the way of the region.
     Tests { tests: Vec<(Test, bool)>, any: bool, dates: bool },
     /// Any of these texts, in lower case, and blank cells for an empty one.
-    Texts { texts: HashSet<String>, dates: bool },
+    Texts { texts: HashSet<String>, dates: bool, given: usize },
     Most { count: f64, percent: bool, bottom: bool },
     Average { above: bool },
     /// Cells with a colour.
@@ -485,7 +485,7 @@ impl Criterion {
             } else {
                 let plain = |text: &String| text.strip_prefix('=').unwrap_or(text).trim_matches(' ').to_lowercase();
                 let dates = texts.iter().any(|text| Test::is_of_date(text));
-                Criterion::Texts { texts: texts.iter().map(plain).collect(), dates }
+                Criterion::Texts { texts: texts.iter().map(plain).collect(), dates, given: list.items.len() }
             }));
         }
         if matches!(first, Variant::Array(_)) {
@@ -937,6 +937,18 @@ impl LiveSheet {
             return Err(failed("Codcel doesn't know the criteria of the filter the workbook was saved with"));
         }
         Ok(filter.fields.contains_key(&(field as u32 - 1)))
+    }
+
+    /// `ws.AutoFilter.Filters(field).Count`: how many criteria the field has. An error for one without any.
+    pub(crate) fn criteria_in(&self, table: &str, field: i32) -> VbaResult<i32> {
+        if !self.is_field_on(table, field)? {
+            return Err(crate::range::application_error());
+        }
+        Ok(self.book.hidden(self.at, |hidden| match hidden.filter(table).and_then(|filter| filter.fields.get(&(field as u32 - 1))) {
+            Some(Criterion::Tests { tests, .. }) => tests.len().max(1) as i32,
+            Some(Criterion::Texts { given, .. }) => *given as i32,
+            _ => 1,
+        }))
     }
 
     /// The cells of `areas` whose row and column show, for `SpecialCells(xlCellTypeVisible)`.

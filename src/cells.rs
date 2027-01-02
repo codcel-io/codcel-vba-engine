@@ -4,6 +4,8 @@
 //! comments and hyperlinks. All as the workbook was saved, except that a
 //! constant's `Formula` and every `Text` are of the cell's current value.
 
+mod validity;
+
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -93,6 +95,8 @@ pub(crate) struct Note {
     /// None for one that a macro has added, which has the user's name.
     author: Option<String>,
     pub(crate) text: String,
+    /// Its box stays on the sheet.
+    pub(crate) visible: bool,
     /// Which comment it is, wherever its cell goes.
     pub(crate) id: u64,
 }
@@ -100,19 +104,19 @@ pub(crate) struct Note {
 /// Whether they say the same, whichever comments they are.
 impl PartialEq for Note {
     fn eq(&self, other: &Note) -> bool {
-        (&self.author, &self.text) == (&other.author, &other.text)
+        (&self.author, &self.text, self.visible) == (&other.author, &other.text, other.visible)
     }
 }
 
 impl Note {
     pub(crate) fn new(author: Option<String>, text: &str) -> Note {
         static NEXT: AtomicU64 = AtomicU64::new(1);
-        Note { author, text: text.to_string(), id: NEXT.fetch_add(1, Ordering::Relaxed) }
+        Note { author, text: text.to_string(), visible: false, id: NEXT.fetch_add(1, Ordering::Relaxed) }
     }
 
     /// Another comment like it.
     pub(crate) fn copied(&self) -> Note {
-        Note::new(self.author.clone(), &self.text)
+        Note { visible: self.visible, ..Note::new(self.author.clone(), &self.text) }
     }
 }
 
@@ -179,12 +183,17 @@ struct SheetCells {
     table_ids: Vec<(u32, String)>,
     /// The tables whose row of totals was hidden when the workbook was saved.
     had_totals: Vec<String>,
+    /// The comments of its tables, by their names, and those of the workbook's names.
+    table_comments: Vec<(String, String)>,
+    name_comments: Vec<(String, String)>,
     merged: Vec<Area>,
     notes: Vec<((u32, u32), Note)>,
     links: Vec<Link>,
     rules: Vec<Rule>,
     /// Cells whose rule isn't known after what a macro did.
     without_rules: Vec<Area>,
+    /// A macro inserted or deleted cells.
+    is_shifted: bool,
     /// The last row and column anything here is said of.
     last: (u32, u32),
 }
@@ -316,6 +325,20 @@ impl CellFacts {
         self.sheets.iter().flat_map(|sheet| &sheet.table_ids).find(|(_, name)| name == table).map(|(id, _)| *id)
     }
 
+    /// `ListObject.Comment` of the table with this number, 0 where it has none, and this name.
+    pub(crate) fn table_comment(&self, id: u32, table: &str) -> &str {
+        let mut ids = self.sheets.iter().flat_map(|sheet| &sheet.table_ids).peekable();
+        let saved = if id == 0 || ids.peek().is_none() { Some(table) } else { ids.find(|(own, _)| *own == id).map(|(_, name)| name.as_str()) };
+        let mut comments = self.sheets.iter().flat_map(|sheet| &sheet.table_comments);
+        comments.find(|(name, _)| Some(name.as_str()) == saved).map_or("", |(_, comment)| comment)
+    }
+
+    /// `Name.Comment` of a name, as [`crate::facts::Facts::names`] has it.
+    pub(crate) fn name_comment(&self, name: &str) -> &str {
+        let mut comments = self.sheets.iter().flat_map(|sheet| &sheet.name_comments);
+        comments.find(|(own, _)| own.eq_ignore_ascii_case(name)).map_or("", |(_, comment)| comment)
+    }
+
     pub(crate) fn had_totals(&self, table: &str) -> bool {
         self.sheets.iter().any(|sheet| sheet.had_totals.iter().any(|name| name == table))
     }
@@ -403,6 +426,11 @@ impl CellFacts {
         if let Some(cells) = self.sheet_mut(sheet) {
             cells.without_rules.extend(areas);
         }
+    }
+
+    /// Whether a macro has inserted or deleted cells anywhere.
+    pub(crate) fn is_shifted(&self) -> bool {
+        self.sheets.iter().any(|sheet| sheet.is_shifted)
     }
 
     pub(crate) fn has_rules(&self) -> bool {
@@ -583,6 +611,8 @@ impl SheetCells {
             "tablefilter" => self.table_filters.push((area, is(5), text(6))),
             "tableid" => self.table_ids.push((number(1), text(2))),
             "hadtotals" => self.had_totals.push(text(1)),
+            "tablecomment" => self.table_comments.push((text(1), text(2))),
+            "namecomment" => self.name_comments.push((text(1), text(2))),
             "macrosmay" => self.macros_may = true,
             "editranges" => self.edit_ranges = true,
             "protection" => self.protection = Some((text(1), text(2))),
@@ -591,7 +621,7 @@ impl SheetCells {
                 reached = (area.2, area.3);
                 self.merged.push(area);
             }
-            "note" => self.notes.push(((area.0, area.1), Note::new(Some(text(3)), &text(4)))),
+            "note" => self.notes.push(((area.0, area.1), Note { visible: text(5) == "shown", ..Note::new(Some(text(3)), &text(4)) })),
             "rule" => self.rules.push(Rule {
                 kinds: [text(1), text(2), text(3)],
                 flags: std::array::from_fn(|i| fields.get(4).and_then(|f| f.as_bytes().get(i)) == Some(&b'1')),
@@ -616,7 +646,7 @@ impl SheetCells {
     }
 
     fn shifted(&self, shift: &Shift) -> SheetCells {
-        let mut now = self.clone();
+        let mut now = SheetCells { is_shifted: true, ..self.clone() };
         if !shift.is_whole() {
             // The format of a row or a column stays with the cells that move out of it.
             now.looks.extend(now.rows.drain(..).map(|(first, last, style)| ((first, 1, last, LAST.1), style)));
@@ -841,6 +871,13 @@ impl Place<'_> {
 
     fn style<T: PartialEq + Into<Variant>>(&self, of: impl Fn(&Style) -> T) -> Variant {
         self.same(|row, column| of(&self.cells.style(row, column))).map_or(Variant::Null, Into::into)
+    }
+
+    /// Whether the formula of a rule may refer to other cells than when the workbook was saved: Excel has the new name of a
+    /// sheet, and the new place of cells, in it.
+    fn has_other_references(&self, formula: &str) -> bool {
+        formula.contains('!') && settings::current(|s| s.workbook.sheets.iter().any(|sheet| sheet.key() != sheet.name()))
+            || self.sheet.live().is_some_and(|live| live.cuts() > 0 || live.has_shifted())
     }
 
     /// A value for each cell, as `Value` gives them: one, or rows and columns.
@@ -1440,6 +1477,7 @@ pub fn visible(target: &Variant) -> VbaResult<Variant> {
             let since = sheet.sheet.live().and_then(|live| live.visible());
             Ok(Variant::Long(since.map_or_else(|| known(&sheet.sheet).map(|cells| cells.visible), Ok)?))
         }
+        Variant::Object(Object::Attached(attached)) if matches!(&**attached, Attached::Comment(_)) => attached.call("visible"),
         Variant::Object(Object::Name(_)) => Err(VbaError::with_description(1004, "Codcel doesn't know which names are hidden")),
         Variant::Object(object) if *object != Object::Nothing => Err(VbaError::new(NO_SUCH_MEMBER)),
         other => Err(range::not_a_range(other)),
@@ -1458,7 +1496,7 @@ pub enum Attached {
     /// `r.Validation`.
     Validation(Range),
     /// `r.Characters(start, length)`: the letters, or None for what isn't one cell with a text; and whether they are all.
-    Characters(Option<String>, bool),
+    Characters(Range, Option<String>, bool),
     /// `Sheets(Array("A", "B"))`, `ActiveWindow.SelectedSheets`.
     Sheets(crate::live::SheetsTogether),
 }
@@ -1486,6 +1524,9 @@ pub fn part(target: &Variant, font: bool) -> VbaResult<Variant> {
     if let Variant::Object(Object::Drawing(drawing)) = target {
         return drawing.call(if font { "font" } else { "interior" }, Vec::new(), Vec::new());
     }
+    if let (Variant::Object(Object::Attached(attached)), true) = (target, font) {
+        return attached.call("font");
+    }
     let range = place(target)?.range.clone();
     Ok(attached(if font { Attached::Font(range.into_owned()) } else { Attached::Interior(range.into_owned()) }))
 }
@@ -1508,13 +1549,16 @@ pub fn characters(target: &Variant, start: Option<&Variant>, length: Option<&Var
     let first = usize::try_from(start.unwrap_or(1) - 1).unwrap_or(0);
     let most = length.map_or(usize::MAX, |n| usize::try_from(n).unwrap_or(0));
     let part = text.map(|text| String::from_utf16_lossy(&units(text).into_iter().skip(first).take(most).collect::<Vec<_>>()));
-    Ok(attached(Attached::Characters(part, start.is_none() && length.is_none())))
+    Ok(attached(Attached::Characters(place.range.clone().into_owned(), part, start.is_none() && length.is_none())))
 }
 
 /// `r.Validation`.
 pub fn validation(target: &Variant) -> VbaResult<Variant> {
     Ok(attached(Attached::Validation(place(target)?.range.clone().into_owned())))
 }
+
+/// Why the rules of cells aren't known.
+const UNKNOWN_RULES: &str = "Codcel doesn't know the data validation of cells once a macro has changed it, or has copied, filled or inserted cells";
 
 /// Excel's numbers for what the file has names for.
 const KINDS: [&str; 8] = ["none", "whole", "decimal", "list", "date", "time", "textLength", "custom"];
@@ -1530,7 +1574,7 @@ fn rule_of(range: &Range, member: &str) -> VbaResult<Variant> {
     let meets = |a: &Area, b: &Area| a.0 <= b.2 && b.0 <= a.2 && a.1 <= b.3 && b.1 <= a.3;
     let wanted: Vec<Area> = crate::live::areas_of(&place.range)?;
     if place.cells.without_rules.iter().any(|area| wanted.iter().any(|a| meets(a, area))) {
-        return Err(VbaError::with_description(1004, "Codcel doesn't know the data validation of cells once a macro has changed it, or has copied, filled or inserted cells"));
+        return Err(VbaError::with_description(1004, UNKNOWN_RULES));
     }
     let mut meeting = place.cells.rules.iter().filter(|rule| rule.areas.iter().any(|area| wanted.iter().any(|a| meets(a, area))));
     let size = |a: &Area| u64::from(a.2 - a.0 + 1) * u64::from(a.3 - a.1 + 1);
@@ -1577,9 +1621,7 @@ fn rule_of(range: &Range, member: &str) -> VbaResult<Variant> {
             let (first, here) = (rule.areas[0], wanted[0]);
             let is_same = relative(formula, first.0, first.1) == relative(formula, here.0, here.1);
             let is_first = rule.areas.len() == 1 && (first.0, first.1) == (here.0, here.1);
-            // Excel has the new name of a sheet in it.
-            let is_renamed = formula.contains('!') && settings::current(|s| s.workbook.sheets.iter().any(|sheet| sheet.key() != sheet.name()));
-            if !(is_same || is_first) || is_renamed || place.sheet.live().is_some_and(|live| live.cuts() > 0) {
+            if !(is_same || is_first) || place.has_other_references(formula) {
                 return Err(VbaError::with_description(1004, "Codcel doesn't know the references of this data validation's formula from this cell, or after a macro has moved cells or renamed sheets"));
             }
             format!("={formula}").into()
@@ -1596,8 +1638,13 @@ fn listed(items: impl IntoIterator<Item = Attached>) -> VbaResult<Variant> {
     Ok(list)
 }
 
-/// `r.Comment`: Nothing for a cell without one, and for several cells.
+/// `r.Comment`: Nothing for a cell without one, and for several cells. The text that a name or a table has for one.
 pub fn comment(target: &Variant) -> VbaResult<Variant> {
+    match target {
+        Variant::Object(Object::Name(name)) => return Ok(name.comment()),
+        Variant::Object(Object::List(list)) => return list.comment(),
+        _ => {}
+    }
     let place = place(target)?;
     let cell = (place.area.0, place.area.1);
     let found = place.cells.notes.iter().find(|(at, _)| *at == cell && place.is_one());
@@ -1789,6 +1836,25 @@ impl CommentAt {
         found.ok_or_else(|| VbaError::with_description(1004, "Codcel can't use a Comment that was deleted, sorted or moved to another sheet: ask the cell for its Comment again"))
     }
 
+    /// `comment.Next` and `comment.Previous`, in the order of `ws.Comments`: Nothing past the last and the first.
+    fn beside(&self, by: isize) -> VbaResult<Variant> {
+        let (here, _) = self.note()?;
+        let mut notes: Vec<_> = known(&self.sheet.sheet)?.notes.iter().map(|(cell, note)| (*cell, note.id)).collect();
+        notes.sort_unstable();
+        let at = notes.iter().position(|(cell, _)| *cell == here).and_then(|at| at.checked_add_signed(by));
+        let found = at.and_then(|at| notes.get(at)).map(|(_, id)| Attached::Comment(CommentAt { sheet: self.sheet.clone(), id: *id }));
+        Ok(found.map_or(Variant::Object(Object::Nothing), attached))
+    }
+
+    /// `comment.Visible = True`.
+    fn show(&self, value: &Variant) -> VbaResult<()> {
+        let visible = crate::convert::c_bool(&value.default_value())?;
+        self.note()?;
+        let Some(live) = self.sheet.sheet.live().filter(|live| !live.is_calculating()) else { return Err(range::application_error()) };
+        live.show_note(self.id, visible);
+        Ok(())
+    }
+
     /// Changes the text, or with None deletes the comment.
     fn set(&self, text: Option<&str>) -> VbaResult<()> {
         self.note()?;
@@ -1851,12 +1917,13 @@ impl Attached {
         }
     }
 
-    /// `comment.Visible = True`, which the converter gives for the box's looks too: only what shows. And `shape`, for the
-    /// text of the box.
+    /// `comment.Visible = True`; `box` for how the comment's box looks, which isn't kept and doesn't change `Visible`; and
+    /// `shape`, for the text of the box.
     pub(crate) fn assign(&self, member: &str, value: &Variant) -> VbaResult<()> {
         match (self, member) {
             (Attached::Validation(range), _) => crate::live::assign(range, "validation", value).unwrap_or(Err(range::application_error())),
-            (Attached::Comment(comment), "visible") => comment.note().map(|_| ()),
+            (Attached::Comment(comment), "visible") => comment.show(value),
+            (Attached::Comment(comment), "box") => comment.note().map(|_| ()),
             (Attached::Comment(comment), "shape") => {
                 comment.set(Some(&crate::convert::c_str(&value.default_value())?.to_string_lossy()))
             }
@@ -1935,15 +2002,22 @@ impl Attached {
                         None => Err(VbaError::with_description(1004, "The author of a comment that a macro adds is Excel's user, whom Codcel doesn't know")),
                     },
                     "parent" => range::area_of(&comment.sheet.sheet, (row, column, row, column)),
+                    "visible" => Ok(Variant::Boolean(note.visible)),
+                    "next" => comment.beside(1),
+                    "previous" => comment.beside(-1),
                     _ => no_such(),
                 }
             }
             Attached::Validation(range) if member == "parent" => Ok(Variant::Object(Object::Range(range.clone()))),
+            Attached::Validation(range) if member == "value" => validity::is_valid(range).map(Variant::Boolean),
             Attached::Validation(range) => rule_of(range, member),
             Attached::Sheets(sheets) => sheets.call(member, Vec::new(), Vec::new()),
-            Attached::Characters(text, is_all) => {
+            Attached::Characters(range, text, is_all) => {
                 let unable = |what: &str| VbaError::with_description(1004, format!("Unable to get the {what} property of the Characters class"));
                 match member {
+                    "parent" => Ok(Variant::Object(Object::Range(range.clone()))),
+                    "font" if *is_all => Ok(attached(Attached::Font(range.clone()))),
+                    "font" => Err(VbaError::with_description(1004, "Codcel doesn't know how a part of a cell's text looks")),
                     "text" => text.as_deref().map(Variant::from).ok_or_else(|| unable("Text")),
                     "count" if !is_all => Err(VbaError::with_description(1004, "Codcel doesn't know the Count of a part of a cell's text: take the Len of its Text")),
                     "count" => text.as_ref().map(|text| Variant::Long(text.encode_utf16().count() as i32)).ok_or_else(|| unable("Count")),
@@ -1955,6 +2029,8 @@ impl Attached {
                 "subaddress" => Ok(Variant::from(link.place.as_str())),
                 "name" => Ok(Variant::from(if link.address.is_empty() { link.place.as_str() } else { link.address.as_str() })),
                 "screentip" => Ok(Variant::from(link.tip.as_str())),
+                // `msoHyperlinkRange`
+                "type" => Ok(Variant::Long(0)),
                 "range" | "parent" => range::area_of(&sheet.sheet, link.area),
                 "texttodisplay" => {
                     let (row, column, ..) = link.area;

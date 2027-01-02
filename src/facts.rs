@@ -92,6 +92,33 @@ impl Name {
         }
     }
 
+    /// `n.Comment`.
+    pub(crate) fn comment(&self) -> Variant {
+        Variant::from(facts().cells.name_comment(&self.name))
+    }
+
+    /// `n.Index`: its place among all the names of the workbook.
+    pub(crate) fn index(&self) -> VbaResult<Variant> {
+        let all = names(None)?;
+        let count = c_lng(&crate::objects::call(&all, "count", Vec::new(), Vec::new())?)?;
+        for at in 1..=count {
+            if matches!(crate::cells::nth(&all, &Variant::Long(at), false)?, Variant::Object(Object::Name(name)) if name.name.eq_ignore_ascii_case(&self.name)) {
+                return Ok(Variant::Long(at));
+            }
+        }
+        Err(VbaError::new(1004))
+    }
+
+    /// `n.Parent`: the workbook, or the sheet it belongs to.
+    pub(crate) fn parent(&self) -> VbaResult<Variant> {
+        let Some((on, _)) = self.name.rsplit_once('!') else { return Ok(Variant::Object(Object::Workbook)) };
+        let found = settings::current(|s| s.workbook.sheets.iter().find(|sheet| sheet.key().eq_ignore_ascii_case(on)).cloned());
+        match found {
+            Some(sheet) => Ok(Variant::Object(Object::Worksheet(crate::variant::Worksheet { sheet }))),
+            None => range::worksheet(&Variant::from(on)),
+        }
+    }
+
     pub(crate) fn refers_to(&self) -> Variant {
         // As the file writes newer functions and the parameters of LAMBDA.
         let text = ["_xlfn.", "_xlws.", "_xlpm."].iter().fold(self.refers_to.clone(), |text, mark| text.replace(mark, ""));
@@ -131,6 +158,34 @@ pub fn names(sheet: Option<&Variant>) -> VbaResult<Variant> {
         crate::objects::call(&found, "add", vec![named_as(&facts, name)?], Vec::new())?;
     }
     Ok(found)
+}
+
+/// `r.Name` of a Range.
+pub fn name_of_cells(target: &Variant) -> VbaResult<Variant> {
+    range::name(target)
+}
+
+/// `r.Name`: the name of exactly these cells, of several the first in the order of `ThisWorkbook.Names`. Error 1004 for
+/// cells without one.
+pub(crate) fn name_of(range: &crate::variant::Range) -> VbaResult<Variant> {
+    let held = range::current(range)?;
+    let (Some(sheet), areas) = (held.sheet.as_ref(), crate::live::areas_of(&held)?) else { return Err(range::application_error()) };
+    let facts = facts();
+    // What a macro changed, and the names of one range as they are now.
+    let now = crate::live::names_now(sheet.key());
+    let is_in_now = |name: &str| now.as_ref().is_some_and(|now| now.iter().any(|(own, ..)| own.eq_ignore_ascii_case(name)));
+    let is_of = |refers_to: &str| {
+        name_reference(refers_to).is_some_and(|(on, address)| {
+            on.eq_ignore_ascii_case(sheet.key()) && address.split(',').map(range::area_in).collect::<Option<Vec<_>>>().is_some_and(|own| own == areas)
+        })
+    };
+    let saved = facts.names.iter().filter(|(name, refers_to)| !is_in_now(name) && is_of(refers_to) && !crate::live::is_name_gone(name));
+    let of_now = now.iter().flatten().filter(|(_, is_here, area)| *is_here && areas == [*area]).map(|(name, ..)| name.as_str());
+    let bare = |name: &str| shown(name.rsplit('!').next().unwrap_or(name));
+    let first = saved.map(|(name, _)| name.as_str()).chain(of_now).min_by(|a, b| {
+        crate::collate::compare(&bare(a), &bare(b), false).then_with(|| b.contains('!').cmp(&a.contains('!')))
+    });
+    named_as(&facts, first.ok_or_else(range::application_error)?)
 }
 
 /// The name that is written so in [`Facts::names`], or that a macro added.

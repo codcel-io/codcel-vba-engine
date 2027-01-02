@@ -75,7 +75,17 @@ pub(crate) fn names_added(saved: &[(String, String)]) -> VbaResult<(Vec<String>,
         let added = book.state().names.as_ref().map(|names| names.iter().map(written).filter(|name| !is_saved(name)).collect());
         Ok((added.unwrap_or_default(), book.order().into_iter().map(|at| book.sheets[at].name.to_string()).collect()))
     })
-    .unwrap_or_else(|| Err(failed("A function called from a cell can't list the names")))
+    // A function called from a cell has the names as they were saved.
+    .unwrap_or_else(|| Ok((Vec::new(), crate::settings::current(|s| s.workbook.sheets.iter().map(|sheet| sheet.key().to_string()).collect()))))
+}
+
+/// The names of one range in a macro's workbook, those of copied sheets as `Sheet!Name`, whether their cells are on the sheet
+/// `key`, and the cells. None in a function called from a cell.
+pub(crate) fn names_now(key: &str) -> Option<Vec<(String, bool, Area)>> {
+    on_book(|book| {
+        let written = |(key, name): (&String, &NamedCells)| if key.contains('!') { format!("{}!{}", book.sheets[name.sheet].name, name.name) } else { name.name.clone() };
+        book.names().iter().map(|(own, name)| (written((own, name)), book.sheets[name.sheet].name == key, name.area)).collect()
+    })
 }
 
 pub(crate) fn is_name_gone(name: &str) -> bool {

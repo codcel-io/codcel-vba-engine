@@ -12,12 +12,16 @@ use crate::objects::NO_SUCH_MEMBER;
 use crate::range::{absolute_address, value};
 use crate::variant::{Object, Range, Variant, Worksheet};
 
+const BUTTON: i32 = 0;
 const CHECK_BOX: i32 = 1;
 const DROP_DOWN: i32 = 2;
 const LIST_BOX: i32 = 6;
 const OPTION_BUTTON: i32 = 7;
 const SCROLL_BAR: i32 = 8;
 const SPINNER: i32 = 9;
+
+/// `msoFormControl`.
+const FORM_CONTROL: i32 = 8;
 
 const ON: i32 = 1;
 const MIXED: i32 = 2;
@@ -146,6 +150,26 @@ impl LiveSheet {
             return Err(failed("Codcel doesn't know all form controls of a sheet that was copied, that a macro added one to, or that has them in a group of shapes: use their names"));
         }
         Ok((0..saved.len()).filter(there).filter(|at| saved[*at].control.is_some_and(|control| control.kind == kind)).collect())
+    }
+
+    /// The buttons of `ws.Buttons`: those the workbook was saved with, and those a macro added, the only controls it can add.
+    pub(super) fn buttons(&self) -> VbaResult<Vec<usize>> {
+        let saved = self.book.sheets[self.at].shapes;
+        let there = |at: &usize| !self.is_gone(*at);
+        let is_unknown = |at: usize| match (saved[at].kind, &saved[at].control) {
+            (FORM_CONTROL, None) => true,
+            (_, Some(control)) => control.kind == BUTTON && saved[at].in_group,
+            _ => false,
+        };
+        if self.is_copy() || (0..saved.len()).filter(there).any(is_unknown) {
+            return Err(failed("Codcel doesn't know all buttons of a sheet that was copied or has them in a group of shapes: use their names"));
+        }
+        let count = self.drawing_count();
+        let is_button = |at: &usize| match saved.get(*at) {
+            Some(shape) => shape.control.is_some_and(|control| control.kind == BUTTON),
+            None => self.added_kind(*at) == FORM_CONTROL,
+        };
+        Ok((0..count).filter(there).filter(is_button).collect())
     }
 
     /// The first option button of the group a control is in, which has the group's cell, and all of them.
