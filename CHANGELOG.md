@@ -14,7 +14,7 @@ Code converted by this version of Codcel needs this version of the engine.
 - Macros: `Range.Replace`, `FindNext`, `FindPrevious`, `SpecialCells` and `Cut`. A search starts from the settings
   of the one before it, as in Excel.
 - Macros: answers to `MsgBox`, `InputBox` and `Application.InputBox` (`LiveWorkbook::answer`), and arguments
-  (`live::argument`, `live::given`, `live::read_argument`).
+  (`live::argument`, `live::sheet_argument`, `live::given`, `live::read_argument`).
 - Macros: formulas the workbook wasn't saved with, when their text is in a macro's code
   (`LiveWorkbook::with_formulas`, `live::WrittenFormula`, `live::written_area`). `ChangedCell` has the kind `formula`.
   Row and column numbers, column letters, the `Address` of a Range, other numbers, logical values, texts in quotes and
@@ -34,6 +34,18 @@ Code converted by this version of Codcel needs this version of the engine.
   without a sheet is one that is gone, or that has the name in its address now.
 - Macros: `Range.TextToColumns` and `Range.AdvancedFilter`.
 - Macros: `Range.DataSeries`, `Range.Subtotal` and `Range.RemoveSubtotal`.
+- Macros: text files. `LiveWorkbook::give_files` gives a macro those it reads, and `Outcome::files` has those it wrote,
+  changed or deleted. `live::file` has VBA's statements and functions for them, and `FileSystemObject` its `TextStream`.
+  No file of the computer is opened.
+- Macros: `ThisWorkbook.Path` and `FullName`, in the folder that `LiveWorkbook::give_folder` gives; `Saved`, `ReadOnly`
+  and `IsAddin`; and `FollowHyperlink`, whose addresses `Outcome::links` has. Nothing is opened.
+- Macros: `Environ` (`live::environ`), with the values that `LiveWorkbook::give_environment` gives. The environment of the
+  computer is never read.
+- Macros: the ribbon's `IRibbonControl`, with the ID and the tag a macro is given (`live::ribbon_control`), and
+  `IRibbonUI` (`live::ribbon`), whose methods do nothing.
+- Macros: `live::not_converted`, the error of a line that wasn't converted, which `On Error` doesn't catch.
+- Macros: a time limit (`LiveWorkbook::limit_time`, `live::check_time`), which `On Error` doesn't catch, and
+  `control::run_unshared_macro`, so that macros without module-level or `Static` variables run at the same time.
 - `HasFormula` and `HasArray` of several cells see the formulas a macro wrote beyond the saved cells.
 - Macros: `Range.FormulaArray` for one cell and for several, and the array formulas a workbook was saved with, whose
   cells change together only. `Range.CurrentArray`. A `ChangedCell` of the kind `formula` has it in braces, once.

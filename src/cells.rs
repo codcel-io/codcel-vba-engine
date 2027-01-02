@@ -1620,6 +1620,7 @@ pub fn note_text(target: &Variant) -> VbaResult<Variant> {
 /// say which comments its cells have.
 pub fn add_comment(target: &Variant, comment: Option<&Variant>) -> VbaResult<Variant> {
     let Variant::Object(Object::Range(range)) = target else { return Err(range::not_a_range(target)) };
+    crate::live::unsaved();
     let text = match comment.map(Variant::default_value).as_ref() {
         None | Some(Variant::Missing) => String::new(),
         Some(Variant::String(text)) => text.to_string_lossy().to_string(),
@@ -1664,6 +1665,7 @@ pub fn set_note_text(target: &Variant, text: Option<&Variant>, start: Option<&Va
         }
         _ => return Err(VbaError::with_description(1004, "Codcel's NoteText needs both Start and Length, or neither")),
     };
+    crate::live::unsaved();
     held.set((!text.is_empty()).then_some(&text))
 }
 
@@ -1710,6 +1712,9 @@ pub fn hyperlinks(target: &Variant) -> VbaResult<Variant> {
 pub fn delete_hyperlinks(target: &Variant, keeps: bool) -> VbaResult<()> {
     let list = hyperlinks(target)?;
     let count = crate::convert::c_lng(&objects::call(&list, "count", Vec::new(), Vec::new())?)?;
+    if count > 0 {
+        crate::live::unsaved();
+    }
     for i in 1..=count {
         match objects::call(&list, "item", vec![Variant::Long(i)], Vec::new())? {
             Variant::Object(Object::Attached(link)) => match &*link {
@@ -1751,6 +1756,7 @@ pub fn add_hyperlink(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResu
     let live = range.sheet.as_ref().and_then(|sheet| sheet.live()).filter(|live| !live.is_calculating());
     let (Some(live), Some(first), Some(sheet)) = (live, range.origin, range.sheet.as_ref()) else { return Err(range::application_error()) };
     let area = (first.0, first.1, first.0 + range.rows().max(1) as u32 - 1, first.1 + range.columns().max(1) as u32 - 1);
+    crate::live::unsaved();
     live.add_link(Link { area, address: address.clone(), place: place.clone(), tip })?;
     if address.is_empty() && place.is_empty() {
         return Ok(());

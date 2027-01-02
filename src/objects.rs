@@ -195,6 +195,8 @@ impl DictionaryData {
             Variant::Object(Object::FileSystem) => Key::Object(3),
             Variant::Object(Object::Workbook) => Key::Object(4),
             Variant::Object(Object::Net(net)) => Key::Object(net.address()),
+            Variant::Object(Object::TextStream(stream)) => Key::Object(stream.address()),
+            Variant::Object(Object::Ribbon(ribbon)) => Key::Object(ribbon.address()),
             Variant::Object(Object::Range(_) | Object::Worksheet(_) | Object::List(_) | Object::Name(_) | Object::Attached(_) | Object::Sort(_) | Object::Shape(_) | Object::Drawing(_)) => {
                 Key::Unique(UNIQUE.fetch_add(1, Ordering::Relaxed))
             }
@@ -430,6 +432,7 @@ fn call_with(
 ) -> VbaResult<Variant> {
     let name = member;
     let member = name.to_ascii_lowercase();
+    crate::live::note_change(object(target)?, &member, !args.is_empty() || !named.is_empty(), false);
     match object(target)? {
         Object::Dictionary(d) => dictionary(d, &member, args, named),
         Object::Collection(c) => collection(c, &member, args, named),
@@ -524,7 +527,9 @@ fn call_with(
             _ => Err(VbaError::new(NO_SUCH_MEMBER)),
         },
         Object::Net(net) => net.call(&member, args, &named),
-        Object::FileSystem => crate::paths::call(&member, &args, &named),
+        Object::FileSystem => crate::paths::call(&member, args, named),
+        Object::TextStream(stream) => stream.call(&member, args, named),
+        Object::Ribbon(ribbon) => ribbon.call(&member, args, named),
         Object::Name(name) if member == "delete" => {
             no_arguments(args, named)?;
             name.delete().map(|()| Variant::Empty)
@@ -549,6 +554,7 @@ fn call_with(
             worksheet::call(name, &args, worksheet::Form::WorksheetFunction)
         }
         Object::Application | Object::WorksheetFunction => Err(VbaError::new(NO_NAMED_ARGUMENTS)),
+        Object::Workbook if args.is_empty() && named.is_empty() => crate::live::of_workbook(&member).unwrap_or_else(|| Err(member_of_workbook(name))),
         Object::Workbook => Err(member_of_workbook(name)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }
@@ -649,6 +655,7 @@ fn collection(c: &Collection, member: &str, args: Vec<Variant>, named: Vec<(&str
 /// k2`, `d.CompareMode = vbTextCompare`); `set` for `Set … = object`.
 pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Variant, set: bool) -> VbaResult<()> {
     let member = member.to_ascii_lowercase();
+    crate::live::note_change(object(target)?, &member, !args.is_empty(), true);
     if let Object::Range(range) = object(target)? {
         // `o(2) = x`: a cell of the Range.
         if let ("item", [row, rest @ ..]) = (member.as_str(), args.as_slice()) {
@@ -737,7 +744,8 @@ pub fn let_member(target: &Variant, member: &str, args: Vec<Variant>, value: &Va
         }
         Object::Worksheet(_) if matches!(member.as_str(), "name" | "select" | "activate" | "calculate") || member.starts_with("tab.") => Ok(()),
         Object::Name(name) if args.is_empty() => name.assign(&member, &value),
-        Object::Worksheet(_) | Object::Application | Object::WorksheetFunction | Object::List(_) | Object::Name(_) | Object::FileSystem => Err(VbaError::new(NO_SUCH_MEMBER)),
+        Object::Worksheet(_) | Object::Application | Object::WorksheetFunction | Object::List(_) | Object::Name(_) | Object::FileSystem | Object::TextStream(_) | Object::Ribbon(_) => Err(VbaError::new(NO_SUCH_MEMBER)),
+        Object::Workbook if member == "saved" && args.is_empty() => crate::live::set_saved(&value),
         Object::Workbook => Err(member_of_workbook(&member)),
         Object::Nothing => Err(VbaError::new(OBJECT_NOT_SET)),
     }

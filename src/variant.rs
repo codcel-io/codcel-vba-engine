@@ -82,6 +82,8 @@ pub enum Object {
     Net(crate::net::Net),
     /// `Scripting.FileSystemObject` ([`crate::paths`]).
     FileSystem,
+    /// Its `TextStream`, in a macro ([`crate::live`]).
+    TextStream(crate::live::TextStream),
     /// What belongs to cells: their `Interior`, `Font`, comment or hyperlink ([`crate::cells`]).
     Attached(Box<crate::cells::Attached>),
     /// `ws.Sort` in a macro, and its `SortFields` ([`crate::live`]).
@@ -90,6 +92,8 @@ pub enum Object {
     Shape(crate::live::Shape),
     /// `ws.ChartObjects`, a chart or a part of one, or a shape that the macro added ([`crate::live`]).
     Drawing(crate::live::Drawing),
+    /// The ribbon a workbook adds to Excel, or a control of it, in a macro ([`crate::live`]).
+    Ribbon(crate::live::Ribbon),
 }
 
 impl Object {
@@ -760,10 +764,12 @@ impl Variant {
             Variant::Object(Object::Name(_)) => "Name",
             Variant::Object(Object::Net(net)) => net.type_name(),
             Variant::Object(Object::FileSystem) => "FileSystemObject",
+            Variant::Object(Object::TextStream(_)) => "TextStream",
             Variant::Object(Object::Attached(attached)) => attached.type_name(),
             Variant::Object(Object::Sort(sort)) => sort.type_name(),
             Variant::Object(Object::Shape(shape)) => shape.type_name(),
             Variant::Object(Object::Drawing(drawing)) => drawing.type_name(),
+            Variant::Object(Object::Ribbon(ribbon)) => ribbon.type_name(),
         }
     }
 
@@ -803,7 +809,7 @@ impl Variant {
             }
             Variant::Object(Object::Range(range)) => crate::range::current(range).err().unwrap_or_else(VbaError::type_mismatch),
             Variant::Object(Object::Drawing(drawing)) => drawing.not_a_value(),
-            Variant::Object(Object::RegExp(_) | Object::WorksheetFunction | Object::Attached(_) | Object::Sort(_) | Object::Shape(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
+            Variant::Object(Object::RegExp(_) | Object::WorksheetFunction | Object::Attached(_) | Object::Sort(_) | Object::Shape(_) | Object::Ribbon(_)) => VbaError::new(crate::objects::NO_SUCH_MEMBER),
             Variant::Object(
                 Object::Dictionary(_) | Object::Collection(_) | Object::Matches(_) | Object::SubMatches(_),
             ) => VbaError::new(crate::objects::WRONG_ARGUMENTS),

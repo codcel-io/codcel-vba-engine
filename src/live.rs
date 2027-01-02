@@ -35,6 +35,7 @@ use std::task::{Context, Poll, Wake, Waker};
 
 mod advanced;
 mod answers;
+mod files;
 mod arguments;
 mod arrays;
 pub(crate) use arrays::text_in_array;
@@ -64,6 +65,7 @@ mod parting;
 mod password;
 mod protection;
 mod references;
+mod ribbon;
 mod run_names;
 mod search;
 mod select;
@@ -78,14 +80,20 @@ mod special;
 mod subtotals;
 mod tables;
 mod tabs;
+mod environment;
+mod this_workbook;
+mod time_limit;
 mod totals;
 mod totals_row;
 
 pub(crate) use calculation::stop_with;
 pub use calculation::{calculate, calculation, calculation_state, set_calculation, set_reference_style, sheet_of};
 pub use events::{enable_events, set_enable_events, set_setting, setting, Handler};
-pub use arguments::{argument, given, read as read_argument};
-pub use answers::{application_input_box, input_box, msg_box};
+pub use arguments::{argument, given, read as read_argument, sheet_argument};
+pub use files::{file, TextFile, TextStream};
+pub use ribbon::{control_id, control_tag, ribbon, ribbon_control, Ribbon};
+pub(crate) use files::{file_system, FILE_MEMBERS};
+pub use answers::{application_input_box, input_box, msg_box, not_converted};
 pub use formulas::{written_area, Format, WrittenFormula};
 pub(crate) use formulas::sheet_shown;
 pub(crate) use moves::areas as areas_of;
@@ -100,6 +108,11 @@ pub use shapes::{SavedShape, Shape};
 pub use evaluated::cells_of_name;
 pub use goal_seek::set_limit;
 pub use run_names::{macro_to_run, no_macro};
+pub(crate) use time_limit::start_clock;
+pub use time_limit::check_time;
+pub use environment::environ;
+pub use this_workbook::{follow_hyperlink, is_addin, saved, set_saved, workbook_full_name, workbook_path};
+pub(crate) use this_workbook::{note_change, of_workbook, unsaved};
 pub use names::{add_name, print_names_changed};
 pub(crate) use names::{delete_name, is_name_gone, names_added, redefine};
 pub use protection::protect_workbook;
@@ -256,6 +269,8 @@ struct State {
     raising: usize,
     /// The error of a handler that stopped the macro.
     stopped: Option<VbaError>,
+    /// How long the macro may run.
+    time_limit: Option<std::time::Duration>,
     active: usize,
     /// Whether the macro has changed how a cell looks, which isn't kept.
     restyled: bool,
@@ -280,6 +295,13 @@ struct State {
     /// Where the last `TextToColumns` parted texts.
     parting: parting::Parting,
     answers: answers::Answers,
+    files: files::Files,
+    /// Whether it was changed since it was last saved.
+    unsaved: bool,
+    /// What `Environ` gives for each name, in upper case.
+    environment: BTreeMap<String, String>,
+    /// The addresses given to `FollowHyperlink`.
+    links: Vec<String>,
     /// The formulas in the macros' code.
     written: formulas::Written,
     /// The cells the names refer to, once some have moved, and which names' have, in lower case.
@@ -797,6 +819,7 @@ impl LiveWorkbook {
 
     /// Makes the changes of an earlier run, so that a macro goes on from them.
     pub fn apply(&self, changes: &[ChangedCell]) -> Result<(), String> {
+        self.state().unsaved |= !changes.is_empty();
         self.apply_sheets(changes.iter().filter(|change| change.kind == SHEET)).map_err(|e| e.description)?;
         let (mut names, mut tables, mut gone, mut totals) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
         for change in changes.iter().filter(|change| change.kind == NAME || change.kind == TABLE) {
@@ -1830,6 +1853,10 @@ pub struct Outcome {
     pub changed_cells: Vec<ChangedCell>,
     /// The texts of its `MsgBox`es.
     pub messages: Vec<String>,
+    /// The text files it wrote, changed or deleted.
+    pub files: Vec<TextFile>,
+    /// The addresses it followed with `FollowHyperlink`. None was opened.
+    pub links: Vec<String>,
     /// `Err.Number` and `Err.Description` of the error that stopped it; 0 and no text for none.
     pub error_number: i32,
     pub error_text: String,
@@ -1847,13 +1874,14 @@ pub fn run(
     settings.workbook.active = book.active();
     settings.workbook.caller = None;
     book.state().handlers = handlers;
-    let (result, messages) = crate::messages::gather(|| macro_(&settings));
+    let limit = book.state().time_limit;
+    let ((result, late), messages) = crate::messages::gather(|| time_limit::within(limit, || macro_(&settings)));
     // What is read now is calculated from the cells as the macro left them.
     book.calculate_always();
     book.calculate_new();
-    let result = book.state().stopped.take().map_or(result, Err);
+    let result = book.state().stopped.take().or(late).map_or(result, Err);
     let (error_number, error_text) = result.map_or_else(|e| (e.number, e.description), |()| (0, String::new()));
-    Outcome { changed_cells: book.changes(), messages, error_number, error_text }
+    Outcome { changed_cells: book.changes(), messages, files: book.changed_files(), links: book.links(), error_number, error_text }
 }
 
 /// The stack of the thread a macro runs on: a formula cell can need a long chain of others, and
@@ -1938,6 +1966,141 @@ mod tests {
         book.apply(&[change]).unwrap();
     }
 
+    /// The files a macro changed, run with `given`.
+    fn with_text_files(given: &[TextFile], macro_: impl FnOnce() -> VbaResult<()> + Send) -> Outcome {
+        let book = book();
+        book.give_files(given).unwrap();
+        run(&book, "Data", Settings::default(), &[], |settings| crate::settings::enter(settings, macro_))
+    }
+
+    fn text_file(path: &str, kind: &str, text: &str) -> TextFile {
+        TextFile { path: path.to_string(), kind: kind.to_string(), text: text.to_string() }
+    }
+
+    fn on_files(name: &str, args: &[&str]) -> VbaResult<Variant> {
+        file(name, &args.iter().map(|arg| Variant::from(*arg)).collect::<Vec<_>>())
+    }
+
+    #[test]
+    fn a_macros_files_never_touch_the_disk() {
+        // Files that are there on this computer, by their full paths.
+        let folder = std::env::temp_dir().join(format!("codcel-vba-engine-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let (there, new) = (folder.join("there.txt"), folder.join("new.txt"));
+        std::fs::write(&there, "saved").unwrap();
+        let (there_path, new_path) = (there.to_string_lossy().into_owned(), new.to_string_lossy().into_owned());
+        let outcome = with_text_files(&[], || {
+            assert_eq!(on_files("open", &[&there_path, "input", "1"]).unwrap_err().number, 53);
+            assert_eq!(on_files("dir", &[&there_path])?, Variant::from(""));
+            assert_eq!(on_files("kill", &[&there_path]).unwrap_err().number, 53);
+            on_files("open", &[&there_path, "output", "1"])?;
+            on_files("print", &["1", "value", "changed"])?;
+            on_files("open", &[&new_path, "output", "2"])?;
+            on_files("mkdir", &["made"])?;
+            on_files("reset", &[])?;
+            Ok(())
+        });
+        let (kept, made) = (std::fs::read_to_string(&there).unwrap(), new.exists());
+        std::fs::remove_dir_all(&folder).unwrap();
+        assert_eq!((outcome.error_number, outcome.files.len()), (0, 2), "{outcome:?}");
+        assert_eq!((kept.as_str(), made), ("saved", false));
+    }
+
+    #[test]
+    fn links_are_given_and_not_opened() {
+        let text = |text: &str| Variant::from(text);
+        let outcome = with_text_files(&[], || {
+            follow_hyperlink(vec![text("https://example.com/a")], vec![("newwindow", Variant::Boolean(true))])?;
+            follow_hyperlink(vec![text("manual.pdf"), text("page=2")], vec![])?;
+            assert_eq!(follow_hyperlink(vec![text("")], vec![]).unwrap_err().number, 5);
+            follow_hyperlink(vec![text("https://example.com"), Variant::Missing, Variant::Missing, Variant::Missing, text("q=1")], vec![])
+        });
+        assert_eq!(outcome.links, ["https://example.com/a", "manual.pdf#page=2"]);
+        assert!(outcome.error_text.contains("ExtraInfo"), "{outcome:?}");
+    }
+
+    #[test]
+    fn environ_never_reads_this_computer() {
+        assert!(std::env::var("PATH").is_ok());
+        let of = |given: &[(&str, &str)], name: Variant| {
+            let book = book();
+            let given: Vec<(String, String)> = given.iter().map(|(name, value)| (name.to_string(), value.to_string())).collect();
+            book.give_environment(&given).unwrap();
+            let mut got = None;
+            // `On Error Resume Next` doesn't hide that there is none.
+            let outcome = run(&book, "Data", Settings::default(), &[], |settings| {
+                crate::settings::enter(settings, || {
+                    got = environ(&name).ok();
+                    Ok(())
+                })
+            });
+            (got, outcome.error_number, outcome.error_text)
+        };
+        let (got, number, text) = of(&[("USERNAME", "someone")], "Path".into());
+        assert!(got.is_none() && number == 1004 && text.contains("Path"), "{text}");
+        assert_eq!(of(&[("UserName", "someone")], " username ".into()).0, Some("someone".into()));
+        assert_eq!(of(&[("TEMP", "")], "temp".into()).0, Some("".into()));
+        assert_eq!(of(&[("A", "1"), ("a", "2")], "A".into()).0, Some("2".into()));
+        assert_eq!(of(&[], Variant::Long(1)).1, 1004);
+        for wrong in ["", " ", "A=B"] {
+            assert!(book().give_environment(&[(wrong.to_string(), String::new())]).is_err(), "{wrong}");
+        }
+        // Outside a macro there is no request.
+        assert_eq!(environ(&"PATH".into()).unwrap_err().number, 1004);
+    }
+
+    #[test]
+    fn the_folder_is_never_made_up() {
+        let outcome = with_text_files(&[], || {
+            // `On Error Resume Next` doesn't hide it.
+            let _ = workbook_path();
+            Ok(())
+        });
+        assert!(outcome.error_number == 1004 && outcome.error_text.contains("workbook_folder"), "{outcome:?}");
+        for wrong in ["Reports", "\\Reports", "https://example.com/Reports", "C:\\Rep*"] {
+            assert!(book().give_folder(Some(wrong)).is_err(), "{wrong}");
+        }
+        for (right, clean) in [("C:\\", "C:"), ("c:/Reports/2026/", "c:\\Reports\\2026"), ("\\\\server\\share\\Reports", "\\\\server\\share\\Reports")] {
+            let book = book();
+            book.give_folder(Some(right)).unwrap();
+            assert_eq!(book.state().files.folder.as_deref(), Some(clean));
+            book.give_files(&[text_file(&format!("{}\\in.txt", clean.to_uppercase()), "text", "x")]).unwrap();
+            book.give_files(&[text_file("IN.txt", "deleted", "")]).unwrap();
+            assert!(book.changed_files().is_empty());
+        }
+        assert!(book().give_folder(Some(" ")).is_ok());
+    }
+
+    #[test]
+    fn files_go_on_from_one_macro_to_the_next() {
+        let given = [text_file("a.txt", "text", "one\r\n"), text_file("b.txt", "text", "two")];
+        let first = with_text_files(&given, || {
+            on_files("open", &["\\A.TXT", "append", "1"])?;
+            on_files("print", &["1", "value", "more", "end", ""])?;
+            on_files("close", &[])?;
+            on_files("kill", &["b.txt"]).map(|_| ())
+        });
+        assert_eq!(first.files, [text_file("a.txt", "text", "one\r\nmore\r\n"), text_file("b.txt", "deleted", "")]);
+        // What the first changed comes after what it was given.
+        let next = with_text_files(&[&given[..], &first.files].concat(), || {
+            on_files("open", &["a.txt", "input", "1"])?;
+            assert_eq!(on_files("line input", &["1"])?, Variant::from("one"));
+            assert_eq!(on_files("line input", &["1"])?, Variant::from("more"));
+            on_files("open", &["b.txt", "input", "2"]).map(|_| ())
+        });
+        assert_eq!((next.error_number, next.files.len()), (53, 0));
+    }
+
+    #[test]
+    fn a_file_can_only_be_so_long() {
+        let outcome = with_text_files(&[], || {
+            on_files("open", &["a.txt", "output", "1"])?;
+            on_files("print", &["1", "spc", "2000000000"]).map(|_| ())
+        });
+        assert_eq!(outcome.error_number, 61);
+        assert!(book().give_files(&[text_file("a.txt", "binary", "")]).is_err());
+    }
+
     fn by_first_column(area: Area) -> sorting::SortKey {
         sorting::SortKey { sheet: 0, area, descending: false, text_as_numbers: false, custom: Vec::new(), by: None }
     }
@@ -1983,6 +2146,63 @@ mod tests {
         assert_eq!((outcome.error_number, outcome.error_text.as_str()), (1234, "no"));
         // The change itself stays.
         assert_eq!(outcome.changed_cells.len(), 1);
+    }
+
+    /// Runs `macro_` on `book()` with `limit`.
+    fn timed(limit: u64, macro_: impl FnOnce(&LiveWorkbook) -> VbaResult<Variant>) -> Outcome {
+        let book = book();
+        book.limit_time(Some(std::time::Duration::from_millis(limit)));
+        run(&book, "Data", Settings::default(), &[], |settings| {
+            crate::control::run_unshared_macro(|| crate::settings::enter(settings, || macro_(&book)))
+        })
+    }
+
+    #[test]
+    fn a_macro_that_never_ends_is_stopped_whatever_its_on_error() {
+        let outcome = timed(20, |book| {
+            assigns(book, 5.0)?;
+            loop {
+                // On Error Resume Next goes on after any other error.
+                match check_time() {
+                    Err(e) if e.is_pending() => return Err(e),
+                    _ => {}
+                }
+            }
+        });
+        assert_eq!(outcome.error_number, 1004);
+        assert!(outcome.error_text.contains("longer than 0.02 seconds"), "{}", outcome.error_text);
+        // What it did before stays, and the next macro has its own time.
+        assert_eq!(outcome.changed_cells.len(), 1);
+        assert_eq!(timed(60_000, |_| check_time().map(|()| Variant::Empty)).error_number, 0);
+        assert!(check_time().is_ok());
+    }
+
+    #[test]
+    fn the_time_spent_waiting_for_another_macro_does_not_count() {
+        let (locked, is_locked) = std::sync::mpsc::channel();
+        std::thread::scope(|scope| {
+            scope.spawn(move || {
+                crate::control::exclusive(|| {
+                    locked.send(()).unwrap();
+                    std::thread::sleep(std::time::Duration::from_millis(1200));
+                })
+            });
+            is_locked.recv().unwrap();
+            let book = book();
+            book.limit_time(Some(std::time::Duration::from_secs(1)));
+            let outcome = run(&book, "Data", Settings::default(), &[], |settings| {
+                crate::control::run_macro(|| crate::settings::enter(settings, || check_time().map(|()| Variant::Empty)))
+            });
+            assert_eq!(outcome.error_number, 0);
+        });
+    }
+
+    #[test]
+    fn a_macro_without_shared_variables_does_not_wait() {
+        crate::control::exclusive(|| {
+            let other = std::thread::scope(|scope| scope.spawn(|| timed(60_000, |_| Ok(Variant::Empty)).error_number).join());
+            assert_eq!(other.unwrap(), 0);
+        });
     }
 
     #[test]

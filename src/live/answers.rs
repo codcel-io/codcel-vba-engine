@@ -47,6 +47,12 @@ impl LiveWorkbook {
     }
 }
 
+/// Stops the macro at a statement that wasn't converted, whatever its `On Error`: going on without it could
+/// give other results.
+pub fn not_converted(text: &str) -> VbaError {
+    super::calculation::stop_with(VbaError::with_description(1004, text))
+}
+
 /// Shows `prompt`, and gives what `read` makes of its answer. `wants` says what that can be.
 fn answered<T>(prompt: &Variant, wants: &str, read: impl FnOnce(&str) -> Option<T>) -> VbaResult<T> {
     crate::messages::show(prompt, None, None)?;

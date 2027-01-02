@@ -187,6 +187,10 @@ pub fn row(r: &Variant) -> VbaResult<Variant> {
 
 /// `r.Column`: the sheet column of the top-left cell.
 pub fn column(r: &Variant) -> VbaResult<Variant> {
+    // A TextStream's place in its line, where the variable could hold either.
+    if let Variant::Object(Object::TextStream(stream)) = r {
+        return stream.call("column", Vec::new(), Vec::new());
+    }
     Ok(Variant::Long(origin(r)?.1 as i32))
 }
 

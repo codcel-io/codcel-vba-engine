@@ -30,6 +30,7 @@ pub fn add_name(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Va
     let name = c_str(&name.default_value())?.to_string();
     let (a1, r1c1) = (take(1).or_else(|| take(7)), take(9).or_else(|| take(10)));
     let is_r1c1 = a1.is_none();
+    super::unsaved();
     let refers = a1.or(r1c1).ok_or_else(|| failed("Codcel can't add a name without what it refers to"))?;
     on_book(|book| book.define(&name, &refers, is_r1c1)).unwrap_or_else(|| Err(failed("A function called from a cell can't add a name")))?;
     crate::facts::name(None, &Variant::from(name.as_str()))
@@ -83,6 +84,7 @@ pub(crate) fn is_name_gone(name: &str) -> bool {
 
 /// A macro changes the cells that are printed.
 pub fn print_names_changed() -> VbaResult<()> {
+    super::unsaved();
     on_book(|book| book.state().print_names = true);
     super::end_copy_mode()
 }

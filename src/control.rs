@@ -269,10 +269,12 @@ pub fn type_of(value: &Variant, object_type: ObjectType) -> Variant {
                         | Object::Name(_)
                         | Object::Net(_)
                         | Object::FileSystem
+                        | Object::TextStream(_)
                         | Object::Attached(_)
                         | Object::Sort(_)
                         | Object::Shape(_)
                         | Object::Drawing(_)
+                        | Object::Ribbon(_)
                 ),
                 ObjectType::Object
             )
@@ -655,13 +657,21 @@ pub fn exclusive<T>(f: impl FnOnce() -> T) -> T {
 pub fn run_macro(f: impl FnOnce() -> VbaResult<Variant>) -> VbaResult<()> {
     exclusive(|| {
         ENDS.fetch_add(1, Atomic::SeqCst);
-        let result = f();
+        let result = run_unshared_macro(f);
         ENDS.fetch_add(1, Atomic::SeqCst);
-        match result {
-            Err(e) if e.number != crate::error::ENDED => Err(e),
-            _ => Ok(()),
-        }
+        result
     })
+}
+
+/// Runs a macro that has no module-level or `Static` variables in reach, and no `End`: others can run
+/// at the same time.
+pub fn run_unshared_macro(f: impl FnOnce() -> VbaResult<Variant>) -> VbaResult<()> {
+    // From here, so that waiting for another macro to end doesn't count.
+    crate::live::start_clock();
+    match f() {
+        Err(e) if e.number != crate::error::ENDED => Err(e),
+        _ => Ok(()),
+    }
 }
 
 /// Run-time error 3, `Return` without a `GoSub`.

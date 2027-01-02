@@ -1,0 +1,94 @@
+# Excel's saved results for the project-constants VBA test workbook. Generated; don't edit.
+sheet	project-constants	23	4
+cell	A1	s	Id
+cell	B1	s	Function
+cell	C1	s	Arguments, then the formula
+cell	A2	s	release
+cell	B2	s	PcRelease
+cell	C2	s	release
+cell	A3	s	case
+cell	B3	s	PcCase
+cell	C3	s	one
+cell	A4	s	tracing
+cell	B4	s	PcTracing
+cell	C4	s	off
+cell	A5	s	level
+cell	B5	s	PcLevel
+cell	C5	n	21.0
+cell	D5	n	42.0
+cell	A6	s	with_vba7
+cell	B6	s	PcWithVba7
+cell	C6	s	both
+cell	A7	s	local
+cell	B7	s	PcLocal
+cell	C7	s	minus one
+cell	A8	s	hidden
+cell	B8	s	PcHidden
+cell	C8	s	the module's
+cell	A9	s	unknown
+cell	B9	s	PcUnknown
+cell	C9	s	not set
+cell	A10	s	built_in
+cell	B10	s	PcBuiltIn
+cell	C10	s	no
+cell	A11	s	text
+cell	B11	s	PcText
+cell	C11	s	yes
+cell	A12	s	other_text
+cell	B12	s	PcOtherText
+cell	C12	s	no
+cell	A13	s	text_case
+cell	B13	s	PcTextCase
+cell	C13	s	yes
+cell	A14	s	text_order
+cell	B14	s	PcTextOrder
+cell	C14	s	yes
+cell	A15	s	whole
+cell	B15	s	PcWhole
+cell	C15	s	yes
+cell	A16	s	part
+cell	B16	s	PcPart
+cell	C16	s	yes
+cell	A17	s	power
+cell	B17	s	PcPower
+cell	C17	s	yes
+cell	A18	s	hex
+cell	B18	s	PcHex
+cell	C18	s	yes
+cell	A19	s	joined
+cell	B19	s	PcJoined
+cell	C19	s	yes
+cell	A20	s	is_text
+cell	B20	s	PcIsText
+cell	C20	s	yes
+cell	A21	s	unknown_text
+cell	B21	s	PcUnknownText
+cell	C21	s	no
+cell	A22	s	order
+cell	B22	s	PcOrder
+cell	C22	s	yes
+cell	A23	s	chain
+cell	B23	s	PcChain
+cell	C23	s	yes
+case	release	C2	PcRelease()	s	release
+case	case	C3	PcCase()	s	one
+case	tracing	C4	PcTracing()	s	off
+case	level	D5	PcLevel(C5)	n	42.0
+case	with_vba7	C6	PcWithVba7()	s	both
+case	local	C7	PcLocal()	s	minus one
+case	hidden	C8	PcHidden()	s	the module's
+case	unknown	C9	PcUnknown()	s	not set
+case	built_in	C10	PcBuiltIn()	s	no
+case	text	C11	PcText()	s	yes
+case	other_text	C12	PcOtherText()	s	no
+case	text_case	C13	PcTextCase()	s	yes
+case	text_order	C14	PcTextOrder()	s	yes
+case	whole	C15	PcWhole()	s	yes
+case	part	C16	PcPart()	s	yes
+case	power	C17	PcPower()	s	yes
+case	hex	C18	PcHex()	s	yes
+case	joined	C19	PcJoined()	s	yes
+case	is_text	C20	PcIsText()	s	yes
+case	unknown_text	C21	PcUnknownText()	s	no
+case	order	C22	PcOrder()	s	yes
+case	chain	C23	PcChain()	s	yes

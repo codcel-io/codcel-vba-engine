@@ -426,6 +426,7 @@ fn on_book<T>(f: impl FnOnce(&LiveWorkbook) -> VbaResult<T>) -> VbaResult<T> {
 /// `Worksheets.Add Before:=…, After:=…, Count:=…, Type:=…`: the last of the new sheets.
 pub fn add_sheet(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
     let slots = bind(&["before", "after", "count", "type"], args, named)?;
+    super::unsaved();
     on_book(|book| {
         let at = book.add(slots)?;
         let sheet = book.sheet_at(at).ok_or_else(crate::range::application_error)?;

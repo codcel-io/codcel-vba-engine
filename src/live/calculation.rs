@@ -474,7 +474,10 @@ pub fn calculation() -> VbaResult<Variant> {
 pub fn set_calculation(value: &Variant) -> VbaResult<()> {
     on_book(|book| {
         let mode = c_lng(&value.default_value())?;
-        book.state().copied = None;
+        {
+            let mut state = book.state();
+            (state.copied, state.unsaved) = (None, true);
+        }
         // Excel takes any other number for manual.
         if matches!(mode, AUTOMATIC | SEMIAUTOMATIC) {
             book.calculate_always();

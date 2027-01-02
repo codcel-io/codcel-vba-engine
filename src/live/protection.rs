@@ -236,6 +236,10 @@ impl LiveWorkbook {
 
 /// `ThisWorkbook.Protect`, `ThisWorkbook.Unprotect`, `ThisWorkbook.ProtectStructure`.
 pub fn protect_workbook(member: &str, args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<Variant> {
+    // Only taking it away counts as a change.
+    if member == "unprotect" {
+        super::unsaved();
+    }
     let done = super::calculation::on_book(|book| match member {
         "protect" => book.protect_structure(args, named).map(|()| Variant::Empty),
         "unprotect" => book.unprotect_structure(args, named).map(|()| Variant::Empty),

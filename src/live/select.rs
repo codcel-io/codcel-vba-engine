@@ -162,7 +162,12 @@ pub fn goto(args: Vec<Variant>, named: Vec<(&str, Variant)>) -> VbaResult<()> {
         }
         _ => return Err(failed("Method 'Goto' of object '_Application' failed")),
     };
-    let Variant::Object(Object::Range(cells)) = &target else { return Err(application_error()) };
+    show_cells(&target)
+}
+
+/// Selects cells on any sheet, which becomes the active one.
+pub(super) fn show_cells(target: &Variant) -> VbaResult<()> {
+    let Variant::Object(Object::Range(cells)) = target else { return Err(application_error()) };
     let sheet = cells.sheet.clone().ok_or_else(application_error)?;
     let live = sheet.live().filter(|live| !live.is_calculating()).ok_or_else(application_error)?;
     live.book.open(live.at)?;

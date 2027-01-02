@@ -32,6 +32,11 @@ pub(crate) fn from_unit(unit: u16) -> u8 {
     }
 }
 
+/// Whether the code page has the character itself.
+pub(crate) fn has_unit(unit: u16) -> bool {
+    to_unit(from_unit(unit)) == unit
+}
+
 /// Windows' best-fit table for the code page: (first, last, byte, whether the
 /// byte rises with the character).
 #[rustfmt::skip]

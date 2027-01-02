@@ -27,6 +27,18 @@ pub fn argument(given: Option<Variant>, name: &str, declared: Option<VbaType>, o
     }
 }
 
+/// The argument for the parameter `name`, a Worksheet: the sheet whose name is given.
+pub fn sheet_argument(given: Option<Variant>, name: &str, optional: bool) -> VbaResult<Variant> {
+    match given.unwrap_or(Variant::Missing) {
+        Variant::Missing if optional => Ok(Variant::Missing),
+        Variant::Missing => Err(VbaError::with_description(449, format!("Argument not optional: {name}"))),
+        Variant::String(sheet) => crate::range::worksheet(&Variant::String(sheet.clone())).map_err(|_| {
+            VbaError::with_description(9, format!("Subscript out of range: {name} takes the name of a sheet, and there is none called {}", sheet.to_string_lossy()))
+        }),
+        _ => Err(VbaError::with_description(13, format!("Type mismatch: {name} takes the name of a sheet"))),
+    }
+}
+
 /// The value a text stands for, for a parameter that takes any: a number (`12.5`), a logical value
 /// (`true`), a date (`2025-01-31`, `2025-01-31T14:30:00`), else the text.
 pub fn read(text: &str) -> Value {
@@ -51,6 +63,15 @@ pub fn read(text: &str) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_sheet_is_given_by_its_name() {
+        let number = |given, optional| sheet_argument(given, "ws", optional).unwrap_err().number;
+        assert_eq!(number(None, false), 449);
+        assert_eq!(number(Some("Nowhere".into()), true), 9);
+        assert_eq!(number(Some(Variant::Long(1)), false), 13);
+        assert_eq!(sheet_argument(None, "ws", true).unwrap(), Variant::Missing);
+    }
 
     #[test]
     fn a_text_is_read_as_what_it_stands_for() {
